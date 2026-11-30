@@ -39,6 +39,13 @@ truncation is currently proved for ancestrally observable membership rules;
 it is not asserted for arbitrary optional lines. Source results and remaining
 obligations are recorded in the [formalization checklist](FORMALIZATION_CHECKLIST.md#stopping-and-optional-lines).
 
+## Measure changes and martingales
+
+| Object | Main results available | Lean entry |
+| --- | --- | --- |
+| Local densities and global change of measure | Finite-stage absolute continuity gives a density martingale. For finite measures on a generating filtration, uniform integrability is equivalent to global absolute continuity, and the limit is the global density | [`Martingale/RadonNikodym`](Probability/Process/Martingale/RadonNikodym.lean) |
+| Exponential changes of law | One-step spine laws at arbitrary tilt require only unit expected exponential mass. The random-measure tilt admits infinite mass and diffuse measures; normalized cumulants use Mathlib's `Measure.tilted` and only the two required exponential integrals | [`RandomMeasure/ExponentialTilt`](Probability/RandomMeasure/ExponentialTilt.lean), [`Moments/Tilted`](Probability/MeasureTheory/Moments/Tilted.lean) |
+
 ## Branching processes and selection
 
 | Object | Main results available | Lean entry |
@@ -47,7 +54,6 @@ obligations are recorded in the [formalization checklist](FORMALIZATION_CHECKLIS
 | Local offspring bias and spine | A measurable density `r(s,ξ,i)` with unit expected sum and eligible selected-child support constructs the entire distinguished tree. Harmonic and state-dependent mean-normalized child weights are specializations | [`LocalBias/Tree`](Probability/BranchingProcess/Spine/LocalBias/Tree.lean), [`LocalBias/Normalization`](Probability/BranchingProcess/Spine/LocalBias/Normalization.lean) |
 | General many-to-one | `E[∑_u R_u F_u(T)] = E_bias[∑_(u in spine) F_u(T)]` for every nonnegative generation-measurable payoff, with no harmonic function, bounded depth or finite offspring mean. `R_u` is the product of local factors | [`LocalBias/ManyToOne`](Probability/BranchingProcess/Spine/LocalBias/ManyToOne.lean), [`LocalBias/Path`](Probability/BranchingProcess/Spine/LocalBias/Path.lean) |
 | Measurable state factors | If `K(s).map (Step.map f) = L(f(s))`, mapping every state by `f` preserves the complete path and tree laws, including arbitrary joint initial states; `f` may be noninjective | [`State/Map`](Probability/BranchingProcess/State/Map.lean) |
-| Exponential changes of law | One-step spine laws at arbitrary tilt require only unit expected exponential mass. The random-measure tilt admits infinite mass and diffuse measures; normalized cumulants use Mathlib's `Measure.tilted` and only the two required exponential integrals | [`RandomMeasure/ExponentialTilt`](Probability/RandomMeasure/ExponentialTilt.lean), [`Moments/Tilted`](Probability/MeasureTheory/Moments/Tilted.lean) |
 | Branching random walk and tilted path | Endpoint, ancestral-path and first-entry formulas derive from the general state-tree many-to-one theorem via complete pre-sampled-field law transport | [`EndpointManyToOne`](Probability/BranchingRandomWalk/Spine/ManyToOne/EndpointManyToOne.lean), [`Path/ManyToOne/Identity`](Probability/BranchingRandomWalk/Spine/Path/ManyToOne/Identity.lean) |
 | Selection and capacity `N` | Threshold-count domination gives an injective order-preserving matching. Adapted selection and first-`N` populations admit pathwise and probabilistic coupling | [`ThresholdCount`](Combinatorics/Matching/ThresholdCount.lean), [`SelectedPopulation`](Combinatorics/Selection/NSelection/Matching/SelectedPopulation.lean), [`Causal/Restarted/Coupling`](Probability/BranchingRandomWalk/Selection/NSelection/Law/Causal/Restarted/Coupling.lean) |
 | Selected-population endpoint | From `⌊Nᵃ⌋` initial particles, `a ∈ [0,1]`, at times `n_N/log³ N → t > 0`, the normalized minimum converges in `L²` to `−a + π²σ²t/2`, under the stated branching and moment conditions | [`L2Limit`](Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/L2Limit.lean) |
@@ -67,7 +73,10 @@ Ordinary descendant trees retain their original conditional product laws,
 including zero-weight branches:
 [`Tree/Normal`](Probability/BranchingProcess/Spine/Tree/Normal.lean).
 These are finite-generation Radon–Nikodym identities; an infinite-horizon
-density requires additional uniform integrability. The [checklist](FORMALIZATION_CHECKLIST.md#shis-general-spinal-decomposition)
+density requires additional uniform integrability. The general density criterion
+is in [`Martingale/RadonNikodym`](Probability/Process/Martingale/RadonNikodym.lean);
+identifying the particular complete tree measure with that limit remains a
+separate application of its closure theorem. The [checklist](FORMALIZATION_CHECKLIST.md#shis-general-spinal-decomposition)
 records the remaining optional-line obligations.
 The additive BRW specialization now transports the complete field and spine
 path laws; its endpoint and first-entry formulas are corollaries of

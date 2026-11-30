@@ -138,3 +138,53 @@ The 2026-11-23 local-density generalization is audited in
 [LOCAL_SPINE_BIAS_AUDIT.md](LOCAL_SPINE_BIAS_AUDIT.md). Its structural
 observations are independent of harmonicity and now live in
 `Tree/Observation/Path.lean`.
+
+## Local densities and terminal absolute continuity (2026-11-30)
+
+The supplied Fudan University *Branching random walk* lecture notes (Fall
+2023), p. 14, distinguish local absolute continuity on every finite-stage
+sigma-algebra from absolute continuity on the generated terminal
+sigma-algebra. They cite Durrett, *Probability: Theory and Examples*, whose
+fourth edition (2010), §5.3.3, treats density martingales (ISBN
+978-0-521-76539-8). The supplied copy does not identify its author.
+
+Reviewed pinned Mathlib `2657306608`, including
+`toReal_rnDeriv_trim`, `Measure.integrable_toReal_rnDeriv`,
+`Measure.setIntegral_toReal_rnDeriv`, `setIntegral_trim`,
+`ae_eq_condExp_of_forall_setIntegral_eq`, the native martingale convergence
+and conditional-expectation convergence theorems, and
+`ext_of_generate_finite`. Mathlib's existing `toReal_rnDeriv_trim` assumes
+**global** absolute continuity. It must not supply that stronger assumption
+to a proof claiming only local absolute continuity.
+
+`Probability.Process.Martingale.RadonNikodym` owns the resulting generic
+measure-theoretic statements. It uses native restrictions and RN derivatives
+instead of defining a new density-process object. The martingale and
+constant L¹-norm results allow any preordered time set, a finite changed
+measure, and a sigma-finite base filtration. No tree, offspring law,
+harmonicity, probability normalization or global absolute continuity is
+used. Under a finite base measure the discrete-time densities converge
+almost everywhere. If the stages generate the ambient sigma-algebra,
+uniform integrability closes the law to `μ.withDensity (ofReal X∞)`;
+consequently it is equivalent to global absolute continuity. In the latter
+case the limit is the native global RN derivative, both almost everywhere
+and in L¹. The finite-base hypothesis in convergence results is inherited
+from the native tools, not asserted to be mathematically necessary.
+
+The proof of closure integrates the martingale's conditional-expectation
+identity on finite-stage events, then uses the native finite-measure
+pi-system uniqueness theorem. It is a general UI closure argument; it does
+not claim to implement the notes' complete singular-part decomposition or
+their convergence under the changed measure on paths where the density is
+infinite. Those remain separate obligations, as does the concrete application
+to the complete spinal tree law. No pre-existing branching proof is replaced
+and no alternative tree construction is introduced.
+
+The required regression checks arbitrary preordered times and absence of
+probability hypotheses. It also uses two mutually singular Dirac measures
+with the trivial filtration: their local restrictions agree and do produce
+a density martingale, despite failure of global absolute continuity. This
+example also checks why the generating hypothesis belongs in the terminal
+criterion, not in the basic martingale theorem. Same-proof helpers are
+local; the event-integral assembly is private, and all seven public results are complete reusable statements outside
+`Lemmas`.

@@ -1270,6 +1270,18 @@
         "ProbabilityTheory.RandomWalk.SmallDeviation.Drawdown.iidSequenceLaw_measure_noLargeDropEndpointBelowEvent_eq_map_div"
       ]
     },
+    "BranchingProcessTest/Probability/Process/Martingale/RadonNikodym.lean": {
+      "category": "required",
+      "declarations": [
+        "MeasureTheory.martingale_rnDeriv_trim",
+        "MeasureTheory.eLpNorm_rnDeriv_trim",
+        "MeasureTheory.uniformIntegrable_rnDeriv_trim",
+        "MeasureTheory.ae_tendsto_rnDeriv_trim",
+        "MeasureTheory.tendsto_rnDeriv_trim_of_absolutelyContinuous",
+        "MeasureTheory.withDensity_limitProcess_rnDeriv_trim",
+        "MeasureTheory.uniformIntegrable_rnDeriv_trim_iff"
+      ]
+    },
     "BranchingProcessTest/Probability/RandomWalk/ConvolutionPower.lean": {
       "category": "required",
       "declarations": []
