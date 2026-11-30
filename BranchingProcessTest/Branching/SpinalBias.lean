@@ -88,6 +88,20 @@ example : (BranchingProcess.Spine.eligibleStateKernel offspring (h := weight) (b
       BranchingProcess.Spine.spineChildKernel offspring weight false :=
   BranchingProcess.Spine.eligibleStateKernel_map offspring (by fun_prop) harmonic_eligible _
 
+-- The harmonic one-brood observation retains only s-finite original kernels;
+-- the probability hypothesis belongs to constructing the full normal tree.
+example {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]
+    [Countable ι] [MeasurableSingletonClass ι]
+    (Q : Kernel S (Step ι S)) [IsSFiniteKernel Q]
+    {h : S → ℝ≥0∞} (hh : Measurable h)
+    (harmonic : ∀ s, h s ≠ 0 → h s ≠ ∞ →
+      (∫⁻ ξ, ∑' i, (ξ i).elim 0 h ∂Q s) = h s)
+    (d s : {s // h s ≠ 0 ∧ h s ≠ ∞}) :
+    (BranchingProcess.Spine.reproductionKernel Q h (Sum.inr s)).map
+      (BranchingProcess.Spine.distinguishedState d) =
+      BranchingProcess.Spine.eligibleStateKernel Q hh s :=
+  BranchingProcess.Spine.reproductionKernel_distinguished_state Q hh harmonic d s
+
 -- The states read from this actual tree have the complete Doob-chain law,
 -- including ordinary zero-weight branches which may later return to positive weight.
 example :

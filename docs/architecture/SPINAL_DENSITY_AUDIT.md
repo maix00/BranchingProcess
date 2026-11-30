@@ -112,10 +112,10 @@ restored either. No dependency revision is changed.
   induction for arbitrary local family bias. The former harmonic-only
   `Tree/Density/Lemmas/` files are removed. Harmonic density entries now
   specialize `LocalBias/Density/Basic`, with no second probability induction.
-- `Tree/Lemmas/Generation.lean`: shared construction-specific tagged-generation
-  support for the state-path and tree-density proofs; renamed from
-  `Tree/Lemmas/PathLaw.lean` to reflect its actual scope, with no compatibility
-  alias.
+- `LocalBias/StateChain/{Basic,Generation,PathLaw}.lean`: the selected-state
+  projection, whole-generation observation law, and complete native path law.
+  The former harmonic-only `Tree/Lemmas/Generation.lean` is removed; its
+  historical argument is preserved in the advisory Shi state-path entry.
 - `Process/Tree/Line/Information/Pasting.lean`: a reusable stopped-information
   theorem independent of branching models.
 
@@ -358,3 +358,68 @@ and a manifest distinguishing semantic source correspondence from a claim that
 every historical implementation step appears verbatim in the book. A separate
 unnormalized local-bias support regression guards the absence of unit-mass and
 parent-eligibility assumptions.
+
+
+## General local-bias spine-state path law (2026-11-30)
+
+Source comparison: Shi, *Branching Random Walks*, LNM 2151 (Springer, 2015),
+Theorem 4.4(ii), (4.10), printed p. 35 and proof pp. 38–39,
+DOI 10.1007/978-3-319-25372-5; supplied Fudan *Branching random walk* notes
+(Fall 2023), the increment-law argument following (5), p. 21.
+The finite-path payoff formula of Shi remains owned by `LocalBias.Path` and
+its single many-to-one proof. The existing whole-path implementation identifies
+the one-generation transition and applies generic trajectory-map uniqueness;
+that implementation has now been generalized without another path constructor.
+
+`LocalBias/StateChain/Basic` projects the existing `familyChildKernel` to its
+selected eligible state using native map, input comap and output comap. This
+state kernel has no exceptional default and no new offspring measure. Its
+projection and one-brood observation identities take only measurable local
+densities/domain and current-parent support, without unit-mass normalization.
+Normalization requires the existing local admissibility fields, but only an
+s-finite original kernel. A Markov original kernel
+is retained where constructing the full normal/distinguished tree needs it.
+No harmonic function, offspring-count moment, order, Borel-state regularity or
+uniform integrability is added. `stateKernel_map` proves the exact relation
+to the already constructed joint family/child law.
+
+The harmonic state transition retains its native `doobTransformOnPositive`
+definition: its construction and normalization interfaces allow weaker index
+measurability than the joint family/child observation requires. Forcing those
+interfaces through the new projection would add assumptions. Instead
+`eligibleStateKernel_eq_stateKernel` identifies them under their common
+hypotheses; the harmonic one-brood observation now specializes the general one
+and weakens its original-kernel hypothesis from Markov to s-finite. The harmonic
+complete tree-path and Markov assertions specialize the new general path law.
+The additive BRW path adapter continues its meaningful Doob-to-increment kernel
+identification; its tree-path transport now reaches the same generic proof,
+without changing the actual tilted walk or imposing new moments.
+
+Pinned Mathlib `2657306608` and its official Ionescu–Tulcea trajectory interface
+were checked. Native `Kernel.comapRight`, `MeasurableEmbedding.map_comap`,
+`Kernel.traj`, map measurability and Markov normalization are reused; complete
+observed-law identification calls the existing `Kernel.map_eq_trajMeasure`
+and `isMarkovChain_traj_historyKernel`. There is no repeated extension theorem
+or second Markov process realization.
+
+The reusable whole-generation projection identity is public in
+`StateChain/Generation`, because it applies to any population with one
+specified distinguished parent, independently of sampling that population
+from the tree law or of the eventual path proof. Its normal-brood helpers
+remain private in that file. Native-generation uniqueness is a law-support
+observation in `LocalBias/Observation`; the identical private proof formerly
+in the fixed-address induction was removed and both callers use that owner.
+The former harmonic-only `Tree/Lemmas/Generation` module was removed, with no
+shim. No reusable observation or kernel identity was moved into `Lemmas/`.
+
+The recovered harmonic generation/path proof, including its private one-parent
+Doob calculation, is preserved in `LiteratureProofTest/Shi2015/StatePath`,
+with source checkout `3c27c695f1ea7eab898688c162aaad7eb6f32727` and published
+Lean revision `4cd1eb6dc95a20baaf89ba581d7ca54fe1063938`. Its source record
+separates the historical whole-path implementation from a claim to reproduce
+literally every printed line of Shi's finite-payoff proof. Required regressions
+exercise family-dependent bias, full native path equality and Markov property;
+s-finite-only kernel signatures guard against introducing a probability
+hypothesis into one-generation statements. All public declarations remain
+in their mathematical namespaces, and the advisory proofs are not dependencies
+of production or required regressions.

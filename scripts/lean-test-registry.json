@@ -199,7 +199,16 @@
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_totalWeight",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_treeKernel_fixedAddress",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_treeKernel_spinePrefix",
-        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_totalWeight"
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_totalWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.stateKernel",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.stateKernel_map",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.stateKernel_isMarkovKernel",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.reproductionKernel_distinguished_state",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_distinguished_state",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_statePath",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.statePath_isMarkovChain",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_pathKernel_unique_distinguished",
+        "ProbabilityTheory.BranchingProcess.Spine.eligibleStateKernel_eq_stateKernel"
       ]
     },
     "BranchingProcessTest/Branching/ManyToOneLawTransport.lean": {
@@ -1873,6 +1882,14 @@
       "category": "literature",
       "declarations": [
         "LiteratureProofTest.Shi2015.ae_biasedFamilyChild_eligible"
+      ]
+    },
+    "LiteratureProofTest/Shi2015/StatePath.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Shi2015.ae_treeKernel_statePath",
+        "LiteratureProofTest.Shi2015.treeKernel_statePath",
+        "LiteratureProofTest.Shi2015.statePath_isMarkovChain"
       ]
     }
   }

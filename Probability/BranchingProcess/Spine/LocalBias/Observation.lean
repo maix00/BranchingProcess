@@ -19,6 +19,8 @@ In `ProbabilityTheory.BranchingProcess.Spine.LocalBias`:
 
 * `ae_treeKernel_spineRay` identifies the measurable ray observation with the
   unique realized distinguished lineage under an admissible local bias.
+* `ae_pathKernel_unique_distinguished` transfers the same almost-sure uniqueness
+  to every generation of the native `State.pathKernel` realization.
 * `ae_treeKernel_spinePrefix` identifies `spinePrefix t n = z` with the
   distinguished-role event at `List.ofFn z`, simultaneously for all `n,z`.
 
@@ -29,7 +31,7 @@ finite offspring mean is required. The existing unique-ray proof is reused.
 
 @[expose] public section
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
-open MeasureTheory Combinatorics.UlamHarris
+open MeasureTheory Combinatorics.Branching Combinatorics.UlamHarris
 /-- The canonical tree's measurable address observation is its actual distinguished ray. -/
 theorem ae_treeKernel_spineRay {S ι : Type*} [MeasurableSpace S]
     [MeasurableSpace ι] [Countable ι] [MeasurableSingletonClass ι]
@@ -67,5 +69,29 @@ theorem ae_treeKernel_spinePrefix {S ι : Type*} [MeasurableSpace S]
   · intro hz
     obtain ⟨p, hpt, hu⟩ := existsUnique_distinguished_generation t f hf hc n
     exact congrArg Prod.snd ((hu ((), spinePrefix defaultChild t n) hp).trans (hu ((), z) hz).symm)
+
+/-- Every native generation contains exactly the one realized distinguished state. -/
+theorem ae_pathKernel_unique_distinguished {S ι : Type*} [MeasurableSpace S]
+    [MeasurableSpace ι] [Countable ι] [MeasurableSingletonClass ι] (Q : Kernel S (Step ι S)) [IsMarkovKernel Q]
+    (B : LocalBias S ι) (hB : B.IsAdmissible Q)
+    (s : B.domain) :
+    letI := reproductionKernel_isMarkovKernel Q B hB
+    ∀ᵐ x ∂State.pathKernel (reproductionKernel Q B) (some (Sum.inr s)),
+      ∀ n, ∃! p : Unit × (Fin n → ι), (x n p).any Sum.isRight = true := by
+  let := reproductionKernel_isMarkovKernel Q B hB
+  have hG : MeasurableSet {x : Π n : ℕ,
+      (Unit × (Fin n → ι)) → Option (S ⊕ B.domain) |
+      ∀ n, ∃! p, (x n p).any Sum.isRight = true} := by
+    rw [Set.ofPred_forall]
+    exact MeasurableSet.iInter fun n =>
+      measurableSet_unique_distinguished.preimage (measurable_pi_apply n)
+  rw [← State.treeKernel_generations (reproductionKernel Q B) (some (Sum.inr s))]
+  apply (ae_map_iff
+    (show Measurable (fun t : List ι → Option (S ⊕ B.domain) =>
+      fun n (p : Unit × (Fin n → ι)) => t (List.ofFn p.2)) from by fun_prop).aemeasurable hG).mpr
+  filter_upwards [ae_treeKernel_unique_spine Q B hB s] with t ht
+  obtain ⟨f, ⟨hf, hcarrier⟩, _⟩ := ht
+  exact fun n => existsUnique_distinguished_generation t f hf hcarrier n
+
 
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias

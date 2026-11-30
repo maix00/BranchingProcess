@@ -1,6 +1,7 @@
 import Probability.BranchingProcess.Spine.LocalBias.Density.Limit
 import Probability.BranchingProcess.Spine.LocalBias.Density.Conditional
 import Probability.BranchingProcess.Spine.LocalBias.Path
+import Probability.BranchingProcess.Spine.LocalBias.StateChain.PathLaw
 import Probability.BranchingProcess.Spine.LocalBias.Normalization
 import Probability.BranchingProcess.Spine.Tree.Density.PathPayoff
 
@@ -174,6 +175,59 @@ example : ∀ᵐ p ∂LocalBias.familyChildKernel binary unnormalized (),
   | none => simp [unnormalized, he] at hi
   | some t => exact ⟨t, rfl, Set.mem_univ _⟩
 
+-- Pure selected-state projection is valid even for the unnormalized
+-- mass-two example: support, rather than admissibility, is the needed input.
+example :
+    (LocalBias.stateKernel binary unnormalized MeasurableSet.univ
+      ⟨(), Set.mem_univ _⟩).map (some ∘ Subtype.val) =
+      (LocalBias.familyChildKernel binary unnormalized ()).map (fun p => p.1 p.2) := by
+  apply LocalBias.stateKernel_map binary unnormalized MeasurableSet.univ
+    (fun i => (measurable_option_elim 0 measurable_const).comp
+      ((measurable_pi_apply i).comp measurable_snd)) ⟨(), Set.mem_univ _⟩
+  apply Filter.Eventually.of_forall
+  intro ξ i hi
+  cases he : ξ i with
+  | none => simp [unnormalized, he] at hi
+  | some t => exact ⟨t, rfl, Set.mem_univ _⟩
+
+-- The selected-state kernel needs only s-finiteness of the original law.
+-- In particular this interface cannot silently acquire a Markov assumption on Q.
+example {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]
+    [Countable ι] [MeasurableSingletonClass ι]
+    (Q : Kernel S (Step ι S)) [IsSFiniteKernel Q]
+    (B : LocalBias S ι) (hB : B.IsAdmissible Q) :
+    IsMarkovKernel (LocalBias.stateKernel Q B hB.measurableSet_domain) :=
+  LocalBias.stateKernel_isMarkovKernel Q B hB
+
+-- A family-dependent, non-harmonic bias has a complete state-path law, not
+-- merely finite-dimensional payoff identities under the tagged tree law.
+example (μ : Measure (Step Bool Unit)) [IsProbabilityMeasure μ]
+    (hfirst : ∀ᵐ ξ ∂μ, ξ false = some ()) :
+    let B := familyDependent
+    let Q := Kernel.const Unit μ
+    let hB := admissible μ hfirst
+    let s : B.domain := ⟨(), Set.mem_univ _⟩
+    letI := LocalBias.stateKernel_isMarkovKernel Q B hB
+    (LocalBias.treeKernel Q B hB (some (Sum.inr s))).map (statePath s) =
+      Kernel.traj (X := fun _ => B.domain)
+        (Kernel.historyKernel (LocalBias.stateKernel Q B hB.measurableSet_domain))
+        0 (fun _ => s) :=
+  LocalBias.treeKernel_statePath _ _ (admissible μ hfirst)
+    ⟨(), Set.mem_univ _⟩ ⟨(), Set.mem_univ _⟩
+
+example (μ : Measure (Step Bool Unit)) [IsProbabilityMeasure μ]
+    (hfirst : ∀ᵐ ξ ∂μ, ξ false = some ()) :
+    let B := familyDependent
+    let Q := Kernel.const Unit μ
+    let hB := admissible μ hfirst
+    let s : B.domain := ⟨(), Set.mem_univ _⟩
+    letI := LocalBias.stateKernel_isMarkovKernel Q B hB
+    IsMarkovChain (fun n (x : ℕ → B.domain) => x n) Filtration.piLE
+      ((LocalBias.treeKernel Q B hB (some (Sum.inr s))).map (statePath s))
+      (LocalBias.stateKernel Q B hB.measurableSet_domain) :=
+  LocalBias.statePath_isMarkovChain _ _ (admissible μ hfirst)
+    ⟨(), Set.mem_univ _⟩ ⟨(), Set.mem_univ _⟩
+
 end LocalSpineBiasExamples
 
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.familyChildKernel_mass
@@ -208,3 +262,13 @@ end LocalSpineBiasExamples
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_treeKernel_fixedAddress
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_treeKernel_spinePrefix
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_totalWeight
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.stateKernel
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.stateKernel_map
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.stateKernel_isMarkovKernel
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.reproductionKernel_distinguished_state
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_distinguished_state
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_statePath
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.statePath_isMarkovChain
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_pathKernel_unique_distinguished
+#print axioms ProbabilityTheory.BranchingProcess.Spine.eligibleStateKernel_eq_stateKernel

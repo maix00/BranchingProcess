@@ -10,12 +10,14 @@
     "doi": "10.1007/978-3-319-25372-5",
     "results": [
       "Chapter 4, Theorem 4.4(i), equation (4.9), pp. 34–35",
-      "Chapter 4, selected-child construction after equation (4.8), pp. 33–34"
+      "Chapter 4, selected-child construction after equation (4.8), pp. 33–34",
+      "Theorem 4.4(ii), equation (4.10), pp. 35, 38–39"
     ],
     "recovery_revision": "f2e7516ae1fb2560871a637a2dceb44977715082",
     "replacement_production_entries": [
       "Probability.BranchingProcess.Spine.LocalBias.Density.Conditional",
-      "Probability.BranchingProcess.Spine.Family.Marginals"
+      "Probability.BranchingProcess.Spine.Family.Marginals",
+      "Probability.BranchingProcess.Spine.LocalBias.StateChain.PathLaw"
     ]
   },
   "entries": [
@@ -28,6 +30,13 @@
       "module": "LiteratureProofTest.Shi2015.FamilySelection",
       "source_correspondence": "Preserved historical harmonic support proof through the selected-state Doob marginal, unit mass and map/comap support transfer. The source construction asserts selected-child positivity; literal correspondence of every historical Doob step is not claimed.",
       "source_review_status": "book_construction_semantics_checked_historical_argument"
+    },
+    {
+      "module": "LiteratureProofTest.Shi2015.StatePath",
+      "recovery_revision": "4cd1eb6dc95a20baaf89ba581d7ca54fe1063938",
+      "source_checkout_revision": "3c27c695f1ea7eab898688c162aaad7eb6f32727",
+      "source_correspondence": "Preserved harmonic full-path argument through the previous Doob-marginal offspring observation, unique distinguished-generation projection, and native trajectory-map law. Local support retained privately. Book finite-history formula is separately provided by production many-to-one; literal line-by-line correspondence of this historical full-path implementation is not claimed.",
+      "source_review_status": "book_and_BRW_path_law_checked_historical_argument_retained"
     }
   ]
 }

@@ -7,7 +7,7 @@ Authors: WANG Yiyang
 module
 
 import Probability.BranchingProcess.Spine.LocalBias.Weight
-import Probability.BranchingProcess.Spine.Tree.Observation.Path
+import Probability.BranchingProcess.Spine.LocalBias.Observation
 import all Probability.BranchingProcess.Spine.LocalBias.Lemmas.Generation
 
 /-!
@@ -104,29 +104,6 @@ private lemma lintegral_appendHistory {S ι : Type*} [MeasurableSpace S]
     (X := fun k => (Unit × (Fin k → ι)) → Option S) n).measurable _
     (g' := fun y => g (IicProdIoc (X := fun k => (Unit × (Fin k → ι)) → Option S) n (n + 1) (x, y)))
     (hg.comp ((measurable_IicProdIoc (X := fun k => (Unit × (Fin k → ι)) → Option S)).comp (measurable_const.prodMk measurable_id)))
-
-private lemma ae_pathKernel_unique_distinguished {S ι : Type*} [MeasurableSpace S]
-    [MeasurableSpace ι] [Countable ι] [MeasurableSingletonClass ι] (Q : Kernel S (Step ι S)) [IsMarkovKernel Q]
-    (B : LocalBias S ι) (hB : B.IsAdmissible Q)
-    (s : B.domain) :
-    letI := reproductionKernel_isMarkovKernel Q B hB
-    ∀ᵐ x ∂State.pathKernel (reproductionKernel Q B) (some (Sum.inr s)),
-      ∀ n, ∃! p : Unit × (Fin n → ι), (x n p).any Sum.isRight = true := by
-  let := reproductionKernel_isMarkovKernel Q B hB
-  have hG : MeasurableSet {x : Π n : ℕ,
-      (Unit × (Fin n → ι)) → Option (S ⊕ B.domain) |
-      ∀ n, ∃! p, (x n p).any Sum.isRight = true} := by
-    rw [Set.ofPred_forall]
-    exact MeasurableSet.iInter fun n =>
-      measurableSet_unique_distinguished.preimage (measurable_pi_apply n)
-  rw [← State.treeKernel_generations (reproductionKernel Q B) (some (Sum.inr s))]
-  apply (ae_map_iff
-    (show Measurable (fun t : List ι → Option (S ⊕ B.domain) =>
-      fun n (p : Unit × (Fin n → ι)) => t (List.ofFn p.2)) from by fun_prop).aemeasurable hG).mpr
-  filter_upwards [ae_treeKernel_unique_spine Q B hB s] with t ht
-  obtain ⟨f, ⟨hf, hcarrier⟩, _⟩ := ht
-  exact fun n => existsUnique_distinguished_generation t f hf hcarrier n
-
 
 private lemma ae_partialTraj_unique {S ι : Type*} [MeasurableSpace S]
     [MeasurableSpace ι] [Countable ι] [MeasurableSingletonClass ι]

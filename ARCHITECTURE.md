@@ -15,6 +15,7 @@ than the application that first needs it.
 | `Topology` | Path spaces, càdlàg geometry, and Skorokhod criteria | `CadlagPath`, oscillation and compactness criteria |
 | `Probability/Process/Path` | Generic discrete and continuous process-path operations that do not require a random-walk law | finite restart schedules, relative-window events, path restriction and first passage |
 | `Probability` | Laws, filtrations, independence, random processes, and almost-everywhere statements | IID sequences, random walks, Lévy and stable processes |
+| `Probability/BranchingProcess` | State-update offspring kernels, general state-tree laws, strong branching and local family-biased spines | `Offspring`, `State`, `Spine/LocalBias/StateChain` |
 | `Probability/BranchingRandomWalk` | Random branching models and their bridges to general process and measure interfaces | offspring fields, spines, selection and coupling |
 
 `Combinatorics/UlamHarris/Relation.lean` owns structural root-preserving
