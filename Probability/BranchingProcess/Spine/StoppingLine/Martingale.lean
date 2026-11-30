@@ -173,14 +173,14 @@ theorem ae_truncatedMass_eq
     apply tsum_le_tsum
     intro z
     dsimp only
-    split_ifs <;> simp
+    split_ifs <;> simp [addressWeight]
   have hb : unexitedMass h L n t ≠ ∞ := by
     apply (lt_of_le_of_lt ?_ (ht n).lt_top).ne
     unfold unexitedMass totalWeight
     apply tsum_le_tsum
     intro z
     dsimp only
-    split_ifs <;> simp
+    split_ifs <;> simp [addressWeight]
   rw [mass_truncate h L t (hL t) n,
     ENNReal.toReal_add (ENNReal.sum_ne_top.mpr (fun k _ => ha k)) hb,
     ENNReal.toReal_sum (fun k _ => ha k)]

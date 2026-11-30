@@ -73,13 +73,14 @@ and [`Tree/PathLaw`](Probability/BranchingProcess/Spine/Tree/PathLaw.lean).
 Ordinary descendant trees retain their original conditional product laws,
 including zero-weight branches:
 [`Tree/Normal`](Probability/BranchingProcess/Spine/Tree/Normal.lean).
-These are finite-generation Radon–Nikodym identities; an infinite-horizon
-density requires additional uniform integrability. The general density criterion
-and the full density-limit decomposition are in
-[`RadonNikodym/Basic`](Probability/Process/Martingale/RadonNikodym/Basic.lean) and
-[`RadonNikodym/Limit`](Probability/Process/Martingale/RadonNikodym/Limit.lean);
-identifying the particular complete tree measure with that limit remains a
-separate application of its closure theorem. The [checklist](FORMALIZATION_CHECKLIST.md#shis-general-spinal-decomposition)
+For arbitrary admissible local family bias, the erased complete tree law satisfies
+`P̂ = P.withDensity(W∞) + P̂.restrict {W∞=∞}`, where `W∞=lim Mₙ` in the extended
+nonnegative reals. Its density martingale is uniformly integrable exactly when
+`P̂ ≪ P`, equivalently `E_P[W∞]=1`; a zero limit under `P` characterizes singularity.
+See [`LocalBias/Density/Limit`](Probability/BranchingProcess/Spine/LocalBias/Density/Limit.lean).
+This specializes the general finite-measure decomposition in
+[`RadonNikodym/Limit`](Probability/Process/Martingale/RadonNikodym/Limit.lean),
+without assuming global absolute continuity. The [checklist](FORMALIZATION_CHECKLIST.md#shis-general-spinal-decomposition)
 records the remaining optional-line obligations.
 The additive BRW specialization now transports the complete field and spine
 path laws; its endpoint and first-entry formulas are corollaries of

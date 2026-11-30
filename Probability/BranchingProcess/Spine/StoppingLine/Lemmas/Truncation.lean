@@ -283,7 +283,7 @@ lemma lintegral_generation_cut_le_one
       apply tsum_le_tsum
       intro z
       dsimp only
-      split_ifs <;> simp
+      split_ifs <;> simp [addressWeight]
     _ = 1 := lintegral_totalWeight Q hh harmonic s n
 
 end ProbabilityTheory.BranchingProcess.Spine.StoppingLine

@@ -178,7 +178,19 @@
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_adaptedPayoff_eq",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_pathPayoff_eq",
         "ProbabilityTheory.BranchingProcess.Spine.lintegral_adaptedPayoff_eq",
-        "ProbabilityTheory.BranchingProcess.Spine.lintegral_pathPayoff_eq"
+        "ProbabilityTheory.BranchingProcess.Spine.lintegral_pathPayoff_eq",
+        "ProbabilityTheory.BranchingProcess.State.iSup_treeFiltration",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.totalWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_totalWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_finiteHistory",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_marginal_trim",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.rnDeriv_treeKernel_marginal_trim",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.martingale_totalWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_tendsto_totalWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_iff",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.withDensity_limsup_totalWeight_add_restrict",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.absolutelyContinuous_iff_lintegral_limsup_totalWeight_eq_one",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.mutuallySingular_iff_limsup_totalWeight_eq_zero"
       ]
     },
     "BranchingProcessTest/Branching/ManyToOneLawTransport.lean": {
@@ -1832,6 +1844,12 @@
       "category": "required",
       "declarations": [
         "True.intro"
+      ]
+    },
+    "BranchingProcessTest/MeasureTheory/WithDensity.lean": {
+      "category": "required",
+      "declarations": [
+        "MeasureTheory.Measure.trim_comap_eq_withDensity_of_map_eq"
       ]
     }
   }

@@ -1,3 +1,4 @@
+import Probability.BranchingProcess.Spine.LocalBias.Density.Limit
 import Probability.BranchingProcess.Spine.LocalBias.Path
 import Probability.BranchingProcess.Spine.LocalBias.Normalization
 import Probability.BranchingProcess.Spine.Tree.Density.PathPayoff
@@ -99,6 +100,27 @@ example : (LocalBias.normalizedWeight binary (fun _ => 1)).density () double fal
     ∂binary ()) = _
   rw [binary_mean, one_div]
 
+-- A sibling-dependent bias need not arise from any harmonic state function.
+-- Its whole-tree marginal still has the full terminal decomposition.
+example (μ : Measure (Step Bool Unit)) [IsProbabilityMeasure μ]
+    (hfirst : ∀ᵐ ξ ∂μ, ξ false = some ()) :
+    let Q := Kernel.const Unit μ
+    let P := BranchingProcess.State.treeKernel Q (some ())
+    let ν := (LocalBias.treeKernel Q familyDependent (admissible μ hfirst)
+      (some (Sum.inr ⟨(), Set.mem_univ _⟩))).map
+        (fun t u => (t u).map (Sum.elim id Subtype.val))
+    let W := fun t => Filter.limsup (fun n => LocalBias.totalWeight familyDependent n
+      (BranchingProcess.State.treeHistory n t)) Filter.atTop
+    P.withDensity W + ν.restrict {t | W t = ∞} = ν :=
+  LocalBias.withDensity_limsup_totalWeight_add_restrict _ familyDependent
+    (admissible μ hfirst) ⟨(), Set.mem_univ _⟩
+
+-- The state-tree observation result requires no countability of addresses.
+example {S ι : Type*} [MeasurableSpace S] :
+    (⨆ n, BranchingProcess.State.treeFiltration (S := S) (ι := ι) n) =
+      (inferInstance : MeasurableSpace (List ι → Option S)) :=
+  BranchingProcess.State.iSup_treeFiltration
+
 end LocalSpineBiasExamples
 
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.familyChildKernel_mass
@@ -110,3 +132,16 @@ end LocalSpineBiasExamples
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_pathPayoff_eq
 #print axioms ProbabilityTheory.BranchingProcess.Spine.lintegral_adaptedPayoff_eq
 #print axioms ProbabilityTheory.BranchingProcess.Spine.lintegral_pathPayoff_eq
+
+#print axioms ProbabilityTheory.BranchingProcess.State.iSup_treeFiltration
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.totalWeight
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_totalWeight
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_finiteHistory
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_marginal_trim
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.rnDeriv_treeKernel_marginal_trim
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.martingale_totalWeight
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_tendsto_totalWeight
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_iff
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.withDensity_limsup_totalWeight_add_restrict
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.absolutelyContinuous_iff_lintegral_limsup_totalWeight_eq_one
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.mutuallySingular_iff_limsup_totalWeight_eq_zero

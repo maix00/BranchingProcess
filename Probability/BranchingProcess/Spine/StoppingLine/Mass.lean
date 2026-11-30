@@ -166,6 +166,7 @@ omit [MeasurableSpace S] in
 @[simp] theorem truncatedMass_empty (h : S → ℝ≥0∞) (n : ℕ)
     (t : List ι → Option S) :
     truncatedMass h (fun _ => ∅) n t = (totalWeight h n (State.treeHistory n t)).toReal := by
-  simp [truncatedMass, generationMass, unexitedMass, totalWeight]
+  simp [truncatedMass, generationMass, unexitedMass, totalWeight,
+    LocalBias.totalWeight, addressWeight]
 
 end ProbabilityTheory.BranchingProcess.Spine.StoppingLine

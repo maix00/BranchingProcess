@@ -6,7 +6,7 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.BranchingProcess.Spine.LocalBias.Density
+public import Probability.BranchingProcess.Spine.LocalBias.Density.Basic
 public import Probability.BranchingProcess.State.Observation.History
 public import Probability.BranchingProcess.Spine.LocalBias.Ray
 public import Probability.BranchingProcess.Spine.Tree.Observation.Path

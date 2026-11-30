@@ -1,6 +1,7 @@
 import Probability.BranchingProcess.Spine.Tree.Density.Conditional
 import Probability.BranchingProcess.Spine.Tree.Density.Martingale
 import Probability.BranchingProcess.Spine.StoppingLine.ManyToOne
+import Probability.BranchingProcess.Spine.StoppingLine.Martingale
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching Finset
 open scoped ENNReal
@@ -89,7 +90,7 @@ example : ∀ᵐ t ∂BranchingProcess.Spine.treeKernel offspring (h := weight)
     ⟨false, by simp [weight]⟩ false
 
 -- The same general martingale permits ordinary zero-weight branches and return
--- to positive weight; it is derived from the empty stopped-line construction.
+-- to positive weight; it specializes the general local-bias density martingale.
 example : Martingale
     (fun n t => (BranchingProcess.Spine.totalWeight weight n
       (BranchingProcess.State.treeHistory n t)).toReal)

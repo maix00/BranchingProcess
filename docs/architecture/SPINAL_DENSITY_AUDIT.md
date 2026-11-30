@@ -110,7 +110,7 @@ restored either. No dependency revision is changed.
 - `LocalBias/Lemmas/`: the single tagged-generation assembly and fixed-address
   induction for arbitrary local family bias. The former harmonic-only
   `Tree/Density/Lemmas/` files are removed. Harmonic density entries now
-  specialize `LocalBias/Density`, with no second probability induction.
+  specialize `LocalBias/Density/Basic`, with no second probability induction.
 - `Tree/Lemmas/Generation.lean`: shared construction-specific tagged-generation
   support for the state-path and tree-density proofs; renamed from
   `Tree/Lemmas/PathLaw.lean` to reflect its actual scope, with no compatibility
@@ -233,3 +233,45 @@ one mixture proof and no competing density-process or tree-law interface.
 The two mixture-convergence steps and the limsup assembly stay private in
 `Limit.lean`; no `Lemmas` directory is needed for these same-file helpers.
 The production and test directories mirror the mathematical owners.
+
+
+## Complete tree application of the density limit (2026-11-30)
+
+The p. 14 density-limit theorem now applies to the **existing** state-tree
+law and the erased marginal of `LocalBias.treeKernel`. It does not construct
+another tree measure or assume global absolute continuity. The only branching
+hypotheses are those already needed by the admissible local bias: a Markov
+offspring-state kernel, measurable local factors, unit expected total bias,
+existing eligible selected-child support, and countable measurable child slots.
+No harmonic function, finite offspring mean, second moment or UI is added.
+The singular part is retained; expectation one and UI are equivalent criteria
+for its absence, rather than assumptions silently supplied to the decomposition.
+
+Reviewed the pinned Mathlib `2657306608` APIs `trim_comap_apply`,
+`map_trim_comap`, `setLIntegral_map`, `rnDeriv_withDensity`,
+`Martingale.congr` and `uniformIntegrable_congr_ae`. The observation-density
+transport needs no finiteness and belongs in `MeasureTheory/Measure/WithDensity`.
+The finite histories generate the complete tree product sigma algebra for
+arbitrary child indices, so that deterministic property belongs in
+`State/Observation/History`; countability is only retained where the branching
+law and address sums need it.
+
+The former `LocalBias/Density.lean` is now `Density/Basic.lean` for the unique
+fixed-address induction, `FiniteGeneration.lean` for forgetting the selected
+address, and `Limit.lean` for native RN identification and terminal laws.
+This groups the new density family rather than adding more flat peer files.
+There is no old-path alias. The old harmonic finite-history summation was
+**generalized with the same proof**, not replaced by another reference route;
+its public entry now specializes the general theorem. Harmonic `totalWeight`
+is likewise defined through the general address sum. Its martingale entry
+specializes the arbitrary-local-bias RN martingale. The former empty-line
+assembly was an internal corollary, not a displaced independent source proof;
+the full stopped-line martingale proof and `truncatedMass_empty` identity
+remain in their original production owners. Same-file transport helpers remain
+private; no new `Lemmas` grouping or competing process interface is introduced.
+
+Regression coverage includes a sibling-dependent bias which cannot be a
+parent/child-state weight ratio, arbitrary (not assumed countable) indices
+for history generation, observation-density transport without finite measures,
+and axiom checks for all new principal interfaces. These results do not prove
+the full Biggins or Kesten–Stigum moment criteria for particular branching laws.

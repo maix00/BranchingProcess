@@ -8,7 +8,7 @@ module
 
 public import Probability.BranchingProcess.Spine.Tree.Density.Weight
 public import Probability.BranchingProcess.Spine.Tree.Observation
-import Probability.BranchingProcess.Spine.LocalBias.Density
+import Probability.BranchingProcess.Spine.LocalBias.Density.FiniteGeneration
 
 /-!
 # Fixed-address densities on the canonical distinguished tree
@@ -33,7 +33,7 @@ In `ProbabilityTheory.BranchingProcess.Spine`:
 
 The proof is Zhan Shi, *Branching Random Walks* (2015), §4.5,
 Theorem 4.3, (4.12)–(4.13), DOI 10.1007/978-3-319-25372-5.
-The fixed-address induction is owned by `LocalBias.Density`; this module
+The fixed-address induction is owned by `LocalBias.Density.Basic`; this module
 specializes its local factor to `h(child)/h(parent)`.
 Both sides are observations of the existing canonical complete trees.
 -/
@@ -112,69 +112,8 @@ theorem treeKernel_finiteHistory {S ι : Type*} [MeasurableSpace S]
     ((State.treeKernel Q (some s.1)).map
       (fun t (k : Iic n) (p : Unit × (Fin k.1 → ι)) => t (List.ofFn p.2))).withDensity
         (totalWeight h n) := by
-  classical
-  let E := S ⊕ {s // h s ≠ 0 ∧ h s ≠ ∞}
-  have he : Measurable (fun t : List ι → Option E =>
-      fun k : Iic n => fun p : Unit × (Fin k.1 → ι) =>
-        (t (List.ofFn p.2)).map (Sum.elim id Subtype.val)) := by
-    have hm : Measurable (fun o : Option E => o.map (Sum.elim id Subtype.val)) :=
-      measurable_option_map (measurable_id.sumElim measurable_subtype_coe)
-    fun_prop
-  have ht : Measurable (fun t : List ι → Option S =>
-      fun k : Iic n => fun p : Unit × (Fin k.1 → ι) => t (List.ofFn p.2)) := by fun_prop
-  have htag : Measurable (fun o : Option E => o.any Sum.isRight) :=
-    measurable_option_elim false (measurable_const.sumElim measurable_const)
-  apply Measure.ext_of_lintegral
-  intro g hg
-  have hWg : Measurable (fun x : Π k : Iic n,
-      (Unit × (Fin k.1 → ι)) → Option S => totalWeight h n x * g x) :=
-    (measurable_totalWeight hh n).mul hg
-  rw [lintegral_map hg he, lintegral_withDensity_eq_lintegral_mul _
-    (measurable_totalWeight hh n) hg]
-  simp only [Pi.mul_apply]
-  rw [lintegral_map hWg ht]
-  have hG (z : Fin n → ι) : Measurable (fun t : List ι → Option E =>
-      if (t (List.ofFn z)).any Sum.isRight = true then
-        g (fun k p => (t (List.ofFn p.2)).map (Sum.elim id Subtype.val)) else 0) :=
-    (hg.comp he).ite ((MeasurableSet.singleton true).preimage
-      (htag.comp (measurable_pi_apply _))) measurable_const
-  calc
-    _ = ∫⁻ t, ∑' z : Fin n → ι,
-        (if (t (List.ofFn z)).any Sum.isRight = true then
-          g (fun k p => (t (List.ofFn p.2)).map (Sum.elim id Subtype.val)) else 0)
-        ∂treeKernel Q hh harmonic (some (Sum.inr s)) := by
-      apply lintegral_congr_ae
-      filter_upwards [ae_treeKernel_unique_spine Q hh harmonic s] with t hgood
-      obtain ⟨f, ⟨hf, hc⟩, _⟩ := hgood
-      obtain ⟨p, hp, hu⟩ := existsUnique_distinguished_generation t f hf hc n
-      symm
-      rw [tsum_eq_single p.2]
-      · simp only [ite_eq_left hp]
-      · intro z hzp
-        have hz : (t (List.ofFn z)).any Sum.isRight ≠ true := by
-          intro hz
-          exact hzp (congrArg Prod.snd (hu ((), z) hz))
-        exact ite_eq_right hz
-    _ = ∑' z : Fin n → ι, ∫⁻ t,
-        (if (t (List.ofFn z)).any Sum.isRight = true then
-          g (fun k p => (t (List.ofFn p.2)).map (Sum.elim id Subtype.val)) else 0)
-        ∂treeKernel Q hh harmonic (some (Sum.inr s)) :=
-      lintegral_tsum (fun z => (hG z).aemeasurable)
-    _ = ∑' z : Fin n → ι, ∫⁻ t,
-        addressWeight h n z (fun k p => t (List.ofFn p.2)) *
-          g (fun k p => t (List.ofFn p.2)) ∂State.treeKernel Q (some s.1) := by
-      apply tsum_congr
-      intro z
-      exact lintegral_treeKernel_fixedAddress Q hh harmonic s n z hg
-    _ = _ := by
-      have hprod (z : Fin n → ι) : Measurable (fun t : List ι → Option S =>
-          addressWeight h n z (fun k p => t (List.ofFn p.2)) *
-            g (fun k p => t (List.ofFn p.2))) :=
-        ((measurable_addressWeight hh n z).comp ht).mul (hg.comp ht)
-      rw [← lintegral_tsum (fun z => (hprod z).aemeasurable)]
-      apply lintegral_congr
-      intro t
-      exact ENNReal.tsum_mul_right
+  exact LocalBias.treeKernel_finiteHistory Q (LocalBias.ofWeight h)
+    (LocalBias.ofWeight_isAdmissible Q hh harmonic) s n
 
 /-- The joint finite-history law on a fixed terminal-spine event (Shi (4.12)). -/
 theorem treeKernel_fixedAddress_measure {S ι : Type*} [MeasurableSpace S]
