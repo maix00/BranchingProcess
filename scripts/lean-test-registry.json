@@ -76,6 +76,22 @@
         "IsPositiveDefinite.exp_ofReal_mul"
       ]
     },
+    "BranchingProcessTest/Branching/ExponentialTilt.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.cgf_tilted",
+        "ProbabilityTheory.RandomMeasure.tiltedLaw_eq_weightedImage_bind",
+        "ProbabilityTheory.RandomMeasure.lintegral_tiltedLaw_exp_mul",
+        "ProbabilityTheory.RandomMeasure.withDensity_tiltedLaw",
+        "ProbabilityTheory.RandomMeasure.tilted_tiltedLaw_zero",
+        "ProbabilityTheory.RandomMeasure.lintegral_tiltedLaw_cancel",
+        "ProbabilityTheory.BranchingRandomWalk.Spine.tiltedFamilyChildLaw_isProbability",
+        "ProbabilityTheory.BranchingRandomWalk.Spine.tiltedPotentialLaw_isProbability",
+        "ProbabilityTheory.BranchingRandomWalk.Spine.tiltedMarkedPotentialLaw_isProbability",
+        "ProbabilityTheory.BranchingRandomWalk.Spine.pointMeasure_hasNormalization",
+        "ProbabilityTheory.BranchingRandomWalk.Spine.pointMeasure_tiltedLaw_isProbability"
+      ]
+    },
     "BranchingProcessTest/Branching/FamilyCutoffMoments.lean": {
       "category": "required",
       "declarations": [

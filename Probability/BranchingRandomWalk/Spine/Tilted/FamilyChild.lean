@@ -31,8 +31,8 @@ In `ProbabilityTheory.BranchingRandomWalk.Spine`:
 * `tiltedFamilyChildLaw_fst` identifies the family marginal with
   `μ.withDensity (totalPotentialWeight φ θ)`.
 * `tiltedFamilyChildLaw_apply_univ` gives `μ̂(univ) = ∫ W dμ`.
-* `tiltedFamilyChildLaw_isProbability` uses boundary normalization to give
-  `μ̂(univ) = 1` at exponent `-1`.
+* `tiltedFamilyChildLaw_isProbability` gives unit mass at any exponent `θ`
+  under the exact condition `∫ W_(φ,θ) dμ = 1`, without moment assumptions.
 
 This is the one-generation joint spinal law used by B. Mallein,
 *N-branching random walk with α-stable spine* (2015), §2.1 and Theorem 1.1,
@@ -101,7 +101,7 @@ theorem lintegral_tiltedFamilyChildLaw_cancel {ι X : Type*}
   · simp [realizedPotentialWeight, hi]
 
 /-- A selected slot is present almost everywhere under the biased law,
-including before boundary normalization. -/
+without any normalization assumption. -/
 theorem ae_tiltedFamilyChildLaw_survive {ι X : Type*}
     [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι] [MeasurableSpace X]
     (φ : Potential X) (θ : ℝ) (μ : Measure (Step ι X)) :
@@ -148,9 +148,10 @@ theorem tiltedFamilyChildLaw_apply_univ {ι X : Type*}
 
 theorem tiltedFamilyChildLaw_isProbability {ι X : Type*}
     [Countable ι] [MeasurableSpace ι] [MeasurableSpace X]
-    (φ : Potential X) (μ : Measure (Step ι X)) (h : HasBoundaryNormalization φ μ) :
-    IsProbabilityMeasure (tiltedFamilyChildLaw φ (-1) μ) :=
-  ⟨(tiltedFamilyChildLaw_apply_univ φ (-1) μ).trans h⟩
+    (φ : Potential X) {θ : ℝ} (μ : Measure (Step ι X))
+    (h : (∫⁻ ξ, totalPotentialWeight φ θ ξ ∂μ) = 1) :
+    IsProbabilityMeasure (tiltedFamilyChildLaw φ θ μ) :=
+  ⟨(tiltedFamilyChildLaw_apply_univ φ θ μ).trans h⟩
 
 /-- Under the family/child exponential bias, the expected weight of the other
 children is the original off-diagonal pair weight. This identity holds at any
