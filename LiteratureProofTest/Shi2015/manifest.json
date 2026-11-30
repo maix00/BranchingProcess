@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "reference": {
+    "key": "Shi2015",
+    "author": "Zhan Shi",
+    "title": "Branching Random Walks",
+    "series": "Lecture Notes in Mathematics 2151",
+    "publisher": "Springer",
+    "year": 2015,
+    "doi": "10.1007/978-3-319-25372-5",
+    "results": [
+      "Chapter 4, Theorem 4.4(i), equation (4.9), pp. 34–35",
+      "Chapter 4, selected-child construction after equation (4.8), pp. 33–34"
+    ],
+    "recovery_revision": "f2e7516ae1fb2560871a637a2dceb44977715082",
+    "replacement_production_entries": [
+      "Probability.BranchingProcess.Spine.LocalBias.Density.Conditional",
+      "Probability.BranchingProcess.Spine.Family.Marginals"
+    ]
+  },
+  "entries": [
+    {
+      "module": "LiteratureProofTest.Shi2015.ConditionalSpine",
+      "source_correspondence": "Harmonic finite-history and fixed-address RN densities, density cancellation, conditional expectation, positive finite total weight, and conversion to the realized prefix. Deterministic erasure notation updated; conditional argument preserved, not delegated to its general replacement.",
+      "source_review_status": "book_pages_34_35_and_equation_4_9_checked"
+    },
+    {
+      "module": "LiteratureProofTest.Shi2015.FamilySelection",
+      "source_correspondence": "Preserved historical harmonic support proof through the selected-state Doob marginal, unit mass and map/comap support transfer. The source construction asserts selected-child positivity; literal correspondence of every historical Doob step is not claimed.",
+      "source_review_status": "book_construction_semantics_checked_historical_argument"
+    }
+  ]
+}

@@ -76,7 +76,7 @@ private lemma lintegral_linePayoff
         g u (State.treeHistory u.length t) else 0 ∂State.treeKernel Q (some s.1)) =
     ∫⁻ t, ∑' u : List ι,
       if ((), u) ∈ L (fun v => (t v).map (Sum.elim id Subtype.val)) ∧
-        (t u).any Sum.isRight = true then g u (untypedHistory u.length t) else 0
+        (t u).any Sum.isRight = true then g u (untypedHistory Subtype.val u.length t) else 0
       ∂treeKernel Q hh harmonic (some (Sum.inr s)) := by
   let F (u : List ι) (t : List ι → Option S) :=
     if ((), u) ∈ L t then g u (State.treeHistory u.length t) else 0

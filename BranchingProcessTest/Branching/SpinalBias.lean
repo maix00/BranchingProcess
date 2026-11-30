@@ -53,11 +53,28 @@ example : IsProbabilityMeasure
   BranchingProcess.Spine.biasedFamilyChild_isProbabilityMeasure offspring (by fun_prop)
     false (by simp [weight]) (by simp [weight]) harmonic_false
 
+-- This family has two unit-weight children and unit parent weight: its
+-- biased joint measure has mass two, so no harmonic normalization is available.
+-- The conditional-child formula still holds under only a.s. finite total weight.
+example {g : Step Bool Bool × Bool → ℝ≥0∞} (hg : Measurable g) :
+    (∫⁻ p, g p ∂BranchingProcess.Spine.biasedFamilyChild offspring (fun _ => 1) false) =
+      ∫⁻ ξ, ∑' i, ((ξ i).elim 0 (fun _ => 1) /
+        ∑' j, (ξ j).elim 0 (fun _ => 1)) * g (ξ, i)
+        ∂BranchingProcess.Spine.biasedFamily offspring (fun _ => 1) false := by
+  apply BranchingProcess.Spine.lintegral_biasedFamilyChild_eq_conditional
+    offspring measurable_const false _ hg
+  apply Filter.Eventually.of_forall
+  intro ξ
+  cases h0 : ξ false <;> cases h1 : ξ true <;> simp [tsum_fintype, h0, h1]
+
 -- Chosen child exists and has finite positive weight, not merely a formal slot.
 example : ∀ᵐ p ∂BranchingProcess.Spine.biasedFamilyChild offspring weight false,
     ∃ t, p.1 p.2 = some t ∧ weight t ≠ 0 ∧ weight t ≠ ∞ :=
   BranchingProcess.Spine.ae_biasedFamilyChild_eligible offspring (by fun_prop)
-    false (by simp [weight]) (by simp [weight]) harmonic_false
+    false ((ae_lt_top (Measurable.tsum (fun i =>
+      (measurable_option_elim 0 (by fun_prop : Measurable weight)).comp
+        (measurable_pi_apply i))) (harmonic_false.trans_ne (by simp [weight]))).mono
+          (fun _ ht => ht.ne))
 
 -- The same zero-weight example realizes a complete Markov state chain via the generic API.
 example : IsMarkovKernel (BranchingProcess.Spine.eligibleStateKernel offspring

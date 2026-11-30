@@ -1,4 +1,5 @@
 import Probability.BranchingProcess.Spine.LocalBias.Density.Limit
+import Probability.BranchingProcess.Spine.LocalBias.Density.Conditional
 import Probability.BranchingProcess.Spine.LocalBias.Path
 import Probability.BranchingProcess.Spine.LocalBias.Normalization
 import Probability.BranchingProcess.Spine.Tree.Density.PathPayoff
@@ -121,6 +122,58 @@ example {S ι : Type*} [MeasurableSpace S] :
       (inferInstance : MeasurableSpace (List ι → Option S)) :=
   BranchingProcess.State.iSup_treeFiltration
 
+-- The conditional location formula permits a genuinely family-dependent bias,
+-- conditioning on the entire finite tree rather than only the ancestral path.
+example (μ : Measure (Step Bool Unit)) [IsProbabilityMeasure μ]
+    (hfirst : ∀ᵐ ξ ∂μ, ξ false = some ()) (n : ℕ) (z : Fin n → Bool) :
+    let Q := Kernel.const Unit μ
+    let P := LocalBias.treeKernel Q familyDependent (admissible μ hfirst)
+      (some (Sum.inr ⟨(), Set.mem_univ _⟩))
+    P⁻[(fun t => if spinePrefix false t n = z then 1 else 0) |
+      MeasurableSpace.comap (untypedHistory Subtype.val n) inferInstance] =ᵐ[P]
+      fun t => LocalBias.addressWeight familyDependent n z (untypedHistory Subtype.val n t) /
+        LocalBias.totalWeight familyDependent n (untypedHistory Subtype.val n t) := by
+  classical
+  have hi := LocalBias.condLExp_treeKernel_spinePrefix _ familyDependent
+    (admissible μ hfirst) ⟨(), Set.mem_univ _⟩ false n z
+  dsimp only at hi ⊢
+  refine (condLExp_congr_ae (mΩ := MeasurableSpace.comap
+    (untypedHistory Subtype.val n) inferInstance) ?_).trans hi
+  exact Filter.Eventually.of_forall fun t => by
+    dsimp only
+    split_ifs <;> rfl
+
+-- Role erasure can map an unrelated distinguished state space to ordinary
+-- states; it is not restricted to the subtype of positive harmonic weights.
+example {S T ι : Type*} [MeasurableSpace S] [MeasurableSpace T]
+    {erase : T → S} (he : Measurable erase) (n : ℕ) :
+    Measurable (untypedHistory (ι := ι) erase n) :=
+  measurable_untypedHistory he n
+
+-- Support does not require normalization: this local factor gives two units
+-- of joint mass for binary reproduction, so it is not an admissible spine law.
+def unnormalized : LocalBias Unit Bool where
+  domain := Set.univ
+  density := fun _ ξ i => (ξ i).elim 0 (fun _ => 1)
+
+example : ¬unnormalized.IsAdmissible binary := by
+  intro h
+  have hn := h.normalized () (Set.mem_univ _)
+  change (∫⁻ ξ, ∑' i, (ξ i).elim 0 (fun _ : Unit => (1 : ℝ≥0∞)) ∂binary ()) = 1 at hn
+  rw [binary_mean] at hn
+  norm_num at hn
+
+example : ∀ᵐ p ∂LocalBias.familyChildKernel binary unnormalized (),
+    ∃ t, p.1 p.2 = some t ∧ t ∈ unnormalized.domain := by
+  apply LocalBias.ae_familyChildKernel_eligible binary unnormalized MeasurableSet.univ
+    (fun i => (measurable_option_elim 0 measurable_const).comp
+      ((measurable_pi_apply i).comp measurable_snd)) ()
+  apply Filter.Eventually.of_forall
+  intro ξ i hi
+  cases he : ξ i with
+  | none => simp [unnormalized, he] at hi
+  | some t => exact ⟨t, rfl, Set.mem_univ _⟩
+
 end LocalSpineBiasExamples
 
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.familyChildKernel_mass
@@ -145,3 +198,13 @@ end LocalSpineBiasExamples
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.withDensity_limsup_totalWeight_add_restrict
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.absolutelyContinuous_iff_lintegral_limsup_totalWeight_eq_one
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.mutuallySingular_iff_limsup_totalWeight_eq_zero
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.untypedHistory
+#print axioms ProbabilityTheory.BranchingProcess.Spine.measurable_untypedHistory
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_spineRay
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_spinePrefix
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_fixedAddress_measure
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_totalWeight
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_treeKernel_fixedAddress
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_treeKernel_spinePrefix
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_totalWeight

@@ -103,8 +103,9 @@ restored either. No dependency revision is changed.
   their measurability, and the endpoint/root telescoping identity.
 - `Tree/Density/FiniteGeneration.lean`: principal arbitrary-depth and
   complete-tree marginal results, including normalization.
-- `Tree/Density/Conditional.lean`: principal conditional spine-location
-  identities, for both tagged events and their actual address observation.
+- `LocalBias/Density/Conditional.lean`: principal conditional spine-location
+  identities for arbitrary admissible family bias. `Tree/Density/Conditional.lean`
+  specializes them to harmonic state weights.
 - `Tree/Observation/Path.lean`: reusable state, address, and ray observations;
   these complete constructions remain outside `Lemmas/`.
 - `LocalBias/Lemmas/`: the single tagged-generation assembly and fixed-address
@@ -275,3 +276,85 @@ parent/child-state weight ratio, arbitrary (not assumed countable) indices
 for history generation, observation-density transport without finite measures,
 and axiom checks for all new principal interfaces. These results do not prove
 the full Biggins or Kesten–Stigum moment criteria for particular branching laws.
+
+
+## Conditional address under arbitrary local bias (2026-11-30)
+
+Reviewed the supplied Springer book, Zhan Shi, *Branching Random Walks*,
+Lecture Notes in Mathematics 2151 (2015), Theorem 4.4(i), (4.9), printed
+pp. 34–35 (PDF pp. 44–45), DOI 10.1007/978-3-319-25372-5. The theorem
+conditions on the whole untyped finite tree, not just the spine state path.
+Its numerator includes ancestral eligibility. The PDF was rendered to check
+the equation and the following assertion that its denominator is positive.
+The joint finite-tree/address density is the same input used in the supplied
+Fudan *Branching random walk* notes (Fall 2023), in the size-biased BRW
+construction preceding (5), pp. 19–21. No claim that a full Biggins moment
+criterion follows from this conditional formula is made.
+
+The local-bias version uses the same proof: identify the joint fixed-address
+submeasure and the erased finite-history law; use finite total mass to cancel
+`M_n`; then apply native RN/conditional-expectation identities. The product
+`R_z` replaces the harmonic factor without imposing any harmonic function,
+finite offspring mean, second moment, standard Borel state space, or global
+absolute continuity. Admissibility is the existing condition constructing the
+biased tree, not an additional regularity condition for a new conditional law.
+The fixed-address submeasure identity and normalization were lifted with
+unchanged arguments into `LocalBias/Density/FiniteGeneration`; their harmonic
+entries now specialize that owner.
+
+Pinned Mathlib `2657306608` and its official conditional-expectation RN
+interface were checked: `rnDeriv_map`, `rnDeriv_restrict_self`,
+`rnDeriv_withDensity`, `withDensity_mul`, `condLExp_congr_ae`, and
+`ae_of_ae_map`. Its general `rnDeriv_withDensity_right` requires nonvanishing
+density under the base law; that is not supplied here (ordinary trees may
+have zero ancestral mass). The existing source cancellation correctly handles
+that zero case using `R_z ≤ M_n`; it is retained instead of adding a stronger
+hypothesis just to apply the right-density lemma.
+
+`Tree/Observation/History` now owns `untypedHistory erase n`, defined from
+native `State.treeHistory`. It accepts arbitrary ordinary and distinguished
+state spaces and a measurable erasure map, not a subtype tied to a harmonic
+function. Existing callers explicitly use `Subtype.val`. No old signature,
+path alias or parallel observation is retained. `LocalBias/Observation` owns
+the almost-sure ray/prefix identifications; their harmonic wrappers call it.
+There are eight direct public modules in `LocalBias`, with the coherent
+multi-file density family grouped below `Density/`. These are reusable
+observations and conditional formulas, so none belongs in `Lemmas/`.
+Same-file proof support remains private or inside proof bodies.
+
+The recovered harmonic conditional proof at source revision
+`f2e7516ae1fb2560871a637a2dceb44977715082` is preserved as an advisory
+`LiteratureProofTest/Shi2015/ConditionalSpine` entry. It retains the original
+finite-density cancellation and positivity proofs rather than calling the
+new conditional theorem. Its manifest records source correspondence and
+its axiom reports are registered centrally. Required regressions use a
+sibling-dependent bias, which cannot be represented by a parent/child-state
+weight ratio, and an arbitrary erasure between different state spaces.
+
+
+The one-family interfaces `lintegral_biasedFamilyChild_eq_conditional`,
+`ae_biasedFamily_totalWeight`, and `ae_biasedFamilyChild_eligible` expose
+their actual hypothesis: finite total
+child weight almost everywhere under `Q(s)`. The former harmonic identity and
+finite-parent assumption were used solely to infer that a.s. finiteness.
+Finite expectation is not required; neither biased measure has to be normalized.
+The same zero-total case and density cancellation remain in the proof. A
+mass-two non-harmonic family regression checks the distinction. The old source
+assumptions still imply the displayed a.s. hypothesis by native `ae_lt_top`;
+no changed proof strategy or source error is asserted.
+
+The generic `LocalBias.ae_familyChildKernel_eligible` now takes only the
+measurable domain/densities and zero density outside eligible existing children
+at the current state. It requires neither `IsAdmissible`, unit total mass nor
+membership of the parent in the eligible domain. Its original proof already
+used only these data. The unique-ray and induction callers now supply those
+fields explicitly. The harmonic chosen-child support entry derives from this
+general theorem under a.s. finite total weight, removing its separate normalized
+Doob-marginal proof. Four state/tree clients derive the needed a.s. finiteness
+from their existing harmonic hypotheses using native `ae_lt_top`.
+The recovered harmonic Doob-marginal route is retained independently in
+`LiteratureProofTest/Shi2015/FamilySelection`, with its exact old assumptions
+and a manifest distinguishing semantic source correspondence from a claim that
+every historical implementation step appears verbatim in the book. A separate
+unnormalized local-bias support regression guards the absence of unit-mass and
+parent-eligibility assumptions.

@@ -69,12 +69,12 @@ example (n : ℕ) (z : Fin n → Bool) :
     let P := BranchingProcess.Spine.treeKernel offspring (h := weight)
       (by fun_prop) harmonic (some (Sum.inr ⟨false, by simp [weight]⟩))
     P⁻[(fun t => if (t (List.ofFn z)).any Sum.isRight = true then 1 else 0) |
-      MeasurableSpace.comap (BranchingProcess.Spine.untypedHistory (h := weight) n)
+      MeasurableSpace.comap (BranchingProcess.Spine.untypedHistory Subtype.val n)
         inferInstance] =ᵐ[P]
       fun t => BranchingProcess.Spine.addressWeight weight n z
-        (BranchingProcess.Spine.untypedHistory n t) /
+        (BranchingProcess.Spine.untypedHistory Subtype.val n t) /
         BranchingProcess.Spine.totalWeight weight n
-          (BranchingProcess.Spine.untypedHistory n t) :=
+          (BranchingProcess.Spine.untypedHistory Subtype.val n t) :=
   BranchingProcess.Spine.condLExp_treeKernel_fixedAddress offspring (by fun_prop) harmonic
     ⟨false, by simp [weight]⟩ n z
 

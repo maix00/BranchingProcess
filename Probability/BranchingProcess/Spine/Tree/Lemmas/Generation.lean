@@ -94,8 +94,10 @@ lemma generationKernel_distinguished_state (Q : Kernel S (Step ι S)) [IsMarkovK
     rw [reproductionKernel_distinguished Q hh]
     apply (ae_map_iff (Step.distinguishChild_measurable hP).aemeasurable
       measurableSet_unique_distinguished).mpr
-    filter_upwards [ae_biasedFamilyChild_eligible Q hh s.1 s.2.1 s.2.2
-      (harmonic s.1 s.2.1 s.2.2)] with z hz
+    filter_upwards [ae_biasedFamilyChild_eligible Q hh s.1
+        ((ae_lt_top (Measurable.tsum (fun i =>
+          (measurable_option_elim 0 hh).comp (measurable_pi_apply i)))
+          ((harmonic s.1 s.2.1 s.2.2).trans_ne s.2.2)).mono (fun _ ht => ht.ne))] with z hz
     obtain ⟨v, hv, hzero, htop⟩ := hz
     have hu := Step.distinguishChild_unique (fun s => h s ≠ 0 ∧ h s ≠ ∞)
       z.1 z.2 hv ⟨hzero, htop⟩

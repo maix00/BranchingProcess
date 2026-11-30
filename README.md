@@ -54,6 +54,7 @@ obligations are recorded in the [formalization checklist](FORMALIZATION_CHECKLIS
 | State-dependent branching process | A native offspring kernel `Q(s)` and measurable update `F(s,e)` induce the offspring-state kernel. The process admits arbitrary joint initial states; generation and stopping-generation conditional product laws follow from optional-line strong branching | [`Offspring/Kernel`](Probability/BranchingProcess/Offspring/Kernel.lean), [`State/StrongBranching`](Probability/BranchingProcess/State/StrongBranching.lean), [`State/Descendants/Observed`](Probability/BranchingProcess/State/Descendants/Observed.lean) |
 | Local offspring bias and spine | A measurable density `r(s,ξ,i)` with unit expected sum and eligible selected-child support constructs the entire distinguished tree. Harmonic and state-dependent mean-normalized child weights are specializations | [`LocalBias/Tree`](Probability/BranchingProcess/Spine/LocalBias/Tree.lean), [`LocalBias/Normalization`](Probability/BranchingProcess/Spine/LocalBias/Normalization.lean) |
 | General many-to-one | `E[∑_u R_u F_u(T)] = E_bias[∑_(u in spine) F_u(T)]` for every nonnegative generation-measurable payoff, with no harmonic function, bounded depth or finite offspring mean. `R_u` is the product of local factors | [`LocalBias/ManyToOne`](Probability/BranchingProcess/Spine/LocalBias/ManyToOne.lean), [`LocalBias/Path`](Probability/BranchingProcess/Spine/LocalBias/Path.lean) |
+| Conditional spine address | Given the entire erased tree through depth `n`, the spine address has probabilities `R_z/∑_u R_u`, with positive finite denominator almost surely, for arbitrary admissible family-dependent local bias | [`LocalBias/Density/Conditional`](Probability/BranchingProcess/Spine/LocalBias/Density/Conditional.lean) |
 | Measurable state factors | If `K(s).map (Step.map f) = L(f(s))`, mapping every state by `f` preserves the complete path and tree laws, including arbitrary joint initial states; `f` may be noninjective | [`State/Map`](Probability/BranchingProcess/State/Map.lean) |
 | Branching random walk and tilted path | Endpoint, ancestral-path and first-entry formulas derive from the general state-tree many-to-one theorem via complete pre-sampled-field law transport | [`EndpointManyToOne`](Probability/BranchingRandomWalk/Spine/ManyToOne/EndpointManyToOne.lean), [`Path/ManyToOne/Identity`](Probability/BranchingRandomWalk/Spine/Path/ManyToOne/Identity.lean) |
 | Selection and capacity `N` | Threshold-count domination gives an injective order-preserving matching. Adapted selection and first-`N` populations admit pathwise and probabilistic coupling | [`ThresholdCount`](Combinatorics/Matching/ThresholdCount.lean), [`SelectedPopulation`](Combinatorics/Selection/NSelection/Matching/SelectedPopulation.lean), [`Causal/Restarted/Coupling`](Probability/BranchingRandomWalk/Selection/NSelection/Law/Causal/Restarted/Coupling.lean) |
@@ -64,8 +65,8 @@ For a mean-harmonic state kernel, the canonical distinguished tree has one
 measurably observed realized spine. Its complete untyped tree law is uniquely
 identified by the finite-generation densities
 `P_spine(Hₙ∈dx,wₙ=z) = W_z(x) P(Hₙ∈dx)`.
-Given the whole untyped finite tree, the spine address has probabilities
-`W_z/∑_u W_u`; its state path has the canonical Doob-chain law.
+The conditional address formula above specializes to `W_z/∑_u W_u`;
+the harmonic spine state path has the canonical Doob-chain law.
 See [`Density/FiniteGeneration`](Probability/BranchingProcess/Spine/Tree/Density/FiniteGeneration.lean),
 [`Density/Conditional`](Probability/BranchingProcess/Spine/Tree/Density/Conditional.lean),
 [`Tree/Observation`](Probability/BranchingProcess/Spine/Tree/Observation.lean),

@@ -79,7 +79,7 @@ theorem lintegral_generationPayoff_eq {S ι : Type*} [MeasurableSpace S]
       addressWeight h n z (fun _k p => t (List.ofFn p.2)) *
         g z (fun _k p => t (List.ofFn p.2)) ∂State.treeKernel Q (some s.1)) =
     ∫⁻ t, ∑' z : Fin n → ι, if (t (List.ofFn z)).any Sum.isRight = true then
-      g z (untypedHistory n t) else 0 ∂treeKernel Q hh harmonic (some (Sum.inr s)) := by
+      g z (untypedHistory Subtype.val n t) else 0 ∂treeKernel Q hh harmonic (some (Sum.inr s)) := by
   classical
   have ht : Measurable (fun t : List ι → Option S =>
       fun _k : Iic n => fun p : Unit × (Fin _k.1 → ι) => t (List.ofFn p.2)) := by fun_prop
@@ -91,8 +91,8 @@ theorem lintegral_generationPayoff_eq {S ι : Type*} [MeasurableSpace S]
     ((measurable_addressWeight hh n z).comp ht).mul ((hg z).comp ht)
   have hright (z : Fin n → ι) : Measurable (fun t :
       List ι → Option (S ⊕ {s // h s ≠ 0 ∧ h s ≠ ∞}) =>
-      if (t (List.ofFn z)).any Sum.isRight = true then g z (untypedHistory n t) else 0) :=
-    ((hg z).comp (measurable_untypedHistory n)).ite
+      if (t (List.ofFn z)).any Sum.isRight = true then g z (untypedHistory Subtype.val n t) else 0) :=
+    ((hg z).comp (measurable_untypedHistory measurable_subtype_coe n)).ite
       ((measurableSet_singleton true).preimage (hb.comp (measurable_pi_apply _))) measurable_const
   rw [lintegral_tsum (fun z => (hleft z).aemeasurable),
     lintegral_tsum (fun z => (hright z).aemeasurable)]
@@ -130,30 +130,8 @@ theorem treeKernel_fixedAddress_measure {S ι : Type*} [MeasurableSpace S]
     ((State.treeKernel Q (some s.1)).map
       (fun t (k : Iic n) (p : Unit × (Fin k.1 → ι)) => t (List.ofFn p.2))).withDensity
         (addressWeight h n z) := by
-  let E := S ⊕ {s // h s ≠ 0 ∧ h s ≠ ∞}
-  have he : Measurable (fun t : List ι → Option E =>
-      fun k : Iic n => fun p : Unit × (Fin k.1 → ι) =>
-        (t (List.ofFn p.2)).map (Sum.elim id Subtype.val)) := by
-    have hm : Measurable (fun o : Option E => o.map (Sum.elim id Subtype.val)) :=
-      measurable_option_map (measurable_id.sumElim measurable_subtype_coe)
-    fun_prop
-  have ht : Measurable (fun t : List ι → Option S =>
-      fun k : Iic n => fun p : Unit × (Fin k.1 → ι) => t (List.ofFn p.2)) := by fun_prop
-  have htag : Measurable (fun o : Option E => o.any Sum.isRight) :=
-    measurable_option_elim false (measurable_const.sumElim measurable_const)
-  have hA : MeasurableSet {t : List ι → Option E |
-      (t (List.ofFn z)).any Sum.isRight = true} :=
-    (MeasurableSet.singleton true).preimage (htag.comp (measurable_pi_apply _))
-  apply Measure.ext_of_lintegral
-  intro g hg
-  have hWg : Measurable (fun x : Π k : Iic n,
-      (Unit × (Fin k.1 → ι)) → Option S => addressWeight h n z x * g x) :=
-    (measurable_addressWeight hh n z).mul hg
-  rw [lintegral_map hg he, ← lintegral_indicator hA,
-    lintegral_withDensity_eq_lintegral_mul _ (measurable_addressWeight hh n z) hg]
-  simp only [Pi.mul_apply, Set.indicator_apply, Set.mem_ofPred_eq]
-  rw [lintegral_map hWg ht]
-  exact lintegral_treeKernel_fixedAddress Q hh harmonic s n z hg
+  exact LocalBias.treeKernel_fixedAddress_measure Q (LocalBias.ofWeight h)
+    (LocalBias.ofWeight_isAdmissible Q hh harmonic) s n z
 
 /-- The finite-generation tree density has expectation one (normalization in Shi Lemma 4.1). -/
 theorem lintegral_totalWeight {S ι : Type*} [MeasurableSpace S]
@@ -165,21 +143,8 @@ theorem lintegral_totalWeight {S ι : Type*} [MeasurableSpace S]
     (s : {s // h s ≠ 0 ∧ h s ≠ ∞}) (n : ℕ) :
     (∫⁻ t, totalWeight h n (fun _k p => t (List.ofFn p.2))
       ∂State.treeKernel Q (some s.1)) = 1 := by
-  let E := S ⊕ {s // h s ≠ 0 ∧ h s ≠ ∞}
-  have he : Measurable (fun t : List ι → Option E =>
-      fun k : Iic n => fun p : Unit × (Fin k.1 → ι) =>
-        (t (List.ofFn p.2)).map (Sum.elim id Subtype.val)) := by
-    have hm : Measurable (fun o : Option E => o.map (Sum.elim id Subtype.val)) :=
-      measurable_option_map (measurable_id.sumElim measurable_subtype_coe)
-    fun_prop
-  have ht : Measurable (fun t : List ι → Option S =>
-      fun k : Iic n => fun p : Unit × (Fin k.1 → ι) => t (List.ofFn p.2)) := by fun_prop
-  rw [← lintegral_map (measurable_totalWeight hh n) ht]
-  have hl := congrArg (fun μ => ∫⁻ _x, (1 : ℝ≥0∞) ∂μ)
-    (treeKernel_finiteHistory Q hh harmonic s n)
-  rw [lintegral_map measurable_const he,
-    lintegral_withDensity_eq_lintegral_mul _ (measurable_totalWeight hh n) measurable_const] at hl
-  simpa only [Pi.mul_apply, mul_one, lintegral_const, measure_univ] using hl.symm
+  exact LocalBias.lintegral_totalWeight Q (LocalBias.ofWeight h)
+    (LocalBias.ofWeight_isAdmissible Q hh harmonic) s n
 
 /-- Shi Theorem 4.3: finite-generation densities identify the complete untyped tree law.
 This uses projective-limit uniqueness and does not assert a global density at infinity. -/

@@ -190,7 +190,16 @@
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_iff",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.withDensity_limsup_totalWeight_add_restrict",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.absolutelyContinuous_iff_lintegral_limsup_totalWeight_eq_one",
-        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.mutuallySingular_iff_limsup_totalWeight_eq_zero"
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.mutuallySingular_iff_limsup_totalWeight_eq_zero",
+        "ProbabilityTheory.BranchingProcess.Spine.untypedHistory",
+        "ProbabilityTheory.BranchingProcess.Spine.measurable_untypedHistory",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_spineRay",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_spinePrefix",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_fixedAddress_measure",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_totalWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_treeKernel_fixedAddress",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_treeKernel_spinePrefix",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_totalWeight"
       ]
     },
     "BranchingProcessTest/Branching/ManyToOneLawTransport.lean": {
@@ -1850,6 +1859,20 @@
       "category": "required",
       "declarations": [
         "MeasureTheory.Measure.trim_comap_eq_withDensity_of_map_eq"
+      ]
+    },
+    "LiteratureProofTest/Shi2015/ConditionalSpine.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Shi2015.condLExp_treeKernel_fixedAddress",
+        "LiteratureProofTest.Shi2015.ae_treeKernel_totalWeight",
+        "LiteratureProofTest.Shi2015.condLExp_treeKernel_spinePrefix"
+      ]
+    },
+    "LiteratureProofTest/Shi2015/FamilySelection.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Shi2015.ae_biasedFamilyChild_eligible"
       ]
     }
   }

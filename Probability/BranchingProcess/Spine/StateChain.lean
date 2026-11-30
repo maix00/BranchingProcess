@@ -110,8 +110,10 @@ theorem reproductionKernel_distinguished_state {S ι : Type*} [MeasurableSpace S
       (Step.distinguishChild_measurable hP),
     Measure.map_map he.measurable ((measurable_distinguishedState d).comp
       (Step.distinguishChild_measurable hP))]
-  have hsel := ae_biasedFamilyChild_eligible Q hh s.1 s.2.1 s.2.2
-    (harmonic s.1 s.2.1 s.2.2)
+  have hsel := ae_biasedFamilyChild_eligible Q hh s.1
+        ((ae_lt_top (Measurable.tsum (fun i =>
+          (measurable_option_elim 0 hh).comp (measurable_pi_apply i)))
+          ((harmonic s.1 s.2.1 s.2.2).trans_ne s.2.2)).mono (fun _ ht => ht.ne))
   have hobs : (fun p : Step ι S × ι =>
       some ((distinguishedState d
         (Step.distinguishChild
