@@ -18,8 +18,8 @@ In `ProbabilityTheory.BranchingRandomWalk.Spine`:
 * `tiltedMarkedPotentialLaw φ θ μ mark` is the pushforward of the joint
   family/child bias under `(ξ,i) ↦ (φ(ξᵢ), mark(ξ,i))`.
 * `tiltedMarkedPotentialLaw_fst` gives exactly the original increment marginal.
-* `tiltedMarkedPotentialLaw_isProbability` gives unit mass under boundary
-  normalization and measurable marks.
+* `tiltedMarkedPotentialLaw_isProbability` gives unit mass under
+  `∫ W_(φ,θ) dμ = 1` at any real tilt and with measurable marks.
 * `lintegral_tiltedMarkedPotentialLaw` gives
   `∫ F dν̂ = ∫ ∑ᵢ wᵢ F(φ(ξᵢ),mark(ξ,i)) dμ`.
 * `lintegral_tiltedMarkedPotentialLaw_cancel` gives the marked one-generation
@@ -64,11 +64,12 @@ theorem tiltedMarkedPotentialLaw_fst (φ : Potential X) (θ : ℝ)
     (measurable_markedPotential φ hm)]
   exact tiltedFamilyChildLaw_map_potential φ θ μ
 
-theorem tiltedMarkedPotentialLaw_isProbability (φ : Potential X)
-    (μ : Measure (Step ι X)) (hboundary : HasBoundaryNormalization φ μ)
+theorem tiltedMarkedPotentialLaw_isProbability (φ : Potential X) {θ : ℝ}
+    (μ : Measure (Step ι X))
+    (hnormalization : (∫⁻ ξ, totalPotentialWeight φ θ ξ ∂μ) = 1)
     {mark : Step ι X × ι → M} (hm : Measurable mark) :
-    IsProbabilityMeasure (tiltedMarkedPotentialLaw φ (-1) μ mark) := by
-  have := tiltedFamilyChildLaw_isProbability φ μ hboundary
+    IsProbabilityMeasure (tiltedMarkedPotentialLaw φ θ μ mark) := by
+  have := tiltedFamilyChildLaw_isProbability φ μ hnormalization
   constructor
   rw [tiltedMarkedPotentialLaw, Measure.map_apply (measurable_markedPotential φ hm)
     MeasurableSet.univ]

@@ -38,9 +38,9 @@ makes the random-measure tilted law a probability measure.
 - `pointMeasure_tiltedLaw_eq_tiltedPotentialLaw`: the random-measure tilted
   law agrees with the law obtained by summing over child slots.
 - `pointMeasure_hasNormalization` and
-  `pointMeasure_tiltedLaw_isProbability`: transfer boundary normalization to
-  the random-measure representation and show its tilted law is a probability
-  measure.
+  `pointMeasure_tiltedLaw_isProbability`: transfer unit expected exponential
+  mass at arbitrary real `θ` to the random-measure representation and show
+  its tilted law is a probability measure. No offspring moment is required.
 -/
 
 open MeasureTheory
@@ -95,35 +95,35 @@ theorem pointMeasure_tiltedLaw_eq_tiltedPotentialLaw
 
 theorem pointMeasure_hasNormalization
     {ι X : Type*} [Countable ι] [MeasurableSpace X]
-    (φ : Potential X)
+    (φ : Potential X) {θ : ℝ}
     (μ : Measure (Combinatorics.Branching.Step ι X))
-    (hboundary : HasBoundaryNormalization φ μ) :
-    RandomMeasure.HasNormalization φ (-1) (μ.map stepPointMeasure) := by
+    (hnormalization : (∫⁻ ξ, totalPotentialWeight φ θ ξ ∂μ) = 1) :
+    RandomMeasure.HasNormalization φ θ (μ.map stepPointMeasure) := by
   unfold RandomMeasure.HasNormalization
   have hintegrand : Measurable (fun x : X =>
-      RandomMeasure.exponentialWeight φ (-1) x) :=
-    RandomMeasure.exponentialWeight_measurable φ.measurable_toFun (-1)
+      RandomMeasure.exponentialWeight φ θ x) :=
+    RandomMeasure.exponentialWeight_measurable φ.measurable_toFun θ
   have hmeasureFunctional : Measurable (fun ν : Measure X =>
-      ∫⁻ x, RandomMeasure.exponentialWeight φ (-1) x ∂ν) :=
+      ∫⁻ x, RandomMeasure.exponentialWeight φ θ x ∂ν) :=
     Measure.measurable_lintegral hintegrand
   rw [lintegral_map hmeasureFunctional stepPointMeasure_measurable]
   simp_rw [show ∀ ξ : Combinatorics.Branching.Step ι X,
-      (∫⁻ x, RandomMeasure.exponentialWeight φ (-1) x
-          ∂stepPointMeasure ξ) = totalPotentialWeight φ (-1) ξ by
+      (∫⁻ x, RandomMeasure.exponentialWeight φ θ x
+          ∂stepPointMeasure ξ) = totalPotentialWeight φ θ ξ by
     intro ξ
     simpa only [mul_one, totalPotentialWeight] using
-      (lintegral_stepPointMeasure_potential φ (-1) ξ
+      (lintegral_stepPointMeasure_potential φ θ ξ
         (f := fun _ => 1) measurable_const)]
-  exact hboundary
+  exact hnormalization
 
 theorem pointMeasure_tiltedLaw_isProbability
     {ι X : Type*} [Countable ι] [MeasurableSpace X]
-    (φ : Potential X)
+    (φ : Potential X) {θ : ℝ}
     (μ : Measure (Combinatorics.Branching.Step ι X))
-    (hboundary : HasBoundaryNormalization φ μ) :
+    (hnormalization : (∫⁻ ξ, totalPotentialWeight φ θ ξ ∂μ) = 1) :
     IsProbabilityMeasure
-      (RandomMeasure.tiltedLaw φ (-1) (μ.map stepPointMeasure)) :=
-  RandomMeasure.tiltedLaw_isProbability φ.measurable_toFun (-1)
-    (μ.map stepPointMeasure) (pointMeasure_hasNormalization φ μ hboundary)
+      (RandomMeasure.tiltedLaw φ θ (μ.map stepPointMeasure)) :=
+  RandomMeasure.tiltedLaw_isProbability φ.measurable_toFun θ
+    (μ.map stepPointMeasure) (pointMeasure_hasNormalization φ μ hnormalization)
 
 end ProbabilityTheory.BranchingRandomWalk.Spine

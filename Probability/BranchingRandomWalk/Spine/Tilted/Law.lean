@@ -42,7 +42,9 @@ pushforwards,
 Its total mass is the expected total slot weight.  Thus the boundary
 normalization \(\int^- W_{\varphi,-1}(\xi)\,\partial\mu(\xi)=1\), where
 `W_{φ,θ}(ξ) = totalPotentialWeight φ θ ξ`, makes
-`\widetilde μ_{φ,-1}` a probability measure.
+`\widetilde μ_{φ,-1}` a probability measure. The probability theorem is stated
+at any real `θ` with unit expected exponential weight; exponent `-1` is only
+a specialization.
 
 ## Public declarations
 
@@ -56,8 +58,8 @@ normalization \(\int^- W_{\varphi,-1}(\xi)\,\partial\mu(\xi)=1\), where
   `lintegral_tiltedPotentialLaw`, and `survivingPotentialTest`: setwise,
   total-mass, and nonnegative-integral formulas for that measure.
 - `lintegral_tiltedPotentialLaw_cancel` and
-  `tiltedPotentialLaw_isProbability`: boundary normalization cancels the
-  exponential weight and makes the tilted potential law a probability measure.
+  `tiltedPotentialLaw_isProbability`: compensation at any tilt and the
+  probability conclusion under the exact condition `∫ W_(φ,θ) dμ = 1`.
 -/
 
 open MeasureTheory
@@ -200,15 +202,15 @@ theorem lintegral_tiltedPotentialLaw_cancel {ι X : Type*}
   simpa only [survivingPotentialTest, Function.comp_def] using
     lintegral_tiltedFamilyChildLaw_cancel φ θ μ (hf.comp hr)
 
-/-- Boundary normalization makes the integrated tilted potential law a
-probability measure. -/
+/-- Unit expected exponential weight makes the increment law a probability
+measure at any tilt; no boundary-case or moment assumption is required. -/
 theorem tiltedPotentialLaw_isProbability {ι X : Type*}
     [Countable ι] [MeasurableSpace X]
-    (φ : Potential X) (μ : Measure (Combinatorics.Branching.Step ι X))
-    (hboundary : HasBoundaryNormalization φ μ) :
-    IsProbabilityMeasure (tiltedPotentialLaw φ (-1) μ) := by
-  apply IsProbabilityMeasure.mk
+    (φ : Potential X) {θ : ℝ} (μ : Measure (Combinatorics.Branching.Step ι X))
+    (hnormalization : (∫⁻ ξ, totalPotentialWeight φ θ ξ ∂μ) = 1) :
+    IsProbabilityMeasure (tiltedPotentialLaw φ θ μ) := by
+  constructor
   rw [tiltedPotentialLaw_apply_univ]
-  exact hboundary
+  exact hnormalization
 
 end ProbabilityTheory.BranchingRandomWalk.Spine
