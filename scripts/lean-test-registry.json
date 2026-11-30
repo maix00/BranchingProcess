@@ -1918,6 +1918,20 @@
         "LiteratureProofTest.BigginsKyprianou2004.integral_truncatedMass",
         "LiteratureProofTest.BigginsKyprianou2004.ae_tendsto_truncatedMass"
       ]
+    },
+    "BranchingProcessTest/Branching/OptionalLineCompensation.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_addressWeight_ancestralPast",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_addressWeight_supported",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_continuationWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_tsum_continuationWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_boundaryWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_addressContinuation",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_lineContinuation",
+        "OptionalSpinalCompensationExamples.cut_optional",
+        "OptionalSpinalCompensationExamples.cut_not_simple"
+      ]
     }
   }
 }

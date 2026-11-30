@@ -296,3 +296,86 @@ and is not a repeated branching density argument. Its assumptions are unchanged.
 No result here removes generation observability for arbitrary optional lines.
 In particular the full conditional statement of Lemma 14.2 and limit
 identification in the remaining-obligations section are not declared completed.
+
+
+## Removing generation observability from conditional continuation (2026-11-30)
+
+The exact old uses were checked in production:
+
+1. `LocalBias.StoppingLine.lintegral_linePayoff_eq` uses `hsimple` only to
+   make `F_u(T)=1_(u∈L(T)) g_u(H_|u|(T))` measurable at generation `|u|`.
+   This is what permits the existing finite-history compensation theorem.
+2. In `martingale_truncatedMass`, the `hma`/`hmb` observations use it to
+   prove adaptation in the *generation* filtration. The private
+   `lintegral_generation_test` also factors its indicator through that history.
+   Merely deleting it would leave both obligations unproved. A conditional
+   identity given `F_L` does not assert generation adaptation of these variables.
+
+`LocalBias/StoppingLine/Conditional` instead invokes the existing
+`State.condLExp_on_optionalLine`, which conditions a whole actual descendant
+subtree on the optional-line information. Local-bias normalization gives
+
+`E[1_(u∈L) C_u W_(m_u)(T_u) | F_L] = 1_(u∈L) C_u`.
+
+Here `C_u` is any nonnegative stopped-measurable coefficient, `m_u` any
+stopped-measurable finite integer depth (not necessarily bounded), and nonzero
+coefficients have present eligible inherited states almost surely. Initial roots
+may have any joint law and the root set is arbitrary. Coefficients may be
+infinite; no integrability, standard Borel hypothesis or selector from an empty
+line is required. The countable-family theorem uses native `condLExp_tsum`;
+there is no second conditional-law proof. No injectivity is imposed on a tested
+family because both sides count the same coefficients, including repetitions.
+
+The actual-density interface derives its data rather than adding unproved
+boundary hypotheses. `measurable_addressWeight_ancestralPast` in `LocalBias/Weight/Ancestral`
+proves by the existing address recursion that its factors use only strict
+ancestors' reproduction information, even when a density reads an entire family.
+The existing `Tree.IsOptionalLine.measurable_boundary_state` censors this product
+outside boundary membership to obtain `measurable_boundaryWeight`.
+`LocalBias.ae_addressWeight_supported` derives eligible endpoint support from
+the existing fixed-address density formula: its nonnegative weighted integral
+on the ineligible endpoint event is zero. This is not a second probabilistic
+support induction. Consequently an eligible single-root original process has
+
+`E[∑_(u∈L) R_u W_(m_u)(T_u) | F_L] = ∑_(u∈L) R_u`
+
+for an arbitrary optional line. This is a conditional boundary-continuation
+mass decomposition, using the actual original generation-path law identified
+with the existing `State.treeKernel`; no new branching process or mass law is
+constructed. General correlated-root laws remain covered by the coefficient
+interface with its explicit support condition.
+
+The regression constructs an optional cut which includes a left child according
+to the next generation's state on the right branch, or is empty. It formally
+proves that this cut is not simple in `Filtration.piLE`, by two paths with the
+same first-generation history and different right-branch futures. The complete
+actual-density conditional formula applies to it without an `IsSimple` premise.
+This is a structural example about the canonical information, not a claim that
+simplicity is necessary for every particular process or every version modulo
+null sets.
+
+The resulting formula is the normalized subtree-mean ingredient of
+Biggins–Kyprianou (2004), Lemma 14.2, p. 578. The displayed source formula
+`E[W_n | F_L] = W_(L_n)` additionally requires the deterministic decomposition
+of `W_n` over cut ancestors and an observable uncut remainder; that assembly is
+not silently equated with the new continuation formula. Likewise, ordinary
+strong branching does not alone identify the *biased whole-tree* law outside
+a fixed descendant subtree. The unrestricted entrance-probability many-to-one
+identity still requires this complementary-information density extension.
+No counterexample to that possible extension is claimed; the generation
+condition is retained in the existing finite-history entry until it is proved.
+
+Pinned Mathlib `26573066084e6e2aa8526ea358bc43b66d96f970` provides
+`condLExp_tsum`, `measurable_from_prod_countable_left`, `lintegral_const_mul`,
+`lintegral_eq_zero_iff` and the existing native conditional expectation.
+The only probabilistic input is the already proved arbitrary-optional-line
+strong branching law; its implementation and the old simple-line theorem
+are not duplicated or given stronger assumptions. All supporting calculations
+are private/local, while the complete measurable-density and conditional-mass
+interfaces remain outside `Lemmas/`. The line subject has four direct modules.
+
+The ancestral-information observation is in `LocalBias/Weight/Ancestral`, not
+in the core `Weight` module: the latter and finite-history many-to-one must not
+acquire a dependency on line information. `Weight.lean` remains its substantive
+core construction interface beside the semantic observation directory. The
+import-boundary checks enforce this separation; no boundary rule is relaxed.
