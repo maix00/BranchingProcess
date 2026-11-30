@@ -68,8 +68,8 @@ $$B\in F_N\quad\Longleftrightarrow\quad
 This is a consequence of the definitions, not attributed as a numbered
 result of that reference. Neither a branching law nor exhaustion of rays is
 assumed. The regression uses a later-line event supported on the later
-pasting cell. The general strong branching property at arbitrary optional
-lines remains open.
+pasting cell. The general strong branching property at optional lines has its separate
+owner in `Probability/BranchingProcess/State/StrongBranching.lean`.
 
 ## Pinned Mathlib review and direct reuse
 
@@ -157,7 +157,7 @@ and conditional-expectation convergence theorems, and
 **global** absolute continuity. It must not supply that stronger assumption
 to a proof claiming only local absolute continuity.
 
-`Probability.Process.Martingale.RadonNikodym` owns the resulting generic
+`Probability.Process.Martingale.RadonNikodym.Basic` owns the resulting generic
 measure-theoretic statements. It uses native restrictions and RN derivatives
 instead of defining a new density-process object. The martingale and
 constant L¹-norm results allow any preordered time set, a finite changed
@@ -173,11 +173,10 @@ from the native tools, not asserted to be mathematically necessary.
 
 The proof of closure integrates the martingale's conditional-expectation
 identity on finite-stage events, then uses the native finite-measure
-pi-system uniqueness theorem. It is a general UI closure argument; it does
-not claim to implement the notes' complete singular-part decomposition or
-their convergence under the changed measure on paths where the density is
-infinite. Those remain separate obligations, as does the concrete application
-to the complete spinal tree law. No pre-existing branching proof is replaced
+pi-system uniqueness theorem. It is a general UI closure argument. The complete singular-part
+decomposition and the changed-measure extended limit are now provided by
+`RadonNikodym/Limit.lean`, as detailed below. Their concrete application to
+the complete spinal tree law remains separate. No pre-existing branching proof is replaced
 and no alternative tree construction is introduced.
 
 The required regression checks arbitrary preordered times and absence of
@@ -186,5 +185,51 @@ with the trivial filtration: their local restrictions agree and do produce
 a density martingale, despite failure of global absolute continuity. This
 example also checks why the generating hypothesis belongs in the terminal
 criterion, not in the basic martingale theorem. Same-proof helpers are
-local; the event-integral assembly is private, and all seven public results are complete reusable statements outside
+local; the event-integral assembly is private, and the initial seven public results are complete reusable statements outside
 `Lemmas`.
+
+## Extended density limits and the full singular part (2026-11-30)
+
+The source on p. 14 of the supplied *Branching random walk* notes uses
+`ρ=(P+Q)/2`. The implementation uses `ρ=ν+μ`: the native convergence tools
+only need finite measures, so the probability normalization and its factor
+two are unnecessary. Both finite measures may have arbitrary, including zero,
+total mass. No standard-Borel, countable-space or branching assumption is added.
+
+The static result is independently stronger: for any sigma-finite `μ,ν,ρ`
+with `μ≪ρ` and `ν≪ρ`, the set where `(dν/dρ)/(dμ/dρ)=∞` supports exactly
+`ν.singularPart μ`. This belongs in
+`MeasureTheory/Measure/Decomposition/DensityRatio.lean`, namespace
+`MeasureTheory.Measure`, not under a probabilistic model. It reuses native
+`rnDeriv_eq_div`, `rnDeriv_mul_rnDeriv'`, `singularPart_eq_restrict`, and
+`rnDeriv_add_singularPart`. Their current official interface was compared
+with the pinned source:
+<https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Decomposition/RadonNikodym.html>.
+
+For a generating discrete filtration, `RadonNikodym/Limit.lean` first proves
+RN convergence under the base measure without **any** local-AC assumption.
+The limit is the global RN derivative of the absolutely continuous part; it
+is not a density of the full changed measure when singular mass exists.
+Under finite-stage AC the same mixture argument also applies under `ν+μ`,
+where the extended limit `D∞` can be infinite. The complete identity is
+`ν = μ.withDensity D∞ + ν.restrict {D∞=∞}`. The restriction is the native
+singular part, not a second singular-measure construction. The limit is the
+actual `limsup` of native finite-stage RN derivatives, not an assumed limit.
+
+The source's corollaries follow: global AC is equivalent to finite `D∞`
+under `ν` and to `∫D∞ dμ=ν(univ)`; complete singularity is equivalent to
+`D∞=∞` under `ν`, or `D∞=0` under `μ`. The latter zero-limit criterion needs
+no local AC. The probability expectation-one formula is tested as a
+specialization, not maintained as a parallel public theorem. These results
+supply the measure-change step used by Kesten–Stigum/Biggins; neither of
+those complete branching martingale criteria is thereby asserted formalized.
+
+The former flat martingale module is split into `RadonNikodym/Basic.lean`
+and `RadonNikodym/Limit.lean`, with no old-path shim. The globally-AC pointwise
+assertion now specializes the unrestricted RN limit theorem. Its old native
+Levy step remains private as the base of the mixture argument; L¹ convergence
+continues to use the native conditional-expectation theorem. Thus there is
+one mixture proof and no competing density-process or tree-law interface.
+The two mixture-convergence steps and the limsup assembly stay private in
+`Limit.lean`; no `Lemmas` directory is needed for these same-file helpers.
+The production and test directories mirror the mathematical owners.

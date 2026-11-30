@@ -43,7 +43,8 @@ obligations are recorded in the [formalization checklist](FORMALIZATION_CHECKLIS
 
 | Object | Main results available | Lean entry |
 | --- | --- | --- |
-| Local densities and global change of measure | Finite-stage absolute continuity gives a density martingale. For finite measures on a generating filtration, uniform integrability is equivalent to global absolute continuity, and the limit is the global density | [`Martingale/RadonNikodym`](Probability/Process/Martingale/RadonNikodym.lean) |
+| Density-ratio decomposition | For sigma-finite measures and any common sigma-finite dominating measure, the infinite density-ratio set supports exactly the singular part | [`Decomposition/DensityRatio`](MeasureTheory/Measure/Decomposition/DensityRatio.lean) |
+| Local densities and global change of measure | For finite measures on a generating filtration, finite-stage RN derivatives recover the absolutely continuous density under the base measure. With local AC, their extended limit gives the full Lebesgue decomposition, singularity criteria, and the mass lost at infinity; uniform integrability is equivalent to global AC | [`RadonNikodym/Basic`](Probability/Process/Martingale/RadonNikodym/Basic.lean), [`RadonNikodym/Limit`](Probability/Process/Martingale/RadonNikodym/Limit.lean) |
 | Exponential changes of law | One-step spine laws at arbitrary tilt require only unit expected exponential mass. The random-measure tilt admits infinite mass and diffuse measures; normalized cumulants use Mathlib's `Measure.tilted` and only the two required exponential integrals | [`RandomMeasure/ExponentialTilt`](Probability/RandomMeasure/ExponentialTilt.lean), [`Moments/Tilted`](Probability/MeasureTheory/Moments/Tilted.lean) |
 
 ## Branching processes and selection
@@ -74,7 +75,9 @@ including zero-weight branches:
 [`Tree/Normal`](Probability/BranchingProcess/Spine/Tree/Normal.lean).
 These are finite-generation Radon–Nikodym identities; an infinite-horizon
 density requires additional uniform integrability. The general density criterion
-is in [`Martingale/RadonNikodym`](Probability/Process/Martingale/RadonNikodym.lean);
+and the full density-limit decomposition are in
+[`RadonNikodym/Basic`](Probability/Process/Martingale/RadonNikodym/Basic.lean) and
+[`RadonNikodym/Limit`](Probability/Process/Martingale/RadonNikodym/Limit.lean);
 identifying the particular complete tree measure with that limit remains a
 separate application of its closure theorem. The [checklist](FORMALIZATION_CHECKLIST.md#shis-general-spinal-decomposition)
 records the remaining optional-line obligations.

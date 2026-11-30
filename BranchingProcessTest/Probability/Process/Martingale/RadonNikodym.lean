@@ -1,8 +1,8 @@
-import Probability.Process.Martingale.RadonNikodym
+import Probability.Process.Martingale.RadonNikodym.Limit
 import Mathlib.MeasureTheory.Measure.Dirac.Basic
 
-open MeasureTheory
-open scoped ENNReal
+open MeasureTheory Filter
+open scoped ENNReal Topology
 
 -- The density martingale accepts arbitrary preordered times, a finite
 -- changed measure, and only a sigma-finite base filtration.
@@ -64,6 +64,40 @@ example {Ω : Type*} [MeasurableSpace Ω] (μ ν : Measure Ω)
       ((ν.trim (ℱ.le n)).rnDeriv (μ.trim (ℱ.le n)) ω).toReal) 1 μ ↔ ν ≪ μ :=
   uniformIntegrable_rnDeriv_trim_iff hgenerate hac
 
+-- The unrestricted pointwise theorem requires no finite-stage AC, which
+-- differs from the changed-measure statement below.
+example {Ω : Type*} [MeasurableSpace Ω] (μ ν : Measure Ω)
+    [IsFiniteMeasure μ] [IsFiniteMeasure ν] (ℱ : Filtration ℕ ‹MeasurableSpace Ω›)
+    (hgenerate : ⨆ n, ℱ n = ‹MeasurableSpace Ω›) :
+    ∀ᵐ ω ∂μ, Tendsto (fun n =>
+      (ν.trim (ℱ.le n)).rnDeriv (μ.trim (ℱ.le n)) ω) atTop (𝓝 (ν.rnDeriv μ ω)) :=
+  ae_tendsto_rnDeriv_trim_of_iSup_eq hgenerate
+
+-- The implication used in the Kesten–Stigum/Biggins change-of-measure
+-- argument: density explosion under the new law forces a zero limit under
+-- the old law. No offspring or probability normalization enters this step.
+example {Ω : Type*} [MeasurableSpace Ω] (μ ν : Measure Ω)
+    [IsFiniteMeasure μ] [IsFiniteMeasure ν] (ℱ : Filtration ℕ ‹MeasurableSpace Ω›)
+    (hgenerate : ⨆ n, ℱ n = ‹MeasurableSpace Ω›)
+    (hac : ∀ n, ν.trim (ℱ.le n) ≪ μ.trim (ℱ.le n))
+    (htop : ∀ᵐ ω ∂ν, limsup (fun n =>
+      (ν.trim (ℱ.le n)).rnDeriv (μ.trim (ℱ.le n)) ω) atTop = ∞) :
+    (fun ω => limsup (fun n =>
+      (ν.trim (ℱ.le n)).rnDeriv (μ.trim (ℱ.le n)) ω) atTop) =ᵐ[μ] 0 :=
+  (mutuallySingular_iff_limsup_rnDeriv_trim_eq_zero hgenerate).mp
+    ((mutuallySingular_iff_limsup_rnDeriv_trim_eq_top hgenerate hac).mpr htop)
+
+-- The notes' unit-expectation criterion is a specialization of mass
+-- preservation; no separate normalized probability theorem is maintained.
+example {Ω : Type*} [MeasurableSpace Ω] (μ ν : Measure Ω)
+    [IsFiniteMeasure μ] [IsProbabilityMeasure ν] (ℱ : Filtration ℕ ‹MeasurableSpace Ω›)
+    (hgenerate : ⨆ n, ℱ n = ‹MeasurableSpace Ω›)
+    (hac : ∀ n, ν.trim (ℱ.le n) ≪ μ.trim (ℱ.le n)) :
+    ν ≪ μ ↔ (∫⁻ ω, limsup (fun n =>
+      (ν.trim (ℱ.le n)).rnDeriv (μ.trim (ℱ.le n)) ω) atTop ∂μ) = 1 := by
+  simpa only [measure_univ] using
+    absolutelyContinuous_iff_lintegral_limsup_rnDeriv_trim_eq hgenerate hac
+
 #print axioms MeasureTheory.martingale_rnDeriv_trim
 #print axioms MeasureTheory.eLpNorm_rnDeriv_trim
 #print axioms MeasureTheory.uniformIntegrable_rnDeriv_trim
@@ -71,3 +105,12 @@ example {Ω : Type*} [MeasurableSpace Ω] (μ ν : Measure Ω)
 #print axioms MeasureTheory.tendsto_rnDeriv_trim_of_absolutelyContinuous
 #print axioms MeasureTheory.withDensity_limitProcess_rnDeriv_trim
 #print axioms MeasureTheory.uniformIntegrable_rnDeriv_trim_iff
+#print axioms MeasureTheory.ae_tendsto_rnDeriv_trim_of_iSup_eq
+#print axioms MeasureTheory.ae_tendsto_rnDeriv_trim_add
+#print axioms MeasureTheory.withDensity_limsup_rnDeriv_trim_add_restrict
+#print axioms MeasureTheory.singularPart_eq_restrict_limsup_rnDeriv_trim
+#print axioms MeasureTheory.absolutelyContinuous_iff_limsup_rnDeriv_trim_ne_top
+#print axioms MeasureTheory.mutuallySingular_iff_limsup_rnDeriv_trim_eq_zero
+#print axioms MeasureTheory.lintegral_limsup_rnDeriv_trim_add_measure_top
+#print axioms MeasureTheory.absolutelyContinuous_iff_lintegral_limsup_rnDeriv_trim_eq
+#print axioms MeasureTheory.mutuallySingular_iff_limsup_rnDeriv_trim_eq_top

@@ -26,9 +26,6 @@ In `MeasureTheory`:
   integrable local densities, on any preordered filtration without generation.
 * `ae_tendsto_rnDeriv_trim`: for a finite base measure and discrete time,
   local densities converge almost everywhere without global absolute continuity.
-* `tendsto_rnDeriv_trim_of_absolutelyContinuous`: if the filtration generates
-  the ambient sigma-algebra and `ν ≪ μ`, convergence is almost everywhere and
-  in L¹ to the native global Radon–Nikodym derivative.
 * `withDensity_limitProcess_rnDeriv_trim`: under uniform integrability,
   `μ.withDensity (ofReal (limitProcess X μ)) = ν` on the generated sigma-algebra.
 * `uniformIntegrable_rnDeriv_trim_iff`: for finite `μ,ν` and a generating
@@ -123,30 +120,6 @@ theorem ae_tendsto_rnDeriv_trim [IsFiniteMeasure μ]
   apply (martingale_rnDeriv_trim hac).submartingale.ae_tendsto_limitProcess
   simp_rw [eLpNorm_rnDeriv_trim _ (hac _)]
   simp [measure_lt_top ν Set.univ]
-
-/-- Global absolute continuity identifies the limit, both almost everywhere
-and in L¹, when the finite-stage sigma-algebras generate the ambient one. -/
-theorem tendsto_rnDeriv_trim_of_absolutelyContinuous [IsFiniteMeasure μ]
-    {ℱ : Filtration ℕ mΩ} (hgenerate : ⨆ n, ℱ n = mΩ) (hac : ν ≪ μ) :
-    (∀ᵐ ω ∂μ, Tendsto (fun n =>
-      ((ν.trim (ℱ.le n)).rnDeriv (μ.trim (ℱ.le n)) ω).toReal) atTop
-        (𝓝 ((ν.rnDeriv μ ω).toReal))) ∧
-    Tendsto (fun n => eLpNorm (fun ω =>
-      ((ν.trim (ℱ.le n)).rnDeriv (μ.trim (ℱ.le n)) ω).toReal -
-        (ν.rnDeriv μ ω).toReal) 1 μ) atTop (𝓝 0) := by
-  have heq (n : ℕ) := ae_eq_of_ae_eq_trim (toReal_rnDeriv_trim (ℱ.le n) hac)
-  have hi : Integrable (fun ω => (ν.rnDeriv μ ω).toReal) μ :=
-    Measure.integrable_toReal_rnDeriv
-  have hm : StronglyMeasurable[⨆ n, ℱ n] (fun ω => (ν.rnDeriv μ ω).toReal) := by
-    rw [hgenerate]
-    exact (Measure.measurable_rnDeriv _ _).ennreal_toReal.stronglyMeasurable
-  constructor
-  · filter_upwards [hi.tendsto_ae_condExp (ℱ := ℱ) hm, ae_all_iff.2 heq] with ω ht heqω
-    simpa only [heqω] using ht
-  · refine (hi.tendsto_eLpNorm_condExp (ℱ := ℱ) hm).congr' ?_
-    apply Filter.Eventually.of_forall
-    intro n
-    exact (eLpNorm_congr_ae ((heq n).sub (Filter.EventuallyEq.rfl))).symm
 
 /-- Uniform integrability closes the finite-stage densities to a density of
 `ν` on the entire generated sigma-algebra. -/

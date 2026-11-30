@@ -769,6 +769,13 @@
         "ProbabilityTheory.truncatedSecondMomentFactor_isSlowlyVarying_of_integratedTruncatedSquareTail"
       ]
     },
+    "BranchingProcessTest/MeasureTheory/Decomposition/DensityRatio.lean": {
+      "category": "required",
+      "declarations": [
+        "MeasureTheory.Measure.singularPart_eq_restrict_densityRatio",
+        "MeasureTheory.Measure.withDensity_add_restrict_densityRatio"
+      ]
+    },
     "BranchingProcessTest/MeasureTheory/SequenceTightness.lean": {
       "category": "required",
       "declarations": [
@@ -1279,7 +1286,16 @@
         "MeasureTheory.ae_tendsto_rnDeriv_trim",
         "MeasureTheory.tendsto_rnDeriv_trim_of_absolutelyContinuous",
         "MeasureTheory.withDensity_limitProcess_rnDeriv_trim",
-        "MeasureTheory.uniformIntegrable_rnDeriv_trim_iff"
+        "MeasureTheory.uniformIntegrable_rnDeriv_trim_iff",
+        "MeasureTheory.ae_tendsto_rnDeriv_trim_of_iSup_eq",
+        "MeasureTheory.ae_tendsto_rnDeriv_trim_add",
+        "MeasureTheory.withDensity_limsup_rnDeriv_trim_add_restrict",
+        "MeasureTheory.singularPart_eq_restrict_limsup_rnDeriv_trim",
+        "MeasureTheory.absolutelyContinuous_iff_limsup_rnDeriv_trim_ne_top",
+        "MeasureTheory.mutuallySingular_iff_limsup_rnDeriv_trim_eq_zero",
+        "MeasureTheory.lintegral_limsup_rnDeriv_trim_add_measure_top",
+        "MeasureTheory.absolutelyContinuous_iff_lintegral_limsup_rnDeriv_trim_eq",
+        "MeasureTheory.mutuallySingular_iff_limsup_rnDeriv_trim_eq_top"
       ]
     },
     "BranchingProcessTest/Probability/RandomWalk/ConvolutionPower.lean": {
