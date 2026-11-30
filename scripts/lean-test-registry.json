@@ -208,7 +208,24 @@
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_statePath",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.statePath_isMarkovChain",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_pathKernel_unique_distinguished",
-        "ProbabilityTheory.BranchingProcess.Spine.eligibleStateKernel_eq_stateKernel"
+        "ProbabilityTheory.BranchingProcess.Spine.eligibleStateKernel_eq_stateKernel",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_generationHistoryPayoff_eq",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_mass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_eq_tsum_generation",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_truncate",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass_zero",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass_empty",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.spineHit",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurableSet_spineHit",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_linePayoff_eq",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_eq",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_le_one",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_eq_one_iff",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.martingale_truncatedMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_truncatedMass_eq",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.integral_truncatedMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncatedMass"
       ]
     },
     "BranchingProcessTest/Branching/ManyToOneLawTransport.lean": {
@@ -629,7 +646,7 @@
         "ProbabilityTheory.BranchingProcess.Spine.condLExp_treeKernel_spinePrefix",
         "ProbabilityTheory.BranchingProcess.Spine.lintegral_generationPayoff_eq",
         "ProbabilityTheory.BranchingProcess.Spine.lintegral_adaptedPayoff_eq",
-        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.mass_truncate",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_truncate",
         "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.lintegral_mass_eq",
         "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.lintegral_mass_le_one",
         "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.martingale_truncatedMass",
@@ -1890,6 +1907,16 @@
         "LiteratureProofTest.Shi2015.ae_treeKernel_statePath",
         "LiteratureProofTest.Shi2015.treeKernel_statePath",
         "LiteratureProofTest.Shi2015.statePath_isMarkovChain"
+      ]
+    },
+    "LiteratureProofTest/BigginsKyprianou2004/LineMass.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.BigginsKyprianou2004.lintegral_mass_eq",
+        "LiteratureProofTest.BigginsKyprianou2004.martingale_truncatedMass",
+        "LiteratureProofTest.BigginsKyprianou2004.ae_truncatedMass_eq",
+        "LiteratureProofTest.BigginsKyprianou2004.integral_truncatedMass",
+        "LiteratureProofTest.BigginsKyprianou2004.ae_tendsto_truncatedMass"
       ]
     }
   }

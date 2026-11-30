@@ -3,6 +3,8 @@ import Probability.BranchingProcess.Spine.LocalBias.Density.Conditional
 import Probability.BranchingProcess.Spine.LocalBias.Path
 import Probability.BranchingProcess.Spine.LocalBias.StateChain.PathLaw
 import Probability.BranchingProcess.Spine.LocalBias.Normalization
+import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.ManyToOne
+import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Martingale
 import Probability.BranchingProcess.Spine.Tree.Density.PathPayoff
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching
@@ -228,6 +230,49 @@ example (μ : Measure (Step Bool Unit)) [IsProbabilityMeasure μ]
   LocalBias.statePath_isMarkovChain _ _ (admissible μ hfirst)
     ⟨(), Set.mem_univ _⟩ ⟨(), Set.mem_univ _⟩
 
+-- A mixed-depth, non-covering line: neither a single generation nor an
+-- exhaustion of all rays is assumed. The bias depends on the sibling family.
+private def mixedLine : Set (Unit × List Bool) :=
+  {((), [false]), ((), [true, false])}
+
+private lemma mixedLine_isLine : Combinatorics.UlamHarris.RootIndexed.IsLine mixedLine := by
+  simp [mixedLine, Combinatorics.UlamHarris.RootIndexed.IsLine, IsAntichain,
+    Set.pairwise_insert, Combinatorics.UlamHarris.RootIndexed.IsAncestor]
+
+example (μ : Measure (Step Bool Unit)) [IsProbabilityMeasure μ]
+    (hfirst : ∀ᵐ ξ ∂μ, ξ false = some ()) :
+    (∫⁻ t, LocalBias.StoppingLine.mass familyDependent (fun _ => mixedLine) t
+      ∂BranchingProcess.State.treeKernel (Kernel.const Unit μ) (some ())) =
+    (LocalBias.treeKernel (Kernel.const Unit μ) familyDependent (admissible μ hfirst)
+      (some (Sum.inr ⟨(), Set.mem_univ _⟩)))
+      (LocalBias.StoppingLine.spineHit (fun _ => mixedLine)) :=
+  LocalBias.StoppingLine.lintegral_mass_eq _ _ (admissible μ hfirst)
+    ⟨(), Set.mem_univ _⟩ (Tree.IsRandomLine.const mixedLine_isLine)
+    (fun _ => MeasurableSet.const _)
+
+-- The empty line loses all entrance mass, while frozen mass stays normalized.
+example (μ : Measure (Step Bool Unit)) [IsProbabilityMeasure μ]
+    (hfirst : ∀ᵐ ξ ∂μ, ξ false = some ()) (n : ℕ) :
+    (∫ t, LocalBias.StoppingLine.truncatedMass familyDependent (fun _ => ∅) n t
+      ∂BranchingProcess.State.treeKernel (Kernel.const Unit μ) (some ())) = 1 :=
+  LocalBias.StoppingLine.integral_truncatedMass _ _ (admissible μ hfirst)
+    ⟨(), Set.mem_univ _⟩ (Tree.IsRandomLine.const IsAntichain.empty)
+    (fun _ => MeasurableSet.const _) n
+
+-- Arbitrary whole-generation information may determine line membership.
+-- No harmonicity, depth bound, or line-past optionality is supplied.
+example (μ : Measure (Step Bool Unit)) [IsProbabilityMeasure μ]
+    (hfirst : ∀ᵐ ξ ∂μ, ξ false = some ())
+    (L : (List Bool → Option Unit) → Set (Unit × List Bool))
+    (hL : Tree.IsRandomLine L)
+    (hs : ∀ u : Unit × List Bool,
+      MeasurableSet[BranchingProcess.State.treeFiltration u.2.length] {t | u ∈ L t}) :
+    Martingale (LocalBias.StoppingLine.truncatedMass familyDependent L)
+      BranchingProcess.State.treeFiltration
+      (BranchingProcess.State.treeKernel (Kernel.const Unit μ) (some ())) :=
+  LocalBias.StoppingLine.martingale_truncatedMass _ _ (admissible μ hfirst)
+    ⟨(), Set.mem_univ _⟩ hL hs
+
 end LocalSpineBiasExamples
 
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.familyChildKernel_mass
@@ -272,3 +317,21 @@ end LocalSpineBiasExamples
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.statePath_isMarkovChain
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_pathKernel_unique_distinguished
 #print axioms ProbabilityTheory.BranchingProcess.Spine.eligibleStateKernel_eq_stateKernel
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_generationHistoryPayoff_eq
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_mass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_eq_tsum_generation
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_truncate
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass_zero
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass_empty
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.spineHit
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurableSet_spineHit
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_linePayoff_eq
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_eq
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_le_one
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_eq_one_iff
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.martingale_truncatedMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_truncatedMass_eq
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.integral_truncatedMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncatedMass

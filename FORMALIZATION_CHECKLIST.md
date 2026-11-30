@@ -87,7 +87,7 @@ spinal identities do not close optional-line martingale limit theorems.
 
 | Source result | Status boundary | Evidence |
 | --- | --- | --- |
-| Biggins–Kyprianou (2004), Lemma 14.3 | Generation mass recursion/martingale assertion proved under its displayed integrability and line hypotheses | Precise source/owner mapping in the preserved checklist audit |
+| Biggins–Kyprianou (2004), Lemmas 14.1 and 14.3 | General local-bias line compensation and expected mass = spine entrance probability; frozen generation mass is a mean-one nonnegative martingale with an a.s. limit. Only generation-observable antichain membership is used, without harmonicity, separate optionality or higher moments | `Probability/BranchingProcess/Spine/LocalBias/StoppingLine/{Mass,ManyToOne,Martingale}.lean`; harmonic theorem entries specialize them. Full optional-line limit identification is not asserted |
 | Biggins–Kyprianou (2004), Lemmas 14.2–14.4 beyond that assertion | Remaining conditional expectation, truncated-line and optional-sampling claims require the exact recorded interfaces; not declared complete here | Preserved source audit, stopping-line table |
 | Kyprianou (2000), stopping-line/spine-time and increasing-line convergence | Stochastic limit results remain open | Preserved source audit |
 | Strong survival asymptotic for conditioned walks | A polynomial survival bound or tube entrance estimate does not prove the stronger asymptotic | Preserved conditioned-limit boundary discussion |

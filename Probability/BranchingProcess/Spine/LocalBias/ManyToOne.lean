@@ -10,6 +10,7 @@ public import Probability.BranchingProcess.Spine.LocalBias.Density.Basic
 public import Probability.BranchingProcess.State.Observation.History
 public import Probability.BranchingProcess.Spine.LocalBias.Ray
 public import Probability.BranchingProcess.Spine.Tree.Observation.Path
+public import Probability.BranchingProcess.Spine.Tree.Observation.History
 import Mathlib.MeasureTheory.Function.FactorsThrough
 
 /-!
@@ -24,6 +25,11 @@ import Mathlib.MeasureTheory.Function.FactorsThrough
   assumed. `LocalBias.IsAdmissible` supplies exactly normalization and
   existing eligible-child support for the local family-dependent density.
 
+* `ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_generationHistoryPayoff_eq`
+  retains a finite tuple address in the same fixed-generation compensation
+  formula, without choosing a default child. The harmonic history interface
+  specializes this theorem.
+
 * `ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_generationPayoff_eq`
   specializes to `E_Q[∑_(|u|=n) R_u G(u,T)] = E_bias[G(w_n,erase(T))]`.
   The payoff can read the entire history through generation `n`, including
@@ -37,7 +43,7 @@ construction and the single fixed-address density induction are reused.
 
 @[expose] public section
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
-open Classical MeasureTheory Combinatorics.Branching
+open Classical MeasureTheory Combinatorics.Branching Finset Preorder
 open scoped ENNReal
 variable {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]
   [Countable ι] [MeasurableSingletonClass ι]
@@ -97,6 +103,38 @@ theorem lintegral_adaptedPayoff_eq
       change F u (fun v => (t v).map (Sum.elim id Subtype.val)) =
         g u (fun k q => (t (List.ofFn q.2)).map (Sum.elim id Subtype.val)) at hr
       rw [hr])
+
+/-- Summed fixed-address density, retaining dependence on both the selected
+address and the entire generation history (Shi, Theorem 4.3, (4.11)–(4.13)). -/
+theorem lintegral_generationHistoryPayoff_eq {S ι : Type*} [MeasurableSpace S]
+    [MeasurableSpace ι] [Countable ι] [MeasurableSingletonClass ι]
+    (Q : Kernel S (Step ι S)) [IsMarkovKernel Q]
+    (bias : LocalBias S ι) (hbias : bias.IsAdmissible Q)
+    (s : bias.domain) (n : ℕ)
+    (g : (Fin n → ι) → (Π k : Iic n, (Unit × (Fin k.1 → ι)) → Option S) → ℝ≥0∞)
+    (hg : ∀ z, Measurable (g z)) :
+    (∫⁻ t, ∑' z : Fin n → ι,
+      addressWeight bias n z (fun _k p => t (List.ofFn p.2)) *
+        g z (fun _k p => t (List.ofFn p.2)) ∂State.treeKernel Q (some s.1)) =
+    ∫⁻ t, ∑' z : Fin n → ι, if (t (List.ofFn z)).any Sum.isRight = true then
+      g z (untypedHistory Subtype.val n t) else 0 ∂treeKernel Q bias hbias (some (Sum.inr s)) := by
+  classical
+  have ht : Measurable (fun t : List ι → Option S =>
+      fun _k : Iic n => fun p : Unit × (Fin _k.1 → ι) => t (List.ofFn p.2)) := by fun_prop
+  have hb : Measurable (fun o : Option (S ⊕ bias.domain) =>
+      o.any Sum.isRight) := measurable_option_elim false (measurable_const.sumElim measurable_const)
+  have hleft (z : Fin n → ι) : Measurable (fun t : List ι → Option S =>
+      addressWeight bias n z (fun _k p => t (List.ofFn p.2)) *
+        g z (fun _k p => t (List.ofFn p.2))) :=
+    ((measurable_addressWeight bias hbias.measurableSet_domain hbias.measurable_density n z).comp ht).mul ((hg z).comp ht)
+  have hright (z : Fin n → ι) : Measurable (fun t :
+      List ι → Option (S ⊕ bias.domain) =>
+      if (t (List.ofFn z)).any Sum.isRight = true then g z (untypedHistory Subtype.val n t) else 0) :=
+    ((hg z).comp (measurable_untypedHistory measurable_subtype_coe n)).ite
+      ((measurableSet_singleton true).preimage (hb.comp (measurable_pi_apply _))) measurable_const
+  rw [lintegral_tsum (fun z => (hleft z).aemeasurable),
+    lintegral_tsum (fun z => (hright z).aemeasurable)]
+  exact tsum_congr fun z => (lintegral_treeKernel_fixedAddress Q bias hbias s n z (hg z)).symm
 
 /-- Fixed-generation compensation for any payoff of the observed tree and
 selected address. In particular the payoff can read every reproduction family

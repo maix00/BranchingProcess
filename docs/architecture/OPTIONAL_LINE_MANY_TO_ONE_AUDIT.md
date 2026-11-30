@@ -45,10 +45,10 @@ The fixed-address identity is applied before summing over addresses and
 generations, as in the calculation proving Lemma 14.1. The general public
 identity accepts arbitrary nonnegative generation-measurable node payoffs;
 there is no active-set, line, antichain or optionality assumption.
-A private indicator-payoff helper specializes this identity to node-membership
-indicators, without a line assumption. The earlier public line-payoff wrapper
-was removed in favor of the more general public node-payoff theorem; no alias
-is retained. Only the mass-to-entrance corollaries
+The local-bias line-payoff entry restricts this identity to node-membership
+indicators and finite-history payoffs, without a line assumption. It contains
+no further density induction. The old harmonic line-payoff helper is removed;
+no alias is retained. Only the mass-to-entrance corollaries
 use the random-line antichain property. They require generation-observable
 membership, without separately assuming optionality for any line past.
 The earlier private line-specific fixed-address proof was removed.
@@ -96,25 +96,24 @@ stopping-time interface is not substituted for it.
   native filtration, independent of probability and spine bias.
 * `Process/Tree/Line/Optional.lean`: simple observability relative to an
   explicitly supplied filtration, without a branching model.
-* `Spine/StoppingLine/Mass.lean`: reusable line-mass observations and their
-  deterministic regrouping and truncation identities.
-* `Spine/Tree/Density/AdaptedPayoff.lean`: general all-depth many-to-one for
-  nonnegative adapted node payoffs. It has mathematical content independent
-  of lines and belongs outside `Lemmas/`.
-* `Spine/StoppingLine/ManyToOne.lean` and `Martingale.lean`: public theorem entries.
-  Both now use random lines plus generation observability, with no separate
-  optional-line input. The existing optional-line and simple-condition objects
-  remain available for literature terminology and other line results.
-* `Spine/StoppingLine/Lemmas/Truncation.lean`: only the specific generation-test
-  assembly, conditional recursion and domination steps. Cross-file helpers are
-  ordinary internal `lemma`s, imported with `import all`; tactical steps remain
-  private. They are not re-exported.
-* `Spine/Tree/Density/Martingale.lean`: ordinary generation specialization,
-  derived from the stopped-line theorem.
+* `Spine/LocalBias/StoppingLine/Mass.lean`: the single reusable line-mass
+  construction, deterministic regrouping and truncation identities, for arbitrary
+  local density products; no harmonic-only mass definition remains.
+* `Spine/LocalBias/ManyToOne.lean`: all-depth adapted-node compensation and
+  generation-history compensation. The harmonic history theorem specializes it.
+* `Spine/LocalBias/StoppingLine/ManyToOne.lean`: line payoff compensation and
+  mass/entrance corollaries. It keeps the same biased tree, not just its state path.
+* `Spine/LocalBias/StoppingLine/Martingale.lean`: the single frozen-mass proof.
+  All its recursion, measurability and domination helpers are private in this
+  module; no helper is exposed solely to cross a file boundary.
+* `Spine/StoppingLine/{ManyToOne,Martingale}.lean`: harmonic mathematical
+  specializations, with no repeated mass definition or probabilistic proof.
 
-`StoppingLine/` has three direct files and one `Lemmas/` directory containing
-one proof file; `Tree/Density/` has five direct files and `State/Observation/`
-four. There are no path or declaration aliases.
+The general line subject has three direct modules, the harmonic subject two.
+The former harmonic `Mass` and `Lemmas/Truncation` modules were removed without
+compatibility aliases. This proof fits in a single martingale entry, so there is
+no reason to make its helpers module-visible or create another `Lemmas/` chain.
+Reusable mass constructions and identities remain outside `Lemmas/`.
 
 ## Remaining obligations
 
@@ -235,3 +234,65 @@ information outside the complete descendant subtree, including later states
 of other branches. No counterexample or necessity result is claimed.
 The regression suite applies the payoff theorem to a set containing both
 a root and its child, which cannot be an antichain.
+
+
+## Local-bias line generalization (2026-11-30)
+
+Rechecked the published Biggins–Kyprianou PDF, §14, Lemmas 14.1 and 14.3,
+pp. 577–579. Shi, *Branching Random Walks* (2015), Chapter 4, Theorem 4.3,
+(4.12)–(4.13), supplies the fixed-address induction already generalized to
+`LocalBias`; the supplied Fudan *Branching random walk* notes (Fall 2023),
+p. 21, use the corresponding finite-depth spinal law. Those finite-depth
+identities are summed on the line; they do not by themselves assert a
+conditional decomposition at an arbitrary optional-line past.
+
+Let `r(s,ξ,i)` be the existing local density and `R_u` its guarded ancestral
+product. The new principal line formula is
+
+`E_Q[∑_(u∈L) R_u g_u(H_|u|)] = E_bias[∑_(u∈L∩spine) g_u(erase H_|u|)]`.
+
+It is a direct restriction of `LocalBias.lintegral_adaptedPayoff_eq`; it needs
+neither optionality nor an antichain. With an antichain the spinal indicator sum
+is exactly the entrance indicator, so `E_Q[W_L] = P_bias(hit L) ≤ 1`.
+A family-dependent local factor need not telescope to `h(child)/h(parent)`.
+Accordingly the single mass object now accepts `LocalBias`, and every harmonic
+entry passes `LocalBias.ofWeight h`. No finite offspring mean, moment, bounded
+line, ray coverage, standard Borel state space, or UI condition is added.
+Measurability of line mass and the spine-hit event only requires measurable
+node membership; their observational statements no longer require an antichain.
+
+The frozen-mass recursion is unchanged: boundary mass at generation `n` plus
+unexited mass at `n+1` has the same conditional mean as unexited mass at `n`.
+Only local density normalization and support are used, through the common
+fixed-address identities. The root belongs to the eligible domain and the
+ordinary offspring kernel remains Markov where the whole tree is constructed.
+The finite-history tuple compensation theorem is an address-preserving
+presentation of the same summed fixed-address density; its harmonic former
+summation proof was removed. It does not construct a second path law.
+
+Reviewed the pinned Mathlib revision `26573066084e6e2aa8526ea358bc43b66d96f970`
+and existing sources. The same native `lintegral_tsum`, `tsum_sigma'`,
+`martingale_of_setIntegral_eq_succ`, `integral_toReal`, and
+`Submartingale.ae_tendsto_limitProcess` are reused. No native definition or
+conditional-probability existence theorem is reimplemented. The ordinary
+`State/StrongBranching` API is already state-kernel general and unchanged.
+
+The complete historical harmonic line-mass proof, including mass definitions,
+finite-history summation and local conservation helpers, is retained independently
+in `LiteratureProofTest/BigginsKyprianou2004/LineMass`, recovered from root
+`44520e4e` / published `2f27a923987d95595a30a897063a59f6c39b5119`.
+Its manifest explicitly distinguishes the historical density-based recursion
+from literal transcription of the source's conditional-reproduction proof.
+Production and required tests do not import that advisory route.
+
+Required regressions cover a genuinely family-dependent bias, a mixed-depth
+non-covering line, arbitrary generation-observable membership, and the empty-line
+normalization distinction. Existing harmonic zero-weight-return tests now use
+the generic mass construction. BRW first-entrance already reaches the general
+adapted-payoff identity through the existing law transport; its separate
+first-hit sum turns disjoint events into the auxiliary IID hitting probability
+and is not a repeated branching density argument. Its assumptions are unchanged.
+
+No result here removes generation observability for arbitrary optional lines.
+In particular the full conditional statement of Lemma 14.2 and limit
+identification in the remaining-obligations section are not declared completed.

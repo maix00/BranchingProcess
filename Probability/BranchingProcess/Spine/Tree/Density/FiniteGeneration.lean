@@ -9,6 +9,7 @@ module
 public import Probability.BranchingProcess.Spine.Tree.Density.Weight
 public import Probability.BranchingProcess.Spine.Tree.Observation
 import Probability.BranchingProcess.Spine.LocalBias.Density.FiniteGeneration
+import Probability.BranchingProcess.Spine.LocalBias.ManyToOne
 
 /-!
 # Fixed-address densities on the canonical distinguished tree
@@ -80,23 +81,8 @@ theorem lintegral_generationPayoff_eq {S ι : Type*} [MeasurableSpace S]
         g z (fun _k p => t (List.ofFn p.2)) ∂State.treeKernel Q (some s.1)) =
     ∫⁻ t, ∑' z : Fin n → ι, if (t (List.ofFn z)).any Sum.isRight = true then
       g z (untypedHistory Subtype.val n t) else 0 ∂treeKernel Q hh harmonic (some (Sum.inr s)) := by
-  classical
-  have ht : Measurable (fun t : List ι → Option S =>
-      fun _k : Iic n => fun p : Unit × (Fin _k.1 → ι) => t (List.ofFn p.2)) := by fun_prop
-  have hb : Measurable (fun o : Option (S ⊕ {s // h s ≠ 0 ∧ h s ≠ ∞}) =>
-      o.any Sum.isRight) := measurable_option_elim false (measurable_const.sumElim measurable_const)
-  have hleft (z : Fin n → ι) : Measurable (fun t : List ι → Option S =>
-      addressWeight h n z (fun _k p => t (List.ofFn p.2)) *
-        g z (fun _k p => t (List.ofFn p.2))) :=
-    ((measurable_addressWeight hh n z).comp ht).mul ((hg z).comp ht)
-  have hright (z : Fin n → ι) : Measurable (fun t :
-      List ι → Option (S ⊕ {s // h s ≠ 0 ∧ h s ≠ ∞}) =>
-      if (t (List.ofFn z)).any Sum.isRight = true then g z (untypedHistory Subtype.val n t) else 0) :=
-    ((hg z).comp (measurable_untypedHistory measurable_subtype_coe n)).ite
-      ((measurableSet_singleton true).preimage (hb.comp (measurable_pi_apply _))) measurable_const
-  rw [lintegral_tsum (fun z => (hleft z).aemeasurable),
-    lintegral_tsum (fun z => (hright z).aemeasurable)]
-  exact tsum_congr fun z => (lintegral_treeKernel_fixedAddress Q hh harmonic s n z (hg z)).symm
+  exact LocalBias.lintegral_generationHistoryPayoff_eq Q (LocalBias.ofWeight h)
+    (LocalBias.ofWeight_isAdmissible Q hh harmonic) s n g hg
 
 /-- Shi Theorem 4.3, (4.11): sum the fixed-address densities after their induction. -/
 theorem treeKernel_finiteHistory {S ι : Type*} [MeasurableSpace S]
