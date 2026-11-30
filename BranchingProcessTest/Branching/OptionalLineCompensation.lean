@@ -1,7 +1,9 @@
-import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Conditional
+import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.FiniteGeneration
+import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Optional
 import Probability.Process.Tree.Line.Pasting
 import Mathlib.MeasureTheory.MeasurableSpace.Instances
 open Preorder Finset MeasureTheory ProbabilityTheory Combinatorics.UlamHarris Combinatorics.Branching
+open scoped ENNReal
 namespace OptionalSpinalCompensationExamples
 open Classical
 abbrev Path := Π n : ℕ, (Unit × (Fin n → Bool)) → Option Unit
@@ -74,6 +76,54 @@ example (Q : Kernel Unit (Step Bool Unit)) [IsMarkovKernel Q]
   BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_lineContinuation Q bias hbias s
     cut_optional (fun u _ => u.length + 3) (fun _ => measurable_const)
 
+-- The same non-simple optional cut now receives the finite-generation TOTAL
+-- density identity, including generation nodes whose paths have not hit it.
+noncomputable def treeCut (t : List Bool → Option Unit) : Set (Unit × List Bool) :=
+  @ite _ (t [true, true] = some ()) (Classical.propDecidable _) {((), [false])} ∅
+
+example (Q : Kernel Unit (Step Bool Unit)) [IsMarkovKernel Q]
+    (B : BranchingProcess.Spine.LocalBias Unit Bool) (hB : B.IsAdmissible Q)
+    (s : B.domain) (n : ℕ) :
+    (BranchingProcess.State.pathKernel Q (some s.1))⁻[
+      (fun x => BranchingProcess.Spine.LocalBias.totalWeight B n (frestrictLe n x)) |
+      cut_optional.measurableSpace] =ᵐ[BranchingProcess.State.pathKernel Q (some s.1)]
+      fun x => BranchingProcess.Spine.LocalBias.StoppingLine.mass B
+        (fun t => RootIndexed.Line.truncate (treeCut t) n)
+        (fun u => BranchingProcess.State.stateAt ((), u) x) := by
+  exact BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_totalWeight Q B hB s
+    (L := treeCut) cut_optional n
+
+-- Entrance of the actual distinguished ray, without any IsSimple assumption.
+example (Q : Kernel Unit (Step Bool Unit)) [IsMarkovKernel Q]
+    (B : BranchingProcess.Spine.LocalBias Unit Bool) (hB : B.IsAdmissible Q)
+    (s : B.domain) :
+    (∫⁻ t, BranchingProcess.Spine.LocalBias.StoppingLine.mass B treeCut t
+      ∂BranchingProcess.State.treeKernel Q (some s.1)) =
+      (BranchingProcess.Spine.LocalBias.treeKernel Q B hB (some (Sum.inr s)))
+        (BranchingProcess.Spine.LocalBias.StoppingLine.spineHit treeCut) := by
+  exact BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalMass_eq Q B hB s
+    (L := treeCut) cut_optional
+
+-- A payoff in the entire stopped information is accepted directly; the test
+-- does not manufacture a generation-measurable replacement or a new tree law.
+example (Q : Kernel Unit (Step Bool Unit)) [IsMarkovKernel Q]
+    (B : BranchingProcess.Spine.LocalBias Unit Bool) (hB : B.IsAdmissible Q)
+    (s : B.domain) (F : List Bool → Path → ℝ≥0∞)
+    (hF : ∀ u, Measurable[cut_optional.measurableSpace] (F u)) :
+    letI := BranchingProcess.Spine.LocalBias.reproductionKernel_isMarkovKernel Q B hB
+    (∫⁻ x, ∑' u : List Bool, if ((), u) ∈ cut x then
+      BranchingProcess.Spine.LocalBias.addressWeight B u.length u.get
+        (frestrictLe u.length x) * F u x else 0
+      ∂BranchingProcess.State.pathKernel Q (some s.1)) =
+    ∫⁻ x, ∑' u : List Bool,
+      if ((), u) ∈ cut (fun k p => (x k p).map (Sum.elim id Subtype.val)) ∧
+        (BranchingProcess.State.stateAt ((), u) x).any Sum.isRight = true then
+        F u (fun k p => (x k p).map (Sum.elim id Subtype.val)) else 0
+      ∂BranchingProcess.State.pathKernel
+        (BranchingProcess.Spine.LocalBias.reproductionKernel Q B) (some (Sum.inr s)) :=
+  BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalLinePayoff_eq
+    Q B hB s cut_optional F hF
+
 end OptionalSpinalCompensationExamples
 
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_addressWeight_ancestralPast
@@ -85,3 +135,19 @@ end OptionalSpinalCompensationExamples
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_lineContinuation
 #print axioms OptionalSpinalCompensationExamples.cut_optional
 #print axioms OptionalSpinalCompensationExamples.cut_not_simple
+
+#print axioms ProbabilityTheory.Tree.IsOptionalLine.measurable_censored_subset
+#print axioms ProbabilityTheory.Tree.IsOptionalLine.measurable_censored_no_strict_ancestor
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_normal
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_normal_map
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.traj_normalDescendantTrees
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_tree_append
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_fixedAddress_outside
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.pathKernel_complement_fixedAddress
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tsum_spineHit_indicator
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalLinePayoff_eq
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalMass_eq
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalMass_le_one
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalMass_eq_one_iff
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_unexitedMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_totalWeight

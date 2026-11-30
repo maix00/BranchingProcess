@@ -8,7 +8,7 @@ module
 
 public import Probability.BranchingProcess.Spine.LocalBias.ManyToOne
 public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Mass
-public import Probability.Process.Tree.Line.Basic
+public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Observation
 
 /-!
 # Many-to-one at generation-observable random lines
@@ -17,10 +17,6 @@ public import Probability.Process.Tree.Line.Basic
 
 In `ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine`:
 
-* `spineHit L` is the event that a distinguished node belongs to the line
-  evaluated on the same tree after erasing roles.
-* `measurableSet_spineHit` proves measurability from measurable node membership,
-  without an antichain assumption.
 * `lintegral_linePayoff_eq` gives `E[∑_(u∈L) R_u g_u] =
   E_bias[∑_(u∈L∩spine) g_u]` for nonnegative finite-history payoffs;
   even this formula does not require an antichain.
@@ -53,13 +49,6 @@ open Classical MeasureTheory Combinatorics.UlamHarris Combinatorics.Branching
 open scoped ENNReal
 
 variable {S ι : Type*} [MeasurableSpace S]
-
-/-- Entrance of the realized distinguished ray into the line on its untyped tree. -/
-def spineHit {bias : LocalBias S ι}
-    (L : (List ι → Option S) → Set (Unit × List ι)) :
-    Set (List ι → Option (S ⊕ bias.domain)) :=
-  {t | ∃ u, ((), u) ∈ L (fun v => (t v).map (Sum.elim id Subtype.val)) ∧
-    (t u).any Sum.isRight = true}
 
 variable [MeasurableSpace ι] [Countable ι] [MeasurableSingletonClass ι]
 
@@ -96,59 +85,6 @@ theorem lintegral_linePayoff_eq
     by_cases ht : ((), u) ∈ L (fun v => (t v).map (Sum.elim id Subtype.val)) <;>
       by_cases htag : (t u).any Sum.isRight = true <;> simp [F, ht, htag]; rfl
 
-omit [MeasurableSpace ι] [MeasurableSingletonClass ι] in
-/-- The actual distinguished-line entrance event is measurable. -/
-theorem measurableSet_spineHit {bias : LocalBias S ι}
-    {L : (List ι → Option S) → Set (Unit × List ι)} (hL : ∀ u : List ι, MeasurableSet {t | ((), u) ∈ L t}) :
-    MeasurableSet (spineHit (bias := bias) L) := by
-  have he : Measurable (fun t : List ι → Option (S ⊕ bias.domain) =>
-      fun v => (t v).map (Sum.elim id Subtype.val)) := by
-    have hm := measurable_option_map (measurable_id.sumElim
-      (measurable_subtype_coe : Measurable (Subtype.val : bias.domain → S)))
-    fun_prop
-  have ht : Measurable (fun o : Option (S ⊕ bias.domain) =>
-      o.any Sum.isRight) := measurable_option_elim false (measurable_const.sumElim measurable_const)
-  have hm := MeasurableSet.iUnion fun u =>
-    ((hL u).preimage he).inter
-      ((measurableSet_singleton true).preimage (ht.comp (measurable_pi_apply u)))
-  convert hm using 1
-  ext t
-  simp only [spineHit, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff,
-    Set.mem_preimage, Set.mem_singleton_iff, Function.comp_apply]
-
-omit [MeasurableSpace S] [MeasurableSpace ι] [Countable ι] [MeasurableSingletonClass ι] in
-private lemma sum_line_spine_indicator {bias : LocalBias S ι}
-    {L : (List ι → Option S) → Set (Unit × List ι)}
-    (hL : ∀ t, RootIndexed.IsLine (L t))
-    (t : List ι → Option (S ⊕ bias.domain))
-    (hf : ∃ f, distinguishedNodes t = Set.range (lineagePrefix f)) :
-    (∑' u : List ι, if ((), u) ∈ L (fun v => (t v).map (Sum.elim id Subtype.val)) ∧
-        (t u).any Sum.isRight = true then (1 : ℝ≥0∞) else 0) =
-      (spineHit L).indicator (fun _ => 1) t := by
-  obtain ⟨f, hf⟩ := hf
-  by_cases ht : t ∈ spineHit L
-  · obtain ⟨u, hu, htagu⟩ := ht
-    rw [Set.indicator_of_mem (show t ∈ spineHit L from ⟨u, hu, htagu⟩)]
-    rw [tsum_eq_single u]
-    · exact ite_eq_left ⟨hu, htagu⟩
-    · intro v hv
-      apply ite_eq_right
-      rintro ⟨hvmem, htagv⟩
-      have huc : u ∈ distinguishedNodes t := htagu
-      have hvc : v ∈ distinguishedNodes t := htagv
-      rw [hf] at huc hvc
-      obtain ⟨n, rfl⟩ := huc
-      obtain ⟨m, rfl⟩ := hvc
-      apply hv
-      rcases le_total m n with hmn | hnm
-      · exact congrArg Prod.snd ((hL _).eq hvmem hu ⟨rfl, lineagePrefix_prefix f hmn⟩)
-      · exact (congrArg Prod.snd ((hL _).eq hu hvmem ⟨rfl, lineagePrefix_prefix f hnm⟩)).symm
-  · rw [Set.indicator_of_notMem ht]
-    have hz (u : List ι) : (if ((), u) ∈ L (fun v =>
-        (t v).map (Sum.elim id Subtype.val)) ∧ (t u).any Sum.isRight = true
-        then (1 : ℝ≥0∞) else 0) = 0 := ite_eq_right (fun hu => ht ⟨u, hu⟩)
-    simp only [hz, tsum_zero]
-
 /-- Biggins–Kyprianou (2004), Lemma 14.1: the expected normalized line mass
 is the probability that the same canonical distinguished ray meets the line. -/
 theorem lintegral_mass_eq
@@ -169,7 +105,7 @@ theorem lintegral_mass_eq
   rw [← lintegral_indicator_one (measurableSet_spineHit (fun u => hL.measurableSet_mem ((), u)))]
   apply lintegral_congr_ae
   filter_upwards [ae_treeKernel_unique_spine Q bias hbias s] with t ht
-  exact sum_line_spine_indicator hL.isLine t ⟨ht.choose, ht.choose_spec.1.2⟩
+  exact tsum_spineHit_indicator hL.isLine t ⟨ht.choose, ht.choose_spec.1.2⟩
 
 /-- A generation-observable random line has normalized expected mass at most one. -/
 theorem lintegral_mass_le_one

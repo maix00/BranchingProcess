@@ -1930,7 +1930,30 @@
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_addressContinuation",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_lineContinuation",
         "OptionalSpinalCompensationExamples.cut_optional",
-        "OptionalSpinalCompensationExamples.cut_not_simple"
+        "OptionalSpinalCompensationExamples.cut_not_simple",
+        "ProbabilityTheory.Tree.IsOptionalLine.measurable_censored_subset",
+        "ProbabilityTheory.Tree.IsOptionalLine.measurable_censored_no_strict_ancestor",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_normal",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_normal_map",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.traj_normalDescendantTrees",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_tree_append",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_fixedAddress_outside",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.pathKernel_complement_fixedAddress",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tsum_spineHit_indicator",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalLinePayoff_eq",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalMass_eq",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalMass_le_one",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalMass_eq_one_iff",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_unexitedMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_totalWeight"
+      ]
+    },
+    "LiteratureProofTest/Shi2015/NormalTrees.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Shi2015.NormalTrees.treeKernel_normal",
+        "LiteratureProofTest.Shi2015.NormalTrees.treeKernel_normal_map",
+        "LiteratureProofTest.Shi2015.NormalTrees.traj_normalDescendantTrees"
       ]
     }
   }

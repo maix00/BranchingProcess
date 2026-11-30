@@ -16,8 +16,9 @@ proof-support declarations are documented in their owning modules.
 | Information at an optional line | `L ≼ M` implies `F_L ⊆ F_M`; stopping at a deterministic line recovers its past. Ordered optional lines form a native filtration, admitting conditional-expectation martingales and Lévy upward convergence to the generated stopped information. Ordered pasting has an exact stopped-information decomposition on its decision cells | [`Stopped`](Probability/Process/Tree/Line/Information/Stopped.lean), [`Pasting`](Probability/Process/Tree/Line/Pasting.lean), [`Information/Pasting`](Probability/Process/Tree/Line/Information/Pasting.lean) |
 | Strong branching at optional lines | Given `F_L`, observed distinct boundary vertices have complete descendant-tree law `⊗ᵢ P_(X_(Rᵢ))`. Localized identities cover empty lines and random cardinality; conditional integration allows nonnegative infinite payoffs depending on the stopped information, with arbitrary measurable states, state-dependent offspring kernels and jointly distributed initial roots | [`State/StrongBranching`](Probability/BranchingProcess/State/StrongBranching.lean) |
 | Adapted node many-to-one | For any nonnegative payoff known at each node's generation, `E[∑_u W_u F_u] = E_spine[∑_(u∈spine) F_u]`; active nodes need not form a line | [`Density/AdaptedPayoff`](Probability/BranchingProcess/Spine/Tree/Density/AdaptedPayoff.lean) |
-| Random-line mass | For measurable normalized local family-dependent bias, `E[W_L] = P_spine(spine hits L) ≤ 1`; equality to one is equivalent to almost-sure entrance. Membership may use the entire current generation; no separate optionality assumption is imposed | [`LocalBias/StoppingLine/ManyToOne`](Probability/BranchingProcess/Spine/LocalBias/StoppingLine/ManyToOne.lean) |
+| Optional-line many-to-one and entrance | `E[∑_(u∈L) R_u F_u] = E_spine[∑_(u∈L∩spine) F_u]` for nonnegative stopped-observable payoffs on any optional line; `E[W_L] = P_spine(spine hits L) ≤ 1`, with equality exactly for almost-sure entrance. No generation observability is required | [`LocalBias/StoppingLine/Optional`](Probability/BranchingProcess/Spine/LocalBias/StoppingLine/Optional.lean) |
 | Conditional continuation mass at arbitrary optional lines | From an eligible root, `E[∑_(u∈L) R_u W_(m_u)(T_u) | F_L] = ∑_(u∈L) R_u`; continuation depths may be random and known at the line. Actual ancestral weights have proved stopped measurability and endpoint support; no generation-observability or coverage condition is imposed | [`LocalBias/StoppingLine/Conditional`](Probability/BranchingProcess/Spine/LocalBias/StoppingLine/Conditional.lean) |
+| Finite-generation mass at any optional line | `E[W_n ∣ F_L] = W_(L∧n)`, including unexited generation weights, with no simplicity, coverage or uniform-integrability assumption | [`LocalBias/StoppingLine/FiniteGeneration`](Probability/BranchingProcess/Spine/LocalBias/StoppingLine/FiniteGeneration.lean) |
 | Generation-truncated line mass | The frozen boundary mass `S_n = ∑_(k<n) A_k + U_n` is a native nonnegative martingale with `E[S_n]=1` and an almost-sure limit. The ordinary generation-density martingale is its empty-line special case | [`LocalBias/StoppingLine/Martingale`](Probability/BranchingProcess/Spine/LocalBias/StoppingLine/Martingale.lean), [`Density/Martingale`](Probability/BranchingProcess/Spine/Tree/Density/Martingale.lean) |
 | First-entrance exponential mass | For an i.i.d. BRW with boundary-normalized tilt, `E[W_B] = P̂(∃ n, S_n ∈ B) ≤ 1`; expectation is one exactly when the tilted spine enters `B` almost surely | [`Spine/StoppingLine/FirstEntrance`](Probability/BranchingRandomWalk/Spine/StoppingLine/FirstEntrance.lean) |
 
@@ -31,8 +32,7 @@ reproduction information.
 offspring-kernel model. The full-family law requires each observed address to
 have countable range; the optional line itself needs no countable-range,
 bounded-depth or path-coverage assumption. Continuous-time life-history
-models, the original-to-biased-tree entrance-probability identity for line rules using
-information beyond the node's generation, line-indexed optional
+models, line-indexed optional
 sampling and identification of the truncated-mass limit with `W_L` remain
 separate obligations. The latter identification needs expectation preservation. The
 first-entrance mass identity above is the additive BRW specialization.
@@ -74,9 +74,13 @@ See [`Density/FiniteGeneration`](Probability/BranchingProcess/Spine/Tree/Density
 [`Density/Conditional`](Probability/BranchingProcess/Spine/Tree/Density/Conditional.lean),
 [`Tree/Observation`](Probability/BranchingProcess/Spine/Tree/Observation.lean),
 and [`Tree/PathLaw`](Probability/BranchingProcess/Spine/Tree/PathLaw.lean).
-Ordinary descendant trees retain their original conditional product laws,
-including zero-weight branches:
-[`Tree/Normal`](Probability/BranchingProcess/Spine/Tree/Normal.lean).
+Ordinary descendant trees retain their original conditional product laws
+under arbitrary admissible local bias:
+[`LocalBias/Tree/Normal`](Probability/BranchingProcess/Spine/LocalBias/Tree/Normal.lean).
+For each fixed address `u`, the joint law of the complete outside observation
+and the event `u ∈ spine` has density `R_u` relative to the original outside
+observation:
+[`LocalBias/Density/Complement`](Probability/BranchingProcess/Spine/LocalBias/Density/Complement.lean).
 For arbitrary admissible local family bias, the erased complete tree law satisfies
 `P̂ = P.withDensity(W∞) + P̂.restrict {W∞=∞}`, where `W∞=lim Mₙ` in the extended
 nonnegative reals. Its density martingale is uniformly integrable exactly when
