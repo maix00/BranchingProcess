@@ -119,7 +119,8 @@ theorem condExp_optionalMass
       (fun x => L (readTree x)))
     (hM : Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
       (fun x => M (readTree x)))
-    (hle : ∀ t, RootIndexed.Line.Precedes (L t) (M t))
+    (hle : ∀ᵐ x ∂State.pathKernel Q (some s.1),
+      RootIndexed.Line.Precedes (L (readTree x)) (M (readTree x)))
     (hmean : (∫⁻ x, mass (LocalBias.ofWeight h) M (readTree x) ∂State.pathKernel Q (some s.1)) = 1) :
     (State.pathKernel Q (some s.1))[
       (fun x => (mass (LocalBias.ofWeight h) M (readTree x)).toReal) | hL.measurableSpace]

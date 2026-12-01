@@ -1973,7 +1973,25 @@
         "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.tendsto_eLpNorm_one_truncateMass",
         "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.condExp_optionalMass",
         "OptionalSpinalCompensationExamples.empty_line_sampling_fails",
-        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_totalWeight_eq_generation_condExp"
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_totalWeight_eq_generation_condExp",
+        "Combinatorics.UlamHarris.RootIndexed.Line.supremum_eq_of_forall_precedes",
+        "Combinatorics.UlamHarris.RootIndexed.Line.truncate_precedes_iff",
+        "ProbabilityTheory.Tree.measurableSet_truncate_mem",
+        "ProbabilityTheory.BranchingProcess.State.isOptionalLine_truncate_of_isSimple",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_generationMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.unexitedMass_eq_generationMass_add_avoiding",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.IsL1Dissecting",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_unexitedMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_avoidingMass_eq_unexited_succ",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_lintegral_unexitedMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.isL1Dissecting_iff_lintegral_mass_eq_one",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.isL1Dissecting_iff_spineHit",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.martingale_mass_of_isL1Dissecting",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_of_isL1Dissecting",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.isL1Dissecting_iff_lintegral_mass_eq_one",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.isL1Dissecting_iff_spineHit",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.martingale_mass_of_isL1Dissecting",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_tendsto_mass_of_isL1Dissecting"
       ]
     },
     "LiteratureProofTest/Shi2015/NormalTrees.lean": {

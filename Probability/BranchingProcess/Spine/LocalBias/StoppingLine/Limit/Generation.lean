@@ -44,22 +44,6 @@ variable {S α : Type*} [MeasurableSpace S] [MeasurableSpace α]
   [Countable α] [MeasurableSingletonClass α]
 set_option backward.isDefEq.respectTransparency false
 
-omit [MeasurableSpace α] [MeasurableSingletonClass α] in
-private lemma measurable_generation
-    (Q : Kernel S (Step α S)) (B : LocalBias S α) (hB : B.IsAdmissible Q)
-    {L : (List α → Option S) → Set (Unit × List α)}
-    (hs : ∀ u : Unit × List α,
-      MeasurableSet[State.treeFiltration u.2.length] {t | u ∈ L t}) (n : ℕ) :
-    Measurable (generationMass B L n) := by
-  apply Measurable.tsum
-  intro z
-  have hz := hs ((), List.ofFn z)
-  change MeasurableSet[State.treeFiltration (List.ofFn z).length]
-    {t | ((), List.ofFn z) ∈ L t} at hz
-  rw [List.length_ofFn] at hz
-  exact ((measurable_addressWeight B hB.measurableSet_domain hB.measurable_density n z).comp
-    (State.measurable_treeHistory n)).ite ((State.treeFiltration.le n) _ hz) measurable_const
-
 /-- The native generation-martingale limit dominates line mass even when
 expected mass is lost; equality is not asserted under mere optionality. -/
 theorem ae_mass_le_limitProcess
@@ -104,7 +88,8 @@ theorem tendsto_eLpNorm_one_truncatedMass
     integrable_toReal_of_lintegral_ne_top hm.aemeasurable (hmean.trans_ne ENNReal.one_ne_top)
   have hA n : AEStronglyMeasurable (A n) P := by
     apply Measurable.aestronglyMeasurable
-    exact Finset.measurable_fun_sum _ (fun k _ => (measurable_generation Q B hB hs k).ennreal_toReal)
+    exact Finset.measurable_fun_sum _ (fun k _ => (measurable_generationMass B hB.measurableSet_domain hB.measurable_density
+      (fun u => hL.measurableSet_mem ((), u)) k).ennreal_toReal)
   have hbelow n : ∀ᵐ t ∂P, 0 ≤ A n t ∧ A n t ≤ truncatedMass B L n t ∧ A n t ≤ Y t := by
     filter_upwards [hfin] with t ht
     exact ⟨sum_nonneg (fun _ _ => ENNReal.toReal_nonneg),

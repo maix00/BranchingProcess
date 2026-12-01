@@ -17,6 +17,7 @@ public import Probability.Process.Tree.Line.FirstEntrance
 In `ProbabilityTheory.Tree`:
 
 * `IsRandomLine.truncate` proves that `ω ↦ L(ω)_n` is a random line.
+* `measurableSet_truncate_mem` preserves generation observability.
 * `isOptionalLine_truncate_of_ancestral_mem` proves optionality of `L_n`
   when each `{u ∈ L}` uses initial and strict-ancestor reproduction
   information. Addresses are countable only in the optionality theorem.
@@ -48,6 +49,23 @@ theorem IsRandomLine.truncate {L : Ω → Set (RootIndexed.TreeNode Root α)}
   · simp only [Set.mem_union, Set.mem_ofPred_eq, hu, or_true, Set.ofPred_true]
     exact MeasurableSet.univ
   · simpa only [Set.mem_union, Set.mem_ofPred_eq, hu, or_false] using hL.measurableSet_mem u
+
+/-- Generation-observable membership is preserved by truncation, for any
+native generation filtration. Optionality is a separate property. -/
+theorem measurableSet_truncate_mem
+    {L : Ω → Set (RootIndexed.TreeNode Root α)}
+    (ℱ : Filtration ℕ mΩ)
+    (hs : ∀ u, MeasurableSet[ℱ u.2.length] {ω | u ∈ L ω}) (n : ℕ)
+    (u : RootIndexed.TreeNode Root α) :
+    MeasurableSet[ℱ u.2.length] {ω | u ∈ RootIndexed.Line.truncate (L ω) n} := by
+  apply measurableSet_firstEntrance_mem (fun u => ℱ u.2.length)
+    (fun {v u} h => ℱ.mono h.2.length_le)
+    (fun ω => L ω ∪ {v | v.2.length = n})
+  intro v
+  by_cases hv : v.2.length = n
+  · simp only [Set.mem_union, Set.mem_ofPred_eq, hv, or_true, Set.ofPred_true]
+    exact MeasurableSet.univ
+  · simpa only [Set.mem_union, Set.mem_ofPred_eq, hv, or_false] using hs v
 
 /-- The same ancestral target rule decides both original and truncated stopping. -/
 theorem isOptionalLine_truncate_of_ancestral_mem

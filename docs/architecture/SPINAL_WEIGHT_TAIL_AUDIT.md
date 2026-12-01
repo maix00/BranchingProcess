@@ -1096,6 +1096,11 @@ No old-path shim or name alias remains.
 
 ### Next priorities after this endpoint result
 
+Subsequent stopping-line work has completed the 14.3–14.4 limit/sampling
+assertions, canonical simple-line truncation and weighted-dissection equivalence.
+The current remaining priorities are recorded in `OPTIONAL_LINE_MANY_TO_ONE_AUDIT.md`;
+the list below retains this endpoint stage’s original dependency order.
+
 1. Stop-line Lemmas 14.3–14.4: identify truncated-mass limits under explicit
    expectation preservation, then derive line-indexed optional sampling from
    the completed finite-generation conditional formula. These directly use the

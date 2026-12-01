@@ -21,6 +21,7 @@ In `Combinatorics.UlamHarris.RootIndexed.Line`:
 * `descendantClosure_supremum` proves `D_(sup L) = ⋂ i, D_(L i)`.
 * `supremum_precedes_iff` is the universal property:
   `sup L ≼ M ↔ ∀ i, L i ≼ M`.
+* `supremum_eq_of_forall_precedes` identifies any greatest member.
 * `precedes_supremum` proves `L i ≼ sup L` for each index.
 
 The family index and root/child types are arbitrary. This uses the ancestral
@@ -71,6 +72,13 @@ theorem precedes_supremum (L : I → Set (TreeNode Root α)) (i : I) :
   have hd := subset_descendantClosure (supremum L) hu
   rw [descendantClosure_supremum] at hd
   exact Set.mem_iInter.mp hd i
+
+/-- A greatest member of an indexed family is its ancestral supremum. -/
+theorem supremum_eq_of_forall_precedes (L : I → Set (TreeNode Root α)) (i : I)
+    (hLi : IsLine (L i)) (hle : ∀ j, Precedes (L j) (L i)) : supremum L = L i :=
+  Precedes.antisymm ((supremum_precedes_iff L (L i)).mpr hle)
+    (precedes_supremum L i) (isLine_supremum L) hLi
+
 
 end Combinatorics.UlamHarris.RootIndexed.Line
 

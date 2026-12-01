@@ -21,6 +21,8 @@ In `ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine`:
 * `mass bias L` is the sum of ancestral local-density products on `L`.
 * `measurable_mass` observes this mass for countable slots and measurable node membership;
   neither an antichain nor a probability law is needed.
+* `measurable_generationMass` proves measurability of each generation contribution.
+* `unexitedMass_eq_generationMass_add_avoiding` separates strict and inclusive avoidance.
 * `generationMass bias L n` is its contribution at depth `n`.
 * `unexitedMass bias L n` sums weights at depth `n` before any
   strict ancestor has reached `L`.
@@ -86,6 +88,20 @@ noncomputable def truncatedMass (bias : LocalBias S ι)
   exact ((measurable_addressWeight bias hD hr u.length u.get).comp
     (State.measurable_treeHistory u.length)).ite
       (hL u) measurable_const
+
+/-- Measurability of the contribution from one generation requires only
+measurable membership; neither a line nor a probability law is needed. -/
+@[fun_prop] theorem measurable_generationMass [Countable ι]
+    (B : LocalBias S ι) (hD : MeasurableSet B.domain)
+    (hr : ∀ i, Measurable (Function.uncurry (fun s ξ => B.density s ξ i)))
+    {L : (List ι → Option S) → Set (Unit × List ι)}
+    (hL : ∀ u : List ι, MeasurableSet {t | ((), u) ∈ L t}) (n : ℕ) :
+    Measurable (generationMass B L n) := by
+  apply Measurable.tsum
+  intro z
+  exact ((measurable_addressWeight B hD hr n z).comp
+    (State.measurable_treeHistory n)).ite (hL _) measurable_const
+
 
 omit [MeasurableSpace S] in
 /-- Regroup the same node weights by their generations, using the native
@@ -199,6 +215,62 @@ theorem tendsto_sum_generation_toReal (B : LocalBias S ι)
   have hf k := ne_top_of_tsum_ne_top hs k
   have ht := (ENNReal.hasSum_toReal hs).tendsto_sum_nat
   rwa [← ENNReal.tsum_toReal_eq hf, ← mass_eq_tsum_generation] at ht
+
+
+omit [MeasurableSpace S] in
+/-- Strictly unexited generation mass consists of members on the line itself
+and members with no ancestor on the line, including themselves. The second
+term is the convention used in Kyprianou (2000), Definition 3, pp. 409–410. -/
+theorem unexitedMass_eq_generationMass_add_avoiding
+    (B : LocalBias S ι) (L : (List ι → Option S) → Set (Unit × List ι))
+    (t : List ι → Option S) (hL : Combinatorics.UlamHarris.RootIndexed.IsLine (L t)) (n : ℕ) :
+    unexitedMass B L n t = generationMass B L n t +
+      generationMass B (fun t => (Combinatorics.UlamHarris.RootIndexed.Line.descendantClosure
+        (L t))ᶜ) n t := by
+  classical
+  unfold unexitedMass generationMass
+  rw [← tsum_add]
+  apply tsum_congr
+  intro z
+  have hlen : (List.ofFn z).length = n := List.length_ofFn
+  have hmem : ((), List.ofFn z) ∈ L t →
+      ∀ k < n, ((), (List.ofFn z).take k) ∉ L t := by
+    intro hz k hk hkm
+    have he := hL.eq hkm hz ⟨rfl, List.take_prefix k _⟩
+    have hd := congrArg (fun u : Unit × List ι => u.2.length) he
+    simp only [List.length_take, List.length_ofFn, Nat.min_eq_left hk.le] at hd
+    omega
+  have hdesc : ((), List.ofFn z) ∈
+      Combinatorics.UlamHarris.RootIndexed.Line.descendantClosure (L t) ↔
+      ∃ k ≤ n, ((), (List.ofFn z).take k) ∈ L t := by
+    simpa only [Combinatorics.UlamHarris.RootIndexed.Line.precedes_iff_subset_descendantClosure,
+      Set.singleton_subset_iff, Set.mem_singleton_iff, forall_eq, List.length_ofFn] using
+      (Combinatorics.UlamHarris.RootIndexed.Line.precedes_iff_prefix
+        (L := L t) (M := {((), List.ofFn z)}))
+  have htake : (List.ofFn z).take n = List.ofFn z := by
+    simpa only [List.length_ofFn] using (List.take_length (l := List.ofFn z))
+  by_cases hb : ∀ k < n, ((), (List.ofFn z).take k) ∉ L t
+  · by_cases hm : ((), List.ofFn z) ∈ L t
+    · have hd := hdesc.mpr ⟨n, le_rfl, by simpa only [htake] using hm⟩
+      simp only [hm, hd, Set.mem_compl_iff, not_true_eq_false, ite_true, ite_false, add_zero]
+      exact ite_eq_left hb
+    · have hd : ((), List.ofFn z) ∉
+          Combinatorics.UlamHarris.RootIndexed.Line.descendantClosure (L t) := by
+        rintro hd
+        obtain ⟨k, hk, hkm⟩ := hdesc.mp hd
+        rcases hk.lt_or_eq with hk | rfl
+        · exact hb k hk hkm
+        · exact hm (by simpa only [htake] using hkm)
+      simp only [hm, hd, Set.mem_compl_iff, not_false_eq_true, ite_true, ite_false, zero_add]
+      exact ite_eq_left hb
+  · have hm : ((), List.ofFn z) ∉ L t := fun h => hb (hmem h)
+    have hd : ((), List.ofFn z) ∈
+        Combinatorics.UlamHarris.RootIndexed.Line.descendantClosure (L t) := by
+      have hex := hb
+      push Not at hex
+      obtain ⟨k, hk, hkm⟩ := hex
+      exact hdesc.mpr ⟨k, hk.le, hkm⟩
+    simp only [hb, hm, hd, Set.mem_compl_iff, not_true_eq_false, ite_false, zero_add]
 
 
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine

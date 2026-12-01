@@ -185,11 +185,17 @@ new conditional-law interface or sigma-algebra was reimplemented.
 
 ### Exact hypothesis boundary and regression
 
-Ancestral precedence in the sampling signatures is pointwise on canonical
-state-tree realizations, as in the existing stopped-information monotonicity
-interface. An extension allowing only almost-sure precedence would need an
-appropriate completed-information or null-modification argument and is not
-claimed here. This is an explicit interface boundary, not a necessity claim.
+The public sampling and expected-mass monotonicity signatures now require
+ancestral precedence only **almost surely under the original path law**.
+The pointwise proof is private proof support. Given `L≼M` a.s., use the existing
+optional supremum `J=L∨M`. It is pointwise after `L` and equals `M` a.s.; its
+mass therefore agrees with `W_M` under the original law. Apply pointwise
+sampling to `(L,J)` and use native AE congruence of conditional expectations.
+The conditioning information `F_L` is unchanged. In particular no original-law
+null set is transferred to the full biased law, whose global AC is not assumed.
+The native **line-family filtration** still takes pointwise family order;
+weakening pairwise sampling does not magically make nonmonotone raw sigma
+algebras into a filtration. No old pointwise public alias is retained.
 
 Mean preservation is not automatic. The root line precedes the empty line, but
 root mass is one and empty-line mass is zero. Thus optional sampling cannot hold
@@ -218,40 +224,144 @@ already give the usual possible non-UI density martingale. Nor is deterministic
 coverage of all address rays imposed; the exact expectation criterion remains
 almost-sure entrance of the distinguished ray under the biased law.
 
-## Next dependency: Kyprianou (2000)
+## Dissection and source classification completed in this stage
 
 A. E. Kyprianou, *Martingale convergence and the stopped branching random walk*,
 Probability Theory and Related Fields 116 (2000), 405–419,
 [DOI](https://doi.org/10.1007/s004409900036), was checked in the preserved
 published PDF: Definition 3, pp. 409–410; Lemma 5, pp. 410–411; Theorem 6,
-pp. 411–413; Corollaries 7–8, p. 413; Theorem 9, p. 414.
+pp. 411–413; Corollaries 7–8, p. 413; Theorem 9, p. 414. Biggins–Kyprianou
+(2004), Lemma 14.3, p. 578, and Theorem 6.1 / Lemma 6.2, p. 557, were reread
+as well. These are distinct results; a fixed-line limit is not a line-family limit.
 
-1. Theorem 6 and Corollary 7's expected-mass/entrance core already have the
-   stronger general local-bias optional-line owner. A remaining adapter must
-   identify the source's **L¹-dissection** (vanishing expected unexited mass)
-   with this criterion. Check the convention carefully: `unexitedMass n`
-   excludes strict ancestors, whereas the source's `A_L(n)` also excludes the
-   node itself. Its generation-line contribution must be removed before an
-   exact formula is claimed. This is a missing identification, not a second
-   random-line definition.
-2. Corollary 8's mean-one martingale part now follows from
-   `martingale_optionalMass` once the dissection criterion is transported.
-   The non-preserving supermartingale case needs a conditional mass inequality;
-   it is not asserted by the new equality theorem. The source's almost-sure
-   dissection and its descendant-line partition requirement are distinct from
-   arbitrary optionality; its Lemma 4 explicitly warns about this distinction.
-3. Increasing-line convergence to the **ordinary generation limit**, and
-   Theorem 9's iff involving the additive model's log moment and strict drift,
-   remain open. The new finite-generation truncation limit identifies `W_L`
-   for one line, not a limit over an increasing family of lines. Those results
-   require the appropriate information exhaustion, escape/coverage and UI
-   hypotheses; none is silently supplied by mean one at every line.
+### Simple optional-line truncation
 
-One additional source assertion remains separate: the general optionality of
-`L∧n` for a **simple optional** `L` is still only implemented for the ancestral-
-observable subclass in `Process/Tree/Line/Truncation.lean`. The new limit and
-sampling proofs do not assume it and do not close that classification assertion.
+`State.isOptionalLine_truncate_of_isSimple` proves the full classification
+assertion of Biggins–Kyprianou Lemma 14.3 **in the canonical state observation
+model**, for arbitrary root, child and measurable state types. It needs no
+probability law, countability, independence, generation bound on `L`, or moment.
+The generic `Tree.measurableSet_truncate_mem` separately preserves generation
+observability for any native filtration, so the resulting cuts are simple too.
 
-These are the next source-specific obligations. Continuous-time life-history
-models remain outside this discrete state-kernel realization. No thesis source
-or PDF was changed in this work.
+For a deterministic test line `ℓ`, the new combinatorial identity is
+
+`L∧n ≼ ℓ ↔ L ≼ {u∈ℓ : |u|<n}`.
+
+The right event is optional-line measurable in the past of the shortened test
+line, but that past is generally larger than `F_ℓ`. Generation observability
+supplies the missing step: erase every state after generation `n` to `none`.
+Membership of all relevant ancestors is unchanged. The erasure map, from
+`F_ℓ`, is measurable into the past of the shortened test line: it preserves
+permitted earlier reproduction observations and makes every later observation
+constant. Pulling back the event gives its `F_ℓ` measurability. The erasure is
+private proof support, not a new random process or model. No lattice
+intersection/distributivity identity for arbitrary sigma algebras is assumed.
+
+This compatibility of observations is why the result belongs to
+`BranchingProcess/State/Observation`, rather than being claimed for an arbitrary
+unrelated `past` family. `Process/Tree/Line/Truncation` retains its general
+ancestral-information subclass and the native generation-observability lemma.
+Each is a different natural scope, with no duplicate line construction.
+
+The simplicity condition cannot just be ignored. For example, in a full binary
+state tree with independent nondegenerate child-state coins, let `C` depend on
+the state at address `(right,right,left)` and put `L={left}` on `C`, `L=∅`
+otherwise. This is optional because `C` lies outside the left subtree. But
+`L∧2 ≼ {left,(right,right)}` iff `C`; that test line's past excludes reproduction
+at `(right,right)`, so cannot observe `C`. Thus the truncated line is not
+optional. This is an explicit mathematical counterexample; the required Lean
+regressions separately retain the established non-simple optional example and
+check the simple-cut theorem's actual generation-information signature.
+
+### Exact weighted dissection predicate and limiting identity
+
+`LocalBias.StoppingLine.IsL1Dissecting B L μ` has the source's inclusive
+convention:
+
+`E_μ[ generationMass B (complement (descendantClosure L)) n ] → 0`.
+
+It is defined for an arbitrary measure on the existing state tree, without
+introducing a second mass, population, line or biased law. Descendant closure
+includes the line itself. Hence the summands are precisely generation nodes
+with no ancestor in `L`, **including themselves**, as in source Definition 3.
+This is not ordinary almost-sure dissection of the realized tree.
+
+The existing `unexitedMass B L n`, in contrast, only excludes **strict**
+ancestors. The reusable deterministic identity now in `Mass.lean` is
+
+`unexitedMass_n = generationMass_L,n + generationMass_(D_Lᶜ),n`.
+
+For any arbitrary optional line, finite-generation conditional normalization
+then proves the two exact expectation identities
+
+`E unexitedMass_n = 1 − ∑_(k<n) E generationMass_L,k`,
+
+`E generationMass_(D_Lᶜ),n = E unexitedMass_(n+1)`.
+
+The second is an **expectation** identity, not pointwise equality of those
+random variables. Monotone summation and the existing `mass_eq_tsum_generation`
+give `E unexitedMass_n → 1−E W_L`. No generation adaptation is used. Thus source
+weighted dissection is equivalent to `E W_L=1`. Composing with the already
+proved optional-line entrance identity gives exactly Corollary 7:
+
+`IsL1Dissecting ↔ E W_L=1 ↔ P_bias(spineHit L)=1`.
+
+Expected mass at most one is still the original entrance theorem, not a second
+implementation. The proof uses native `lintegral_finsetSum`, `lintegral_tsum`,
+continuous finite ENNReal subtraction, native AE congruence and existing cut
+algebra. `measurable_generationMass` is owned by the general mass module and
+replaces the former generation-limit module's specialized measurability proof.
+
+### Increasing line families: completed scope and next obligations
+
+`martingale_mass_of_isL1Dissecting` instantiates the existing native
+`Tree.IsOptionalLine.filtration` on any index preorder. For a countable sequence,
+`ae_tendsto_mass_of_isL1Dissecting` proves a finite a.s. mass limit, by mean-one
+nonnegative martingale convergence. Ordinary almost-sure dissection and escape
+to infinity are unnecessary for these assertions alone. Harmonic versions only
+instantiate `LocalBias.ofWeight`; no separate predicate or proof is maintained.
+This completes and strengthens the **mean-preserving** part of Kyprianou
+Corollary 8. The non-preserving supermartingale part still needs the conditional
+mass inequality, not just unconditional expected-mass monotonicity. Existing
+optional pasting and localization are the relevant next tools for that step.
+
+Identification of this line-family limit with the **ordinary generation limit**
+is still a separate obligation. Biggins–Kyprianou Theorem 6.1 assumes, for every
+fixed generation `n`, that `W_(L[t]∧n)→W_n` a.s.; Lemma 6.2 gives the
+finite-generation weighted-escape criterion. These statements and the
+corresponding Kyprianou Theorem 9 identification/iff are not certified by the
+new existence theorem. The source explicitly says that ordinary generation
+mean convergence can fail in its intended applications, so adding global UI
+or global absolute continuity would not adequately formalize the source result.
+
+Without any escape/information condition, identifying the two limits is false.
+A concrete general-local-bias example is a one-child chain whose child's state
+is a fresh fair coin and whose local factor is `2` for state `true`, `0` for
+state `false`. The domain is all states, and the expected factor is one at
+every parent. Its ordinary density is `2^n` while the first `n` coins are true,
+then zero; the probability all coins are true is `lim 2^(−n)=0`, so its ordinary
+limit is zero a.s. The constant root-line family is optional, increasing,
+weighted-dissecting, and has mass identically one. It therefore has a different
+limit. This is a mathematical counterexample and dependence audit, not a claim
+that a full Lean model for this example has been added. The already formalized
+root/empty example continues to show why expected-mass preservation itself
+cannot be dropped.
+
+Remaining dependencies, in order:
+
+1. Prove the conditional mass inequality for non-preserving ordered optional
+   lines and derive the nonnegative line-mass supermartingale case.
+2. Prove the exact finite-generation escape/approximation criterion of
+   Biggins–Kyprianou Lemma 6.2. Then implement the two-sided limit identification
+   of Theorem 6.1 using the existing conditional identities and native limiting
+   tools, retaining the non-UI regime.
+3. Connect the source's ordinary a.s. dissection and shifted-line partition
+   assumptions when using Kyprianou Lemma 4; it explicitly warns that these are
+   not interchangeable with arbitrary optionality.
+4. Only then address Kyprianou Theorem 9's additive log-moment/strict-drift iff.
+   General state kernels have no intrinsic additive drift, so this is a
+   specialization with its own mathematical hypotheses, not a universal local-
+   bias assumption.
+
+Continuous-time life-history models are not asserted by this discrete state
+realization. No thesis source or PDF was changed.

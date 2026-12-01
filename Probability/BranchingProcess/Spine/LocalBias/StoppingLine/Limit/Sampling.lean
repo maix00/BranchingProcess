@@ -6,6 +6,7 @@ Authors: WANG Yiyang
 module
 
 public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.Convergence
+public import Probability.Process.Tree.Line.Supremum
 public import Mathlib.Probability.Martingale.Basic
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 
@@ -25,8 +26,8 @@ In `ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine`:
 This extends Biggins–Kyprianou, *Measure change in multitype branching*
 (2004), Lemma 14.4, p. 579, DOI 10.1239/aap/1086957585, from simple to arbitrary
 optional lines and from harmonic weights to admissible local family bias.
-Earlier-line expectation preservation is derived from spine entrance, not
-assumed. Native conditional-expectation tower and continuity of set integrals
+The order is required only almost surely under the original law.
+Earlier-line expectation preservation is derived, not assumed. Native conditional-expectation tower and continuity of set integrals
 under the already proved `L¹` truncation limit supply the sampling identity.
 No generation observability or path coverage is imposed.
 -/
@@ -75,7 +76,7 @@ private lemma lintegral_mass_path_eq_tree
 
 /-- Expected optional-line mass decreases along ancestral precedence. This is
 spine-entrance monotonicity, not a pointwise comparison of the random masses. -/
-theorem lintegral_optionalMass_mono
+private lemma lintegral_mass_mono_of_precedes
     (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
     (B : LocalBias S α) (hB : B.IsAdmissible Q) (s : B.domain)
     {L M : (List α → Option S) → Set (Unit × List α)}
@@ -112,7 +113,7 @@ theorem lintegral_optionalMass_mono
 /-- Biggins–Kyprianou (2004), Lemma 14.4, for arbitrary optional lines and
 admissible local bias. The later line's mean-one assumption is indispensable;
 the earlier line's mean-one property follows and is not an extra premise. -/
-theorem condExp_optionalMass
+private lemma condExp_mass_of_precedes
     (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
     (B : LocalBias S α) (hB : B.IsAdmissible Q) (s : B.domain)
     {L M : (List α → Option S) → Set (Unit × List α)}
@@ -135,7 +136,7 @@ theorem condExp_optionalMass
     · rw [lintegral_mass_path_eq_tree Q B hB s.1 hL]
       exact lintegral_optionalMass_le_one Q B hB s hL
     · rw [← hmean]
-      exact lintegral_optionalMass_mono Q B hB s hL hM hle
+      exact lintegral_mass_mono_of_precedes Q B hB s hL hM hle
   have hmY := measurable_optionalMass B hB.measurableSet_domain hB.measurable_density hL
   have hmV := measurable_optionalMass B hB.measurableSet_domain hB.measurable_density hM
   have hiY : Integrable Y P := integrable_toReal_of_lintegral_ne_top
@@ -167,6 +168,84 @@ theorem condExp_optionalMass
       _ = _ := setIntegral_condExp hL.measurableSpace_le (hiZ n) hE
   exact tendsto_nhds_unique_of_eventuallyEq hXE hZE (Eventually.of_forall he)
 
+omit [MeasurableSpace α] [Countable α] [MeasurableSingletonClass α] in
+private lemma supremum_mass_eq_ae
+    {P : Measure (Π k : ℕ, (Unit × (Fin k → α)) → Option S)}
+    (B : LocalBias S α)
+    {L M : (List α → Option S) → Set (Unit × List α)}
+    (hM : ∀ x, RootIndexed.IsLine (M (readTree x)))
+    (hle : ∀ᵐ x ∂P, RootIndexed.Line.Precedes (L (readTree x)) (M (readTree x))) :
+    (fun x => mass B (fun t => RootIndexed.Line.supremum
+      (fun b : Bool => if b then M t else L t)) (readTree x)) =ᵐ[P]
+      fun x => mass B M (readTree x) := by
+  filter_upwards [hle] with x hx
+  have he := RootIndexed.Line.supremum_eq_of_forall_precedes
+    (fun b : Bool => if b then M (readTree x) else L (readTree x)) true (by simpa using hM x)
+    (fun b : Bool => by
+      cases b
+      · exact hx
+      · exact RootIndexed.Line.Precedes.refl _)
+  simp only [↓reduceIte] at he
+  unfold mass
+  apply tsum_congr
+  intro u
+  simp only [he]
+
+/-- Expected optional-line mass decreases under almost-sure ancestral order.
+No changed-law null-set assumption is used: transport the optional supremum's
+mass under the original law. -/
+theorem lintegral_optionalMass_mono
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q) (s : B.domain)
+    {L M : (List α → Option S) → Set (Unit × List α)}
+    (hL : Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => L (readTree x)))
+    (hM : Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => M (readTree x)))
+    (hle : ∀ᵐ x ∂State.pathKernel Q (some s.1),
+      RootIndexed.Line.Precedes (L (readTree x)) (M (readTree x))) :
+    (∫⁻ x, mass B M (readTree x) ∂State.pathKernel Q (some s.1)) ≤
+      ∫⁻ x, mass B L (readTree x) ∂State.pathKernel Q (some s.1) := by
+  let J t := RootIndexed.Line.supremum (fun b : Bool => if b then M t else L t)
+  have hJ : Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => J (readTree x)) :=
+    Tree.IsOptionalLine.supremum (fun b : Bool => by cases b <;> assumption)
+  have he := supremum_mass_eq_ae B hM.isLine hle
+  rw [← lintegral_congr_ae he]
+  exact lintegral_mass_mono_of_precedes Q B hB s hL hJ
+    (fun t => RootIndexed.Line.precedes_supremum (fun b : Bool => if b then M t else L t) false)
+
+/-- Biggins–Kyprianou (2004), Lemma 14.4, for arbitrary optional lines ordered
+only almost surely under the original law. The later line has mean one;
+earlier mean preservation follows. No completion or global absolute continuity
+of the biased tree law is required. -/
+theorem condExp_optionalMass
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q) (s : B.domain)
+    {L M : (List α → Option S) → Set (Unit × List α)}
+    (hL : Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => L (readTree x)))
+    (hM : Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => M (readTree x)))
+    (hle : ∀ᵐ x ∂State.pathKernel Q (some s.1),
+      RootIndexed.Line.Precedes (L (readTree x)) (M (readTree x)))
+    (hmean : (∫⁻ x, mass B M (readTree x) ∂State.pathKernel Q (some s.1)) = 1) :
+    (State.pathKernel Q (some s.1))[
+      (fun x => (mass B M (readTree x)).toReal) | hL.measurableSpace]
+      =ᵐ[State.pathKernel Q (some s.1)] fun x => (mass B L (readTree x)).toReal := by
+  let J t := RootIndexed.Line.supremum (fun b : Bool => if b then M t else L t)
+  have hJ : Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => J (readTree x)) :=
+    Tree.IsOptionalLine.supremum (fun b : Bool => by cases b <;> assumption)
+  have he := supremum_mass_eq_ae B hM.isLine hle
+  have hmeanJ : (∫⁻ x, mass B J (readTree x) ∂State.pathKernel Q (some s.1)) = 1 :=
+    (lintegral_congr_ae he).trans hmean
+  exact (condExp_congr_ae (m := hL.measurableSpace)
+    (he.mono fun _ h => congrArg ENNReal.toReal h)).symm.trans
+      (condExp_mass_of_precedes Q B hB s hL hJ
+        (fun t => RootIndexed.Line.precedes_supremum
+          (fun b : Bool => if b then M t else L t) false) hmeanJ)
+
 /-- The mass along any ancestrally increasing family of mean-preserving
 optional lines is a native martingale in the existing stopped-line filtration.
 The index preorder is arbitrary; generation observability is not required. -/
@@ -185,7 +264,7 @@ theorem martingale_optionalMass
   refine ⟨fun i => ?_, fun i j hij => ?_⟩
   · exact (measurable_optionalMass B hB.measurableSet_domain
       hB.measurable_density (hL i)).ennreal_toReal.stronglyMeasurable
-  · exact condExp_optionalMass Q B hB s (hL i) (hL j) (hmono i j hij) (hmean j)
+  · exact condExp_optionalMass Q B hB s (hL i) (hL j) (Eventually.of_forall (fun x => hmono i j hij (readTree x))) (hmean j)
 
 
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine

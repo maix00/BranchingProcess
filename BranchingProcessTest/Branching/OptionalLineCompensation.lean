@@ -1,3 +1,5 @@
+import Probability.BranchingProcess.Spine.StoppingLine.Dissection
+import Probability.BranchingProcess.State.Observation.Truncation
 import Probability.BranchingProcess.Spine.StoppingLine.Limit
 import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.FiniteGeneration
 import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Optional
@@ -170,6 +172,52 @@ lemma empty_line_sampling_fails
   norm_num at hx
 
 
+-- Truncation is optional for a simple cut, with ordinary whole-generation
+-- information. Ancestral-only membership is not assumed.
+example {L : Path → Set (RootIndexed.TreeNode Unit Bool)}
+    (hL : Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation) L)
+    (hs : hL.IsSimple (Filtration.piLE (X := fun n => (Unit × (Fin n → Bool)) → Option Unit)))
+    (n : ℕ) : Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => RootIndexed.Line.truncate (L x) n) ∧
+      ∀ u, MeasurableSet[Filtration.piLE (X := fun n =>
+        (Unit × (Fin n → Bool)) → Option Unit) u.2.length]
+          {x | u ∈ RootIndexed.Line.truncate (L x) n} :=
+  ⟨BranchingProcess.State.isOptionalLine_truncate_of_isSimple hL hs n,
+    Tree.measurableSet_truncate_mem _ hs n⟩
+
+-- An original-law a.s. order is accepted directly; no pointwise order or
+-- biased-law null-set transfer is supplied by the caller.
+example (Q : Kernel Unit (Step Bool Unit)) [IsMarkovKernel Q]
+    (B : BranchingProcess.Spine.LocalBias Unit Bool) (hB : B.IsAdmissible Q) (s : B.domain)
+    {L M : (List Bool → Option Unit) → Set (Unit × List Bool)}
+    (hL : Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => L (fun u => BranchingProcess.State.stateAt ((), u) x)))
+    (hM : Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => M (fun u => BranchingProcess.State.stateAt ((), u) x)))
+    (hle : ∀ᵐ x ∂BranchingProcess.State.pathKernel Q (some s.1),
+      RootIndexed.Line.Precedes (L (fun u => BranchingProcess.State.stateAt ((), u) x))
+        (M (fun u => BranchingProcess.State.stateAt ((), u) x)))
+    (hmean : (∫⁻ x, BranchingProcess.Spine.LocalBias.StoppingLine.mass B M
+      (fun u => BranchingProcess.State.stateAt ((), u) x)
+      ∂BranchingProcess.State.pathKernel Q (some s.1)) = 1) :
+    (BranchingProcess.State.pathKernel Q (some s.1))[
+      (fun x => (BranchingProcess.Spine.LocalBias.StoppingLine.mass B M
+        (fun u => BranchingProcess.State.stateAt ((), u) x)).toReal) | hL.measurableSpace]
+      =ᵐ[BranchingProcess.State.pathKernel Q (some s.1)] fun x =>
+        (BranchingProcess.Spine.LocalBias.StoppingLine.mass B L
+          (fun u => BranchingProcess.State.stateAt ((), u) x)).toReal :=
+  BranchingProcess.Spine.LocalBias.StoppingLine.condExp_optionalMass Q B hB s hL hM hle hmean
+
+-- Weighted dissection and entrance work for the earlier non-simple cut too.
+example (Q : Kernel Unit (Step Bool Unit)) [IsMarkovKernel Q]
+    (B : BranchingProcess.Spine.LocalBias Unit Bool) (hB : B.IsAdmissible Q) (s : B.domain) :
+    BranchingProcess.Spine.LocalBias.StoppingLine.IsL1Dissecting B treeCut
+      (BranchingProcess.State.treeKernel Q (some s.1)) ↔
+      (BranchingProcess.Spine.LocalBias.treeKernel Q B hB (some (Sum.inr s)))
+        (BranchingProcess.Spine.LocalBias.StoppingLine.spineHit treeCut) = 1 :=
+  BranchingProcess.Spine.LocalBias.StoppingLine.isL1Dissecting_iff_spineHit Q B hB s cut_optional
+
+
 end OptionalSpinalCompensationExamples
 
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_addressWeight_ancestralPast
@@ -221,3 +269,22 @@ end OptionalSpinalCompensationExamples
 #print axioms OptionalSpinalCompensationExamples.empty_line_sampling_fails
 
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_totalWeight_eq_generation_condExp
+
+#print axioms Combinatorics.UlamHarris.RootIndexed.Line.supremum_eq_of_forall_precedes
+#print axioms Combinatorics.UlamHarris.RootIndexed.Line.truncate_precedes_iff
+#print axioms ProbabilityTheory.Tree.measurableSet_truncate_mem
+#print axioms ProbabilityTheory.BranchingProcess.State.isOptionalLine_truncate_of_isSimple
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_generationMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.unexitedMass_eq_generationMass_add_avoiding
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.IsL1Dissecting
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_unexitedMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_avoidingMass_eq_unexited_succ
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_lintegral_unexitedMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.isL1Dissecting_iff_lintegral_mass_eq_one
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.isL1Dissecting_iff_spineHit
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.martingale_mass_of_isL1Dissecting
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_of_isL1Dissecting
+#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.isL1Dissecting_iff_lintegral_mass_eq_one
+#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.isL1Dissecting_iff_spineHit
+#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.martingale_mass_of_isL1Dissecting
+#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_tendsto_mass_of_isL1Dissecting
