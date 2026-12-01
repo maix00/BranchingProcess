@@ -1,0 +1,52 @@
+import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.Escape
+
+open MeasureTheory ProbabilityTheory Combinatorics.Branching Combinatorics.UlamHarris Filter Preorder
+open scoped ENNReal Topology
+namespace WeightedEscapeExamples
+open BranchingProcess BranchingProcess.Spine BranchingProcess.Spine.LocalBias
+
+abbrev Path := Π k : ℕ, (Unit × (Fin k → ℕ)) → Option Unit
+local notation "readTree" => fun x : Path => fun a => State.stateAt ((), a) x
+local notation "past" => Tree.linePast
+  (MeasurableSpace.comap (State.rootStates (Root := Unit) (α := ℕ) (S := Unit)) inferInstance)
+  (fun a => MeasurableSpace.comap (State.offspringStates (S := Unit) a) inferInstance)
+
+-- The empty line has mass zero, so this instance checks that the escape
+-- criterion does not inadvertently assume mean preservation or dissection.
+-- Countably infinite child slots also remain allowed.
+lemma empty_line_cut_approximates
+    (Q : Kernel Unit (Step ℕ Unit)) [IsMarkovKernel Q]
+    (B : LocalBias Unit ℕ) (hB : B.IsAdmissible Q) (s : B.domain) (n : ℕ) :
+    ∀ᵐ x ∂State.pathKernel Q (some s.1), Tendsto
+      (fun _j : ℕ => (StoppingLine.mass B
+        (fun _ => RootIndexed.Line.truncate (∅ : Set (Unit × List ℕ)) n) (readTree x)).toReal)
+      atTop (𝓝 (totalWeight B n (frestrictLe n x)).toReal) := by
+  apply StoppingLine.ae_tendsto_truncateMass_of_weighted_escape Q B hB s
+    (L := fun _ _ => ∅)
+    (fun _ => Tree.IsOptionalLine.const past IsAntichain.empty)
+    (fun _ _ _ _ => RootIndexed.Line.Precedes.refl ∅) n
+  intro a _
+  exact ae_of_all _ (fun _ => by
+    simpa only [Set.mem_empty_iff_false, ite_false] using
+      (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0)))
+
+-- Ordinary avoidance is sufficient, but weighted escape also permits nodes
+-- of weight zero to remain in the lines forever.
+example (B : LocalBias Unit ℕ)
+    (L : ℕ → (List ℕ → Option Unit) → Set (Unit × List ℕ))
+    (t : List ℕ → Option Unit) (n : ℕ)
+    (hfin : totalWeight B n (State.treeHistory n t) ≠ ∞)
+    (haway : ∀ a : List ℕ, ∀ᶠ j in atTop, ((), a) ∉ L j t) :
+    Tendsto (fun j => (StoppingLine.generationMass B (L j) n t).toReal) atTop (𝓝 0) := by
+  apply StoppingLine.tendsto_generationMass_of_weighted_escape B L t n hfin
+  intro z
+  apply tendsto_const_nhds.congr'
+  filter_upwards [haway (List.ofFn z)] with j hj
+  simp only [hj, ite_false]
+
+end WeightedEscapeExamples
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_generationMass_of_weighted_escape
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncateMass_of_weighted_escape
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_eq_limits_of_weighted_escape
+#print axioms WeightedEscapeExamples.empty_line_cut_approximates

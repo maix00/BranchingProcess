@@ -350,13 +350,71 @@ approximating sequence needs global UI, and the stopped information need not
 exhaust the complete information. Conditional projections of one fixed
 integrable variable use Mathlib's Lévy upward convergence.
 
-For source Lemma 6.2, the generic conditional-projection step is proved as
-`ae_tendsto_condExp_of_vanishing_upper_error`: if
-`E[f∣G_j]≤f+R_j` and `R_j→0` a.s., then `E[f∣G_j]→f` a.s. The error need not
-be integrable. The remaining model obligation is to derive this error bound
-and its vanishing from **per-node weighted escape**, with countably many nodes
-in each fixed generation. This is not claimed proved merely by exposing the
-fixed-generation approximation premise.
+### Lemma 6.2: node escape and countable dominated summation
+
+Biggins–Kyprianou (2004), Lemma 6.2, p. 557, proof §14.1, p. 579, uses
+**increasing arbitrary optional lines**, not necessarily simple. It does not
+assume `E W_Lj=1`. Fix a generation `n`. With `r_a` the existing ancestral
+local-density product, the implemented hypothesis is, for every `|a|<n`,
+
+`1_{a∈L_j} r_a → 0` a.s. under the **original** `State.pathKernel Q`.
+
+The theorem uses real values of these nonnegative terms. Each finite generation
+has expectation one, so its total ENNReal weight is finite a.s.; each address
+weight is therefore finite a.s. The real and ENNReal zero-limit formulations
+are equivalent on this full-measure set. In the harmonic case these products
+are `H(S(a))/H(S(root))`; the fixed positive finite initial normalizer does not
+change the escape condition. `ae_addressWeight_supported` already identifies
+nonzero weights with eligible realized endpoints under the original law, so
+using all potential addresses does not impose positive weights on absent nodes.
+
+`Limit/Escape.lean` proves the deterministic public
+`tendsto_generationMass_of_weighted_escape` first. For each fixed realized tree
+and generation `k`, native `ENNReal.summable_toReal` and Tannery's theorem apply
+with dominating summand `r_a`, whose sum is the finite generation weight.
+No finiteness of the set of children is needed. Countable intersections put all
+node-escape statements and fixed-generation finiteness on one original-law
+full-measure event. Finite summation over `k<n` then gives
+
+`R_j := ∑_(k<n) generationMass(B,L_j,k) → 0` a.s.
+
+The existing deterministic frozen-mass decomposition gives
+
+`W_(L_j∧n) ≤ W_n + R_j`.
+
+This inequality does not require simplicity or mean preservation. The existing
+`condExp_totalWeight` identifies its left side with `E[W_n∣F_(L_j)]`.
+`ae_tendsto_condExp_of_vanishing_upper_error` then proves convergence to `W_n`:
+Lévy upward gives convergence to `E[W_n∣G∞]`; the upper error bounds this by
+`W_n`, and equal integrals force equality. Native conditional projections of a
+**fixed integrable** `W_n` are used; no UI of the generation or line masses is
+assumed. The complete model theorem is
+`ae_tendsto_truncateMass_of_weighted_escape`. The implemented family index is
+`j : ℕ`; no separate real-parameter path-regularity/cofinal-extension theorem is
+asserted by this entry.
+
+`ae_eq_limits_of_weighted_escape` composes this with the previously proved
+Theorem 6.1. Only this final identification additionally requires simplicity
+and mean preservation of each line. Integrability of both given a.s. limits is
+derived by that earlier theorem. There is one state process, one cut construction
+and one limit-identification proof, not another realization or harmonic proof.
+
+The escape condition is **not transferred to the biased spinal measure**.
+Finite-history absolute continuity does not imply global absolute continuity;
+line membership and its asymptotic escape can depend on arbitrarily late
+outside-subtree information. All conditional expectations, a.s. intersections,
+finite-weight statements and limit comparisons in this proof are under the
+original law. The biased spine is only the existing interpretation of expected
+line mass; it is not the measure used for this escape premise.
+
+An unweighted sufficient condition is that every fixed node is eventually
+absent from the lines. Kyprianou's stronger minimum-depth condition
+`∀n, ∃j₀, ∀j≥j₀, ∀a∈L_j, |a|≥n` implies this. Weighted escape also allows a
+zero-weight node to remain forever. Conversely, escape alone says nothing about
+expected-mass preservation: the empty-line family satisfies it and its cuts are
+exactly the ordinary generation lines, although its full mass is zero. The
+required regression `WeightedEscapeExamples.empty_line_cut_approximates` checks
+this case with countably infinite slots and no finite-offspring assumption.
 
 Without any escape/information condition, identifying the two limits is false.
 A concrete general-local-bias example is a one-child chain whose child's state
@@ -371,15 +429,99 @@ that a full Lean model for this example has been added. The already formalized
 root/empty example continues to show why expected-mass preservation itself
 cannot be dropped.
 
-Remaining dependencies, in order:
+### Ordinary dissection and conditional shifted-line scope
 
-1. Derive the exact per-node weighted-escape criterion of Biggins–Kyprianou
-   Lemma 6.2, including the countable dominated summation step. The fixed-
-   generation approximation limit-identification theorem itself is now proved.
-2. Connect ordinary a.s. dissection and shifted-line partition assumptions when
-   using Kyprianou Lemma 4; they are not interchangeable with arbitrary optionality.
-3. Address Kyprianou Theorem 9's additive log-moment/strict-drift iff only after
-   those dependencies. General state kernels have no intrinsic additive drift.
+Kyprianou (2000), Definition 2, p. 409, concerns the realized population. For a
+fixed random line `L`, put `A_L(n)=Z_n\D_L`, with inclusive descendant closure.
+Ordinary a.s. dissection means that a.s. there is a finite generation after
+which `A_L(n)` is empty. Prefix closure makes coverage of one entire generation
+propagate to later generations. Weighted `L¹` dissection instead means
+`E[∑_(a∈A_L(n)) r_a]→0`; the source explicitly distinguishes these conditions
+(pp. 409–410). Neither should be silently inferred from the other. Increasing
+to infinity, defined on p. 408 by the minimum line depth tending to infinity,
+is a property of a *family of lines*, not ordinary dissection of one line.
+Lemma 6.2 needs weighted node escape, not any of these stronger coverage claims.
+
+For ordered realized lines `Q≼L`, `L` is partitioned by
+`L(v)={u∈L : v is an ancestor of u}`, `v∈Q`. Exhaustion follows from precedence;
+uniqueness follows from the antichain property of `Q`, already encoded in
+`RootIndexed.IsLine.eq_of_common_descendant`. Removing the prefix gives
+`L^[v]={w : v++w∈L}`. This deterministic partition alone does **not** show that,
+conditionally on `F_Q`, `L^[v]` is a stopping line of the fresh subtree rooted
+at `v`, nor that it is a.s. dissecting there.
+
+Kyprianou Lemma 4 (Chauvin 1991, Lemma 2.4), p. 409, assumes both lines are
+ordinary a.s. dissecting and uses the paper's specified ancestral/life-information
+stopping convention. After freezing the information at `Q`, the shifted rule must be
+observable in the appropriate ancestral past of that fresh subtree. Our general
+optional-line strong branching law gives the conditional subtree laws, but does
+not impose that measurability on an arbitrary future rule. Such a rule may use
+future information in another fresh branch. The source itself warns that
+Lemma 4 fails for Jagers' broader stopping-line convention. No unrestricted
+shifted-line conditional-dissection theorem is claimed by the new escape result.
+
+The information convention needs an explicit translation before using that
+source lemma: its `G_u=σ(Ω_v : v≤u)` includes `u`'s own life space `Ω_u`.
+In our state realization, the *arrival state* at `u` is determined by the
+parent's reproduction, whereas `u`'s own reproduction is its full child-state
+family `offspringStates u`. They are not the same observation. The repository's
+`ancestralPast` uses strict ancestors' reproduction information plus initial
+information. Consequently this audit does not assert that Kyprianou's literal
+Definition 1 is equivalent to that predicate, or that own-life measurability
+automatically implies the repository's optionality tests. Observation containment
+and the shifted-rule measurability must be established for the actual model.
+The new Lemma 6.2 result instead assumes the already defined optionality directly
+and does not depend on that unproved source-convention identification.
+
+### Theorem 9: exact additive assumptions and remaining independent theorem
+
+Kyprianou (2000), Theorem 9, p. 414, inherits the introduction's single-root
+homogeneous i.i.d. reproduction in `R^d`, supercritical offspring mean `E #Ξ>1`,
+and a.s. finite family size (pp. 405–406). It requires `0<m(θ)<∞` and a finite
+weighted projected first moment
+`θ·∇m(θ)=-E∑ (θ·ζ_i) exp(-θ·ζ_i)`; no unproved analytic differentiation or
+neighbourhood exponential-moment premise is substituted. The line family is as
+in Corollary 8: increasing, ordinary a.s. dissecting, and tending to infinity in
+minimum depth. Its log-moment and strict-drift conditions are
+
+`E[W_1 log⁺W_1]<∞`, `D=log m(θ)-(θ·∇m(θ))/m(θ)>0`.
+
+These belong to the homogeneous additive specialization, not arbitrary state
+kernels. Put `A_i=exp(-θ·ζ_i)/m(θ)`. The joint one-step bias has density `A_i`,
+so its log selected-weight mean is `E_bias log A_I=-D`, while its expected
+`log⁺W_1` is `E[W_1 log⁺W_1]`. The existing tilted-family marginal and integral
+identities in `BranchingRandomWalk/Spine/Tilted/FamilyChild.lean` already supply
+the bias-transfer infrastructure; no second joint law should be introduced.
+
+The missing independent result is the ordinary Biggins martingale-convergence
+criterion (Theorem 1, p. 406, attributed to Biggins 1977a and Lyons 1997), which
+connects those conditions to mean convergence/nontriviality of the ordinary
+additive martingale. Current RN/UI equivalences identify UI with a property of
+the complete biased law; they do not prove it from the displayed moment and
+drift. The spine random-walk law of large numbers, control of weighted sibling
+immigration, and the converse/nontriviality argument must be checked or proved
+before claiming the iff. The bounded-offspring Galton–Watson growth theorem
+used elsewhere is not a replacement for this weighted theorem.
+
+The source's supercriticality and positive exponential weights also matter for
+the necessary direction: in a one-child zero-displacement model, `m=1`,
+`W_n=1`, mean convergence holds but `D=0`. This model violates the source's
+supercriticality assumption, so it is a boundary example for weakening, not a
+counterexample to the cited theorem. This example is mathematical scope analysis,
+not a claimed new fully formalized branching model. It shows that deleting all
+nondegeneracy conditions is invalid, not that the source's exact offspring-mean
+condition is the weakest possible replacement. With general local bias, even a
+deterministic two-child process may put weight one on one child and zero on the
+other; its density is again identically one and its selected log weight is zero.
+Thus physical supercriticality alone is insufficient once zero local weights
+are allowed. Any weighted generalization of the iff must handle or exclude this
+conserved single-positive-weight case explicitly, rather than copy the source's
+assumptions without checking their role.
+
+Remaining dependencies are the conditional shifted-line measurability/dissection
+statement under its proper ancestral rules, and the independent ordinary
+additive log-moment/drift criterion. Lemma 6.2's countable summation and its
+fixed-generation approximation are now proved without either dependency.
 
 Continuous-time life-history models are not asserted by this discrete state
 realization. No thesis source or PDF was changed.

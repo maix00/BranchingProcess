@@ -2027,6 +2027,15 @@
         "MeasureTheory.ae_eq_limits_of_condExp_exchange",
         "MeasureTheory.condExp_map_comp"
       ]
+    },
+    "BranchingProcessTest/Branching/WeightedEscape.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_generationMass_of_weighted_escape",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncateMass_of_weighted_escape",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_eq_limits_of_weighted_escape",
+        "WeightedEscapeExamples.empty_line_cut_approximates"
+      ]
     }
   }
 }
