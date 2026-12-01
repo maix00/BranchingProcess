@@ -22,7 +22,8 @@
     "replacement_production_entries": [
       "Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.UpperTail.PositiveInitialExponent",
       "Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.L2Limit",
-      "Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Speed"
+      "Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Speed",
+      "Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FirstMoment.Basic"
     ]
   },
   "entries": [
@@ -45,6 +46,13 @@
       "module": "LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.Limit",
       "source_correspondence": "Historical first-moment speed assembly, with its positive-start continuation mean fed by the preserved two-stage proof. This is a historical strengthening of the result under first-moment assumptions; correspondence to every detail of the dissertation speed proof is not certified solely by compilation.",
       "source_review_status": "historical_variant"
+    },
+    {
+      "module": "LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.RestartMean",
+      "recovery_revision": "a999f44f0f04c3fbd634f606fdb724ab9dfccab8",
+      "source_checkout_revision": "fd06df33b1315b8795c39202509c304c5b89b5c6",
+      "source_correspondence": "Independent historical fixed 3 logN entrance-budget assembly giving an upper endpoint mean ct+6. Retains the original parameter choices, first-moment failure truncation and stopped continuation proof. Production now makes the entrance budget arbitrarily small and derives the single-root L1 endpoint theorem. Existing historical speed upper and moment support import this retained module instead of the removed production path. This is the earlier first-moment strengthening, not a claim of literal correspondence to every line of the May dissertation.",
+      "source_review_status": "historical_first_moment_restart_route_preserved"
     }
   ]
 }

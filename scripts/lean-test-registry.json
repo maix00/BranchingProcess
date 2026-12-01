@@ -1141,7 +1141,13 @@
         "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_eLpNorm_one_countableRootEndpointMinimum_div_sub_of_spinalWeightTail",
         "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_integral_countableRootEndpointMinimum_div_of_spinalWeightTail",
         "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_eLpNorm_two_countableRootEndpointMinimum_div_sub_of_fullCapacity",
-        "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.exists_speed_with_logSq_limit"
+        "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.exists_speed_with_logSq_limit",
+        "ProbabilityTheory.one_lt_lintegral_exp_of_centered_not_ae_zero",
+        "ProbabilityTheory.BranchingRandomWalk.Spine.isSupercritical_of_centered_nonzero_spine",
+        "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.eventually_countableRootEndpointMean_sub_horizon_le_of_spinalWeightTail",
+        "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_eLpNorm_one_singleRootEndpointMinimum_div_sub_of_spinalWeightTail",
+        "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_integral_singleRootEndpointMinimum_div_of_spinalWeightTail",
+        "ProbabilityTheory.BranchingRandomWalk.Spine.isSupercritical_of_centered_positive_spineSecondMoment"
       ]
     },
     "BranchingProcessTest/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/LargeDrawdown.lean": {
@@ -1954,6 +1960,12 @@
         "LiteratureProofTest.Shi2015.NormalTrees.treeKernel_normal",
         "LiteratureProofTest.Shi2015.NormalTrees.treeKernel_normal_map",
         "LiteratureProofTest.Shi2015.NormalTrees.traj_normalDescendantTrees"
+      ]
+    },
+    "LiteratureProofTest/Wang2026AsymptoticSpeed/Speed/RestartMean.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.eventually_singleRootEndpointMean_div_log_le_of_remainingMean"
       ]
     }
   }

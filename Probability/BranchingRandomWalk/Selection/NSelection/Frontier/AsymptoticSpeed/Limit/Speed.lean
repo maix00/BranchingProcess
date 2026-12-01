@@ -18,7 +18,7 @@ import Probability.BranchingRandomWalk.Assumptions.SpinalWeightTail
 * `ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.exists_speed_with_logSq_limit`: from each deterministic nonempty
   initial population of size at most $N$, the minimum divided by time
   converges almost surely and in $L^1$ to the common speed $v_N$.
-  Under boundary normalization, supercritical nonempty offspring, the weak
+  Under boundary normalization, nonempty offspring, the weak
   reproductive tail `x² μ̂{log W+X>x}→0`, centered spinal variance `σ²>0`
   and the leftmost first moment, $v_N(\log N)^2\to\pi^2\sigma^2/2$.
   Finite cross-child weight and a logarithmic square moment are unnecessary.
@@ -48,8 +48,6 @@ arXiv:1503.03762v2), by the first-moment block comparisons of Wang Yiyang,
 (Fudan University, 2026), Chapter 4, Theorem 1.2. -/
 theorem exists_speed_with_logSq_limit
     (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
-    (hsuper : ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw.IsSupercritical
-      (⟨L.raw, inferInstance⟩ : ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw ℕ ℝ))
     (hnonempty : L.raw nonemptySupport = 1)
     (hboundary : HasBoundaryNormalization L.potential L.raw)
     (htail : HasSpinalWeightTail L.potential L.raw)
@@ -67,6 +65,11 @@ theorem exists_speed_with_logSq_limit
           (n : ℝ)⁻¹ * endpoint field n - speed N) 1 P) atTop (𝓝 0)) ∧
       Tendsto (fun N : ℕ => Real.log (N : ℝ) ^ 2 * speed N) atTop
         (𝓝 ((Real.pi ^ 2 / 2) * sigma ^ 2)) := by
+  have hraw := hspine
+  rw [L.tiltedPotentialLaw_sortedPotentialImage] at hraw
+  have hsuper := isSupercritical_of_centered_positive_spineSecondMoment
+    (⟨L.raw, inferInstance⟩ : BranchingProcess.OffspringConfigurationLaw ℕ ℝ)
+    L.potential hboundary (sq_pos_of_pos hsigma) hraw
   obtain ⟨speed, hspeed, _⟩ := exists_speed_with_logSq_lowerBound_of_firstMoment L
     hsuper hnonempty hboundary hfirst hsigma hspine
   have hL1 (N : ℕ) (hN : 0 < N) := (hspeed N N hN le_rfl (fun _ => 0)).2
@@ -75,7 +78,7 @@ theorem exists_speed_with_logSq_limit
     exact eventually_lt_logSq_mul_speed_of_firstMoment L hnonempty hboundary hfirst
       hsigma hspine speed hL1 hr
   · intro r hr
-    exact eventually_logSq_mul_speed_lt_of_firstMoment L hsuper hnonempty hboundary htail hfirst
+    exact eventually_logSq_mul_speed_lt_of_firstMoment L hnonempty hboundary htail hfirst
       hsigma hspine speed hL1 hr
 
 end ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed

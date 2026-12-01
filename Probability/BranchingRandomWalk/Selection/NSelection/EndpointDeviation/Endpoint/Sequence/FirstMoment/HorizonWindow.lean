@@ -6,36 +6,42 @@ Authors: WANG Yiyang
 
 module
 
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FirstMoment
+public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FiniteVariance
+public import Probability.BranchingRandomWalk.Assumptions.Moments
+public import Probability.BranchingRandomWalk.Step.Ordering.Spine
+
+import all Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FirstMoment.Lemmas.PositiveMean
 
 /-!
 # Upper expectation of the centered continuation
 
-## Internal proof declarations
+## Public declarations
 
-* `ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.eventually_endpointMean_sub_horizon_le_of_firstMoment`: the upper mean
+* `ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.eventually_countableRootEndpointMean_sub_horizon_le_of_spinalWeightTail`: the upper mean
   bound holds uniformly for $H_N-i$, $0\le i\le T_N$, when
   $T_N=o(\log^3 N)$.
 
-The complete endpoint `L¹` and expectation limits are public in
-`EndpointDeviation/Endpoint/Sequence/FirstMoment.lean`. This proof calls that
-entry and extracts a deterministic violating sequence if uniformity fails.
+This proof applies the shared positive-root upper mean to a deterministic
+violating sequence of remaining horizons. It proves a uniform deterministic
+mean bound; it does not assert uniform sample-path convergence.
 It is the remaining-horizon step of Wang Yiyang, *Asymptotic Speed of the
 N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
 Appendix A.3, Theorem 1.2′, under Mallein's weak reproductive condition
 (Theorem 1.1 (1.9), arXiv:1503.03762v2).
 -/
 
+@[expose] public section
+
 open MeasureTheory Filter ProbabilityTheory
 open scoped Topology ENNReal
 
-namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
+namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
 
 open Combinatorics.Branching Combinatorics.UlamHarris
 open EndpointDeviation ProbabilityTheory.BranchingRandomWalk.Spine
 
 /-- Uniform upper mean for deterministic horizons in the deadline window. -/
-lemma eventually_endpointMean_sub_horizon_le_of_firstMoment
+theorem eventually_countableRootEndpointMean_sub_horizon_le_of_spinalWeightTail
     (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
     (hnonempty : L.raw nonemptySupport = 1)
     (hboundary : HasBoundaryNormalization L.potential L.raw)
@@ -44,7 +50,7 @@ lemma eventually_endpointMean_sub_horizon_le_of_firstMoment
     {sigma a t ε : ℝ} (hsigma : 0 < sigma)
     (hspine : IsCenteredSecondMoment
       (tiltedPotentialLaw realPotential (-1) L.sortedPotentialImage) (sigma ^ 2))
-    (ha : 0 < a) (ha1 : a < 1) (ht : 0 < t) (hε : 0 < ε)
+    (ha : 0 < a) (ha1 : a ≤ 1) (ht : 0 < t) (hε : 0 < ε)
     {N H T : ℕ → ℕ}
     (hN : Tendsto N atTop atTop)
     (hH : Tendsto (fun n => (H n : ℝ) / Real.log (N n : ℝ) ^ 3) atTop (𝓝 t))
@@ -86,12 +92,11 @@ lemma eventually_endpointMean_sub_horizon_le_of_firstMoment
     apply hdiff.congr'
     filter_upwards [hnTop.eventually hTH] with k hk
     simp [logN, Nat.cast_sub ((hi k).trans hk), sub_div]
-  have hmean := tendsto_integral_countableRootEndpointMinimum_div_of_spinalWeightTail L
-    hnonempty hboundary htail hfirst hsigma hspine ha ha1.le ht
+  have hmean := eventually_endpointMean_div_log_le_of_firstMoment L
+    hnonempty hboundary htail hfirst hsigma hspine ha ha1 ht (half_pos hε)
     (hN.comp hnTop) hremaining
-  obtain ⟨k, hk⟩ := (hmean.eventually (Iio_mem_nhds
-    (show -a + (Real.pi ^ 2 / 2) * sigma ^ 2 * t < c + ε / 2 by dsimp [c]; linarith))).exists
-  change M (n k) (i k) < c + ε / 2 at hk
+  obtain ⟨k, hk⟩ := hmean.exists
+  change M (n k) (i k) ≤ c + ε / 2 at hk
   linarith [hbad k]
 
-end ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
+end ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation

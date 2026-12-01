@@ -1,4 +1,4 @@
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FirstMoment
+import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FirstMoment.Basic
 import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.L2Limit
 import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Speed
 
@@ -43,7 +43,28 @@ example (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
         (RootIndexed.addressLinearOrder (Fin (m n)) ℕ) field / Real.log (N n : ℝ) -
         (-1 + (Real.pi ^ 2 / 2) * σ ^ 2 * t)) 1 P) atTop (𝓝 0) :=
   tendsto_eLpNorm_one_countableRootEndpointMinimum_div_sub_of_spinalWeightTail
-    L hne hb htail hfirst hσ hc (a := 1) zero_lt_one le_rfl ht hN hH
+    L hne hb htail hfirst hσ hc (a := 1) zero_le_one le_rfl ht hN hH
+
+-- The unified public entry includes a=0, without supercriticality supplied
+-- separately, positive exponential leftmost moments, cross weights or a
+-- fourth moment. This is an endpoint L1 limit, not a uniform path limit.
+example (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
+    (hne : L.raw nonemptySupport = 1)
+    (hb : HasBoundaryNormalization L.potential L.raw)
+    (htail : HasSpinalWeightTail L.potential L.raw) (hfirst : HasLeftmostFirstMoment L)
+    {σ t : ℝ} (hσ : 0 < σ)
+    (hc : IsCenteredSecondMoment (tiltedPotentialLaw realPotential (-1)
+      L.sortedPotentialImage) (σ ^ 2)) (ht : 0 < t)
+    {N H : ℕ → ℕ} (hN : Tendsto N atTop atTop)
+    (hH : Tendsto (fun n => (H n : ℝ) / Real.log (N n : ℝ) ^ 3) atTop (𝓝 t)) :
+    let P := RootIndexed.stepFieldLaw (Root := ℕ) L.sortedPotentialImage
+    let m n := ⌊(N n : ℝ) ^ (0 : ℝ)⌋₊
+    Tendsto (fun n => eLpNorm (fun field =>
+      @countableRootEndpointMinimum (m n) (N n) (H n)
+        (RootIndexed.addressLinearOrder (Fin (m n)) ℕ) field / Real.log (N n : ℝ) -
+        (-0 + (Real.pi ^ 2 / 2) * σ ^ 2 * t)) 1 P) atTop (𝓝 0) :=
+  tendsto_eLpNorm_one_countableRootEndpointMinimum_div_sub_of_spinalWeightTail
+    L hne hb htail hfirst hσ hc (a := 0) le_rfl zero_le_one ht hN hH
 
 #print axioms ProbabilityTheory.tendsto_eLpNorm_one_div_sub_of_lower_tails_and_upper_mean
 #print axioms MeasureTheory.tendsto_setIntegral_div_of_polynomial_second_moment_and_exponential_probability
@@ -56,3 +77,11 @@ example (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
 #print axioms ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.eventually_countableRootEndpointMinimum_ge_le_polynomial_of_positiveExponent
 #print axioms ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.eventually_countableRootEndpointMinimum_abs_div_sub_le_polynomial_of_spinalWeightTail
 #print axioms ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendstoInMeasure_countableRootEndpointMinimum_div_of_spinalWeightTail
+
+#print axioms ProbabilityTheory.one_lt_lintegral_exp_of_centered_not_ae_zero
+#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.isSupercritical_of_centered_nonzero_spine
+#print axioms ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.eventually_countableRootEndpointMean_sub_horizon_le_of_spinalWeightTail
+#print axioms ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_eLpNorm_one_singleRootEndpointMinimum_div_sub_of_spinalWeightTail
+#print axioms ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_integral_singleRootEndpointMinimum_div_of_spinalWeightTail
+
+#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.isSupercritical_of_centered_positive_spineSecondMoment

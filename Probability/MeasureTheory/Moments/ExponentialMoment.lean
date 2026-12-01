@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Tactic
 
 /-!
@@ -31,6 +33,11 @@ of `-X` is at most `B`, then
   on a probability space, if \(B\ge1\) and
   \(\mathbb E[e^{-X}]\le B\), then \(((-X)^+)^4\) is integrable and
   \(\mathbb E[((-X)^+)^4]\le2048(1+\log^4 B)\).
+
+- `ProbabilityTheory.one_lt_lintegral_exp_of_centered_not_ae_zero`: an
+  integrable centered nonzero real random variable satisfies `E[exp X]>1`,
+  with an extended expectation and no exponential-integrability assumption.
+  It uses Mathlib's strict Jensen inequality.
 
 These estimates apply to measurable real-valued random variables on arbitrary
 probability spaces. They do not depend on a particular distribution.
@@ -252,6 +259,30 @@ theorem integrable_pow_four_max_neg_of_lintegral_exp_neg_le
 
   exact ⟨by simpa [f, y] using hFInt,
     by simpa [f, y, L] using hIntegralBound⟩
+
+/-- Strict Jensen for a centered nondegenerate real random variable, allowing
+an infinite exponential expectation. Only the first moment is assumed. -/
+theorem one_lt_lintegral_exp_of_centered_not_ae_zero
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (X : Ω → ℝ) (hX : Integrable X μ) (hcenter : (∫ ω, X ω ∂μ) = 0)
+    (hnonzero : ¬∀ᵐ ω ∂μ, X ω = 0) :
+    1 < ∫⁻ ω, ENNReal.ofReal (Real.exp (X ω)) ∂μ := by
+  by_contra hn
+  have hb : (∫⁻ ω, ENNReal.ofReal (Real.exp (X ω)) ∂μ) ≤ 1 := le_of_not_gt hn
+  have he : Integrable (fun ω => Real.exp (X ω)) μ := by
+    refine ⟨Real.continuous_exp.comp_aestronglyMeasurable hX.aestronglyMeasurable, ?_⟩
+    apply (hasFiniteIntegral_iff_ofReal (ae_of_all _ fun ω => Real.exp_nonneg (X ω))).mpr
+    exact lt_of_le_of_lt hb ENNReal.one_lt_top
+  rcases strictConvexOn_exp.ae_eq_const_or_map_average_lt Real.continuous_exp.continuousOn
+    isClosed_univ (ae_of_all _ fun _ => Set.mem_univ _) hX he with hz | hz
+  · apply hnonzero
+    simp only [average_eq_integral, hcenter] at hz
+    exact hz
+  · have hb' : (∫ ω, Real.exp (X ω) ∂μ) ≤ 1 := by
+      rw [← ofReal_integral_eq_lintegral_ofReal he (ae_of_all _ fun ω => Real.exp_nonneg (X ω))] at hb
+      exact ENNReal.ofReal_le_one.mp hb
+    simp only [average_eq_integral, hcenter, Real.exp_zero] at hz
+    linarith
 
 end ProbabilityTheory
 

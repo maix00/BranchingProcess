@@ -20,7 +20,12 @@ import all Probability.BranchingRandomWalk.Selection.NSelection.Frontier.Asympto
 import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Splits
 
 /-!
-# Single-root endpoint mean from the stopped continuation
+# Historical fixed-budget single-root restart mean
+
+Recovered from `a999f44f0f04c3fbd634f606fdb724ab9dfccab8`. Production now
+allows every positive entrance budget; this independent fixed-budget argument
+is preserved for the historical speed proof. It does not call the generalized
+production restart-mean theorem.
 
 ## Public declarations
 
@@ -37,13 +42,18 @@ Chapter 4, Theorem 1.2.
 open MeasureTheory ProbabilityTheory Filter
 open scoped Topology ENNReal
 
-namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
+namespace LiteratureProofTest.Wang2026AsymptoticSpeed.Speed
 
-open Combinatorics.Branching Combinatorics.UlamHarris
+open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
+
+open ProbabilityTheory.BranchingRandomWalk Combinatorics.Branching Combinatorics.UlamHarris
 open Combinatorics.Branching.Step.FiniteSelection
 open ProbabilityTheory.BranchingProcess (offspringFieldLaw)
 open ProbabilityTheory.BranchingRandomWalk.Coupling
-open SelectedPath SelectedPath.GrowthTrial SelectedPath.Completion.Lemmas EndpointDeviation
+open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
+open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath
+open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial
+open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.Lemmas
 
 local notation "Ωf" => RootIndexed.StepField (ℕ ⊕ ℕ) ℕ ℝ
 local notation "𝔽" => RootIndexed.stepFiltration (Root := ℕ ⊕ ℕ) (α := ℕ) (X := ℝ)
@@ -237,4 +247,6 @@ public theorem eventually_singleRootEndpointMean_div_log_le_of_remainingMean
   dsimp [cN] at hGood him
   exact him.trans (by linarith)
 
-end ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
+end LiteratureProofTest.Wang2026AsymptoticSpeed.Speed
+
+#print axioms LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.eventually_singleRootEndpointMean_div_log_le_of_remainingMean
