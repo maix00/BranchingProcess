@@ -8,6 +8,7 @@ module
 
 public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Conditional
 public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Mass
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.LebesgueBochner
 import all Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Lemmas.Truncation
 
 /-!
@@ -19,6 +20,8 @@ In `ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine`:
 
 * `measurable_unexitedMass` proves that the original generation weight on
   paths with no strict ancestor on `L` is observable in `F_L`.
+* `condExp_totalWeight` gives the Bochner version with integrability derived from normalization.
+* `lintegral_truncateMass` proves `E[W_(L∧n)] = 1` for every optional line.
 * `condLExp_totalWeight` proves `E_Q[W_n | F_L] = W_(L∧n)` almost surely,
   using the existing combinatorial generation truncation and existing line mass.
 
@@ -168,5 +171,63 @@ theorem condLExp_totalWeight
   rw [Pi.add_apply, hx, hu]
   simpa only [hread, C, U] using
     (mass_truncate_eq_lowMass_add_unexited B L (tree x) (hL.isLine x) n).symm
+
+/-- Finite-generation mass at any optional cut has expectation one, even
+though the generation truncation of that cut need not itself be optional. -/
+theorem lintegral_truncateMass
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q) (s : B.domain)
+    {L : (List α → Option S) → Set (Unit × List α)}
+    (hL : Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => L (fun u => State.stateAt ((), u) x))) (n : ℕ) :
+    (∫⁻ x, mass B (fun t => RootIndexed.Line.truncate (L t) n)
+      (fun u => State.stateAt ((), u) x) ∂State.pathKernel Q (some s.1)) = 1 := by
+  have hm := (measurable_totalWeight B hB.measurableSet_domain hB.measurable_density n).comp
+    (State.measurable_treeHistory n)
+  simp only [Function.comp_def] at hm
+  have hi := lintegral_totalWeight Q B hB s n
+  change (∫⁻ t, totalWeight B n (State.treeHistory n t)
+    ∂State.treeKernel Q (some s.1)) = 1 at hi
+  rw [State.treeKernel, Kernel.map_apply _ (by fun_prop), lintegral_map hm (by fun_prop)] at hi
+  have hr (x : Π k : ℕ, (Unit × (Fin k → α)) → Option S) :
+      State.treeHistory n (fun u => State.stateAt ((), u) x) = frestrictLe n x := by
+    funext k p
+    exact State.stateAt_ofFn x k.1 p
+  change (∫⁻ x, totalWeight B n
+    (State.treeHistory n (fun u => State.stateAt ((), u) x))
+    ∂State.pathKernel Q (some s.1)) = 1 at hi
+  simp only [hr] at hi
+  rw [← lintegral_congr_ae (condLExp_totalWeight Q B hB s hL n),
+    lintegral_condLExp hL.measurableSpace_le]
+  exact hi
+
+
+/-- The Bochner conditional-expectation form of the same finite-generation
+identity. Integrability follows from admissibility, rather than an extra moment. -/
+theorem condExp_totalWeight
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q) (s : B.domain)
+    {L : (List α → Option S) → Set (Unit × List α)}
+    (hL : Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => L (fun u => State.stateAt ((), u) x))) (n : ℕ) :
+    (State.pathKernel Q (some s.1))[
+      (fun x => (totalWeight B n (frestrictLe n x)).toReal) | hL.measurableSpace]
+      =ᵐ[State.pathKernel Q (some s.1)] fun x =>
+      (mass B (fun t => RootIndexed.Line.truncate (L t) n)
+        (fun u => State.stateAt ((), u) x)).toReal := by
+  let P := State.pathKernel Q (some s.1)
+  let W (x : Π k : ℕ, (Unit × (Fin k → α)) → Option S) :=
+    totalWeight B n (frestrictLe n x)
+  have hc := condLExp_totalWeight Q B hB s hL n
+  have hi : (∫⁻ x, W x ∂P) = 1 :=
+    (lintegral_condLExp hL.measurableSpace_le P W).symm.trans
+      ((lintegral_congr_ae hc).trans (lintegral_truncateMass Q B hB s hL n))
+  have hm : Measurable W :=
+    (measurable_totalWeight B hB.measurableSet_domain hB.measurable_density n).comp
+      (measurable_frestrictLe n)
+  refine (toReal_condLExp hL.measurableSpace hm.aemeasurable
+    (hi.trans_ne ENNReal.one_ne_top)).symm.trans ?_
+  exact hc.mono fun _ h => congrArg ENNReal.toReal h
+
 
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine

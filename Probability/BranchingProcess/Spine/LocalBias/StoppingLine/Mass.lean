@@ -24,6 +24,8 @@ In `ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine`:
 * `generationMass bias L n` is its contribution at depth `n`.
 * `unexitedMass bias L n` sums weights at depth `n` before any
   strict ancestor has reached `L`.
+* `sum_generation_toReal_le_mass` and `tendsto_sum_generation_toReal` give
+  finite partial-sum bounds and convergence whenever full line mass is finite.
 * `mass_eq_tsum_generation` identifies `W_L = ∑_n A_n`.
 * `mass_truncate` identifies the existing combinatorial cut exactly:
   `W_(L_n) = ∑_(k<n) A_k + U_n`, for every realized line.
@@ -169,5 +171,34 @@ omit [MeasurableSpace S] in
     (t : List ι → Option S) :
     truncatedMass bias (fun _ => ∅) n t = (totalWeight bias n (State.treeHistory n t)).toReal := by
   simp [truncatedMass, generationMass, unexitedMass, totalWeight]
+
+omit [MeasurableSpace S] in
+/-- The frozen contribution below a finite generation never exceeds finite
+full line mass. No antichain, normalization or probability hypothesis is used. -/
+theorem sum_generation_toReal_le_mass (B : LocalBias S ι)
+    (L : (List ι → Option S) → Set (Unit × List ι)) (t : List ι → Option S)
+    (hfinite : mass B L t ≠ ∞) (n : ℕ) :
+    (∑ k ∈ range n, (generationMass B L k t).toReal) ≤ (mass B L t).toReal := by
+  have hf k : generationMass B L k t ≠ ∞ :=
+    ne_top_of_le_ne_top hfinite (by rw [mass_eq_tsum_generation]; exact le_tsum (fun j => generationMass B L j t) k)
+  rw [← ENNReal.toReal_sum (fun k _ => hf k)]
+  apply ENNReal.toReal_mono hfinite
+  rw [mass_eq_tsum_generation]
+  exact sum_le_tsum _
+
+omit [MeasurableSpace S] in
+/-- Summing finite-generation contributions recovers every finite line mass,
+independently of a probability law or optionality. -/
+theorem tendsto_sum_generation_toReal (B : LocalBias S ι)
+    (L : (List ι → Option S) → Set (Unit × List ι)) (t : List ι → Option S)
+    (hfinite : mass B L t ≠ ∞) :
+    Filter.Tendsto (fun n => ∑ k ∈ range n, (generationMass B L k t).toReal)
+      Filter.atTop (nhds (mass B L t).toReal) := by
+  have hs : (∑' k, generationMass B L k t) ≠ ∞ := by
+    rwa [← mass_eq_tsum_generation]
+  have hf k := ne_top_of_tsum_ne_top hs k
+  have ht := (ENNReal.hasSum_toReal hs).tendsto_sum_nat
+  rwa [← ENNReal.tsum_toReal_eq hf, ← mass_eq_tsum_generation] at ht
+
 
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine

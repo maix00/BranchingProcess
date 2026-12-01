@@ -1,3 +1,4 @@
+import Probability.BranchingProcess.Spine.StoppingLine.Limit
 import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.FiniteGeneration
 import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Optional
 import Probability.Process.Tree.Line.Pasting
@@ -124,6 +125,51 @@ example (Q : Kernel Unit (Step Bool Unit)) [IsMarkovKernel Q]
   BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalLinePayoff_eq
     Q B hB s cut_optional F hF
 
+-- This is the same cut whose membership at depth one reads a depth-two
+-- state on the other branch. The new limit does not require IsSimple.
+example (Q : Kernel Unit (Step Bool Unit)) [IsMarkovKernel Q]
+    (B : BranchingProcess.Spine.LocalBias Unit Bool) (hB : B.IsAdmissible Q)
+    (s : B.domain)
+    (hmean : (∫⁻ x, BranchingProcess.Spine.LocalBias.StoppingLine.mass B treeCut
+      (fun u => BranchingProcess.State.stateAt ((), u) x)
+      ∂BranchingProcess.State.pathKernel Q (some s.1)) = 1) :
+    Filter.Tendsto (fun n => eLpNorm (fun x =>
+      (BranchingProcess.Spine.LocalBias.StoppingLine.mass B
+        (fun t => RootIndexed.Line.truncate (treeCut t) n)
+        (fun u => BranchingProcess.State.stateAt ((), u) x)).toReal -
+      (BranchingProcess.Spine.LocalBias.StoppingLine.mass B treeCut
+        (fun u => BranchingProcess.State.stateAt ((), u) x)).toReal)
+      1 (BranchingProcess.State.pathKernel Q (some s.1))) Filter.atTop (nhds 0) :=
+  BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_eLpNorm_one_truncateMass
+    Q B hB s cut_optional hmean
+
+-- Expected-mass preservation cannot be omitted: every root precedes the
+-- empty line, but its mass is one and the empty line's mass is zero.
+lemma empty_line_sampling_fails
+    (Q : Kernel Unit (Step Bool Unit)) [IsMarkovKernel Q]
+    (B : BranchingProcess.Spine.LocalBias Unit Bool) (m : MeasurableSpace Path) :
+    ¬ ((BranchingProcess.State.pathKernel Q (some ()))[
+      (fun x => (BranchingProcess.Spine.LocalBias.StoppingLine.mass B (fun _ => ∅)
+        (fun u => BranchingProcess.State.stateAt ((), u) x)).toReal) | m]
+      =ᵐ[BranchingProcess.State.pathKernel Q (some ())] fun x =>
+        (BranchingProcess.Spine.LocalBias.StoppingLine.mass B (fun _ => {((), [])})
+          (fun u => BranchingProcess.State.stateAt ((), u) x)).toReal) := by
+  have hz (x : Path) : BranchingProcess.Spine.LocalBias.StoppingLine.mass B (fun _ => ∅)
+      (fun u => BranchingProcess.State.stateAt ((), u) x) = 0 := by
+    simp [BranchingProcess.Spine.LocalBias.StoppingLine.mass]
+  have hr (x : Path) : BranchingProcess.Spine.LocalBias.StoppingLine.mass B
+      (fun _ => {((), [])}) (fun u => BranchingProcess.State.stateAt ((), u) x) = 1 := by
+    unfold BranchingProcess.Spine.LocalBias.StoppingLine.mass
+    rw [tsum_eq_single ([] : List Bool)]
+    · simp [BranchingProcess.Spine.LocalBias.addressWeight]
+    · intro u hu
+      simp [hu]
+  intro he
+  simp only [hz, hr, ENNReal.toReal_zero, ENNReal.toReal_one, condExp_zero] at he
+  obtain ⟨x, hx⟩ := he.exists
+  norm_num at hx
+
+
 end OptionalSpinalCompensationExamples
 
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_addressWeight_ancestralPast
@@ -151,3 +197,27 @@ end OptionalSpinalCompensationExamples
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalMass_eq_one_iff
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_unexitedMass
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_totalWeight
+
+#print axioms MeasureTheory.tendsto_eLpNorm_one_of_lower_approximation
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.sum_generation_toReal_le_mass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_sum_generation_toReal
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_truncateMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_totalWeight
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_optionalMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_eLpNorm_one_truncateMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalMass_mono
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_optionalMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.martingale_optionalMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_mass_le_limitProcess
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_eLpNorm_one_truncatedMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_limitProcess_eq_mass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncatedMass_of_mean_one
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass_eq_condExp
+#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.tendsto_eLpNorm_one_truncatedMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_tendsto_truncatedMass_of_mean_one
+#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.truncatedMass_eq_condExp
+#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.tendsto_eLpNorm_one_truncateMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.condExp_optionalMass
+#print axioms OptionalSpinalCompensationExamples.empty_line_sampling_fails
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_totalWeight_eq_generation_condExp
