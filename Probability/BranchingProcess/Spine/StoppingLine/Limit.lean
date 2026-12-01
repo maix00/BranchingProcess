@@ -20,6 +20,8 @@ In `ProbabilityTheory.BranchingProcess.Spine.StoppingLine`:
   specialize mean and almost-sure convergence of generation-observable frozen mass.
 * `truncatedMass_eq_condExp` gives `W_(L∧n)=E[W_L | F_n]`.
 * `tendsto_eLpNorm_one_truncateMass` gives mean convergence for arbitrary optional lines.
+* `condExp_optionalMass_le` requires no expected-mass preservation.
+* `ae_tendsto_optionalMass` gives a finite a.s. mass limit without mean preservation.
 * `condExp_optionalMass` gives `E[W_M | F_L]=W_L` when `L≤M` and `E W_M=1`.
 
 These are specializations of the single general local-bias proof, not new mass
@@ -127,5 +129,41 @@ theorem condExp_optionalMass
       =ᵐ[State.pathKernel Q (some s.1)] fun x => (mass (LocalBias.ofWeight h) L (readTree x)).toReal := by
   exact LocalBias.StoppingLine.condExp_optionalMass Q (LocalBias.ofWeight h)
     (LocalBias.ofWeight_isAdmissible Q hh harmonic) s hL hM hle hmean
+
+/-- Harmonic specialization of `LocalBias.StoppingLine.condExp_optionalMass_le`. -/
+theorem condExp_optionalMass_le
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    {h : S → ℝ≥0∞} (hh : Measurable h)
+    (harmonic : ∀ s, h s ≠ 0 → h s ≠ ∞ → (∫⁻ ξ, ∑' i, (ξ i).elim 0 h ∂Q s) = h s)
+    (s : {s // h s ≠ 0 ∧ h s ≠ ∞})
+    {L M : (List α → Option S) → Set (Unit × List α)}
+    (hL : Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => L (readTree x)))
+    (hM : Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => M (readTree x)))
+    (hle : ∀ᵐ x ∂State.pathKernel Q (some s.1),
+      RootIndexed.Line.Precedes (L (readTree x)) (M (readTree x))) :
+    (State.pathKernel Q (some s.1))[
+      (fun x => (mass (LocalBias.ofWeight h) M (readTree x)).toReal) | hL.measurableSpace]
+      ≤ᵐ[State.pathKernel Q (some s.1)] fun x => (mass (LocalBias.ofWeight h) L (readTree x)).toReal := by
+  exact LocalBias.StoppingLine.condExp_optionalMass_le Q (LocalBias.ofWeight h)
+    (LocalBias.ofWeight_isAdmissible Q hh harmonic) s hL hM hle
+
+/-- Harmonic specialization of `LocalBias.StoppingLine.ae_tendsto_optionalMass`. -/
+theorem ae_tendsto_optionalMass
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    {h : S → ℝ≥0∞} (hh : Measurable h)
+    (harmonic : ∀ s, h s ≠ 0 → h s ≠ ∞ → (∫⁻ ξ, ∑' i, (ξ i).elim 0 h ∂Q s) = h s)
+    (s : {s // h s ≠ 0 ∧ h s ≠ ∞})
+    {L : ℕ → (List α → Option S) → Set (Unit × List α)}
+    (hL : ∀ i, Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => L i (readTree x)))
+    (hmono : ∀ i j, i ≤ j → ∀ t, RootIndexed.Line.Precedes (L i t) (L j t)) :
+    let F := Tree.IsOptionalLine.filtration hL (fun i j hij x => hmono i j hij (readTree x))
+    let W := fun i x => (mass (LocalBias.ofWeight h) (L i) (readTree x)).toReal
+    ∀ᵐ x ∂State.pathKernel Q (some s.1), Tendsto (fun i => W i x) atTop
+      (𝓝 (F.limitProcess W (State.pathKernel Q (some s.1)) x)) := by
+  exact LocalBias.StoppingLine.ae_tendsto_optionalMass Q (LocalBias.ofWeight h)
+    (LocalBias.ofWeight_isAdmissible Q hh harmonic) s hL hmono
 
 end ProbabilityTheory.BranchingProcess.Spine.StoppingLine

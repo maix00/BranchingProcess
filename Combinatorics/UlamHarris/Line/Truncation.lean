@@ -22,6 +22,7 @@ In `Combinatorics.UlamHarris.RootIndexed.Line`:
 * `truncate_depth_le` bounds every retained address by `n`.
 * `truncate_mono` states `n ≤ m → L_n ≼ L_m`.
 * `mem_truncate_iff_of_lt` states `|u| < n → (u ∈ L_n ↔ u ∈ L)` for a line `L`.
+* `truncate_generation` identifies two successive generation cuts with their minimum.
 * `truncate_precedes_iff` reduces precedence to tested nodes of depth less than `n`.
 * `truncate_meetsEveryRay` proves that `L_n` meets every infinite address path.
 
@@ -116,6 +117,38 @@ theorem truncate_precedes_iff (L M : Set (TreeNode Root α)) (n : ℕ) :
         simp only [Set.mem_ofPred_eq, List.length_take, Nat.min_eq_left hn]
       obtain ⟨w, hw, hwp⟩ := truncate_precedes_generation L n _ hgen
       exact ⟨w, hw, hwp.trans ⟨rfl, List.take_prefix n v.2⟩⟩
+
+
+private lemma truncate_generation_of_le {n m : ℕ} (hnm : n ≤ m) :
+    truncate {u : TreeNode Root α | u.2.length = n} m = {u | u.2.length = n} := by
+  ext u
+  constructor
+  · intro hu
+    have hi := (mem_firstEntrance_iff u).mp hu
+    rcases hi.1 with hn | hm
+    · exact hn
+    · by_cases h : n = m
+      · simpa only [h] using hm
+      · have hn : n < u.2.length := by change u.2.length = m at hm; omega
+        exact (hi.2 n hn (Or.inl (by simp [Nat.min_eq_left hn.le]))).elim
+  · intro hu
+    apply (mem_firstEntrance_iff u).mpr
+    refine ⟨Or.inl hu, ?_⟩
+    intro k hk hmem
+    have hu' : u.2.length = n := hu
+    have hlen : (u.2.take k).length = k := by simp [Nat.min_eq_left hk.le]
+    rcases hmem with h | h <;> change (u.2.take k).length = _ at h <;> rw [hlen] at h <;> omega
+
+/-- Truncating a generation at another generation gives the earlier one. -/
+theorem truncate_generation (n m : ℕ) :
+    truncate {u : TreeNode Root α | u.2.length = n} m = {u | u.2.length = min n m} := by
+  rcases le_total n m with h | h
+  · simpa only [Nat.min_eq_left h] using truncate_generation_of_le (Root := Root) (α := α) h
+  · have he : truncate {u : TreeNode Root α | u.2.length = n} m =
+        truncate {u : TreeNode Root α | u.2.length = m} n := by
+      unfold truncate
+      rw [Set.union_comm]
+    rw [he, truncate_generation_of_le h, Nat.min_eq_right h]
 
 
 end Combinatorics.UlamHarris.RootIndexed.Line

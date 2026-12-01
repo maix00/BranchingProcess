@@ -29,6 +29,7 @@ In `ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine`:
 * `sum_generation_toReal_le_mass` and `tendsto_sum_generation_toReal` give
   finite partial-sum bounds and convergence whenever full line mass is finite.
 * `mass_eq_tsum_generation` identifies `W_L = ∑_n A_n`.
+* `mass_generation` identifies generation-line mass with total generation weight.
 * `mass_truncate` identifies the existing combinatorial cut exactly:
   `W_(L_n) = ∑_(k<n) A_k + U_n`, for every realized line.
 * `truncatedMass_empty` recovers the ordinary generation density.
@@ -172,6 +173,18 @@ theorem mass_truncate (bias : LocalBias S ι)
   rw [mass_eq_tsum_generation, tsum_eq_sum hzero, sum_range_succ, heq]
   congr 1
   exact sum_congr rfl fun k hk => hlo k (mem_range.mp hk)
+
+omit [MeasurableSpace S] in
+/-- Mass on the deterministic generation is the existing total generation
+weight, with no normalization or branching-law assumption. -/
+theorem mass_generation (B : LocalBias S ι) (n : ℕ) (t : List ι → Option S) :
+    mass B (fun _ => {u : Unit × List ι | u.2.length = n}) t =
+      totalWeight B n (State.treeHistory n t) := by
+  rw [mass_eq_tsum_generation, tsum_eq_single n]
+  · simp only [generationMass, List.length_ofFn, Set.mem_ofPred_eq, ↓reduceIte, totalWeight]
+  · intro k hk
+    simp only [generationMass, List.length_ofFn, Set.mem_ofPred_eq, hk, ite_false, tsum_zero]
+
 
 omit [MeasurableSpace S] in
 /-- Frozen line mass starts at the normalized root weight. -/

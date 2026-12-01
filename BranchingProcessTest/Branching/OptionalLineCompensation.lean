@@ -1,3 +1,4 @@
+import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.Increasing
 import Probability.BranchingProcess.Spine.StoppingLine.Dissection
 import Probability.BranchingProcess.State.Observation.Truncation
 import Probability.BranchingProcess.Spine.StoppingLine.Limit
@@ -288,3 +289,13 @@ end OptionalSpinalCompensationExamples
 #print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.isL1Dissecting_iff_spineHit
 #print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.martingale_mass_of_isL1Dissecting
 #print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_tendsto_mass_of_isL1Dissecting
+
+#print axioms Combinatorics.UlamHarris.RootIndexed.Line.truncate_generation
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_generation
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_optionalMass_le
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_optionalMass_le
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.supermartingale_optionalMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_optionalMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.condExp_optionalMass_le
+#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_tendsto_optionalMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_eq_limits_of_truncateMass_tendsto

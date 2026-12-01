@@ -320,19 +320,43 @@ replaces the former generation-limit module's specialized measurability proof.
 nonnegative martingale convergence. Ordinary almost-sure dissection and escape
 to infinity are unnecessary for these assertions alone. Harmonic versions only
 instantiate `LocalBias.ofWeight`; no separate predicate or proof is maintained.
-This completes and strengthens the **mean-preserving** part of Kyprianou
-Corollary 8. The non-preserving supermartingale part still needs the conditional
-mass inequality, not just unconditional expected-mass monotonicity. Existing
-optional pasting and localization are the relevant next tools for that step.
+The non-preserving part is now proved as well: `condLExp_optionalMass_le`
+and `condExp_optionalMass_le` give the conditional mass inequality with only
+original-law a.s. ancestral order. Localize an earlier-line event by pasting each
+line with the empty line, apply the existing spine-entrance monotonicity to the
+pasted lines, and use native conditional-expectation uniqueness. The optional
+supremum handles a.s. order without transporting null sets to the biased law.
+`supermartingale_optionalMass` and `ae_tendsto_optionalMass` then use native
+nonnegative supermartingale convergence. No expected-mass or UI premise is added.
+Harmonic inequalities and convergence are applications of `LocalBias.ofWeight`.
 
-Identification of this line-family limit with the **ordinary generation limit**
-is still a separate obligation. Biggins–Kyprianou Theorem 6.1 assumes, for every
-fixed generation `n`, that `W_(L[t]∧n)→W_n` a.s.; Lemma 6.2 gives the
-finite-generation weighted-escape criterion. These statements and the
-corresponding Kyprianou Theorem 9 identification/iff are not certified by the
-new existence theorem. The source explicitly says that ordinary generation
-mean convergence can fail in its intended applications, so adding global UI
-or global absolute continuity would not adequately formalize the source result.
+For Biggins–Kyprianou Theorem 6.1, `Limit/Increasing.lean` now proves
+`ae_eq_limits_of_truncateMass_tendsto`. Its separate premises are optionality,
+generation-observable membership (the source's simplicity), increasing order,
+mean one at each line, and a.s. cut approximation at each fixed generation.
+The ordinary and line limits are specified by a.s. convergence; no choice of
+limit representatives is built into the conclusion. Integrability of both
+limits follows from native Fatou for their first norms. The line limit already
+exists by the new supermartingale convergence theorem, and the ordinary
+nonnegative density martingale already has its convergence tools.
+
+The proof follows §14.2, p. 579: two conditional Fatou inequalities imply
+`v≤u` and `E[u∣G∞]≤v`; integrating the latter and combining gives `u=v` a.s.
+`MeasureTheory.ae_eq_limits_of_condExp_exchange` owns this argument outside the
+tree model. `condExp_map_comp` transports the existing tree-law conditional
+identity to the native generation path filtration; it applies to any measurable
+observation, without invertibility or standard Borel assumptions. Neither
+approximating sequence needs global UI, and the stopped information need not
+exhaust the complete information. Conditional projections of one fixed
+integrable variable use Mathlib's Lévy upward convergence.
+
+For source Lemma 6.2, the generic conditional-projection step is proved as
+`ae_tendsto_condExp_of_vanishing_upper_error`: if
+`E[f∣G_j]≤f+R_j` and `R_j→0` a.s., then `E[f∣G_j]→f` a.s. The error need not
+be integrable. The remaining model obligation is to derive this error bound
+and its vanishing from **per-node weighted escape**, with countably many nodes
+in each fixed generation. This is not claimed proved merely by exposing the
+fixed-generation approximation premise.
 
 Without any escape/information condition, identifying the two limits is false.
 A concrete general-local-bias example is a one-child chain whose child's state
@@ -349,19 +373,13 @@ cannot be dropped.
 
 Remaining dependencies, in order:
 
-1. Prove the conditional mass inequality for non-preserving ordered optional
-   lines and derive the nonnegative line-mass supermartingale case.
-2. Prove the exact finite-generation escape/approximation criterion of
-   Biggins–Kyprianou Lemma 6.2. Then implement the two-sided limit identification
-   of Theorem 6.1 using the existing conditional identities and native limiting
-   tools, retaining the non-UI regime.
-3. Connect the source's ordinary a.s. dissection and shifted-line partition
-   assumptions when using Kyprianou Lemma 4; it explicitly warns that these are
-   not interchangeable with arbitrary optionality.
-4. Only then address Kyprianou Theorem 9's additive log-moment/strict-drift iff.
-   General state kernels have no intrinsic additive drift, so this is a
-   specialization with its own mathematical hypotheses, not a universal local-
-   bias assumption.
+1. Derive the exact per-node weighted-escape criterion of Biggins–Kyprianou
+   Lemma 6.2, including the countable dominated summation step. The fixed-
+   generation approximation limit-identification theorem itself is now proved.
+2. Connect ordinary a.s. dissection and shifted-line partition assumptions when
+   using Kyprianou Lemma 4; they are not interchangeable with arbitrary optionality.
+3. Address Kyprianou Theorem 9's additive log-moment/strict-drift iff only after
+   those dependencies. General state kernels have no intrinsic additive drift.
 
 Continuous-time life-history models are not asserted by this discrete state
 realization. No thesis source or PDF was changed.

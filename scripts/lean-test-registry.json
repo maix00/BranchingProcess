@@ -1991,7 +1991,16 @@
         "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.isL1Dissecting_iff_lintegral_mass_eq_one",
         "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.isL1Dissecting_iff_spineHit",
         "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.martingale_mass_of_isL1Dissecting",
-        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_tendsto_mass_of_isL1Dissecting"
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_tendsto_mass_of_isL1Dissecting",
+        "Combinatorics.UlamHarris.RootIndexed.Line.truncate_generation",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_generation",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_optionalMass_le",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_optionalMass_le",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.supermartingale_optionalMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_optionalMass",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.condExp_optionalMass_le",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_tendsto_optionalMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_eq_limits_of_truncateMass_tendsto"
       ]
     },
     "LiteratureProofTest/Shi2015/NormalTrees.lean": {
@@ -2006,6 +2015,17 @@
       "category": "literature",
       "declarations": [
         "LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.eventually_singleRootEndpointMean_div_log_le_of_remainingMean"
+      ]
+    },
+    "BranchingProcessTest/MeasureTheory/ConditionalLimits.lean": {
+      "category": "required",
+      "declarations": [
+        "MeasureTheory.condLExp_iSup_of_monotone",
+        "MeasureTheory.condLExp_liminf_le",
+        "MeasureTheory.condExp_le_of_nonneg_tendsto",
+        "MeasureTheory.ae_tendsto_condExp_of_vanishing_upper_error",
+        "MeasureTheory.ae_eq_limits_of_condExp_exchange",
+        "MeasureTheory.condExp_map_comp"
       ]
     }
   }
