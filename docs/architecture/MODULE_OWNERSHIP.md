@@ -1674,7 +1674,7 @@ logarithmic-rate proof chain; no new parallel selector is introduced.
 ### Full-horizon centered rate (2026-12-02)
 
 `Levy/DomainOfAttraction/Corridor/LogarithmicRate` now also owns
-`IsLevyProcess.corridor_logRate_of_stable_attraction`, the complete centered
+`HasIndepIncrements.corridor_logRate_of_stable_attraction`, the complete centered
 physical-horizon rate and eventual positivity under the existing raw
 attraction assumptions. Its single sibling `Lemmas/LogarithmicRate` chain
 contains the extended `Diagonal`, `BlockComparison`, `BlockRates` and
@@ -1685,3 +1685,29 @@ minimum argument is a private one-file helper, and uses Mathlib's
 asymptotic framework was added. Reusable corridor factorization, probability
 products, stable escape/endpoint rates and regular variation remain at their
 existing mathematical owners and are called by this proof chain.
+
+
+### Moment-free right-continuous regularization (2026-12-03)
+
+- `Topology/Order/DenseObservations` owns finite order-preserving dense right
+  approximations; no left limits are needed. It replaces the old càdlàg-only
+  module without a parallel implementation or old-name alias.
+- `Topology/Cadlag/Skorokhod/Oscillation/DoubleExcursion/LeftLimits` owns the
+  deterministic complete-metric-space criterion. Its separated-pair helper is
+  private. `Topology/Cadlag/Local` owns countable bounded-horizon gluing.
+- `Path/Regularity/{ShortIncrements,DoubleExcursion}` owns probabilistic
+  right-continuity and outer-measure regularity criteria, independent of the
+  Lévy model and its moments.
+- `IndepIncrements/Maximal/Stationary` owns the finite-grid product and linear
+  short-time tail/maximum results. Its scalar logarithmic estimate is private.
+  The existing `ShortTime` adapter reuses its extracted fixed-window Ottaviani
+  implication. `TwoExcursions/{RightContinuous,Windows,UniformWindows}` owns
+  the generalized all-times and cover inequalities; shared grid geometry is
+  private in `UniformWindows`.
+- `IndepIncrements/Regularity` combines those reusable results under visible
+  hypotheses, with no zero-start assumption. `Levy/Regularity` constructs the
+  existing zero-start predicate; it creates no alternative process or law.
+- These are complete independent mathematical statements and stay outside
+  `Lemmas/`. No new theorem-specific support grouping is needed. The public
+  source rate stays in `Corridor/LogarithmicRate`, with its existing sole
+  `Lemmas/LogarithmicRate` chain. Its raw hypotheses now derive left limits.

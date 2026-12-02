@@ -7,7 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import Probability.Process.Levy.DomainOfAttraction.ShortTime
-public import Probability.Process.IndepIncrements.TwoExcursions.Cadlag
+public import Probability.Process.IndepIncrements.TwoExcursions.RightContinuous
 
 /-!
 # Quantitative continuous two-excursion bounds from stable attraction
@@ -80,7 +80,7 @@ theorem exists_shortTwoExcursions_constants_of_attraction
       linarith
     simpa only [add_tsub_cancel_of_le ht.2] using hn t (s + d - t) hlen
   have hb := h.indepIncrements.measure_intervalTwoExcursions_le_mul
-    h.aemeasurable_eval h.ae_cadlag s (s + d) (by simp)
+    h.aemeasurable_eval (h.ae_cadlag.mono fun _ hc => hc.isRightContinuous) s (s + d) (by simp)
     (a := (ε / 2) * normalization n)
     (hn s d hd) hf
   have hthreshold : 2 * ((ε / 2) * normalization n) = ε * normalization n := by ring

@@ -7,6 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import Probability.Process.Levy.DomainOfAttraction.Corridor.InverseTime
+public import Probability.Process.Levy.Regularity
 public import Probability.Process.IndepIncrements.Corridor.Blocks
 public import Probability.Process.IndepIncrements.Corridor.EndpointBlocks
 public import Analysis.Asymptotics.Scale.Block.Count
@@ -36,10 +37,11 @@ import all Probability.Process.Levy.DomainOfAttraction.Corridor.Lemmas.Logarithm
   covered-time coefficients tend to one; the lower corridor is widened by
   `1+4ε`. These bounds do not identify the extra range/endpoint log rates.
 
-- `ProbabilityTheory.IsLevyProcess.corridor_logRate_of_stable_attraction`:
-  under the same scalar attraction, inverse-normalization, index-one centering
-  and small-scale assumptions, the actual full-horizon corridor probabilities
-  are eventually positive and
+- `ProbabilityTheory.HasIndepIncrements.corridor_logRate_of_stable_attraction`:
+  for the original a.e. right-continuous zero-start stationary independent-
+  increment process, under the same scalar attraction, inverse-normalization,
+  index-one centering and small-scale assumptions, the actual full-horizon
+  corridor probabilities are eventually positive and
   `κ(xₙ)/n * log P(corridor to n, -xₙ, xₙ) → C < 0`, with exactly the
   stable range escape constant. One slow selector simultaneously preserves
   (43)--(44), the range upper comparison and all seven open terminal-window
@@ -181,16 +183,24 @@ theorem exists_slow_inverseTime_corridor_logRate
       h.indepIncrements.measure_fullCorridor_le_pow_rangeBlocks h.stationaryIncrements
         (n : ℝ≥0) (time n : ℝ≥0) (n / time n) hfits (-scale n) (scale n)
 
+end ProbabilityTheory.IsLevyProcess
+
+namespace ProbabilityTheory.HasIndepIncrements
+
 /-- The centered full-horizon logarithmic limit in Mogul'skii (1974),
 Theorem 4, §5 (compare Lemma 4, equation (35)), obtained from
 (43)--(44) and Lemma 3 (31)--(34), DOI:10.1137/1119081. This statement is
-for the existing càdlàg independent stationary-increment model; it assumes
-neither a moment nor null mass on path-event boundaries. -/
+for the original right-continuous independent stationary-increment model;
+finite left limits are derived, not assumed. It assumes neither a moment
+nor null mass on path-event boundaries. -/
 theorem corridor_logRate_of_stable_attraction
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     {P : Measure Ω} [IsProbabilityMeasure P]
     {P' : Measure Ω'} [IsProbabilityMeasure P']
-    {X : ℝ≥0 → Ω → ℝ} (h : IsLevyProcess X P)
+    {X : ℝ≥0 → Ω → ℝ} (h : HasIndepIncrements X P)
+    (hstationary : HasStationaryIncrements X P)
+    (hstart : ∀ᵐ ω ∂P, X 0 ω = 0)
+    (hright : ∀ᵐ ω ∂P, IsRightContinuous (fun t => X t ω))
     (ν μ : ProbabilityMeasure ℝ)
     (hν : (ν : Measure ℝ) = P.map (fun ω => X 1 ω))
     {α : ℝ} {Y : ℝ≥0 → Ω' → ℝ}
@@ -212,6 +222,7 @@ theorem corridor_logRate_of_stable_attraction
       Tendsto (fun n => stableScaleTime α (ν : Measure ℝ) (scale n) / (n : ℝ) *
         Real.log (P (fullSegmentCorridorEvent X 0 (n : ℝ≥0) (-scale n) (scale n))).toReal)
         atTop (nhds C) := by
+  have h := IsLevyProcess.of_rightContinuous hstart h hstationary hright
   have hQ := hY.isStableClockProcessLaw_unitIntervalPathLaw
   obtain ⟨C, hC, hEscape⟩ := hQ.exists_centeredCorridorEscapeRate_of_isStableLevyProcess hY hcdf
   obtain ⟨D, hRange⟩ := hQ.hasStableProcessEscapeRate_of_isStableLevyProcess hY hcdf
@@ -298,6 +309,6 @@ theorem corridor_logRate_of_stable_attraction
     filter_upwards [hbound, hpos, hU.eventually (Iio_mem_nhds hx)] with n hn hp hUn
     exact (hn.2.2 hp).trans_lt hUn
 
-end ProbabilityTheory.IsLevyProcess
+end ProbabilityTheory.HasIndepIncrements
 
 end

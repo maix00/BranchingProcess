@@ -14,6 +14,10 @@ import Mathlib.Algebra.Order.Floor.Ring
 
 ## Public declarations
 
+- `ProbabilityTheory.HasIndepIncrements.measure_doubleExcursionFailure_le_of_shortMaximum`:
+  the interior error `P(¬HasDoubleExcursionBound f (1/m) (2a)) ≤ (m+1)b²`
+  assumes only a.e. right-continuous paths; left limits are not an input.
+
 - `ProbabilityTheory.HasIndepIncrements.measure_partitionFailure_le_of_shortMaximum`:
   if every deterministic interval of duration at most `2/m` has maximum
   excursion probability at most `b` at threshold `a>0`, then
@@ -44,30 +48,17 @@ private noncomputable def windowRight (m : ℕ) (hm : 0 < m) (j : Fin (m + 1)) :
   ⟨min (((j : ℝ) + 2) / m) 1,
     le_min (by positivity) (by norm_num), min_le_right _ _⟩
 
-/-- Short deterministic maxima provide a genuine finite uniform cover and
-both endpoint bounds, hence an explicit partition-admission estimate. -/
-theorem measure_partitionFailure_le_of_shortMaximum
-    {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [MeasurableSpace E]
-    [OpensMeasurableSpace E] [MeasurableSub₂ E] {P : Measure Ω}
-    (path : Ω → CadlagPath unitInterval E)
-    (h : HasIndepIncrements (fun t ω => path ω t) P)
-    (hmeas : ∀ t, AEMeasurable (fun ω => path ω t) P)
-    (m : ℕ) (hm : 0 < m) {a : ℝ} (ha : 0 < a) {b : ℝ≥0∞}
-    (hmax : ∀ l r : unitInterval, l ≤ r → (r : ℝ) - l ≤ 2 / m →
-      P {ω | ∃ t ∈ Icc l r, a < ‖path ω t - path ω l‖} ≤ b) :
-    P {ω | path ω ∉ Skorokhod.admitsOscillationPartition
-      (E := E) (1 / (32 * m)) (12 * a)} ≤ (m + 1 : ℕ) * b ^ 2 + 2 * b := by
-  classical
+private lemma uniformWindowCover (m : ℕ) (hm : 0 < m) :
+    (∀ j, windowLeft m hm j ≤ windowRight m hm j) ∧
+    (∀ s u : unitInterval, s ≤ u → dist s u < 1 / (m : ℝ) →
+      ∃ j, windowLeft m hm j ≤ s ∧ u ≤ windowRight m hm j) ∧
+    (∀ w (t : unitInterval), t ∈ Icc (windowLeft m hm w) (windowRight m hm w) →
+      (windowRight m hm w : ℝ) - t ≤ 2 / m) := by
   have hmR : 0 < (m : ℝ) := by exact_mod_cast hm
-  let δ : ℝ := 1 / m
-  have hδ : 0 < δ := by dsimp [δ]; positivity
-  have hδ₁ : δ ≤ 1 := by
-    dsimp [δ]
-    exact (div_le_one hmR).2 (by exact_mod_cast hm)
   have horder (j : Fin (m + 1)) : windowLeft m hm j ≤ windowRight m hm j := by
     change (j : ℝ) / m ≤ min (((j : ℝ) + 2) / m) 1
     exact le_min (by gcongr; norm_num) (windowLeft m hm j).property.2
-  have hcover (s u : unitInterval) (hsu : s ≤ u) (hspan : dist s u < δ) :
+  have hcover (s u : unitInterval) (hsu : s ≤ u) (hspan : dist s u < 1 / (m : ℝ)) :
       ∃ j : Fin (m + 1), windowLeft m hm j ≤ s ∧ u ≤ windowRight m hm j := by
     let k : ℕ := ⌊(m : ℝ) * (s : ℝ)⌋₊
     have hlow : (k : ℝ) ≤ (m : ℝ) * (s : ℝ) := Nat.floor_le (mul_nonneg hmR.le s.property.1)
@@ -95,6 +86,49 @@ theorem measure_partitionFailure_le_of_shortMaximum
     have hl : (w : ℝ) / m ≤ t := ht.1
     have heq : ((w : ℝ) + 2) / m - (w : ℝ) / m = 2 / m := by ring
     linarith
+  exact ⟨horder, hcover, hwindow⟩
+
+/-- On right-continuous paths, short deterministic maxima control the
+interior double-excursion modulus without presupposing left limits. -/
+theorem measure_doubleExcursionFailure_le_of_shortMaximum
+    {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [MeasurableSpace E]
+    [OpensMeasurableSpace E] [MeasurableSub₂ E] {P : Measure Ω}
+    (path : Ω → unitInterval → E)
+    (h : HasIndepIncrements (fun t ω => path ω t) P)
+    (hmeas : ∀ t, AEMeasurable (fun ω => path ω t) P)
+    (hright : ∀ᵐ ω ∂P, IsRightContinuous (path ω))
+    (m : ℕ) (hm : 0 < m) {a : ℝ} {b : ℝ≥0∞}
+    (hmax : ∀ l r : unitInterval, l ≤ r → (r : ℝ) - l ≤ 2 / m →
+      P {ω | ∃ t ∈ Icc l r, a < ‖path ω t - path ω l‖} ≤ b) :
+    P {ω | ¬ Skorokhod.HasDoubleExcursionBound (path ω) (1 / m) (2 * a)} ≤
+      (m + 1 : ℕ) * b ^ 2 := by
+  obtain ⟨horder, hcover, hwindow⟩ := uniformWindowCover m hm
+  simpa only [Fintype.card_fin] using
+    h.measure_not_hasDoubleExcursionBound_le_of_windowCover path hmeas hright
+      (windowLeft m hm) (windowRight m hm) horder hcover
+      (fun w t ht => hmax t (windowRight m hm w) ht.2 (hwindow w t ht))
+
+/-- Short deterministic maxima provide a genuine finite uniform cover and
+both endpoint bounds, hence an explicit partition-admission estimate. -/
+theorem measure_partitionFailure_le_of_shortMaximum
+    {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [MeasurableSpace E]
+    [OpensMeasurableSpace E] [MeasurableSub₂ E] {P : Measure Ω}
+    (path : Ω → CadlagPath unitInterval E)
+    (h : HasIndepIncrements (fun t ω => path ω t) P)
+    (hmeas : ∀ t, AEMeasurable (fun ω => path ω t) P)
+    (m : ℕ) (hm : 0 < m) {a : ℝ} (ha : 0 < a) {b : ℝ≥0∞}
+    (hmax : ∀ l r : unitInterval, l ≤ r → (r : ℝ) - l ≤ 2 / m →
+      P {ω | ∃ t ∈ Icc l r, a < ‖path ω t - path ω l‖} ≤ b) :
+    P {ω | path ω ∉ Skorokhod.admitsOscillationPartition
+      (E := E) (1 / (32 * m)) (12 * a)} ≤ (m + 1 : ℕ) * b ^ 2 + 2 * b := by
+  classical
+  have hmR : 0 < (m : ℝ) := by exact_mod_cast hm
+  let δ : ℝ := 1 / m
+  have hδ : 0 < δ := by dsimp [δ]; positivity
+  have hδ₁ : δ ≤ 1 := by
+    dsimp [δ]
+    exact (div_le_one hmR).2 (by exact_mod_cast hm)
+  obtain ⟨horder, hcover, hwindow⟩ := uniformWindowCover m hm
   let r₀ : unitInterval := ⟨δ, hδ.le, hδ₁⟩
   let l₁ : unitInterval := ⟨1 - δ, by linarith, by linarith [hδ]⟩
   let A : Set Ω := {ω | ∃ t ∈ Icc ⊥ r₀, a < ‖path ω t - path ω ⊥‖}

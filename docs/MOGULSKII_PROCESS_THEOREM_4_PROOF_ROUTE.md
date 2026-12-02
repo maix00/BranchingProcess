@@ -1732,7 +1732,7 @@ only the final successful full and advisory reports support the pass claim.
 
 The previously open common-selector and full-horizon constant steps are now
 proved in the existing càdlàg Lévy model. The new public entry is
-`IsLevyProcess.corridor_logRate_of_stable_attraction` in
+`HasIndepIncrements.corridor_logRate_of_stable_attraction` in
 `DomainOfAttraction/Corridor/LogarithmicRate`. Its assumptions are exactly
 the existing scalar attraction along `Bₙ`, source index-one sine centering,
 `κ(Bₙ)/n→1`, `xₙ→∞`, `xₙ/Bₙ→0`, a specified strictly stable Lévy reference,
@@ -1809,9 +1809,11 @@ that actual limit without assuming finite variance of the source increments.
 ### Remaining original-model boundary
 
 The common slow-scale and full-horizon centered constant are no longer open.
-Original right-continuous-model càdlàg modification existence, remaining
-terminal-left prefix identifications and general path-class geometry are
-still separate obligations. This entry is not called complete Theorem 4.
+At that stage, original-model càdlàg modification existence, terminal-left
+prefix identifications and general path-class geometry were separate obligations.
+The regularization obstruction is closed in the following 2026-12-03 section;
+terminal-left and general path-class assembly remain open. This entry is not
+called complete Theorem 4.
 No thesis source, PDF, dependency revision or `main` change is included.
 
 ### Full-constant stage verification
@@ -1836,3 +1838,106 @@ unchanged. Focused development failures and the final successful logs are
 retained under ignored `.lake/mogulskii-{joint-diagonal,block-comparison,block-rates,horizon-rates,full-rate}.log`
 and the report directories above. Only successful final runs support the pass
 claim; no theorem is certified by the tail of a failed compiler log.
+
+
+## Right-continuous source model: moment-free regularization (2026-12-03)
+
+The Russian original, §5, p. 764, assumes homogeneous independent increments
+and a.s. right-continuous paths. Finite left limits are not an additional printed
+assumption. Its earlier `D(0,1)` convention (p. 755) is a separate path-space
+convention, including terminal-left behavior; it must not be silently imported
+as a stronger sample-path assumption in §5.
+
+The pinned Mathlib `HasIndepIncrements` supplies independence on deterministic
+finite grids. The existing BrownianMotion quasimartingale/martingale càdlàg
+modification entries require integrable coordinates or a quasimartingale input.
+They do not apply directly to the source process, which can have infinite first
+moment. The existing local `ae_isCadlag_of_rightContinuous_modification` only
+transfers a previously constructed modification. None is used as an existence
+assertion here.
+
+### Proof, hypotheses and source-process identification
+
+`HasIndepIncrements.ae_isCadlag_of_rightContinuous` now proves finite left
+limits for the original process itself, in a complete normed additive commutative
+group with measurable subtraction and measurable open sets. Inputs are the
+probability measure, stationary independent increments, coordinate a.e.
+measurability, and a.e. right continuity. Zero start, scalar attraction,
+state-space separability and all moment assumptions are absent.
+
+1. Right continuity at zero gives, for each `a,η>0`, a common `T>0` with
+   `P(a<‖X(d)−X(0)‖)≤η` for every `d≤T`. This uses native a.e.-to-in-measure
+   convergence on real-valued norms, not Bochner integrability or separability
+   of the state space.
+2. The existing moment-free Ottaviani inequality gives a fixed positive mass
+   for the bounded-maximum event on some `[0,T]`. If `kd≤T`, that event forces
+   all adjacent grid increments to have norm at most `a`. Native independence
+   and stationary laws give
+   `1/2 ≤ P(‖X(d)−X(0)‖≤a)^k`. Taking logarithms and using
+   `log g≤g−1`, followed by `k=floor(T/d)`, gives `P(a<‖X(d)−X(0)‖)≤2d/T`
+   for `0<d≤T/2`. Stationarity includes every deterministic start. The zero
+   duration is treated separately. Another Ottaviani application gives a
+   uniform short-maximum bound `Cd`. No random-time increment identity is used.
+3. Ordered dense observations in the existing two-excursion proof use only
+   right continuity. Their owner is now `Topology/Order/DenseObservations`,
+   and the all-times inequality is in `TwoExcursions/RightContinuous`; the
+   replaced càdlàg-only modules and declaration names are removed, without aliases.
+   The double-excursion definition now accepts arbitrary functions.
+4. On `m+1` overlapping deterministic windows, the interior failure probability
+   is at most `(m+1)(2C/m)^2→0`. Paths with no admissible window are contained
+   in each failure event. Countably many tolerances give vanishing pathwise
+   double excursions outside one null set. Outer measures suffice; no separate
+   measurability of the uncountable-time failure event is assumed.
+5. If values were not Cauchy on the left of a time, every left neighbourhood
+   would contain a separated pair. Two successive such pairs violate the
+   double-excursion bound on a sufficiently short interval. Completeness gives
+   the finite left limit, including at the terminal time. This does not invoke
+   the oscillation-partition converse, which already assumes càdlàg paths.
+6. Integer horizons, parametrized by `[0,1]`, give a countable full-measure
+   intersection. Clamped affine clocks transfer these local left limits to all
+   finite nonnegative times. The original process is therefore a.e. càdlàg
+   and is its own modification. With zero start, stationary laws also give
+   coordinate a.e. measurability, so `IsLevyProcess.of_rightContinuous` has
+   no separate measurability input.
+
+The sole public centered rate entry is now
+`HasIndepIncrements.corridor_logRate_of_stable_attraction`. It explicitly accepts
+zero start, stationary independent increments and a.e. right continuity,
+constructs the existing Lévy predicate, and runs the unchanged rate argument.
+The Gaussian-reference regression now consumes these raw hypotheses. There is
+no second rate proof and no compatibility alias. The previous eventual
+short-maximum adapter also calls the extracted fixed-window inequality instead
+of retaining a duplicate Ottaviani calculation.
+
+### Exact remaining boundary
+
+This closes the right-continuous-to-càdlàg obstruction and the centered rate
+for the original model. It does **not** claim Theorem 4 for general path classes:
+the remaining terminal-left prefix conventions and the moving/general path-class
+geometry still require assembly. No new first moment, boundary-nullity,
+regular-variation or scale assumption has been added to bypass those obligations.
+
+
+### Regularization-stage verification
+
+```text
+python3 scripts/check.py --public-api --output-dir .lake/mogulskii-right-cont-required
+lake build Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate
+python3 scripts/check.py --scope literature --output-dir .lake/mogulskii-right-cont-literature
+```
+
+All process exits and every reported step returned 0. Required checks covered
+12,293 production build tasks, 181 Lean regressions with the single-registry
+axiom audit, 67 tooling tests, visualizer validation, import boundaries, and
+Mathlib style on 1,950 production modules. Named declarations use only
+`propext`, `Classical.choice`, and `Quot.sound`. The final line wrapping was
+rebuilt before the sequential advisory run; no mathematical proof changed
+following the required run. All 17 literature entries passed.
+
+Required wall time was 259.083 seconds, aggregate child CPU 453.370 seconds.
+Advisory wall time was 74.009 seconds, aggregate child CPU 91.487 seconds.
+These are incremental local measurements on Lean `v4.36.0-rc2` with Mathlib
+`26573066084e6e2aa8526ea358bc43b66d96f970`. Focused development failures and
+final successful logs remain under ignored `.lake/right-cont-*.log`; only the
+successful final runs justify these pass claims. Thesis sources, PDFs,
+dependency pins and `main` are unchanged.

@@ -61,7 +61,9 @@ example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
 
 example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     {P : Measure Ω} [IsProbabilityMeasure P] {P' : Measure Ω'} [IsProbabilityMeasure P']
-    {X : ℝ≥0 → Ω → ℝ} (h : IsLevyProcess X P)
+    {X : ℝ≥0 → Ω → ℝ} (h : HasIndepIncrements X P)
+    (hs : HasStationaryIncrements X P) (h0 : ∀ᵐ ω ∂P, X 0 ω = 0)
+    (hr : ∀ᵐ ω ∂P, IsRightContinuous (fun t => X t ω))
     (ν μ : ProbabilityMeasure ℝ) (hν : (ν : Measure ℝ) = P.map (fun ω => X 1 ω))
     {Y : ℝ≥0 → Ω' → ℝ} (hY : IsStableLevyProcess 2 (μ : Measure ℝ) Y P')
     {B scale : ℕ → ℝ}
@@ -78,7 +80,7 @@ example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   obtain ⟨v, hv, hμ⟩ := hY.increments.strictlyStable.exists_gaussianReal_zero
   have hcdf : 0 < cdf (μ : Measure ℝ) 0 ∧ cdf (μ : Measure ℝ) 0 < 1 := by
     simpa only [hμ] using cdf_gaussianReal_zero_lt_one hv
-  obtain ⟨C, hC, _, hp, hr⟩ := h.corridor_logRate_of_stable_attraction ν μ hν hY hDOA
+  obtain ⟨C, hC, _, hp, hr⟩ := h.corridor_logRate_of_stable_attraction hs h0 hr ν μ hν hY hDOA
     (by intro hh; norm_num at hh) hinverse hscale hsmall hcdf
   exact ⟨C, hC, hp, hr⟩
 
@@ -88,4 +90,4 @@ example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
 #print axioms ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_timeRatio
 #print axioms ProbabilityTheory.IsLevyProcess.exists_slow_inverseTime_corridor_logRate
 
-#print axioms ProbabilityTheory.IsLevyProcess.corridor_logRate_of_stable_attraction
+#print axioms ProbabilityTheory.HasIndepIncrements.corridor_logRate_of_stable_attraction

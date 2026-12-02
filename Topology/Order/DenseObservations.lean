@@ -6,15 +6,15 @@ Authors: WANG Yiyang
 
 module
 
-public import Topology.Cadlag.Range
+public import Topology.Order.RightContinuous
 import Mathlib.Topology.Order.Lattice
 
 /-!
-# Ordered dense observations of càdlàg paths
+# Ordered dense observations of right-continuous paths
 
 ## Public declarations
 
-- `IsCadlag.exists_monotone_dense_approximation`: a finite monotone family of
+- `IsRightContinuous.exists_monotone_dense_approximation`: a finite monotone family of
   observation times admits simultaneous approximations from any dense set
   containing the terminal time, preserving time order and converging both in
   time and in path value.
@@ -22,7 +22,7 @@ import Mathlib.Topology.Order.Lattice
 For `tᵢ≤tⱼ` when `i≤j`, there are `uₙᵢ∈D` with
 `uₙᵢ≥tᵢ`, `uₙᵢ≤uₙⱼ`, `uₙᵢ→tᵢ` and `f(uₙᵢ)→f(tᵢ)`.
 Equal observation times and a jump at the terminal endpoint are allowed.
-Only right continuity is used from the càdlàg assumption. Finite running
+Finite running
 suprema of coordinate approximations preserve their order without requiring
 uniform continuity or continuity across jumps.
 -/
@@ -32,7 +32,7 @@ uniform continuity or continuity across jumps.
 open Filter Set
 open scoped Topology
 
-namespace IsCadlag
+namespace IsRightContinuous
 
 /-- Simultaneous dense observation approximations preserve finite time order,
 including coincidences and the terminal time. -/
@@ -41,7 +41,7 @@ theorem exists_monotone_dense_approximation
     [DenselyOrdered T] [FirstCountableTopology T] [OrderTop T]
     [Fintype I] [LinearOrder I] [TopologicalSpace E]
     {D : Set T} (hD : Dense D) (htop : ⊤ ∈ D)
-    {path : T → E} (hpath : IsCadlag path) (t : I → T) (ht : Monotone t) :
+    {path : T → E} (hpath : IsRightContinuous path) (t : I → T) (ht : Monotone t) :
     ∃ u : ℕ → I → T, (∀ n, Monotone (u n)) ∧
       (∀ n i, u n i ∈ D) ∧ (∀ n i, t i ≤ u n i) ∧
       (∀ i, Tendsto (fun n => u n i) atTop (𝓝 (t i))) ∧
@@ -84,10 +84,10 @@ theorem exists_monotone_dense_approximation
       Tendsto.finset_sup'_nhds_apply (hs i) (fun j _ => hconv j)
   refine ⟨u, humono, huD, hule, hlim, ?_⟩
   intro i
-  apply (continuousWithinAt_Ioi_iff_Ici.1 (hpath.isRightContinuous (t i))).tendsto.comp
+  apply (continuousWithinAt_Ioi_iff_Ici.1 (hpath (t i))).tendsto.comp
   rw [tendsto_nhdsWithin_iff]
   exact ⟨hlim i, Eventually.of_forall fun n => hule n i⟩
 
-end IsCadlag
+end IsRightContinuous
 
 end

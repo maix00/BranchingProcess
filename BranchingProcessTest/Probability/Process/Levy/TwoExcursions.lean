@@ -17,7 +17,7 @@ no vector-space or completeness structure. The terminal-jump example records
 why a dense observation set cannot silently discard the final coordinate.
 -/
 
-example {E : Type*} [TopologicalSpace E] {f : unitInterval → E} (hf : IsCadlag f)
+example {E : Type*} [TopologicalSpace E] {f : unitInterval → E} (hf : IsRightContinuous f)
     {D : Set unitInterval} (hD : Dense D) (hDt : ⊤ ∈ D) (t : unitInterval) :
     ∃ u : ℕ → Fin 4 → unitInterval,
       (∀ n, Monotone (u n)) ∧ (∀ n i, u n i ∈ D) ∧
@@ -41,7 +41,7 @@ example {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
     [MeasurableSpace E] [OpensMeasurableSpace E] [MeasurableSub₂ E]
     {P : Measure Ω} {X : ℝ≥0 → Ω → E} (h : HasIndepIncrements X P)
     (hm : ∀ t, AEMeasurable (X t) P)
-    (hc : ∀ᵐ ω ∂P, IsCadlag (fun t => X t ω)) (s : ℝ≥0) :
+    (hc : ∀ᵐ ω ∂P, IsRightContinuous (fun t => X t ω)) (s : ℝ≥0) :
     P {ω | ∃ i ∈ Icc s s, ∃ j ∈ Icc s s, ∃ k ∈ Icc s s, ∃ v ∈ Icc s s,
       i ≤ j ∧ j ≤ k ∧ k ≤ v ∧
       2 * (1 : ℝ) < ‖X j ω - X i ω‖ ∧ 2 * (1 : ℝ) < ‖X v ω - X k ω‖} ≤ 0 := by
@@ -74,11 +74,11 @@ example : ∃ f : unitInterval → ℝ, IsCadlag f ∧
   · norm_num [f, ht, t]
   · norm_num [f, ht, t]
 
-#print axioms IsCadlag.exists_monotone_dense_approximation
+#print axioms IsRightContinuous.exists_monotone_dense_approximation
 #print axioms ProbabilityTheory.measure_twoExcursions_le_mul_of_indep_paths
 #print axioms ProbabilityTheory.HasIndepIncrements.measure_finiteTwoExcursions_le_mul
 #print axioms ProbabilityTheory.HasIndepIncrements.measure_countableTwoExcursions_le_mul
-#print axioms ProbabilityTheory.HasIndepIncrements.measure_cadlagTwoExcursions_le_mul
+#print axioms ProbabilityTheory.HasIndepIncrements.measure_rightContinuousTwoExcursions_le_mul
 #print axioms ProbabilityTheory.HasIndepIncrements.measure_intervalTwoExcursions_le_mul
 #print axioms ProbabilityTheory.HasIndepIncrements.measure_not_hasDoubleExcursionBound_le_of_windowCover
 #print axioms ProbabilityTheory.HasIndepIncrements.measure_noOscillationPartition_le_of_windowCover

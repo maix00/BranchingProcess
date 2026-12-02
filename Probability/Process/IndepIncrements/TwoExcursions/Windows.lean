@@ -6,7 +6,7 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.IndepIncrements.TwoExcursions.Cadlag
+public import Probability.Process.IndepIncrements.TwoExcursions.RightContinuous
 public import Topology.Cadlag.Skorokhod.Oscillation.DoubleExcursion.Converse
 
 /-!
@@ -26,7 +26,9 @@ public import Topology.Cadlag.Skorokhod.Oscillation.DoubleExcursion.Converse
 
 The paths take values in a normed additive commutative group with measurable
 subtraction and open sets. Only coordinate a.e. measurability and independent
-increments are assumed; path maps themselves need not be measurable.
+increments and a.e. right continuity are assumed for the interior bound;
+the partition conclusion additionally uses càdlàg paths. Path maps themselves
+need not be measurable.
 The cover and endpoint bounds are explicit inputs to this distribution-free
 assembly, not conclusions about tightness. If `b=Cδ` and `N≤K/δ`, the interior
 error is at most `KC²δ`; the endpoint error remains separate. This implements
@@ -49,9 +51,10 @@ bound into Billingsley's interior-modulus probability bound. -/
 theorem measure_not_hasDoubleExcursionBound_le_of_windowCover
     {Ω E W : Type*} [MeasurableSpace Ω] [Fintype W]
     [NormedAddCommGroup E] [MeasurableSpace E] [OpensMeasurableSpace E] [MeasurableSub₂ E]
-    {P : Measure Ω} (path : Ω → CadlagPath unitInterval E)
+    {P : Measure Ω} (path : Ω → unitInterval → E)
     (h : HasIndepIncrements (fun t ω => path ω t) P)
     (hmeas : ∀ t, AEMeasurable (fun ω => path ω t) P)
+    (hright : ∀ᵐ ω ∂P, IsRightContinuous (path ω))
     (left right : W → unitInterval) (horder : ∀ w, left w ≤ right w)
     {δ a : ℝ} {b : ℝ≥0∞}
     (hcover : ∀ s u : unitInterval, s ≤ u → dist s u < δ →
@@ -67,7 +70,7 @@ theorem measure_not_hasDoubleExcursionBound_le_of_windowCover
     2 * a < ‖path ω j - path ω i‖ ∧ 2 * a < ‖path ω v - path ω k‖}
   have hlocal (w : W) : P (A w) ≤ b ^ 2 := by
     simpa only [A, pow_two] using h.measure_intervalTwoExcursions_le_mul hmeas
-      (Filter.Eventually.of_forall fun ω => (path ω).isCadlag_toFun)
+      hright
       (left w) (right w) (horder w) (hmax w _ ⟨le_rfl, horder w⟩) (hmax w)
   have hsub : {ω | ¬ Skorokhod.HasDoubleExcursionBound (path ω) δ (2 * a)} ⊆
       ⋃ w, A w := by
@@ -124,7 +127,9 @@ theorem measure_noOscillationPartition_le_of_windowCover
     exact hbad ⟨partition, hmesh, by convert hosc using 1; ring⟩
   exact (measure_mono hsub).trans ((measure_union_le _ _).trans
     (add_le_add (h.measure_not_hasDoubleExcursionBound_le_of_windowCover
-      path hmeas left right horder hcover hmax) hend))
+      (fun ω => path ω) hmeas
+      (Filter.Eventually.of_forall fun ω => (path ω).isCadlag_toFun.isRightContinuous)
+      left right horder hcover hmax) hend))
 
 end ProbabilityTheory.HasIndepIncrements
 

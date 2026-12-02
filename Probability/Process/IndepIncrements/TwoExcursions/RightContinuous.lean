@@ -7,13 +7,13 @@ Authors: WANG Yiyang
 module
 
 public import Probability.Process.IndepIncrements.TwoExcursions.Countable
-public import Topology.Cadlag.DenseObservations
+public import Topology.Order.DenseObservations
 public import Probability.Process.IndepIncrements.TimeChange
 import Mathlib.Order.Fin.Basic
 import Mathlib.Data.Fin.VecNotation
 
 /-!
-# Two excursions over every time of a càdlàg path
+# Two excursions over every time of a right-continuous path
 
 ## Public declarations
 
@@ -21,8 +21,8 @@ import Mathlib.Data.Fin.VecNotation
   the same product bound on any closed interval in a second-countable
   densely ordered time space, including
   an interval of zero length.
-- `ProbabilityTheory.HasIndepIncrements.measure_cadlagTwoExcursions_le_mul`:
-  with independent increments and a.e. càdlàg paths, if the initial maximum
+- `ProbabilityTheory.HasIndepIncrements.measure_rightContinuousTwoExcursions_le_mul`:
+  with independent increments and a.e. right-continuous paths, if the initial maximum
   has probability at most `p`, and every deterministic future maximum has
   probability at most `q`, then two ordered increments of size strictly
   larger than `2a` have probability at most `p*q`.
@@ -45,8 +45,8 @@ open scoped ENNReal Topology
 namespace ProbabilityTheory.HasIndepIncrements
 
 /-- The countable-observation product bound extends to every time of an a.e.
-càdlàg process, retaining the terminal value even when it is a jump. -/
-theorem measure_cadlagTwoExcursions_le_mul
+right-continuous process, retaining the terminal value even when it is a jump. -/
+theorem measure_rightContinuousTwoExcursions_le_mul
     {Time Ω E : Type*} [LinearOrder Time] [TopologicalSpace Time]
     [OrderTopology Time] [OrderBot Time] [OrderTop Time]
     [DenselyOrdered Time] [FirstCountableTopology Time] [TopologicalSpace.SeparableSpace Time]
@@ -54,7 +54,7 @@ theorem measure_cadlagTwoExcursions_le_mul
     [OpensMeasurableSpace E] [MeasurableSub₂ E]
     {P : Measure Ω} {X : Time → Ω → E} (h : HasIndepIncrements X P)
     (hmeas : ∀ t, AEMeasurable (X t) P)
-    (hcadlag : ∀ᵐ ω ∂P, IsCadlag (fun t => X t ω))
+    (hright : ∀ᵐ ω ∂P, IsRightContinuous (fun t => X t ω))
     {a : ℝ} {p q : ℝ≥0∞}
     (hfirst : P {ω | ∃ t, a < ‖X t ω - X ⊥ ω‖} ≤ p)
     (hfuture : ∀ t, P {ω | ∃ u, t ≤ u ∧ a < ‖X u ω - X t ω‖} ≤ q) :
@@ -68,7 +68,7 @@ theorem measure_cadlagTwoExcursions_le_mul
       2 * a < ‖X j ω - X i ω‖ ∧ 2 * a < ‖X v ω - X k ω‖} =ᵐ[P]
       {ω | ∃ i j k v : Time, i ≤ j ∧ j ≤ k ∧ k ≤ v ∧
         2 * a < ‖X j ω - X i ω‖ ∧ 2 * a < ‖X v ω - X k ω‖} := by
-    filter_upwards [hcadlag] with ω hω
+    filter_upwards [hright] with ω hω
     constructor
     · rintro ⟨i, _, j, _, k, _, v, _, hrest⟩
       exact ⟨i, j, k, v, hrest⟩
@@ -106,7 +106,7 @@ theorem measure_intervalTwoExcursions_le_mul
     [OpensMeasurableSpace E] [MeasurableSub₂ E]
     {P : Measure Ω} {X : Time → Ω → E} (h : HasIndepIncrements X P)
     (hmeas : ∀ t, AEMeasurable (X t) P)
-    (hcadlag : ∀ᵐ ω ∂P, IsCadlag (fun t => X t ω))
+    (hright : ∀ᵐ ω ∂P, IsRightContinuous (fun t => X t ω))
     (start finish : Time) (horder : start ≤ finish)
     {a : ℝ} {p q : ℝ≥0∞}
     (hfirst : P {ω | ∃ t ∈ Icc start finish, a < ‖X t ω - X start ω‖} ≤ p)
@@ -117,11 +117,11 @@ theorem measure_intervalTwoExcursions_le_mul
       i ≤ j ∧ j ≤ k ∧ k ≤ v ∧
       2 * a < ‖X j ω - X i ω‖ ∧ 2 * a < ‖X v ω - X k ω‖} ≤ p * q := by
   let : Fact (start ≤ finish) := ⟨horder⟩
-  have hc : ∀ᵐ ω ∂P, IsCadlag (fun t : Icc start finish => X t ω) := by
-    filter_upwards [hcadlag] with ω hω
+  have hc : ∀ᵐ ω ∂P, IsRightContinuous (fun t : Icc start finish => X t ω) := by
+    filter_upwards [hright] with ω hω
     exact hω.comp_monotone_continuous (fun _ _ h => h) continuous_subtype_val
   have hb := (h.comp_time (Subtype.val : Icc start finish → Time)
-    (fun _ _ h => h)).measure_cadlagTwoExcursions_le_mul
+    (fun _ _ h => h)).measure_rightContinuousTwoExcursions_le_mul
     (fun t => hmeas t) hc (a := a) (p := p) (q := q)
     (by simpa only [Icc.coe_bot, Subtype.exists, exists_prop] using hfirst)
     (fun t => (measure_mono (by

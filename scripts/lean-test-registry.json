@@ -2219,11 +2219,11 @@
     "BranchingProcessTest/Probability/Process/Levy/TwoExcursions.lean": {
       "category": "required",
       "declarations": [
-        "IsCadlag.exists_monotone_dense_approximation",
+        "IsRightContinuous.exists_monotone_dense_approximation",
         "ProbabilityTheory.measure_twoExcursions_le_mul_of_indep_paths",
         "ProbabilityTheory.HasIndepIncrements.measure_finiteTwoExcursions_le_mul",
         "ProbabilityTheory.HasIndepIncrements.measure_countableTwoExcursions_le_mul",
-        "ProbabilityTheory.HasIndepIncrements.measure_cadlagTwoExcursions_le_mul",
+        "ProbabilityTheory.HasIndepIncrements.measure_rightContinuousTwoExcursions_le_mul",
         "ProbabilityTheory.HasIndepIncrements.measure_intervalTwoExcursions_le_mul",
         "ProbabilityTheory.HasIndepIncrements.measure_not_hasDoubleExcursionBound_le_of_windowCover",
         "ProbabilityTheory.HasIndepIncrements.measure_noOscillationPartition_le_of_windowCover",
@@ -2325,7 +2325,7 @@
         "ProbabilityTheory.HasPowerLawSmallDeviationRate.spatialScale",
         "ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_timeRatio",
         "ProbabilityTheory.IsLevyProcess.exists_slow_inverseTime_corridor_logRate",
-        "ProbabilityTheory.IsLevyProcess.corridor_logRate_of_stable_attraction"
+        "ProbabilityTheory.HasIndepIncrements.corridor_logRate_of_stable_attraction"
       ]
     },
     "BranchingProcessTest/Probability/Process/IndepIncrements/Corridor.lean": {
@@ -2371,6 +2371,24 @@
         "ProbabilityTheory.IsLevyProcess.endpoint_probability_liminf_of_timeRatio",
         "ProbabilityTheory.IsLevyProcess.range_probability_limsup_of_timeRatio",
         "ProbabilityTheory.IsStableClockProcessLaw.tendsto_inv_rpow_mul_log_openEndpoint"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/Regularity.lean": {
+      "category": "required",
+      "declarations": [
+        "Skorokhod.exists_leftLimit_of_doubleExcursionBounds",
+        "Skorokhod.isCadlag_of_rightContinuous_of_doubleExcursionBounds",
+        "IsCadlag.of_unitInterval_restrictions",
+        "ProbabilityTheory.ae_isCadlag_of_doubleExcursionFailure_tendsto_zero",
+        "ProbabilityTheory.exists_shortIncrement_probability_bound_of_rightContinuous",
+        "ProbabilityTheory.HasIndepIncrements.measure_boundedMaximum_le_incrementBound_pow",
+        "ProbabilityTheory.HasIndepIncrements.measure_intervalMaximum_le_of_incrementBound",
+        "ProbabilityTheory.HasIndepIncrements.exists_linear_shortIncrement_bound",
+        "ProbabilityTheory.HasIndepIncrements.exists_linear_shortMaximum_bound",
+        "ProbabilityTheory.HasIndepIncrements.measure_doubleExcursionFailure_le_of_shortMaximum",
+        "ProbabilityTheory.HasIndepIncrements.ae_isCadlag_of_linear_shortMaximum",
+        "ProbabilityTheory.HasIndepIncrements.ae_isCadlag_of_rightContinuous",
+        "ProbabilityTheory.IsLevyProcess.of_rightContinuous"
       ]
     }
   }
