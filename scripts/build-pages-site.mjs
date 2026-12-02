@@ -21,6 +21,7 @@ for(const route of routes){
  const file=path.join(site,route,'index.html');
  if(!fs.existsSync(file))throw Error('Missing page '+route);
  const html=fs.readFileSync(file,'utf8');
+ if(!html.includes('property="og:url"') || !html.includes('rel="icon"'))throw Error('Missing discovery/share metadata '+route);
  if(!/<title>[^<]+<\/title>/.test(html) || !html.includes('name="description"') || !html.includes('name="robots" content="index,follow"') || !html.includes(`rel="canonical" href="${siteUrl}${route}"`))throw Error('Missing SEO metadata '+route);
  for(const [,target] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
   const url=new URL(target,siteUrl+route);
@@ -39,4 +40,6 @@ for(const route of routes){
 for(const route of ['lab','simulation'])if(fs.existsSync(path.join(site,route,'index.html')))throw Error(`Retired standalone page was regenerated: ${route}`);
 const home=fs.readFileSync(path.join(site,'index.html'),'utf8');
 if(!home.includes('Lean 4 + Mathlib') || !home.includes('Browse topics'))throw Error('Homepage lacks library/catalogue entry points');
+const structured=JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1] || 'null');
+if(structured?.['@type']!=='SoftwareSourceCode' || structured.codeRepository!==R)throw Error('Homepage lacks source software metadata');
 console.log(`Built and checked ${routes.length} static routes; retired simulation pages absent.`);

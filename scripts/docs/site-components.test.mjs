@@ -3,8 +3,18 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {renderExperiment,validateExperiment} from './experiment-embed.mjs';
 import {renderInstant} from './time.mjs';
+import {discoveryMetadata,projectDescription} from './site-layout.mjs';
 
 const fixture = JSON.parse(fs.readFileSync(new URL('../../docs/visualizer/experiments/initial-exponents/experiment.json',import.meta.url)));
+test('homepage discovery metadata preserves package identity without featured results',()=>{
+ const html=discoveryMetadata('Library','A description','');
+ const data=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+ assert.equal(data['@type'],'SoftwareSourceCode');
+ assert.equal(data.description,projectDescription);
+ assert.equal(data.programmingLanguage,'Lean 4');
+ assert.match(html,/property="og:url" content="https:\/\/maix00.github.io\/BranchingProcess\/"/);
+ assert.doesNotMatch(discoveryMetadata('Result','Description','results/example/'),/ld\+json/);
+});
 test('portable artifact renders static data and deliberate optional motion',()=>{
  const data=structuredClone(fixture);
  data.assets.video='diagnostic.mp4';
