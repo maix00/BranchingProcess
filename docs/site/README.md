@@ -44,9 +44,37 @@ metadata and lazy static image; it never imports or executes the Python package.
 An optional video asset uses controls and `preload=none`, no autoplay. A static
 SVG/table is the no-JS/reduced-motion fallback. No figure is used as a proof.
 
-The delivered example asks about finite-N endpoint discrepancy across three
-initial exponents. It does not estimate the infinite-time speed or prove a rate.
-Its model conditions are analytic checks, not a Lean-verified simulator bridge.
+The delivered numerical component asks about the early-time transient from a
+deterministic zero initial condition, compared with the strictly positive-time
+endpoint reference. It has two actual seeded cases (N=256, a=0 and 0.5; twelve
+repeats each), twenty precomputed SVG frames, raw observations and descriptive
+uncertainty. Time coordinates use realized integer generations; requested times
+and rounding remain separately recorded. It does not estimate infinite-time
+speed or prove a rate. Its model checks are analytic, not a Lean-verified bridge.
+
+`frontier-trajectory-v1` is a numerical contract owned by the simulation producer.
+`scripts/docs/numerical-trajectory.mjs` adapts its model, units, seeds, uncertainty,
+raw summaries and frames to HTML. The generic `sequence-embed.mjs` / native
+`sequence-player.js` supply only frame presentation: explicit Play/Pause,
+Previous/Next, keyboard slider, no autoplay, and manual navigation under reduced
+motion. Without JS each numerical case shows its complete final trajectory and
+retains the full numerical table. Every animation frame is already computed;
+there is no browser simulation.
+
+Proof diagrams remain separate mathematical content. The entrance argument uses
+a static two-panel SVG in `docs/proofs/figures/`, mapped to the reviewed proof
+and its parameter guide. A numerical trajectory is not used as a proof diagram.
+Animation is optional for proofs only when the changing mathematical relation
+itself is more informative than the static view; sequential reveal alone is not
+a reason to animate.
+
+`node scripts/export-math-sequence.mjs --input ARTIFACT_DIRECTORY --output
+component.html` exports numerical frames, methods, raw-data links, CSS and player
+into a single offline HTML file. The website supplies a downloadable ZIP of that
+file. It can be opened directly or embedded by iframe in another document without
+the website or Python package. No external resources are fetched on load.
+The old small error-bar comparison is retained under the package's examples as
+an installation diagnostic and is not published as a research figure.
 
 ## Source/derived-file boundaries
 
@@ -54,8 +82,8 @@ Its model conditions are analytic checks, not a Lean-verified simulator bridge.
 Algebra/, Analysis/, Combinatorics/, Probability/, ...  Lean public source roots
 BranchingProcessTest/, LiteratureProofTest/           required/advisory proof tests
 simulation/src/branchingprocess_sim/                   independent numerical package
-  cli.py, experiments.py, artifacts.py                 model, question, export layers
-  experiment.schema.json                              portable producer contract
+  cli.py, trajectory.py, artifacts.py                 model, question, export layers
+  *.schema.json                                       portable producer contracts
 docs/site/                                            catalogue/release metadata and guide
 docs/proofs/                                          reviewed prose, source snapshots, parameters
 scripts/build-pages-site.mjs                          build/validation entry point

@@ -1,3 +1,4 @@
+import {renderResearchArtifact} from './docs/research-assets.mjs';
 import fs from 'node:fs';
 import {renderInstant} from './docs/time.mjs';
 import {siteHeader, breadcrumbs,sitePath,discoveryMetadata} from './docs/site-layout.mjs';
@@ -36,6 +37,12 @@ function source(key,needle) {
   return { ...s, line:start+1, url:`${repo}/blob/${bundle.commit}/${s.path}#L${start+1}`, excerpt:lines.slice(start,start+14).join('\n') };
 }
 function figure(id) {
+  if(id==='entrance') {
+    const destination=path.join(directory,'diagrams');fs.mkdirSync(destination,{recursive:true});
+    fs.copyFileSync(path.join(root,'docs/proofs/figures/entrance-window.svg'),path.join(destination,'entrance-window.svg'));
+    return `<figure><img class="proof-static-diagram" src="${sitePath}proofs/diagrams/entrance-window.svg" width="760" height="600" alt="Two static panels: stopped entrance with fresh continuation; the containing deterministic window of remaining durations."><figcaption>Schematic, not to scale. ${prose(captions[id])} <a href="${sitePath}proofs/diagrams/entrance-window.svg">Open the static diagram</a>.</figcaption></figure>`;
+  }
+
   const shared = 'viewBox="0 0 760 260" role="img"';
   const diagrams = {
     tube: ['An auxiliary affine corridor with logarithmic width', 'An affine center and parallel boundaries enclose an auxiliary spinal path. Width is L = w log N. Root, capacity and terminal margins are checked separately; this is not a constraint on the full selected population.', '<path d="M65 215H710M65 215V30"/><polygon points="90,185 680,70 680,30 90,145" class="shade"/><path d="M90 165L680 50" stroke-dasharray="7 5"/><path d="M90 165L150 160L205 130L260 134L340 113L410 110L480 80L550 79L620 61L680 50"/><text x="115" y="55">auxiliary spine corridor</text><text x="410" y="170">logarithmic width</text><text x="170" y="245">root margin; capacity margin; terminal margin</text>'],
@@ -62,7 +69,7 @@ function annotationContext(page) {
   return {document,renderer:createAnnotationRenderer(document,{renderMath:math,renderText:prose,escapeHtml:esc,prefix:page.id})};
 }
 function shell(title,description,route,body) {
- return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} — BranchingProcess</title><meta name="description" content="${esc(description)}"><meta name="robots" content="index,follow"><link rel="canonical" href="${site}proofs/${route}">${discoveryMetadata(title,description,`proofs/${route}`)}<link rel="stylesheet" href="${route ? '../../' : '../'}site.css"><link rel="stylesheet" href="${sitePath}catalogue.css"><link rel="stylesheet" href="${route ? '../' : './'}katex/katex.min.css"><link rel="stylesheet" href="${route ? '../' : './'}proofs.css"></head><body><a class="skip-link" href="#main">Skip to content</a>${siteHeader()}<main id="main" class="proof-page"><p class="eyebrow">Source-mapped mathematical exposition · pilot</p><h1>${esc(title)}</h1>${body}</main><footer class="site-footer"><a href="${repo}">GitHub source</a> · <a href="${site}proofs/">Proof index</a><p>Mathematical source snapshot: ${renderInstant(bundle.sourceInstant)}</p></footer><script src="${sitePath}local-time.js" defer></script></body></html>`;
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} — BranchingProcess</title><meta name="description" content="${esc(description)}"><meta name="robots" content="index,follow"><link rel="canonical" href="${site}proofs/${route}">${discoveryMetadata(title,description,`proofs/${route}`)}<link rel="stylesheet" href="${route ? '../../' : '../'}site.css"><link rel="stylesheet" href="${sitePath}catalogue.css"><link rel="stylesheet" href="${route ? '../' : './'}katex/katex.min.css"><link rel="stylesheet" href="${route ? '../' : './'}proofs.css"></head><body><a class="skip-link" href="#main">Skip to content</a>${siteHeader()}<main id="main" class="proof-page"><p class="eyebrow">Source-mapped mathematical exposition · pilot</p><h1>${esc(title)}</h1>${body}</main><footer class="site-footer"><a href="${repo}">GitHub source</a> · <a href="${site}proofs/">Proof index</a><p>Mathematical source snapshot: ${renderInstant(bundle.sourceInstant)}</p></footer><script src="${sitePath}local-time.js" defer></script><script src="${sitePath}sequence-player.js" defer></script></body></html>`;
 }
 const catalogue = JSON.parse(fs.readFileSync(path.join(root,'docs/site/catalogue.json')));
 const provenance = `<aside class="provenance"><strong>Preflight snapshot, not the published main theorem version.</strong><p>Source commit <a href="${repo}/tree/${bundle.commit}"><code>${bundle.commit}</code></a> · <a href="${bundle.ci}">successful Lean CI at that commit</a>. Compared with main <code>${bundle.mainCompared.slice(0,10)}</code>. Lean checks the formal declarations; it does not certify the semantic equivalence of this prose. The mathematical exposition and selected dependency links were reviewed against the source; they are not an automatic proof translation or a complete dependency graph.</p></aside>`;
@@ -71,7 +78,7 @@ for (const p of pages) {
  check(/^[a-z-]+$/.test(p.id),'invalid proof route');
  const annotations = annotationContext(p);
  const context = breadcrumbs([{title:'Topics',href:sitePath+'topics/'},{title:p.title,href:sitePath+'results/proof-'+p.id+'/'},{title:'Proof'}]) + `<p>Related topics: ${p.topics.map(id => {const t=catalogue.topics.find(t=>t.id===id);if(!t)throw Error('Unknown topic '+id);return `<a href="${sitePath}topics/${id}/">${esc(t.title)}</a>`;}).join(' · ')}</p>`;
- const experiments = catalogue.experiments.filter(x=>x.proofs.includes(p.id)).map(x=>{const data=JSON.parse(fs.readFileSync(path.join(root,'docs/visualizer',x.artifact)));return renderExperiment(data,sitePath+path.posix.dirname(x.artifact));}).join('');
+ const experiments = catalogue.experiments.filter(x=>x.proofs.includes(p.id)).map(x=>renderResearchArtifact(x,sitePath)).join('');
  const matched = records[p.source].filter(r => r.name === p.declaration && r.type === 'theorem');
  check(matched.length === 1 && matched[0].full_name === p.leanName, `MerLean census missing/ambiguous or wrong namespace: ${p.declaration}`);
  const theorem=source(p.source,`theorem ${p.declaration}`);
@@ -82,6 +89,7 @@ for (const p of pages) {
  const statement=lines.slice(theorem.line-1,end+1).join('\n');
  const steps=p.steps.map((step,i)=>{
   const s=source(step.source,step.needle);
+
   return `<section id="step-${i+1}"><h2>${esc(step.title)}</h2>${annotations.renderer.links(step.parameters)}<p>${prose(step.text)}</p>${step.link ? `<p><a href="../${step.link}/">Read the ${esc(step.link)} proof →</a></p>` : ''}${step.figure ? figure(step.figure) : ''}<details><summary>Lean source mapping: ${esc(s.path.split('/').slice(-3).join('/'))}, line ${s.line}</summary><p><a href="${s.url}">Open immutable source at this step</a>. Selected reference, not a kernel-extracted dependency.</p><pre><code>${esc(s.excerpt)}</code></pre></details></section>`;
  }).join('');
  const toc=p.steps.map((s,i)=>`<li><a href="#step-${i+1}">${esc(s.title.replace(/^\d+\. /, ""))}</a></li>`).join('');

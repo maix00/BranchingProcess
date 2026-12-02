@@ -34,10 +34,22 @@ with sync_playwright() as p:
   chip=page.locator('.symbol-links a').first;target=chip.get_attribute('href');chip.focus();page.keyboard.press('Enter');expect(page.locator(target)).to_be_in_viewport()
   page.locator(target+' a[href^="#step-"]').first.focus();page.keyboard.press('Enter');assert '#step-' in page.url
   page.goto(base+'results/proof-endpoint/');page.get_by_role('link',name='The a = 0 entrance and continuation argument',exact=True).click();assert '/results/proof-single-root/' in page.url
-  page.goto(base+'topics/convergence-and-integrability/');assert page.locator('.experiment-embed tbody tr').count()==6;assert page.locator('.experiment-image').get_attribute('loading')=='lazy'
+  page.goto(base+'topics/convergence-and-integrability/');assert page.locator('.trajectory-experiment tbody tr').count()==20;assert page.locator('.trajectory-experiment [data-sequence-frame]:visible').count()==2;assert page.locator('.trajectory-experiment img').first.get_attribute('loading')=='lazy'
   page.goto(base);page.screenshot(path='/tmp/topic-home-'+str(width)+'.png',full_page=False)
   print(width,'all',len(routes),'routes; no-JS navigation, glossary, dependency and embedded experiment passed',flush=True)
   ctx.close()
+ for reduced in ['no-preference','reduce']:
+  ctx=browser.new_context(viewport={'width':1000,'height':900},reduced_motion=reduced);page=ctx.new_page();page.clock.install();page.goto(base+'topics/convergence-and-integrability/')
+  widget=page.locator('.math-sequence').first;status=widget.locator('[data-sequence-status]');expect(status).to_have_text('1 / 10');page.clock.fast_forward(5000);expect(status).to_have_text('1 / 10')
+  widget.get_by_role('button',name='Next frame').click();expect(status).to_have_text('2 / 10')
+  slider=widget.locator('input[type=range]');slider.focus();page.keyboard.press('ArrowRight');expect(status).to_have_text('3 / 10')
+  play=widget.locator('[data-sequence-play]')
+  if reduced=='reduce':expect(play).to_be_disabled()
+  else:
+   play.click();expect(play).to_have_text('Pause');page.clock.fast_forward(1500);expect(status).to_have_text('4 / 10');play.click();expect(play).to_have_text('Play')
+  page.screenshot(path='/tmp/numerical-widget-'+reduced+'.png',full_page=False)
+  ctx.close()
+ print('Numerical player: no autoplay, keyboard scrubbing, play/pause and reduced-motion passed',flush=True)
  ctx=browser.new_context(viewport={'width':1440,'height':1000},timezone_id='Asia/Taipei');page=ctx.new_page();page.goto(base+'search/');page.fill('#result-query','singleRootEndpointMinimum');expect(page.locator('#result-count')).to_have_text('1 of 9 results');page.fill('#result-query','no-such-result');expect(page.locator('#result-count')).to_have_text('0 of 9 results');ctx.close()
  for zone,winter,summer in [('Asia/Taipei','GMT+08:00','GMT+08:00'),('Europe/Paris','GMT+01:00','GMT+02:00'),('America/New_York','GMT-05:00','GMT-04:00')]:
   ctx=browser.new_context(timezone_id=zone,locale='en-US');page=ctx.new_page()

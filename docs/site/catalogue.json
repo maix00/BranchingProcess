@@ -47,8 +47,8 @@
   },
   "experiments": [
     {
-      "id": "initial-exponent-discrepancy",
-      "artifact": "experiments/initial-exponents/experiment.json",
+      "id": "early-time-endpoint",
+      "artifact": "experiments/early-time-endpoint/trajectory.json",
       "topics": [
         "convergence-and-integrability"
       ],
@@ -58,13 +58,14 @@
     }
   ],
   "packages": {
-    "version": "0.1.0",
-    "sourceCommit": "1fd1c23aecc676bad28fa27ed7f875eb7750836c",
+    "version": "0.1.1",
+    "sourceCommit": "b1a988ee069f0561bfcd890f5b592e4bb1253498",
     "leanToolchain": "leanprover/lean4:v4.36.0-rc2",
     "leanVerifiedCommit": "49128140bd4916e7096a7466b7b682a134f6fc57",
     "simulationName": "branchingprocess-sim",
-    "simulationWheel": "downloads/branchingprocess_sim-0.1.0-py3-none-any.whl",
-    "simulationWheelSHA256": "a9715b726c6cfb518c5f8e98863a8abf2b193545e6a2588f23682aa8d0ef4ff6",
-    "sourceInstant": "2026-12-02T07:55:02Z"
+    "simulationWheel": "downloads/branchingprocess_sim-0.1.1-py3-none-any.whl",
+    "simulationWheelSHA256": "2479c077478f399bb594797da3e613203d3edf6093deafe0125abbd34a1e20e5",
+    "sourceInstant": "2026-12-02T16:39:40+08:00",
+    "leanVersion": "0.1.0"
   }
 }
