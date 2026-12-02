@@ -660,6 +660,25 @@
         "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_truncatedMass_eq"
       ]
     },
+    "BranchingProcessTest/Branching/SpinalImmigration.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.BranchingProcess.State.mem_firstEntranceLine_state",
+        "ProbabilityTheory.BranchingProcess.State.isOptionalLine_firstEntranceLine",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurableSet_domain_comap",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_density_comap",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.stepWeight_comap",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_comap",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.totalWeight_comap",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_totalWeight_le_one",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.isOptionalLine_normalEntranceLine",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_normalSubtree",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_immigrationSubtree",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_immigrationContinuation_le",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_immigrationAddressContinuation_le",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_totalWeight_le_immigrationMass"
+      ]
+    },
     "BranchingProcessTest/Branching/SpineDisintegration.lean": {
       "category": "required",
       "declarations": [

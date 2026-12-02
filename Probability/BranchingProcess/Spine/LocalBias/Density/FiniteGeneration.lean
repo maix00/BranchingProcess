@@ -24,6 +24,9 @@ public import Probability.BranchingProcess.Spine.Tree.Observation.Path
   gives the joint observed-history and selected-address law `P(Hₙ∈dx) R_z(x)`.
 * `ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_totalWeight`
   proves `E_P[totalWeight B n Hₙ]=1` for every finite generation.
+* `ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_totalWeight_le_one`
+  extends the upper bound to arbitrary root states, including absent and
+  ineligible roots, without a measurable-singleton condition on states.
 
 This sums the unique fixed-address induction of `Density.Basic` over the
 realized spine, following Zhan Shi, *Branching Random Walks* (2015),
@@ -173,5 +176,58 @@ theorem lintegral_totalWeight {S ι : Type*} [MeasurableSpace S]
   rw [lintegral_map measurable_const he,
     lintegral_withDensity_eq_lintegral_mul _ (measurable_totalWeight B hB.measurableSet_domain hB.measurable_density n) measurable_const] at hl
   simpa only [Pi.mul_apply, mul_one, lintegral_const, measure_univ] using hl.symm
+
+
+private lemma addressWeight_zero_of_root_not_eligible {S α : Type*}
+    (B : LocalBias S α) (t : List α → Option S)
+    (ht : ∀ s ∈ B.domain, t [] ≠ some s) (n : ℕ) (z : Fin (n+1) → α) :
+    addressWeight B (n+1) z (State.treeHistory (n+1) t) = 0 := by
+  induction n with
+  | zero =>
+    simp only [addressWeight, State.treeHistory, List.ofFn_zero, one_mul]
+    cases he : t [] with
+    | none => simp [stepWeight]
+    | some s =>
+      have hs : s ∉ B.domain := fun h => ht s h he
+      simp [stepWeight, hs]
+  | succ n ih =>
+    change addressWeight B (n+1) (Fin.init z) (State.treeHistory (n+1) t) * _ = 0
+    rw [ih, zero_mul]
+
+/-- Starting outside the eligible domain kills every positive-generation
+weight. Thus original-law continuation mass has mean at most one from any
+optional state, not just an eligible present one. -/
+theorem lintegral_totalWeight_le_one {S α : Type*} [MeasurableSpace S]
+    [MeasurableSpace α] [Countable α] [MeasurableSingletonClass α]
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q) (o : Option S) (n : ℕ) :
+    (∫⁻ t, totalWeight B n (State.treeHistory n t) ∂State.treeKernel Q o) ≤ 1 := by
+  classical
+  cases n with
+  | zero => simp [totalWeight, addressWeight]
+  | succ n =>
+    by_cases ho : ∃ s ∈ B.domain, o = some s
+    · obtain ⟨s, hs, rfl⟩ := ho
+      exact le_of_eq (lintegral_totalWeight Q B hB ⟨s, hs⟩ (n+1))
+    · have hm : MeasurableSet {v : Option S | ¬∃ s ∈ B.domain, v = some s} := by
+        convert (measurableSet_option_some_image hB.measurableSet_domain).compl using 1
+        ext v
+        simp only [Set.mem_ofPred_eq, Set.mem_compl_iff, Set.mem_image]
+        simp only [eq_comm]
+      have hroot : ∀ᵐ t ∂State.treeKernel Q o, ¬∃ s ∈ B.domain, t [] = some s := by
+        have ha := (ae_dirac_iff hm).mpr ho
+        rw [← State.treeKernel_root Q o] at ha
+        exact ae_of_ae_map (measurable_pi_apply []).aemeasurable ha
+      have hz : (fun t => totalWeight B (n+1) (State.treeHistory (n+1) t))
+          =ᵐ[State.treeKernel Q o] 0 := by
+        filter_upwards [hroot] with t ht
+        change (∑' z, addressWeight B (n+1) z (State.treeHistory (n+1) t)) = 0
+        apply tsum_eq_zero_iff.mpr
+        intro z
+        apply addressWeight_zero_of_root_not_eligible B t
+        intro s hs he
+        exact ht ⟨s, hs, he⟩
+      rw [lintegral_congr_ae hz]
+      simp
 
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias

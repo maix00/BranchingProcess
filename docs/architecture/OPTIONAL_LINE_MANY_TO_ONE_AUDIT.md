@@ -652,3 +652,122 @@ replaced unnoticed by one deterministic threshold valid a.s. for every later lin
 
 All additions are Lean, required tests or Lean-internal documentation. No thesis
 source, PDF, dependency pin or main-branch merge is part of this stage.
+
+
+## 2026-12-02: conditional normal immigration on the actual biased tree
+
+### Completed source step and information
+
+Lyons (1997), corrected author version of 20 April 2012, p. 5, conditions on
+the spinal offspring information to bound the expected total density by
+spinal prefix products and sibling contributions. The production proof now
+uses the **existing** role-valued `State.generationPathLaw` with reproduction
+kernel `LocalBias.reproductionKernel Q B`. No replacement tree law is introduced.
+
+`State.firstEntranceLine A` specializes the existing ancestry-minimal first-entry
+line to a measurable set of inherited states. Its optionality uses strict
+ancestors' reproduction, including birth-state information but not the entering
+node's own reproduction. Empty/non-exhaustive lines are allowed. A regression
+contains first-entry nodes in generations one and two, while the all-true
+infinite address never enters.
+
+`LocalBias.normalEntranceLine B` is first entry into present normal states.
+The stopped information is that of the **role-valued** process, not the erased
+generation filtration. The complete subtree formula, for every fixed node `u`
+and nonnegative stopped-dependent measurable `g`, is
+
+```
+E_hat[1_(u in L) g(x,erase(T_u)) | F_L]
+  = 1_(u in L) integral g(x,t) d(State.treeKernel Q normalState_u).
+```
+
+The more general `condLExp_normalSubtree` also handles any optional line whose
+tested boundary node is normal. The actual first-normal specialization derives
+normality from its definition. Both reuse `State.condLExp_on_optionalLine` and
+`treeKernel_normal_map`, rather than reproving strong branching. The payoff may
+read **all** stopped information; it is not restricted to a finite collection
+of generation observations.
+
+### Original weights under biased reproduction
+
+`LocalBias.comap` pulls density data back through state observation, including
+the entire offspring family. `stepWeight_comap`, `addressWeight_comap` and
+`totalWeight_comap` identify its existing weights with those on observed states.
+This is deterministic data transport. In particular **no admissibility of
+`B.comap erase` under biased reproduction is claimed**; it generally fails.
+
+`lintegral_totalWeight_le_one` extends original-law normalization to arbitrary
+optional root states. For an eligible root the old equality theorem is reused;
+for an absent/ineligible root every positive-generation weight is zero. The
+proof transports the measurable eligibility event, not a singleton root event,
+so no measurable-singleton hypothesis on states has been added.
+
+Consequently `condLExp_immigrationContinuation_le` bounds weighted continuations
+by their stopped-observable coefficients, without an eligible-root premise.
+`condLExp_immigrationAddressContinuation_le` derives the measurability of the
+actual erased ancestral coefficient from the existing boundary-weight theorem
+and comap coherence; it does not assume a compensator or UI.
+
+`condLExp_totalWeight_le_immigrationMass` in `Density/Immigration.lean` combines those
+actual terms using native conditional monotone summation and the existing
+`StoppingLine/Lemmas/Truncation` partition:
+
+```
+E_hat[W_n(erase(T)) | F_L] <= mass_(L truncate n)(B.comap erase,T).
+```
+
+The right-hand side is the sum of ancestral weights on the first-normal line
+strictly before `n`, plus the stopped-observable unexited generation mass.
+It includes roots born exactly at generation `n` in that remainder. The initial
+role-valued single-root law is arbitrary. All local-density admissibility is
+under original `Q`, with no offspring moments, harmonicity, finite families,
+line coverage, generation observability or expectation preservation assumed.
+
+### Exact remaining bridge to the Biggins criterion
+
+The bound above now proves the actual conditional normal-immigration step,
+replacing the earlier status that this conditional-law step was wholly missing.
+It does **not** yet identify the truncated mass with
+
+```
+R_spine,n + sum_(k<n) R_spine,k sum_(i != chosen_(k+1)) A_(k,i).
+```
+
+That identification must use the actual unique distinguished ray and normal
+absorption, keeping siblings born in the last generation. One must also
+identify the homogeneous joint family/selected-index observations with the
+laws and log moments required by the already proved discounted-series theorem.
+A conditional Fatou/local-finiteness argument then links the finite random
+bound to the existing native RN/UI criterion. These assembly obligations remain;
+the full sufficient Biggins direction is not certified by successful compilation
+of the conditional estimate alone.
+
+In the homogeneous normalized additive source model, the sufficient argument
+uses `E_P[Y log+ Y] < infinity` and strictly negative selected log-factor drift,
+with its original normalization/support and first-moment hypotheses. The log
+moment is a biased-family log moment, not `E_hat Y < infinity`. The general
+state-kernel model does not automatically have identical or independent spinal
+observations; these properties must be established before invoking the sequence
+results. No extra second moment is needed for the completed conditional step.
+The necessary direction, critical oscillation/nondegeneracy, and non-mean-
+preserving line-zero-limit argument remain as listed in the preceding audit.
+
+No maintained source proof was replaced by another source route in this stage;
+the new conditional theorem is derived from the existing general strong
+branching result. Thesis sources, PDFs and dependency pins remain untouched.
+
+
+Production verification: `python3 scripts/check.py --public-api --output-dir
+.lake/immigration-final` passed with 12,119 production build tasks, 169 required
+Lean regressions, the axiom allowlist audit, import boundaries and Mathlib style
+checks (1,866 owned production modules). Measured wall times were 28.41s tooling,
+22.84s incremental production build, 8.14s visualizer validation, 267.54s required
+regressions, 6.07s imports and 4.10s style. Logs and timing reports remain ignored
+under `.lake/`; this record does not count pending remote CI as passed.
+The summed child CPU time was 571.42s; total full-check wall time was
+337.33s, on Lean v4.36.0-rc2 and pinned Mathlib
+`26573066084e6e2aa8526ea358bc43b66d96f970`. The independent advisory command
+`python3 scripts/check.py --scope literature --output-dir
+.lake/immigration-literature` also passed all ten preserved reference proofs
+(54.05s wall time). The registry diff only adds the new test; existing entries
+and expected axiom inventories are unchanged.
