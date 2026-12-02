@@ -9,7 +9,7 @@ for (const component of document.querySelectorAll('[data-sequence]')) {
   const status=component.querySelector('[data-sequence-status]');
   const motion=component.querySelector('[data-sequence-motion]');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let index=0, timer;
+  let index=component.dataset.staticFrame==='last'?frames.length-1:0, timer;
   function pause() { clearInterval(timer);timer=undefined;play.textContent='Play';play.setAttribute('aria-pressed','false'); }
   function show(value) {
     index=Math.max(0,Math.min(frames.length-1,value));
@@ -31,5 +31,5 @@ for (const component of document.querySelectorAll('[data-sequence]')) {
   });
   reduced.addEventListener('change',applyMotionPreference);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
-  controls.hidden=false;applyMotionPreference();show(0);
+  controls.hidden=false;applyMotionPreference();show(index);
 }

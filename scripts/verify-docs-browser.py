@@ -40,7 +40,7 @@ with sync_playwright() as p:
   ctx.close()
  for reduced in ['no-preference','reduce']:
   ctx=browser.new_context(viewport={'width':1000,'height':900},reduced_motion=reduced);page=ctx.new_page();page.clock.install();page.goto(base+'topics/convergence-and-integrability/')
-  widget=page.locator('.math-sequence').first;status=widget.locator('[data-sequence-status]');expect(status).to_have_text('1 / 10');page.clock.fast_forward(5000);expect(status).to_have_text('1 / 10')
+  widget=page.locator('.math-sequence').first;status=widget.locator('[data-sequence-status]');expect(status).to_have_text('10 / 10');page.clock.fast_forward(5000);expect(status).to_have_text('10 / 10');widget.locator('input[type=range]').focus();page.keyboard.press('Home');expect(status).to_have_text('1 / 10')
   widget.get_by_role('button',name='Next frame').click();expect(status).to_have_text('2 / 10')
   slider=widget.locator('input[type=range]');slider.focus();page.keyboard.press('ArrowRight');expect(status).to_have_text('3 / 10')
   play=widget.locator('[data-sequence-play]')
