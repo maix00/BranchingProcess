@@ -18,6 +18,8 @@ public import Probability.Process.Tree.Line.Basic
 
 In `ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine`:
 
+* `mass_ne_zero_of_meets_weightedRay` derives nonzero line mass when a ray
+  of nonzero ancestral products meets the line, with no probability premise.
 * `mass bias L` is the sum of ancestral local-density products on `L`.
 * `measurable_mass` observes this mass for countable slots and measurable node membership;
   neither an antichain nor a probability law is needed.
@@ -57,6 +59,27 @@ noncomputable def mass (bias : LocalBias S ι)
     (L : (List ι → Option S) → Set (Unit × List ι)) (t : List ι → Option S) : ℝ≥0∞ :=
   ∑' u : List ι, if ((), u) ∈ L t then
     addressWeight bias u.length u.get (State.treeHistory u.length t) else 0
+
+omit [MeasurableSpace S] in
+/-- A ray with positive ancestral products gives positive mass at every line
+it meets. No optionality, moment or normalization is involved. -/
+theorem mass_ne_zero_of_meets_weightedRay (B : LocalBias S ι)
+    (L : (List ι → Option S) → Set (Unit × List ι)) (t : List ι → Option S)
+    (f : ℕ → ι)
+    (hf : ∀ n, addressWeight B (Combinatorics.UlamHarris.lineagePrefix f n).length
+      (Combinatorics.UlamHarris.lineagePrefix f n).get
+      (State.treeHistory (Combinatorics.UlamHarris.lineagePrefix f n).length t) ≠ 0)
+    (hhit : ∃ n, ((), Combinatorics.UlamHarris.lineagePrefix f n) ∈ L t) :
+    mass B L t ≠ 0 := by
+  classical
+  obtain ⟨n, hn⟩ := hhit
+  intro hz
+  have hle := le_tsum (fun u : List ι => if ((), u) ∈ L t then
+    addressWeight B u.length u.get (State.treeHistory u.length t) else 0)
+    (Combinatorics.UlamHarris.lineagePrefix f n)
+  change _ ≤ mass B L t at hle
+  rw [ite_eq_left hn, hz] at hle
+  exact hf n (le_antisymm hle bot_le)
 
 /-- The part of the line mass lying in a single generation. -/
 noncomputable def generationMass (bias : LocalBias S ι)

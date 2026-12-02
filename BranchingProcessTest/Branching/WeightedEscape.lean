@@ -1,3 +1,4 @@
+import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.Criterion
 import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.Escape
 import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.UniformIntegrability
 
@@ -126,3 +127,7 @@ example (Q : Kernel Unit (Step ℕ Unit)) [IsMarkovKernel Q]
     ((martingale_totalWeight Q B hB s).submartingale.ae_tendsto_limitProcess_of_uniformIntegrable hui)⟩
 
 end WeightedEscapeExamples
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_ne_zero_of_meets_weightedRay
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.homogeneous_moments_of_line_martingale_convergence
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.exists_line_martingale_limit_iff_homogeneous_moments

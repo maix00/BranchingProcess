@@ -1,5 +1,9 @@
 # Homogeneous Biggins criterion and covering-line convergence
 
+Subsequent stopping-line converse, combined iff and observation boundary:
+[STOPPING_LINE_CRITERION_AUDIT.md](STOPPING_LINE_CRITERION_AUDIT.md). The
+remaining-boundary list below records the scope of the initial submission.
+
 Scope: 2026-12-02; this supersedes the ordinary-iff and sufficient-line-limit
 obligations in the chronological optional-line audit. Thesis sources and PDFs
 are frozen. No dependency pin or process realization is changed.

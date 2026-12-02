@@ -415,7 +415,12 @@
         "ProbabilityTheory.Tree.isOptionalLine_ite_of_precedes",
         "RandomLineExamples.optional_globalLine",
         "RandomLineExamples.not_ancestral_globalLine",
-        "RandomLineExamples.ancestral_rightLine"
+        "RandomLineExamples.ancestral_rightLine",
+        "ProbabilityTheory.Tree.ancestralStateInformation_eq_ancestralPast_sup",
+        "ProbabilityTheory.Tree.IsRandomLine.isOptionalLine_of_ancestralState_mem",
+        "ProbabilityTheory.Tree.exists_ancestral_life_line_not_optional",
+        "ProbabilityTheory.BranchingProcess.State.offspringStates_measurable_piLE",
+        "ProbabilityTheory.BranchingProcess.State.ancestralOffspringInformation_le_piLE"
       ]
     },
     "BranchingProcessTest/Branching/RootIndexedFiltration.lean": {
@@ -2146,7 +2151,10 @@
         "WeightedEscapeExamples.root_line_mass",
         "WeightedEscapeExamples.empty_line_mass_zero",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_eq_one_of_uniformIntegrable_of_meetsEveryRay",
-        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_and_tendsto_eLpNorm_one_mass_of_uniformIntegrable"
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_and_tendsto_eLpNorm_one_mass_of_uniformIntegrable",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_ne_zero_of_meets_weightedRay",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.homogeneous_moments_of_line_martingale_convergence",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.exists_line_martingale_limit_iff_homogeneous_moments"
       ]
     },
     "BranchingProcessTest/Probability/Sequence/ExponentialSeries.lean": {
