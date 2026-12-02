@@ -118,3 +118,13 @@ uses of γ and the entrance growth exponent from the fixed initial exponent.
 Δ is explicitly explanatory remaining-time notation, not a Lean hypothesis.
 The cubic-log balance is identified as an explanation of the actual scaling
 assumption, not an additional theorem or a claim of parameter optimality.
+
+## Scoped symbol links
+
+Each step's `parameters` array names explicit glossary scopes from
+`parameters.json`; each glossary row lists its symbol renderings. No name-based
+inference assigns mathematical meaning. Native anchors link every symbol chip to
+a visible glossary entry, with scope labels for disambiguation. The glossary
+links back to the exact using steps (including their diagrams) and immutable
+source. The outer glossary is intentionally expanded so fragment navigation
+works with JavaScript disabled and keyboard activation.

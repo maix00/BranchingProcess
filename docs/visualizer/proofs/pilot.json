@@ -14,40 +14,64 @@
           "title": "1. Normalize the model and identify the limit",
           "source": "endpoint",
           "needle": "theorem tendsto_eLpNorm_one_countableRootEndpointMinimum_div_sub_of_spinalWeightTail",
-          "text": "Let $\\ell_n=\\log N_n$, $X_n=\\frac{M_n}{\\ell_n}$, and $c=-a+c_0t$. Since $N_n$ tends to infinity, eventually $N_n>1$ and $1\\le\\lfloor N_n^a\\rfloor\\le N_n$. All random variables are placed on the same countable-root product field; restricting to the first $m_n$ roots preserves the finite-root law. This is what makes the $L^1$ distance meaningful as $m_n$ changes."
+          "text": "Let $\\ell_n=\\log N_n$, $X_n=\\frac{M_n}{\\ell_n}$, and $c=-a+c_0t$. Since $N_n$ tends to infinity, eventually $N_n>1$ and $1\\le\\lfloor N_n^a\\rfloor\\le N_n$. All random variables are placed on the same countable-root product field; restricting to the first $m_n$ roots preserves the finite-root law. This is what makes the $L^1$ distance meaningful as $m_n$ changes.",
+          "parameters": [
+            "model",
+            "scales"
+          ]
         },
         {
           "title": "2. The tube estimate supplies the upper tail",
           "source": "tube",
           "needle": "lemma eventually_endpointUpperTail_of_weakTail_logarithmicMargins",
           "text": "For $0<a<1$ and a target $\\zeta>-a+c_0t$, choose internal affine-corridor parameters with strict root, capacity and terminal margins. The spatial tube width is $L=w\\log N$. The root margin $\\beta w<a$ supplies enough initial trials; the capacity exponent $\\gamma<1$ leaves room under N; the terminal budget $\\frac{U}{\\log N}<\\zeta$ places the successful endpoint below the target. The weak reproductive-tail cutoff moment estimate then makes the event $M\\ge\\zeta\\log N$ polynomially unlikely. This is an auxiliary spinal corridor, not a claim that every selected particle stays inside a deterministic tube. Full capacity is handled by monotone comparison with positive exponents below one.",
-          "figure": "tube"
+          "figure": "tube",
+          "parameters": [
+            "tube",
+            "margins"
+          ]
         },
         {
           "title": "3. Prove the upper mean for positive initial exponent",
           "source": "positive",
           "needle": "lemma eventually_endpointMean_div_log_le_of_firstMoment",
-          "text": "For $0<a\\le1$, the weak-tail upper endpoint estimate makes $\\{M_n\\ge(c+\\varepsilon/2)\\ell_n\\}$ polynomially unlikely. Small probability alone does not control its expectation. The proof uses two independent leftmost lineages from the initial population to bound the endpoint on this exceptional event, then applies first-moment truncation. Thus $\\mathbb{E}X_n\\le c+\\varepsilon$ eventually. This also covers full capacity a = 1."
+          "text": "For $0<a\\le1$, the weak-tail upper endpoint estimate makes $\\{M_n\\ge(c+\\varepsilon/2)\\ell_n\\}$ polynomially unlikely. Small probability alone does not control its expectation. The proof uses two independent leftmost lineages from the initial population to bound the endpoint on this exceptional event, then applies first-moment truncation. Thus $\\mathbb{E}X_n\\le c+\\varepsilon$ eventually. This also covers full capacity a = 1.",
+          "parameters": [
+            "model",
+            "scales"
+          ]
         },
         {
           "title": "4. Enter from one root when a = 0",
           "source": "single",
           "needle": "theorem tendsto_eLpNorm_one_singleRootEndpointMinimum_div_sub_of_spinalWeightTail",
           "text": "Here $\\lfloor N_n^0\\rfloor=1$. For each $\\varepsilon>0$, choose a small positive growth exponent and an entrance budget before choosing the logarithmic deadline. A pre-sampled restart reaches a positive-start population, and a remaining-horizon mean estimate controls continuation uniformly over the possible entrance times. The entrance and failure contributions are $o(\\ell_n)$ or bounded by the chosen ε budget. The resulting upper mean is $\\mathbb{E}X_n\\le c_0t+\\varepsilon$. The dedicated single-root proof is expanded on the next page.",
-          "link": "single-root"
+          "link": "single-root",
+          "parameters": [
+            "budget",
+            "growth",
+            "clock",
+            "remaining"
+          ]
         },
         {
           "title": "5. Close L¹ using the lower tail and upper mean",
           "source": "closure",
           "needle": "lemma tendsto_endpoint_L1_of_upper_mean",
           "text": "For every $z<c$, the finite-variance small-deviation argument gives $\\mathbb{P}(X_n\\le z)\\le N_n^{-p}$ for some $p>0$, eventually. The original exponential-weight estimate gives $\\mathbb{E}\\exp(-M_n)\\le m_n\\le N_n$, controlling the far negative tail. Together these estimates imply $\\mathbb{E}(c-X_n)^+\\to0$. The upper mean gives $\\limsup_n\\mathbb{E}(X_n-c)\\le0$. Apply $\\mathbb{E}|X_n-c|=\\mathbb{E}(X_n-c)+2\\mathbb{E}(c-X_n)^+$ to conclude $\\mathbb{E}|X_n-c|\\to0$.",
-          "figure": "tails"
+          "figure": "tails",
+          "parameters": [
+            "model"
+          ]
         },
         {
           "title": "6. Obtain expectation convergence",
           "source": "endpoint",
           "needle": "theorem tendsto_integral_countableRootEndpointMinimum_div_of_spinalWeightTail",
-          "text": "The $L^1$ limit implies eventual integrability of $X_n$. The inequality $|\\mathbb{E}X_n-c|\\le\\mathbb{E}|X_n-c|$ now gives $\\mathbb{E}X_n\\to c$. In Lean this is continuity of the Bochner integral via tendsto_integral_of_L1'."
+          "text": "The $L^1$ limit implies eventual integrability of $X_n$. The inequality $|\\mathbb{E}X_n-c|\\le\\mathbb{E}|X_n-c|$ now gives $\\mathbb{E}X_n\\to c$. In Lean this is continuity of the Bochner integral via tendsto_integral_of_L1'.",
+          "parameters": [
+            "model"
+          ]
         }
       ]
     },
@@ -65,33 +89,51 @@
           "title": "1. Fix the error budget before the entrance",
           "source": "entrance",
           "needle": "lemma eventually_singleRootEndpointMean_div_log_le_of_remainingMean",
-          "text": "Fix $\\varepsilon>0$ and put $\\eta=\\varepsilon/6$. Boundary normalization and positive centered spinal variance imply supercriticality. The logarithmic growth-trial construction selects a displacement cutoff M, a growth factor $\\rho>1$ and an exponent $\\alpha\\in(0,1)$ with $\\frac{M\\alpha}{\\log\\rho}<\\eta$. A bounded supercritical subfamily supplies growth while the comparison is constructed inside the original selected process. Set $K=\\left\\lfloor\\frac{\\eta\\log N}{M+1}\\right\\rfloor$. These parameters depend on ε; a fixed entrance loss cannot prove the exact a = 0 limit."
+          "text": "Fix $\\varepsilon>0$ and put $\\eta=\\varepsilon/6$. Boundary normalization and positive centered spinal variance imply supercriticality. The logarithmic growth-trial construction selects a displacement cutoff M, a growth factor $\\rho>1$ and an exponent $\\alpha\\in(0,1)$ with $\\frac{M\\alpha}{\\log\\rho}<\\eta$. A bounded supercritical subfamily supplies growth while the comparison is constructed inside the original selected process. Set $K=\\left\\lfloor\\frac{\\eta\\log N}{M+1}\\right\\rfloor$. These parameters depend on ε; a fixed entrance loss cannot prove the exact a = 0 limit.",
+          "parameters": [
+            "budget",
+            "growth"
+          ]
         },
         {
           "title": "2. Split at a successful stopped entrance",
           "source": "entrance",
           "needle": "let growth :=",
           "text": "Pre-sample trial and reserve fields on separate root indices. Stop when a growth trial installs enough descendants for a positive initial exponent. The deadline $T_n=o((\\log N_n)^3)$; the logarithmic-trial failure probability is polynomially small. The position estimate budgets at most $3\\eta\\log N$ for entrance. Causal stopping-time continuation and the reserve field give the correct fresh future law after the random entrance time; no independence of an event and an arbitrarily reused field is assumed.",
-          "figure": "entrance"
+          "figure": "entrance",
+          "parameters": [
+            "growth",
+            "clock"
+          ]
         },
         {
           "title": "3. Control every remaining horizon in the window",
           "source": "window",
           "needle": "theorem",
-          "text": "If the entrance occurs at $i\\le T_n$, the remaining time is $H_n-i$ and $\\frac{H_n-i}{(\\log N_n)^3}$ tends to t uniformly in that deterministic window. A subsequence-selection argument promotes the positive-start mean estimate to a bound valid for every $i\\le T_n$. Consequently the continuation mean is at most $(c_0t+\\varepsilon/6)\\log N$ eventually; the negative initial-exponent offset may be discarded for this upper bound."
+          "text": "If the entrance occurs at $i\\le T_n$, the remaining time is $H_n-i$ and $\\frac{H_n-i}{(\\log N_n)^3}$ tends to t uniformly in that deterministic window. A subsequence-selection argument promotes the positive-start mean estimate to a bound valid for every $i\\le T_n$. Consequently the continuation mean is at most $(c_0t+\\varepsilon/6)\\log N$ eventually; the negative initial-exponent offset may be discarded for this upper bound.",
+          "parameters": [
+            "remaining"
+          ]
         },
         {
           "title": "4. Truncate the failure contribution with a first moment",
           "source": "entrance",
           "needle": "FirstMomentFailure",
-          "text": "On failure the proof uses a reserve-lineage comparison and truncates its integrable positive increment: bound the part below a cutoff by the small failure probability and the remaining part by its first-moment tail. Let the cutoff grow so this contribution is $o(\\log N)$. This is the step that permits $\\mathbb{E}Y^+<\\infty$ rather than a positive exponential or fourth moment. Add entrance, successful continuation and failure terms to get $\\frac{\\mathbb{E}M_n}{\\log N_n}\\le c_0t+\\varepsilon$."
+          "text": "On failure the proof uses a reserve-lineage comparison and truncates its integrable positive increment: bound the part below a cutoff by the small failure probability and the remaining part by its first-moment tail. Let the cutoff grow so this contribution is $o(\\log N)$. This is the step that permits $\\mathbb{E}Y^+<\\infty$ rather than a positive exponential or fourth moment. Add entrance, successful continuation and failure terms to get $\\frac{\\mathbb{E}M_n}{\\log N_n}\\le c_0t+\\varepsilon$.",
+          "parameters": [
+            "budget",
+            "clock"
+          ]
         },
         {
           "title": "5. Apply the shared L¹ closure",
           "source": "single",
           "needle": "have hi := tendsto_endpoint_L1_of_upper_mean",
           "text": "Insert the upper mean into the lower-tail/exponential-negative-tail criterion from the endpoint page with a = 0. This gives the claimed $L^1$ convergence on the countable-root field law.",
-          "link": "endpoint"
+          "link": "endpoint",
+          "parameters": [
+            "model"
+          ]
         }
       ]
     },
@@ -109,32 +151,47 @@
           "title": "1. Establish one speed for all deterministic initial clouds",
           "source": "common",
           "needle": "private lemma exists_common_speed",
-          "text": "For fixed $N\\ge1$, smallInitialPopulation_ae_hasAsymptoticSpeed_and_L1_of_stepLaw gives almost-sure and $L^1$ convergence with a common speed for every deterministic nonempty cloud of size at most N. The proof assembles these speeds into a function, setting the unused value at N = 0 to zero. In the final theorem, supercriticality follows from boundary normalization and positive centered spinal variance."
+          "text": "For fixed $N\\ge1$, smallInitialPopulation_ae_hasAsymptoticSpeed_and_L1_of_stepLaw gives almost-sure and $L^1$ convergence with a common speed for every deterministic nonempty cloud of size at most N. The proof assembles these speeds into a function, setting the unused value at N = 0 to zero. In the final theorem, supercriticality follows from boundary normalization and positive centered spinal variance.",
+          "parameters": [
+            "model"
+          ]
         },
         {
           "title": "2. Bound the speed below using full-capacity blocks",
           "source": "lower",
           "needle": "lemma eventually_lt_logSq_mul_speed_of_firstMoment",
-          "text": "Fix $r<c_0$ and choose $t=\\frac{2}{c_0-r}$. Take $H_N\\sim t(\\log N)^3$ and start a block from N particles at zero. The first-moment lower endpoint estimate gives $\\liminf_N\\frac{\\mathbb{E}M_H}{\\log N}\\ge -1+c_0t$. The finite-horizon lower comparison gives $\\frac{\\mathbb{E}M_H/\\log N}{H/(\\log N)^3}\\le(\\log N)^2v_N$. Since $\\frac{-1+c_0t}{t}=c_0-\\frac1t>r$, eventually $(\\log N)^2v_N$ > r. This lower estimate uses the first moment and finite spinal variance; the weak reproductive tail is needed for the upper side."
+          "text": "Fix $r<c_0$ and choose $t=\\frac{2}{c_0-r}$. Take $H_N\\sim t(\\log N)^3$ and start a block from N particles at zero. The first-moment lower endpoint estimate gives $\\liminf_N\\frac{\\mathbb{E}M_H}{\\log N}\\ge -1+c_0t$. The finite-horizon lower comparison gives $\\frac{\\mathbb{E}M_H/\\log N}{H/(\\log N)^3}\\le(\\log N)^2v_N$. Since $\\frac{-1+c_0t}{t}=c_0-\\frac1t>r$, eventually $(\\log N)^2v_N$ > r. This lower estimate uses the first moment and finite spinal variance; the weak reproductive tail is needed for the upper side.",
+          "parameters": [
+            "blocks"
+          ]
         },
         {
           "title": "3. Bound the speed above with single-root restart blocks",
           "source": "block",
           "needle": "public theorem speed_le_singleRootEndpointMean_div",
           "text": "For each block length H > 0, the actual coupled single-root restart comparison yields $v_N$ ≤ $\\frac{\\mathbb{E}M_H^{(1)}}{H}$. The comparison and field-law transport are proved separately before using convergence of normalized endpoints; a heuristic concatenation of independent copies would not suffice.",
-          "figure": "blocks"
+          "figure": "blocks",
+          "parameters": [
+            "blocks"
+          ]
         },
         {
           "title": "4. Choose a long logarithmic block",
           "source": "speedupper",
           "needle": "public theorem eventually_logSq_mul_speed_lt_of_firstMoment",
-          "text": "Fix $r>c_0$ and take $t=\\frac{12}{r-c_0}$. The single-root first-moment theorem implies $\\frac{\\mathbb{E}M_H}{\\log N}\\to c_0t$. The Lean proof uses the relaxed eventual bound $c_0t+6$. Since $\\frac{H}{(\\log N)^3}\\to t$ and $\\frac{c_0t+6}{t}<r$, the upper block comparison gives $(\\log N)^2v_N$ < r eventually."
+          "text": "Fix $r>c_0$ and take $t=\\frac{12}{r-c_0}$. The single-root first-moment theorem implies $\\frac{\\mathbb{E}M_H}{\\log N}\\to c_0t$. The Lean proof uses the relaxed eventual bound $c_0t+6$. Since $\\frac{H}{(\\log N)^3}\\to t$ and $\\frac{c_0t+6}{t}<r$, the upper block comparison gives $(\\log N)^2v_N$ < r eventually.",
+          "parameters": [
+            "blocks"
+          ]
         },
         {
           "title": "5. Squeeze the rescaled speed",
           "source": "speed",
           "needle": "refine ⟨speed, hspeed, tendsto_order.2",
-          "text": "Every $r<c_0$ eventually lies below $(\\log N)^2v_N$, and every $r>c_0$ eventually lies above it. The order characterization of convergence proves $(\\log N)^2v_N$ → $c_0$. Both bounds refer to the very same common speed obtained in step 1."
+          "text": "Every $r<c_0$ eventually lies below $(\\log N)^2v_N$, and every $r>c_0$ eventually lies above it. The order characterization of convergence proves $(\\log N)^2v_N$ → $c_0$. Both bounds refer to the very same common speed obtained in step 1.",
+          "parameters": [
+            "blocks"
+          ]
         }
       ]
     }

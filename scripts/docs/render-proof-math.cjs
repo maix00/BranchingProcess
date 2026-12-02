@@ -19,7 +19,7 @@ function collect(value) {
 for (const file of ['pilot.json', 'parameters.json']) collect(JSON.parse(fs.readFileSync(path.join(root, 'docs/proofs', file))));
 collect(fs.readFileSync(path.join(root, 'docs/proofs/assumptions.txt'), 'utf8'));
 collect(JSON.parse(fs.readFileSync(path.join(root, 'docs/proofs/figure-captions.json'), 'utf8')));
-for (const row of JSON.parse(fs.readFileSync(path.join(root, 'docs/proofs/parameters.json'))).rows) formulas.add(row.symbol);
+for (const row of JSON.parse(fs.readFileSync(path.join(root, 'docs/proofs/parameters.json'))).rows) { formulas.add(row.symbol); for (const symbol of row.symbols || []) formulas.add(symbol); }
 const pilot = JSON.parse(fs.readFileSync(path.join(root, 'docs/proofs/pilot.json')));
 for (const page of pilot.pages) formulas.add(page.formula);
 const entries = Object.fromEntries([...formulas].sort().map(tex => [tex, katex.renderToString(tex, {output:'htmlAndMathml',throwOnError:true,strict:'error',trust:false})]));
