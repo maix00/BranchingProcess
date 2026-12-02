@@ -1,0 +1,6 @@
+{
+ "tube":"The affine corridor is auxiliary. Its width is $L=w\\log N$; the separate constraints are $\\beta w<a$, $\\gamma_{\\rm cap}<1$ and $U/\\log N<\\zeta$. The initial exponent differs from the internal tube offsets. See the parameter guide for their selection order.",
+ "tails":"Split the error at $c-\\varepsilon$ and $c$. The lower tail and far-negative exponential bound control $\\mathbb{E}(c-X)^+$; the upper mean and $\\mathbb{E}|X-c|=\\mathbb{E}(X-c)+2\\mathbb{E}(c-X)^+$ close the argument.",
+ "entrance":"Entrance ends at $\\tau_n\\le T_n$, with $T_n/(\\log N_n)^3\\to0$. The remaining horizon is $H_n-\\tau_n$. Entrance has budget $3\\eta\\log N$, and the failure contribution is $o(\\log N)$. The deterministic mean bound is uniform only over this remaining-time window.",
+ "blocks":"The full-capacity comparison is $\\mathbb{E}M_H^{(N)}/H\\le v_N$; the one-root restart comparison is $v_N\\le\\mathbb{E}M_H^{(1)}/H$. Keep $N$ fixed when taking the long-time limit, before the asymptotic in capacity."
+}
