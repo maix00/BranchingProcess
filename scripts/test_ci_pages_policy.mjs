@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
@@ -16,6 +17,11 @@ const repository = "maix00/BranchingProcess";
 const sha = "a".repeat(40);
 const runId = 1234;
 const runAttempt = 2;
+
+test("Pages deploy runs after reused validation only when the build succeeded", () => {
+  const workflow = readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
+  assert.match(workflow, /^  deploy:\n    needs: build\n    if: always\(\) && needs\.build\.result == 'success'\n/m);
+});
 
 test("classifies site, Lean, workflow and dependency inputs for Pages", () => {
   assert.equal(classifySitePaths(["docs/visualizer/index.html"]).publish, true);
