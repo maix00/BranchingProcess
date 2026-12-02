@@ -17,7 +17,7 @@ public import Probability.BranchingProcess.Spine.LocalBias.Density.UniformIntegr
 In `ProbabilityTheory.BranchingProcess.Spine.LocalBias`:
 
 * `uniformIntegrable_totalWeight_of_homogeneous_moments` derives UI directly
-  from `E_μY=1`, support at present children, finite weighted absolute log-factor
+  from `E_μY=1`, support at present children, finite weighted negative log-factor
   moment, negative weighted mean log factor and `E_μ[Y log⁺Y]<∞`, where
   `Y=∑ᵢr(ξ,i)`. Actual spinal independence, identical distributions, means and
   family log moments are derived, not input assumptions.
@@ -48,7 +48,8 @@ theorem uniformIntegrable_totalWeight_of_homogeneous_moments
     (r : Step ι S → ι → ℝ≥0∞) (hr : ∀ i, Measurable (r · i))
     (hmass : (∫⁻ ξ, ∑' i, r ξ i ∂μ) = 1)
     (hs : ∀ᵐ ξ ∂μ, ∀ i, r ξ i ≠ 0 → ∃ t, ξ i = some t)
-    (hlogFactor : (∑' i, ∫⁻ ξ, r ξ i * ENNReal.ofReal |Real.log (r ξ i).toReal| ∂μ) < ∞)
+    (hlogFactorNeg : (∑' i, ∫⁻ ξ, r ξ i *
+      ENNReal.ofReal (max (-Real.log (r ξ i).toReal) 0) ∂μ) < ∞)
     (hdrift : (∑' i, ∫ ξ, (r ξ i).toReal * Real.log (r ξ i).toReal ∂μ) < 0)
     (hlogFamily : (∫⁻ ξ, (∑' i, r ξ i) *
       ENNReal.ofReal (max (Real.log (∑' i, r ξ i).toReal) 0) ∂μ) < ∞)
@@ -57,6 +58,8 @@ theorem uniformIntegrable_totalWeight_of_homogeneous_moments
       (fun n t => (totalWeight (ofFamilyDensity r) n (State.treeHistory n t)).toReal)
       1 (State.treeKernel (Kernel.const S μ) (some s)) := by
   classical
+  have hlogFactor := weighted_logMoment_lt_top_of_negativePart_and_family μ r hr
+    (hmass.trans_ne ENNReal.one_ne_top) hlogFactorNeg hlogFamily
   have hι : Nonempty ι := by
     by_contra hn
     have : IsEmpty ι := not_nonempty_iff.mp hn

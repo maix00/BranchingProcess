@@ -1,5 +1,4 @@
-import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.UniformIntegrability
-import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Degeneracy
+import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Criterion
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching
@@ -72,7 +71,8 @@ lemma mean_one_terminal_density
     (r : Step ι S → ι → ℝ≥0∞) (hr : ∀ i, Measurable (r · i))
     (hmass : (∫⁻ ξ, ∑' i, r ξ i ∂μ) = 1)
     (hs : ∀ᵐ ξ ∂μ, ∀ i, r ξ i ≠ 0 → ∃ t, ξ i = some t)
-    (hlogFactor : (∑' i, ∫⁻ ξ, r ξ i * ENNReal.ofReal |Real.log (r ξ i).toReal| ∂μ) < ∞)
+    (hlogFactor : (∑' i, ∫⁻ ξ, r ξ i *
+      ENNReal.ofReal (max (-Real.log (r ξ i).toReal) 0) ∂μ) < ∞)
     (hdrift : (∑' i, ∫ ξ, (r ξ i).toReal * Real.log (r ξ i).toReal ∂μ) < 0)
     (hlogFamily : (∫⁻ ξ, (∑' i, r ξ i) *
       ENNReal.ofReal (max (Real.log (∑' i, r ξ i).toReal) 0) ∂μ) < ∞)
@@ -189,3 +189,42 @@ example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 #print axioms ProbabilityTheory.HasLaw.ae_eventually_sum_ge_mul_nat_of_integrable_negativePart
 #print axioms Asymptotics.limsup_mul_eq_top_of_log_rate_gap
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_infinite_homogeneous_logMoment
+
+namespace HomogeneousSpineExamples
+open ProbabilityTheory.BranchingProcess.Spine.LocalBias
+
+-- Source supercriticality excludes the critical exception when every present
+-- child has positive weight. Physical child count alone would not suffice.
+example {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι] [Countable ι]
+    (μ : Measure (Step ι S)) (r : Step ι S → ι → ℝ≥0∞)
+    (hr : ∀ i, Measurable (r · i)) (hmass : (∫⁻ ξ, ∑' i, r ξ i ∂μ) = 1)
+    (hp : ∀ᵐ ξ ∂μ, ∀ i, r ξ i = 0 ↔ ξ i = none)
+    (hcount : 1 < ∫⁻ ξ, ∑' i, if ξ i = none then (0 : ℝ≥0∞) else 1 ∂μ) :
+    (∑' i, ∫⁻ ξ, r ξ i * ENNReal.ofReal |Real.log (r ξ i).toReal| ∂μ) ≠ 0 := by
+  apply logMoment_ne_zero_of_supercritical_positiveWeightCount μ r hr hmass
+  have he : (fun ξ => ∑' i, if r ξ i = 0 then (0 : ℝ≥0∞) else 1) =ᵐ[μ]
+      (fun ξ => ∑' i, if ξ i = none then (0 : ℝ≥0∞) else 1) := by
+    filter_upwards [hp] with ξ hξ
+    exact tsum_congr fun i => by simp only [hξ i]
+  rwa [lintegral_congr_ae he]
+
+end HomogeneousSpineExamples
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.weighted_logMoment_lt_top_of_negativePart_and_family
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.logMoment_ne_zero_of_supercritical_positiveWeightCount
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.not_ae_limsup_totalWeight_eq_zero_iff_homogeneous_moments
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_iff_homogeneous_moments
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_limsup_totalWeight_eq_one_iff_homogeneous_moments
+
+-- Two physical children can still carry just one positive unit weight.
+-- Thus physical supercriticality alone cannot replace the criterion's
+-- nonzero-log condition when zero weights are permitted.
+example : (∑' i : Bool, ∫⁻ _ξ : Step Bool Unit,
+    (if i then (1 : ℝ≥0∞) else 0) *
+      ENNReal.ofReal |Real.log (if i then (1 : ℝ≥0∞) else 0).toReal|
+    ∂Measure.dirac (fun _ => some ())) = 0 := by
+  simp [tsum_fintype]

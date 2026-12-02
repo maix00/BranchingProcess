@@ -3,6 +3,10 @@
 Audit updated: 2026-12-01. Pinned Mathlib:
 `26573066084e6e2aa8526ea358bc43b66d96f970`.
 
+Current ordinary-iff and covering-line closure: see
+[HOMOGENEOUS_CRITERION_AUDIT.md](HOMOGENEOUS_CRITERION_AUDIT.md). Earlier
+dated entries below retain their historical scope.
+
 ## Sources and current scope
 
 J. D. Biggins and A. E. Kyprianou, *Measure change in multitype branching*,

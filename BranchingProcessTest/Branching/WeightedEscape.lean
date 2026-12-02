@@ -1,4 +1,5 @@
 import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.Escape
+import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.UniformIntegrability
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching Combinatorics.UlamHarris Filter Preorder
 open scoped ENNReal Topology
@@ -84,3 +85,44 @@ end WeightedEscapeExamples
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_zero_of_weighted_escape
 #print axioms WeightedEscapeExamples.root_line_mass
 #print axioms WeightedEscapeExamples.empty_line_mass_zero
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_eq_one_of_uniformIntegrable_of_meetsEveryRay
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_and_tendsto_eLpNorm_one_mass_of_uniformIntegrable
+
+namespace WeightedEscapeExamples
+open BranchingProcess BranchingProcess.Spine BranchingProcess.Spine.LocalBias
+local notation "readTree" => fun x : Path => fun a => State.stateAt ((), a) x
+local notation "past" => Tree.linePast
+  (MeasurableSpace.comap (State.rootStates (Root := Unit) (α := ℕ) (S := Unit)) inferInstance)
+  (fun a => MeasurableSpace.comap (State.offspringStates (S := Unit) a) inferInstance)
+
+-- No line limit or ordinary terminal moment is supplied. Native martingale
+-- convergence constructs the ordinary representative; the covering-line
+-- theorem derives both line convergence assertions from it.
+open Classical in
+example (Q : Kernel Unit (Step ℕ Unit)) [IsMarkovKernel Q]
+    (B : LocalBias Unit ℕ) (hB : B.IsAdmissible Q) (s : B.domain)
+    (L : ℕ → (List ℕ → Option Unit) → Set (Unit × List ℕ))
+    (hL : ∀ j, Tree.IsOptionalLine past (fun x => L j (readTree x)))
+    (hs : ∀ j (a : Unit × List ℕ),
+      MeasurableSet[State.treeFiltration a.2.length] {t | a ∈ L j t})
+    (hm : ∀ i j, i ≤ j → ∀ t, RootIndexed.Line.Precedes (L i t) (L j t))
+    (hc : ∀ j, ∀ᵐ t ∂State.treeKernel Q (some s.1),
+      MeetsEveryRay {a | t a ≠ none} {a | ((), a) ∈ L j t})
+    (he : ∀ a : List ℕ, ∀ᵐ x ∂State.pathKernel Q (some s.1),
+      Tendsto (fun j => if ((), a) ∈ L j (readTree x) then
+        (addressWeight B a.length a.get (frestrictLe a.length x)).toReal else 0)
+        atTop (𝓝 0))
+    (hui : UniformIntegrable (fun n t => (totalWeight B n
+      (State.treeHistory n t)).toReal) 1 (State.treeKernel Q (some s.1))) :
+    ∃ u : (List ℕ → Option Unit) → ℝ,
+      (∀ᵐ x ∂State.pathKernel Q (some s.1), Tendsto
+        (fun j => (StoppingLine.mass B (L j) (readTree x)).toReal) atTop (𝓝 (u (readTree x)))) ∧
+      Tendsto (fun j => eLpNorm (fun x => (StoppingLine.mass B (L j) (readTree x)).toReal -
+        u (readTree x)) 1 (State.pathKernel Q (some s.1))) atTop (𝓝 0) := by
+  exact ⟨_, StoppingLine.ae_tendsto_and_tendsto_eLpNorm_one_mass_of_uniformIntegrable
+    Q B hB s hL hs hm hc he hui
+    ((martingale_totalWeight Q B hB s).submartingale.ae_tendsto_limitProcess_of_uniformIntegrable hui)⟩
+
+end WeightedEscapeExamples

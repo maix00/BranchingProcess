@@ -28,6 +28,12 @@ In `ProbabilityTheory.BranchingProcess.Spine.LocalBias`:
   original expected total weight.
 * `integral_familyChildKernel_normalized` removes the explicit density
   finiteness premise when `E_μ Y=1`.
+* `weighted_logMoment_lt_top_of_negativePart_and_family`: a finite weighted
+  negative logarithmic moment and finite family `Y log⁺Y` imply the full
+  weighted absolute logarithmic moment is finite.
+* `logMoment_ne_zero_of_supercritical_positiveWeightCount`: unit expected
+  weight and mean positive-weight child count greater than one exclude the
+  zero-increment degeneracy.
 * `integral_familyChildKernel` gives the signed mean
   `E_bias g=∑ᵢ E_μ[rᵢ g(ξ,i)]`, under score integrability and a.s. finite
   individual densities.
@@ -129,5 +135,96 @@ theorem integral_familyChildKernel_normalized (μ : Measure (Step ι S)) [SFinit
       ∑' i, ∫ ξ, (r ξ i).toReal * g (ξ, i) ∂μ :=
   integral_familyChildKernel μ r hr s hg
     (ae_familyDensity_lt_top μ r hr (by rw [hmass]; exact ENNReal.one_ne_top)) hint
+
+omit [MeasurableSpace ι] in
+/-- The positive selected log-factor moment is controlled by family `Y log⁺Y`.
+Consequently only a negative selected-log moment is needed in addition to
+that family moment. No probability or finite offspring assumption is used. -/
+theorem weighted_logMoment_lt_top_of_negativePart_and_family
+    (μ : Measure (Step ι S)) (r : Step ι S → ι → ℝ≥0∞)
+    (hr : ∀ i, Measurable (r · i))
+    (hmass : (∫⁻ ξ, ∑' i, r ξ i ∂μ) ≠ ∞)
+    (hneg : (∑' i, ∫⁻ ξ, r ξ i * ENNReal.ofReal (max (-Real.log (r ξ i).toReal) 0) ∂μ) < ∞)
+    (hfamily : (∫⁻ ξ, (∑' i, r ξ i) *
+      ENNReal.ofReal (max (Real.log (∑' i, r ξ i).toReal) 0) ∂μ) < ∞) :
+    (∑' i, ∫⁻ ξ, r ξ i * ENNReal.ofReal |Real.log (r ξ i).toReal| ∂μ) < ∞ := by
+  have hm (i : ι) : Measurable (fun ξ => r ξ i * ENNReal.ofReal |Real.log (r ξ i).toReal|) := by fun_prop
+  have hn (i : ι) : Measurable
+      (fun ξ => r ξ i * ENNReal.ofReal (max (-Real.log (r ξ i).toReal) 0)) := by fun_prop
+  have hb : ∀ᵐ ξ ∂μ,
+      (∑' i, r ξ i * ENNReal.ofReal |Real.log (r ξ i).toReal|) ≤
+        (∑' i, r ξ i * ENNReal.ofReal (max (-Real.log (r ξ i).toReal) 0)) +
+        (∑' i, r ξ i) * ENNReal.ofReal (max (Real.log (∑' i, r ξ i).toReal) 0) := by
+    filter_upwards [ae_lt_top (Measurable.tsum hr) hmass] with ξ hξ
+    calc
+      _ ≤ ∑' i, (r ξ i * ENNReal.ofReal (max (-Real.log (r ξ i).toReal) 0) +
+          r ξ i * ENNReal.ofReal (max (Real.log (∑' i, r ξ i).toReal) 0)) := by
+        apply tsum_le_tsum
+        intro i
+        have hri : r ξ i < ∞ := lt_of_le_of_lt (le_tsum (fun i => r ξ i) i) hξ
+        have hlog : Real.log (r ξ i).toReal ≤ max (Real.log (∑' i, r ξ i).toReal) 0 := by
+          by_cases hz : r ξ i = 0
+          · simp only [hz, ENNReal.toReal_zero, Real.log_zero]
+            exact le_max_right _ _
+          · exact (Real.log_le_log (ENNReal.toReal_pos hz hri.ne)
+              (ENNReal.toReal_mono hξ.ne (le_tsum (fun i => r ξ i) i))).trans (le_max_left _ _)
+        have hab : |Real.log (r ξ i).toReal| ≤
+            max (-Real.log (r ξ i).toReal) 0 + max (Real.log (∑' i, r ξ i).toReal) 0 := by
+          rw [abs_le]
+          constructor <;> linarith [le_max_left (-Real.log (r ξ i).toReal) 0,
+            le_max_right (-Real.log (r ξ i).toReal) 0,
+            le_max_right (Real.log (∑' i, r ξ i).toReal) 0]
+        dsimp only
+        rw [← mul_add, ← ENNReal.ofReal_add (le_max_right _ _) (le_max_right _ _)]
+        exact mul_le_mul le_rfl (ENNReal.ofReal_le_ofReal hab) zero_le zero_le
+      _ = _ := by rw [tsum_add, ENNReal.tsum_mul_right]
+  calc
+    _ = ∫⁻ ξ, ∑' i, r ξ i * ENNReal.ofReal |Real.log (r ξ i).toReal| ∂μ :=
+      (lintegral_tsum (fun i => (hm i).aemeasurable)).symm
+    _ ≤ ∫⁻ ξ, (∑' i, r ξ i * ENNReal.ofReal (max (-Real.log (r ξ i).toReal) 0)) +
+        (∑' i, r ξ i) * ENNReal.ofReal (max (Real.log (∑' i, r ξ i).toReal) 0) ∂μ :=
+      lintegral_mono_ae hb
+    _ = (∑' i, ∫⁻ ξ, r ξ i * ENNReal.ofReal (max (-Real.log (r ξ i).toReal) 0) ∂μ) +
+        ∫⁻ ξ, (∑' i, r ξ i) * ENNReal.ofReal (max (Real.log (∑' i, r ξ i).toReal) 0) ∂μ := by
+      rw [lintegral_add_left (Measurable.tsum hn), lintegral_tsum (fun i => (hn i).aemeasurable)]
+    _ < ∞ := ENNReal.add_lt_top.mpr ⟨hneg, hfamily⟩
+
+omit [MeasurableSpace ι] in
+/-- Supercriticality of the **positive-weight** child count excludes zero
+selected logarithmic increments. Physical offspring count alone is insufficient
+when zero weights are allowed. This is the nondegeneracy role of the source
+supercriticality assumption in Lyons (1997), corrected version pp. 1–2, 4. -/
+theorem logMoment_ne_zero_of_supercritical_positiveWeightCount
+    (μ : Measure (Step ι S)) (r : Step ι S → ι → ℝ≥0∞)
+    (hr : ∀ i, Measurable (r · i)) (hmass : (∫⁻ ξ, ∑' i, r ξ i ∂μ) = 1)
+    (hcount : 1 < ∫⁻ ξ, ∑' i, if r ξ i = 0 then (0 : ℝ≥0∞) else 1 ∂μ) :
+    (∑' i, ∫⁻ ξ, r ξ i * ENNReal.ofReal |Real.log (r ξ i).toReal| ∂μ) ≠ 0 := by
+  classical
+  intro hz
+  have he (i : ι) : ∀ᵐ ξ ∂μ, r ξ i * ENNReal.ofReal |Real.log (r ξ i).toReal| = 0 := by
+    apply (lintegral_eq_zero_iff' (by fun_prop)).mp
+    exact le_antisymm (by
+      rw [← hz]
+      exact le_tsum (fun i => ∫⁻ ξ, r ξ i * ENNReal.ofReal |Real.log (r ξ i).toReal| ∂μ) i) bot_le
+  have heq : (fun ξ => ∑' i, if r ξ i = 0 then (0 : ℝ≥0∞) else 1) =ᵐ[μ]
+      (fun ξ => ∑' i, r ξ i) := by
+    filter_upwards [ae_all_iff.mpr he,
+      ae_lt_top (Measurable.tsum hr) (hmass.trans_ne ENNReal.one_ne_top)] with ξ he hf
+    apply tsum_congr
+    intro i
+    by_cases hi : r ξ i = 0
+    · simp [hi]
+    have hlog : Real.log (r ξ i).toReal = 0 := by
+      have hh := (mul_eq_zero.mp (he i)).resolve_left hi
+      have hle := ENNReal.ofReal_eq_zero.mp hh
+      exact abs_eq_zero.mp (le_antisymm hle (abs_nonneg _))
+    have hri : r ξ i ≠ ∞ := (lt_of_le_of_lt (le_tsum (fun i => r ξ i) i) hf).ne
+    have hone := Real.eq_one_of_pos_of_log_eq_zero (ENNReal.toReal_pos hi hri) hlog
+    have hweight : r ξ i = 1 := by
+      rw [← ENNReal.ofReal_toReal hri, hone, ENNReal.ofReal_one]
+    simp [hweight]
+  have hh := lintegral_congr_ae heq
+  rw [hmass] at hh
+  exact (lt_irrefl (1 : ℝ≥0∞)) (hcount.trans_eq hh)
 
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias

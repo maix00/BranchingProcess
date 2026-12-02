@@ -179,7 +179,12 @@
         "ProbabilityTheory.HasLaw.ae_frequently_mul_nat_lt_of_infinite_positiveMoment",
         "ProbabilityTheory.HasLaw.ae_eventually_sum_ge_mul_nat_of_integrable_negativePart",
         "Asymptotics.limsup_mul_eq_top_of_log_rate_gap",
-        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_infinite_homogeneous_logMoment"
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_infinite_homogeneous_logMoment",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.weighted_logMoment_lt_top_of_negativePart_and_family",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.logMoment_ne_zero_of_supercritical_positiveWeightCount",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.not_ae_limsup_totalWeight_eq_zero_iff_homogeneous_moments",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_iff_homogeneous_moments",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_limsup_totalWeight_eq_one_iff_homogeneous_moments"
       ]
     },
     "BranchingProcessTest/Branching/Line.lean": {
@@ -2139,7 +2144,9 @@
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_zero_of_truncateMass_tendsto",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_zero_of_weighted_escape",
         "WeightedEscapeExamples.root_line_mass",
-        "WeightedEscapeExamples.empty_line_mass_zero"
+        "WeightedEscapeExamples.empty_line_mass_zero",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_eq_one_of_uniformIntegrable_of_meetsEveryRay",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_and_tendsto_eLpNorm_one_mass_of_uniformIntegrable"
       ]
     },
     "BranchingProcessTest/Probability/Sequence/ExponentialSeries.lean": {
