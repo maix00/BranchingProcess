@@ -112,11 +112,12 @@ Random Walk with Infinite Offspring* (Fudan University, 2026). The abstract
 branching and selection interfaces do not require that reference's boundary
 normalization or additive state space.
 
-## Random walks and small deviations
+## Random walks, Lévy processes and small deviations
 
 | Object | Main results available | Lean entry |
 | --- | --- | --- |
 | Finite-variance random walks | Horizontal and inclined tube estimates, drawdown estimates, and the linear mean exit-time bound from the boundary, `E[τ_w] ≤ Cw` | [`SmallDeviation`](Probability/Process/RandomWalk/SmallDeviation/), [`ExitTime`](Probability/Process/RandomWalk/Path/Corridor/Horizontal/ExitTime.lean) |
+| Scalar stable attraction of Lévy processes | `Sₙ/Bₙ ⇒ μ` implies `X(nt)/Bₙ ⇒ t^(1/α)Z` for every fixed `t ≥ 0`, without moment assumptions. Convergence of the full normalized path laws is reduced to J₁ tightness | [`DomainOfAttraction/RealTime`](Probability/Process/Levy/DomainOfAttraction/RealTime.lean), [`PathLaw`](Probability/Process/Levy/DomainOfAttraction/PathLaw.lean) |
 | Mogul'skii small deviations | Discrete stable-domain, stable-process and finite-variance path-class rates, with explicit approximation and measurability hypotheses. In the finite-variance case the energy coefficient is `−π²σ²/2` | [`Mogulskii/Theorems`](Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Theorems.lean) |
 
 The Mogul'skii entry identifies Theorems 1–3 of A. A. Mogul'skii, *Small

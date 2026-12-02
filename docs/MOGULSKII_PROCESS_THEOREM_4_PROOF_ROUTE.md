@@ -64,6 +64,12 @@ between `-a⁻¹` and `a⁻¹`; the terminal value in `D(0,1)` is the left limit
   converge to `μ`, then the same centered and normalized `X(n)` converges to
   `μ`. The underlying exact equality between `Law(X(n))` and the canonical
   i.i.d. sum law is in `Levy/MarginalLaws.lean`.
+- `Probability/Process/Levy/DomainOfAttraction/RealTime.lean` derives all
+  normalized real-time marginals from uncentered scalar stable attraction.
+  `DomainOfAttraction/PathLaw.lean` then reduces the full unit-interval law
+  limit to J₁ tightness, using the existing stable target and generic path-law
+  convergence API. No separate exponent-convergence premise is needed for
+  this stable-domain marginal proof.
 - `Probability/Process/Levy/PathLaw/UnitInterval.lean` constructs the law of
   `t ↦ X(Tt)` on `CadlagPath unitInterval ℝ`, identifies every finite
   evaluation law, identifies the unit-interval law of `t ↦ X(Tt)` with the
@@ -206,21 +212,19 @@ the process in Theorem 4 has been given a càdlàg version.
    process under the article's hypotheses, or state exactly which standard
    càdlàg modification theorem is being formalized. Preserve the original
    assumptions and centering, especially at `α = 1`.
-2. **Obtain process-level convergence from the scalar domain of attraction
-   input.** The integer-time marginal transfer is now formalized in
-   `Levy/DomainOfAttraction/IntegerTime.lean`. The reusable path-level
-   conclusion is formalized in
-   `Probability.Process.Levy.PathLaw.Convergence`: one result takes convergence
-   of all interval-increment laws, and its Lévy-process corollary takes
-   convergence of every rescaled one-time marginal and derives the increment
-   limits from stationarity and zero start. The semigroup result in
-   `Probability.Distributions.InfinitelyDivisible.LevyKhintchine.Semigroup.Convergence`
-   turns pointwise exponent convergence into fixed-time marginal convergence.
-   The remaining step is the functional convergence used in equation (38):
-   derive the rescaled-time marginal limits and tightness from the integer-time
-   domain-of-attraction limit, or formalize the cited Jacod--Shiryaev criterion
-   directly. Then identify the limit as the stable unit-interval path law and
-   restrict from `[0,∞)` to `[0,1]`.
+2. **Obtain process-level convergence from scalar attraction.**
+   `Levy/DomainOfAttraction/RealTime.lean` now derives every fixed-time marginal
+   `X(nt)/Bₙ ⇒ t^(1/α)Z` directly from uncentered scalar stable attraction of
+   `Law(X₁)`. Existing norming theorems derive divergence and the floor-index
+   ratio. `Levy/DomainOfAttraction/PathLaw.lean` identifies the marginal target
+   with a specified stable Lévy process, then calls the existing stationary-
+   and independent-increment finite-grid/path-law theorem. It needs only J₁
+   tightness of the actual normalized process laws beyond that scalar/process
+   data. This tightness is **not yet derived** from scalar attraction; it is
+   a remaining proof obligation, not a new assumption in the article. The
+   right-continuous-to-càdlàg packaging and stable target construction, when
+   not already supplied, remain separate. No whole-half-line restriction
+   theorem is needed for this unit-interval reduction.
 3. **Formalize equations (38)--(44) exactly.** The unit-interval path-law
    module now identifies the centered corridor event with the corresponding
    process event. The remaining fixed-tube comparison uses the process limit
@@ -244,17 +248,16 @@ the process in Theorem 4 has been given a càdlàg version.
 
 ## Status
 
-Theorem 4 is **not implemented**. The exact integer-time marginal/i.i.d.-sum
-identity and the transfer of a scalar domain-of-attraction limit to
-normalized integer-time marginals are formalized. The unit-interval path law, its
-finite-evaluation identity, its spatial-scaling pushforward, and the generic
-tightness-plus-increment-convergence path-law theorem are available. The next
-substantive step is functional convergence in equation (38) from Theorem 4's
-scalar domain-of-attraction input, followed by the fixed-tube probability
-comparison and Mogul'skii's scale calculations in equations (39)--(44). The
-path-law/process-event identity needed by the tube comparison is formalized.
-The previous proposed nonstable block-squeeze route has been removed because
-it does not follow the article's proof.
+Theorem 4 is **not implemented**. Scalar attraction now gives every fixed
+real-time marginal of an already càdlàg Lévy process, with the stable scaling
+and diverging norming derived. Full unit-interval path-law convergence is
+proved conditional on J₁ tightness of its own normalized path laws and a
+specified stable Lévy target. No marginal limit is counted as functional
+convergence. The next substantive gap is this continuous-time J₁ tightness;
+the remaining process packaging, stable corridor boundary argument, equations
+(39)--(44), and final path-class extension are still explicit. The generic
+moving-corridor probability transfer is available. The rejected separate
+nonstable small-deviation block-squeeze route is not used.
 
 
 ## 2026-12-02 source and probability-transfer audit
@@ -302,3 +305,75 @@ preserved proofs (90.05s total wall time). Toolchain:
 `leanprover/lean4:v4.36.0-rc2`; pinned Mathlib:
 `26573066084e6e2aa8526ea358bc43b66d96f970`. No dependency pin, axiom allowlist,
 proof obligation, thesis source or PDF was changed.
+
+
+## Real-time marginal reduction (2026-12-02)
+
+Let `ν=Law(X₁)` and suppose `Sₙ/Bₙ ⇒ μ`, where `μ` is nondegenerate
+`α`-stable. The new marginal theorem allows `0<α≤2`, including the Gaussian
+endpoint not present in Mogul'skii's Theorem 4. Centering is exactly zero;
+the existing arbitrary-centered integer-time result is retained because it
+has a strictly different scope, rather than replaced by an uncentered wrapper.
+No moment, additional tail regular variation, monotonicity or explicit norming
+ratio is assumed. The existing `IsInDomainOfAttractionAlong.tendsto_scale_atTop`
+and `.tendsto_norming_ratio` derive
+
+```text
+Bₙ → ∞,     B_{⌊nt⌋}/Bₙ → t^(1/α),        t > 0.
+```
+
+The existing general block-endpoint attraction theorem and exact Lévy skeleton
+law give `X(⌊nt⌋)/Bₙ ⇒ t^(1/α)Z`. The remaining duration lies in `[0,1]`.
+For almost every càdlàg path, Mathlib's compact-image bound gives finite
+`C(ω)` controlling `|X(s,ω)|` on any bounded time interval. Consequently
+`aₙ X(dₙ)→0` almost surely for bounded deterministic `dₙ` and `aₙ→0`.
+For shifted increments, stationarity transfers the law of
+`X(sₙ+dₙ)−X(sₙ)` to that of `X(dₙ)−X(0)`, hence their scaled values tend to
+zero **in probability**. Almost-sure convergence of increments starting at
+unbounded times is not claimed. Native Slutsky then completes the real-time
+marginal limit, with `t=0` proved separately.
+
+Reusable owners are `Process.Path.Cadlag` for compact-time scaling and
+`HasStationaryIncrements` for bounded-duration increment/weak-limit transfer.
+The former needs no finite measure or observation measurability; the latter's
+in-probability result in a second-countable real normed space needs a finite
+measure and measurable coordinates, but neither independent increments nor
+zero start. A required regression applies
+it to `X(t,ω)=ω+tω` for every finite measure on the slope: the increments can
+be perfectly correlated and the initial state is random and nonzero.
+
+The path-law entry uses the canonical laws
+`(h.unitIntervalPathLaw n).map (scalePath Bₙ⁻¹)`, identified with the existing
+scaled Lévy process law by `unitIntervalPathLaw_smul`. Stable marginal laws
+come from `HasStableClockIncrements.increment_hasLaw`, and finite-grid and
+path-law assembly reuse `Levy.PathLaw.Convergence`. The only extra convergence
+input there is J₁ tightness of these very path laws; it is not silently
+substituted by discrete skeleton tightness, marginal tightness, or a stable
+small-deviation estimate. The explicit open-corridor boundary counterexample
+from the preceding stage remains in the required regression suite.
+
+The reference audit used Jacod--Shiryaev (2003), VII.3, Corollary 3.6, p. 415,
+as reproduced in Broutin--Duquesne--Wang (2021), Appendix B.2, Theorem B.8,
+printed p. 966 (verified in the published author copy):
+[author copy](https://perso.lpsm.paris/~tduquesne/Documents/Broutin_Duquesne_Wang_Limits_Mult_graphs_PTRF_2021.pdf).
+That unconditional Lévy convergence criterion is not claimed to have been
+fully formalized: deriving continuous-time J₁ tightness is still outstanding.
+
+
+### Real-time reduction verification
+
+`python3 scripts/check.py --public-api --output-dir
+.lake/mogulskii-realtime-attraction-full` passed all 12,185 production tasks,
+172 required Lean regressions, 67 tooling tests, visualizer manifests, exact
+reviewed axiom reports, import boundaries and Mathlib style. The five new
+public results have reviewed central registry entries. The required test also
+checks the random affine process without an independent-increment or moment
+hypothesis; the preceding open-corridor boundary counterexample remains covered.
+Total wall time: 264.27s; summed child CPU: 453.88s (production build 12.24s,
+required regressions 211.18s).
+
+Separate `python3 scripts/check.py --scope literature --output-dir
+.lake/mogulskii-realtime-attraction-literature` passed all ten preserved proofs
+in 60.18s total wall time. The toolchain remains `leanprover/lean4:v4.36.0-rc2`
+and Mathlib remains `26573066084e6e2aa8526ea358bc43b66d96f970`.
+No dependency pin, axiom allowance, thesis source, PDF or `main` was changed.

@@ -1443,6 +1443,16 @@
         "ProbabilityTheory.RandomWalk.SmallDeviation.Drawdown.iidSequenceLaw_measure_noLargeDropEndpointBelowEvent_eq_map_div"
       ]
     },
+    "BranchingProcessTest/Probability/Process/Levy/StableAttraction.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.Process.Path.Cadlag.ae_tendsto_smul_eval_of_bounded_times",
+        "ProbabilityTheory.HasStationaryIncrements.tendstoInMeasure_smul_increment_of_bounded_duration",
+        "ProbabilityTheory.HasStationaryIncrements.tendstoInDistribution_smul_eval_add_of_bounded_duration",
+        "ProbabilityTheory.IsLevyProcess.tendstoInDistribution_normalized_eval_mul_nat_of_stable_attraction",
+        "ProbabilityTheory.IsLevyProcess.tendsto_normalizedPathLaw_of_stable_attraction_of_tight"
+      ]
+    },
     "BranchingProcessTest/Probability/Process/Martingale/RadonNikodym.lean": {
       "category": "required",
       "declarations": [
