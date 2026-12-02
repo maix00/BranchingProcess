@@ -1805,3 +1805,31 @@ has bin-dependent exact-scaling cut times; it is not replaced by an interface
 requiring a common continuation time, which would strengthen its premises.
 The new source comparison does not by itself close endpoint log rates or
 finite-partition energy assembly.
+
+
+### Uniform prescribed-horizon source endpoint rate (2026-12-03)
+
+`Levy/DomainOfAttraction/Corridor/EndpointLogarithmicRate` is the principal
+source endpoint entry. It exposes the native Mathlib `TendstoUniformlyOn`
+not a second notion of uniform rate. It retains the raw right-continuous
+source interface of `Corridor/LogarithmicRate`, deriving càdlàg regularity
+through the same existing constructor. The terminal-window hypothesis is
+only `max(-1,l)<min(1,u)`, and each fixed internal closed starting interval
+has a uniform rate and uniform eventual positivity. No new moments, target
+probability bounds or boundary-nullity premises appear.
+
+Its nonreusable source-specific assembly belongs to the existing single
+`Corridor/Lemmas/` grouping, under `EndpointLogRate/{Lower,Centered,Uniform}`.
+`Lower` combines the terminal comparison with the residual centered rate;
+`Centered` removes corridor/window enlargements; `Uniform` prepends the same
+slow entrance construction and removes the central-width loss. Single-file
+helpers are private. There is one source steering implementation and one
+range-block upper proof: `Lemmas/LogarithmicRate/Horizon` now applies the same
+upper sequence to every translated corridor of the same width. The original
+centered entry calls this strengthened internal interface.
+
+The reusable real residual-horizon bookkeeping belongs to
+`Analysis/Asymptotics/Scale/Block/Length`. Its old natural-number comparisons
+and subtraction limits now derive from the nonnegative-real version, instead
+of retaining parallel proofs. Stable and discrete-walk path-class kernels are
+not forced to use a source theorem with stronger process/attraction inputs.

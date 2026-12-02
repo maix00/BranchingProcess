@@ -102,10 +102,12 @@ Its source statement and missing proof interfaces are recorded in
   `IsLevyProcess.exists_slow_uniformReturn_log_lower` gives common positive
   endpoint-return lower bounds for every start in an entire inner interval,
   on selected slow blocks; its rate is `C/w^α` for a shrunk half-width `w`.
-  Real fixed-multiplier endpoint comparisons are proved; uniform-start
-  endpoint logarithmic rates at prescribed cell horizons and the remaining
-  finite-partition rate assembly are
-  audited in `docs/MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md`.
+  `HasIndepIncrements.endpoint_logRate_of_stable_attraction` proves the
+  source endpoint log rate at real `Tₙ/n→ℓ>0`, uniformly over every fixed
+  interior starting interval. The open endpoint window need only intersect
+  the corridor interior; no boundary-nullity or source moment is added.
+  The remaining source finite-partition energy rates and general M-class
+  assembly are audited in `docs/MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md`.
 
 The other directories below `Mogulskii/` organize supporting mathematical
 interfaces rather than additional main theorems of the 1974 article:

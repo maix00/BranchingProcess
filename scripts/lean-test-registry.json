@@ -2432,6 +2432,14 @@
         "ProbabilityTheory.IsLevyProcess.exists_slow_uniformReturn_log_lower",
         "ProbabilityTheory.IsLevyProcess.exists_slow_endpoint_comparison"
       ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/EndpointLogarithmicRate.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.HasIndepIncrements.endpoint_logRate_of_stable_attraction",
+        "Asymptotics.eventually_nnreal_block_lt_horizon_of_positive_density",
+        "Asymptotics.tendsto_nnreal_sub_div_nat_of_horizon_and_vanishingBlock"
+      ]
     }
   }
 }

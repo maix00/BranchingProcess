@@ -21,8 +21,8 @@ import Analysis.Asymptotics.Sequence.LogSum
 - `ProbabilityTheory.IsLevyProcess.exists_inverseTime_horizon_log_bounds`:
   the jointly selected range/window rates give convergent lower and upper
   bounding sequences with limit `ℓ*C` at real horizons `Tₙ/n→ℓ`. The lower
-  probability is for the corridor enlarged by `1+4ε`; the upper bound is for the original corridor and is used
-  after its positivity has been established.
+  probability is for the corridor enlarged by `1+4ε`; the same upper sequence
+  bounds every translated corridor of width `2xₙ`, after positivity is known.
 
 Mogul'skii (1974), “Small deviations in the sample function space”, Theorem 4,
 §5, immediately after (44), invoking Lemma 3 (31)--(34), pp. 761--763,
@@ -73,10 +73,10 @@ lemma exists_inverseTime_horizon_log_bounds
         lower n ≤ stableScaleTime α (ν : Measure ℝ) (scale n) / (n : ℝ) *
           Real.log (P (fullSegmentCorridorEvent X 0 (horizon n)
             (-(scale n * (1 + 4 * ε))) (scale n * (1 + 4 * ε)))).toReal ∧
-        (0 < P (fullSegmentCorridorEvent X 0 (horizon n) (-scale n) (scale n)) →
+        (∀ lo hi : ℝ, hi - lo = 2 * scale n →
+          0 < P (fullSegmentCorridorEvent X 0 (horizon n) lo hi) →
           stableScaleTime α (ν : Measure ℝ) (scale n) / (n : ℝ) *
-            Real.log (P (fullSegmentCorridorEvent X 0 (horizon n)
-              (-scale n) (scale n))).toReal ≤ upper n) := by
+            Real.log (P (fullSegmentCorridorEvent X 0 (horizon n) lo hi)).toReal ≤ upper n) := by
   have hwindowBounds (i : Fin 7) :
       -1 < (Corridor.EndpointBlocks.shift i - 1) * ε ∧
         (Corridor.EndpointBlocks.shift i - 1) * ε <
@@ -173,14 +173,14 @@ lemma exists_inverseTime_horizon_log_bounds
     convert hle using 1
     dsimp only [lower, Function.comp_def]
     field_simp [hm', hn']
-  · intro hp
+  · intro lo hi hwidth hp
     have hfits : ((count n : ℕ) : ℝ≥0) * (time n : ℝ≥0) ≤ (horizon n) := by
       apply NNReal.coe_le_coe.mp
       have hmR : 0 < (time n : ℝ) := by exact_mod_cast hm
       exact (le_div_iff₀ hmR).1 (Nat.floor_le (div_nonneg (horizon n).property hmR.le))
     have hb := h.indepIncrements.measure_fullCorridor_le_pow_rangeBlocks h.stationaryIncrements
-      (horizon n) (time n : ℝ≥0) (count n) hfits (-scale n) (scale n)
-    simp only [sub_neg_eq_add, ← two_mul] at hb
+      (horizon n) (time n : ℝ≥0) (count n) hfits lo hi
+    rw [hwidth] at hb
     have hlog := Real.log_le_log (ENNReal.toReal_pos hp.ne' (measure_ne_top _ _))
       (ENNReal.toReal_mono (ENNReal.pow_ne_top (measure_ne_top _ _)) hb)
     rw [ENNReal.toReal_pow, Real.log_pow] at hlog

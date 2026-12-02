@@ -16,7 +16,7 @@ public import Probability.Process.IndepIncrements.Corridor.Concatenation
 
 - `ProbabilityTheory.IsLevyProcess.exists_slow_endpoint_comparison`: source
   scalar stable attraction gives slow terminal times `mₙ=o(n)`, positive
-  probabilities `pₙ` with `κ(xₙ)/n log pₙ→0`, and one finite constant `N>0`.
+  probabilities `pₙ` with `κ(xₙ)/n log pₙ→0`, `κ(xₙ)/n→0`, and one finite constant `N>0`.
   For every real horizon `T>mₙ`,
   `pₙ P(corridor to T−mₙ, ±r xₙ) ≤ N P(return to T, ±(1+ε)xₙ,
   ((l−ε)xₙ,(u+ε)xₙ))`. The same bound holds for all such horizons.
@@ -67,6 +67,8 @@ theorem exists_slow_endpoint_comparison
     {r ε : ℝ} (hr : 0 < r) (hrw : r < w) (hε : 0 < ε) :
     ∃ time : ℕ → ℕ, Tendsto time atTop atTop ∧
       Tendsto (fun n => (time n : ℝ) / (n : ℝ)) atTop (nhds 0) ∧
+      Tendsto (fun n => stableScaleTime α (ν : Measure ℝ) (scale n) / (n : ℝ))
+        atTop (nhds 0) ∧
       ∃ p : ℕ → ℝ≥0∞, (∀ᶠ n : ℕ in atTop, 0 < p n) ∧
         Tendsto (fun n => stableScaleTime α (ν : Measure ℝ) (scale n) / (n : ℝ) *
           Real.log (p n).toReal) atTop (nhds 0) ∧
@@ -75,14 +77,22 @@ theorem exists_slow_endpoint_comparison
             (N : ℝ≥0∞) * P (fullSegmentCorridorReturnEvent X 0 total
               (-(1 + ε) * scale n) ((1 + ε) * scale n)
               ((l - ε) * scale n) ((u + ε) * scale n)) := by
-  obtain ⟨C, hC, hRange, time, htop, hsmallTime, _, htimePos, p, hp, _, hzero, hbound⟩ :=
+  obtain ⟨C, hC, hRange, time, htop, hsmallTime, hκtime, htimePos, p, hp, _, hzero, hbound⟩ :=
     h.exists_slow_uniformReturn_log_lower ν μ hν hY hDOA hcenter hinverse
       hscale hsmall hcdf hw hδ hwidth hl hlu hu hterminalLower hterminalUpper
   obtain ⟨N, hN, hNbound⟩ :=
     h.indepIncrements.exists_card_mul_return_bound_of_uniform_continuation
       h.stationaryIncrements (fun t => h.aemeasurable_eval t) h.ae_cadlag
       hr.le (by linarith) hε
-  refine ⟨time, htop, hsmallTime, p, hp, hzero, N, hN, ?_⟩
+  have hκsmall : Tendsto (fun n => stableScaleTime α (ν : Measure ℝ) (scale n) / (n : ℝ))
+      atTop (nhds 0) := by
+    have hh := hsmallTime.mul hκtime
+    simp only [zero_mul] at hh
+    apply hh.congr'
+    filter_upwards [htimePos] with n hn
+    have ht : (time n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
+    field_simp [ht]
+  refine ⟨time, htop, hsmallTime, hκsmall, p, hp, hzero, N, hN, ?_⟩
   filter_upwards [hbound, htimePos, hscale.eventually_gt_atTop 0] with n hn ht hx total htotal
   have hb := hNbound (scale n) hx (total - (time n : ℝ≥0)) (time n : ℝ≥0)
     (tsub_pos_iff_lt.2 htotal) (by exact_mod_cast ht) l u (p n)

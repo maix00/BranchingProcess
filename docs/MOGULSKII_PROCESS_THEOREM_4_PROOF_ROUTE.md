@@ -1,5 +1,13 @@
 # Mogul'skii Theorem 4: source-faithful formalization route
 
+Current checkpoint (2026-12-03): the actual source centered rate and the
+prescribed real-horizon endpoint rate, uniform over each fixed interior
+starting interval, are proved. The principal new entry is
+`HasIndepIncrements.endpoint_logRate_of_stable_attraction`. Source finite-partition
+energy rates and the general M-class assembly remain open. Earlier checkpoint
+sections below are historical; the latest endpoint section records the closed
+proof and the precise remaining boundary. Complete Theorem 4 is not claimed.
+
 ## Source statement
 
 This note follows Section 5 of A. A. Mogul'skii, *Small Deviations in the
@@ -2333,3 +2341,100 @@ The focused independent-increment corridor and source uniform-return regressions
 also exit 0. Reports and compiler diagnostics stay ignored under `.lake/`.
 This verifies the comparison and cost statements, not the remaining endpoint
 rate assembly. Thesis sources/PDFs, `main`, vendor sources and pins are untouched.
+
+
+## Prescribed real-horizon uniform endpoint rate closed (2026-12-03)
+
+### Exact source statement and assumptions
+
+`HasIndepIncrements.endpoint_logRate_of_stable_attraction` retains the raw
+right-continuous, a.s. zero-start stationary independent-increment source.
+Its assumptions are scalar uncentered stable attraction along Bₙ, the original
+index-one sine centering, `κ(Bₙ)/n→1`, `xₙ→∞`, `xₙ/Bₙ→0`, and two-sided
+stable mass `0<Fα(0)<1`. At any nonnegative real physical horizon sequence
+`Tₙ/n→ℓ>0`, and for every fixed `0≤s<1`, source full-corridor/endpoint
+probabilities are uniformly eventually positive and their normalized logs
+converge uniformly on z∈[-s,s] to `ℓ*C`. The corridor has absolute bounds
+±xₙ after adding starting position zxₙ; the terminal absolute interval is
+(lxₙ,uxₙ). Only `max(-1,l)<min(1,u)` is required. In particular windows may
+reach or extend beyond the corridor boundaries. The native
+`TendstoUniformlyOn` statement also controls varying deterministic starts zₙ
+remaining in the core. C is exactly the existing stable range escape constant.
+
+These are uniform-margin full-path corridors, as in the existing
+`fullSegmentCorridorReturnEvent`; they are not silently replaced by arbitrary
+pointwise-strict path events. No new source moments, regular-variation inputs,
+boundary atom-nullity, target tightness, global finite-prefix positivity,
+Markov law or random-time independence is assumed. Positive limiting duration
+is needed for arbitrary windows: Tₙ=0 and a window excluding zero is a direct
+counterexample to blanket positivity at ℓ=0. The existing centered corridor
+rate still allows ℓ=0 under its own unchanged statement.
+
+### Same proof route, now assembled
+
+1. The terminal cover comparison uses the same slow source steering block.
+   Its zero normalized log cost is retained, and `κ(xₙ)/n→0` is derived from
+   the same slow-block ratios, not added as a hypothesis.
+2. Apply the existing source centered rate at the actual residual real horizon
+   Tₙ−mₙ. The positive-density real subtraction lemma identifies its density
+   as ℓ; natural-number subtraction specializes the same result. Identify C
+   with the reference constant by native uniqueness of limits.
+3. Convert the finite-cover product inequality to a logarithmic lower bound.
+   Positivity and finiteness are proved before applying log; the finite
+   cardinality contributes `(κ(xₙ)/n) log #F→0`. The lower sequence tends to
+   `ℓ*C/r^α` before the explicit spatial squeeze.
+4. Use a smaller spatial scale xₙ/(1+η), prefix radius 1−4η, and inner terminal
+   window (l+2η,u−2η). Its enlarged corridor is exactly the requested corridor;
+   its terminal interval is included in the requested interval. Regular
+   variation gives the lower coefficient `(1+η)^α ℓ*C/(1−4η)^α→ℓ*C`.
+   This proves the centered-start endpoint rate through the original centered
+   upper bound, with no new public parallel interface.
+5. For the whole fixed starting core, the same slow entrance construction
+   ends in a tiny central window. The continuation then uses width (1−η)xₙ
+   and window ((l+η)xₙ,(u−η)xₙ). Fixed-cut product/translation identities give
+   one lower sequence independent of z. Its limit `ℓ*C/(1−η)^α` tends to
+   `ℓ*C`. The original range-block upper sequence now bounds all translated
+   corridors of width 2xₙ, so it is uniform in z without another upper proof.
+6. For arbitrary overlapping terminal windows, select one strictly interior
+   subwindow for the lower bound and use monotonicity. Both strict-window
+   endpoint cases are handled without equality of open/closed probabilities.
+
+The four focused regression entries include varying deterministic starts,
+a boundary-reaching window, an index-two limit without finite source variance,
+the physical horizon n/2+1/3, a terminal window extending outside the tube,
+and the zero-time obstruction. Public statements add no UI or target-rate input.
+
+### Remaining scope and next assembly
+
+The requested cell-level uniform endpoint rate is closed. Complete Theorem 4
+is still not claimed. The next direct dependency is the actual-source finite
+partition product/energy assembly on its canonical path law, followed by the
+existing finite-union and relative-M approximation machinery. Existing
+`Process/Path/PathClass/StepCorridor/Probability/Partition/{Independence,Range}`,
+`Topology/Cadlag/Skorokhod/PathClass/StepCorridor/Partition/LowerCores`, and
+`MeasureTheory/Measure/CadlagPath/PathClass/StepCorridor/Partition` already own
+the generic independence, geometry and energy approximations. The stable
+`Partition/Lower/Kernel` uses exact stable scaling and must not be substituted
+for the source rate. Its left-open/right-closed cell windows may use the new
+open-window lower bound by inclusion; an atom-nullity premise is unnecessary.
+The source finite-cell upper/lower products and their energy identification
+have not yet been instantiated. No new Markov framework is called for.
+
+The existing native escape constant uses a half-width convention. A cell of
+full width d and time density ℓ contributes `ℓ*C/(d/2)^α = C*2^α*ℓ/d^α`;
+the source finite-partition assembly must retain this normalization when it
+connects to the existing energy modules.
+
+### Final verification of the prescribed-horizon endpoint rate
+
+Toolchain `leanprover/lean4:v4.36.0-rc2`; Mathlib
+`26573066084e6e2aa8526ea358bc43b66d96f970`. No dependency changes.
+
+- Public-API full check (`.lake/mogulskii-endpoint-required`): actual process exit 0; all six steps exit 0. Full build: 12,319 tasks. All 184 required Lean entries and their reviewed axiom inventories pass; all 67 tooling tests, import boundaries and style for 1,963 production modules pass. Total wall 346.423s; aggregate child CPU 676.181s.
+- Independent literature check (`.lake/mogulskii-endpoint-literature`): actual process exit 0; all 17 advisory entries pass. Total wall 83.454s; aggregate child CPU 95.889s.
+
+The focused `EndpointLogarithmicRate`, `UniformReturn`, `LogarithmicRate` and
+`PathPrefixes` regressions also exit 0. Diagnostics/reports remain ignored in
+`.lake/`. These checks certify the uniform endpoint statement above, not the
+still-open finite-partition or M-class conclusion. Thesis sources/PDFs, main,
+vendor sources and dependency pins are untouched.

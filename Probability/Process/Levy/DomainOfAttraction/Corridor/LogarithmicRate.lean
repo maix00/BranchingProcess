@@ -294,7 +294,7 @@ theorem corridor_logRate_of_stable_attraction
     exact hln.trans_le hn.2
   · intro x hx
     filter_upwards [hbound, hpos, hU.eventually (Iio_mem_nhds hx)] with n hn hp hUn
-    exact (hn.2.2 hp).trans_lt hUn
+    exact (hn.2.2 (-scale n) (scale n) (by ring) hp).trans_lt hUn
 
 end ProbabilityTheory.HasIndepIncrements
 

@@ -153,6 +153,7 @@ example
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (r := 1 / 2) (ε := 1 / 16) (by norm_num) (by norm_num) (by norm_num)
   norm_num at hh ⊢
-  exact hh
+  obtain ⟨time, ht, hs, _, p, hp, hz, N, hN, hb⟩ := hh
+  exact ⟨time, ht, hs, p, hp, hz, N, hN, hb⟩
 
 #print axioms ProbabilityTheory.IsLevyProcess.exists_slow_endpoint_comparison
