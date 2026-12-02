@@ -44,9 +44,43 @@ example (B : LocalBias Unit ℕ)
   filter_upwards [haway (List.ofFn z)] with j hj
   simp only [hj, ite_false]
 
-end WeightedEscapeExamples
 
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_generationMass_of_weighted_escape
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncateMass_of_weighted_escape
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_eq_limits_of_weighted_escape
 #print axioms WeightedEscapeExamples.empty_line_cut_approximates
+
+-- A stationary root line has mass one: nesting without escape cannot imply
+-- zero line mass, regardless of the ordinary generation limit.
+lemma root_line_mass (B : LocalBias Unit ℕ) (t : List ℕ → Option Unit) :
+    StoppingLine.mass B (fun _ => {((), [])}) t = 1 := by
+  classical
+  simp [StoppingLine.mass, addressWeight]
+
+-- The empty line loses all expected mass. The zero-limit theorem still
+-- applies, so no expected-mass-one condition is hidden in its interface.
+lemma empty_line_mass_zero
+    (Q : Kernel Unit (Step ℕ Unit)) [IsMarkovKernel Q]
+    (B : LocalBias Unit ℕ) (hB : B.IsAdmissible Q) (s : B.domain)
+    (hzero : ∀ᵐ x ∂State.pathKernel Q (some s.1), Tendsto
+      (fun n => (totalWeight B n (frestrictLe n x)).toReal) atTop (𝓝 0)) :
+    ∀ᵐ x ∂State.pathKernel Q (some s.1), Tendsto
+      (fun _j : ℕ => (StoppingLine.mass B (fun _ => ∅) (fun a => State.stateAt ((), a) x)).toReal)
+      atTop (𝓝 0) := by
+  apply StoppingLine.ae_tendsto_mass_zero_of_weighted_escape Q B hB s
+    (L := fun _ _ => ∅)
+    (fun _ => Tree.IsOptionalLine.const past IsAntichain.empty)
+    (fun _ a => @MeasurableSet.empty (List ℕ → Option Unit)
+      (State.treeFiltration a.2.length))
+    (fun _ _ _ _ => RootIndexed.Line.Precedes.refl ∅)
+    (fun _ => ae_of_all _ (fun _ => by
+      simpa only [Set.mem_empty_iff_false, ite_false] using
+        (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0)))) hzero
+
+end WeightedEscapeExamples
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_mass_le_truncatedMass
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_zero_of_truncateMass_tendsto
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_zero_of_weighted_escape
+#print axioms WeightedEscapeExamples.root_line_mass
+#print axioms WeightedEscapeExamples.empty_line_mass_zero

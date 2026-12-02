@@ -172,3 +172,20 @@ end HomogeneousSpineExamples
 #print axioms ProbabilityTheory.HasLaw.ae_not_bddAbove_displacement_of_zeroMean
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_zero_homogeneous_logMean
 #print axioms HomogeneousSpineExamples.unary_unitWeight_conservation
+
+-- An infinite positive moment is permitted: this lower bound uses only the
+-- negative part of the increment law, with no sign assumption on a mean.
+example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {ν : Measure ℝ} [IsProbabilityMeasure ν] {X : Ω → ℕ → ℝ}
+    (hX : HasLaw X (iidSequenceLaw ν) P)
+    (hneg : Integrable (fun x : ℝ => min x 0) ν) :
+    ∀ᵐ ω ∂P, ∀ᶠ (n : ℕ) in Filter.atTop,
+      ((∫ x : ℝ, min x 0 ∂ν)-1) * (n : ℝ) ≤ ∑ k ∈ Finset.range n, X ω k :=
+  hX.ae_eventually_sum_ge_mul_nat_of_integrable_negativePart hneg
+
+#print axioms MeasureTheory.lintegral_ofReal_le_mul_tsum_tail
+#print axioms MeasureTheory.tsum_tail_eq_top_of_lintegral_eq_top
+#print axioms ProbabilityTheory.HasLaw.ae_frequently_mul_nat_lt_of_infinite_positiveMoment
+#print axioms ProbabilityTheory.HasLaw.ae_eventually_sum_ge_mul_nat_of_integrable_negativePart
+#print axioms Asymptotics.limsup_mul_eq_top_of_log_rate_gap
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_infinite_homogeneous_logMoment

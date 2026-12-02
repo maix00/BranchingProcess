@@ -18,6 +18,10 @@ public import Mathlib.Probability.StrongLaw
   means tending almost surely to `∫ x dν`. Independence and the probability
   property of its underlying measure are derived from its law.
 
+* `ProbabilityTheory.HasLaw.ae_eventually_sum_ge_mul_nat_of_integrable_negativePart`:
+  an integrable negative part alone gives an eventual deterministic linear
+  lower bound for the partial sums; the positive first moment may be infinite.
+
 This transports Mathlib's `strong_law_ae`, without another proof of the
 strong law or another sequence-law construction. It is independent of
 branching processes and state-space regularity of the underlying sample space.
@@ -48,5 +52,41 @@ theorem ae_tendsto_average {Ω E : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     simpa only [Function.comp_def, id_eq] using (hc 0).integral_comp hint.aestronglyMeasurable
   rw [he, ← hX.map_eq] at hs
   exact ae_of_ae_map hX.aemeasurable hs
+
+/-- Integrability of the negative part alone gives a deterministic linear
+lower bound for iid partial sums, even with infinite positive first moment. -/
+theorem ae_eventually_sum_ge_mul_nat_of_integrable_negativePart
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {ν : Measure ℝ} [IsProbabilityMeasure ν] {X : Ω → ℕ → ℝ}
+    (hX : HasLaw X (iidSequenceLaw ν) P)
+    (hi : Integrable (fun x : ℝ => min x 0) ν) :
+    ∀ᵐ ω ∂P, ∀ᶠ (n : ℕ) in atTop,
+      ((∫ x : ℝ, min x 0 ∂ν) - 1) * (n : ℝ) ≤ ∑ k ∈ Finset.range n, X ω k := by
+  have hm : Measurable (fun x : ℝ => min x 0) := by fun_prop
+  have hraw : Integrable id (ν.map (fun x : ℝ => min x 0)) :=
+    (integrable_map_measure measurable_id.aestronglyMeasurable hm.aemeasurable).mpr hi
+  have hcoord : Measurable (fun ξ : ℕ → ℝ => fun n => min (ξ n) 0) :=
+    measurable_pi_iff.mpr (fun n => (measurable_pi_apply n).min measurable_const)
+  have hLaw : HasLaw (fun ω n => min (X ω n) 0)
+      (iidSequenceLaw (ν.map (fun x : ℝ => min x 0))) P := by
+    refine ⟨hcoord.comp_aemeasurable hX.aemeasurable, ?_⟩
+    rw [← iidSequenceLaw_map_coordinatewise ν _ hm, ← hX.map_eq,
+      AEMeasurable.map_map_of_aemeasurable hcoord.aemeasurable hX.aemeasurable]
+    rfl
+  have ht := hLaw.ae_tendsto_average hraw
+  have he : (∫ x : ℝ, x ∂ν.map (fun x : ℝ => min x 0)) = ∫ x : ℝ, min x 0 ∂ν :=
+    integral_map (f := fun x : ℝ => x) hm.aemeasurable measurable_id.aestronglyMeasurable
+  rw [he] at ht
+  filter_upwards [ht] with ω hω
+  filter_upwards [(tendsto_order.mp hω).1 ((∫ x : ℝ, min x 0 ∂ν)-1) (by linarith),
+    eventually_gt_atTop 0] with n hn hn0
+  have hnR : (0 : ℝ) < n := by exact_mod_cast hn0
+  have hb : ((∫ x : ℝ, min x 0 ∂ν)-1) * (n : ℝ) ≤
+      ∑ k ∈ Finset.range n, min (X ω k) 0 := by
+    have hh : (∫ x : ℝ, min x 0 ∂ν)-1 <
+        (∑ k ∈ Finset.range n, min (X ω k) 0) / (n : ℝ) := by
+      simpa only [smul_eq_mul, div_eq_mul_inv, mul_comm] using hn
+    exact ((lt_div_iff₀ hnR).mp hh).le
+  exact hb.trans (Finset.sum_le_sum (fun k _ => min_le_left _ _))
 
 end ProbabilityTheory.HasLaw

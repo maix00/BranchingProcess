@@ -22,8 +22,8 @@ In `MeasureTheory`:
   nonnegative conditional expectation to the variable, without integrability.
 * `ae_liminf_ne_top_of_condLExp_le` derives finite lower limit from a common
   a.s. finite conditional bound; the bound need not be integrable or measurable.
-* `condExp_le_of_nonneg_tendsto` gives its real-integrable form when both the
-  functions and their conditional expectations have a.s. limits.
+* `condExp_le_of_nonneg_tendsto` gives its real-integrable form with an
+  almost surely convergent upper envelope for the conditional expectations.
 
 Only the native sub-sigma-algebra and sigma-finiteness of its trimmed measure
 are required. These reuse native conditional-expectation uniqueness, monotone
@@ -93,35 +93,38 @@ theorem condLExp_liminf_le (hm : m ≤ m₀) [SigmaFinite (μ.trim hm)]
   exact iSup_mono fun n => hbω n
 
 /-- Conditional Fatou in the finite real setting. Both the functions and
-conditional expectations may converge only almost surely; no UI is required.
+upper envelopes for conditional expectations may converge only almost surely; no UI is required.
 Positivity of the limits is derived from that of the approximating functions. -/
 theorem condExp_le_of_nonneg_tendsto (hm : m ≤ m₀) [SigmaFinite (μ.trim hm)]
-    {f : ℕ → Ω → ℝ} {u v : Ω → ℝ}
+    {f g : ℕ → Ω → ℝ} {u v : Ω → ℝ}
     (hf : ∀ n, Integrable (f n) μ) (hu : Integrable u μ)
     (hpos : ∀ n, 0 ≤ᵐ[μ] f n)
     (hlim : ∀ᵐ ω ∂μ, Tendsto (fun n => f n ω) atTop (𝓝 (u ω)))
-    (hcond : ∀ᵐ ω ∂μ, Tendsto (fun n => μ[f n | m] ω) atTop (𝓝 (v ω))) :
+    (hbound : ∀ n, μ[f n | m] ≤ᵐ[μ] g n)
+    (hcond : ∀ᵐ ω ∂μ, Tendsto (fun n => g n ω) atTop (𝓝 (v ω))) :
     μ[u | m] ≤ᵐ[μ] v := by
   have hup : 0 ≤ᵐ[μ] u := by
     filter_upwards [hlim, ae_all_iff.mpr hpos] with ω ht hp
     exact ge_of_tendsto ht (Eventually.of_forall hp)
   have hcp n : 0 ≤ᵐ[μ] μ[f n | m] := condExp_nonneg (hpos n)
   have hvp : 0 ≤ᵐ[μ] v := by
-    filter_upwards [hcond, ae_all_iff.mpr hcp] with ω ht hp
-    exact ge_of_tendsto ht (Eventually.of_forall hp)
+    filter_upwards [hcond, ae_all_iff.mpr hcp, ae_all_iff.mpr hbound] with ω ht hp hb
+    exact ge_of_tendsto ht (Eventually.of_forall (fun n => (hp n).trans (hb n)))
   have hfi := condLExp_liminf_le hm (fun n => (hf n).aemeasurable.ennreal_ofReal)
   have hleft : (fun ω => liminf (fun n => ENNReal.ofReal (f n ω)) atTop) =ᵐ[μ]
       fun ω => ENNReal.ofReal (u ω) :=
     hlim.mono fun ω ht => (ENNReal.continuous_ofReal.continuousAt.tendsto.comp ht).liminf_eq
   filter_upwards [hfi, condLExp_congr_ae (mΩ := m) hleft,
     condLExp_ofReal m hu hup, ae_all_iff.mpr (fun n => condLExp_ofReal m (hf n) (hpos n)),
-    hcond, hvp] with ω hFatou he huω hn ht hp
-  have hr : liminf (fun n => μ⁻[(fun ω => ENNReal.ofReal (f n ω)) | m] ω) atTop =
-      ENNReal.ofReal (v ω) := by
+    hcond, hvp, ae_all_iff.mpr hbound] with ω hFatou he huω hn ht hp hb
+  have hr : liminf (fun n => μ⁻[(fun ω => ENNReal.ofReal (f n ω)) | m] ω) atTop ≤ ENNReal.ofReal (v ω) := by
     simp_rw [hn]
-    exact (ENNReal.continuous_ofReal.continuousAt.tendsto.comp ht).liminf_eq
-  rw [he, huω, hr] at hFatou
-  exact (ENNReal.ofReal_le_ofReal_iff hp).mp hFatou
+    calc
+      _ ≤ liminf (fun n => ENNReal.ofReal (g n ω)) atTop :=
+        liminf_le_liminf (Eventually.of_forall (fun n => ENNReal.ofReal_le_ofReal (hb n)))
+      _ = _ := (ENNReal.continuous_ofReal.continuousAt.tendsto.comp ht).liminf_eq
+  rw [he, huω] at hFatou
+  exact (ENNReal.ofReal_le_ofReal_iff hp).mp (hFatou.trans hr)
 
 
 

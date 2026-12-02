@@ -672,3 +672,123 @@ Independent advisory `python3 scripts/check.py --scope literature --output-dir
 .lake/critical-spine-literature` passed all 10 preserved literature proofs
 in 43.32 s. No theorem source or dependency changed after the complete checks;
 only this validation record and the concise status descriptions were finalized.
+
+
+## Infinite family log moment and non-mean-preserving line zero limits (2026-12-02)
+
+Lyons, *A Simple Path to Biggins' Martingale Convergence for Branching Random
+Walk*, corrected 20 April 2012, p. 4 following (7), uses second Borel–Cantelli
+for the actual successive biased family weights. The original and biased
+moments are related by the already proved joint family/index kernel:
+E_bias log⁺Y = E_μ[Y log⁺Y], Y=Σᵢrᵢ. The existing actual full-family path law
+supplies independence across generations. No extra independence assumption
+is made between a family and its selected increment in the same generation,
+or between prefix and amplitude in the new deterministic growth comparison.
+
+The raw-law entry
+`ae_limsup_totalWeight_eq_zero_of_infinite_homogeneous_logMoment` now assumes
+only probability μ, measurable densities with existing-child support,
+E_μΣrᵢ=1, E_μΣrᵢ(log rᵢ)⁻<∞, and E_μ[Y log⁺Y]=∞. It derives zero original
+density limit. This is stronger than a finite absolute log-moment/negative-
+drift entry: the positive selected log moment may be infinite, and no mean
+or drift sign is supplied. Native SLLN for min(X,0) gives a deterministic
+finite linear lower bound on log R_n. For every c>0, the infinite family
+log moment gives log⁺Y_n>cn infinitely often; choose c to exceed the finite
+decay rate. The products R_nY_n then have infinite limsup and the existing
+actual family/address domination and RN singularity criterion apply.
+The case with infinite selected negative log moment remains outside this
+entry: there is no linear lower bound provided by this argument, and its
+removal or necessity has not been asserted. Lyons' corrected p. 2 remark
+also separates this infinite projected-moment boundary in the necessity proof.
+
+The native-tool audit found `measure_limsup_eq_one` in Mathlib's
+`Probability/BorelCantelli` and the finite-moment upper tail-sum bound in
+`Probability/StrongLaw`. The missing opposite bound is now
+`MeasureTheory.lintegral_ofReal_le_mul_tsum_tail`, valid for arbitrary
+measures: count the integers n<f/c to bound f⁺ by c times their count,
+then use native Tonelli and indicator integrals. Its infinite-integral
+consequence supplies the divergent tail sum. `HasLaw` transports the native
+product-coordinate Borel–Cantelli conclusion without requiring a probability
+instance or pointwise measurability on the realization space. The new
+negative-part SLLN adapter uses the old native-law strong-law adapter, not
+another proof of SLLN.
+
+Biggins–Kyprianou, *Measure change in multitype branching* (2004),
+Theorem 6.1 and Lemma 6.2, p. 557; Lemma 14.3 and §14.2, p. 579,
+DOI 10.1239/aap/1086957585, were checked against the author PDF. Theorem 6.1
+explicitly assumes simple optional lines and expected-mass preservation.
+The new zero-limit result extends its first conditional-Fatou comparison:
+
+1. For a generation-observable random line, the normalized frozen-mass
+   martingale is L¹ bounded; its limit dominates full line mass. Native
+   conditional Fatou gives E[W_L | F_n] ≤ W_(L∧n) without expected-mass
+   preservation. The old equality version retains its explicit mean-one
+   premise. No UI was substituted for that premise.
+2. The existing mass process on increasing optional lines is a nonnegative
+   supermartingale, so it has a finite a.s. limit V with an integrable
+   bound derived by Fatou from E W_Lj≤1. Conditional Fatou is generalized
+   in its existing owner to allow a convergent upper envelope instead of
+   requiring convergence of the conditional expectations themselves.
+3. Fixed-generation cut approximation gives E[V|F_n]≤W_n. The canonical
+   generations generate all path information, so native Lévy upward
+   convergence and W_n→0 imply V=0. The existing per-node weighted escape
+   theorem supplies cut approximation. Every a.s. premise here uses the
+   **original** state path law, not the biased spine law.
+
+The zero-limit entries require optionality, generation-observable membership,
+pointwise ancestral increase, and either explicit cut approximation or
+per-node weighted escape. They do not require dissection, finite offspring,
+mean preservation, line-indexed UI or ordinary-generation UI. We do not claim
+to have removed generation observability for arbitrary optional lines;
+that is a limitation of this established conditional projection argument,
+not a claimed mathematical counterexample to a broader theorem. Harmonic
+biases instantiate the same general local-bias owner directly. There is no
+second harmonic zero-limit proof.
+
+Escape cannot simply be deleted: the stationary root line is optional,
+simple and increasing but has mass 1 at every index, including in models
+whose ordinary density limit is zero. The regression proves its exact
+root-line mass identity. A second regression instantiates the zero-limit
+entry at the empty line, whose expected mass is zero, checking that no
+mean-preservation premise entered silently.
+
+Ownership review: the three peer deterministic exponential rate comparisons
+are now `Analysis/Asymptotics/Sequence/Exponential/{Sum,Series,Growth}`. All
+imports, including the preserved literature caller, use the new paths; names
+and old proof bodies are unchanged, and no path alias is kept. This leaves
+eight direct files at Sequence rather than eleven. The IID, general integral-moment,
+homogeneous and line-limit owners have respectively five, two, seven and
+five direct files. The tail-counting integral bound belongs to the general
+MeasureTheory/Integral/Moments owner because no probability or finiteness
+assumption on the measure is used. All complete reusable results remain outside Lemmas;
+single-file assembly helpers remain private. The existing native Lévy
+upward adapter in ConditionalExpectation/Interchange is exposed and reused,
+not reimplemented in the line module. No thesis/PDF, dependency or main
+branch changes are part of this increment.
+
+Remaining source obligations: source-specific exclusion of the degenerate
+unit-selected-weight case, a complete source-model iff including its
+nonextinction equivalence/Theorem 9 instantiation, and any extension beyond
+the stated simple-line zero-limit interface. Infinite selected negative
+moment cases require separate investigation; no assertion is made there.
+
+Validation for this increment: `python3 scripts/check.py --public-api
+--output-dir .lake/infinite-family-line-final` passed all 12,159 production
+tasks and 170 required Lean regressions, the complete reviewed axiom audit,
+import boundaries and native Mathlib style. Total wall 250.66 s and child
+CPU 423.49 s; production build 42.28 s, regressions 171.95 s. Toolchain
+v4.36.0-rc2, Mathlib 2657306608. No source was edited during the full checks;
+only this validation record and a stale prose status were finalized afterward.
+Independent advisory `python3 scripts/check.py --scope literature --output-dir
+.lake/infinite-family-line-literature` passed all 10 preserved literature
+proofs in 64.36 s, including the caller whose exponential-sum import moved.
+
+Final ownership validation: the tail integral tool was moved to
+`MeasureTheory/Integral/Moments/TailSum.lean`, with no old-path alias.
+`python3 scripts/check.py --public-api --output-dir
+.lake/infinite-family-line-owner-final` again passed all 12,159 production
+tasks, 170 required regressions, axioms, import boundaries and native style.
+Wall 234.47 s, child CPU 417.21 s; the incremental build
+was 5.44 s and regressions 192.77 s. The final advisory literature run
+`.lake/infinite-family-line-owner-literature` passed all 10 proofs in 63.96 s.
+The source matches this final run; only validation prose was added afterward.

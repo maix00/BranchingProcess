@@ -15,6 +15,10 @@ import Mathlib.Analysis.Normed.Group.Tannery
 
 In `ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine`:
 
+* `ae_tendsto_mass_zero_of_weighted_escape`: increasing simple optional lines
+  with per-node weighted escape inherit a zero ordinary generation limit,
+  without expected-mass preservation.
+
 * `tendsto_generationMass_of_weighted_escape` sums pointwise weighted escape
   over a countable generation with finite total weight, without a probability law.
 * `ae_tendsto_truncateMass_of_weighted_escape` proves fixed-generation cut
@@ -203,5 +207,31 @@ theorem ae_eq_limits_of_weighted_escape
   ae_eq_limits_of_truncateMass_tendsto Q B hB s hL hs hmono hmean
     (fun n => ae_tendsto_truncateMass_of_weighted_escape Q B hB s hL hmono n
       (fun a _ => hesc a)) hu hv
+
+/-- Biggins–Kyprianou (2004), Theorem 6.1 and Lemma 6.2, zero-limit
+extension without mean preservation: zero ordinary density implies zero mass
+along increasing simple optional
+lines under per-node weighted escape. No expected-mass preservation is required;
+the escape condition is entirely under the original path measure. -/
+theorem ae_tendsto_mass_zero_of_weighted_escape
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q) (s : B.domain)
+    {L : ℕ → (List α → Option S) → Set (Unit × List α)}
+    (hL : ∀ j, Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => L j (readTree x)))
+    (hs : ∀ j (a : Unit × List α),
+      MeasurableSet[State.treeFiltration a.2.length] {t | a ∈ L j t})
+    (hmono : ∀ i j, i ≤ j → ∀ t, RootIndexed.Line.Precedes (L i t) (L j t))
+    (hesc : ∀ a : List α, ∀ᵐ x ∂State.pathKernel Q (some s.1),
+      Tendsto (fun j => if ((), a) ∈ L j (readTree x) then
+        (addressWeight B a.length a.get (frestrictLe a.length x)).toReal else 0)
+        atTop (𝓝 0))
+    (hzero : ∀ᵐ x ∂State.pathKernel Q (some s.1), Tendsto
+      (fun n => (totalWeight B n (frestrictLe n x)).toReal) atTop (𝓝 0)) :
+    ∀ᵐ x ∂State.pathKernel Q (some s.1), Tendsto
+      (fun j => (mass B (L j) (readTree x)).toReal) atTop (𝓝 0) :=
+  ae_tendsto_mass_zero_of_truncateMass_tendsto Q B hB s hL hs hmono
+    (fun n => ae_tendsto_truncateMass_of_weighted_escape Q B hB s hL hmono n
+      (fun a _ => hesc a)) hzero
 
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine

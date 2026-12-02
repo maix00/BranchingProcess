@@ -9,6 +9,7 @@ public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Martinga
 public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.FiniteGeneration
 public import MeasureTheory.Integral.Convergence.LowerApproximation
 public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.ManyToOne
+import MeasureTheory.Function.ConditionalExpectation.NonnegativeLimit
 
 /-!
 # Identification of the generation martingale limit
@@ -19,6 +20,8 @@ In `ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine`:
 
 * `ae_mass_le_limitProcess`: the native nonnegative frozen-mass martingale
   limit dominates the full line mass, without expected-mass preservation.
+* `condExp_mass_le_truncatedMass`: for generation-observable random lines,
+  `E[W_L | F_n] ≤ W_(L∧n)` without expected-mass preservation.
 * `tendsto_eLpNorm_one_truncatedMass`: if `E W_L=1`, frozen real mass converges
   in `L¹` to `W_L`.
 * `ae_limitProcess_eq_mass`: under the same assumption the native limit is `W_L`.
@@ -63,6 +66,64 @@ theorem ae_mass_le_limitProcess
   filter_upwards [hfin, ae_tendsto_truncatedMass Q B hB s hL hs] with t ht hlim
   exact le_of_tendsto_of_tendsto (tendsto_sum_generation_toReal B L t ht.ne) hlim
     (Eventually.of_forall (fun n => le_add_of_nonneg_right ENNReal.toReal_nonneg))
+
+/-- One-sided form of Biggins–Kyprianou (2004), Lemma 14.3(i), p. 579:
+conditional Fatou gives the frozen-mass upper bound even when the
+full line loses expected mass. Only generation-observable membership is used;
+there is no mean-preservation or global UI assumption. -/
+theorem condExp_mass_le_truncatedMass
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q) (s : B.domain)
+    {L : (List α → Option S) → Set (Unit × List α)}
+    (hL : Tree.IsRandomLine L)
+    (hs : ∀ u : Unit × List α,
+      MeasurableSet[State.treeFiltration u.2.length] {t | u ∈ L t}) (n : ℕ) :
+    (State.treeKernel Q (some s.1))[(fun t => (mass B L t).toReal) |
+      State.treeFiltration n] ≤ᵐ[State.treeKernel Q (some s.1)] fun t =>
+      (mass B (fun t => RootIndexed.Line.truncate (L t) n) t).toReal := by
+  let P := State.treeKernel Q (some s.1)
+  let F := State.treeFiltration (ι := α) (S := S)
+  let W := truncatedMass B L
+  let Z := F.limitProcess W P
+  have hm := martingale_truncatedMass Q B hB s hL hs
+  have hpos (k : ℕ) : ∀ᵐ t ∂P, 0 ≤ W k t := ae_of_all _ fun t =>
+    add_nonneg (sum_nonneg (fun _ _ => ENNReal.toReal_nonneg)) ENNReal.toReal_nonneg
+  have hnorm (k : ℕ) : eLpNorm (W k) 1 P ≤ 1 := by
+    have he : (fun t => ‖W k t‖) = W k := funext fun t =>
+      Real.norm_of_nonneg (add_nonneg (sum_nonneg (fun _ _ => ENNReal.toReal_nonneg))
+        ENNReal.toReal_nonneg)
+    rw [eLpNorm_one_eq_lintegral_eNorm (hm.integrable k).aestronglyMeasurable,
+      ← ofReal_integral_norm_eq_lintegral_eNorm (hm.integrable k), he,
+      integral_truncatedMass Q B hB s hL hs, ENNReal.ofReal_one]
+  have hiZ : Integrable Z P := memLp_one_iff_integrable.mp
+    (hm.submartingale.memLp_limitProcess
+      (lt_of_le_of_lt (iSup_le hnorm) ENNReal.one_lt_top))
+  have hcond : ∀ᵐ t ∂P, Tendsto (fun k => P[W k | F n] t) atTop (𝓝 (W n t)) := by
+    have hall : ∀ᵐ t ∂P, ∀ k, n ≤ k → P[W k | F n] t = W n t := by
+      apply ae_all_iff.mpr
+      intro k
+      by_cases hnk : n ≤ k
+      · exact (hm.condExp_ae_eq hnk).mono (fun t ht _ => ht)
+      · exact ae_of_all _ (fun _ h => (hnk h).elim)
+    filter_upwards [hall] with t ht
+    exact tendsto_const_nhds.congr' (by
+      filter_upwards [eventually_ge_atTop n] with k hk
+      exact (ht k hk).symm)
+  have hbound : P[Z | F n] ≤ᵐ[P] W n := condExp_le_of_nonneg_tendsto
+    (F.le n) hm.integrable hiZ hpos
+    (ae_tendsto_truncatedMass Q B hB s hL hs)
+    (fun _ => Eventually.of_forall (fun _ => le_rfl)) hcond
+  have hMassM := measurable_mass B hB.measurableSet_domain hB.measurable_density
+    (fun u => hL.measurableSet_mem ((), u))
+  have hMassI : Integrable (fun t => (mass B L t).toReal) P :=
+    integrable_toReal_of_lintegral_ne_top hMassM.aemeasurable
+      (ne_top_of_le_ne_top ENNReal.one_ne_top
+        (lintegral_mass_le_one Q B hB s hL (fun u => hs ((), u))))
+  have hmass := condExp_mono (m := F n) hMassI hiZ
+    (ae_mass_le_limitProcess Q B hB s hL hs)
+  filter_upwards [hmass.trans hbound, ae_truncatedMass_eq Q B hB s L hL.isLine n]
+    with t ht he
+  exact ht.trans_eq he
 
 /-- Expected-mass preservation identifies the `L¹` limit of a generation-
 observable random line, using the same common-lower-approximation theorem as

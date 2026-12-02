@@ -7,7 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Basic
-public import Analysis.Asymptotics.Sequence.ExponentialSum
+public import Analysis.Asymptotics.Sequence.Exponential.Sum
 public import Analysis.Asymptotics.Sequence.LogarithmicScale
 /-!
 # Polynomial bound for the selected-population endpoint sublevel

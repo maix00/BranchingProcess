@@ -13,6 +13,8 @@ public import Mathlib.Probability.Martingale.Convergence
 
 ## Public declarations
 
+* `MeasureTheory.ae_tendsto_condExp_of_iSup_eq`: native Lévy upward convergence
+  identifies `E[f|F_n] → f` when `F_n` generates the ambient sigma algebra.
 * `MeasureTheory.ae_tendsto_condExp_of_vanishing_upper_error` identifies fixed-
   variable conditional projections from a vanishing upper error, without UI.
 * `MeasureTheory.ae_eq_limits_of_condExp_exchange`: let `F_n` generate all
@@ -35,7 +37,9 @@ open scoped Topology
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMeasure μ]
 set_option backward.isDefEq.respectTransparency false
 
-private lemma ae_tendsto_condExp_of_iSup_eq
+/-- Native Lévy upward convergence when the filtration generates all ambient
+information; the limiting conditional expectation is identified with the variable. -/
+theorem ae_tendsto_condExp_of_iSup_eq
     (F : Filtration ℕ mΩ) (hF : ⨆ n, F n = mΩ)
     {f : Ω → ℝ} (hf : Integrable f μ) :
     ∀ᵐ ω ∂μ, Tendsto (fun n => μ[f | F n] ω) atTop (𝓝 (f ω)) := by
@@ -80,7 +84,7 @@ theorem ae_eq_limits_of_condExp_exchange
     (happrox : ∀ n, ∀ᵐ ω ∂μ,
       Tendsto (fun j => μ[X n | G j] ω) atTop (𝓝 (X n ω))) : u =ᵐ[μ] v := by
   have hvF n : μ[v | F n] ≤ᵐ[μ] X n := by
-    apply condExp_le_of_nonneg_tendsto (F.le n) hZ hv hZp hZv
+    apply condExp_le_of_nonneg_tendsto (F.le n) hZ hv hZp hZv (fun _ => Eventually.of_forall (fun _ => le_rfl))
     filter_upwards [happrox n, ae_all_iff.mpr (hex n)] with ω ht he
     exact ht.congr (fun j => (he j).symm)
   have hvu : v ≤ᵐ[μ] u := by
@@ -88,7 +92,7 @@ theorem ae_eq_limits_of_condExp_exchange
       ae_all_iff.mpr hvF] with ω ht huω hle
     exact le_of_tendsto_of_tendsto ht huω (Eventually.of_forall hle)
   have huG j : μ[u | G j] ≤ᵐ[μ] Z j := by
-    apply condExp_le_of_nonneg_tendsto (G.le j) hX hu hXp hXu
+    apply condExp_le_of_nonneg_tendsto (G.le j) hX hu hXp hXu (fun _ => Eventually.of_forall (fun _ => le_rfl))
     filter_upwards [ae_tendsto_condExp_of_iSup_eq F hF (hZ j),
       ae_all_iff.mpr (fun n => hex n j)] with ω ht he
     exact ht.congr he

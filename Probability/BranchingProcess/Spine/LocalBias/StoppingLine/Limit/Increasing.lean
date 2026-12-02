@@ -19,6 +19,10 @@ import MeasureTheory.Function.ConditionalExpectation.Map
   identifies a line-mass limit with the generation-mass limit when each line is
   simple, has expected mass one, and its cut mass approximates each fixed
   generation. Global uniform integrability is not assumed.
+* `ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_zero_of_truncateMass_tendsto`:
+  increasing simple optional lines with fixed-generation cut approximation
+  have mass tending to zero whenever the ordinary generation mass does,
+  even without expected-mass preservation.
 
 This is Biggins–Kyprianou, *Measure change in multitype branching* (2004),
 Theorem 6.1, proof §14.2, p. 579, DOI 10.1239/aap/1086957585. Both laws use the
@@ -73,6 +77,17 @@ private lemma all_history : (⨆ n, F n) =
       (le_iSup _ n) le_rfl
   simpa only [MeasurableSpace.comap_id] using hm.comap_le
 
+omit [MeasurableSpace α] [Countable α] [MeasurableSingletonClass α] in
+private lemma randomLine_of_optional
+    {L : (List α → Option S) → Set (Unit × List α)}
+    (hL : Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => L (readTree x))) : Tree.IsRandomLine L := by
+  have hc := hL.toIsRandomLine.comp
+    (show Measurable (fun t : List α → Option S => fun n (p : Unit × (Fin n → α)) =>
+      t (List.ofFn p.2)) from by fun_prop)
+  change Tree.IsRandomLine (fun t : List α → Option S => L (fun z => t (List.ofFn z.get))) at hc
+  simpa only [List.ofFn_get] using hc
+
 private lemma limit_integrable
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : ℕ → Ω → ℝ} {u : Ω → ℝ}
@@ -118,12 +133,7 @@ theorem ae_eq_limits_of_truncateMass_tendsto
   have hmap : State.treeKernel Q (some s.1) = Measure.map readTree P := by
     rw [State.treeKernel, Kernel.map_apply _ (by fun_prop)]
     rfl
-  have hrandom j : Tree.IsRandomLine (L j) := by
-    have hc := (hL j).toIsRandomLine.comp
-      (show Measurable (fun t : List α → Option S => fun n (p : Unit × (Fin n → α)) =>
-        t (List.ofFn p.2)) from by fun_prop)
-    change Tree.IsRandomLine (fun t : List α → Option S => L j (fun z => t (List.ofFn z.get))) at hc
-    simpa only [List.ofFn_get] using hc
+  have hrandom j : Tree.IsRandomLine (L j) := randomLine_of_optional (hL j)
   have hmass j := measurable_mass B hB.measurableSet_domain hB.measurable_density
     (fun z => (hrandom j).measurableSet_mem ((), z))
   have hmeanP j : (∫⁻ x, mass B (L j) (readTree x) ∂P) = 1 := by
@@ -178,5 +188,86 @@ theorem ae_eq_limits_of_truncateMass_tendsto
     filter_upwards [happrox n, ae_all_iff.mpr
       (fun j => condExp_totalWeight Q B hB s (hL j) n)] with x hx he
     exact hx.congr (fun j => (he j).symm)
+
+/-- Zero-limit extension of Biggins–Kyprianou (2004), Theorem 6.1,
+using the first conditional-Fatou comparison in §14.2, p. 579:
+increasing generation-observable optional lines with fixed-generation cut
+approximation inherit the zero ordinary generation limit. No global UI or
+expected-mass preservation is assumed. All a.s. conditions use the original law. -/
+theorem ae_tendsto_mass_zero_of_truncateMass_tendsto
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q) (s : B.domain)
+    {L : ℕ → (List α → Option S) → Set (Unit × List α)}
+    (hL : ∀ j, Tree.IsOptionalLine (Tree.linePast initialInformation reproductionInformation)
+      (fun x => L j (readTree x)))
+    (hs : ∀ j (u : Unit × List α),
+      MeasurableSet[State.treeFiltration u.2.length] {t | u ∈ L j t})
+    (hmono : ∀ i j, i ≤ j → ∀ t, RootIndexed.Line.Precedes (L i t) (L j t))
+    (happrox : ∀ n, ∀ᵐ x ∂State.pathKernel Q (some s.1),
+      Tendsto (fun j => (mass B (fun t => RootIndexed.Line.truncate (L j t) n)
+        (readTree x)).toReal) atTop (𝓝 (totalWeight B n (frestrictLe n x)).toReal))
+    (hzero : ∀ᵐ x ∂State.pathKernel Q (some s.1), Tendsto
+      (fun n => (totalWeight B n (frestrictLe n x)).toReal) atTop (𝓝 0)) :
+    ∀ᵐ x ∂State.pathKernel Q (some s.1), Tendsto
+      (fun j => (mass B (L j) (readTree x)).toReal) atTop (𝓝 0) := by
+  let P := State.pathKernel Q (some s.1)
+  let G := Tree.IsOptionalLine.filtration hL (fun i j hij x => hmono i j hij (readTree x))
+  let Z (j : ℕ) (x : Π k : ℕ, (Unit × (Fin k → α)) → Option S) :=
+    (mass B (L j) (readTree x)).toReal
+  let v := G.limitProcess Z P
+  have hZ := supermartingale_optionalMass Q B hB s hL hmono
+  have hv : ∀ᵐ x ∂P, Tendsto (fun j => Z j x) atTop (𝓝 (v x)) :=
+    ae_tendsto_optionalMass Q B hB s hL hmono
+  have hread : Measurable readTree := by simp only [State.stateAt]; fun_prop
+  have hmap : State.treeKernel Q (some s.1) = Measure.map readTree P := by
+    rw [State.treeKernel, Kernel.map_apply _ (by fun_prop)]
+    rfl
+  have hmass j := measurable_mass B hB.measurableSet_domain hB.measurable_density
+    (fun u => (randomLine_of_optional (hL j)).measurableSet_mem ((), u))
+  have hnorm j : eLpNorm (Z j) 1 P ≤ 1 := by
+    rw [eLpNorm_one_eq_lintegral_eNorm (hZ.integrable j).aestronglyMeasurable]
+    calc
+      _ ≤ ∫⁻ x, mass B (L j) (readTree x) ∂P := by
+        apply lintegral_mono
+        intro x
+        simp only [Real.eNorm_eq_ofReal_abs, abs_of_nonneg ENNReal.toReal_nonneg]
+        exact ENNReal.ofReal_toReal_le
+      _ ≤ 1 := by
+        have hh := lintegral_optionalMass_le_one Q B hB s (hL j)
+        rw [hmap, lintegral_map (hmass j) hread] at hh
+        exact hh
+  have hvi := limit_integrable hZ.integrable hnorm hv
+  have hpos j : 0 ≤ᵐ[P] Z j := ae_of_all _ (fun _ => ENNReal.toReal_nonneg)
+  have hproj n : P[v | F n] ≤ᵐ[P] fun x => (totalWeight B n (frestrictLe n x)).toReal := by
+    apply condExp_le_of_nonneg_tendsto ((F).le n) hZ.integrable hvi hpos hv
+      (g := fun j x => (mass B (fun t => RootIndexed.Line.truncate (L j t) n)
+        (readTree x)).toReal)
+    · intro j
+      have hiTree : Integrable (fun t => (mass B (L j) t).toReal)
+          (State.treeKernel Q (some s.1)) := by
+        rw [hmap]
+        exact (integrable_map_measure (hmass j).ennreal_toReal.aestronglyMeasurable
+          hread.aemeasurable).mpr (hZ.integrable j)
+      rw [hmap] at hiTree
+      have ht := condExp_map_comp hread (State.treeFiltration.le n) hiTree
+      rw [history_comap n] at ht
+      rw [← hmap] at ht
+      have hb := condExp_mass_le_truncatedMass Q B hB s (randomLine_of_optional (hL j)) (hs j) n
+      rw [hmap] at hb
+      have hb' := ae_of_ae_map hread.aemeasurable hb
+      rw [← hmap] at hb'
+      exact ht.symm.le.trans hb'
+    · exact happrox n
+  have hv0 : v ≤ᵐ[P] 0 := by
+    filter_upwards [ae_tendsto_condExp_of_iSup_eq F all_history hvi, hzero,
+      ae_all_iff.mpr hproj] with x ht hz hb
+    exact le_of_tendsto_of_tendsto ht hz (Eventually.of_forall hb)
+  have he : v =ᵐ[P] 0 := by
+    filter_upwards [hv, hv0] with x ht hx
+    have hp : 0 ≤ v x := ge_of_tendsto ht
+      (Eventually.of_forall (fun _ => ENNReal.toReal_nonneg))
+    exact le_antisymm hx hp
+  filter_upwards [hv, he] with x ht hx
+  simpa only [hx, Pi.zero_apply] using ht
 
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine

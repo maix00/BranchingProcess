@@ -173,7 +173,13 @@
         "ProbabilityTheory.RandomWalk.ae_eq_zero_of_stationary_reflection",
         "ProbabilityTheory.HasLaw.ae_not_bddAbove_displacement_of_zeroMean",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_zero_homogeneous_logMean",
-        "HomogeneousSpineExamples.unary_unitWeight_conservation"
+        "HomogeneousSpineExamples.unary_unitWeight_conservation",
+        "MeasureTheory.lintegral_ofReal_le_mul_tsum_tail",
+        "MeasureTheory.tsum_tail_eq_top_of_lintegral_eq_top",
+        "ProbabilityTheory.HasLaw.ae_frequently_mul_nat_lt_of_infinite_positiveMoment",
+        "ProbabilityTheory.HasLaw.ae_eventually_sum_ge_mul_nat_of_integrable_negativePart",
+        "Asymptotics.limsup_mul_eq_top_of_log_rate_gap",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_infinite_homogeneous_logMoment"
       ]
     },
     "BranchingProcessTest/Branching/Line.lean": {
@@ -2118,7 +2124,8 @@
         "MeasureTheory.condExp_le_of_nonneg_tendsto",
         "MeasureTheory.ae_tendsto_condExp_of_vanishing_upper_error",
         "MeasureTheory.ae_eq_limits_of_condExp_exchange",
-        "MeasureTheory.condExp_map_comp"
+        "MeasureTheory.condExp_map_comp",
+        "MeasureTheory.ae_tendsto_condExp_of_iSup_eq"
       ]
     },
     "BranchingProcessTest/Branching/WeightedEscape.lean": {
@@ -2127,7 +2134,12 @@
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_generationMass_of_weighted_escape",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncateMass_of_weighted_escape",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_eq_limits_of_weighted_escape",
-        "WeightedEscapeExamples.empty_line_cut_approximates"
+        "WeightedEscapeExamples.empty_line_cut_approximates",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_mass_le_truncatedMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_zero_of_truncateMass_tendsto",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_zero_of_weighted_escape",
+        "WeightedEscapeExamples.root_line_mass",
+        "WeightedEscapeExamples.empty_line_mass_zero"
       ]
     },
     "BranchingProcessTest/Probability/Sequence/ExponentialSeries.lean": {

@@ -6,7 +6,7 @@ Authors: WANG Yiyang
 module
 
 public import Probability.Sequence.Growth
-public import Analysis.Asymptotics.Sequence.ExponentialSeries
+public import Analysis.Asymptotics.Sequence.Exponential.Series
 
 /-!
 # Random exponentially discounted series

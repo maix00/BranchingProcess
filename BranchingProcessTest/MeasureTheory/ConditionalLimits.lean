@@ -35,3 +35,5 @@ example {Ω Y : Type*} [MeasurableSpace Ω] [MeasurableSpace Y]
 #print axioms MeasureTheory.ae_tendsto_condExp_of_vanishing_upper_error
 #print axioms MeasureTheory.ae_eq_limits_of_condExp_exchange
 #print axioms MeasureTheory.condExp_map_comp
+
+#print axioms MeasureTheory.ae_tendsto_condExp_of_iSup_eq
