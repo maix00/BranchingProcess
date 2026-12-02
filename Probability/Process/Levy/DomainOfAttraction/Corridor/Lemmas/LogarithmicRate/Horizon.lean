@@ -7,7 +7,7 @@ Authors: WANG Yiyang
 module
 
 import all Probability.Process.Levy.DomainOfAttraction.Corridor.Lemmas.LogarithmicRate.BlockRates
-import Probability.Process.IndepIncrements.Corridor.Blocks
+import Probability.Process.Levy.PathLaw.Range
 import Probability.Process.IndepIncrements.Corridor.EndpointBlocks
 import Analysis.Asymptotics.Scale.Block.Count
 import Mathlib.Data.Fintype.Lattice
@@ -22,7 +22,8 @@ import Analysis.Asymptotics.Sequence.LogSum
   the jointly selected range/window rates give convergent lower and upper
   bounding sequences with limit `ℓ*C` at real horizons `Tₙ/n→ℓ`. The lower
   probability is for the corridor enlarged by `1+4ε`; the same upper sequence
-  bounds every translated corridor of width `2xₙ`, after positivity is known.
+  bounds every translated corridor of width `2xₙ` and the range event of that
+  width at a positive total horizon, after positivity is known.
 
 Mogul'skii (1974), “Small deviations in the sample function space”, Theorem 4,
 §5, immediately after (44), invoking Lemma 3 (31)--(34), pp. 761--763,
@@ -76,7 +77,12 @@ lemma exists_inverseTime_horizon_log_bounds
         (∀ lo hi : ℝ, hi - lo = 2 * scale n →
           0 < P (fullSegmentCorridorEvent X 0 (horizon n) lo hi) →
           stableScaleTime α (ν : Measure ℝ) (scale n) / (n : ℝ) *
-            Real.log (P (fullSegmentCorridorEvent X 0 (horizon n) lo hi)).toReal ≤ upper n) := by
+            Real.log (P (fullSegmentCorridorEvent X 0 (horizon n) lo hi)).toReal ≤ upper n) ∧
+        (0 < horizon n →
+          0 < P (rationalHorizonTubeEvent X (horizon n) (2 * scale n)) →
+          stableScaleTime α (ν : Measure ℝ) (scale n) / (n : ℝ) *
+            Real.log (P (rationalHorizonTubeEvent X (horizon n) (2 * scale n))).toReal ≤
+              upper n) := by
   have hwindowBounds (i : Fin 7) :
       -1 < (Corridor.EndpointBlocks.shift i - 1) * ε ∧
         (Corridor.EndpointBlocks.shift i - 1) * ε <
@@ -164,7 +170,21 @@ lemma exists_inverseTime_horizon_log_bounds
   have hwide : 0 < P (fullSegmentCorridorEvent X 0 (horizon n)
       (-(scale n * (1 + 4 * ε))) (scale n * (1 + 4 * ε))) :=
     (ENNReal.pow_pos hq _).trans_le hpow
-  refine ⟨hwide, ?_, ?_⟩
+  have hfits : ((count n : ℕ) : ℝ≥0) * (time n : ℝ≥0) ≤ (horizon n) := by
+    apply NNReal.coe_le_coe.mp
+    have hmR : 0 < (time n : ℝ) := by exact_mod_cast hm
+    exact (le_div_iff₀ hmR).1 (Nat.floor_le (div_nonneg (horizon n).property hmR.le))
+  have hlogUpper (E : Set Ω) (hp : 0 < P E) (hb : P E ≤ R n ^ count n) :
+      κ (scale n) / (n : ℝ) * Real.log (P E).toReal ≤ upper n := by
+    have hlog := Real.log_le_log (ENNReal.toReal_pos hp.ne' (measure_ne_top _ _))
+      (ENNReal.toReal_mono (ENNReal.pow_ne_top (measure_ne_top _ _)) hb)
+    rw [ENNReal.toReal_pow, Real.log_pow] at hlog
+    have hle := mul_le_mul_of_nonneg_left hlog (div_nonneg hκ.le (Nat.cast_nonneg n))
+    convert hle using 1
+    dsimp only [upper, R, Function.comp_def]
+    field_simp [hm', hn']
+
+  refine ⟨hwide, ?_, ?_, ?_⟩
   · have hreal := ENNReal.toReal_mono (measure_ne_top _ _) hpow
     have hlog := Real.log_le_log
       (ENNReal.toReal_pos (ENNReal.pow_pos hq _).ne' (ENNReal.pow_ne_top hqTop)) hreal
@@ -174,19 +194,12 @@ lemma exists_inverseTime_horizon_log_bounds
     dsimp only [lower, Function.comp_def]
     field_simp [hm', hn']
   · intro lo hi hwidth hp
-    have hfits : ((count n : ℕ) : ℝ≥0) * (time n : ℝ≥0) ≤ (horizon n) := by
-      apply NNReal.coe_le_coe.mp
-      have hmR : 0 < (time n : ℝ) := by exact_mod_cast hm
-      exact (le_div_iff₀ hmR).1 (Nat.floor_le (div_nonneg (horizon n).property hmR.le))
+    apply hlogUpper _ hp
     have hb := h.indepIncrements.measure_fullCorridor_le_pow_rangeBlocks h.stationaryIncrements
       (horizon n) (time n : ℝ≥0) (count n) hfits lo hi
-    rw [hwidth] at hb
-    have hlog := Real.log_le_log (ENNReal.toReal_pos hp.ne' (measure_ne_top _ _))
-      (ENNReal.toReal_mono (ENNReal.pow_ne_top (measure_ne_top _ _)) hb)
-    rw [ENNReal.toReal_pow, Real.log_pow] at hlog
-    have hle := mul_le_mul_of_nonneg_left hlog (div_nonneg hκ.le (Nat.cast_nonneg n))
-    convert hle using 1
-    dsimp only [upper, R, Function.comp_def]
-    field_simp [hm', hn']
+    simpa only [hwidth, R] using hb
+  · intro hT hp
+    exact hlogUpper _ hp (h.measure_range_le_pow_rangeBlocks
+      (horizon n) (time n : ℝ≥0) hT (count n) hfits (2 * scale n))
 
 end ProbabilityTheory.IsLevyProcess

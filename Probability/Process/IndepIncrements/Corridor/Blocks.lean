@@ -16,6 +16,10 @@ import Mathlib.Tactic.Linarith
 
 ## Public declarations
 
+- `ProbabilityTheory.HasIndepIncrements.measure_set_le_pow_rangeBlocks`: a full-horizon
+  uniform oscillation bound on any event gives the same complete-block product
+  upper bound. No measurability or path regularity is required for that event.
+
 - `ProbabilityTheory.HasIndepIncrements.measure_fullCorridor_le_pow_rangeBlocks`:
   if `N ℓ ≤ T`, then `P(corridor [lower,upper] through T)` is at most
   `P(range diameter < upper-lower through ℓ)^N`. The unused terminal
@@ -39,17 +43,18 @@ open scoped NNReal
 
 namespace ProbabilityTheory
 
-/-- Fit any finite number of complete blocks before the terminal time.
-Independent stationary increments factor their range events. The remaining
-terminal interval is unused, so the bound also covers nonintegral `T/ℓ`. -/
-theorem HasIndepIncrements.measure_fullCorridor_le_pow_rangeBlocks
+/-- Any event with a uniform full-horizon oscillation bound is bounded by
+the product of its stationary independent complete-block range events. -/
+theorem HasIndepIncrements.measure_set_le_pow_rangeBlocks
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {X : ℝ≥0 → Ω → ℝ} (h : HasIndepIncrements X P)
     (hstationary : HasStationaryIncrements X P)
     (total length : ℝ≥0) (blocks : ℕ) (hfits : (blocks : ℝ≥0) * length ≤ total)
-    (lower upper : ℝ) :
-    P (fullSegmentCorridorEvent X 0 total lower upper) ≤
-      P (rationalHorizonTubeEvent X length (upper - lower)) ^ blocks := by
+    (E : Set Ω) (width : ℝ)
+    (hbound : ∀ᵐ ω ∂P, ω ∈ E → ∃ margin : ℝ, 0 < margin ∧
+      ∀ s ≤ total, ∀ t ≤ total, |X s ω - X t ω| ≤ width - margin) :
+    P E ≤
+      P (rationalHorizonTubeEvent X length width) ^ blocks := by
   let Xc (t : ℝ≥0) (ω : Ω) := X t ω - X 0 ω
   have hXc : HasIndepIncrements Xc P := by
     intro n grid hgrid
@@ -75,44 +80,59 @@ theorem HasIndepIncrements.measure_fullCorridor_le_pow_rangeBlocks
     simpa only [path, Xc, sub_sub_sub_cancel_right] using
       hXc.iIndepFun_finiteAdjacentPaths hmeas blocks grid hgrid ⊥ clock hleft hright
         (fun j _ => by simp [clock, RationalCoordinate.toNNReal_bot])
-  let V := Skorokhod.rationalCoordinateOscillationTube (upper - lower)
+  let V := Skorokhod.rationalCoordinateOscillationTube width
   have hV : MeasurableSet V := Skorokhod.measurableSet_rationalCoordinateOscillationTube _
-  have hsubset : fullSegmentCorridorEvent X 0 total lower upper ⊆
-      ⋂ j : Fin blocks, path j ⁻¹' V := by
-    intro ω hω
-    obtain ⟨margin, hm, hbounds⟩ :=
-      (mem_fullSegmentCorridorEvent_iff_forall_le X 0 total lower upper ω).1 hω
+  have hsubset : ∀ᵐ ω ∂P, ω ∈ E → ω ∈ ⋂ j : Fin blocks, path j ⁻¹' V := by
+    filter_upwards [hbound] with ω hω hE
+    obtain ⟨margin, hm, hbounds⟩ := hω hE
     simp only [Set.mem_iInter, Set.mem_preimage]
     intro j
-    change path j ω ∈ Skorokhod.rationalCoordinateOscillationTube (upper - lower)
+    change path j ω ∈ Skorokhod.rationalCoordinateOscillationTube width
     rw [Skorokhod.rationalCoordinateOscillationTube_eq_real]
     refine ⟨margin, hm, fun q r => ?_⟩
     have htime (q : RationalCoordinate.UnitInterval) : clock j q ≤ total :=
       (hright j j.isLt q).trans ((hgrid (Nat.succ_le_of_lt j.isLt)).trans hfits)
-    have hq := hbounds (clock j q) (htime q)
-    have hr := hbounds (clock j r) (htime r)
-    change |(X (clock j q) ω - X (grid j) ω) -
-      (X (clock j r) ω - X (grid j) ω)| ≤ upper - lower - margin
-    simp only [zero_add] at hq hr
-    exact abs_le.2 ⟨by linarith [hq.1, hr.2], by linarith [hq.2, hr.1]⟩
+    simpa only [path, sub_sub_sub_cancel_right] using
+      hbounds (clock j q) (htime q) (clock j r) (htime r)
   have hsame (j : Fin blocks) : P (path j ⁻¹' V) =
-      P (rationalHorizonTubeEvent X length (upper - lower)) := by
+      P (rationalHorizonTubeEvent X length width) := by
     have hlaw := h.rationalSegment_identDistrib hstationary (grid j) length
     have heq := hlaw.measure_mem_eq hV
     have hbase :
         ((fun ω q => X (length * RationalCoordinate.toNNReal q) ω - X 0 ω) ⁻¹' V) =
-          rationalHorizonTubeEvent X length (upper - lower) := by
+          rationalHorizonTubeEvent X length width := by
       ext ω
       exact Skorokhod.mem_rationalCoordinateOscillationTube_sub_const_iff
-        (upper - lower) (X 0 ω) (fun q => X (length * RationalCoordinate.toNNReal q) ω)
+        width (X 0 ω) (fun q => X (length * RationalCoordinate.toNNReal q) ω)
     rw [hbase] at heq
     exact heq.symm
   calc
-    _ ≤ P (⋂ j : Fin blocks, path j ⁻¹' V) := measure_mono hsubset
+    _ ≤ P (⋂ j : Fin blocks, path j ⁻¹' V) := measure_mono_ae hsubset
     _ = ∏ j : Fin blocks, P (path j ⁻¹' V) := by
       simpa using (hindep.measure_inter_preimage_eq_mul Finset.univ
         (sets := fun _ => V) (by intro j hj; exact hV))
     _ = _ := by simp only [hsame, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+
+/-- A complete corridor gives the full-horizon oscillation bound needed
+by the general event product inequality. -/
+theorem HasIndepIncrements.measure_fullCorridor_le_pow_rangeBlocks
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {X : ℝ≥0 → Ω → ℝ} (h : HasIndepIncrements X P)
+    (hstationary : HasStationaryIncrements X P)
+    (total length : ℝ≥0) (blocks : ℕ) (hfits : (blocks : ℝ≥0) * length ≤ total)
+    (lower upper : ℝ) :
+    P (fullSegmentCorridorEvent X 0 total lower upper) ≤
+      P (rationalHorizonTubeEvent X length (upper - lower)) ^ blocks := by
+  apply h.measure_set_le_pow_rangeBlocks hstationary total length blocks hfits
+    (fullSegmentCorridorEvent X 0 total lower upper) (upper - lower)
+  filter_upwards [] with ω hω
+  obtain ⟨margin, hm, hb⟩ :=
+    (mem_fullSegmentCorridorEvent_iff_forall_le X 0 total lower upper ω).1 hω
+  refine ⟨margin, hm, fun s hs t ht => ?_⟩
+  have hbs := hb s hs
+  have hbt := hb t ht
+  simp only [zero_add] at hbs hbt
+  exact abs_le.2 ⟨by linarith [hbs.1, hbt.2], by linarith [hbs.2, hbt.1]⟩
 
 /-- Discard only the terminal incomplete block: the number of complete
 blocks is `⌊T/ℓ⌋`, including the case `T<ℓ`. -/

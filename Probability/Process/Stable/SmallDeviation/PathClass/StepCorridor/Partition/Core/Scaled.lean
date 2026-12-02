@@ -18,8 +18,6 @@ cell estimate apply directly to the process small-deviation event.
 
 ## Public declarations
 
-- Scaling a path by $s>0$ sends a corridor of width $w$ to a cell-range
-  constraint of width $w/s$.
 - The probability of a positively scaled finite step corridor is bounded by
   the product of stable tube probabilities on its finite partition cells.
 - The relative-enlargement form yields the corresponding logarithmic
@@ -36,69 +34,6 @@ namespace ProbabilityTheory
 open Skorokhod.PathClass.StepCorridor
 open ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
 open Skorokhod.PathClass.StepCorridor
-
-/-- Scaling a path into a finite step corridor forces each selected cell's
-range diameter to be at most the corresponding corridor width divided by
-the scale. -/
-theorem scalePath_preimage_corridorSet_subset_commonPartitionCellRangeEvent
-    {scale : ℝ} (hscale : 0 < scale)
-    (upper lower : StepBoundary)
-    (i : Fin ((StepBoundary.commonKnots upper lower).card - 1))
-    {lo hi : ℝ}
-    (hlower : lower.rightTrace
-      (StepBoundary.commonPartitionGrid upper lower i.val) = (lo : EReal))
-    (hupper : upper.rightTrace
-      (StepBoundary.commonPartitionGrid upper lower i.val) = (hi : EReal))
-    (hwidth : lo < hi) :
-    (Skorokhod.scalePath scale) ⁻¹' corridorSet upper lower ⊆
-      commonPartitionCellRangeEvent
-        (X := fun t (f : CadlagPath unitInterval ℝ) => f t)
-        upper lower i ((hi - lo) / scale) := by
-  intro f hf
-  have hrange := corridorSet_subset_commonPartitionCellRangeEvent_of_finiteBounds
-    upper lower i hlower hupper hwidth hf
-  change ∀ s t : CellInteriorCoordinate,
-    |commonPartitionCellPath
-        (X := fun t (f : CadlagPath unitInterval ℝ) => f t)
-        upper lower i (Skorokhod.scalePath scale f) s -
-      commonPartitionCellPath
-        (X := fun t (f : CadlagPath unitInterval ℝ) => f t)
-        upper lower i (Skorokhod.scalePath scale f) t| ≤ hi - lo at hrange
-  change ∀ s t : CellInteriorCoordinate,
-    |commonPartitionCellPath
-        (X := fun t (f : CadlagPath unitInterval ℝ) => f t)
-        upper lower i f s -
-      commonPartitionCellPath
-        (X := fun t (f : CadlagPath unitInterval ℝ) => f t) upper lower i f t| ≤
-      (hi - lo) / scale
-  let τ (q : CellInteriorCoordinate) :=
-    StepBoundary.commonPartitionCellTime upper lower i.val
-      (RationalCoordinate.toUnitInterval q.val)
-  intro s t
-  have hscaledDiff :
-      commonPartitionCellPath
-          (X := fun t (f : CadlagPath unitInterval ℝ) => f t)
-          upper lower i (Skorokhod.scalePath scale f) s -
-        commonPartitionCellPath
-          (X := fun t (f : CadlagPath unitInterval ℝ) => f t)
-          upper lower i (Skorokhod.scalePath scale f) t =
-        scale * (f (τ s) - f (τ t)) := by
-    simp [commonPartitionCellPath, Skorokhod.scalePath_apply, τ]
-    ring
-  have hrawDiff :
-      commonPartitionCellPath
-          (X := fun t (f : CadlagPath unitInterval ℝ) => f t)
-          upper lower i f s -
-        commonPartitionCellPath
-          (X := fun t (f : CadlagPath unitInterval ℝ) => f t) upper lower i f t =
-        f (τ s) - f (τ t) := by
-    simp [commonPartitionCellPath, τ]
-  have hmul : scale * |f (τ s) - f (τ t)| ≤ hi - lo := by
-    have h := hrange s t
-    rw [hscaledDiff, abs_mul, abs_of_pos hscale] at h
-    exact h
-  rw [hrawDiff]
-  exact (le_div_iff₀ hscale).2 (by simpa [mul_comm] using hmul)
 
 /-- The probability of a positively scaled step corridor is bounded by the
 product of the stable tubes obtained from its finite cell widths. -/

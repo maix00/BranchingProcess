@@ -1,13 +1,12 @@
 # Mogul'skii Theorem 4: source-faithful formalization route
 
-Current checkpoint (2026-12-03): the actual source centered rate and the
-prescribed real-horizon endpoint rate, uniform over each fixed interior
-starting interval, are proved. The principal new entry is
-`HasIndepIncrements.endpoint_logRate_of_stable_attraction`. The actual-source finite-partition lower energy bound is also proved in
-`IsLevyProcess.eventually_corridorLog_ge_energyRate`. The corresponding upper
-energy bound and general M-class assembly remain open. Earlier checkpoint
-sections below are historical; the latest endpoint section records the closed
-proof and the precise remaining boundary. Complete Theorem 4 is not claimed.
+Current checkpoint (2026-12-03): the actual source centered rate, prescribed
+real-horizon endpoint rate uniform over fixed interior starting intervals,
+and exact finite-partition step-corridor energy rate are proved. The latest
+entry is `IsLevyProcess.tendsto_corridorLog_eq_energyRate`. General M-class
+finite-union and relative-approximation assembly remains open. Earlier
+checkpoint sections below are historical; the latest section records the
+closed finite-partition theorem. Complete Theorem 4 is not claimed.
 
 ## Source statement
 
@@ -2492,3 +2491,80 @@ The new required entry `Probability/Process/Levy/PartitionEnergy` exercises
 the public energy signature without repeating start/trace consequences and
 audits the generic product, source cell-law/rate and final energy declarations.
 Thesis sources, PDFs, dependency pins and main were not changed.
+
+
+## Actual-source finite-partition upper and matching energy rate (2026-12-03)
+
+The finite-step case now closes. `IsLevyProcess.tendsto_corridorLog_eq_energyRate`
+returns eventual positive `pₙ` and
+
+```text
+κ(xₙ)/n * log pₙ → C*2^α*(c.energy α).toReal,
+pₙ = unitIntervalPathLaw(X,n) {f : scalePath(1/xₙ,f) ∈ corridorSet(c)}.
+```
+
+Its source, reference, scalar attraction, sine-centering (when α=1), inverse
+norming and small-scale premises are unchanged from the lower theorem. It
+accepts only the native `ContinuousAdmissibleStepCorridor`; start and trace
+admissibility are derived. No event-positivity, extra moment, boundary-event
+nullity or target-convergence assumption is added.
+
+The upper proof follows the original independent range-block route:
+
+1. `HasIndepIncrements.measure_set_le_pow_rangeBlocks` generalizes the existing
+   complete-corridor calculation to any event with an a.e. uniform full-horizon
+   oscillation bound. The old corridor theorem derives from it. Source rational
+   range events obtain that bound through the existing canonical realization,
+   giving `IsLevyProcess.measure_range_le_pow_rangeBlocks` without a second
+   independent-block proof.
+2. `Lemmas/LogarithmicRate/Horizon` exposes the range inequality alongside the
+   translated-corridor inequality, with the *same* slow selector, block count,
+   range probability and convergent upper sequence. The scalar logarithm/power
+   calculation is shared. Previously proved centered/endpoint callers select
+   the original component; their hypotheses and conclusions are unchanged.
+3. `PathLaw/Partition/Increment` identifies canonical full rational cell
+   increments with source increments at real duration `n*Δᵢ`, using native
+   `IdentDistrib`. Both the existing Ioc-return identity and the new range
+   comparison derive from it. `PathLaw/Partition/Range` restricts to the
+   half-open cell, extends the closed bound to the deterministic terminal time
+   by the already-proved Lévy no-jump result, and adds any positive margin.
+   This is not an assumption that a random path avoids a corridor boundary.
+4. `Partition/Lemmas/UpperCell` applies the existing slow upper sequence at
+   spatial scale `((w+δ)/2)*xₙ`. Regular variation converts its normalizer back
+   to `κ(xₙ)/n`; the sequence tends to `C*Δᵢ/((w+δ)/2)^α`. Its positive-event
+   guard is internal, since real `log 0=0`. The already-proved corridor lower
+   bound supplies positivity to the full product and hence to every selected
+   factor.
+5. In `Partition/Energy`, generic cell independence factors only finite-width
+   half-open cells. Their upper sequences add over the finite partition. A
+   fixed relative margin is chosen before the eventual n-threshold and then
+   removed by ordinary finite-sum continuity. The existing finite-cell energy
+   identity gives `Σ C*Δᵢ/(wᵢ/2)^α = C*2^α*energy`. Cells with infinite width
+   are omitted and have zero energy. Combining both inequalities gives the
+   actual source limit, not just the stable reference limit.
+
+Ownership: deterministic scaled-corridor to cell-range inclusion was removed
+from the Stable owner and moved into the existing generic Path partition
+Range module. No alias remains. Source-only upper-sequence assembly shares the
+single source partition `Lemmas/` group; the generic law and complete-block
+probability theorems remain outside it. The new canonical increment law replaces
+the previous direct Ioc-return transport proof, rather than living alongside it.
+
+Remaining Theorem 4 obligations are now precisely the finite-union log-rate
+step and the original M-class inner/outer relative approximations and energy
+sandwich. Reuse the existing geometric approximations and prefix/terminal-left
+law transports. Do not identify pointwise strict membership with uniform
+clearance or assume a general path class measurable without justification.
+There is no remaining finite-step probability upper/lower gap. General M-class
+work is intentionally not started in this checkpoint.
+
+
+Verification: `.lake/mogulskii-partition-upper-required` records all six full
+required steps at exit 0: 67 tooling tests, 12,335 production build tasks,
+visualizer validation, 185 Lean regression entries with axiom checks, import
+boundaries and Mathlib style on 1,971 production modules. The sequential
+literature run `.lake/mogulskii-partition-upper-literature` also exited 0 for
+all 17 entries. `BranchingProcessTest/Probability/Process/Levy/PartitionEnergy`
+now checks the exact energy-limit public signature and audits the new generic
+block product, canonical increment law, range transport and upper/limit entries.
+No thesis source, PDF, dependency pin or main branch was changed.

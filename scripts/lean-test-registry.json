@@ -2449,7 +2449,13 @@
         "ProbabilityTheory.HasIndepIncrements.measure_scalePath_preimage_corridorSet_ge_coreReturnProduct",
         "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_cellIocReturn",
         "ProbabilityTheory.IsLevyProcess.cellIocReturn_logRate_of_stable_attraction",
-        "ProbabilityTheory.IsLevyProcess.eventually_corridorLog_ge_energyRate"
+        "ProbabilityTheory.IsLevyProcess.eventually_corridorLog_ge_energyRate",
+        "ProbabilityTheory.HasIndepIncrements.measure_set_le_pow_rangeBlocks",
+        "ProbabilityTheory.IsLevyProcess.measure_range_le_pow_rangeBlocks",
+        "ProbabilityTheory.IsLevyProcess.identDistrib_cellIncrements",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_cellRange_le",
+        "ProbabilityTheory.IsLevyProcess.eventually_corridorLog_le_energyRate",
+        "ProbabilityTheory.IsLevyProcess.tendsto_corridorLog_eq_energyRate"
       ]
     }
   }

@@ -9,11 +9,16 @@ module
 public import Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Independence
 public import Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Basic
 public import Topology.Cadlag.Skorokhod.Oscillation.Dense
+public import Topology.Cadlag.Skorokhod.Path.Scaling
 
 /-!
 # Closed range bounds on common partition cells
 
 ## Public declarations
+
+- `ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability.scalePath_preimage_corridorSet_subset_commonPartitionCellRangeEvent`:
+  scaling into a width-w corridor forces the original half-open cell range
+  diameter to be at most w/scale, for positive scale.
 
 - `ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability.commonPartitionCellPath`:
   records the path relative to the left knot on the interior of one common cell.
@@ -253,6 +258,71 @@ theorem measure_corridorSet_le_commonPartitionCellRangeProduct
         upper lower i (hi i - lo i)) :=
       measure_biInter_commonPartitionCellRangeEvent_eq_prod
         hindep s (fun i => hi i - lo i)
+
+
+/-- Scaling a path into a finite step corridor forces each selected cell's
+range diameter to be at most the corresponding corridor width divided by
+the scale. -/
+theorem scalePath_preimage_corridorSet_subset_commonPartitionCellRangeEvent
+    {scale : ℝ} (hscale : 0 < scale)
+    (upper lower : StepBoundary)
+    (i : Fin ((StepBoundary.commonKnots upper lower).card - 1))
+    {lo hi : ℝ}
+    (hlower : lower.rightTrace
+      (StepBoundary.commonPartitionGrid upper lower i.val) = (lo : EReal))
+    (hupper : upper.rightTrace
+      (StepBoundary.commonPartitionGrid upper lower i.val) = (hi : EReal))
+    (hwidth : lo < hi) :
+    (Skorokhod.scalePath scale) ⁻¹' corridorSet upper lower ⊆
+      commonPartitionCellRangeEvent
+        (X := fun t (f : CadlagPath unitInterval ℝ) => f t)
+        upper lower i ((hi - lo) / scale) := by
+  intro f hf
+  have hrange := corridorSet_subset_commonPartitionCellRangeEvent_of_finiteBounds
+    upper lower i hlower hupper hwidth hf
+  change ∀ s t : CellInteriorCoordinate,
+    |commonPartitionCellPath
+        (X := fun t (f : CadlagPath unitInterval ℝ) => f t)
+        upper lower i (Skorokhod.scalePath scale f) s -
+      commonPartitionCellPath
+        (X := fun t (f : CadlagPath unitInterval ℝ) => f t)
+        upper lower i (Skorokhod.scalePath scale f) t| ≤ hi - lo at hrange
+  change ∀ s t : CellInteriorCoordinate,
+    |commonPartitionCellPath
+        (X := fun t (f : CadlagPath unitInterval ℝ) => f t)
+        upper lower i f s -
+      commonPartitionCellPath
+        (X := fun t (f : CadlagPath unitInterval ℝ) => f t) upper lower i f t| ≤
+      (hi - lo) / scale
+  let τ (q : CellInteriorCoordinate) :=
+    StepBoundary.commonPartitionCellTime upper lower i.val
+      (RationalCoordinate.toUnitInterval q.val)
+  intro s t
+  have hscaledDiff :
+      commonPartitionCellPath
+          (X := fun t (f : CadlagPath unitInterval ℝ) => f t)
+          upper lower i (Skorokhod.scalePath scale f) s -
+        commonPartitionCellPath
+          (X := fun t (f : CadlagPath unitInterval ℝ) => f t)
+          upper lower i (Skorokhod.scalePath scale f) t =
+        scale * (f (τ s) - f (τ t)) := by
+    simp [commonPartitionCellPath, Skorokhod.scalePath_apply, τ]
+    ring
+  have hrawDiff :
+      commonPartitionCellPath
+          (X := fun t (f : CadlagPath unitInterval ℝ) => f t)
+          upper lower i f s -
+        commonPartitionCellPath
+          (X := fun t (f : CadlagPath unitInterval ℝ) => f t) upper lower i f t =
+        f (τ s) - f (τ t) := by
+    simp [commonPartitionCellPath, τ]
+  have hmul : scale * |f (τ s) - f (τ t)| ≤ hi - lo := by
+    have h := hrange s t
+    rw [hscaledDiff, abs_mul, abs_of_pos hscale] at h
+    exact h
+  rw [hrawDiff]
+  exact (le_div_iff₀ hscale).2 (by simpa [mul_comm] using hmul)
+
 
 end ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
 

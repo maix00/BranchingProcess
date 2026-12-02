@@ -130,7 +130,7 @@ theorem endpoint_logRate_of_stable_attraction
   have hlog := Real.log_le_log (ENNReal.toReal_pos hp.ne' (measure_ne_top _ _))
     (ENNReal.toReal_mono (measure_ne_top _ _) hpLE)
   have hupper := (mul_le_mul_of_nonneg_left hlog (div_nonneg hk.le (Nat.cast_nonneg _))).trans
-    (hbn.2.2 ((-1 - z) * scale n) ((1 - z) * scale n) (by ring) (hp.trans_le hpLE))
+    (hbn.2.2.1 ((-1 - z) * scale n) ((1 - z) * scale n) (by ring) (hp.trans_le hpLE))
   change rate n z ≤ U n at hupper
   change dist (ell * C) (rate n z) < ε
   rw [Real.dist_eq, abs_lt]

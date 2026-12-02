@@ -1846,3 +1846,19 @@ assembly is private inside Energy; the center/radius finite-core assembly is
 internal cross-file support in the source partition’s single `Lemmas/` group. No source-specific support is exported as
 a general geometric API, and no duplicate stable/source gluing proof remains.
 The upper energy bound and general path-class theorem remain open.
+
+
+### Source finite-partition upper and exact energy (2026-12-03)
+
+`Levy/DomainOfAttraction/Partition/Energy` now owns the matching upper bound
+and exact finite-step energy limit. `Partition/Lemmas/UpperCell` is internal
+source-sequence support. Native cell increment `IdentDistrib` belongs to
+`Levy/PathLaw/Partition/Increment`; Ioc-return and range transports derive
+from it, with no parallel canonical law. `Levy/PathLaw/Range` applies the
+canonical full-path range identity to the generic complete-block bound.
+`IndepIncrements/Corridor/Blocks` owns that single bound for arbitrary events
+with a.e. uniform oscillation control; the existing corridor theorem derives
+from it. The source Horizon helper reuses its original slow upper sequence
+for both corridor and range events. Deterministic scaled-corridor inclusion
+now belongs to generic Path partition Range, with no Stable-path alias.
+General M-class finite-union/approximation assembly remains open.

@@ -7,12 +7,18 @@ Authors: WANG Yiyang
 module
 
 public import Probability.Process.Levy.PathLaw.Corridor
+public import Probability.Process.IndepIncrements.Corridor.Blocks
+public import Probability.Process.Corridor.Range
 public import Probability.Process.Path.Skorokhod.RationalTime
 
 /-!
 # Range and endpoint events under Lévy path laws
 
 ## Public declarations
+
+- `ProbabilityTheory.IsLevyProcess.measure_range_le_pow_rangeBlocks`: at positive
+  total time, the full range probability is bounded by its complete independent
+  block range product, with no moment or boundary atom premise.
 
 - `ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_oscillationInOpenTube`:
   the path-law mass of the width-`w` range event equals the original process's
@@ -123,6 +129,42 @@ theorem unitIntervalPathLaw_measure_scaled_rangeInOpenIntervalEndsIn
     ext f
     exact mem_rangeInOpenIntervalEndsIn_scalePath_iff hf f
   rw [heq, h.unitIntervalPathLaw_measure_rangeInOpenIntervalEndsIn]
+
+
+/-- Rational-coordinate range control extends to all times on a càdlàg path,
+so the general independent-block upper bound applies to the range itself. -/
+theorem measure_range_le_pow_rangeBlocks
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {X : ℝ≥0 → Ω → ℝ} (h : IsLevyProcess X P)
+    (total length : ℝ≥0) (htotal : 0 < total) (blocks : ℕ)
+    (hfits : (blocks : ℝ≥0) * length ≤ total) (width : ℝ) :
+    P (rationalHorizonTubeEvent X total width) ≤
+      P (rationalHorizonTubeEvent X length width) ^ blocks := by
+  apply h.indepIncrements.measure_set_le_pow_rangeBlocks h.stationaryIncrements
+    total length blocks hfits (rationalHorizonTubeEvent X total width) width
+  filter_upwards [h.ae_unitIntervalPath_eq total] with ω hpath hω
+  let f := Process.Path.Cadlag.pathMap
+    (fun t ω => X (total * unitInterval.toNNReal t) ω) ω
+  have hrat : f ∈ Skorokhod.rationalOscillationInOpenTube width := by
+    change ∃ margin : ℚ, 0 < (margin : ℝ) ∧ ∀ s t : RationalCoordinate.UnitInterval,
+      |f (RationalCoordinate.toUnitInterval s) - f (RationalCoordinate.toUnitInterval t)| ≤
+        width - margin
+    change ∃ margin : ℚ, 0 < (margin : ℝ) ∧ ∀ s t : RationalCoordinate.UnitInterval,
+      |X (total * RationalCoordinate.toNNReal s) ω -
+        X (total * RationalCoordinate.toNNReal t) ω| ≤ width - margin at hω
+    obtain ⟨margin, hm, hb⟩ := hω
+    refine ⟨margin, hm, fun s t => ?_⟩
+    dsimp only [f]
+    rw [hpath, hpath]
+    change |X (total * RationalCoordinate.toNNReal s) ω -
+      X (total * RationalCoordinate.toNNReal t) ω| ≤ width - margin
+    exact hb s t
+  rw [Skorokhod.rationalOscillationInOpenTube_eq] at hrat
+  obtain ⟨margin, hm, hb⟩ := hrat
+  refine ⟨margin, hm, fun s hs t ht => ?_⟩
+  obtain ⟨u, hu⟩ := unitInterval.exists_mul_eq total s htotal hs
+  obtain ⟨v, hv⟩ := unitInterval.exists_mul_eq total t htotal ht
+  simpa only [f, hpath, hu, hv, Real.dist_eq] using hb u v
 
 end ProbabilityTheory.IsLevyProcess
 
