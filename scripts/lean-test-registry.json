@@ -2195,6 +2195,17 @@
         "ExponentialSeriesExamples.zero_drift_series_not_summable",
         "ExponentialSeriesExamples.conserved_density_ui_zero_log"
       ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/Maximal.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.measure_finiteMaximum_mul_le_of_indep_past",
+        "ProbabilityTheory.HasIndepIncrements.measure_finiteMaximum_mul_le",
+        "ProbabilityTheory.HasIndepIncrements.measure_countableMaximum_mul_le",
+        "ProbabilityTheory.HasIndepIncrements.measure_cadlagMaximum_mul_le",
+        "ProbabilityTheory.HasIndepIncrements.measure_intervalMaximum_mul_le",
+        "ProbabilityTheory.Process.Path.Cadlag.ae_tendsto_smul_eval_of_bounded_random_times"
+      ]
     }
   }
 }

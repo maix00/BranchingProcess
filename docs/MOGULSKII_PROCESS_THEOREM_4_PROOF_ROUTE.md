@@ -377,3 +377,116 @@ Separate `python3 scripts/check.py --scope literature --output-dir
 in 60.18s total wall time. The toolchain remains `leanprover/lean4:v4.36.0-rc2`
 and Mathlib remains `26573066084e6e2aa8526ea358bc43b66d96f970`.
 No dependency pin, axiom allowance, thesis source, PDF or `main` was changed.
+
+## Moment-free maximal bounds and observation times (2026-12-02)
+
+The pinned Mathlib independence APIs and this repository's finite-observation
+path independence were reviewed before adding a maximum inequality. The
+existing stable random-walk tightness proof uses truncated second moments and
+centering. It cannot be applied unchanged to all times of a Lévy process.
+Dudley, *Uniform Central Limit Theorems* (1999), §1.3, 1.3.15, printed p. 17,
+DOI:10.1017/CBO9780511665622, provides the first-crossing argument needed here:
+[publisher sample](https://assets.cambridge.org/97805214/61023/sample/9780521461023wsn01.pdf).
+The source uses one positive threshold and a divided bound; the implementation
+proves a strict-threshold, two-parameter weighted form with no division.
+
+For any finite ordered family `Yᵢ` in a normed additive commutative group and
+terminal variable `Z`, the independent past/remainder condition
+
+```text
+(Yⱼ)_{j≤i} independent of Z−Yᵢ,
+q ≤ P(‖Z−Yᵢ‖≤b),
+```
+
+implies `q P(∃i, a+b<‖Yᵢ‖) ≤ P(a<‖Z‖)`. Both coordinate families are only
+assumed almost everywhere measurable, and the norm/subtraction are Borel
+measurable. The measure need not carry an `IsProbabilityMeasure` instance;
+no finiteness, moment, symmetry, identical-law or initial-value hypothesis is
+added. The proof uses first-crossing cells, their disjointness, native
+`IndepFun.measure_inter_preimage_eq_mul`, and `measure_iUnion₀`.
+
+`HasIndepIncrements.measure_finiteMaximum_mul_le` obtains the required
+past/remainder independence from the already implemented
+`indepFun_adjacentPaths_finiteDimensional`. Its countable version uses native
+`Directed.measure_iUnion` over finite subsets. The càdlàg version chooses a
+countable dense set **including the terminal time**, and invokes the existing
+`IsCadlag.range_subset_of_dense` on closed balls. An explicit affine clock
+then gives the physical-time statement, including zero interval length:
+
+```text
+q P(∃t∈[s,s+T], a+b<|X(t)−X(s)|)
+    ≤ P(a<|X(s+T)−X(s)|),
+provided q ≤ P(|X(s+T)−X(t)|≤b) for every t∈[s,s+T].
+```
+
+No strong Markov theorem or random-time increment identity is used. In
+particular, a jump at the terminal endpoint must not be lost when replacing
+all times by dense observations. The regression contains a càdlàg path equal
+to zero before the terminal time and equal to two at that time.
+
+The reusable finite-family theorem is owned by `Sequence.Maximal.Ottaviani`;
+the process results belong to `Process.IndepIncrements.Maximal`. They are
+complete model-independent inequalities and therefore are not placed under
+`Lemmas/`. First-crossing sets are local proof objects, not public definitions.
+There is one finite-family proof, one process specialization, and successive
+countable/continuous extensions, rather than parallel first-crossing proofs.
+The pinned native interfaces checked were Mathlib's independent increments,
+independent preimage factorization, null-measurable disjoint unions and directed
+measure continuity, at revision `26573066084e6e2aa8526ea358bc43b66d96f970`.
+
+The existing deterministic bounded-time scaling theorem now derives from a
+pathwise stronger version: times `tᵢ(ω)` may be arbitrary functions, with an
+almost-sure, path-dependent finite bound valid eventually. For every almost
+surely càdlàg path and deterministic factors `aᵢ→0`,
+`aᵢ • X(tᵢ(ω),ω)→0` almost surely. Neither observation measurability, a stopping
+time, finite measure nor moments are needed for this pathwise statement.
+This does **not** identify the law of an increment after a random time:
+stationarity transfers laws at deterministic starts, not at an arbitrary
+random start selected using future values.
+
+### Exact remaining tightness obligation
+
+These results do not eliminate the tightness premise from
+`tendsto_normalizedPathLaw_of_stable_attraction_of_tight`. For
+`Xₙ(t)=X(nt)/Bₙ`, fixed-time marginal convergence is already established.
+The next step is to derive bounds uniform in short durations, and then the
+probabilities of the oscillation partitions required by
+`isTightMeasureSet_range_of_eventually_compactRange_and_oscillationPartitions`.
+The remainder lower bound `q` in Ottaviani's inequality has not been deduced
+uniformly from scalar attraction. It is an explicit input to the general
+inequality, not a new assumption added to the attraction theorem. No
+conditional version of the target has been renamed unconditional.
+
+Bounded physical durations and durations of order `nδ` are different: the
+pathwise bounded-time result alone does not handle the latter uniformly in
+`n`. Nor does vanishing uniform distance to an integer skeleton follow in a
+jump-stable limit: moving a nonvanishing jump to the grid endpoint can leave
+nonvanishing uniform error. Any skeleton comparison must use legitimate J₁
+time changes. Stable corridor boundary nullity and the subsequent scale
+assembly remain separate open obligations.
+
+### Maximal-bound verification
+
+`python3 scripts/check.py --public-api --output-dir
+.lake/mogulskii-ottaviani-verified` passed 12,193 production tasks, 173 required
+Lean regressions, 67 tooling tests, visualizer checks, reviewed axiom reports,
+import boundaries and Mathlib style. The six new public results have exact
+central-registry entries; all use only `propext`, `Classical.choice` and
+`Quot.sound`. Regressions cover the terminal jump, the empty observation family,
+a zero-length physical interval, and non-stopping random observation times with
+a path-dependent bound under an arbitrary measure. The existing deterministic
+scaling and real-time attraction regressions also passed unchanged.
+
+Total wall time: 242.54s; summed child CPU:
+425.09s (production build
+6.07s; required regressions
+199.34s). Earlier interrupted/failed preliminary
+runs are retained under `.lake/mogulskii-ottaviani-{full,final}`; the completed
+`verified` run is the evidence cited here.
+
+Separate `python3 scripts/check.py --scope literature --output-dir
+.lake/mogulskii-ottaviani-literature` passed all ten preserved proofs in
+47.23s total wall time. Toolchain:
+`leanprover/lean4:v4.36.0-rc2`; Mathlib:
+`26573066084e6e2aa8526ea358bc43b66d96f970`. No dependency pin, axiom
+allowance, thesis source, PDF or `main` was changed.
