@@ -1,53 +1,195 @@
 name: Publish BranchingProcess site
 
 on:
-  push:
+  # Reuse validation only after the required main build has completed. The
+  # workflow_run SHA is the default-branch SHA, so jobs check out head_sha below.
+  workflow_run:
+    workflows: ["Lean build"]
+    types: [completed]
     branches: [main]
-    paths:
-      - "docs/visualizer/**"
-      - "scripts/check-visualizer-manifest.mjs"
-      - "scripts/build-pages-site.mjs"
-      - ".github/workflows/pages.yml"
-      - "Combinatorics/**"
-      - "Probability/**"
-      - "Topology/**"
-      - "MeasureTheory/**"
-      - "Analysis/**"
-      - "Algebra/**"
-      - "LinearAlgebra/**"
-      - "Order/**"
-      - "lakefile.toml"
-      - "lake-manifest.json"
-      - "lean-toolchain"
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  build:
+  prepare:
+    # workflow_run is privileged; only a push to this repository's main reaches checkout.
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.decision.outputs.publish }}
+      reuse: ${{ steps.decision.outputs.reuse }}
+      source-sha: ${{ steps.decision.outputs.source_sha }}
     steps:
-      - name: Check out source
+      - name: Check out the triggering source
         uses: actions/checkout@v4
         with:
-          submodules: recursive
-      - name: Install Lean and validate selected declarations
-        uses: leanprover/lean-action@v1
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 2
+
+      - name: Classify changed paths
+        id: classify
+        continue-on-error: true
+        run: node scripts/ci-pages-policy.mjs classify
+
+      - name: Verify completed main validation run
+        id: evidence
+        if: steps.classify.outcome == 'success' && steps.classify.outputs.publish == 'true' && github.event_name == 'workflow_run'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ steps.classify.outputs.source_sha }}
+        run: node scripts/ci-pages-policy.mjs verify-run-evidence
+
+      - name: Download the same-run full-check report
+        id: download-report
+        if: steps.evidence.outputs.candidate == 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
         with:
-          use-mathlib-cache: true
-      - name: Check visualizer manifest
-        run: node scripts/check-visualizer-manifest.mjs
+          name: ${{ steps.evidence.outputs.artifact_name }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+          path: ${{ runner.temp }}/lean-check-report
+          # A digest mismatch must fail reuse and trigger the full-validation fallback.
+          digest-mismatch: error
+
+      - name: Match the check report to the checked-out source and pins
+        id: verify-report
+        if: steps.evidence.outputs.candidate == 'true'
+        continue-on-error: true
+        env:
+          EXPECTED_COMMIT_SHA: ${{ steps.classify.outputs.source_sha }}
+        run: node scripts/ci-pages-policy.mjs verify-check-report "$RUNNER_TEMP/lean-check-report/report.json"
+
+      - name: Finalize conservative publication decision
+        id: decision
+        if: always()
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          CLASSIFY_OUTCOME: ${{ steps.classify.outcome }}
+          CLASSIFY_PUBLISH: ${{ steps.classify.outputs.publish }}
+          CLASSIFY_PATHS_KNOWN: ${{ steps.classify.outputs.paths_known }}
+          SOURCE_SHA: ${{ steps.classify.outputs.source_sha }}
+          EVIDENCE_CANDIDATE: ${{ steps.evidence.outputs.candidate }}
+          DOWNLOAD_OUTCOME: ${{ steps.download-report.outcome }}
+          VERIFY_OUTCOME: ${{ steps.verify-report.outcome }}
+          VERIFIED_REUSE: ${{ steps.verify-report.outputs.reusable }}
+        run: |
+          if [[ "$EVENT_NAME" == "workflow_dispatch" && "$REF" == "refs/heads/main" ]]; then
+            publish=true
+            reuse=false
+            reason="manual Pages dispatch requires full Lean validation"
+          elif [[ "$CLASSIFY_OUTCOME" != "success" ]]; then
+            publish=true
+            reuse=false
+            reason="path classifier failed; require full Lean validation"
+          elif [[ "$CLASSIFY_PUBLISH" != "true" ]]; then
+            publish=false
+            reuse=false
+            reason="no site or Lean input changed"
+          elif [[ "$CLASSIFY_PATHS_KNOWN" == "true" && "$EVIDENCE_CANDIDATE" == "true" && "$DOWNLOAD_OUTCOME" == "success" && "$VERIFY_OUTCOME" == "success" && "$VERIFIED_REUSE" == "true" ]]; then
+            publish=true
+            reuse=true
+            reason="same-commit full Lean report and artifact verified"
+          else
+            publish=true
+            reuse=false
+            reason="full-check report absent or mismatched; require full Lean validation"
+          fi
+          {
+            echo "publish=$publish"
+            echo "reuse=$reuse"
+            echo "source_sha=${SOURCE_SHA:-$GITHUB_SHA}"
+          } >> "$GITHUB_OUTPUT"
+          echo "$reason"
+
+  validate:
+    needs: prepare
+    if: needs.prepare.result == 'success' && needs.prepare.outputs.publish == 'true' && needs.prepare.outputs.reuse != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the exact source commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.source-sha }}
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Identify the pinned Mathlib revision
+        id: mathlib-revision
+        run: echo "sha=$(git -C Vendor/Mathlib rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the pinned Mathlib build cache
+        id: mathlib-cache
+        uses: actions/cache/restore@v5
+        with:
+          path: Vendor/Mathlib/.lake/build
+          key: mathlib-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'Vendor/Mathlib/lean-toolchain') }}-${{ steps.mathlib-revision.outputs.sha }}
+          restore-keys: |
+            mathlib-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'Vendor/Mathlib/lean-toolchain') }}-
+
+      - name: Prepare pinned Lean workspace
+        id: workspace
+        uses: ./.github/actions/prepare-lean
+        with:
+          category: required
+          source-sha: ${{ needs.prepare.outputs.source-sha }}
+
+      - name: Run the complete required Lean checks
+        id: checks
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 -B scripts/check.py --scope full --jobs 4 --output-dir "$RUNNER_TEMP/pages-check-reports"
+
+      - name: Save the fully validated workspace
+        if: success() && steps.checks.outcome == 'success' && steps.workspace.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: ./.lake
+          key: ${{ steps.workspace.outputs.cache-key }}
+
+      - name: Save the pinned Mathlib build cache
+        if: success() && steps.checks.outcome == 'success' && steps.mathlib-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: Vendor/Mathlib/.lake/build
+          key: mathlib-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'Vendor/Mathlib/lean-toolchain') }}-${{ steps.mathlib-revision.outputs.sha }}
+
+  build:
+    needs: [prepare, validate]
+    if: >-
+      always() && needs.prepare.result == 'success' &&
+      needs.prepare.outputs.publish == 'true' &&
+      (needs.prepare.outputs.reuse == 'true' || needs.validate.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+    steps:
+      - name: Check out the validated source commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.source-sha }}
+
       - name: Generate searchable static pages and sitemap
         run: node scripts/build-pages-site.mjs
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
+
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
@@ -56,6 +198,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
