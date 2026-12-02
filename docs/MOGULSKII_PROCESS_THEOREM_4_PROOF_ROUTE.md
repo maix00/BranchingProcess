@@ -755,3 +755,110 @@ Total wall time: 215.21s; summed child CPU:
 `leanprover/lean4:v4.36.0-rc2`; Mathlib:
 `26573066084e6e2aa8526ea358bc43b66d96f970`. No dependency pin, axiom
 allowance, thesis source, PDF or `main` changed.
+
+
+## Continuous first-crossing product and partition assembly (2026-12-02)
+
+The direct route now has its continuous probabilistic core. For a finite
+ordered family `Y`, past-prefix/future-displacement independence at each
+**deterministic** index, together with initial-maximum bound `p` and future
+maximum bounds `q`, gives
+
+```text
+P(∃ i≤j≤k≤v, 2a<‖Yj−Yi‖ and 2a<‖Yv−Yk‖) ≤ p*q.
+```
+
+`Probability.Sequence.Maximal.TwoExcursions` owns this distribution-free
+result. The finite first-crossing cells, their prefix measurability and
+partition identity were factored from the existing Ottaviani proof into the
+single internal `Maximal/Lemmas/FirstCrossing` owner and are reused by both
+inequalities. These helper cells are not exported mathematical objects.
+The original IID non-strict (`≥`) two-excursion proof remains unchanged:
+this new strict-threshold result treats arbitrary independent-increment
+observations, not a new IID block-law implementation.
+
+`HasIndepIncrements.measure_finiteTwoExcursions_le_mul` derives the required
+independence from the existing adjacent-path API. Its countable extension
+uses Mathlib directed continuity over finite observation sets. No random
+observation time or strong Markov identity is introduced. The path extension
+uses `IsCadlag.exists_monotone_dense_approximation`: finite running suprema
+of coordinate approximations preserve the entire time order while converging
+from the right. In particular, `j=k` is allowed, and the dense set explicitly
+contains the terminal time. Strict excursions persist under these limits.
+A terminal jump cannot be recovered from observations strictly before it.
+The interval entry permits zero length; it works in any second-countable
+densely ordered time space and any normed additive commutative state group
+with measurable subtraction and open sets. Neither stationarity nor moments,
+vector-space structure or state-space separability is needed in these owners.
+
+The actual source adapter
+`IsLevyProcess.exists_shortTwoExcursions_constants_of_attraction` chooses
+`C,δ₀>0` before `δ`. For every **fixed** `0<δ≤δ₀`, eventually simultaneously
+for all deterministic `s,d≥0` with `d≤δn`,
+
+```text
+P(∃ s≤i≤j≤k≤v≤s+d,
+    εBₙ<|Xj−Xi| and εBₙ<|Xv−Xk|) ≤ (ofReal(Cδ))².
+```
+
+It invokes the preceding maximum bound at `ε/2`. For a first crossing at a
+finite observation `t`, the remaining interval `[t,s+d]` has length at most
+`d`, so the same bound applies uniformly to every deterministic future
+anchor. The eventual cutoff is independent of `s,d,t`, but may depend on the
+fixed `δ`. Assumptions remain `0<α<2` scalar stable attraction of the time-one
+law, and the original sine-centering condition when `α=1`. The Gaussian
+source case is not covered by this adapter.
+
+`IndepIncrements/TwoExcursions/Windows` connects these local bounds with the
+existing `DoubleExcursion.Converse`, without a new partition construction.
+A finite deterministic cover of all intervals shorter than `δ`, with `N`
+windows and future-maximum bound `b` within every window, gives interior
+failure probability at most `N*b²`. An explicit endpoint-failure bound `e`
+then gives partition-failure probability at most `N*b²+e`, mesh at least
+`δ/16`, and cell oscillation at most `10a`, where each maximum uses threshold
+`a`. For `b=Cδ` and `N≤K/δ`, the interior term is `≤KC²δ`; it is not a
+union bound using an unquantified `η(δ)`.
+
+This cover theorem is a **conditional distribution-free assembly**. It has
+not yet been instantiated with an actual uniform cover of the normalized
+Lévy path law, its two endpoint windows, the simultaneous multiscale event,
+and the compact-range criterion. Therefore the functional-limit path-law
+entry retains its explicit tightness hypothesis. There is no mathematical
+boundary obstruction to the direct two-excursion route in this round; the
+remaining integration is separate from the proved continuous product bound.
+No discrete-to-continuous uniform-distance assertion or replacement J₁
+clock construction was used.
+
+Required regressions cover coincident middle observations with terminal
+approximation, a zero-duration interval in a general normed group, and an
+actual càdlàg path with a terminal jump and two ordered excursions. All nine
+new public declarations have explicit reviewed axiom entries. The full
+source theorem remains open for the precise obligations above, as well as
+Gaussian attraction, source right-continuity packaging, stable corridor
+boundaries, and the original (39)--(44) scaling assembly.
+
+### Continuous-product verification
+
+`python3 scripts/check.py --public-api --output-dir
+.lake/mogulskii-continuous-two-full-verified` passed all 12,213 production
+tasks, 174 required Lean regressions, 67 tooling tests, visualizers, reviewed
+axiom reports, import boundaries and Mathlib style. The nine new public
+reports contain only `propext`, `Classical.choice` and `Quot.sound`.
+The registry's original entry ordering was restored afterward; parsed
+configuration equality was checked before writing, so only the nine-declaration
+new test entry remains in its diff.
+
+Required-check total wall time: 213.15s;
+summed child CPU: 376.92s.
+Production build: 10.94s;
+required regressions: 170.09s.
+The independent `python3 scripts/check.py --scope literature --output-dir
+.lake/mogulskii-continuous-two-literature` passed all ten preserved proofs,
+with total wall time 42.08s and summed child CPU
+46.75s.
+Toolchain: `leanprover/lean4:v4.36.0-rc2`;
+Mathlib: `26573066084e6e2aa8526ea358bc43b66d96f970`. No dependency pin, axiom allowance,
+thesis source, PDF or `main` changed. An initial premature full-check run was
+stopped after the targeted zero-duration test exposed an unfinished numeric
+simplification; the corrected test and all source files were checked by the
+successful complete run above.

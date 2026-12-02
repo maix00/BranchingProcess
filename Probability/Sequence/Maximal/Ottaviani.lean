@@ -11,6 +11,7 @@ public import Mathlib.MeasureTheory.Measure.AEMeasurable
 public import Mathlib.MeasureTheory.Measure.NullMeasurable
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 public import Mathlib.Analysis.Normed.Group.Basic
+import all Probability.Sequence.Maximal.Lemmas.FirstCrossing
 
 /-!
 # A moment-free Ottaviani maximal inequality
@@ -55,32 +56,13 @@ theorem measure_finiteMaximum_mul_le_of_indep_past
     (hgood : ∀ i, q ≤ P {ω | ‖Z ω - Y i ω‖ ≤ b}) :
     q * P {ω | ∃ i, a + b < ‖Y i ω‖} ≤ P {ω | a < ‖Z ω‖} := by
   classical
-  let A (i : I) : Set Ω := {ω | a + b < ‖Y i ω‖ ∧ ∀ j < i, ‖Y j ω‖ ≤ a + b}
+  let A := Maximal.firstCrossingCell Y (a + b)
   let B (i : I) : Set Ω := {ω | ‖Z ω - Y i ω‖ ≤ b}
-  let C (i : I) : Set (Iic i → E) :=
-    {v | a + b < ‖v ⟨i, le_rfl⟩‖ ∧ ∀ j : Iic i, j.val < i → ‖v j‖ ≤ a + b}
-  have hC (i : I) : MeasurableSet (C i) := by
-    change MeasurableSet ({v : Iic i → E | a + b < ‖v ⟨i, le_rfl⟩‖} ∩
-      {v | ∀ j : Iic i, j.val < i → ‖v j‖ ≤ a + b})
-    apply (measurableSet_lt measurable_const
-      ((measurable_pi_apply (⟨i, le_rfl⟩ : Iic i)).norm)).inter
-    rw [ofPred_forall]
-    apply MeasurableSet.iInter
-    intro j
-    by_cases hj : j.val < i
-    · simp only [hj, true_implies]
-      exact measurableSet_le (measurable_pi_apply j |>.norm) measurable_const
-    · simp only [hj, false_implies]
-      exact MeasurableSet.univ
-  have hpre (i : I) : (fun ω (j : Iic i) => Y j ω) ⁻¹' C i = A i := by
-    ext ω
-    change (_ ∧ _) ↔ (_ ∧ _)
-    apply and_congr Iff.rfl
-    constructor
-    · intro h j hj
-      exact h ⟨j, hj.le⟩ hj
-    · intro h j hj
-      exact h j hj
+  let C (i : I) := Maximal.prefixCrossingSet E (a + b) i
+  have hC (i : I) : MeasurableSet (C i) :=
+    Maximal.measurableSet_prefixCrossingSet (a + b) i
+  have hpre (i : I) : (fun ω (j : Iic i) => Y j ω) ⁻¹' C i = A i :=
+    Maximal.preimage_prefixCrossingSet Y (a + b) i
   have hAm (i : I) : NullMeasurableSet (A i) P := by
     rw [← hpre i]
     exact (AEMeasurable.of_eval (fun j : Iic i => hY j)).nullMeasurableSet_preimage (hC i)
@@ -92,28 +74,10 @@ theorem measure_finiteMaximum_mul_le_of_indep_past
         MeasurableSet {x : E | ‖x‖ ≤ b})
     rw [hpre i] at h
     exact h
-  have hdisjoint : Pairwise (fun i j => Disjoint (A i) (A j)) := by
-    intro i j hij
-    apply disjoint_left.2
-    intro ω hi hj
-    obtain hlt | hlt := lt_or_gt_of_ne hij
-    · exact (not_lt_of_ge (hj.2 i hlt)) hi.1
-    · exact (not_lt_of_ge (hi.2 j hlt)) hj.1
-  have hunion : (⋃ i, A i) = {ω | ∃ i, a + b < ‖Y i ω‖} := by
-    ext ω
-    constructor
-    · intro hω
-      obtain ⟨i, hi⟩ := mem_iUnion.1 hω
-      exact ⟨i, hi.1⟩
-    · rintro ⟨i, hi⟩
-      let s := Finset.univ.filter (fun j => a + b < ‖Y j ω‖)
-      have hs : s.Nonempty := ⟨i, by simp [s, hi]⟩
-      refine mem_iUnion.2 ⟨s.min' hs, ?_, ?_⟩
-      · exact (Finset.mem_filter.1 (Finset.min'_mem s hs)).2
-      · intro j hj
-        by_contra h
-        have hmem : j ∈ s := by simp [s, not_le.1 h]
-        exact (not_le_of_gt hj) (Finset.min'_le s j hmem)
+  have hdisjoint : Pairwise (fun i j => Disjoint (A i) (A j)) :=
+    Maximal.pairwiseDisjoint_firstCrossingCell Y (a + b)
+  have hunion : (⋃ i, A i) = {ω | ∃ i, a + b < ‖Y i ω‖} :=
+    Maximal.iUnion_firstCrossingCell Y (a + b)
   have hsum : P (⋃ i, A i) = ∑ i, P (A i) := by
     rw [measure_iUnion₀ hdisjoint.aedisjoint hAm, tsum_fintype]
   have hsumB : (∑ i, P (A i ∩ B i)) = P (⋃ i, A i ∩ B i) := by

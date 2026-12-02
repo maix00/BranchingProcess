@@ -2214,6 +2214,20 @@
         "ProbabilityTheory.HasIndepIncrements.measure_intervalMaximum_mul_le",
         "ProbabilityTheory.Process.Path.Cadlag.ae_tendsto_smul_eval_of_bounded_random_times"
       ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/TwoExcursions.lean": {
+      "category": "required",
+      "declarations": [
+        "IsCadlag.exists_monotone_dense_approximation",
+        "ProbabilityTheory.measure_twoExcursions_le_mul_of_indep_paths",
+        "ProbabilityTheory.HasIndepIncrements.measure_finiteTwoExcursions_le_mul",
+        "ProbabilityTheory.HasIndepIncrements.measure_countableTwoExcursions_le_mul",
+        "ProbabilityTheory.HasIndepIncrements.measure_cadlagTwoExcursions_le_mul",
+        "ProbabilityTheory.HasIndepIncrements.measure_intervalTwoExcursions_le_mul",
+        "ProbabilityTheory.HasIndepIncrements.measure_not_hasDoubleExcursionBound_le_of_windowCover",
+        "ProbabilityTheory.HasIndepIncrements.measure_noOscillationPartition_le_of_windowCover",
+        "ProbabilityTheory.IsLevyProcess.exists_shortTwoExcursions_constants_of_attraction"
+      ]
     }
   }
 }
