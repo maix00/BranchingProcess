@@ -1,4 +1,4 @@
-name: Publish visualizer
+name: Publish BranchingProcess site
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
     paths:
       - "docs/visualizer/**"
       - "scripts/check-visualizer-manifest.mjs"
+      - "scripts/build-pages-site.mjs"
       - ".github/workflows/pages.yml"
       - "Combinatorics/**"
       - "Probability/**"
@@ -43,6 +44,8 @@ jobs:
           use-mathlib-cache: true
       - name: Check visualizer manifest
         run: node scripts/check-visualizer-manifest.mjs
+      - name: Generate searchable static pages and sitemap
+        run: node scripts/build-pages-site.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static site

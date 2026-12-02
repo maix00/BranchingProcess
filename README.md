@@ -5,6 +5,11 @@ selection, and random-walk small deviations. The tables below list principal
 objects and results. Every theorem retains its hypotheses in its Lean signature;
 proof-support declarations are documented in their owning modules.
 
+Project site: [overview](https://maix00.github.io/BranchingProcess/),
+[mathematical index](https://maix00.github.io/BranchingProcess/mathematics/),
+[selected Lean API](https://maix00.github.io/BranchingProcess/api/), and
+[interactive lab](https://maix00.github.io/BranchingProcess/lab/).
+
 ## Trees and stopping lines
 
 | Object | Main properties available | Lean entry |
