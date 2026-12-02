@@ -1471,3 +1471,161 @@ entries, including both new direct Mogul'skii proof recoveries. Wall time:
 source metadata and the named axiom checks are retained under the final
 ignored report directory. Every reported declaration uses only the reviewed
 `propext`, `Classical.choice` and `Quot.sound` allowlist.
+
+
+## Physical prefixes and complete-horizon block products, December 2, 2026
+
+### Source proof and verified finite-horizon assembly
+
+This stage follows the finite-block argument of Lemma 3, (31) and (33),
+Russian-original pp. 761--762, as used after (44) on p. 763 and then reused
+in Theorem 4, §5. The same `kₙ`, `aₙ`, and exact physical times
+`mₙ=kₙ⌊κ(xₙ)⌋` selected by the preceding production theorem are retained.
+No second scale selector or alternative stochastic model is introduced.
+
+For `pₙ=P(corridor (-xₙ,xₙ) through n)`, define the actual block probabilities
+
+```text
+rₙ = P(range diameter < 2xₙ through mₙ),
+eₙ,i(ε) = P(corridor (-xₙ,xₙ) through mₙ,
+             endpoint ∈ ((sᵢ−1)εxₙ,(sᵢ+1)εxₙ]),   sᵢ=3−i, i∈Fin 7.
+```
+
+The public source log-rate entry now additionally proves, for every fixed
+`ε>0`, eventually
+
+```text
+pₙ ≤ rₙ^(n / mₙ),
+(min_i eₙ,i(ε))^(n / mₙ+1)
+  ≤ P(corridor (−(1+4ε)xₙ,(1+4ε)xₙ) through n),
+(mₙ/n)(n / mₙ) → 1,
+(mₙ/n)(n / mₙ+1) → 1.
+```
+
+Here `/` inside the exponents is natural-number division. Upper products fit
+`Nℓ≤T` and legitimately discard the final partial block. Lower products
+cover `T≤Nℓ`, pay for a whole extra block, and restrict the resulting longer
+corridor back to `T`; discarding that terminal block would not prove the
+lower bound. The corridor enlargement factor `1+4ε` and the seven endpoint
+windows do not depend on `T`, `ℓ`, `N`, `n`, or the attraction normalization.
+These statements are actual unconditional probability bounds under the
+stated source assumptions; target rate statements have not been inserted as
+hypotheses to certify full Theorem 4.
+
+The finite-horizon probability theorems have a general owner:
+`Probability.Process.IndepIncrements.Corridor`. The upper theorem needs only
+stationary independent increments and a probability measure. It centres the
+process internally, so neither measurable initial position nor zero start
+is assumed. The lower theorem uses coordinate measurability and a.s. càdlàg
+paths in addition, with no stable law, moment or zero-start hypothesis. Its
+unit-horizon specialization no longer needs `c≤1`. The original stable
+escape-rate proof now consumes these results rather than maintaining a
+parallel stable finite-bin or stable-scaling proof.
+
+### Exact prefix and block-law identities
+
+`mem_fullSegmentCorridorEvent_iff_forall_le` identifies the normalized
+segment with every physical time `0≤s≤ℓ`, including `ℓ=0`.
+`mem_fullSegmentCorridorEvent_prefix_iff` identifies duration `Tf` with the
+restriction of the normalized horizon-`T` path to `t≤f`. These are exact
+event identities for arbitrary paths, not consequences of asymptotically
+equal time horizons. They concern closed time intervals; the original
+terminal-left convention must still be matched at its source interfaces,
+using the existing deterministic-time no-jump theorem where needed.
+
+`HasIndepIncrements.rationalSegment_identDistrib` exposes the existing
+same-duration time-change proof of the translated increment path law.
+The product upper bound uses the existing `iIndepFun_finiteAdjacentPaths`
+and Mathlib's finite independent-event product formula. Fixed-cut full-path
+factorization similarly reuses rational observations and the existing
+càdlàg corridor representation. No independence at an arbitrary random
+cut, strong Markov input, or new sampling model is asserted.
+
+### Remaining log-rate identification
+
+The centred block rate (44) is not a rate for `rₙ` or `eₙ,i(ε)`. Neither
+`rₙ` nor the finite minimum can simply be replaced by the centred probability:
+the range event is spatially translation invariant, and a terminal window
+removes paths. A complete full-horizon log limit still requires the source
+counterparts of the range/shift/return comparisons in Lemma 3 (32), (34),
+with the finite family and width slack handled before the slow selection.
+The existing stable escape/endpoint results supply the reference estimates;
+the actual-source uniform passage and the remaining path-class assembly
+are not yet certified by this stage.
+
+The next direct source step is therefore (32)/(34), rather than another
+weaker centred-only full-time bound. A fixed characteristic-time entrance or
+terminal bridge has a positive stable reference probability; a finite cover
+of possible prefix endpoints should transfer one common positive bridge
+bound to the source process. Its logarithm is negligible on the full-time
+rate scale. This is a continuation to be proved, not an added input theorem:
+the finite cover, uniform threshold and actual bridge law still need Lean
+proofs. Merely replacing a range event by a centred corridor of twice the
+width would give a different leading constant and is not used.
+
+### Right-continuous-model modification audit
+
+The pinned Mathlib process/independence sources and the BrownianMotion
+regularity modules were searched before introducing any new construction.
+The directly relevant BrownianMotion APIs are
+
+```text
+IsRealQuasimartingale.cadlagModifReal_ae_eq_of_tendstoInMeasure
+  (CadlagModification.lean:1401),
+MeasureTheory.Martingale.cadlagModif_ae_eq
+  (CadlagModificationBanach.lean:451).
+```
+
+Their premises include quasimartingale or martingale structure (and the
+appropriate filtration properties), not only independent stationary
+increments. The source permits stable-attraction indices with no finite
+first moment; adding integrability of the original real process would
+therefore strengthen the source assumptions. These APIs do not directly
+close the desired modification theorem. The previously proved
+`ae_isCadlag_of_rightContinuous_modification` transfers regularity once a
+coordinatewise càdlàg modification exists; it does not establish existence.
+No new moment, unproved quasimartingale premise or axiom has been added.
+This is an explicit uncompleted formal proof obligation, not a claimed
+counterexample or error in Mogul'skii's result.
+
+### Proof preservation and verification
+
+The former direct stable fixed-cut proofs and the original stable time-space
+endpoint-block argument were recovered from
+`ce794fed01c37d00bb25103ca591f6b762e0238f` as independent advisory entries
+`LiteratureProofTest.Mogulskii1974.FixedCutCorridors` and `.EndpointBlocks`.
+Their original arguments do not call the production replacements. Required
+and advisory final run results are recorded below after completion. No
+thesis source, PDF, dependency revision or `main` change is part of this stage.
+
+
+### Complete-horizon stage verification results
+
+```text
+python3 scripts/check.py --public-api --output-dir .lake/mogulskii-horizon-checks
+python3 scripts/check.py --scope literature --output-dir .lake/mogulskii-horizon-literature
+```
+
+The required run passed: 12,265 production build tasks, 179 Lean regressions
+with their registered named axiom inventories, 67 tooling tests, visualizer
+validation, 12 public-entry import-boundary checks and the general-layer
+constraints, and Mathlib style on 1,936 production modules. The three new
+independent-increment corridor owners are explicitly prohibited from
+importing stable-process, Lévy-process, random-walk or BRW application layers.
+
+Required wall time: 206.569 seconds; aggregate child CPU:
+377.202 seconds. The independent sequential advisory run passed all
+17 recovered literature entries, including both newly recovered direct
+stable block arguments. Advisory wall time: 75.002 seconds;
+aggregate child CPU: 89.748 seconds.
+
+Toolchain: `leanprover/lean4:v4.36.0-rc2`; Mathlib revision:
+`26573066084e6e2aa8526ea358bc43b66d96f970`. These are incremental local
+measurements, not a cache-hit-rate measurement. Initial unsuccessful runs
+remain under `.lake/mogulskii-whole-horizon-{full,final,verified}`: the first
+two found the legacy regression's explicit NNReal-to-real normalization
+conversion; after it was fixed, the third passed all Lean tests and found
+an architectural entry list still naming the removed stable module. The
+final commands above were rerun only after those issues and their focused
+checks were resolved. Reports and full compiler/axiom output are retained
+in the named ignored directories; no generated reports are committed.

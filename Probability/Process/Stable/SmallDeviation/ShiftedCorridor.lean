@@ -7,7 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import Probability.Process.Stable.SmallDeviation.Blocks.Lower.Entrance.FiniteTime
-public import Probability.Process.Stable.SmallDeviation.Blocks.EntranceFactorization
+public import Probability.Process.IndepIncrements.Corridor.Concatenation
 public import Probability.Process.Stable.SmallDeviation.Blocks.EntranceScaling
 import Probability.Process.Stable.SmallDeviation.Blocks.ReturnScale
 public import Probability.Process.Stable.SmallDeviation.Blocks.Upper.Shrinking
@@ -133,7 +133,8 @@ theorem IsStableLevyProcess.measure_shiftedFullCorridor_ge_entrance_mul_finiteTi
     · nlinarith [mul_nonneg ha.le hε]
     · exact le_rfl
     · exact le_rfl
-  have hbound := h.measure_fullCorridor_ge_entrance_mul_fullCorridor
+  have hbound := h.toIsLevyProcess.indepIncrements.measure_fullCorridor_ge_entrance_mul_fullCorridor
+    (fun t => h.increments.aemeasurable_eval t) h.ae_cadlag h.toIsLevyProcess.stationaryIncrements
     cut remaining hcutPos hremaining
     (a * (c - (1 + ε))) (a * (c + 1 + ε))
     (a * (c - b - ε)) (a * (c - b + ε))

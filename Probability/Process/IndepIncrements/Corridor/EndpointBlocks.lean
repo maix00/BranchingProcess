@@ -6,31 +6,45 @@ Authors: WANG Yiyang
 
 module
 
-public import Order.Interval.RationalCoordinate.UnitInterval
-public import Probability.Process.Stable.SmallDeviation.Blocks.EntranceScaling
-public import Probability.Process.Stable.SmallDeviation.Blocks.Lower.Return.Basic
-public import Probability.Process.Stable.SmallDeviation.Blocks.Upper.ArbitraryHorizon
+public import Probability.Process.Path.Skorokhod.Corridor.EndpointBlocks
+public import Probability.Process.StationaryIncrements.Basic
+public import Mathlib.Probability.Independence.Process.HasIndepIncrements.Basic
+public import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Probability.Return
 public import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Cover
 public import Probability.Process.Path.Skorokhod.Corridor.Segment
+import Probability.Process.IndepIncrements.TimeChange
 import Algebra.Order.Monoid.Recurrence
 import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Gluing
 import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Probability.Stationarity
 import Mathlib.Order.CompleteLattice.Lemmas
 
 /-!
-# Stable-process block bounds
+# Endpoint-window block lower bounds
 
-Finite endpoint bins give the lower block estimate while preserving the
-left-open, right-closed endpoint convention. The same construction provides
-the finite-horizon return bound used in the small-deviation comparison.
 ## Public declarations
 
-The seven endpoint bins $B_i(a,\varepsilon)$ cover the endpoint range of
-paths in the enlarged corridor. The two theorems
-`iInf_sevenBlockEndpointProbability_pow_le_corridor` and its horizon version
-state that the least block-bin probability, raised to the number of blocks,
-is a lower bound for the probability of remaining in the enlarged corridor.
+- `ProbabilityTheory.Corridor.EndpointBlocks.shift` and
+  `ProbabilityTheory.Corridor.EndpointBlocks.rationalEvent` describe the
+  seven endpoint windows `(i−1)εa < X_end ≤ (i+1)εa`, `i∈{−3,…,3}`,
+  within the corridor `(-a,a)`.
+- `ProbabilityTheory.HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor`:
+  a unit horizon of `N` equal blocks has corridor probability at least
+  the `N`th power of the minimum of those seven block-return probabilities,
+  with the outer corridor enlarged by the factor `1+4ε`.
+- `ProbabilityTheory.HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_cover`:
+  any `N` complete blocks covering `T` give the same `N`th-power lower bound
+  on the full horizon `T`, including its terminal partial block.
+- `ProbabilityTheory.HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon`:
+  for any `c>0`, the same lower bound uses `⌊1/c⌋+1` blocks of duration
+  `c`; their total horizon exceeds one and is then restricted to one.
 
+The process has measurable coordinates, stationary independent increments,
+and a.s. càdlàg paths. No zero start, stable law or moment is required;
+`c≤1` is unnecessary. This is Mogul'skii (1974), Lemma 3 (33),
+pp. 761--762, reused in Theorem 4, §5; *Teoriya Veroyatnostei i ee
+Primeneniya* 19(4) (1974), 755--765; English translation, *Theory of
+Probability and Its Applications* 19(4) (1975), 726--736,
+DOI:10.1137/1119081. The proof retains the source endpoint-bin argument.
 -/
 
 @[expose] public section
@@ -40,18 +54,6 @@ namespace ProbabilityTheory
 open MeasureTheory
 open scoped NNReal
 
-/-- The integer shift represented by one of seven endpoint windows. -/
-def blockEndpointShift (i : Fin 7) : ℝ := 3 - (i.val : ℝ)
-
-/-- A full rational block path confined to `(-a,a)` and ending in
-`Set.Ioc ((blockEndpointShift i - 1) * ε * a)
-((blockEndpointShift i + 1) * ε * a)`. -/
-def rationalBlockEndpointEvent (a ε : ℝ) (i : Fin 7) :
-    Set (↑RationalCoordinate.UnitInterval → ℝ) :=
-  Skorokhod.rationalCoordinateCorridorIocReturnWithMargin
-    (-a) a ((blockEndpointShift i - 1) * ε * a)
-      ((blockEndpointShift i + 1) * ε * a)
-
 /-- Probability of one prescribed endpoint window on the first block of a
 uniform partition. Keeping this abbreviation separate avoids unfolding the
 path event while selecting a term from the finite infimum. -/
@@ -60,10 +62,10 @@ private def rationalBlockEndpointProbability
     {X : ℝ≥0 → Ω → ℝ} {P : Measure Ω}
     (blocks : ℕ) (hblocks : 0 < blocks) (a ε : ℝ) (i : Fin 7) : ENNReal :=
   P ((fun ω s => rationalUniformBlockProcessFromTime X hblocks
-    ⟨0, hblocks⟩ s ω) ⁻¹' rationalBlockEndpointEvent a ε i)
+    ⟨0, hblocks⟩ s ω) ⁻¹' Corridor.EndpointBlocks.rationalEvent a ε i)
 
 /-- Five disjoint endpoint bins cover the invariant core `(-2d,2d)`. -/
-noncomputable def blockEndpointBin (d : ℝ) (i : Fin 5) : Set ℝ :=
+private noncomputable def blockEndpointBin (d : ℝ) (i : Fin 5) : Set ℝ :=
   Set.Ioo (-2 * d) (2 * d) ∩
     Set.Ioc (((i.val : ℝ) - 5 / 2) * d) (((i.val : ℝ) - 3 / 2) * d)
 
@@ -161,15 +163,18 @@ set_option maxHeartbeats 1000000 in
 /-- Seven endpoint windows produce a lower bound for a whole unit-time
 corridor. The proof uses five endpoint bins, with no positivity assumption on
 the minimum block probability. -/
-theorem IsStableLevyProcess.iInf_sevenBlockEndpointProbability_pow_le_corridor
+theorem HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor
     {Ω : Type*} [MeasurableSpace Ω]
-    {α : ℝ} {μ : Measure ℝ} {X : ℝ≥0 → Ω → ℝ}
+    {X : ℝ≥0 → Ω → ℝ}
     {P : Measure Ω} [IsProbabilityMeasure P]
-    (h : IsStableLevyProcess α μ X P)
+    (h : HasIndepIncrements X P)
+    (hstationary : HasStationaryIncrements X P)
+    (hmeas : ∀ t, AEMeasurable (X t) P)
+    (hcadlag : ∀ᵐ ω ∂P, IsCadlag (fun t => X t ω))
     (blocks : ℕ) (hblocks : 0 < blocks) (a ε : ℝ)
     (ha : 0 < a) (hε : 0 < ε) :
     (⨅ i : Fin 7, P ((fun ω q => rationalUniformBlockProcessFromTime X
-        hblocks ⟨0, hblocks⟩ q ω) ⁻¹' rationalBlockEndpointEvent a ε i)) ^ blocks ≤
+        hblocks ⟨0, hblocks⟩ q ω) ⁻¹' Corridor.EndpointBlocks.rationalEvent a ε i)) ^ blocks ≤
       P (fullSegmentCorridorEvent X 0 1
         (-(a * (1 + 4 * ε))) (a * (1 + 4 * ε))) := by
   let d : ℝ := ε * a
@@ -178,7 +183,7 @@ theorem IsStableLevyProcess.iInf_sevenBlockEndpointProbability_pow_le_corridor
   let innerLower : ℝ := -(a * (1 + 2 * ε))
   let innerUpper : ℝ := a * (1 + 2 * ε)
   let V : Fin 5 → Set (↑RationalCoordinate.UnitInterval → ℝ) :=
-    fun i => rationalBlockEndpointEvent a ε ⟨i.val + 1, by omega⟩
+    fun i => Corridor.EndpointBlocks.rationalEvent a ε ⟨i.val + 1, by omega⟩
   let blockProbability : Fin 7 → ENNReal :=
     rationalBlockEndpointProbability (X := X) (P := P) blocks hblocks a ε
   let q : ENNReal := ⨅ i : Fin 7, blockProbability i
@@ -195,41 +200,41 @@ theorem IsStableLevyProcess.iInf_sevenBlockEndpointProbability_pow_le_corridor
         innerLower innerUpper coreLower coreUpper hblocks m)) blocks q hzero
     intro j hj
     let j : Fin blocks := ⟨j, hj⟩
-    apply h.measure_prefixCorridorReturn_succ_ge_mul_of_glue
+    apply h.measure_prefixCorridorReturn_succ_ge_mul_of_glue hmeas
       blocks hblocks j innerLower innerUpper coreLower coreUpper
       (blockEndpointBin d) V q
     · exact blockEndpointBin_measurable d
     · intro i
       exact Skorokhod.measurableSet_rationalCoordinateCorridorIocReturnWithMargin
         (-a) a
-          ((blockEndpointShift ⟨i.val + 1, by omega⟩ - 1) * ε * a)
-          ((blockEndpointShift ⟨i.val + 1, by omega⟩ + 1) * ε * a)
+          ((Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ - 1) * ε * a)
+          ((Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ + 1) * ε * a)
     · exact blockEndpointBin_disjoint d
     · intro ω hω
       exact Set.mem_iUnion.mp (blockEndpointBin_cover hd hω.2)
     · intro i
-      have hlaw := h.increments.indepIncrements.rationalUniformBlockProcess_identDistrib
-        h.toIsLevyProcess.stationaryIncrements blocks hblocks j ⟨0, hblocks⟩
+      have hlaw := h.rationalUniformBlockProcess_identDistrib
+        hstationary blocks hblocks j ⟨0, hblocks⟩
       have hprob := hlaw.measure_mem_eq
         (Skorokhod.measurableSet_rationalCoordinateCorridorIocReturnWithMargin
           (-a) a
-          ((blockEndpointShift ⟨i.val + 1, by omega⟩ - 1) * ε * a)
-          ((blockEndpointShift ⟨i.val + 1, by omega⟩ + 1) * ε * a))
+          ((Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ - 1) * ε * a)
+          ((Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ + 1) * ε * a))
       have hprob' : P ((fun ω s => rationalUniformBlockProcessFromTime X hblocks j s ω) ⁻¹'
-          rationalBlockEndpointEvent a ε ⟨i.val + 1, by omega⟩) =
+          Corridor.EndpointBlocks.rationalEvent a ε ⟨i.val + 1, by omega⟩) =
           blockProbability ⟨i.val + 1, by omega⟩ := by
         change P ((fun ω s => rationalUniformBlockProcessFromTime X hblocks j s ω) ⁻¹'
-            rationalBlockEndpointEvent a ε ⟨i.val + 1, by omega⟩) =
+            Corridor.EndpointBlocks.rationalEvent a ε ⟨i.val + 1, by omega⟩) =
           P ((fun ω s => rationalUniformBlockProcessFromTime X hblocks
             ⟨0, hblocks⟩ s ω) ⁻¹'
-              rationalBlockEndpointEvent a ε ⟨i.val + 1, by omega⟩)
+              Corridor.EndpointBlocks.rationalEvent a ε ⟨i.val + 1, by omega⟩)
         exact hprob
       have hle : q ≤ blockProbability ⟨i.val + 1, by omega⟩ := by
         exact iInf_le (fun k : Fin 7 => blockProbability k) ⟨i.val + 1, by omega⟩
       calc
         q ≤ blockProbability ⟨i.val + 1, by omega⟩ := hle
         _ = P ((fun ω s => rationalUniformBlockProcessFromTime X hblocks
-            j s ω) ⁻¹' rationalBlockEndpointEvent a ε ⟨i.val + 1, by omega⟩) := hprob'.symm
+            j s ω) ⁻¹' Corridor.EndpointBlocks.rationalEvent a ε ⟨i.val + 1, by omega⟩) := hprob'.symm
     · intro ω i hpast hbin hnext
       have hxcore : rationalUniformPrefixPath X blocks j.val hblocks ω ⊤ ∈
           Set.Ioo coreLower coreUpper := hpast.2
@@ -237,9 +242,9 @@ theorem IsStableLevyProcess.iInf_sevenBlockEndpointProbability_pow_le_corridor
       have hlocal : (fun s => rationalUniformBlockProcessFromTime X hblocks j s ω) ∈
           Skorokhod.rationalCoordinateCorridorIocReturnWithMargin
             (-a) a
-              ((blockEndpointShift ⟨i.val + 1, by omega⟩ - 1) * ε * a)
-              ((blockEndpointShift ⟨i.val + 1, by omega⟩ + 1) * ε * a) := by
-        simpa [V, rationalBlockEndpointEvent] using hnext
+              ((Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ - 1) * ε * a)
+              ((Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ + 1) * ε * a) := by
+        simpa [V, Corridor.EndpointBlocks.rationalEvent] using hnext
       rcases hlocal with ⟨⟨margin, hmargin, hpath⟩, hend⟩
       have hblock : ∀ s : ↑RationalCoordinate.UnitInterval,
           innerLower - coreLower <
@@ -275,13 +280,13 @@ theorem IsStableLevyProcess.iInf_sevenBlockEndpointProbability_pow_le_corridor
           hblocks ω ⊤ ∈ Set.Ioo coreLower coreUpper := by
         have hxwindow : rationalUniformBlockProcessFromTime X hblocks j ⊤ ω ∈
             Set.Ioc
-              ((blockEndpointShift ⟨i.val + 1, by omega⟩ - 1) * ε * a)
-              ((blockEndpointShift ⟨i.val + 1, by omega⟩ + 1) * ε * a) := hend
+              ((Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ - 1) * ε * a)
+              ((Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ + 1) * ε * a) := hend
         have hshiftLo :
             ((i.val : ℝ) - 5 / 2) * d +
-              ((blockEndpointShift ⟨i.val + 1, by omega⟩ - 1) * d) =
+              ((Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ - 1) * d) =
                 -(3 / 2) * d := by
-          rw [show blockEndpointShift ⟨i.val + 1, by omega⟩ =
+          rw [show Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ =
               2 - (i.val : ℝ) by
                 change 3 - ((i.val + 1 : ℕ) : ℝ) = _
                 push_cast
@@ -289,9 +294,9 @@ theorem IsStableLevyProcess.iInf_sevenBlockEndpointProbability_pow_le_corridor
           ring
         have hshiftHi :
             ((i.val : ℝ) - 3 / 2) * d +
-              ((blockEndpointShift ⟨i.val + 1, by omega⟩ + 1) * d) =
+              ((Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ + 1) * d) =
                 (3 / 2) * d := by
-          rw [show blockEndpointShift ⟨i.val + 1, by omega⟩ =
+          rw [show Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ =
               2 - (i.val : ℝ) by
                 change 3 - ((i.val + 1 : ℕ) : ℝ) = _
                 push_cast
@@ -305,19 +310,19 @@ theorem IsStableLevyProcess.iInf_sevenBlockEndpointProbability_pow_le_corridor
         constructor
         · have hlo := hxbin.2.2.1
           have hwin :
-              (blockEndpointShift ⟨i.val + 1, by omega⟩ - 1) * d <
+              (Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ - 1) * d <
                 rationalUniformBlockProcessFromTime X hblocks j ⊤ ω := by
-            rw [show (blockEndpointShift ⟨i.val + 1, by omega⟩ - 1) * ε * a =
-              (blockEndpointShift ⟨i.val + 1, by omega⟩ - 1) * d by ring] at hxwindow
+            rw [show (Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ - 1) * ε * a =
+              (Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ - 1) * d by ring] at hxwindow
             exact hxwindow.1
           change -2 * d < _
           nlinarith [hwin, hxbin.2.2.1, hshiftLo, hd]
         · have hhi := hxbin.2.2.2
           have hwin :
               rationalUniformBlockProcessFromTime X hblocks j ⊤ ω ≤
-                (blockEndpointShift ⟨i.val + 1, by omega⟩ + 1) * d := by
-            rw [show (blockEndpointShift ⟨i.val + 1, by omega⟩ + 1) * ε * a =
-              (blockEndpointShift ⟨i.val + 1, by omega⟩ + 1) * d by ring] at hxwindow
+                (Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ + 1) * d := by
+            rw [show (Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ + 1) * ε * a =
+              (Corridor.EndpointBlocks.shift ⟨i.val + 1, by omega⟩ + 1) * d by ring] at hxwindow
             exact hxwindow.2
           change _ < 2 * d
           nlinarith [hwin, hxbin.2.2.2, hshiftHi, hd]
@@ -334,7 +339,7 @@ theorem IsStableLevyProcess.iInf_sevenBlockEndpointProbability_pow_le_corridor
       P (fullSegmentCorridorEvent X 0 1
         (-(a * (1 + 4 * ε))) (a * (1 + 4 * ε))) := by
     apply measure_mono_ae
-    filter_upwards [h.ae_cadlag] with ω hcadlag hω
+    filter_upwards [hcadlag] with ω hcadlag hω
     have hcoords := rationalUniformPrefixCorridorEvent_full_positions X hblocks
       innerLower innerUpper ω hω.1
     obtain ⟨m, hmpos, hm⟩ := exists_rat_btwn hmargin
@@ -367,77 +372,65 @@ theorem IsStableLevyProcess.iInf_sevenBlockEndpointProbability_pow_le_corridor
         (-(a * (1 + 4 * ε))) (a * (1 + 4 * ε))) := htarget
 
 set_option maxHeartbeats 2000000 in
-/-- The seven endpoint windows give the return bound at an arbitrary
-horizon `c`, with the source exponent `⌊c⁻¹⌋₊ + 1`. We run exactly that
-many `c`-length blocks, then restrict the longer corridor to `[0,1]`. -/
-theorem IsStableLevyProcess.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon
+/-- Run `blocks` complete trials of duration `length` covering the requested
+horizon, then restrict the resulting corridor. The final partial block is
+paid for, and the enlargement factor `1+4ε` is independent of all times. -/
+theorem HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_cover
     {Ω : Type*} [MeasurableSpace Ω]
-    {α : ℝ} {μ : Measure ℝ} {X : ℝ≥0 → Ω → ℝ}
+    {X : ℝ≥0 → Ω → ℝ}
     {P : Measure Ω} [IsProbabilityMeasure P]
-    (h : IsStableLevyProcess α μ X P)
-    (a ε c : ℝ) (ha : 0 < a) (hε : 0 < ε)
-    (hc : 0 < c) (hc1 : c ≤ 1) :
+    (h : HasIndepIncrements X P)
+    (hstationary : HasStationaryIncrements X P)
+    (hmeas : ∀ t, AEMeasurable (X t) P)
+    (hcadlag : ∀ᵐ ω ∂P, IsCadlag (fun t => X t ω))
+    (total length : ℝ≥0) (blocks : ℕ) (hblocks : 0 < blocks)
+    (hcover : total ≤ (blocks : ℝ≥0) * length)
+    (a ε : ℝ) (ha : 0 < a) (hε : 0 < ε) :
     (⨅ i : Fin 7, P (fullSegmentCorridorIocReturnEvent X 0
-      ⟨c, hc.le⟩ (-a) a
-      ((blockEndpointShift i - 1) * ε * a)
-      ((blockEndpointShift i + 1) * ε * a))) ^
-        (⌊c⁻¹⌋₊ + 1) ≤
-      P (fullSegmentCorridorEvent X 0 1
+      length (-a) a
+      ((Corridor.EndpointBlocks.shift i - 1) * ε * a)
+      ((Corridor.EndpointBlocks.shift i + 1) * ε * a))) ^
+        blocks ≤
+      P (fullSegmentCorridorEvent X 0 total
         (-(a * (1 + 4 * ε))) (a * (1 + 4 * ε))) := by
-  let blocks : ℕ := ⌊c⁻¹⌋₊ + 1
-  have hcinv : 1 ≤ c⁻¹ := (one_le_inv₀ hc).2 hc1
-  have hblocks : 0 < blocks := by
-    dsimp [blocks]
-    omega
   have hblocksReal : 0 < (blocks : ℝ) := Nat.cast_pos.mpr hblocks
-  have hfloorLt : c⁻¹ < (blocks : ℝ) := by
-    dsimp [blocks]
-    exact_mod_cast Nat.lt_floor_add_one (c⁻¹)
-  have hlongReal : 1 < c * (blocks : ℝ) := by
-    have hmul := mul_lt_mul_of_pos_right hfloorLt hc
-    have hinv : c⁻¹ * c = 1 := by field_simp
-    nlinarith
-  let long : ℝ≥0 := ⟨c * (blocks : ℝ), by positivity⟩
-  have hlongPos : 0 < long := by
-    apply NNReal.coe_pos.mp
-    change 0 < c * (blocks : ℝ)
-    positivity
-  have hlong : 1 ≤ long := by
-    apply NNReal.coe_le_coe.mp
-    change (1 : ℝ) ≤ c * (blocks : ℝ)
-    exact le_of_lt hlongReal
+  let long : ℝ≥0 := (blocks : ℝ≥0) * length
+  have hlong : total ≤ long := hcover
   have hboundary :
       (rationalUniformBlockBoundary blocks 1 hblocks : ℝ) =
         1 / (blocks : ℝ) := by
     simp [rationalUniformBlockBoundary]
     rfl
   have htimeReal :
-      (long : ℝ) * (rationalUniformBlockBoundary blocks 1 hblocks : ℝ) = c := by
-    rw [show (long : ℝ) = c * (blocks : ℝ) by rfl, hboundary]
+      (long : ℝ) * (rationalUniformBlockBoundary blocks 1 hblocks : ℝ) = (length : ℝ) := by
+    rw [show (long : ℝ) = (blocks : ℝ) * length by rfl, hboundary]
     field_simp [ne_of_gt hblocksReal]
   have htime : long * rationalUniformBlockBoundary blocks 1 hblocks =
-      (⟨c, hc.le⟩ : ℝ≥0) := by
+      (length : ℝ≥0) := by
     apply NNReal.coe_injective
     exact htimeReal
-  have hα : 0 < α := h.increments.strictlyStable.1
-  let scale : ℝ := (long : ℝ) ^ (-(1 / α))
-  have hscale : 0 < scale := by
-    dsimp [scale]
-    exact Real.rpow_pos_of_pos (NNReal.coe_pos.mpr hlongPos) _
-  let Y : ℝ≥0 → Ω → ℝ := fun t ω =>
-    scale * X (long * t) ω
-  have hY : IsStableLevyProcess α μ Y P := h.timeSpaceScale long hlongPos
-  have hascale : 0 < scale * a := mul_pos hscale ha
+  let Y : ℝ≥0 → Ω → ℝ := fun t ω => X (long * t) ω
+  have hY : HasIndepIncrements Y P :=
+    h.comp_time (fun t => long * t) (fun _ _ hst => mul_le_mul_of_nonneg_left hst long.property)
+  have hYstationary : HasStationaryIncrements Y P := by
+    intro s t
+    simpa only [Y, mul_add, mul_zero] using hstationary (long * s) (long * t)
+  have hYmeas (t : ℝ≥0) : AEMeasurable (Y t) P := hmeas _
+  have hYcadlag : ∀ᵐ ω ∂P, IsCadlag (fun t => Y t ω) := by
+    filter_upwards [hcadlag] with ω hω
+    exact hω.comp_monotone_continuous
+      (fun _ _ hst => mul_le_mul_of_nonneg_left hst long.property)
+      (continuous_const.mul continuous_id)
   have hmain := hY.iInf_sevenBlockEndpointProbability_pow_le_corridor
-    blocks hblocks (scale * a) ε hascale hε
-  let τ : ℝ≥0 := ⟨c, hc.le⟩
+    hYstationary hYmeas hYcadlag blocks hblocks a ε ha hε
+  let τ : ℝ≥0 := length
   let core (i : Fin 7) : ℝ × ℝ :=
-    (((blockEndpointShift i - 1) * ε * a),
-      ((blockEndpointShift i + 1) * ε * a))
+    (((Corridor.EndpointBlocks.shift i - 1) * ε * a),
+      ((Corridor.EndpointBlocks.shift i + 1) * ε * a))
   let pLong : Fin 7 → ENNReal := fun i =>
     P ((fun ω q => rationalUniformBlockProcessFromTime Y hblocks
       ⟨0, hblocks⟩ q ω) ⁻¹'
-        rationalBlockEndpointEvent (scale * a) ε i)
+        Corridor.EndpointBlocks.rationalEvent a ε i)
   let pShort : Fin 7 → ENNReal := fun i =>
     P (fullSegmentCorridorIocReturnEvent X 0 τ (-a) a
       (core i).1 (core i).2)
@@ -445,7 +438,7 @@ theorem IsStableLevyProcess.iInf_sevenBlockEndpointProbability_pow_le_corridor_o
   have hprocess :
       (fun ω q => rationalUniformBlockProcessFromTime Y hblocks
         ⟨0, hblocks⟩ q ω) =
-      (fun ω q => scale *
+      (fun ω q =>
         (X (τ * RationalCoordinate.toNNReal q) ω - X 0 ω)) := by
     rw [hfirst]
     funext ω q
@@ -456,31 +449,22 @@ theorem IsStableLevyProcess.iInf_sevenBlockEndpointProbability_pow_le_corridor_o
       rw [← mul_assoc, htime]
     rw [htimeQ]
     simp
-    ring
   have hprob : ∀ i : Fin 7, pLong i = pShort i := by
     intro i
     have hset :
         (fun ω q => rationalUniformBlockProcessFromTime Y hblocks
           ⟨0, hblocks⟩ q ω) ⁻¹'
-          rationalBlockEndpointEvent (scale * a) ε i =
+          Corridor.EndpointBlocks.rationalEvent a ε i =
         (fun ω q => X (τ * RationalCoordinate.toNNReal q) ω - X 0 ω) ⁻¹'
           Skorokhod.rationalCoordinateCorridorIocReturnWithMargin
             (-a) a
-            ((blockEndpointShift i - 1) * ε * a)
-            ((blockEndpointShift i + 1) * ε * a) := by
+            ((Corridor.EndpointBlocks.shift i - 1) * ε * a)
+            ((Corridor.EndpointBlocks.shift i + 1) * ε * a) := by
       ext ω
       rw [hprocess]
-      have hm :=
-        Skorokhod.mem_rationalCoordinateCorridorIocReturnWithMargin_smul_iff
-          scale hscale
-          (fun q => X (τ * RationalCoordinate.toNNReal q) ω - X 0 ω)
-          (-(scale * a)) (scale * a)
-          ((blockEndpointShift i - 1) * ε * (scale * a))
-          ((blockEndpointShift i + 1) * ε * (scale * a))
-      simpa [rationalBlockEndpointEvent, mul_assoc, mul_left_comm, mul_comm,
-        div_eq_mul_inv, hscale.ne'] using hm
+      rfl
     have hmeas := measure_fullSegmentCorridorIocReturnEvent_eq_rational
-      P X 0 τ (-a) a (core i).1 (core i).2 h.ae_cadlag
+      P X 0 τ (-a) a (core i).1 (core i).2 hcadlag
     have hmeas' :
         P ((fun ω q => X (τ * RationalCoordinate.toNNReal q) ω - X 0 ω) ⁻¹'
           Skorokhod.rationalCoordinateCorridorIocReturnWithMargin
@@ -488,65 +472,70 @@ theorem IsStableLevyProcess.iInf_sevenBlockEndpointProbability_pow_le_corridor_o
       simpa [pShort, τ, core, zero_add, mul_comm] using hmeas
     change P ((fun ω q => rationalUniformBlockProcessFromTime Y hblocks
       ⟨0, hblocks⟩ q ω) ⁻¹'
-        rationalBlockEndpointEvent (scale * a) ε i) = pShort i
+        Corridor.EndpointBlocks.rationalEvent a ε i) = pShort i
     rw [hset, hmeas']
   have hInf : (⨅ i : Fin 7, pLong i) = (⨅ i : Fin 7, pShort i) :=
     iInf_congr hprob
   have hmain' : (⨅ i : Fin 7, pShort i) ^ blocks ≤
       P (fullSegmentCorridorEvent Y 0 1
-        (-(scale * a * (1 + 4 * ε)))
-        (scale * a * (1 + 4 * ε))) := by
+        (-(a * (1 + 4 * ε)))
+        (a * (1 + 4 * ε))) := by
     rw [← hInf]
     simpa [pLong, core] using hmain
   have hscaledSubset :
       fullSegmentCorridorEvent Y 0 1
-        (-(scale * a * (1 + 4 * ε)))
-        (scale * a * (1 + 4 * ε)) ⊆
+        (-(a * (1 + 4 * ε)))
+        (a * (1 + 4 * ε)) ⊆
       fullSegmentCorridorEvent X 0 long
         (-(a * (1 + 4 * ε))) (a * (1 + 4 * ε)) := by
     intro ω hω
-    rcases hω with ⟨margin, hmargin, hpath⟩
-    refine ⟨margin / scale, div_pos hmargin hscale, ?_⟩
-    intro t
-    have hpathEq : segmentIncrement Y 0 1 ω t =
-        scale * segmentIncrement X 0 long ω t := by
-      simp [segmentIncrement, Y]
-      ring
-    have hp := hpath t
-    rw [hpathEq] at hp
-    have hmarginEq : scale * (margin / scale) = margin :=
-      mul_div_cancel₀ margin hscale.ne'
-    constructor
-    · apply le_of_mul_le_mul_left ?_ hscale
-      have hscaled : scale * (-(a * (1 + 4 * ε)) + margin / scale) ≤
-          scale * segmentIncrement X 0 long ω t := by
-        rw [mul_add, hmarginEq]
-        convert hp.1 using 1
-        ring
-      exact hscaled
-    · apply le_of_mul_le_mul_left ?_ hscale
-      have hscaled : scale * segmentIncrement X 0 long ω t ≤
-          scale * (a * (1 + 4 * ε) - margin / scale) := by
-        rw [mul_sub, hmarginEq]
-        convert hp.2 using 1
-        ring
-      exact hscaled
+    simpa only [fullSegmentCorridorEvent, segmentIncrement, Y, zero_add,
+      mul_zero, one_mul] using hω
   have hshortSubset :
       fullSegmentCorridorEvent X 0 long
         (-(a * (1 + 4 * ε))) (a * (1 + 4 * ε)) ⊆
-      fullSegmentCorridorEvent X 0 1
-        (-(a * (1 + 4 * ε))) (a * (1 + 4 * ε)) :=
-    fullSegmentCorridorEvent_mono_length X 0 1 long hlongPos hlong _ _
+      fullSegmentCorridorEvent X 0 total
+        (-(a * (1 + 4 * ε))) (a * (1 + 4 * ε)) := by
+    intro ω hω
+    rw [mem_fullSegmentCorridorEvent_iff_forall_le] at hω ⊢
+    obtain ⟨margin, hm, hp⟩ := hω
+    exact ⟨margin, hm, fun t ht => hp t (ht.trans hlong)⟩
   calc
     _ = (⨅ i : Fin 7, pShort i) ^ blocks := by
-      simp [blocks, pShort, core, τ]
+      simp [pShort, core, τ]
     _ ≤ P (fullSegmentCorridorEvent Y 0 1
-        (-(scale * a * (1 + 4 * ε)))
-        (scale * a * (1 + 4 * ε))) := hmain'
+        (-(a * (1 + 4 * ε)))
+        (a * (1 + 4 * ε))) := hmain'
     _ ≤ P (fullSegmentCorridorEvent X 0 long
         (-(a * (1 + 4 * ε))) (a * (1 + 4 * ε))) := measure_mono hscaledSubset
-    _ ≤ P (fullSegmentCorridorEvent X 0 1
+    _ ≤ P (fullSegmentCorridorEvent X 0 total
         (-(a * (1 + 4 * ε))) (a * (1 + 4 * ε))) := measure_mono hshortSubset
+
+/-- The source exponent `⌊1/c⌋+1` covers the unit horizon for every `c>0`;
+there is no need to impose `c≤1`. -/
+theorem HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon
+    {Ω : Type*} [MeasurableSpace Ω] {X : ℝ≥0 → Ω → ℝ}
+    {P : Measure Ω} [IsProbabilityMeasure P] (h : HasIndepIncrements X P)
+    (hstationary : HasStationaryIncrements X P)
+    (hmeas : ∀ t, AEMeasurable (X t) P)
+    (hcadlag : ∀ᵐ ω ∂P, IsCadlag (fun t => X t ω))
+    (a ε c : ℝ) (ha : 0 < a) (hε : 0 < ε) (hc : 0 < c) :
+    (⨅ i : Fin 7, P (fullSegmentCorridorIocReturnEvent X 0
+      ⟨c, hc.le⟩ (-a) a
+      ((Corridor.EndpointBlocks.shift i - 1) * ε * a)
+      ((Corridor.EndpointBlocks.shift i + 1) * ε * a))) ^ (⌊c⁻¹⌋₊ + 1) ≤
+      P (fullSegmentCorridorEvent X 0 1
+        (-(a * (1 + 4 * ε))) (a * (1 + 4 * ε))) := by
+  let duration : ℝ≥0 := ⟨c, hc.le⟩
+  have hcover : (1 : ℝ≥0) ≤ ((⌊c⁻¹⌋₊ + 1 : ℕ) : ℝ≥0) * duration := by
+    apply NNReal.coe_le_coe.mp
+    change (1 : ℝ) ≤ (⌊c⁻¹⌋₊ + 1 : ℕ) * c
+    have hf := Nat.lt_floor_add_one (c⁻¹)
+    have hm := (mul_lt_mul_of_pos_right hf hc)
+    have hinv : c⁻¹ * c = 1 := inv_mul_cancel₀ hc.ne'
+    simpa only [Nat.cast_add, Nat.cast_one, hinv] using hm.le
+  simpa only using h.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_cover
+    hstationary hmeas hcadlag 1 duration (⌊c⁻¹⌋₊ + 1) (by omega) hcover a ε ha hε
 
 end ProbabilityTheory
 

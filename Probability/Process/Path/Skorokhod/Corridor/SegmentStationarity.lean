@@ -23,6 +23,9 @@ zero, and no stable-law or scaling assumption is used.
 
 ## Public declarations
 
+- `ProbabilityTheory.HasIndepIncrements.rationalSegment_identDistrib` identifies
+  the complete rational-coordinate increment paths on translated intervals
+  of the same length, with no path regularity or initial-state assumption.
 - `ProbabilityTheory.HasIndepIncrements.measure_fullSegmentCorridor_shift`
   states
 \[
@@ -44,7 +47,7 @@ open scoped NNReal
 
 namespace ProbabilityTheory
 
-private theorem centeredRationalSegment_identDistrib
+theorem HasIndepIncrements.rationalSegment_identDistrib
     {Ω : Type*} [MeasurableSpace Ω]
     {X : ℝ≥0 → Ω → ℝ} {P : Measure Ω} [IsProbabilityMeasure P]
     (hindep : HasIndepIncrements X P)
@@ -110,7 +113,7 @@ theorem HasIndepIncrements.measure_fullSegmentCorridor_shift
     (fun ω q => X (start + length * RationalCoordinate.toNNReal q) ω -
       X start ω) ⁻¹' Skorokhod.rationalCoordinateCorridorWithMargin lower upper
   have hlaw : P A = P B := by
-    exact (centeredRationalSegment_identDistrib hindep hstationary start length).measure_mem_eq
+    exact (hindep.rationalSegment_identDistrib hstationary start length).measure_mem_eq
       (Skorokhod.measurableSet_rationalCoordinateCorridorWithMargin lower upper)
   have haeA : A =ᵐ[P] fullSegmentCorridorEvent X 0 length lower upper := by
     filter_upwards [hcadlag] with ω hω
@@ -146,7 +149,7 @@ theorem HasIndepIncrements.measure_fullSegmentCorridorReturn_shift
       X start ω) ⁻¹' Skorokhod.rationalCoordinateCorridorReturnWithMargin
         lower upper coreLower coreUpper
   have hlaw : P A = P B := by
-    exact (centeredRationalSegment_identDistrib hindep hstationary start length).measure_mem_eq
+    exact (hindep.rationalSegment_identDistrib hstationary start length).measure_mem_eq
       (Skorokhod.measurableSet_rationalCoordinateCorridorReturnWithMargin
         lower upper coreLower coreUpper)
   have haeA : A =ᵐ[P] fullSegmentCorridorReturnEvent X 0 length

@@ -13,7 +13,9 @@ ENTRY_MODULES = (
     "Probability.Process.Stable.Corridor.Law",
     "Probability.Process.Stable.SmallDeviation.ShiftedCorridor",
     "Probability.Process.Stable.SmallDeviation.RangeComparison",
-    "Probability.Process.Stable.SmallDeviation.BlockBounds",
+    "Probability.Process.IndepIncrements.Corridor.Blocks",
+    "Probability.Process.IndepIncrements.Corridor.Concatenation",
+    "Probability.Process.IndepIncrements.Corridor.EndpointBlocks",
     "Probability.Process.Stable.SmallDeviation.Blocks.Upper.ArbitraryHorizon",
     "Probability.Process.Stable.SmallDeviation.EndpointComparison",
     "Probability.Process.Stable.SmallDeviation.EscapeRate.Basic",
@@ -32,6 +34,18 @@ FEEDBACK_MODULE_STEM = (
     "Probability.Process.Stable.SmallDeviation.Blocks.Lower.Feedback"
 )
 GENERAL_LAYER_BOUNDARIES = {
+    "Probability.Process.IndepIncrements.Corridor.Blocks": (
+        "Probability.Process.Stable", "Probability.Process.Levy",
+        "Probability.Process.RandomWalk", "Probability.BranchingRandomWalk",
+    ),
+    "Probability.Process.IndepIncrements.Corridor.Concatenation": (
+        "Probability.Process.Stable", "Probability.Process.Levy",
+        "Probability.Process.RandomWalk", "Probability.BranchingRandomWalk",
+    ),
+    "Probability.Process.IndepIncrements.Corridor.EndpointBlocks": (
+        "Probability.Process.Stable", "Probability.Process.Levy",
+        "Probability.Process.RandomWalk", "Probability.BranchingRandomWalk",
+    ),
     "Probability.BranchingRandomWalk.Population.Processes.Causal.Path.Survival": (
         "Probability.Process.RandomWalk.SmallDeviation",
         "Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation",

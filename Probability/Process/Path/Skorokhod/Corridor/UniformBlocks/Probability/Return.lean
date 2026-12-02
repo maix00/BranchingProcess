@@ -7,13 +7,12 @@ Authors: WANG Yiyang
 module
 
 public import Order.Interval.RationalCoordinate.UnitInterval
-public import Probability.Process.Stable.SmallDeviation.Blocks.Lower.Assembly.Concatenation
+public import Mathlib.Probability.Independence.Process.HasIndepIncrements.Basic
 public import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Gluing
 public import Probability.Process.Path.Skorokhod.Corridor.RationalCoordinate
 import Algebra.Order.Monoid.Recurrence
 import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Feedback.Probability
 import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Probability.Independence
-import Probability.Process.Stable.FiniteDimensional
 
 /-!
 # Corridor blocks returning to an interior core
@@ -24,26 +23,28 @@ Let \(E_j^{\mathrm{ret}}\) be rationalUniformPrefixCorridorReturnEvent with
 \(m=j\): the first \(j\) uniform blocks stay in the corridor and the value
 at the current block endpoint lies in the fixed interior core.
 
-- IsStableLevyProcess.measure_prefixCorridorReturn_succ_ge_mul: a finite
+- HasIndepIncrements.measure_prefixCorridorReturn_succ_ge_mul: a finite
   disjoint endpoint-bin cover and a lower bound \(c\) on every translated
   block-return probability imply
   \[
     c\,\mathbb P(E_j^{\mathrm{ret}})
       \le\mathbb P(E_{j+1}^{\mathrm{ret}}).
   \]
-- IsStableLevyProcess.measure_prefixCorridorReturn_succ_ge_mul_of_glue:
+- HasIndepIncrements.measure_prefixCorridorReturn_succ_ge_mul_of_glue:
   the same recurrence holds for arbitrary measurable next-block events when
   a deterministic gluing implication places each successful concatenation
   in the next prefix event.
-- IsStableLevyProcess.pow_le_measure_prefixCorridorReturn_of_bins:
+- HasIndepIncrements.pow_le_measure_prefixCorridorReturn_of_bins:
   applying the recurrence over all blocks gives
   \[
     c^N\le\mathbb P(E_N^{\mathrm{ret}}).
   \]
 
 The return condition keeps the observed endpoint away from the outer corridor
-boundary. The recurrence is the finite-block assembly step for stable
-range-tube lower bounds.
+boundary. The recurrence uses no stable law, stationarity, zero start, path
+regularity or moment condition. It is the finite-bin assembly in Mogul'skii
+(1974), Lemma 3 (33), pp. 761--762, reused in Theorem 4, §5;
+DOI:10.1137/1119081.
 -/
 
 @[expose] public section
@@ -53,11 +54,12 @@ namespace ProbabilityTheory
 open MeasureTheory
 open scoped NNReal
 
-theorem IsStableLevyProcess.measure_prefixCorridorReturn_succ_ge_mul
+theorem HasIndepIncrements.measure_prefixCorridorReturn_succ_ge_mul
     {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
-    {α : ℝ} {μ : Measure ℝ} {X : ℝ≥0 → Ω → ℝ}
+    {X : ℝ≥0 → Ω → ℝ}
     {P : Measure Ω} [IsProbabilityMeasure P]
-    (h : IsStableLevyProcess α μ X P)
+    (h : HasIndepIncrements X P)
+    (hmeas : ∀ t, AEMeasurable (X t) P)
     (blocks : ℕ) (hblocks : 0 < blocks) (j : Fin blocks)
     (lower upper coreLower coreUpper : ℝ) (I : ι → Set ℝ)
     (binLower binUpper : ι → ℝ) (c : ENNReal)
@@ -116,8 +118,7 @@ theorem IsStableLevyProcess.measure_prefixCorridorReturn_succ_ge_mul
       exact ⟨i, ⟨hprefix, hcore⟩, hi⟩
   have hfactor :=
     ProbabilityTheory.HasIndepIncrements.measure_rationalPrefixFiniteChoiceNextBlock_ge_mul
-      h.increments.indepIncrements
-      (fun t => h.increments.aemeasurable_eval t)
+      h hmeas
       blocks hblocks j U V c hU hV hUdisj hc
   rw [hunion] at hfactor
   have hglue :
@@ -166,11 +167,12 @@ return recurrence whenever a deterministic gluing argument places each
 successful concatenation back in the next prefix event. This keeps the
 probability partition independent of the endpoint topology (`Ioo`, `Ioc`, or
 another measurable window). -/
-theorem IsStableLevyProcess.measure_prefixCorridorReturn_succ_ge_mul_of_glue
+theorem HasIndepIncrements.measure_prefixCorridorReturn_succ_ge_mul_of_glue
     {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
-    {α : ℝ} {μ : Measure ℝ} {X : ℝ≥0 → Ω → ℝ}
+    {X : ℝ≥0 → Ω → ℝ}
     {P : Measure Ω} [IsProbabilityMeasure P]
-    (h : IsStableLevyProcess α μ X P)
+    (h : HasIndepIncrements X P)
+    (hmeas : ∀ t, AEMeasurable (X t) P)
     (blocks : ℕ) (hblocks : 0 < blocks) (j : Fin blocks)
     (lower upper coreLower coreUpper : ℝ)
     (I : ι → Set ℝ)
@@ -230,8 +232,7 @@ theorem IsStableLevyProcess.measure_prefixCorridorReturn_succ_ge_mul_of_glue
       exact ⟨i, ⟨⟨hprefix, hcore⟩, hi⟩⟩
   have hfactor :=
     ProbabilityTheory.HasIndepIncrements.measure_rationalPrefixFiniteChoiceNextBlock_ge_mul
-      h.increments.indepIncrements
-      (fun t => h.increments.aemeasurable_eval t)
+      h hmeas
       blocks hblocks j U V c hU hV hUdisj hc
   rw [hunion] at hfactor
   apply hfactor.trans
@@ -250,11 +251,12 @@ theorem IsStableLevyProcess.measure_prefixCorridorReturn_succ_ge_mul_of_glue
   exact hglue ω i hpast hprefix.2 hnext
 
 /-- The finite-bin version of the full core-return block lower bound. -/
-theorem IsStableLevyProcess.pow_le_measure_prefixCorridorReturn_of_bins
+theorem HasIndepIncrements.pow_le_measure_prefixCorridorReturn_of_bins
     {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
-    {α : ℝ} {μ : Measure ℝ} {X : ℝ≥0 → Ω → ℝ}
+    {X : ℝ≥0 → Ω → ℝ}
     {P : Measure Ω} [IsProbabilityMeasure P]
-    (h : IsStableLevyProcess α μ X P)
+    (h : HasIndepIncrements X P)
+    (hmeas : ∀ t, AEMeasurable (X t) P)
     (blocks : ℕ) (hblocks : 0 < blocks)
     (lower upper coreLower coreUpper : ℝ)
     (hcore : coreLower < 0 ∧ 0 < coreUpper)
@@ -280,7 +282,7 @@ theorem IsStableLevyProcess.pow_le_measure_prefixCorridorReturn_of_bins
     (by simp [rationalUniformPrefixCorridorReturnEvent_zero, hcore])
   intro j hj
   let j : Fin blocks := ⟨j, hj⟩
-  exact h.measure_prefixCorridorReturn_succ_ge_mul blocks hblocks j
+  exact h.measure_prefixCorridorReturn_succ_ge_mul hmeas blocks hblocks j
     lower upper coreLower coreUpper (I j) (binLower j) (binUpper j) c
     (hI j) (hdisj j) (hbin j) (hcover j) (hc j)
 

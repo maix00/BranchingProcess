@@ -29309,3 +29309,20 @@ and without full-prefix positivity. Discrete and continuous callers use that
 one implementation; no old-name alias remains. Current source correspondence
 and unresolved full Theorem 4 obligations are recorded in
 [the proof-route audit](../MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md).
+
+
+## Full-horizon independent-increment corridor blocks (2026-12-02)
+
+`Probability/Process/IndepIncrements/Corridor` has three peer public entries:
+`Blocks` for upper products, `Concatenation` for adjacent-event factorization,
+and `EndpointBlocks` for covering lower products. The five-bin helper partition
+and its elementary gluing facts are private in the lower-entry module; no
+additional `Lemmas/` grouping or public helper alias is introduced. The
+complete finite-bin recurrence has independent reusable meaning and remains
+outside `Lemmas/`, under `UniformBlocks/Probability/Return`.
+
+The seven-window deterministic definitions have their own path-event owner
+`Path/Skorokhod/Corridor/EndpointBlocks`, rather than being defined in an
+independent-increment or stable-law namespace. The three replaced stable
+modules are removed and all callers/imports updated. Independent source
+recoveries preserve the previous proofs in the literature-test category.

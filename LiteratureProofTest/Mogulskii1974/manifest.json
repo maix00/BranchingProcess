@@ -15,7 +15,11 @@
       "Probability.Process.IndepIncrements.Maximal.ShortTime",
       "Probability.Process.Levy.DomainOfAttraction.Gaussian.ShortTime",
       "Probability.MeasureTheory.Asymptotics.SmallDeviation",
-      "Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate"
+      "Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate",
+      "Probability.Process.IndepIncrements.Corridor.Concatenation",
+      "Probability.Process.IndepIncrements.Corridor.Blocks",
+      "Probability.Process.IndepIncrements.Corridor.EndpointBlocks",
+      "Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Probability.Return"
     ]
   },
   "entries": [
@@ -41,6 +45,18 @@
       "module": "LiteratureProofTest.Mogulskii1974.InverseTimeCorridor",
       "recovery_revision": "c81bd2e0b0ba45ebcfe781bc5aac9c6a812614b5",
       "source_correspondence": "Preserves the direct (39)--(41) rounded inverse-time corridor calculation before replacing it by the general deterministic time-ratio transfer. The old proof derives inverse scaling, then composes the actual functional limit and applies moving-corridor Portmanteau bounds.",
+      "source_review_status": "recovered_formalization_route_preserved"
+    },
+    {
+      "module": "LiteratureProofTest.Mogulskii1974.FixedCutCorridors",
+      "recovery_revision": "ce794fed01c37d00bb25103ca591f6b762e0238f",
+      "source_correspondence": "Preserves the original stable fixed-cut rational-path factorization and full-return/corridor gluing proofs, plus the stable-only full-corridor floor upper bound. Production now uses independent-increment and stationary-increment interfaces without stable-law or zero-start assumptions.",
+      "source_review_status": "recovered_formalization_route_preserved"
+    },
+    {
+      "module": "LiteratureProofTest.Mogulskii1974.EndpointBlocks",
+      "recovery_revision": "ce794fed01c37d00bb25103ca591f6b762e0238f",
+      "source_correspondence": "Preserves the direct finite-bin recurrence, seven endpoint-window argument and stable time-space normalization used for the original horizon extension. Production now uses a common independent-increment recurrence and deterministic time rescaling, valid for arbitrary covering block counts and without c<=1.",
       "source_review_status": "recovered_formalization_route_preserved"
     }
   ]

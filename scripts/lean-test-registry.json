@@ -1953,8 +1953,8 @@
       "category": "required",
       "declarations": [
         "ProbabilityTheory.IsStableLevyProcess.measure_rationalTube_le_pow_floor_inv_horizon",
-        "ProbabilityTheory.IsStableLevyProcess.measure_fullCorridor_le_pow_floor_inv_horizon",
-        "ProbabilityTheory.IsStableLevyProcess.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon"
+        "ProbabilityTheory.HasIndepIncrements.measure_fullCorridor_le_pow_floor_div",
+        "ProbabilityTheory.HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon"
       ]
     },
     "BranchingProcessTest/Stable/SmallDeviation/EndpointComparison.lean": {
@@ -2325,6 +2325,37 @@
         "ProbabilityTheory.HasPowerLawSmallDeviationRate.spatialScale",
         "ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_timeRatio",
         "ProbabilityTheory.IsLevyProcess.exists_slow_inverseTime_corridor_logRate"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/IndepIncrements/Corridor.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.mem_fullSegmentCorridorEvent_iff_forall_le",
+        "ProbabilityTheory.mem_fullSegmentCorridorEvent_prefix_iff",
+        "ProbabilityTheory.HasIndepIncrements.rationalSegment_identDistrib",
+        "ProbabilityTheory.HasIndepIncrements.measure_fullCorridor_le_pow_rangeBlocks",
+        "ProbabilityTheory.HasIndepIncrements.measure_fullCorridor_le_pow_floor_div",
+        "ProbabilityTheory.HasIndepIncrements.measure_fullEntrance_inter_continuation",
+        "ProbabilityTheory.HasIndepIncrements.measure_fullReturn_inter_return",
+        "ProbabilityTheory.HasIndepIncrements.measure_fullCorridor_ge_entrance_mul_fullCorridor",
+        "ProbabilityTheory.HasIndepIncrements.pow_le_measure_prefixCorridorReturn_of_bins",
+        "ProbabilityTheory.HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_cover",
+        "ProbabilityTheory.HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/FixedCutCorridors.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullEntrance_inter_continuation",
+        "LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullReturn_inter_return",
+        "LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullCorridor_ge_entrance_mul_fullCorridor",
+        "LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullCorridor_le_pow_floor_inv_horizon"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/EndpointBlocks.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.EndpointBlocks.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon"
       ]
     }
   }

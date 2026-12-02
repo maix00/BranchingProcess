@@ -7,6 +7,9 @@ Authors: WANG Yiyang
 module
 
 public import Probability.Process.Levy.DomainOfAttraction.Corridor.InverseTime
+public import Probability.Process.IndepIncrements.Corridor.Blocks
+public import Probability.Process.IndepIncrements.Corridor.EndpointBlocks
+public import Analysis.Asymptotics.Scale.Block.Count
 public import Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Transfer
 public import Probability.Process.Stable.PathLaw.UnitInterval
 import all Probability.Process.Levy.DomainOfAttraction.Corridor.Lemmas.LogarithmicRate.Diagonal
@@ -26,7 +29,11 @@ import all Probability.Process.Levy.DomainOfAttraction.Corridor.Lemmas.Logarithm
   are eventually positive, their log ratio to the stable corridor at radius
   `1/aₙ` tends to one, and both
   `aₙ⁻ᵅ log P(corridor to mₙ)→C` and
-  `κ(xₙ)/mₙ * log P(corridor to mₙ)→C`.
+  `κ(xₙ)/mₙ * log P(corridor to mₙ)→C`. The same selected blocks give
+  complete-horizon upper and lower probability bounds, with respectively
+  `⌊n/mₙ⌋` range blocks and `⌊n/mₙ⌋+1` endpoint-return blocks. Both
+  covered-time coefficients tend to one; the lower corridor is widened by
+  `1+4ε`. These bounds do not identify the extra range/endpoint log rates.
 
 The reference escape constant is derived from the existing stable process
 rate, not supplied as a new assumption. No increment moment, finite-prefix
@@ -42,8 +49,8 @@ English translation, *Theory of Probability and Its Applications* 19(4)
 (1975), 726--736, DOI:10.1137/1119081. It concerns the actual càdlàg Lévy
 model. Choosing `aₙ^α` to be integer is an allowed slow parameter choice; no
 probability event is changed merely because two horizons have ratio one.
-Original-model modification existence, prefix identification, the
-full-horizon corridor rate and path-class geometry remain separate steps;
+Original-model modification existence, the remaining range/endpoint block
+log rates, full-horizon rate identification and path-class geometry remain separate steps;
 this is not stated as the whole Theorem 4.
 -/
 
@@ -102,11 +109,64 @@ theorem exists_slow_inverseTime_corridor_logRate
       Tendsto (fun n =>
         (stableScaleTime α (ν : Measure ℝ) (scale n) / (time n : ℝ)) *
           Real.log (P (fullSegmentCorridorEvent X 0 (time n : ℝ≥0)
-            (-scale n) (scale n))).toReal) atTop (nhds C) := by
+            (-scale n) (scale n))).toReal) atTop (nhds C) ∧
+      (∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
+        (⨅ i : Fin 7, P (fullSegmentCorridorIocReturnEvent X 0 (time n : ℝ≥0)
+          (-scale n) (scale n)
+          ((Corridor.EndpointBlocks.shift i - 1) * ε * scale n)
+          ((Corridor.EndpointBlocks.shift i + 1) * ε * scale n))) ^ (n / time n + 1) ≤
+          P (fullSegmentCorridorEvent X 0 (n : ℝ≥0)
+            (-(scale n * (1 + 4 * ε))) (scale n * (1 + 4 * ε))) ∧
+        P (fullSegmentCorridorEvent X 0 (n : ℝ≥0) (-scale n) (scale n)) ≤
+          P (rationalHorizonTubeEvent X (time n : ℝ≥0) (2 * scale n)) ^ (n / time n)) ∧
+      Tendsto (fun n => (time n : ℝ) / (n : ℝ) * ((n / time n : ℕ) : ℝ))
+        atTop (nhds 1) ∧
+      Tendsto (fun n => (time n : ℝ) / (n : ℝ) * ((n / time n + 1 : ℕ) : ℝ))
+        atTop (nhds 1) := by
   have hQ := hY.isStableClockProcessLaw_unitIntervalPathLaw
   obtain ⟨C, hC, hEscape⟩ := hQ.exists_centeredCorridorEscapeRate_of_isStableLevyProcess hY hcdf
-  exact ⟨C, hC, hEscape, h.exists_slow_inverseTime_logRate ν μ hν hY hDOA hcenter
-    hinverse hscale hsmall hcdf hEscape⟩
+  obtain ⟨k, hkpos, hkmono, hktop, hamono, hatop, hproduct, hfloorRatio,
+      htimeSmall, htimeLe, hp, hlogRatio, hlog, hrate⟩ :=
+    h.exists_slow_inverseTime_logRate ν μ hν hY hDOA hcenter
+      hinverse hscale hsmall hcdf hEscape
+  let time (n : ℕ) := k n * Asymptotics.floorBlockLength
+    (fun n => stableScaleTime α (ν : Measure ℝ) (scale n)) n
+  have hs := hY.increments.strictlyStable
+  have hslow := hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable hs
+  have hbaseTop := Asymptotics.tendsto_floorBlockLength_atTop
+    ((stableScaleTime_tendsto_atTop_of_stableSlowVariation hs.isAlphaStable.alpha_pos
+      hs.isAlphaStable.alpha_le_two hslow).comp hscale)
+  have htimePos : ∀ᶠ n : ℕ in atTop, 0 < time n := by
+    filter_upwards [hbaseTop.eventually_gt_atTop 0] with n hn
+    exact Nat.mul_pos (hkpos n) hn
+  have hcovered := Asymptotics.tendsto_blockCount_mul_blockLength_div_nat
+    htimePos htimeSmall
+  have hcovered' : Tendsto (fun n => (time n : ℝ) / (n : ℝ) * ((n / time n : ℕ) : ℝ))
+      atTop (nhds 1) := by
+    convert hcovered using 1
+    funext n
+    simp only [Asymptotics.blockCount, Nat.cast_mul]
+    ring
+  have hcover' : Tendsto
+      (fun n => (time n : ℝ) / (n : ℝ) * ((n / time n + 1 : ℕ) : ℝ))
+      atTop (nhds 1) := by
+    simpa only [Nat.cast_add, Nat.cast_one, mul_add, mul_one, add_zero] using
+      hcovered'.add htimeSmall
+  refine ⟨C, hC, hEscape, k, hkpos, hkmono, hktop, hamono, hatop, hproduct,
+    hfloorRatio, htimeSmall, htimeLe, hp, hlogRatio, hlog, hrate, ?_, hcovered', hcover'⟩
+  intro ε hε
+  filter_upwards [htimePos, hscale.eventually_gt_atTop 0] with n hn hxn
+  constructor
+  · have hcover : (n : ℝ≥0) ≤ ((n / time n + 1 : ℕ) : ℝ≥0) * (time n : ℝ≥0) := by
+      exact_mod_cast (Asymptotics.blockCount_mul_blockLength_le_lt_succ time n hn).2.le
+    exact h.indepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_cover
+      h.stationaryIncrements (fun t => h.aemeasurable_eval t) h.ae_cadlag
+      (n : ℝ≥0) (time n : ℝ≥0) (n / time n + 1) (Nat.succ_pos _) hcover (scale n) ε hxn hε
+  · have hfits : ((n / time n : ℕ) : ℝ≥0) * (time n : ℝ≥0) ≤ (n : ℝ≥0) := by
+      exact_mod_cast Nat.div_mul_le_self n (time n)
+    simpa only [sub_neg_eq_add, ← two_mul] using
+      h.indepIncrements.measure_fullCorridor_le_pow_rangeBlocks h.stationaryIncrements
+        (n : ℝ≥0) (time n : ℝ≥0) (n / time n) hfits (-scale n) (scale n)
 
 end ProbabilityTheory.IsLevyProcess
 

@@ -6,6 +6,8 @@ Authors: WANG Yiyang
 
 module
 
+public import Probability.Process.Stable.SmallDeviation.Blocks.Upper.ArbitraryHorizon
+
 public import Mathlib.Probability.Independence.Basic
 public import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Basic
 public import Probability.Process.Stable.Levy
@@ -17,7 +19,16 @@ import Probability.Process.IndepIncrements.FiniteObservations.DisjointPaths
 import Probability.Process.Stable.FiniteDimensional
 
 /-!
-# A fixed entrance block and its independent continuation
+# Recovered stable fixed-cut corridor proof
+
+Recovered from `ce794fed01c37d00bb25103ca591f6b762e0238f`, before extracting
+independence-only and stationary-increment interfaces. The direct rational
+observation argument is retained and does not call its production replacement.
+This formalization supports the concatenation steps used in Mogul'skii (1974),
+Lemma 3 (33)--(34), pp. 761--762, and Theorem 4, §5; English translation,
+*Theory of Probability and Its Applications* 19(4) (1975), 726--736,
+DOI:10.1137/1119081. It is not a claim that the reference prints these exact
+fixed-cut statements.
 
 The complete rational-coordinate increment paths on adjacent intervals are
 independent. Hence a corridor-and-endpoint event on the first interval and a
@@ -34,14 +45,16 @@ full-path corridor events. The independence calculation itself is private.
 
 @[expose] public section
 
-namespace ProbabilityTheory
+namespace LiteratureProofTest.Mogulskii1974.FixedCutCorridors
+
+open ProbabilityTheory
 
 open MeasureTheory
 open scoped NNReal
 
 /-- Independence of the entrance segment from its translated continuation,
 used internally by the event-factorization results below. -/
-private theorem IsStableLevyProcess.indepFun_entranceAndContinuation
+private theorem indepFun_entranceAndContinuation
     {Ω : Type*} [MeasurableSpace Ω]
     {α : ℝ} {μ : Measure ℝ} {X : ℝ≥0 → Ω → ℝ}
     {P : Measure Ω} [IsProbabilityMeasure P]
@@ -69,7 +82,7 @@ private theorem IsStableLevyProcess.indepFun_entranceAndContinuation
 /-- The probability of an endpoint-constrained entrance block and an
 independent translated continuation is exactly the product of their
 probabilities. -/
-theorem IsStableLevyProcess.measure_entrance_inter_continuation
+theorem measure_entrance_inter_continuation
     {Ω : Type*} [MeasurableSpace Ω]
     {α : ℝ} {μ : Measure ℝ} {X : ℝ≥0 → Ω → ℝ}
     {P : Measure Ω} [IsProbabilityMeasure P]
@@ -84,7 +97,7 @@ theorem IsStableLevyProcess.measure_entrance_inter_continuation
         rationalCoordinateCorridorReturn lower upper coreLower coreUpper) *
       P ((fun ω q => X (cut + remaining * RationalCoordinate.toNNReal q) ω - X cut ω) ⁻¹'
         rationalCoordinateCorridor nextLower nextUpper) := by
-  exact (h.indepFun_entranceAndContinuation cut remaining).measure_inter_preimage_eq_mul
+  exact (indepFun_entranceAndContinuation h cut remaining).measure_inter_preimage_eq_mul
     _ _ (measurableSet_rationalCoordinateCorridorReturn
       lower upper coreLower coreUpper)
       (measurableSet_rationalCoordinateCorridor nextLower nextUpper)
@@ -92,7 +105,7 @@ theorem IsStableLevyProcess.measure_entrance_inter_continuation
 /-- The fixed-cut product identity for complete càdlàg corridor events.
 Countable coordinates occur only inside the measurability and independence
 proof; the event in the statement constrains every time in each segment. -/
-theorem IsStableLevyProcess.measure_fullEntrance_inter_continuation
+theorem measure_fullEntrance_inter_continuation
     {Ω : Type*} [MeasurableSpace Ω]
     {α : ℝ} {μ : Measure ℝ} {X : ℝ≥0 → Ω → ℝ}
     {P : Measure Ω} [IsProbabilityMeasure P]
@@ -113,7 +126,7 @@ theorem IsStableLevyProcess.measure_fullEntrance_inter_continuation
     (fun ω q => X (cut + remaining * RationalCoordinate.toNNReal q) ω - X cut ω) ⁻¹'
       Skorokhod.rationalCoordinateCorridorWithMargin nextLower nextUpper
   have hprod : P (A ∩ B) = P A * P B := by
-    exact (h.indepFun_entranceAndContinuation cut remaining).measure_inter_preimage_eq_mul
+    exact (indepFun_entranceAndContinuation h cut remaining).measure_inter_preimage_eq_mul
       _ _ (Skorokhod.measurableSet_rationalCoordinateCorridorReturnWithMargin
         lower upper coreLower coreUpper)
         (Skorokhod.measurableSet_rationalCoordinateCorridorWithMargin
@@ -140,7 +153,7 @@ theorem IsStableLevyProcess.measure_fullEntrance_inter_continuation
 
 /-- Adjacent complete-path corridor events with endpoint windows have
 product probability. -/
-theorem IsStableLevyProcess.measure_fullReturn_inter_return
+theorem measure_fullReturn_inter_return
     {Ω : Type*} [MeasurableSpace Ω]
     {α : ℝ} {μ : Measure ℝ} {X : ℝ≥0 → Ω → ℝ}
     {P : Measure Ω} [IsProbabilityMeasure P]
@@ -165,7 +178,7 @@ theorem IsStableLevyProcess.measure_fullReturn_inter_return
       Skorokhod.rationalCoordinateCorridorReturnWithMargin
         nextLower nextUpper secondLower secondUpper
   have hprod : P (A ∩ B) = P A * P B := by
-    exact (h.indepFun_entranceAndContinuation cut remaining).measure_inter_preimage_eq_mul
+    exact (indepFun_entranceAndContinuation h cut remaining).measure_inter_preimage_eq_mul
       _ _ (Skorokhod.measurableSet_rationalCoordinateCorridorReturnWithMargin
         lower upper firstLower firstUpper)
         (Skorokhod.measurableSet_rationalCoordinateCorridorReturnWithMargin
@@ -193,7 +206,7 @@ theorem IsStableLevyProcess.measure_fullReturn_inter_return
 
 /-- A two-block lower bound retaining both the corridor and final endpoint
 window. -/
-theorem IsStableLevyProcess.measure_fullReturn_ge_return_mul_return
+theorem measure_fullReturn_ge_return_mul_return
     {Ω : Type*} [MeasurableSpace Ω]
     {α : ℝ} {μ : Measure ℝ} {X : ℝ≥0 → Ω → ℝ}
     {P : Measure Ω} [IsProbabilityMeasure P]
@@ -207,7 +220,7 @@ theorem IsStableLevyProcess.measure_fullReturn_ge_return_mul_return
         secondLower secondUpper) ≤
       P (fullSegmentCorridorReturnEvent X 0 (cut + remaining)
         lower upper (firstLower + secondLower) (firstUpper + secondUpper)) := by
-  rw [← h.measure_fullReturn_inter_return cut remaining]
+  rw [← measure_fullReturn_inter_return h cut remaining]
   exact measure_mono (fullReturn_inter_return_subset_fullReturn X
     cut remaining hcut hremaining lower upper firstLower firstUpper
     secondLower secondUpper)
@@ -215,7 +228,7 @@ theorem IsStableLevyProcess.measure_fullReturn_ge_return_mul_return
 /-- The fixed-cut lower bound for the full path corridor. The first factor
 requires an endpoint window; the second is a translated corridor for the
 continuation. -/
-theorem IsStableLevyProcess.measure_fullCorridor_ge_entrance_mul_continuation
+theorem measure_fullCorridor_ge_entrance_mul_continuation
     {Ω : Type*} [MeasurableSpace Ω]
     {α : ℝ} {μ : Measure ℝ} {X : ℝ≥0 → Ω → ℝ}
     {P : Measure Ω} [IsProbabilityMeasure P]
@@ -227,7 +240,7 @@ theorem IsStableLevyProcess.measure_fullCorridor_ge_entrance_mul_continuation
       P (fullSegmentCorridorEvent X cut remaining
         (lower - endpointLower) (upper - endpointUpper)) ≤
       P (fullSegmentCorridorEvent X 0 (cut + remaining) lower upper) := by
-  rw [← h.measure_fullEntrance_inter_continuation cut remaining]
+  rw [← measure_fullEntrance_inter_continuation h cut remaining]
   exact measure_mono
     (fullEntrance_inter_continuation_subset_fullCorridor X cut remaining
       hcut hremaining lower upper endpointLower endpointUpper)
@@ -235,7 +248,7 @@ theorem IsStableLevyProcess.measure_fullCorridor_ge_entrance_mul_continuation
 /-- The complete-path form of the first inequality in Mogulskii's proof of
 the interval comparison: after entering a smaller endpoint window, the
 continuation is compared with a corridor over the whole horizon. -/
-theorem IsStableLevyProcess.measure_fullCorridor_ge_entrance_mul_fullCorridor
+theorem measure_fullCorridor_ge_entrance_mul_fullCorridor
     {Ω : Type*} [MeasurableSpace Ω]
     {α : ℝ} {μ : Measure ℝ} {X : ℝ≥0 → Ω → ℝ}
     {P : Measure Ω} [IsProbabilityMeasure P]
@@ -247,7 +260,7 @@ theorem IsStableLevyProcess.measure_fullCorridor_ge_entrance_mul_fullCorridor
       P (fullSegmentCorridorEvent X 0 (cut + remaining)
         (lower - endpointLower) (upper - endpointUpper)) ≤
       P (fullSegmentCorridorEvent X 0 (cut + remaining) lower upper) := by
-  have hshort := h.measure_fullCorridor_ge_entrance_mul_continuation
+  have hshort := measure_fullCorridor_ge_entrance_mul_continuation h
     cut remaining hcut hremaining lower upper endpointLower endpointUpper
   rw [← h.toIsLevyProcess.indepIncrements.measure_fullSegmentCorridor_shift
     h.toIsLevyProcess.stationaryIncrements h.toIsLevyProcess.ae_cadlag
@@ -269,6 +282,33 @@ theorem IsStableLevyProcess.measure_fullCorridor_ge_entrance_mul_fullCorridor
           (lower - endpointLower) (upper - endpointUpper)) := by gcongr
     _ ≤ _ := hshort
 
-end ProbabilityTheory
+/-- The complete-path left corridor is bounded by the short-horizon
+rational-coordinate event. This follows from Lemma 2(c), equation (23), of
+A. A. Mogul'skii, “Small deviations in the sample function space,” *Teoriya
+Veroyatnostei i ee Primeneniya* 19(4) (1974), 755--765; English translation,
+“Small Deviations in a Space of Trajectories,” *Theory of Probability and Its
+Applications* 19(4) (1975), 726--736, DOI 10.1137/1119081. -/
+theorem measure_fullCorridor_le_pow_floor_inv_horizon
+    {Ω : Type*} [MeasurableSpace Ω]
+    {α : ℝ} {μ : Measure ℝ} {X : ℝ≥0 → Ω → ℝ}
+    {P : Measure Ω} [IsProbabilityMeasure P]
+    (h : IsStableLevyProcess α μ X P)
+    (a c : ℝ) (ha : 0 < a) (hc : 0 < c) (hc1 : c ≤ 1) :
+    P (fullSegmentCorridorEvent X 0 1 (-a) a) ≤
+      (P (rationalHorizonTubeEvent X ⟨c, hc.le⟩ (2 * a))) ^ ⌊c⁻¹⌋₊ := by
+  have hbridge : fullSegmentCorridorEvent X 0 1 (-a) a ⊆
+      rationalHorizonTubeEvent X 1 (2 * a) := by
+    simpa [two_mul] using
+      (fullSegmentCorridorEvent_subset_rationalHorizonTubeEvent_exact X (-a) a)
+  exact (measure_mono hbridge).trans
+    (h.measure_rationalTube_le_pow_floor_inv_horizon a c ha hc hc1)
+
+end LiteratureProofTest.Mogulskii1974.FixedCutCorridors
 
 end
+
+#print axioms LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullEntrance_inter_continuation
+#print axioms LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullReturn_inter_return
+#print axioms LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullCorridor_ge_entrance_mul_fullCorridor
+
+#print axioms LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullCorridor_le_pow_floor_inv_horizon

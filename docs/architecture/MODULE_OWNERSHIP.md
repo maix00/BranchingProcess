@@ -1638,3 +1638,21 @@ of real powers. They supply the power limits, while the retained lemmas
 combine them with a natural-valued horizon difference and an arbitrary
 divergent real scale. The result has no branching or logarithm assumptions;
 no power-limit API is reimplemented.
+
+
+### Independent-increment corridor assembly (2026-12-02)
+
+| Object | Owner | Current role |
+| --- | --- | --- |
+| Physical segments and normalized prefixes | `Probability/Process/Corridor/Segment` | Exact event identities, also at zero horizon; no path regularity. |
+| Translated rational segment laws | `Probability/Process/Path/Skorokhod/Corridor/SegmentStationarity` | `HasIndepIncrements.rationalSegment_identDistrib` supplies the common translated-block law without zero-start or càdlàg assumptions. |
+| Fixed-cut factorization | `Probability/Process/IndepIncrements/Corridor/Concatenation` | Independent increments factor adjacent rational events; a.s. càdlàg paths transfer to full corridors; stationarity is used only for the final longer-horizon comparison. |
+| Full-horizon upper blocks | `Probability/Process/IndepIncrements/Corridor/Blocks` | `Nℓ≤T` gives a range-probability power bound. The floor specialization includes `T<ℓ`, with no regularity or measurable-initial-state premise. |
+| Seven endpoint windows | `Probability/Process/Path/Skorokhod/Corridor/EndpointBlocks` | Deterministic window centres and rational path events; independent of process laws. |
+| Return recurrence and full-horizon lower blocks | `Probability/Process/Path/Skorokhod/Corridor/UniformBlocks/Probability/Return` and `Probability/Process/IndepIncrements/Corridor/EndpointBlocks` | One generic finite-bin recurrence; `T≤Nℓ` covers the terminal incomplete block. Five-bin partition/gluing helpers stay private. No stable scaling, zero start or moment is needed. |
+
+The replaced stable `BlockBounds`, `Blocks/EntranceFactorization` and
+`Blocks/Lower/Return/Basic` modules were removed, not retained as aliases.
+Their direct proofs and original stable time-space normalization are preserved
+in the separate advisory `LiteratureProofTest/Mogulskii1974/{FixedCutCorridors,EndpointBlocks}`
+entries. Stable escape-rate and endpoint clients import the generic owners.
