@@ -27,6 +27,7 @@ def write_comparison(runs: list[dict], output: Path, source_ref: str, with_svg: 
             'Each parent has 1+Bernoulli(exp(1/pi^2)-1) children; each child displacement is independent Normal(2/pi^2,2/pi^2).',
             'Children are nonempty and the mean child count exceeds one. E[number]*E[exp(-X)]=exp(1/pi^2)*exp(-1/pi^2)=1.',
             'Exponential tilting gives mean zero and variance 2/pi^2, hence pi^2*sigma^2/2=1.',
+            'These model checks are analytic calculations, not a Lean-verified instantiation of the simulator.',
             'Bounded child count and Gaussian moments meet the moment and weak reproductive-tail requirements. This is a finite-offspring model, not a simulation of every infinite-family law.'
         ],
         'uncertainty': 'Bars are mean +/-1.96 standard errors across eight replicate trajectories per exponent. They are descriptive normal approximations, not exact coverage or bounds on finite-N bias. Times within a replicate share a path; exponent groups use different master seeds.',
@@ -65,5 +66,6 @@ def write_comparison(runs: list[dict], output: Path, source_ref: str, with_svg: 
         data['software']['plotting'] = 'Matplotlib ' + matplotlib.__version__
     else:
         data['assets'].pop('svg')
+    (output/'schema.json').write_text(Path(__file__).with_name('experiment.schema.json').read_text(encoding='utf-8'), encoding='utf-8')
     (output/'experiment.json').write_text(json.dumps(data,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     return data

@@ -21,3 +21,6 @@ branchingprocess-compare-a = "branchingprocess_sim.experiments:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+branchingprocess_sim = ["experiment.schema.json"]
