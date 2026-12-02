@@ -7,13 +7,18 @@ Authors: WANG Yiyang
 module
 
 public import Probability.Process.Levy.DomainOfAttraction.RealTime
+public import Probability.Process.Levy.DomainOfAttraction.Tightness
 public import Probability.Process.Levy.PathLaw.Convergence
 public import Probability.Process.Stable.Levy
 
 /-!
-# Stable Lévy path limits reduced to J₁ tightness
+# Stable Lévy path limits
 
 ## Public declarations
+
+- `ProbabilityTheory.IsLevyProcess.tendsto_normalizedPathLaw_of_stable_attraction`:
+  for `0<α<2`, scalar attraction, with the original sine centering at index
+  one, gives the actual path-law limit without a tightness premise.
 
 - `ProbabilityTheory.IsLevyProcess.tendsto_normalizedPathLaw_of_stable_attraction_of_tight`:
   from the uncentered scalar attraction `Sₙ/Bₙ ⇒ μ` of the time-one law of
@@ -22,9 +27,11 @@ public import Probability.Process.Stable.Levy
   a specified stable Lévy process with reference law `μ`.
 
 Real-time marginal convergence, the stable scaling law, and the independent-
-increment finite-grid assembly are derived through the existing APIs. Only
-path tightness remains an input beyond the process and scalar attraction data.
-This is a strict reduction, not the unconditional functional limit theorem in
+increment finite-grid assembly are derived through the existing APIs. For the tightness-supplied entry, only path tightness remains an input beyond
+the process and scalar attraction data.
+The tightness-supplied entry remains more general in the stable index and
+centering data; the non-Gaussian entry derives its premise from scalar
+attraction. The latter is the non-Gaussian part of the functional limit in
 Jacod--Shiryaev, *Limit Theorems for Stochastic Processes*, 2nd ed. (2003),
 Chapter VII, Corollary 3.6, p. 415, DOI:10.1007/978-3-662-05265-5.
 It is used for Mogul'skii, *Small deviations in the sample function space*,
@@ -96,6 +103,30 @@ theorem tendsto_normalizedPathLaw_of_stable_attraction_of_tight
   have hpath := tendsto_unitIntervalPathLaw_of_tight_of_time_marginal_convergence
     scaled hY.toIsLevyProcess (fun n : ℕ => (n : ℝ≥0)) htight' hmarginals
   simpa only [hlaw] using hpath
+
+/-- The actual non-Gaussian stable functional limit follows from scalar
+attraction: continuous-time J₁ tightness is proved, not assumed. Mogul'skii's
+original sine-centering condition remains explicit at index one. -/
+theorem tendsto_normalizedPathLaw_of_stable_attraction
+    {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
+    {P : Measure Ω} [IsProbabilityMeasure P]
+    {P' : Measure Ω'} [IsProbabilityMeasure P']
+    {X : ℝ≥0 → Ω → ℝ} (h : IsLevyProcess X P)
+    (ν μ : ProbabilityMeasure ℝ)
+    (hν : (ν : Measure ℝ) = P.map (fun ω => X 1 ω))
+    {α : ℝ} {Y : ℝ≥0 → Ω' → ℝ}
+    (hY : IsStableLevyProcess α (μ : Measure ℝ) Y P')
+    {normalization : ℕ → ℝ}
+    (hDOA : IsInDomainOfAttractionAlong (ν : Measure ℝ) (μ : Measure ℝ)
+      normalization (fun _ => 0)) (hα₂ : α < 2)
+    (hcenter : α = 1 → RandomWalk.FunctionalLimit.Stable.IsMogulskiiIndexOneCentered
+      (ν : Measure ℝ) normalization) :
+    Tendsto (fun n : ℕ => (h.unitIntervalPathLaw (n : ℝ≥0)).map
+        (Skorokhod.scalePath (normalization n)⁻¹)) atTop
+      (nhds (hY.toIsLevyProcess.unitIntervalPathLaw 1)) :=
+  h.tendsto_normalizedPathLaw_of_stable_attraction_of_tight ν μ hν hY hDOA
+    (h.isTightMeasureSet_normalizedPathLaws_of_attraction ν μ hν
+      hY.increments.strictlyStable.isAlphaStable hDOA hα₂ hcenter)
 
 end ProbabilityTheory.IsLevyProcess
 

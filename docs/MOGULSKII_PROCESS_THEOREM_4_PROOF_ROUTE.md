@@ -862,3 +862,148 @@ thesis source, PDF or `main` changed. An initial premature full-check run was
 stopped after the targeted zero-duration test exposed an unfinished numeric
 simplification; the corrected test and all source files were checked by the
 successful complete run above.
+
+
+## Actual non-Gaussian Lévy J₁ tightness (2026-12-02)
+
+This stage closes the actual continuous-time non-Gaussian tightness obligation,
+not merely its skeleton counterpart. For a positive integer `m`, the windows
+are exactly `[j/m,min((j+2)/m,1)]`, `0≤j≤m`. Given any interval of duration
+less than `1/m`, `j=floor(m*s)` places it in one of these `m+1` windows.
+Every deterministic future interval inside a window has duration at most
+`2/m`. The separate endpoint windows are `[0,1/m]` and `[1−1/m,1]`;
+triangle inequalities from their respective left endpoints give endpoint
+failure probability at most `2b` at tolerance `2a`.
+
+`HasIndepIncrements.measure_partitionFailure_le_of_shortMaximum` therefore
+reuses the preceding `Nb²+e` theorem to give
+
+```text
+P(path does not admit gap > 1/(32m), oscillation < 12a)
+    ≤ (m+1)b²+2b.
+```
+
+The canonical-law adapter uses the existing rational-coordinate `pathMap`
+and its equality with every càdlàg sample trajectory. This single equality
+transports finite-dimensional independence and the all-time maximum events.
+There is no new realization, no arbitrary-time increment law, and no hidden
+measurability assumption on an uncountable collection of observation times.
+
+For the actual laws `μₙ=Law((X(nt)/Bₙ)₀≤t≤1)`, take `a=ε/12`, obtain `C,δ₀`
+from the proved continuous short-maximum estimate, and then choose one fixed
+integer `m` with `2/m≤δ₀` and
+
+```text
+(m+1)(C·2/m)²+2C·2/m ≤ η.
+```
+
+The expression tends to zero as `m→∞`. Only **after fixing `m`** is the
+short-maximum theorem used at the fixed fraction `2/m`, giving an eventual
+cutoff uniform over all deterministic intervals in that grid. Thus
+`exists_eventually_partitionBound_of_attraction` proves
+`∀ ε,η>0, ∃ g>0, ∃ N, ∀ n≥N, μₙ(admission(g,ε)ᶜ)≤η`.
+The dependencies of `N` on `ε,η,g` are not interchanged.
+
+### Scale-dependent cutoffs and the countable sum
+
+The reusable measure-level owner
+`exists_uniform_oscillationPartitions_of_eventual_levelBounds` assigns level
+`r` tolerance `1/(r+1)` and budget `(η/2)2^{-r}`. It first obtains that level's
+cutoff `Nᵣ`. The finite family of laws with `n<Nᵣ` is tight; a common compact
+set carries the required mass, and the existing compact-family partition
+theorem supplies a positive gap for it at that tolerance. Taking the minimum
+of this prefix gap and the eventual gap proves the level bound for **every**
+`n`. Only then is the countable union estimated by the summable budgets,
+whose sum is `η`. There is no common cutoff assumed for infinitely many
+scales, and no substitution of a moving `δₙ` into a fixed-`δ` estimate.
+Individual tightness here is proved by Mathlib's finite-measure tightness
+result on the already existing Polish Skorokhod space; it is not an input to
+the source-model theorem. The generic measure theorem states individual
+tightness explicitly and does not restrict its measures to probabilities.
+
+### Compact range is derived, not assumed
+
+The new deterministic partition-range theorem uses a uniform evaluation grid
+finer than the minimum partition gap. Every nonterminal partition cell
+contains a grid point, and the terminal value is itself a grid coordinate.
+If grid values have norms at most `R` and cell oscillation is at most `ε`,
+then all values have norms at most `R+ε`. This theorem is independent of
+probability and needs only the stated cell oscillation, not path continuity
+across jumps.
+
+For a high-probability partition at tolerance one, choose such a finite grid.
+Each fixed-time marginal family is tight because the **actual real-time
+scalar convergence** was already proved. Its law is identified with the
+corresponding evaluation image of `μₙ` using the existing finite-evaluation
+`HasLaw` theorem. No continuity of fixed-time evaluation on all of J₁ space
+is asserted. Finite unions of marginal tail bounds and the partition error
+now give eventual compact-range control. The existing
+`isTightMeasureSet_range_of_eventually_compactRange_and_oscillationPartitions`
+then completes J₁ tightness. The reusable evaluation/partition criterion
+requires individual tightness and fixed-time image tightness explicitly and
+works for measures without a probability or finite-total-mass restriction.
+
+### Public source conclusions and exact scope
+
+`IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_attraction` has only the
+Lévy process, time-one law identity, scalar attraction to `IsAlphaStable`,
+`α<2`, and the conditional original sine centering at index one. Its conclusion
+is tightness of the actual normalized path laws. It adds no moment, inverse
+norming, regular variation, compact containment or target-tightness premise.
+The generic source assumption `IsAlphaStable` already supplies `α>0`.
+
+`IsLevyProcess.tendsto_normalizedPathLaw_of_stable_attraction` combines that
+result with the existing marginal-to-path convergence reduction and converges
+to the path law of a specified stable Lévy process with reference law `μ`.
+The older `_of_tight` entry remains the strictly broader reduction for
+`α≤2` and without the source sine-centering premise. The new entry derives
+its tightness input from the preceding theorem; it is not a parallel path-limit
+proof or an alias. Source index one is tested without any extra moment or
+tightness parameter. The generic scale-dependent-cutoff test explicitly
+permits a different cutoff at every tolerance and budget, and obtains the
+simultaneous bound even for the initial horizon.
+
+All new intermediate helpers confined to a file are private. The public
+range, measure-level assembly and short-maximum criterion are reusable
+mathematics and remain outside `Lemmas/`. The seven direct Lévy
+`DomainOfAttraction` modules and six direct partition modules are coherent
+peer interfaces and remain below the directory-review threshold.
+
+Theorem 4 as a whole remains open. The source permits the Gaussian endpoint
+`α=2`, which these non-Gaussian quantitative estimates do not cover. Source
+right-continuity-to-càdlàg packaging, stable moving-corridor boundary control,
+and the original inverse-norming/slow-multiplier assembly (39)--(44) remain
+separate obligations. No thesis source or PDF was modified.
+
+### Actual-path tightness verification
+
+`python3 scripts/check.py --public-api --output-dir
+.lake/mogulskii-actual-levy-tightness-full` passed all 12,227 production tasks,
+175 required Lean regressions, 67 tooling tests, visualizers, reviewed axiom
+reports, import boundaries and Mathlib style. All nine new public declarations
+have explicit central registry entries; their axiom reports use only
+`propext`, `Classical.choice` and `Quot.sound`.
+
+Total required-check wall time: 209.55s;
+summed child CPU: 377.10s.
+Production build: 3.57s;
+required regressions: 172.48s.
+Independent `python3 scripts/check.py --scope literature --output-dir
+.lake/mogulskii-actual-levy-tightness-literature` passed all ten preserved
+proofs in 42.00s total wall time and
+47.40s summed child CPU.
+Toolchain: `leanprover/lean4:v4.36.0-rc2`;
+Mathlib: `26573066084e6e2aa8526ea358bc43b66d96f970`. No dependency pin,
+axiom allowance, thesis source, PDF or `main` changed.
+
+The next Gaussian adapter should first reuse
+`RandomWalk.FunctionalLimit.Normal.eventually_measure_blockPrefixExceedance_le_of_gaussian`
+in `Normal/BlockTail.lean`, rather than add a finite-variance assumption.
+It already uses normal-domain truncated profiles. Its current positivity
+input is `∀ n>0, Bₙ>0`, whereas the actual source path laws permit arbitrary
+finite prefixes and scalar attraction supplies eventual positivity; that
+interface difference still requires a checked repair. The existing
+`IsStrictlyAlphaStable.exists_gaussianReal_zero` identifies the index-two
+reference law, but its normalization and variance transfer have not been
+assembled here. These are pending obligations, not new assumptions added
+to the completed non-Gaussian theorem.
