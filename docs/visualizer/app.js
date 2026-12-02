@@ -264,7 +264,7 @@ function render() {
   if (state.page === "simulation") renderPlot();
 }
 
-fetch("manifest.json").then((response) => response.json()).then((data) => {
+fetch(new URL("manifest.json", import.meta.url)).then((response) => response.json()).then((data) => {
   manifest = data;
   render();
 }).catch((error) => {

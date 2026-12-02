@@ -1,5 +1,9 @@
 name = "BranchingProcess"
 version = "0.1.0"
+description = "Lean 4 and Mathlib formalization of branching processes, branching random walks, spine decompositions, stopping lines, N-selection, and small deviations."
+keywords = ["math", "probability", "lean4", "mathlib", "formalization", "galton-watson", "branching-process", "branching-random-walk", "spine-decomposition", "stopping-lines", "n-selection", "small-deviations"]
+homepage = "https://maix00.github.io/BranchingProcess/"
+license = "Apache-2.0"
 defaultTargets = ["BranchingProcess"]
 
 [[require]]

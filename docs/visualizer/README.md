@@ -22,14 +22,21 @@ node scripts/check-visualizer-manifest.mjs
 python3 -m http.server 4173 --directory docs/visualizer
 ```
 
-Open <http://localhost:4173>. Query parameters can select a surface directly:
+Open <http://localhost:4173> for the static project overview. The interactive
+lab is at <http://localhost:4173/lab/>. Query parameters can select a surface
+directly in the lab:
 
 ```text
-?page=library&object=walk-position
-?page=simulation&demo=corridor&object=m2-energy
+lab/?page=library&object=walk-position
+lab/?page=simulation&demo=corridor&object=m2-energy
 ```
 
 To add another page entry, add an object to `manifest.json`, include its exact
 Lean name and module, then optionally attach it to a demo's `objects` list.
 The library index, inspector, dependency list, and source link are generated
 from the same entry.
+
+The Pages workflow runs `node scripts/build-pages-site.mjs` after checking the
+Lean declarations. It generates the selected declaration index at `/api/`,
+plus `robots.txt` and `sitemap.xml`; run it locally after changing the
+manifest to preview the same files.

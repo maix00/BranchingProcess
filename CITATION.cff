@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "BranchingProcess: A Lean 4 Formalization of Branching Processes"
+version: 0.1.0
+authors:
+  - family-names: Wang
+    given-names: Yiyang
+    email: wang_yi_yang@foxmail.com
+repository-code: "https://github.com/maix00/BranchingProcess"
+url: "https://maix00.github.io/BranchingProcess/"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - probability
+  - Galton–Watson processes
+  - branching processes
+  - branching random walks
+  - spine decomposition
+  - stopping lines
+  - N-selection
+  - small deviations
