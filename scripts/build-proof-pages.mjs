@@ -1,4 +1,8 @@
 import fs from 'node:fs';
+import {renderInstant} from './docs/time.mjs';
+import {siteHeader, breadcrumbs,sitePath} from './docs/site-layout.mjs';
+import {renderExperiment} from './docs/experiment-embed.mjs';
+import {renderMath,renderProofText} from './docs/proof-math.mjs';
 import { createAnnotationRenderer } from './docs/annotations/render.mjs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -22,15 +26,8 @@ for (const s of Object.values(bundle.sources)) {
   check(crypto.createHash('sha256').update(s.text).digest('hex') === s.sha256, `snapshot hash mismatch: ${s.path}`);
   check(!/^\s*(?:axiom|.*\bsorry\b)/m.test(s.text), `unreviewed axiom/sorry in ${s.path}`);
 }
-function math(tex) {
-  const rendered = mathBundle.entries[tex];
-  check(rendered && rendered.includes('<math ') && rendered.includes('application/x-tex'), `Missing pre-rendered TeX: ${tex}`);
-  check(!/<script|<iframe|<img|javascript:/i.test(rendered), 'Unsafe math fragment');
-  return rendered;
-}
-function prose(text) {
-  return text.split(/(\$[^$]+\$)/g).map(part => part.startsWith('$') && part.endsWith('$') ? math(part.slice(1,-1)) : esc(part)).join('');
-}
+const math = renderMath;
+const prose = renderProofText;
 function source(key,needle) {
   const s = bundle.sources[key]; check(s,`unknown source ${key}`);
   const lines = s.text.split('\n');
@@ -56,8 +53,7 @@ const assumptions = `<section id="assumptions"><h2>Model and hypotheses</h2>${as
 function annotationContext(page) {
   const ids = new Set(['model','scales',...page.steps.flatMap(step => step.parameters)]);
   const declarationSource = source(page.source, `theorem ${page.declaration}`);
-  const namespace = 'ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.' + (page.source === 'speed' ? 'Frontier.AsymptoticSpeed.' : 'EndpointDeviation.');
-  const document = {schemaVersion:1, declaration:{name:namespace+page.declaration,sourceVersion:bundle.commit,sourceUri:declarationSource.url}, entries:parameters.rows.filter(row => ids.has(row.id)).map(row => ({
+  const document = {schemaVersion:1, declaration:{name:page.leanName,sourceVersion:bundle.commit,sourceUri:declarationSource.url}, entries:parameters.rows.filter(row => ids.has(row.id)).map(row => ({
     id:row.id,label:row.id,scope:`${bundle.commit}:${bundle.sources[row.source].path}:${row.scope}`,symbols:row.symbols,reviewStatus:row.reviewStatus,
     meaning:row.meaning,constraints:row.constraints,choiceOrder:row.choiceOrder,motivation:row.motivation,
     uses:page.steps.flatMap((step,i) => step.parameters.includes(row.id) ? [{label:step.title+(step.figure ? ' (with diagram)' : ''),href:`#step-${i+1}`,kind:'step'}] : []),
@@ -66,15 +62,18 @@ function annotationContext(page) {
   return {document,renderer:createAnnotationRenderer(document,{renderMath:math,renderText:prose,escapeHtml:esc,prefix:page.id})};
 }
 function shell(title,description,route,body) {
- return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} — BranchingProcess</title><meta name="description" content="${esc(description)}"><meta name="robots" content="index,follow"><link rel="canonical" href="${site}proofs/${route}"><link rel="stylesheet" href="${route ? '../../' : '../'}site.css"><link rel="stylesheet" href="${route ? '../' : './'}katex/katex.min.css"><link rel="stylesheet" href="${route ? '../' : './'}proofs.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="${route ? '../../' : '../'}">Branching<span>Process</span></a><nav aria-label="Main navigation"><a href="${site}mathematics/">Mathematics</a><a href="${site}api/">Lean API</a><a href="${site}lab/">Interactive lab</a><a href="${site}simulation/">Simulation</a><a href="${site}proofs/" ${route ? '' : 'aria-current="page"'}>Readable proofs</a></nav></header><main id="main" class="proof-page"><p class="eyebrow">Source-mapped mathematical exposition · pilot</p><h1>${esc(title)}</h1>${body}</main><footer class="site-footer"><a href="${repo}">GitHub source</a> · <a href="${site}proofs/">Proof index</a></footer></body></html>`;
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} — BranchingProcess</title><meta name="description" content="${esc(description)}"><meta name="robots" content="index,follow"><link rel="canonical" href="${site}proofs/${route}"><link rel="stylesheet" href="${route ? '../../' : '../'}site.css"><link rel="stylesheet" href="${sitePath}catalogue.css"><link rel="stylesheet" href="${route ? '../' : './'}katex/katex.min.css"><link rel="stylesheet" href="${route ? '../' : './'}proofs.css"></head><body><a class="skip-link" href="#main">Skip to content</a>${siteHeader()}<main id="main" class="proof-page"><p class="eyebrow">Source-mapped mathematical exposition · pilot</p><h1>${esc(title)}</h1>${body}</main><footer class="site-footer"><a href="${repo}">GitHub source</a> · <a href="${site}proofs/">Proof index</a><p>Mathematical source snapshot: ${renderInstant(bundle.sourceInstant)}</p></footer><script src="${sitePath}local-time.js" defer></script></body></html>`;
 }
+const catalogue = JSON.parse(fs.readFileSync(path.join(root,'docs/site/catalogue.json')));
 const provenance = `<aside class="provenance"><strong>Preflight snapshot, not the published main theorem version.</strong><p>Source commit <a href="${repo}/tree/${bundle.commit}"><code>${bundle.commit}</code></a> · <a href="${bundle.ci}">successful Lean CI at that commit</a>. Compared with main <code>${bundle.mainCompared.slice(0,10)}</code>. Lean checks the formal declarations; it does not certify the semantic equivalence of this prose. The mathematical exposition and selected dependency links were reviewed against the source; they are not an automatic proof translation or a complete dependency graph.</p></aside>`;
 fs.mkdirSync(directory,{recursive:true});
 for (const p of pages) {
  check(/^[a-z-]+$/.test(p.id),'invalid proof route');
  const annotations = annotationContext(p);
+ const context = breadcrumbs([{title:'Topics',href:sitePath+'topics/'},{title:p.title,href:sitePath+'results/proof-'+p.id+'/'},{title:'Proof'}]) + `<p>Related topics: ${p.topics.map(id => {const t=catalogue.topics.find(t=>t.id===id);if(!t)throw Error('Unknown topic '+id);return `<a href="${sitePath}topics/${id}/">${esc(t.title)}</a>`;}).join(' · ')}</p>`;
+ const experiments = catalogue.experiments.filter(x=>x.proofs.includes(p.id)).map(x=>{const data=JSON.parse(fs.readFileSync(path.join(root,'docs/visualizer',x.artifact)));return renderExperiment(data,sitePath+path.posix.dirname(x.artifact));}).join('');
  const matched = records[p.source].filter(r => r.name === p.declaration && r.type === 'theorem');
- check(matched.length === 1, `MerLean census missing or ambiguous: ${p.declaration}`);
+ check(matched.length === 1 && matched[0].full_name === p.leanName, `MerLean census missing/ambiguous or wrong namespace: ${p.declaration}`);
  const theorem=source(p.source,`theorem ${p.declaration}`);
  check(matched[0].line === theorem.line, 'MerLean/source line mismatch');
  check(!theorem.identicalToMain,'update provenance for main-identical theorem');
@@ -86,7 +85,7 @@ for (const p of pages) {
   return `<section id="step-${i+1}"><h2>${esc(step.title)}</h2>${annotations.renderer.links(step.parameters)}<p>${prose(step.text)}</p>${step.link ? `<p><a href="../${step.link}/">Read the ${esc(step.link)} proof →</a></p>` : ''}${step.figure ? figure(step.figure) : ''}<details><summary>Lean source mapping: ${esc(s.path.split('/').slice(-3).join('/'))}, line ${s.line}</summary><p><a href="${s.url}">Open immutable source at this step</a>. Selected reference, not a kernel-extracted dependency.</p><pre><code>${esc(s.excerpt)}</code></pre></details></section>`;
  }).join('');
  const toc=p.steps.map((s,i)=>`<li><a href="#step-${i+1}">${esc(s.title.replace(/^\d+\. /, ""))}</a></li>`).join('');
- const body=`${provenance}<p class="lead">${prose(p.statement)}</p><div class="formula">${math(p.formula)}</div><p class="scope">${prose(p.scope)}</p>${annotations.renderer.links(["model","scales"])}${assumptions}<nav aria-label="Proof steps"><ol>${toc}</ol></nav>${steps}${annotations.renderer.glossary(annotations.document.entries.map(entry => entry.id))}<p><a href="annotations.json">Download scoped parameter annotations</a> · <a href="../annotation-schema.json">Annotation schema</a></p><section><h2>Exact formal statement</h2><p><a href="${theorem.url}">${esc(p.declaration)}</a></p><details><summary>Show all formal hypotheses and the conclusion</summary><pre><code>${esc(statement)}</code></pre></details></section>`;
+ const body=`${context}${provenance}<p class="lead">${prose(p.statement)}</p><div class="formula">${math(p.formula)}</div><p class="scope">${prose(p.scope)}</p>${annotations.renderer.links(["model","scales"])}${assumptions}<nav aria-label="Proof steps"><ol>${toc}</ol></nav>${steps}${annotations.renderer.glossary(annotations.document.entries.map(entry => entry.id))}<p><a href="annotations.json">Download scoped parameter annotations</a> · <a href="../annotation-schema.json">Annotation schema</a></p><section><h2>Exact formal statement</h2><p><a href="${theorem.url}">${esc(p.declaration)}</a></p><details><summary>Show all formal hypotheses and the conclusion</summary><pre><code>${esc(statement)}</code></pre></details></section>${experiments}`;
  fs.mkdirSync(path.join(directory,p.id),{recursive:true});
  fs.writeFileSync(path.join(directory,p.id,'annotations.json'),JSON.stringify(annotations.document,null,2)+'\n');
  fs.writeFileSync(path.join(directory,p.id,'index.html'),shell(p.title,p.description,`${p.id}/`,body));

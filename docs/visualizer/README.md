@@ -56,3 +56,8 @@ illustration, not theorem evidence. The JSON records the model, parameters,
 seed derivation, Python version, sample standard deviation, standard error,
 descriptive normal-approximation interval, candidate-position count, and local
 elapsed time.
+
+The current site is generated through `scripts/build-pages-site.mjs` from the
+catalogue and proof records. See `docs/site/README.md` for the directory boundary
+and authoring workflow. The standalone lab and simulation HTML routes have been
+retired; existing code/data assets are retained for reuse, not linked as a gallery.

@@ -147,6 +147,9 @@ def make_plan(args, changed, before, after, graph):
     steps = []
     if scope == 'full':
         steps = [('tooling', [sys.executable, '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_*.py']),
+                 ('static-components', ['node', '--test', 'scripts/docs/site-components.test.mjs',
+                                        'scripts/docs/annotations/render.test.mjs', 'scripts/test_ci_pages_policy.mjs']),
+                 ('static-pages', ['node', 'scripts/build-pages-site.mjs']),
                  ('build', ['lake', 'build']),
                  ('visualizers', ['node', 'scripts/check-visualizer-manifest.mjs']),
                  ('regressions', [sys.executable, 'scripts/run-all-lean-tests.py', '--jobs', str(args.jobs),

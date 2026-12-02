@@ -1,10 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://maix00.github.io/BranchingProcess/</loc></url>
+  <url><loc>https://maix00.github.io/BranchingProcess/topics/</loc></url>
   <url><loc>https://maix00.github.io/BranchingProcess/mathematics/</loc></url>
+  <url><loc>https://maix00.github.io/BranchingProcess/search/</loc></url>
+  <url><loc>https://maix00.github.io/BranchingProcess/install/</loc></url>
+  <url><loc>https://maix00.github.io/BranchingProcess/topics/construction-and-recursion/</loc></url>
+  <url><loc>https://maix00.github.io/BranchingProcess/topics/order-and-selection/</loc></url>
+  <url><loc>https://maix00.github.io/BranchingProcess/topics/convergence-and-integrability/</loc></url>
+  <url><loc>https://maix00.github.io/BranchingProcess/topics/path-constraints-and-tails/</loc></url>
+  <url><loc>https://maix00.github.io/BranchingProcess/results/walk-of-increments/</loc></url>
+  <url><loc>https://maix00.github.io/BranchingProcess/results/walk-position/</loc></url>
+  <url><loc>https://maix00.github.io/BranchingProcess/results/surviving-particles/</loc></url>
+  <url><loc>https://maix00.github.io/BranchingProcess/results/finite-step-corridor/</loc></url>
+  <url><loc>https://maix00.github.io/BranchingProcess/results/step-corridor-class/</loc></url>
+  <url><loc>https://maix00.github.io/BranchingProcess/results/continuous-admissible-energy/</loc></url>
+  <url><loc>https://maix00.github.io/BranchingProcess/results/proof-endpoint/</loc></url>
+  <url><loc>https://maix00.github.io/BranchingProcess/results/proof-single-root/</loc></url>
+  <url><loc>https://maix00.github.io/BranchingProcess/results/proof-speed/</loc></url>
   <url><loc>https://maix00.github.io/BranchingProcess/api/</loc></url>
-  <url><loc>https://maix00.github.io/BranchingProcess/lab/</loc></url>
-  <url><loc>https://maix00.github.io/BranchingProcess/simulation/</loc></url>
   <url><loc>https://maix00.github.io/BranchingProcess/proofs/</loc></url>
   <url><loc>https://maix00.github.io/BranchingProcess/proofs/endpoint/</loc></url>
   <url><loc>https://maix00.github.io/BranchingProcess/proofs/single-root/</loc></url>
