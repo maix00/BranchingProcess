@@ -2357,6 +2357,20 @@
       "declarations": [
         "LiteratureProofTest.Mogulskii1974.EndpointBlocks.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon"
       ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/BlockEvents.lean": {
+      "category": "required",
+      "declarations": [
+        "MeasureTheory.ProbabilityMeasure.tendsto_map_scalePath",
+        "ProbabilityTheory.IsLevyProcess.tendsto_scaledPathLaw_of_timeRatio",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_oscillationInOpenTube",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_scaled_oscillationInOpenTube",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_rangeInOpenIntervalEndsIn",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_scaled_rangeInOpenIntervalEndsIn",
+        "ProbabilityTheory.IsLevyProcess.endpoint_probability_liminf_of_timeRatio",
+        "ProbabilityTheory.IsLevyProcess.range_probability_limsup_of_timeRatio",
+        "ProbabilityTheory.IsStableClockProcessLaw.tendsto_inv_rpow_mul_log_openEndpoint"
+      ]
     }
   }
 }

@@ -1656,3 +1656,17 @@ The replaced stable `BlockBounds`, `Blocks/EntranceFactorization` and
 Their direct proofs and original stable time-space normalization are preserved
 in the separate advisory `LiteratureProofTest/Mogulskii1974/{FixedCutCorridors,EndpointBlocks}`
 entries. Stable escape-rate and endpoint clients import the generic owners.
+
+### Canonical range/window law transfers (2026-12-02)
+
+| Object | Owner | Boundary and reuse |
+| --- | --- | --- |
+| Moving spatial scale of convergent càdlàg path laws | `Probability/ConvergenceInDistribution/CadlagPath/Scaling` | The former private corridor calculation is moved here; no positivity, process, or moment hypothesis. Corridor transfer calls it. |
+| Original-process range and open endpoint probabilities | `Probability/Process/Levy/PathLaw/Range` | Identifies events under the existing canonical horizon law, including zero horizon; no additional law construction. |
+| Inverse-time law convergence and event bounds | `Probability/Process/Levy/DomainOfAttraction/Corridor/{InverseTime,BlockEvents}` | The common law theorem owns the norming/functional step. Centered, range and terminal-window comparisons reuse it; no boundary-nullity or additional moment. |
+| Stable open terminal-window rate | `Probability/Process/Stable/SmallDeviation/EscapeRate/PathLaw/Endpoint` | A complete rate theorem from existing half-open window rates, not source-specific binning support. |
+
+All four new modules contain independently useful results and stay outside
+`Lemmas/`. The one-module canonical-evaluation helper is private. The
+unfinished slow-selection/rate assembly remains under the existing principal
+logarithmic-rate proof chain; no new parallel selector is introduced.

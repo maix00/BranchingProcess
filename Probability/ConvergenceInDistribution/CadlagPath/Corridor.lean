@@ -6,7 +6,7 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.ConvergenceInDistribution.DeterministicParameter
+public import Probability.ConvergenceInDistribution.CadlagPath.Scaling
 public import Probability.ConvergenceInDistribution.Portmanteau
 public import Topology.Cadlag.Skorokhod.Corridor.Scaling
 public import Topology.Cadlag.Skorokhod.Path.Separable
@@ -49,25 +49,6 @@ variable {ι : Type*} {l : Filter ι}
   {μs : ι → ProbabilityMeasure (CadlagPath unitInterval ℝ)}
   {μ : ProbabilityMeasure (CadlagPath unitInterval ℝ)}
   {scales : ι → ℝ} {scale : ℝ}
-
-private theorem tendsto_scaledPathLaw
-    (hμ : Tendsto μs l (nhds μ)) (hc : Tendsto scales l (nhds scale)) :
-    Tendsto (fun i => (μs i).map (scalePath (scales i))) l
-      (nhds (μ.map (scalePath scale))) := by
-  let g : CadlagPath unitInterval ℝ × ℝ → CadlagPath unitInterval ℝ :=
-    fun p => scalePath p.2 p.1
-  have hg : Continuous g := continuous_scalePath.comp continuous_swap
-  have h := tendsto_map_prod_dirac_of_tendsto μs μ hμ scales scale hc g hg
-  have heq (ν : ProbabilityMeasure (CadlagPath unitInterval ℝ)) (c : ℝ) :
-      (ν.prod (diracProba c)).map g = ν.map (scalePath c) := by
-    apply Subtype.ext
-    change ((ν : Measure _).prod (Measure.dirac c)).map g =
-      (ν : Measure _).map (scalePath c)
-    rw [Measure.prod_dirac, Measure.map_map hg.measurable
-      (show Measurable (fun x : CadlagPath unitInterval ℝ => (x, c)) from
-        measurable_id.prodMk measurable_const)]
-    rfl
-  simpa only [heq] using h
 
 private theorem scaled_measure_open
     (ν : ProbabilityMeasure (CadlagPath unitInterval ℝ))
@@ -113,7 +94,7 @@ theorem corridor_probability_bounds_of_tendsto_scale
         (μ : Measure _) (rangeInClosedInterval (lower / scale) (upper / scale)) := by
   have hscales : ∀ᶠ i in l, 0 < scales i :=
     hc.eventually (eventually_gt_nhds hscale)
-  have h := tendsto_scaledPathLaw hμ hc
+  have h := tendsto_map_scalePath hμ hc
   have hprob : (fun i => ((μs i).map (scalePath (scales i)) : Measure _)
         (rangeInOpenInterval lower upper)) =ᶠ[l]
       (fun i => (μs i : Measure _)

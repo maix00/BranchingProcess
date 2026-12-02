@@ -1629,3 +1629,101 @@ an architectural entry list still naming the removed stable module. The
 final commands above were rerun only after those issues and their focused
 checks were resolved. Reports and full compiler/axiom output are retained
 in the named ignored directories; no generated reports are committed.
+
+## Range and open endpoint transfer (2026-12-02)
+
+Rechecked original p. 763 immediately after (44): the upper bound invokes
+Lemma 3 (31)--(32), and the lower bound invokes (33)--(34). Their events
+are not interchangeable with the centered block in (44). In particular,
+centered-corridor positivity does not itself identify an endpoint-window rate.
+
+### Common law and probability comparisons
+
+`IsLevyProcess.tendsto_scaledPathLaw_of_timeRatio` extracts the common law
+convergence from the former inverse-time corridor proof. If
+`mₙ/κ(xₙ)→a^α>0`, then
+
+```text
+Law(t ↦ X(mₙt)/xₙ) ⇒ Law(t ↦ aY(t)),  0≤t≤1.
+```
+
+It derives the rounded-block norming ratio and uses the existing functional
+limit; neither tightness nor the displayed law convergence is an input.
+`ProbabilityMeasure.tendsto_map_scalePath` owns the moved continuous-mapping
+calculation, including zero and negative limiting multipliers. The original
+corridor probability bounds now call this common law result, rather than
+retaining a second norming/functional-limit argument. The independently
+recovered reference inverse-time proof remains in the existing literature
+entry; no additional parallel production proof or compatibility alias is added.
+
+The canonical path-law identities in `Levy/PathLaw/Range` cover rational
+oscillation events and unpinned open corridor/terminal-window events, including
+zero physical horizon. They do not define a second path law.
+`DomainOfAttraction/Corridor/BlockEvents` proves, for fixed `a>0`:
+
+```text
+Q(O(l/a,u/a;c/a,d/a)) ≤ liminf P(O(lxₙ,uxₙ;cxₙ,dxₙ) to mₙ),
+limsup P(range to mₙ < w xₙ) ≤ Q(range < (w+δ)/a), δ>0.
+```
+
+Here `O` includes a positive uniform corridor margin and an open terminal
+window. The range on the right is represented by the existing zero-start
+range event of half-width `(w+δ)/(2a)`. The upper proof reuses the existing
+closed-oscillation Portmanteau theorem; it does not replace range by a
+centered corridor. The lower proof uses the open endpoint event directly.
+Neither comparison requires two-sided mass, a moment, `xₙ/Bₙ→0`, or zero
+mass on an event boundary.
+
+### Stable reference endpoint rate
+
+`Stable/SmallDeviation/EscapeRate/PathLaw/Endpoint` proves that the open
+window has the *same* constant as the existing stable range rate. For
+`-1<d<1`, `-1<c<b≤1`, and `r>0`, it gives
+
+```text
+a^(-α) log Q(O((d-1)r/a,(d+1)r/a;(d+c)r/a,(d+b)r/a)) → C/r^α.
+```
+
+The smaller `Ioc(c,(c+b)/2)` window is contained in `Ioo(c,b)`, which is
+contained in `Ioc(c,b)`. Both bounding rates are calls to the existing
+shifted endpoint theorem, and the supplied range limit identifies their
+constant by uniqueness. Eventual positivity is proved before applying log
+monotonicity. This avoids inferring open-window rates from endpoint
+atom-nullity, and does not repeat the stable escape-rate argument.
+
+### Exact remaining obligation
+
+These are fixed-multiplier event transfers and the stable *reference* endpoint
+rate. They are not yet the actual source range/window log rates along the
+slow multiplier. A fixed-`a` eventual probability bound cannot simply be
+substituted at `a=aₙ→∞`. The existing slow selector must preserve the range
+upper comparison and all seven inner endpoint comparisons simultaneously,
+together with its (43)--(44) conditions. The subsequent finite-window minimum,
+covered-time logarithmic bounds, and spatial-width squeeze still have to be
+assembled. Full-horizon constant identification, raw right-continuous-model
+càdlàg modification existence, and remaining path-class geometry stay open.
+No counterexample or source error is claimed. No thesis/PDF/main or dependency
+revision is changed in this stage.
+
+### Event-transfer stage verification
+
+```text
+python3 scripts/check.py --public-api --output-dir .lake/mogulskii-event-transfer-full
+python3 scripts/check.py --scope literature --output-dir .lake/mogulskii-event-transfer-literature
+```
+
+Both processes and every reported step exited 0. The required run passed
+12,273 production build tasks, all 180 Lean regressions with registered named
+axiom inventories, 67 tooling tests, visualizer validation, 12 public-entry
+import checks and general-layer boundaries, and Mathlib style on 1,940
+production modules. The new regression checks zero limiting spatial scale
+and zero physical horizon, and audits all nine added public declarations.
+Required wall time: 321.775 seconds; aggregate child CPU:
+615.338 seconds. The separate sequential advisory run passed all 17
+literature entries, including the recovered inverse-time, fixed-cut and
+endpoint-block arguments. Advisory wall time: 78.159 seconds;
+aggregate child CPU: 89.820 seconds. These are incremental local
+measurements, not cache-hit-rate measurements. Toolchain and Mathlib pin
+are unchanged. Focused intermediate failures and their corrections remain
+in ignored `.lake/mogulskii-{inverse-path-law,block-events,open-endpoint-rate}.log`;
+only the final successful full and advisory reports support the pass claim.

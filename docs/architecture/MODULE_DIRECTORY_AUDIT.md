@@ -29326,3 +29326,20 @@ The seven-window deterministic definitions have their own path-event owner
 independent-increment or stable-law namespace. The three replaced stable
 modules are removed and all callers/imports updated. Independent source
 recoveries preserve the previous proofs in the literature-test category.
+
+## Canonical range/window transfers (2026-12-02)
+
+The real càdlàg `scalePath` continuous mapping calculation moved from the
+private corridor proof to `ConvergenceInDistribution/CadlagPath/Scaling`.
+The old private body was removed and its existing caller uses the new owner.
+`Levy/PathLaw/Range` identifies range and endpoint events using the existing
+canonical realization. It is separate from stable attraction. `Corridor/InverseTime`
+now owns the common scaled-law limit; `BlockEvents` derives the genuinely
+open endpoint lower bound and widened range upper bound. `Stable/.../PathLaw/Endpoint`
+derives an open-window escape rate from existing half-open rates using inner
+and outer windows. Each new file is a mathematical peer interface; none is
+a proof-specific bin or parameter-selection lemma. The single-file horizon
+evaluation helper remains private. No directory gains a duplicate `Lemmas`
+grouping, stem conflict, or more than eight direct Lean files. The actual
+slow-selector and full-horizon constant obligations remain explicit in the
+checklist and proof-route audit.

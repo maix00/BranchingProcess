@@ -15,6 +15,9 @@ public import Probability.Distributions.Stable.Attraction.Norming.Asymptotics.In
 
 ## Public declarations
 
+- `ProbabilityTheory.IsLevyProcess.tendsto_scaledPathLaw_of_timeRatio`:
+  the actual laws scaled by `xₙ` converge to the stable law scaled by `a`,
+  whenever `mₙ/κ(xₙ)→a^α>0`; no event-boundary hypothesis is needed.
 - `ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_timeRatio`:
   if deterministic integer times satisfy `mₙ/κ(xₙ)→a^α>0`, the source
   corridor probabilities have the limiting stable open/closed bounds at
@@ -50,6 +53,66 @@ open scoped Topology NNReal
 
 namespace ProbabilityTheory.IsLevyProcess
 
+/-- At any integer block times with `mₙ/κ(xₙ)→a^α`, the actual path laws
+scaled by `xₙ` converge to the stable path law scaled by `a`. This keeps range
+and endpoint events on the same source path law. -/
+theorem tendsto_scaledPathLaw_of_timeRatio
+    {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
+    {P : Measure Ω} [IsProbabilityMeasure P]
+    {P' : Measure Ω'} [IsProbabilityMeasure P']
+    {X : ℝ≥0 → Ω → ℝ} (h : IsLevyProcess X P)
+    (ν μ : ProbabilityMeasure ℝ)
+    (hν : (ν : Measure ℝ) = P.map (fun ω => X 1 ω))
+    {α : ℝ} {Y : ℝ≥0 → Ω' → ℝ}
+    (hY : IsStableLevyProcess α (μ : Measure ℝ) Y P')
+    {normalization : ℕ → ℝ}
+    (hDOA : IsInDomainOfAttractionAlong (ν : Measure ℝ) (μ : Measure ℝ)
+      normalization (fun _ => 0))
+    (hcenter : α = 1 → RandomWalk.FunctionalLimit.Stable.IsMogulskiiIndexOneCentered
+      (ν : Measure ℝ) normalization)
+    (hinverse : Tendsto (fun n => stableScaleTime α (ν : Measure ℝ) (normalization n) /
+      (n : ℝ)) atTop (nhds 1))
+    {scale : ℕ → ℝ} (hscale : Tendsto scale atTop atTop)
+    {a : ℝ} (ha : 0 < a) {time : ℕ → ℕ}
+    (ht : Tendsto time atTop atTop)
+    (htime : Tendsto (fun n => (time n : ℝ) /
+      stableScaleTime α (ν : Measure ℝ) (scale n)) atTop (nhds (a ^ α))) :
+    Tendsto (fun n => (h.unitIntervalPathLaw (time n : ℝ≥0)).map (scalePath (scale n)⁻¹))
+      atTop (nhds ((hY.toIsLevyProcess.unitIntervalPathLaw 1).map (scalePath a))) := by
+  have hs := hY.increments.strictlyStable
+  have hslow := hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable hs
+  have hα₀ := hs.isAlphaStable.alpha_pos
+  have hα₂ := hs.isAlphaStable.alpha_le_two
+  have hnormTop := hDOA.tendsto_scale_atTop hs.isAlphaStable
+  have hratio0 := tendsto_normalization_div_scale_of_blockLengthRatio hnormTop hinverse
+    hα₀ hα₂ hslow hscale (Real.rpow_pos_of_pos ha α) ht htime
+  have hroot : (a ^ α) ^ (1 / α) = a := by
+    rw [← Real.rpow_mul ha.le]
+    have hm : α * (1 / α) = 1 := by field_simp [hα₀.ne']
+    rw [hm, Real.rpow_one]
+  have hratio : Tendsto (fun n => normalization (time n) / scale n) atTop (nhds a) := by
+    simpa only [hroot] using hratio0
+  have hpath := (h.tendsto_normalizedPathLaw_of_stable_attraction ν μ hν hY hDOA hcenter).comp ht
+  have hmapped := ProbabilityMeasure.tendsto_map_scalePath hpath hratio
+  apply hmapped.congr'
+  filter_upwards [ht.eventually hDOA.eventually_scale_pos, hscale.eventually_gt_atTop 0]
+    with n hB hx
+  apply Subtype.ext
+  change Measure.map (scalePath (normalization (time n) / scale n))
+      (Measure.map (scalePath (normalization (time n))⁻¹)
+        (h.unitIntervalPathLaw (time n : ℝ≥0) : Measure _)) =
+        Measure.map (scalePath (scale n)⁻¹)
+          (h.unitIntervalPathLaw (time n : ℝ≥0) : Measure _)
+  have hm (c : ℝ) : Measurable (scalePath c : CadlagPath unitInterval ℝ → _) :=
+    (continuous_scalePath.comp (continuous_const.prodMk continuous_id)).measurable
+  rw [Measure.map_map (hm _) (hm _)]
+  congr 1
+  funext f
+  apply CadlagPath.ext
+  intro t
+  simp only [Function.comp_def, scalePath_apply]
+  field_simp [hB.ne', hx.ne']
+
 /-- A deterministic block time asymptotic to `a^α κ(xₙ)` has the stable
 open/closed corridor probability bounds at radius `1/a`. This is the general
 time-ratio transfer behind Mogul'skii (1974), Theorem 4, (39)--(44). -/
@@ -82,34 +145,45 @@ theorem corridor_probability_bounds_of_timeRatio
         (-(scale n)) (scale n))) ≤
       (hY.toIsLevyProcess.unitIntervalPathLaw 1 : Measure (CadlagPath unitInterval ℝ))
         (rangeInClosedInterval (-1 / a) (1 / a)) := by
-  have hs := hY.increments.strictlyStable
-  have hslow := hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable hs
-  have hα₀ := hs.isAlphaStable.alpha_pos
-  have hα₂ := hs.isAlphaStable.alpha_le_two
-  have hnormTop := hDOA.tendsto_scale_atTop hs.isAlphaStable
-  have hratio0 := tendsto_normalization_div_scale_of_blockLengthRatio hnormTop hinverse
-    hα₀ hα₂ hslow hscale (Real.rpow_pos_of_pos ha α) ht htime
-  have hroot : (a ^ α) ^ (1 / α) = a := by
-    rw [← Real.rpow_mul ha.le]
-    have hm : α * (1 / α) = 1 := by field_simp [hα₀.ne']
-    rw [hm, Real.rpow_one]
-  have hratio : Tendsto (fun n => normalization (time n) / scale n) atTop (nhds a) := by
-    simpa only [hroot] using hratio0
-  have hpath := (h.tendsto_normalizedPathLaw_of_stable_attraction ν μ hν hY hDOA hcenter).comp ht
-  have hb := ProbabilityMeasure.corridor_probability_bounds_of_tendsto_scale
-    hpath hratio ha (-1) 1
+  have hpath := h.tendsto_scaledPathLaw_of_timeRatio ν μ hν hY hDOA hcenter
+    hinverse hscale ha ht htime
+  have hb := ProbabilityMeasure.corridor_probability_bounds_of_tendsto_scale hpath
+    (tendsto_const_nhds : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (nhds 1))
+    (by norm_num : (0 : ℝ) < 1) (-1) 1
+  simp only [div_one] at hb
+  have hmapOpen :
+      (((hY.toIsLevyProcess.unitIntervalPathLaw 1).map (scalePath a)) : Measure _)
+          (rangeInOpenInterval (-1) 1) =
+        (hY.toIsLevyProcess.unitIntervalPathLaw 1 : Measure _)
+          (rangeInOpenInterval (-1 / a) (1 / a)) := by
+    rw [ProbabilityMeasure.toMeasure_map, Measure.map_apply
+      (show Measurable (scalePath a : CadlagPath unitInterval ℝ → _) from
+        (continuous_scalePath.comp (continuous_const.prodMk continuous_id)).measurable)
+      (measurableSet_rangeInOpenInterval _ _)]
+    congr 1
+    ext f
+    exact mem_rangeInOpenInterval_scalePath_iff ha f
+  have hmapClosed :
+      (((hY.toIsLevyProcess.unitIntervalPathLaw 1).map (scalePath a)) : Measure _)
+          (rangeInClosedInterval (-1) 1) =
+        (hY.toIsLevyProcess.unitIntervalPathLaw 1 : Measure _)
+          (rangeInClosedInterval (-1 / a) (1 / a)) := by
+    rw [ProbabilityMeasure.toMeasure_map, Measure.map_apply
+      (show Measurable (scalePath a : CadlagPath unitInterval ℝ → _) from
+        (continuous_scalePath.comp (continuous_const.prodMk continuous_id)).measurable)
+      (measurableSet_rangeInClosedInterval _ _)]
+    congr 1
+    ext f
+    exact mem_rangeInClosedInterval_scalePath_iff ha f
   have heq : (fun n : ℕ =>
-      (((h.unitIntervalPathLaw (time n : ℝ≥0)).map (scalePath (normalization (time n))⁻¹)) :
-        Measure (CadlagPath unitInterval ℝ))
-        (rangeInOpenInterval (-1 / (normalization (time n) / scale n))
-          (1 / (normalization (time n) / scale n)))) =ᶠ[atTop]
+      (((h.unitIntervalPathLaw (time n : ℝ≥0)).map (scalePath (scale n)⁻¹)) : Measure _)
+        (rangeInOpenInterval (-1) 1)) =ᶠ[atTop]
       (fun n : ℕ => P (fullSegmentCorridorEvent X 0 (time n : ℝ≥0)
         (-(scale n)) (scale n))) := by
-    filter_upwards [ht.eventually hDOA.eventually_scale_pos, hscale.eventually_gt_atTop 0]
-      with n hB hx
-    rw [h.unitIntervalPathLaw_measure_scaled_rangeInOpenInterval _ (inv_pos.2 hB)]
-    congr 2 <;> field_simp [hB.ne', hx.ne']
-  simpa only [Function.comp_def, liminf_congr heq, limsup_congr heq] using hb
+    filter_upwards [hscale.eventually_gt_atTop 0] with n hx
+    rw [h.unitIntervalPathLaw_measure_scaled_rangeInOpenInterval _ (inv_pos.2 hx)]
+    simp only [div_inv_eq_mul, neg_one_mul, one_mul]
+  simpa only [hmapOpen, hmapClosed, liminf_congr heq, limsup_congr heq] using hb
 
 
 /-- The rounded-time probability comparison in Mogul'skii (1974), Theorem 4,
