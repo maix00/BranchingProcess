@@ -449,12 +449,15 @@ random start selected using future values.
 These results do not eliminate the tightness premise from
 `tendsto_normalizedPathLaw_of_stable_attraction_of_tight`. For
 `Xₙ(t)=X(nt)/Bₙ`, fixed-time marginal convergence is already established.
-The next step is to derive bounds uniform in short durations, and then the
-probabilities of the oscillation partitions required by
+The maximal-bound stage left uniform short-duration bounds and the
+probabilities of oscillation partitions as separate obligations. The following
+short-time stage proves the former for `α≠1`; the latter still needs to be
+connected to
 `isTightMeasureSet_range_of_eventually_compactRange_and_oscillationPartitions`.
-The remainder lower bound `q` in Ottaviani's inequality has not been deduced
-uniformly from scalar attraction. It is an explicit input to the general
-inequality, not a new assumption added to the attraction theorem. No
+At the maximal-bound stage, the remainder lower bound `q` in Ottaviani's
+inequality had not yet been deduced uniformly from scalar attraction; the
+short-time stage below closes this step for `α≠1`. The general inequality
+retains its explicit remainder input; the attraction application derives it. No
 conditional version of the target has been renamed unconditional.
 
 Bounded physical durations and durations of order `nδ` are different: the
@@ -490,3 +493,129 @@ Separate `python3 scripts/check.py --scope literature --output-dir
 `leanprover/lean4:v4.36.0-rc2`; Mathlib:
 `26573066084e6e2aa8526ea358bc43b66d96f970`. No dependency pin, axiom
 allowance, thesis source, PDF or `main` was changed.
+
+## Uniform short physical durations from scalar attraction (2026-12-02)
+
+The new statements cover `0<α<2`, **excluding `α=1`**. Their inputs are the
+original uncentered scalar attraction, a nondegenerate stable limit, and the
+Lévy-process hypotheses. No tail regular variation, inverse-norming identity,
+mean, finite variance, positive exponential moment, or path tightness is added.
+For every `ε,η>0`, the proved statements give some `δ>0` and `N` such that
+for every `n≥N`, every deterministic start `s≥0` and every `0≤d≤δn`,
+
+```text
+P(ε ≤ |X(s+d)−X(s)|/Bₙ) ≤ η,
+P(∃t∈[s,s+d], εBₙ < |X(t)−X(s)|) ≤ η.
+```
+
+These are uniform over physical times, not just a fixed scaled time, integer
+time, or a duration bounded independently of `n`.
+
+### Reused norming and discrete-block owners
+
+`IsInDomainOfAttractionAlong.exists_source_stable_norming` in
+`Stable/Attraction/Norming/Rescaling/Mogulskii.lean` already supplies an
+inverse-compatible norming `Aₙ` and `Bₙ/Aₙ→k>0`, with consistently rescaled
+stable limit. No second construction was added. The existing Tauberian result
+`isRegularlyVarying_twoSidedTail` supplies the tail hypothesis required by
+`Tightness.BlockTail`. For `α>1`, the existing
+`integrable_id_of_twoSidedTail_regularlyVarying` and
+`integral_eq_zero_of_index_gt_one` give integrability and zero mean; these are
+derived facts, not new assumptions. For `α<1`, the existing capped first-moment
+bound directly controls the truncation bias.
+
+The adapter `RandomWalk.FunctionalLimit.Stable.exists_eventually_shortBlock_bound_of_attraction`
+chooses a sufficiently small block fraction, invokes those existing block
+bounds, and compares `εBₙ` with `(εk/2)Aₙ` eventually. It gives
+`P(max_{1≤j≤⌊δn⌋}|Sⱼ|≥εBₙ)≤η` without reproducing the truncation proof.
+It belongs outside `Lemmas/` as a reusable random-walk consequence of scalar
+attraction. Its scalar assumptions and the exclusion of index one are explicit.
+
+### Deterministic-duration uniformity and continuous maxima
+
+`HasStationaryIncrements.eventually_uniform_measure_smul_increment_le`
+strengthens the existing bounded-duration remainder theorem to an eventual
+bound simultaneous in all deterministic starts and durations `d≤T`. The proof
+selects deterministic witnesses if uniformity fails and applies the already
+proved sequence result. Like that result, it uses a second-countable real
+normed state space, stationary increments, almost-sure càdlàg paths, measurable
+coordinates and a finite ambient measure; there is no independence, moment or
+zero-start input. It does not select random times depending on
+`ω` or infer a strong Markov property.
+
+`IsLevyProcess.exists_eventually_uniform_shortIncrement_bound_of_attraction`
+uses the integer-time marginal identity for `i=⌊d⌋`, the discrete maximum bound,
+and the preceding result for the remainder `d−⌊d⌋≤1`. The integer `i=0` is
+handled by the almost-sure zero starting value. The remainder estimate is
+uniform in the integer start; no union over `O(n)` remainders is taken.
+
+Finally `exists_eventually_uniform_shortMaximum_bound_of_attraction` applies
+the existing continuous-time Ottaviani inequality with thresholds `εBₙ/2`.
+The new short-increment bound makes every terminal remainder small with
+probability at least `1/2`. Thus the maximum probability is at most twice the
+terminal-increment tail probability. This removes the previously unproved
+uniform remainder probability **from this maximal-bound application**; the
+general Ottaviani inequality correctly retains it as a general premise.
+
+### Generic state-space audit
+
+Pinned Mathlib's `HasIndepIncrements` and its monotone time change impose no
+real-state restriction; `IsCadlag.range_subset_of_dense` is likewise generic.
+The earlier restriction came from this repository's finite block-vector and
+coordinate-projection chain. That chain is now generalized in place to an
+additive commutative group with measurable subtraction. Its finite sums are
+measurable because addition is `x−(0−y)`; a local instance derives measurable
+addition instead of requiring a redundant public hypothesis.
+
+The finite/countable/càdlàg/physical-interval maximal interfaces now accept a
+normed additive commutative group with measurable subtraction and measurable
+open sets (`OpensMeasurableSpace`, weakened from `BorelSpace`). No real scalar
+space, state-space separability or completeness is required. The unchanged
+real callers instantiate these general statements; there are no real-only
+copies or old-name aliases. Only local algebra changed (`ring` to `abel`, norms
+instead of absolute values). The required regression explicitly instantiates
+the physical-time statement at this generic type, without a separate
+`MeasurableAdd₂` instance. The genuine topological assumptions on the **time**
+domain of the dense-observation extension remain separate.
+
+### Remaining boundary of the result
+
+The full normalized-path convergence theorem still takes J₁ tightness.
+Continuous-time oscillation partitions and endpoint control have not yet been
+assembled from the new maximal estimates. In particular, a bound `≤η` for a
+chosen `δ(η)` cannot simply be union-bounded over `1/δ` windows to give the
+needed two-excursion estimate; the dependence between these parameters matters.
+The discrete source estimates retain their quantitative `O(δ)` cost, which is
+the next candidate for the continuous oscillation argument.
+
+Index one remains a proof gap, not a claim that the functional limit theorem
+fails there. The existing discrete helper takes the source sine-centering
+condition; the new raw-attraction adapter does not silently add that condition.
+A possible direct route is to bound the normalized truncated drift by comparing
+one full uncentered sum with its centered truncation: scalar convergence gives
+tightness of the former, while the established tail and truncated-second-moment
+bounds control the latter. This route has not yet been formalized. Stable
+corridor boundary nullity and final scale assembly also remain open.
+
+### Short-time and generic-state verification
+
+`python3 scripts/check.py --public-api --output-dir
+.lake/mogulskii-shorttime-full` passed 12,197 production tasks, 173 required
+Lean regressions, 67 tooling tests, visualizers, all reviewed axiom reports,
+import boundaries and Mathlib style. Four new public declarations are recorded
+in the existing central-registry entry for `Levy/StableAttraction.lean`; all
+use only `propext`, `Classical.choice` and `Quot.sound`. The generic-state
+maximum regression uses no scalar/vector-space structure, complete/separable
+state topology or measurable-addition instance. Existing real-valued callers
+and their axiom reports also passed.
+
+Total wall time: 254.95s; summed child CPU:
+442.37s (production build
+52.71s; required regressions
+169.13s). Separate
+`python3 scripts/check.py --scope literature --output-dir
+.lake/mogulskii-shorttime-literature` passed all ten preserved proofs in
+50.76s total wall time. Toolchain:
+`leanprover/lean4:v4.36.0-rc2`; Mathlib:
+`26573066084e6e2aa8526ea358bc43b66d96f970`. No dependency pin, axiom
+allowance, thesis source, PDF or `main` changed.

@@ -26,6 +26,10 @@ public import Probability.ConvergenceInDistribution.Basic
 - `ProbabilityTheory.HasStationaryIncrements.tendstoInDistribution_smul_eval_add_of_bounded_duration`:
   if `aₙ → 0`, a normalized marginal limit `aₙ • X(sₙ) ⇒ Z` is unchanged
   by replacing `sₙ` by `sₙ+dₙ` with bounded nonnegative deterministic `dₙ`.
+- `ProbabilityTheory.HasStationaryIncrements.eventually_uniform_measure_smul_increment_le`:
+  under the preceding finite-measure and càdlàg assumptions, for `ε,η>0`
+  and fixed `T`, eventually simultaneously for every deterministic `s,d`,
+  `d≤T` implies `P(ε≤‖aₙ • (X(s+d)−X(s))‖)≤η`.
 
 This transfers bounded-time path control through the existing stationary
 increment law, rather than estimating moments of the remainder.
@@ -34,7 +38,7 @@ increment law, rather than estimating moments of the remainder.
 @[expose] public section
 
 open Filter MeasureTheory
-open scoped Topology NNReal
+open scoped Topology NNReal ENNReal
 
 namespace ProbabilityTheory.HasStationaryIncrements
 
@@ -75,6 +79,43 @@ theorem tendstoInMeasure_smul_increment_of_bounded_duration
     exact hi.measure_mem_eq (s := {x : E | ε ≤ ‖x - 0‖})
       (measurableSet_le measurable_const ((measurable_id.sub_const 0).norm))
   simpa only [heq] using hsmall ε hε
+
+/-- Negligibility of bounded-duration increments is uniform over all
+deterministic starts and durations up to a fixed bound. The selection argument
+chooses deterministic witnesses, not random times depending on the path. -/
+theorem eventually_uniform_measure_smul_increment_le
+    {Ω E : Type*} [MeasurableSpace Ω]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+    [BorelSpace E] [SecondCountableTopology E]
+    {P : Measure Ω} [IsFiniteMeasure P]
+    {X : ℝ≥0 → Ω → E} (h : HasStationaryIncrements X P)
+    (hcadlag : ∀ᵐ ω ∂P, IsCadlag (fun t => X t ω))
+    (hmeas : ∀ t, AEMeasurable (X t) P)
+    (T : ℝ≥0) {factors : ℕ → ℝ}
+    (hfactors : Tendsto factors atTop (nhds 0))
+    {ε : ℝ} (hε : 0 < ε) {η : ℝ≥0∞} (hη : 0 < η) :
+    ∀ᶠ n in atTop, ∀ s d : ℝ≥0, d ≤ T →
+      P {ω | ε ≤ ‖factors n • (X (s + d) ω - X s ω)‖} ≤ η := by
+  classical
+  let bad (n : ℕ) := ∃ s d : ℝ≥0, d ≤ T ∧
+    η < P {ω | ε ≤ ‖factors n • (X (s + d) ω - X s ω)‖}
+  have hwitness : ∀ n : ℕ, ∃ s d : ℝ≥0, d ≤ T ∧
+      (bad n → η < P {ω | ε ≤ ‖factors n • (X (s + d) ω - X s ω)‖}) := by
+    intro n
+    by_cases hb : bad n
+    · obtain ⟨s, d, hd, hp⟩ := hb
+      exact ⟨s, d, hd, fun _ => hp⟩
+    · exact ⟨0, 0, bot_le, fun hb' => (hb hb').elim⟩
+  choose starts durations hdurations hfailure using hwitness
+  have hsmall := h.tendstoInMeasure_smul_increment_of_bounded_duration
+    hcadlag hmeas starts durations (Eventually.of_forall hdurations) hfactors
+  have hprob := (tendstoInMeasure_iff_norm.1 hsmall ε hε).eventually
+    (Iio_mem_nhds hη)
+  filter_upwards [hprob] with n hn
+  intro s d hd
+  by_contra hnot
+  have hb : bad n := ⟨s, d, hd, lt_of_not_ge hnot⟩
+  exact (not_lt_of_ge (hfailure n hb).le) (by simpa only [sub_zero] using hn)
 
 /-- Adding an arbitrary bounded nonnegative duration preserves a normalized
 marginal limit, provided the spatial factor tends to zero. -/

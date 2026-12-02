@@ -18,13 +18,17 @@ public import Topology.Order.UnitInterval.Time
 
 - `ProbabilityTheory.HasIndepIncrements.measure_cadlagMaximum_mul_le`:
   on a separable, first-countable densely ordered time interval with endpoints,
-  `q P(∃t, a+b<|X(t)−X(⊥)|) ≤ P(a<|X(⊤)−X(⊥)|)` whenever
-  `q ≤ P(|X(⊤)−X(t)|≤b)` for every `t`.
+  `q P(∃t, a+b<‖X(t)−X(⊥)‖) ≤ P(a<‖X(⊤)−X(⊥)‖)` whenever
+  `q ≤ P(‖X(⊤)−X(t)‖≤b)` for every `t`.
   Coordinates are almost everywhere measurable and paths are almost surely
   càdlàg. No moment, stationarity, zero-start or strong Markov assumption is used.
 - `ProbabilityTheory.HasIndepIncrements.measure_intervalMaximum_mul_le`:
   the same bound on every physical time interval `[start,start+length]` in
   `ℝ≥0`, including zero length, with increments relative to `X(start)`.
+
+The state space is a normed additive commutative group with measurable
+subtraction and measurable open sets; no vector-space, completeness or
+state-space separability assumption is required.
 
 The countable-observation inequality extends to all times using the existing
 closed-range extension theorem for càdlàg paths. The terminal time is explicitly
@@ -43,37 +47,39 @@ namespace ProbabilityTheory.HasIndepIncrements
 /-- Ottaviani's inequality for the maximum over every time of a càdlàg path,
 including the terminal endpoint. -/
 theorem measure_cadlagMaximum_mul_le
-    {Time Ω : Type*} [LinearOrder Time] [TopologicalSpace Time]
+    {Time Ω E : Type*} [LinearOrder Time] [TopologicalSpace Time]
     [OrderTopology Time] [OrderBot Time] [OrderTop Time]
     [DenselyOrdered Time] [FirstCountableTopology Time] [TopologicalSpace.SeparableSpace Time]
     [MeasurableSpace Ω]
-    {P : Measure Ω} {X : Time → Ω → ℝ} (h : HasIndepIncrements X P)
+    [NormedAddCommGroup E] [MeasurableSpace E] [OpensMeasurableSpace E]
+    [MeasurableSub₂ E]
+    {P : Measure Ω} {X : Time → Ω → E} (h : HasIndepIncrements X P)
     (hmeas : ∀ t, AEMeasurable (X t) P)
     (hcadlag : ∀ᵐ ω ∂P, IsCadlag (fun t => X t ω))
     {a b : ℝ} {q : ℝ≥0∞}
-    (hgood : ∀ t, q ≤ P {ω | |X ⊤ ω - X t ω| ≤ b}) :
-    q * P {ω | ∃ t, a + b < |X t ω - X ⊥ ω|} ≤
-      P {ω | a < |X ⊤ ω - X ⊥ ω|} := by
+    (hgood : ∀ t, q ≤ P {ω | ‖X ⊤ ω - X t ω‖ ≤ b}) :
+    q * P {ω | ∃ t, a + b < ‖X t ω - X ⊥ ω‖} ≤
+      P {ω | a < ‖X ⊤ ω - X ⊥ ω‖} := by
   obtain ⟨D, hDc, hDd⟩ := TopologicalSpace.exists_countable_dense Time
   let s := insert ⊤ D
   have hsd : Dense s := hDd.mono (subset_insert _ _)
-  have heq : {ω | ∃ t ∈ s, a + b < |X t ω - X ⊥ ω|} =ᵐ[P]
-      {ω | ∃ t, a + b < |X t ω - X ⊥ ω|} := by
+  have heq : {ω | ∃ t ∈ s, a + b < ‖X t ω - X ⊥ ω‖} =ᵐ[P]
+      {ω | ∃ t, a + b < ‖X t ω - X ⊥ ω‖} := by
     filter_upwards [hcadlag] with ω hω
     constructor
     · rintro ⟨t, _, ht⟩
       exact ⟨t, ht⟩
     · intro ht
       by_contra hn
-      have hpath := hω.continuous_comp (g := fun x : ℝ => x - X ⊥ ω) (by fun_prop)
+      have hpath := hω.continuous_comp (g := fun x : E => x - X ⊥ ω) (by fun_prop)
       have hrange := hpath.range_subset_of_dense hsd (mem_insert _ _)
-        (Metric.isClosed_closedBall (x := (0 : ℝ)) (ε := a + b))
-        (by intro t ht; simpa [Metric.mem_closedBall, Real.dist_eq, not_lt] using
-              (show ¬ a + b < |X t ω - X ⊥ ω| from fun hv => hn ⟨t, ht, hv⟩))
+        (Metric.isClosed_closedBall (x := (0 : E)) (ε := a + b))
+        (by intro t ht; simpa [Metric.mem_closedBall, dist_zero_right, not_lt] using
+              (show ¬ a + b < ‖X t ω - X ⊥ ω‖ from fun hv => hn ⟨t, ht, hv⟩))
       obtain ⟨t, ht⟩ := ht
       have hle := hrange (mem_range_self t)
-      have : |X t ω - X ⊥ ω| ≤ a + b := by
-        simpa [Metric.mem_closedBall, Real.dist_eq, Function.comp_def] using hle
+      have : ‖X t ω - X ⊥ ω‖ ≤ a + b := by
+        simpa [Metric.mem_closedBall, dist_zero_right, Function.comp_def] using hle
       exact (not_lt_of_ge this) ht
   rw [← measure_congr heq]
   exact h.measure_countableMaximum_mul_le hmeas ⊥ ⊤ s (hDc.insert ⊤)
@@ -82,15 +88,17 @@ theorem measure_cadlagMaximum_mul_le
 /-- The maximum over a translated, bounded nonnegative time interval satisfies
 Ottaviani's inequality, without any moment or stationary-increment assumption. -/
 theorem measure_intervalMaximum_mul_le
-    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
-    {X : ℝ≥0 → Ω → ℝ} (h : HasIndepIncrements X P)
+    {Ω E : Type*} [MeasurableSpace Ω]
+    [NormedAddCommGroup E] [MeasurableSpace E] [OpensMeasurableSpace E]
+    [MeasurableSub₂ E] {P : Measure Ω}
+    {X : ℝ≥0 → Ω → E} (h : HasIndepIncrements X P)
     (hmeas : ∀ t, AEMeasurable (X t) P)
     (hcadlag : ∀ᵐ ω ∂P, IsCadlag (fun t => X t ω))
     (start length : ℝ≥0) {a b : ℝ} {q : ℝ≥0∞}
     (hgood : ∀ t ∈ Icc start (start + length),
-      q ≤ P {ω | |X (start + length) ω - X t ω| ≤ b}) :
-    q * P {ω | ∃ t ∈ Icc start (start + length), a + b < |X t ω - X start ω|} ≤
-      P {ω | a < |X (start + length) ω - X start ω|} := by
+      q ≤ P {ω | ‖X (start + length) ω - X t ω‖ ≤ b}) :
+    q * P {ω | ∃ t ∈ Icc start (start + length), a + b < ‖X t ω - X start ω‖} ≤
+      P {ω | a < ‖X (start + length) ω - X start ω‖} := by
   let clock (u : unitInterval) := start + length * unitInterval.toNNReal u
   have hmono : Monotone clock := by
     intro u v huv
@@ -121,8 +129,8 @@ theorem measure_intervalMaximum_mul_le
   have hbound := (h.comp_time clock hmono).measure_cadlagMaximum_mul_le
     (fun u => hmeas (clock u)) hc (a := a) (b := b) (q := q)
     (fun u => by simpa only [htop] using hgood (clock u) (hmem u))
-  have hevent : {ω | ∃ u, a + b < |X (clock u) ω - X start ω|} =
-      {ω | ∃ t ∈ Icc start (start + length), a + b < |X t ω - X start ω|} := by
+  have hevent : {ω | ∃ u, a + b < ‖X (clock u) ω - X start ω‖} =
+      {ω | ∃ t ∈ Icc start (start + length), a + b < ‖X t ω - X start ω‖} := by
     ext ω
     constructor
     · rintro ⟨u, hu⟩

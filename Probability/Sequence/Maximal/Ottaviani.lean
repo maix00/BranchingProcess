@@ -47,7 +47,7 @@ independent terminal remainders. The good-remainder probabilities are kept
 as lower bounds, so no division or positivity assumption is needed. -/
 theorem measure_finiteMaximum_mul_le_of_indep_past
     {I Ω E : Type*} [Fintype I] [LinearOrder I] [MeasurableSpace Ω]
-    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E] [MeasurableSub₂ E]
+    [NormedAddCommGroup E] [MeasurableSpace E] [OpensMeasurableSpace E] [MeasurableSub₂ E]
     {P : Measure Ω} {Y : I → Ω → E} {Z : Ω → E}
     (hY : ∀ i, AEMeasurable (Y i) P) (hZ : AEMeasurable Z P)
     (hindep : ∀ i, (fun ω (j : Iic i) => Y j ω) ⟂ᵢ[P] (fun ω => Z ω - Y i ω))

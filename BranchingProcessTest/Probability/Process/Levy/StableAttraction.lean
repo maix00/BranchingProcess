@@ -5,6 +5,7 @@ Authors: WANG Yiyang
 -/
 
 import Probability.Process.Levy.DomainOfAttraction.PathLaw
+import Probability.Process.Levy.DomainOfAttraction.ShortTime
 
 open Filter MeasureTheory ProbabilityTheory
 open scoped Topology NNReal
@@ -44,3 +45,8 @@ example (P : Measure ℝ) [IsFiniteMeasure P]
 #print axioms ProbabilityTheory.HasStationaryIncrements.tendstoInDistribution_smul_eval_add_of_bounded_duration
 #print axioms ProbabilityTheory.IsLevyProcess.tendstoInDistribution_normalized_eval_mul_nat_of_stable_attraction
 #print axioms ProbabilityTheory.IsLevyProcess.tendsto_normalizedPathLaw_of_stable_attraction_of_tight
+
+#print axioms ProbabilityTheory.HasStationaryIncrements.eventually_uniform_measure_smul_increment_le
+#print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_eventually_shortBlock_bound_of_attraction
+#print axioms ProbabilityTheory.IsLevyProcess.exists_eventually_uniform_shortIncrement_bound_of_attraction
+#print axioms ProbabilityTheory.IsLevyProcess.exists_eventually_uniform_shortMaximum_bound_of_attraction

@@ -30,6 +30,7 @@ import Probability.Independence.FiniteFamily
   first `n` adjacent intervals satisfy
   `iIndepFun (i ↦ (q ↦ X (τ i q)-X (t i))) P`.
 
+The state space is an additive commutative group with measurable subtraction.
 The path-valued version states independence of the displacement paths on
 adjacent intervals; the finite-dimensional version allows repeated query
 times and the common endpoint:
@@ -53,7 +54,8 @@ common endpoint. -/
 theorem HasIndepIncrements.indepFun_adjacentPaths_finiteDimensional
     {Time Ω J K : Type*} [LinearOrder Time] [MeasurableSpace Ω]
     [Fintype J] [Fintype K]
-    {X : Time → Ω → ℝ} {P : Measure Ω}
+    {E : Type*} [AddCommGroup E] [MeasurableSpace E]
+    [MeasurableSub₂ E] {X : Time → Ω → E} {P : Measure Ω}
     (hX : HasIndepIncrements X P)
     (hXmeas : ∀ t, AEMeasurable (X t) P)
     (a b c : Time) (left : J → Time) (right : K → Time)
@@ -92,7 +94,8 @@ independent as function-valued random variables. This follows from the
 finite-dimensional result via Mathlib's process independence theorem. -/
 theorem HasIndepIncrements.indepFun_adjacentPaths
     {Time Ω S T : Type*} [LinearOrder Time] [MeasurableSpace Ω]
-    {X : Time → Ω → ℝ} {P : Measure Ω} [IsProbabilityMeasure P]
+    {E : Type*} [AddCommGroup E] [MeasurableSpace E]
+    [MeasurableSub₂ E] {X : Time → Ω → E} {P : Measure Ω} [IsProbabilityMeasure P]
     (hX : HasIndepIncrements X P)
     (hXmeas : ∀ t, AEMeasurable (X t) P)
     (a b c : Time) (left : S → Time) (right : T → Time)
@@ -119,7 +122,8 @@ observation times inside each interval, provided the distinguished coordinate
 independence theorem, retaining the whole preceding path family at each step. -/
 theorem HasIndepIncrements.iIndepFun_finiteAdjacentPaths
     {Time Ω J : Type*} [LinearOrder Time] [MeasurableSpace Ω] [Countable J]
-    {X : Time → Ω → ℝ} {P : Measure Ω} [IsProbabilityMeasure P]
+    {E : Type*} [AddCommGroup E] [MeasurableSpace E]
+    [MeasurableSub₂ E] {X : Time → Ω → E} {P : Measure Ω} [IsProbabilityMeasure P]
     (hX : HasIndepIncrements X P)
     (hXmeas : ∀ t, AEMeasurable (X t) P)
     (n : ℕ) (t : ℕ → Time) (ht : Monotone t) (q₀ : J)
@@ -133,16 +137,16 @@ theorem HasIndepIncrements.iIndepFun_finiteAdjacentPaths
   induction n with
   | zero => exact iIndepFun.of_subsingleton
   | succ n ih =>
-      let Y : Fin (n + 1) → Ω → (J → ℝ) := fun i ω q =>
+      let Y : Fin (n + 1) → Ω → (J → E) := fun i ω q =>
         X (τ i.val q) ω - X (t i.val) ω
       have hprev : iIndepFun (fun (i : Fin n) => Y i.castSucc) P := by
         simpa [Y] using ih
           (fun i hi q => hleft i (lt_trans hi (Nat.lt_succ_self n)) q)
           (fun i hi q => hright i (lt_trans hi (Nat.lt_succ_self n)) q)
           (fun i hi => hstart i (lt_trans hi (Nat.lt_succ_self n)))
-      let past : Ω → (Fin n × J → ℝ) := fun ω ij =>
+      let past : Ω → (Fin n × J → E) := fun ω ij =>
         X (τ ij.1.val ij.2) ω - X (t 0) ω
-      let last : Ω → (J → ℝ) := fun ω q =>
+      let last : Ω → (J → E) := fun ω q =>
         X (τ n q) ω - X (t n) ω
       have htimePast : ∀ ij : Fin n × J,
           t 0 ≤ τ ij.1.val ij.2 ∧ τ ij.1.val ij.2 ≤ t n := by
@@ -158,7 +162,7 @@ theorem HasIndepIncrements.iIndepFun_finiteAdjacentPaths
           hright n (Nat.lt_succ_self n) q⟩
       have hadj := hX.indepFun_adjacentPaths hXmeas (t 0) (t n) (t (n + 1))
         (fun ij : Fin n × J => τ ij.1.val ij.2) (τ n) htimePast htimeLast
-      let rebase : (Fin n × J → ℝ) → (Fin n → J → ℝ) := fun z i q =>
+      let rebase : (Fin n × J → E) → (Fin n → J → E) := fun z i q =>
         z (i, q) - z (i, q₀)
       have hrebase : Measurable rebase := by
         rw [measurable_pi_iff]

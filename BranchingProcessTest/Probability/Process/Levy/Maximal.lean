@@ -47,6 +47,20 @@ example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (a := a) (b := b) (q := q) (by simpa using hgood)
   simpa using hz
 
+-- Neither a vector-space structure nor separability/completeness of the state
+-- space, nor a separate measurable-addition instance, is required.
+example {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
+    [MeasurableSpace E] [OpensMeasurableSpace E] [MeasurableSub₂ E]
+    {P : Measure Ω} {X : ℝ≥0 → Ω → E} (h : HasIndepIncrements X P)
+    (hmeas : ∀ t, AEMeasurable (X t) P)
+    (hcadlag : ∀ᵐ ω ∂P, IsCadlag (fun t => X t ω))
+    (start length : ℝ≥0) {a b : ℝ} {q : ℝ≥0∞}
+    (hgood : ∀ t ∈ Icc start (start + length),
+      q ≤ P {ω | ‖X (start + length) ω - X t ω‖ ≤ b}) :
+    q * P {ω | ∃ t ∈ Icc start (start + length), a + b < ‖X t ω - X start ω‖} ≤
+      P {ω | a < ‖X (start + length) ω - X start ω‖} :=
+  h.measure_intervalMaximum_mul_le hmeas hcadlag start length hgood
+
 example {ι : Type*} (P : Measure ℝ) {l : Filter ι}
     (times : ι → ℝ → ℝ≥0)
     (htimes : ∀ᵐ ω ∂P, ∃ T : ℝ≥0, ∀ᶠ i in l, times i ω ≤ T)
