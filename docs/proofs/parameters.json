@@ -12,7 +12,12 @@
         "N_n",
         "m_n",
         "M_n"
-      ]
+      ],
+      "constraints": "Input population and actual endpoint, specified in the theorem.",
+      "choiceOrder": "Fixed before any error-dependent auxiliary choices.",
+      "motivation": "The initial exponent interpolates between one root and full capacity; the endpoint is measured on the common root-field law.",
+      "reviewStatus": "source-reviewed",
+      "scope": "endpoint:model"
     },
     {
       "symbol": "H_n,\\ t,\\ \\sigma^2",
@@ -25,7 +30,12 @@
         "t",
         "\\sigma^2",
         "c_0"
-      ]
+      ],
+      "constraints": "The time limit is strictly positive; the spinal variance is finite, centered and strictly positive.",
+      "choiceOrder": "The model fixes the variance; the theorem fixes the horizon sequence and its limit.",
+      "motivation": "Cubic logarithmic time balances the corridor small-deviation exponent against polynomial population/capacity budgets.",
+      "reviewStatus": "source-reviewed",
+      "scope": "tube:scales"
     },
     {
       "symbol": "\\varepsilon,\\ \\eta",
@@ -36,7 +46,12 @@
       "symbols": [
         "\\varepsilon",
         "\\eta"
-      ]
+      ],
+      "constraints": "The error tolerance and its allocated entrance budget are positive.",
+      "choiceOrder": "Choose ε first, then η, before the cutoff, growth exponent and deadline.",
+      "motivation": "This permits the entrance error to be arbitrarily small after division by the logarithmic position scale.",
+      "reviewStatus": "source-reviewed",
+      "scope": "entrance:budget"
     },
     {
       "symbol": "M,\\ \\alpha,\\ \\rho,\\ d_n",
@@ -49,7 +64,12 @@
         "\\alpha",
         "\\rho",
         "d_n"
-      ]
+      ],
+      "constraints": "The growth exponent is strictly between zero and one; the growth factor exceeds one; the cutoff is finite.",
+      "choiceOrder": "After the error budget, choose a bounded supercritical subfamily and a sufficiently small growth exponent; then set trial duration.",
+      "motivation": "Bounded growth trials provide enough descendants while keeping entrance displacement inside the selected budget.",
+      "reviewStatus": "source-reviewed",
+      "scope": "entrance:growth"
     },
     {
       "symbol": "\\delta,\\ K_n,\\ T_n,\\ \\tau_n",
@@ -62,7 +82,12 @@
         "K_n",
         "T_n",
         "\\tau_n"
-      ]
+      ],
+      "constraints": "The budget coefficient and deadline coefficient are positive; the actual entrance must occur before the deterministic deadline on success.",
+      "choiceOrder": "Choose these after the displacement cutoff, growth factor and split waiting-time parameter.",
+      "motivation": "The deadline is logarithmic in capacity, hence negligible compared with the cubic-log endpoint horizon; failure has a polynomial estimate.",
+      "reviewStatus": "source-reviewed",
+      "scope": "entrance:clock"
     },
     {
       "symbol": "H_n-\\tau_n,\\ \\Delta_n",
@@ -73,7 +98,12 @@
       "symbols": [
         "H_n-\\tau_n",
         "\\Delta_n"
-      ]
+      ],
+      "constraints": "The deterministic window is bounded by the entrance deadline; the random remaining horizon is used only on successful entrance.",
+      "choiceOrder": "First prove the bound for every deterministic remaining horizon in the window, then apply stopped continuation.",
+      "motivation": "A uniform deterministic mean bound avoids making a false uniform sample-path convergence claim.",
+      "reviewStatus": "source-reviewed",
+      "scope": "window:remaining"
     },
     {
       "symbol": "L_n,\\ w,\\ a_{\\rm tube},\\ b_{\\rm tube},\\ \\rho_{\\rm tube}",
@@ -87,7 +117,12 @@
         "a_{\\rm tube}",
         "b_{\\rm tube}",
         "\\rho_{\\rm tube}"
-      ]
+      ],
+      "constraints": "The width coefficient and terminal margin are positive; both internal center offsets lie strictly inside the half-width interval.",
+      "choiceOrder": "Fix the initial exponent, variance, macroscopic time and strict terminal target before jointly choosing corridor margins.",
+      "motivation": "The allowed terminal position depends on tube width, offsets and the variance rate; it is not an independent display parameter.",
+      "reviewStatus": "source-reviewed",
+      "scope": "tube:tube"
     },
     {
       "symbol": "\\beta,\\ \\gamma_{\\rm cap},\\ d_{\\rm upper},\\ d_{\\rm lower}",
@@ -100,7 +135,12 @@
         "\\gamma_{\\rm cap}",
         "d_{\\rm upper}",
         "d_{\\rm lower}"
-      ]
+      ],
+      "constraints": "The root and capacity margins are strict, and the two rate constants straddle the finite-variance rate.",
+      "choiceOrder": "Choose jointly through the cited parameter-existence lemma after fixing the target gap.",
+      "motivation": "Root avoidance, capacity overflow and terminal displacement must be controlled simultaneously.",
+      "reviewStatus": "source-reviewed",
+      "scope": "tubeparams:margins"
     },
     {
       "symbol": "r,\\ t_{\\rm block},\\ H_N",
@@ -112,7 +152,12 @@
         "r",
         "t_{\\rm block}",
         "H_N"
-      ]
+      ],
+      "constraints": "The lower side requires r below the limiting rate; the upper side requires r above it; block time is positive.",
+      "choiceOrder": "Fix the side/error threshold before choosing the sufficient block time and corresponding integer horizons.",
+      "motivation": "Long blocks absorb the finite entrance/initial-population losses; the two comparisons bound the same speed.",
+      "reviewStatus": "source-reviewed",
+      "scope": "speedupper:blocks"
     }
   ]
 }

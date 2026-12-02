@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Versioned proof parameter annotations",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "declaration",
+    "entries"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "declaration": {
+      "type": "object",
+      "required": [
+        "name",
+        "sourceVersion"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceUri": {
+          "type": "string"
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "scope",
+          "symbols",
+          "reviewStatus",
+          "meaning",
+          "constraints",
+          "choiceOrder",
+          "motivation",
+          "uses",
+          "references"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "symbols": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "reviewStatus": {
+            "enum": [
+              "source-reviewed",
+              "pending",
+              "unknown"
+            ]
+          },
+          "meaning": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "constraints": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "choiceOrder": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "motivation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/reference"
+            }
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/reference"
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "reviewStatus": {
+                  "const": "source-reviewed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "meaning": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "constraints": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "choiceOrder": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "motivation": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "required": [
+        "label",
+        "href"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string",
+          "pattern": "^(#[A-Za-z0-9_-]+|https://[^\\s]+)$"
+        },
+        "kind": {
+          "enum": [
+            "source",
+            "lemma",
+            "figure",
+            "step",
+            "other"
+          ]
+        }
+      }
+    }
+  }
+}

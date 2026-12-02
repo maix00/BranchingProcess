@@ -128,3 +128,10 @@ a visible glossary entry, with scope labels for disambiguation. The glossary
 links back to the exact using steps (including their diagrams) and immutable
 source. The outer glossary is intentionally expanded so fragment navigation
 works with JavaScript disabled and keyboard activation.
+
+The generic schema is `schemas/proof-annotations.schema.json`; the renderer API
+and reuse boundary are documented in `scripts/docs/annotations/README.md`.
+BranchingProcess-specific prose remains here. Each proof exports an
+`annotations.json` with its declaration full name, source revision, explicit
+scope identities, review state and typed step/lemma/figure links. The generic
+renderer does not inspect printed names to infer meaning.

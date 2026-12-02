@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { createAnnotationRenderer } from './docs/annotations/render.mjs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -52,15 +53,17 @@ function figure(id) {
   return `<figure><svg ${shared} aria-labelledby="${id}-title ${id}-desc"><title id="${id}-title">${d[0]}</title><desc id="${id}-desc">${d[1]}</desc>${d[2]}</svg><figcaption>Schematic, not simulation data; not drawn to scale. ${prose(captions[id])}</figcaption></figure>`;
 }
 const assumptions = `<section id="assumptions"><h2>Model and hypotheses</h2>${assumptionText.trim().split(/\n\n/).map(p => `<p>${prose(p)}</p>`).join('')}<p><a href="${source('weight','def HasSpinalWeightTail').url}">Exact weak-tail predicate</a> · <a href="${source('moments','def HasLeftmostFirstMoment').url}">Exact moment predicate</a></p></section>`;
-function parameterLinks(ids) {
-  return `<nav class="symbol-links" aria-label="Parameter explanations">${ids.map(id => {
-    const row = parameters.rows.find(r => r.id === id); check(row, `Unknown parameter scope: ${id}`);
-    return `<span class="parameter-scope">${esc(id)}: ${row.symbols.map(symbol => `<a href="#parameter-${id}">${math(symbol)}<span class="sr-only"> (${esc(id)} scope)</span></a>`).join(' ')}</span>`;
-  }).join(' ')}</nav>`;
-}
-function parameterGuide(page) {
+function annotationContext(page) {
   const ids = new Set(['model','scales',...page.steps.flatMap(step => step.parameters)]);
-  return `<section class="parameter-guide" id="parameters"><h2>Parameter glossary</h2><p>${prose(parameters.intro)}</p><p>Choose a symbol beside a proof step to jump here. Every entry stays readable without JavaScript. Entries follow the proof's explicitly assigned scope; the same printed letter in another scope is a different parameter.</p>${parameters.rows.filter(row => ids.has(row.id)).map(row => `<article id="parameter-${row.id}" tabindex="-1"><h3>${math(row.symbol)} <small>(${esc(row.id)} scope)</small></h3><p>${prose(row.meaning)}</p><p><a href="${source(row.source,row.needle).url}">Source for this choice</a></p><p>Used in: ${page.steps.map((step,i) => step.parameters.includes(row.id) ? `<a href="#step-${i+1}">${esc(step.title)}${step.figure ? ' (with diagram)' : ''}</a>` : '').filter(Boolean).join(' · ') || 'the statement and hypotheses above'}.</p></article>`).join('')}</section>`;
+  const declarationSource = source(page.source, `theorem ${page.declaration}`);
+  const namespace = 'ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.' + (page.source === 'speed' ? 'Frontier.AsymptoticSpeed.' : 'EndpointDeviation.');
+  const document = {schemaVersion:1, declaration:{name:namespace+page.declaration,sourceVersion:bundle.commit,sourceUri:declarationSource.url}, entries:parameters.rows.filter(row => ids.has(row.id)).map(row => ({
+    id:row.id,label:row.id,scope:`${bundle.commit}:${bundle.sources[row.source].path}:${row.scope}`,symbols:row.symbols,reviewStatus:row.reviewStatus,
+    meaning:row.meaning,constraints:row.constraints,choiceOrder:row.choiceOrder,motivation:row.motivation,
+    uses:page.steps.flatMap((step,i) => step.parameters.includes(row.id) ? [{label:step.title+(step.figure ? ' (with diagram)' : ''),href:`#step-${i+1}`,kind:'step'}] : []),
+    references:[{label:'Lean lemma/source for this choice',href:source(row.source,row.needle).url,kind:'lemma'},...page.steps.flatMap((step,i) => step.figure && step.parameters.includes(row.id) ? [{label:`Diagram for step ${i+1}`,href:`#step-${i+1}`,kind:'figure'}] : [])]
+  }))};
+  return {document,renderer:createAnnotationRenderer(document,{renderMath:math,renderText:prose,escapeHtml:esc,prefix:page.id})};
 }
 function shell(title,description,route,body) {
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} — BranchingProcess</title><meta name="description" content="${esc(description)}"><meta name="robots" content="index,follow"><link rel="canonical" href="${site}proofs/${route}"><link rel="stylesheet" href="${route ? '../../' : '../'}site.css"><link rel="stylesheet" href="${route ? '../' : './'}katex/katex.min.css"><link rel="stylesheet" href="${route ? '../' : './'}proofs.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="${route ? '../../' : '../'}">Branching<span>Process</span></a><nav aria-label="Main navigation"><a href="${site}mathematics/">Mathematics</a><a href="${site}api/">Lean API</a><a href="${site}lab/">Interactive lab</a><a href="${site}simulation/">Simulation</a><a href="${site}proofs/" ${route ? '' : 'aria-current="page"'}>Readable proofs</a></nav></header><main id="main" class="proof-page"><p class="eyebrow">Source-mapped mathematical exposition · pilot</p><h1>${esc(title)}</h1>${body}</main><footer class="site-footer"><a href="${repo}">GitHub source</a> · <a href="${site}proofs/">Proof index</a></footer></body></html>`;
@@ -69,6 +72,7 @@ const provenance = `<aside class="provenance"><strong>Preflight snapshot, not th
 fs.mkdirSync(directory,{recursive:true});
 for (const p of pages) {
  check(/^[a-z-]+$/.test(p.id),'invalid proof route');
+ const annotations = annotationContext(p);
  const matched = records[p.source].filter(r => r.name === p.declaration && r.type === 'theorem');
  check(matched.length === 1, `MerLean census missing or ambiguous: ${p.declaration}`);
  const theorem=source(p.source,`theorem ${p.declaration}`);
@@ -79,14 +83,17 @@ for (const p of pages) {
  const statement=lines.slice(theorem.line-1,end+1).join('\n');
  const steps=p.steps.map((step,i)=>{
   const s=source(step.source,step.needle);
-  return `<section id="step-${i+1}"><h2>${esc(step.title)}</h2>${parameterLinks(step.parameters)}<p>${prose(step.text)}</p>${step.link ? `<p><a href="../${step.link}/">Read the ${esc(step.link)} proof →</a></p>` : ''}${step.figure ? figure(step.figure) : ''}<details><summary>Lean source mapping: ${esc(s.path.split('/').slice(-3).join('/'))}, line ${s.line}</summary><p><a href="${s.url}">Open immutable source at this step</a>. Selected reference, not a kernel-extracted dependency.</p><pre><code>${esc(s.excerpt)}</code></pre></details></section>`;
+  return `<section id="step-${i+1}"><h2>${esc(step.title)}</h2>${annotations.renderer.links(step.parameters)}<p>${prose(step.text)}</p>${step.link ? `<p><a href="../${step.link}/">Read the ${esc(step.link)} proof →</a></p>` : ''}${step.figure ? figure(step.figure) : ''}<details><summary>Lean source mapping: ${esc(s.path.split('/').slice(-3).join('/'))}, line ${s.line}</summary><p><a href="${s.url}">Open immutable source at this step</a>. Selected reference, not a kernel-extracted dependency.</p><pre><code>${esc(s.excerpt)}</code></pre></details></section>`;
  }).join('');
  const toc=p.steps.map((s,i)=>`<li><a href="#step-${i+1}">${esc(s.title.replace(/^\d+\. /, ""))}</a></li>`).join('');
- const body=`${provenance}<p class="lead">${prose(p.statement)}</p><div class="formula">${math(p.formula)}</div><p class="scope">${prose(p.scope)}</p>${parameterLinks(["model","scales"])}${assumptions}<nav aria-label="Proof steps"><ol>${toc}</ol></nav>${steps}${parameterGuide(p)}<section><h2>Exact formal statement</h2><p><a href="${theorem.url}">${esc(p.declaration)}</a></p><details><summary>Show all formal hypotheses and the conclusion</summary><pre><code>${esc(statement)}</code></pre></details></section>`;
+ const body=`${provenance}<p class="lead">${prose(p.statement)}</p><div class="formula">${math(p.formula)}</div><p class="scope">${prose(p.scope)}</p>${annotations.renderer.links(["model","scales"])}${assumptions}<nav aria-label="Proof steps"><ol>${toc}</ol></nav>${steps}${annotations.renderer.glossary(annotations.document.entries.map(entry => entry.id))}<p><a href="annotations.json">Download scoped parameter annotations</a> · <a href="../annotation-schema.json">Annotation schema</a></p><section><h2>Exact formal statement</h2><p><a href="${theorem.url}">${esc(p.declaration)}</a></p><details><summary>Show all formal hypotheses and the conclusion</summary><pre><code>${esc(statement)}</code></pre></details></section>`;
  fs.mkdirSync(path.join(directory,p.id),{recursive:true});
+ fs.writeFileSync(path.join(directory,p.id,'annotations.json'),JSON.stringify(annotations.document,null,2)+'\n');
  fs.writeFileSync(path.join(directory,p.id,'index.html'),shell(p.title,p.description,`${p.id}/`,body));
 }
 fs.writeFileSync(path.join(directory,'index.html'),shell('Readable mathematical proofs','Source-mapped proofs of the first-moment endpoint limit, the single-root entrance and the asymptotic speed of N-branching random walks.','',`${provenance}<p class="lead">Read the argument in mathematical order, then open the exact Lean statement or the source behind each step. The diagrams explain estimates and stopping-time structure. They are not sampled paths.</p><ol class="proof-index">${pages.map(p=>`<li><h2><a href="${p.id}/">${esc(p.title)}</a></h2><p>${esc(p.description)}</p></li>`).join('')}</ol><h2>How these pages are produced</h2><p>A single structured proof record supplies the statements, steps, selected source mappings and diagrams. The static build reuses the pinned Apache-2.0 MerLean declaration census, validates snapshot hashes and source anchors and generates the HTML and exact formal-statement panels. Proof exposition remains an editorial mathematical task. No model API is called during the build.</p><p><a href="${repo}/blob/main/docs/proofs/README.md">Reproduction and upstream reuse audit</a> · <a href="sources.json">Download the pinned source snapshot and hashes</a> · <a href="pilot.json">Download the structured proof record</a></p>`));
 fs.copyFileSync(path.join(root,'docs/proofs/sources.json'),path.join(directory,'sources.json'));
 fs.copyFileSync(path.join(root,'docs/proofs/pilot.json'),path.join(directory,'pilot.json'));
 console.log(`Generated ${pages.length} source-mapped proof pages from ${bundle.commit}.`);
+
+fs.copyFileSync(path.join(root,'docs/proofs/schemas/proof-annotations.schema.json'),path.join(directory,'annotation-schema.json'));
