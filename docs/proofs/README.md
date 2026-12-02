@@ -87,3 +87,34 @@ was also inspected: `lean-extract/README.md` offers real frontend elaboration,
 license endpoint returned 404 and the recursive tree had no LICENSE/COPYING
 file. No code was copied or executed. A future isolated port and permission
 clarification are prerequisites; this pilot does not claim proof-state extraction.
+
+## TeX typography and parameter guide
+
+Mathematical prose uses `$...$` TeX in `pilot.json`, `parameters.json`,
+`assumptions.txt` and `figure-captions.json`. Display formulae use the `formula`
+field. A pinned optional KaTeX 0.19.1 tool pre-renders HTML plus semantic MathML,
+including the original TeX annotation. Local CSS/fonts (MIT license retained)
+render AMS blackboard and calligraphic glyphs without a CDN or browser JS.
+Normal Pages builds read the committed pre-rendered expressions and fail on any
+missing expression; they do not install npm dependencies or call a model API.
+
+To change mathematics:
+
+```
+npm ci --prefix scripts/docs/math-renderer --ignore-scripts
+node scripts/docs/render-proof-math.cjs
+node scripts/build-pages-site.mjs
+```
+
+Only the first optional setup command uses the package registry. After setup,
+both render commands work offline. KaTeX is configured with `trust: false`,
+`throwOnError: true` and strict errors. The supplied local assets are from that
+same pinned package. No JavaScript is shipped or executed by the proof pages.
+
+The parameter guide maps the theorem inputs, entrance cutoff/growth choices,
+clock budget/deadline, deterministic remaining-horizon window, tube endpoint
+margins and block times to immutable source lines. It distinguishes the two
+uses of γ and the entrance growth exponent from the fixed initial exponent.
+Δ is explicitly explanatory remaining-time notation, not a Lean hypothesis.
+The cubic-log balance is identified as an explanation of the actual scaling
+assumption, not an additional theorem or a claim of parameter optimality.
