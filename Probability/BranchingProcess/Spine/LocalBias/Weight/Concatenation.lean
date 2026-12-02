@@ -16,8 +16,10 @@ public import Probability.BranchingProcess.State.Observation.History
 
 In `ProbabilityTheory.BranchingProcess.Spine.LocalBias`:
 
+* `addressWeight_tree_snoc` factors one-child extensions.
 * `addressWeight_tree_append` factors the weight along `u ++ v` into the
   weight along `u` and the weight along `v` in the subtree at `u`.
+* `addressWeight_tree_prefix_ne_zero` propagates nonzero weight to all prefixes.
 * `addressWeight_mul_tsum_stepWeight_le_totalWeight` bounds one parent’s
   weighted offspring contribution by total next-generation weight.
 
@@ -37,7 +39,8 @@ open scoped ENNReal
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
 open Classical
 variable {S α : Type*}
-private lemma snoc_weight (B : LocalBias S α) (t : List α → Option S)
+/-- One-child extension reads exactly the local offspring factor. -/
+theorem addressWeight_tree_snoc (B : LocalBias S α) (t : List α → Option S)
     (n : ℕ) (z : Fin n → α) (i : α) :
     addressWeight B (n+1) (Fin.snoc z i) (State.treeHistory (n+1) t) =
       addressWeight B n z (State.treeHistory n t) *
@@ -53,7 +56,7 @@ private lemma node_snoc (B : LocalBias S α) (t : List α → Option S)
       (State.treeHistory (u ++ [i]).length t) =
     addressWeight B u.length u.get (State.treeHistory u.length t) *
       stepWeight B (t u) (fun j => t (u ++ [j])) i := by
-  have hi := snoc_weight B t u.length u.get i
+  have hi := addressWeight_tree_snoc B t u.length u.get i
   simp only [List.ofFn_get] at hi
   convert hi using 1
   let weight (p : Σ n : ℕ, Fin n → α) :=
@@ -83,6 +86,15 @@ theorem addressWeight_tree_append (B : LocalBias S α) (t : List α → Option S
     simp only [List.append_assoc]
     exact mul_assoc _ _ _
 
+/-- A nonzero address product has nonzero products at all ancestral prefixes. -/
+theorem addressWeight_tree_prefix_ne_zero (B : LocalBias S α) (t : List α → Option S)
+    {u v : List α} (huv : u <+: v)
+    (hv : addressWeight B v.length v.get (State.treeHistory v.length t) ≠ 0) :
+    addressWeight B u.length u.get (State.treeHistory u.length t) ≠ 0 := by
+  obtain ⟨w,rfl⟩ := huv
+  rw [addressWeight_tree_append] at hv
+  exact left_ne_zero_of_mul hv
+
 /-- The weighted offspring of one parent contribute at most the whole next
 generation. This includes zero or infinite weights and countably many slots. -/
 theorem addressWeight_mul_tsum_stepWeight_le_totalWeight
@@ -93,7 +105,7 @@ theorem addressWeight_mul_tsum_stepWeight_le_totalWeight
   rw [← ENNReal.tsum_mul_left]
   calc
     _ = ∑' i, addressWeight B (n+1) (Fin.snoc z i) (State.treeHistory (n+1) t) :=
-      tsum_congr (fun i => (snoc_weight B t n z i).symm)
+      tsum_congr (fun i => (addressWeight_tree_snoc B t n z i).symm)
     _ ≤ _ := tsum_comp_le_tsum_of_injective (Fin.snoc_right_injective z)
       (fun a => addressWeight B (n+1) a (State.treeHistory (n+1) t))
 

@@ -18,6 +18,10 @@ In `MeasureTheory`:
 * `condLExp_iSup_of_monotone` commutes conditional nonnegative expectation
   with an almost-surely increasing countable supremum.
 * `condLExp_liminf_le` proves conditional Fatou's inequality without moments or UI.
+* `ae_ne_top_of_condLExp_ne_top` reflects almost-sure finiteness of a
+  nonnegative conditional expectation to the variable, without integrability.
+* `ae_liminf_ne_top_of_condLExp_le` derives finite lower limit from a common
+  a.s. finite conditional bound; the bound need not be integrable or measurable.
 * `condExp_le_of_nonneg_tendsto` gives its real-integrable form when both the
   functions and their conditional expectations have a.s. limits.
 
@@ -25,7 +29,11 @@ Only the native sub-sigma-algebra and sigma-finiteness of its trimmed measure
 are required. These reuse native conditional-expectation uniqueness, monotone
 Lebesgue convergence and order preservation. They supply the conditional Fatou
 step used by Biggins–Kyprianou, *Measure change in multitype branching* (2004),
-Theorem 6.1, proof in §14.2, p. 579, DOI 10.1239/aap/1086957585.
+Theorem 6.1, proof in §14.2, p. 579, DOI 10.1239/aap/1086957585. The finite
+conditional-bound criterion is the conditional Fatou step in Russell Lyons,
+*A Simple Path to Biggins' Martingale Convergence for Branching Random Walk*
+(1997), proof of (iv) ⇒ (iii), corrected version of 20 April 2012, p. 5,
+https://rdlyons.pages.iu.edu/pdf/biggins3.pdf.
 -/
 
 @[expose] public section
@@ -115,5 +123,50 @@ theorem condExp_le_of_nonneg_tendsto (hm : m ≤ m₀) [SigmaFinite (μ.trim hm)
   rw [he, huω, hr] at hFatou
   exact (ENNReal.ofReal_le_ofReal_iff hp).mp hFatou
 
+
+
+/-- A nonnegative random variable is finite almost everywhere whenever its
+conditional nonnegative expectation is. Neither expectation need be integrable.
+Only sigma-finiteness of the conditioning measure is required. -/
+theorem ae_ne_top_of_condLExp_ne_top (hm : m ≤ m₀) [SigmaFinite (μ.trim hm)]
+    {f : Ω → ℝ≥0∞} (hf : AEMeasurable f μ)
+    (hc : ∀ᵐ ω ∂μ, μ⁻[f | m] ω ≠ ∞) : ∀ᵐ ω ∂μ, f ω ≠ ∞ := by
+  classical
+  let g := {ω | f ω = ∞}.indicator (fun _ => (1 : ℝ≥0∞))
+  have hg : AEMeasurable g μ := aemeasurable_const.indicator₀
+    (hf.nullMeasurableSet_preimage (measurableSet_singleton ∞))
+  have hbound : (∞ : ℝ≥0∞) • g ≤ f := by
+    intro ω
+    by_cases hω : f ω = ∞ <;> simp [g, hω]
+  have hi := condLExp_mono (P := μ) (mΩ := m) (Filter.Eventually.of_forall hbound)
+  have hs := condLExp_smul (P := μ) (mΩ := m) g hg ∞
+  have hz : μ⁻[g | m] =ᵐ[μ] 0 := by
+    filter_upwards [hi, hs, hc] with ω hi hs hc
+    rw [hs, Pi.smul_apply, smul_eq_mul] at hi
+    by_contra hzero
+    rw [ENNReal.top_mul hzero] at hi
+    exact hc (top_unique hi)
+  have hint : (∫⁻ ω, g ω ∂μ) = 0 := by
+    rw [← lintegral_condLExp hm μ g, lintegral_congr_ae hz]
+    simp
+  filter_upwards [(lintegral_eq_zero_iff' hg).mp hint] with ω hω htop
+  simp [g, htop] at hω
+
+/-- A common finite random upper bound on conditional expectations forces
+finite lower limit of nonnegative variables. The bound need not have a finite
+expectation or even be measurable. -/
+theorem ae_liminf_ne_top_of_condLExp_le (hm : m ≤ m₀) [SigmaFinite (μ.trim hm)]
+    {f : ℕ → Ω → ℝ≥0∞} (hf : ∀ n, AEMeasurable (f n) μ)
+    {bound : Ω → ℝ≥0∞} (hb : ∀ᵐ ω ∂μ, bound ω ≠ ∞)
+    (hc : ∀ n, μ⁻[f n | m] ≤ᵐ[μ] bound) :
+    ∀ᵐ ω ∂μ, liminf (fun n => f n ω) atTop ≠ ∞ := by
+  apply ae_ne_top_of_condLExp_ne_top hm (AEMeasurable.liminf hf)
+  filter_upwards [condLExp_liminf_le hm hf, hb, ae_all_iff.mpr hc] with ω hF hb hc
+  have hlim : liminf (fun n => μ⁻[f n | m] ω) atTop ≤ bound ω := by
+    calc
+      _ ≤ liminf (fun _ : ℕ => bound ω) atTop :=
+        liminf_le_liminf (Filter.Eventually.of_forall hc)
+      _ = bound ω := liminf_const _
+  exact ne_top_of_le_ne_top hb (hF.trans hlim)
 
 end MeasureTheory

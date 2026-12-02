@@ -6,6 +6,9 @@ Authors: WANG Yiyang
 module
 
 public import Probability.BranchingProcess.Spine.LocalBias.Tree.Immigration
+public import Probability.BranchingProcess.Spine.LocalBias.Weight.Immigration
+public import Probability.BranchingProcess.Spine.LocalBias.Observation
+public import Probability.BranchingProcess.Spine.LocalBias.Density.Conditional
 public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.FiniteGeneration
 import all Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Lemmas.Truncation
 
@@ -19,6 +22,16 @@ In `ProbabilityTheory.BranchingProcess.Spine.LocalBias`:
 * `condLExp_totalWeight_le_immigrationMass` bounds the erased total density
   of the actual biased tree conditioned at its first-normal line:
   `E_hat[W_n(erase(T)) | F_L] ≤ mass_(L∧n)(B.comap erase,T)`.
+* `ae_immigrationMass_eq_spineSiblingSum` identifies the actual cut mass with
+  `R_n + ∑_(k<n) R_k ∑_(i≠chosen) r_(k,i)`.
+* `ae_immigrationMass_le_spineFamilySum` bounds it by the full-family sums.
+* `ae_spineWeights_finite` derives finite prefix and weighted-family
+  contributions at every generation without extra moment assumptions.
+* `ae_spineWeight_ne_zero` derives positivity of the selected prefix density.
+* `ae_spineFamilyWeight_ne_top` derives finiteness of the full family weight
+  itself, without a biased first-moment assumption.
+* `ae_spineLogIncrement_eq_log_stepWeight` identifies log-prefix increments
+  with the actual selected one-step local log factors.
 
 The right side is the actual ancestral mass of immigration roots before `n`
 plus the unexited generation mass. It is not an assumed compensator. The
@@ -33,9 +46,9 @@ root law is arbitrary.
 This is the immigration conditional-density upper bound in Russell Lyons,
 *A Simple Path to Biggins' Martingale Convergence for Branching Random Walk*
 (1997), proof of (iv) ⇒ (iii), corrected author version of 20 April 2012,
-p. 5, https://rdlyons.pages.iu.edu/pdf/biggins3.pdf. The line mass still needs
-identification with the spinal prefix/sibling series before applying that
-criterion; this theorem does not assert the full Biggins equivalence.
+p. 5, https://rdlyons.pages.iu.edu/pdf/biggins3.pdf. The actual sibling identity
+and full-family bound below feed the sufficient criterion assembled in
+`Density/UniformIntegrability`; no full Biggins equivalence is asserted here.
 -/
 
 @[expose] public section
@@ -197,5 +210,185 @@ theorem condLExp_totalWeight_le_immigrationMass
     _ = _ := by
       simpa only [hread,C,U] using
         (StoppingLine.mass_truncate_eq_lowMass_add_unexited Cb line (tree x) (hOpt.isLine x) n).symm
+
+
+/-- The actual first-normal cut has precisely the spinal prefix plus the
+weighted siblings born up to the cut generation. The birth-at-`n` terms are
+included. All endpoint support is derived from finite-history density. -/
+theorem ae_immigrationMass_eq_spineSiblingSum
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q) (s : B.domain) (defaultChild : α) :
+    ∀ᵐ t ∂treeKernel Q B hB (some (Sum.inr s)), ∀ n,
+      let C := B.comap (Sum.elim id Subtype.val)
+      StoppingLine.mass C (fun t => RootIndexed.Line.truncate
+        (RootIndexed.Line.firstEntrance {u : Unit × List α | ∃ a, t u.2 = some (Sum.inl a)}) n) t =
+        spineWeight B defaultChild n t +
+          ∑ k ∈ range n, spineWeight B defaultChild k t *
+            ∑' i, if i ≠ spineRay defaultChild t k then
+              stepWeight C (t (List.ofFn (spinePrefix defaultChild t k)))
+                (fun j => t (List.ofFn (spinePrefix defaultChild t k) ++ [j])) i else 0 := by
+  filter_upwards [ae_treeKernel_spineRay Q B hB s defaultChild,
+    ae_biasedTree_addressWeight_supported Q B hB s] with t ht hs
+  obtain ⟨hf,hcarrier⟩ := ht
+  let f := spineRay defaultChild t
+  let C : LocalBias (S ⊕ B.domain) α := B.comap (Sum.elim id Subtype.val)
+  have hsupport (u : List α) (hu : addressWeight C u.length u.get
+      (State.treeHistory u.length t) ≠ 0) : ∃ v, t u = some v := by
+    have hi := hs u.length u.get
+    simp only [List.ofFn_get] at hi
+    have hpos : addressWeight B u.length u.get (State.treeHistory u.length
+        (fun v => (t v).map (Sum.elim id Subtype.val))) ≠ 0 := by
+      change addressWeight B u.length u.get
+        (fun k p => (t (List.ofFn p.2)).map (Sum.elim id Subtype.val)) ≠ 0
+      simpa only [C,addressWeight_comap,State.treeHistory] using hu
+    obtain ⟨v,hv,_⟩ := hi hpos
+    exact ⟨v,hv⟩
+  have hpref (n : ℕ) : spinePrefix defaultChild t n = (fun j : Fin n => f j) := by
+    apply List.ofFn_injective
+    exact (spinePrefix_eq_of_isRay defaultChild t f hf hcarrier n).trans
+      (lineagePrefix_eq_ofFn f n)
+  intro n
+  dsimp only
+  rw [mass_truncate_normal_eq_rayBoundary C t f hcarrier hsupport n,
+    mass_truncate_rayBoundary]
+  simp only [spineWeight,hpref,← lineagePrefix_eq_ofFn]
+  rfl
+
+/-- Discarding the selected-child subtraction bounds actual cut mass by
+spinal prefix mass and the full offspring-family immigration contributions. -/
+theorem ae_immigrationMass_le_spineFamilySum
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q) (s : B.domain) (defaultChild : α) :
+    ∀ᵐ t ∂treeKernel Q B hB (some (Sum.inr s)), ∀ n,
+      StoppingLine.mass (B.comap (Sum.elim id Subtype.val)) (fun t => RootIndexed.Line.truncate
+        (RootIndexed.Line.firstEntrance {u : Unit × List α | ∃ a, t u.2 = some (Sum.inl a)}) n) t ≤
+        spineWeight B defaultChild n t +
+          ∑ k ∈ range n, spineWeight B defaultChild k t * spineFamilyWeight B defaultChild k t := by
+  filter_upwards [ae_immigrationMass_eq_spineSiblingSum Q B hB s defaultChild] with t ht n
+  rw [ht n]
+  gcongr with k hk
+  apply tsum_le_tsum
+  intro i
+  by_cases hi : i ≠ spineRay defaultChild t k <;> simp [hi]
+
+
+/-- Prefix weights and the full-family immigration contributions are finite
+at every finite generation under the actual biased tree law. This is local
+finite-history density, not a moment assumption on biased family weights. -/
+theorem ae_spineWeights_finite
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q) (s : B.domain) (defaultChild : α) :
+    ∀ᵐ t ∂treeKernel Q B hB (some (Sum.inr s)), ∀ n,
+      spineWeight B defaultChild n t ≠ ∞ ∧
+        spineWeight B defaultChild n t * spineFamilyWeight B defaultChild n t ≠ ∞ := by
+  filter_upwards [ae_all_iff.mpr (fun n => ae_treeKernel_totalWeight Q B hB s n)] with t ht n
+  let C : LocalBias (S ⊕ B.domain) α := B.comap (Sum.elim id Subtype.val)
+  have hm (k : ℕ) : totalWeight C k (State.treeHistory k t) ≠ ∞ := by
+    dsimp only [C]
+    rw [totalWeight_comap]
+    exact (ht k).2
+  constructor
+  · exact ne_top_of_le_ne_top (hm n) (le_tsum
+      (fun z => addressWeight C n z (State.treeHistory n t)) (spinePrefix defaultChild t n))
+  · exact ne_top_of_le_ne_top (hm (n+1))
+      (addressWeight_mul_tsum_stepWeight_le_totalWeight C t n (spinePrefix defaultChild t n))
+
+
+/-- The observed spinal prefix has positive original density almost surely.
+This is transported from its fixed-address joint density, not assumed. -/
+theorem ae_spineWeight_ne_zero
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q) (s : B.domain) (defaultChild : α) :
+    ∀ᵐ t ∂treeKernel Q B hB (some (Sum.inr s)), ∀ n,
+      spineWeight B defaultChild n t ≠ 0 := by
+  let P := treeKernel Q B hB (some (Sum.inr s))
+  have hi (n : ℕ) (z : Fin n → α) : ∀ᵐ t ∂P,
+      (t (List.ofFn z)).any Sum.isRight = true →
+        addressWeight B n z (untypedHistory Subtype.val n t) ≠ 0 := by
+    let H := untypedHistory (ι := α) (T := B.domain) Subtype.val n
+    let μ := (State.treeKernel Q (some s.1)).map (State.treeHistory n)
+    let A := {t : List α → Option (S ⊕ B.domain) | (t (List.ofFn z)).any Sum.isRight = true}
+    have hH : Measurable H := measurable_untypedHistory measurable_subtype_coe n
+    have hA : MeasurableSet A := (measurableSet_singleton true).preimage
+      ((show Measurable (fun o : Option (S ⊕ B.domain) => o.any Sum.isRight) from
+        measurable_option_elim false (measurable_const.sumElim measurable_const)).comp
+        (measurable_pi_apply _))
+    have hR := measurable_addressWeight B hB.measurableSet_domain hB.measurable_density n z
+    have hp : ∀ᵐ x ∂μ.withDensity (addressWeight B n z), addressWeight B n z x ≠ 0 :=
+      (ae_withDensity_iff hR).mpr (Filter.Eventually.of_forall fun _ hx => hx)
+    have hfixed : (P.restrict A).map H = μ.withDensity (addressWeight B n z) :=
+      treeKernel_fixedAddress_measure Q B hB s n z
+    rw [← hfixed] at hp
+    exact (ae_restrict_iff' hA).mp (ae_of_ae_map hH.aemeasurable hp)
+  filter_upwards [ae_all_iff.mpr (fun n => ae_all_iff.mpr (hi n)),
+    ae_treeKernel_spinePrefix Q B hB s defaultChild] with t hi hp n
+  have htag := (hp n (spinePrefix defaultChild t n)).mp rfl
+  have hn := hi n (spinePrefix defaultChild t n) htag
+  change addressWeight (B.comap (Sum.elim id Subtype.val)) n
+    (spinePrefix defaultChild t n) (State.treeHistory n t) ≠ 0
+  rw [addressWeight_comap]
+  exact hn
+
+/-- The full original family weight observed at the actual spinal parent is
+finite under the biased law. This is automatic and is not a biased first-moment
+assumption. In particular `toReal` does not silently discard infinite families. -/
+theorem ae_spineFamilyWeight_ne_top
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q) (s : B.domain) (defaultChild : α) :
+    ∀ᵐ t ∂treeKernel Q B hB (some (Sum.inr s)), ∀ n,
+      spineFamilyWeight B defaultChild n t ≠ ∞ := by
+  filter_upwards [ae_spineWeight_ne_zero Q B hB s defaultChild,
+    ae_spineWeights_finite Q B hB s defaultChild] with t hpos hfin n htop
+  have hi := (hfin n).2
+  rw [htop,ENNReal.mul_top (hpos n)] at hi
+  exact hi rfl
+
+
+/-- Actual log-prefix increments are the logs of the original one-step
+local factors at the selected child. Positive finite prefixes and local
+finiteness are derived from the biased law, not additional moment premises. -/
+theorem ae_spineLogIncrement_eq_log_stepWeight
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q) (s : B.domain) (defaultChild : α) :
+    ∀ᵐ t ∂treeKernel Q B hB (some (Sum.inr s)), ∀ n,
+      spineLogIncrement B defaultChild n t =
+        Real.log (stepWeight (B.comap (Sum.elim id Subtype.val))
+          (t (List.ofFn (spinePrefix defaultChild t n)))
+          (fun j => t (List.ofFn (spinePrefix defaultChild t n) ++ [j]))
+          (spineRay defaultChild t n)).toReal := by
+  filter_upwards [ae_spineWeights_finite Q B hB s defaultChild,
+    ae_spineWeight_ne_zero Q B hB s defaultChild,
+    ae_treeKernel_spineRay Q B hB s defaultChild] with t hfin hpos ht n
+  obtain ⟨hf,hcarrier⟩ := ht
+  let f := spineRay defaultChild t
+  let C : LocalBias (S ⊕ B.domain) α := B.comap (Sum.elim id Subtype.val)
+  let A := stepWeight C (t (List.ofFn (spinePrefix defaultChild t n)))
+    (fun j => t (List.ofFn (spinePrefix defaultChild t n) ++ [j])) (f n)
+  have hpref (k : ℕ) : spinePrefix defaultChild t k = (fun j : Fin k => f j) := by
+    apply List.ofFn_injective
+    exact (spinePrefix_eq_of_isRay defaultChild t f hf hcarrier k).trans
+      (lineagePrefix_eq_ofFn f k)
+  have hrec : spineWeight B defaultChild (n+1) t = spineWeight B defaultChild n t * A := by
+    simp only [spineWeight,A,hpref]
+    have he : (fun j : Fin (n+1) => f j) = Fin.snoc (fun j : Fin n => f j) (f n) := by
+      simpa only [Fin.init_def,Fin.val_castSucc,Fin.val_last] using (Fin.snoc_init_self (fun j : Fin (n+1) => f j)).symm
+    rw [he,addressWeight_tree_snoc]
+  have hA0 : A ≠ 0 := by
+    intro h
+    have hi := hrec
+    rw [h,mul_zero] at hi
+    exact hpos (n+1) hi
+  have hAfin : A ≠ ∞ := by
+    intro h
+    have hi := hrec
+    rw [h,ENNReal.mul_top (hpos n)] at hi
+    exact (hfin (n+1)).1 hi
+  have hRr : (spineWeight B defaultChild n t).toReal ≠ 0 :=
+    ENNReal.toReal_ne_zero.mpr ⟨hpos n,(hfin n).1⟩
+  have hAr : A.toReal ≠ 0 := ENNReal.toReal_ne_zero.mpr ⟨hA0,hAfin⟩
+  change Real.log (spineWeight B defaultChild (n+1) t).toReal -
+    Real.log (spineWeight B defaultChild n t).toReal = Real.log A.toReal
+  rw [hrec,ENNReal.toReal_mul,Real.log_mul hRr hAr]
+  ring
 
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias

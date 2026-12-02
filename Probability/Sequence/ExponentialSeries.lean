@@ -20,12 +20,14 @@ public import Analysis.Asymptotics.Sequence.ExponentialSeries
   slope condition from Mathlib’s SLLN for pairwise independent identically
   distributed increments of negative mean; amplitudes may depend on them.
 
-There is no independence requirement within either sequence or between them.
+The slope-based theorem needs no independence. The negative-mean corollary
+requires pairwise independence only for increments; amplitude dependence and
+dependence between amplitudes and increments are unrestricted.
 This is the summability input to Russell Lyons, *A Simple Path to Biggins'
 Martingale Convergence for Branching Random Walk* (1997), p. 5, corrected version
-of 20 April 2012, https://rdlyons.pages.iu.edu/pdf/biggins3.pdf. Identifying the
-actual conditional sibling-immigration mass with this series is a separate
-branching-law obligation; it is not assumed proved by the sequence theorem.
+of 20 April 2012, https://rdlyons.pages.iu.edu/pdf/biggins3.pdf. The actual conditional sibling-immigration identity and its UI application
+are proved in `Spine/LocalBias/Density/{Immigration,UniformIntegrability}`
+by applying these sequence results to the existing biased tree law.
 -/
 
 @[expose] public section

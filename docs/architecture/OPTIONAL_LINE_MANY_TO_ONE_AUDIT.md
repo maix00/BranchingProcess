@@ -771,3 +771,160 @@ The summed child CPU time was 571.42s; total full-check wall time was
 .lake/immigration-literature` also passed all ten preserved reference proofs
 (54.05s wall time). The registry diff only adds the new test; existing entries
 and expected axiom inventories are unchanged.
+
+
+## 2026-12-02: actual sibling series and the sufficient UI direction
+
+### New completed chain
+
+The previous stage's actual conditional-density upper bound now connects to
+an **identified** sibling immigration sum, rather than an assumed abstract
+compensator. All probability assertions remain on the existing
+`LocalBias.treeKernel Q B hB (some (Sum.inr s))` and its canonical generation
+image. Let `P_hat` denote this tagged law and `P` the original `Q` tree law.
+Let `R_n` be `spineWeight B defaultChild n` and `Y_n` be
+`spineFamilyWeight B defaultChild n` on this same tagged tree.
+
+1. `RootIndexed.Line.rayBoundary` is the existing first entrance into the
+   complement of one ray at each root. `mem_rayBoundary_iff` identifies its
+   nodes as `prefix(f_r,k) ++ [i]`, `i != f_r(k)`. Its descendant closure is
+   exactly the complement of the rays. The generation weight identity uses
+   native injective `tsum_eq`; it allows zero/infinite weights and arbitrary
+   root and child types.
+2. `mass_truncate_rayBoundary` proves the deterministic identity
+   `cutMass_n = R_n + sum_(k<n) R_k sum_(i!=f_k) r_(k,i)`.
+   `mass_truncate_normal_eq_rayBoundary` equates first-normal and first-exit
+   weighted cuts when the nonzero ancestral products have present endpoints
+   and distinguished nodes form the ray. Nonzero weight propagates to every
+   prefix by the existing product concatenation identity. None of these
+   deterministic results assumes a probability law or normalization.
+3. `ae_biasedTree_addressWeight_supported` derives that endpoint-support
+   premise by transferring the original supported address event through
+   `treeKernel_finiteHistory`. The transfer is local AC of **finite histories**;
+   global AC is not assumed. The existing actual unique-ray observation
+   supplies the distinguished carrier. This proves
+   `ae_immigrationMass_eq_spineSiblingSum` on the actual biased tree, including
+   siblings born exactly at depth `n`. Dropping the selected-child subtraction
+   gives `ae_immigrationMass_le_spineFamilySum` with full family weights.
+4. `ae_spineWeights_finite` bounds both `R_n` and `R_n Y_n` by finite-generation
+   total densities. `ae_spineWeight_ne_zero` transfers positivity through the
+   **fixed-address joint density** and the actual observed chosen address.
+   Consequently `ae_spineFamilyWeight_ne_top` derives `Y_n < infinity` a.s.
+   without assuming `E_hat Y_n < infinity`. Thus the real-valued logarithms do
+   not hide infinite family weights via ENNReal `toReal`.
+5. `spineLogIncrement` is the successive difference of log observed prefix
+   products, and `sum_spineLogIncrement` telescopes it exactly.
+   `ae_spineLogIncrement_eq_log_stepWeight` identifies it with the log of the
+   actual selected one-step original local factor. All positivity/finiteness
+   needed for the logarithm identity is derived, not added as a moment premise.
+
+### Sufficient criteria, with exact assumptions
+
+`uniformIntegrable_totalWeight_of_spineSeries` requires only the existing
+admissible local bias and
+
+```
+sup_n R_n < infinity,       sum_n R_n Y_n < infinity   P_hat-a.s.
+```
+
+The common upper bound need not have a finite expectation. It applies the
+previous actual conditional density estimate, then the two general native-CE
+extensions in `NonnegativeLimit.lean`: finite conditional nonnegative mean
+implies a finite variable, and a common finite conditional bound implies finite
+lower limit. They need only a sub-sigma algebra with sigma-finite trimmed
+measure; no integrability or measurability of the bounding variable is assumed.
+The proof of finiteness uses native `condLExp_smul` with an infinite multiplier
+on the infinity event, native conditional monotonicity, and the integral identity.
+
+`condLExp_map_comp` transports the nonnegative conditional expectation through
+the existing measurable tree-to-generation observation. It needs only
+sigma-finiteness of the **conditioned image measure**, deriving pullback
+sigma-finiteness by native `SigmaFinite.of_map`. It assumes neither a finite
+base measure nor a finite payoff integral. This extends the existing owner
+`ConditionalExpectation/Map.lean`; it does not create another process law.
+Native `ae_tendsto_totalWeight` turns the finite lower limit under the biased
+law into a finite limit, and the existing RN decomposition and
+`uniformIntegrable_totalWeight_iff` yield global AC/UI. No reciprocal-density
+martingale is incorrectly assumed; Lyons' corrected supermartingale issue is
+already covered by the native extended-density convergence theorem.
+
+`uniformIntegrable_totalWeight_of_negative_spineSlope` derives the series
+premises from these **actual-observation** assumptions:
+
+```
+log(R_n)/n -> a < 0                   P_hat-a.s.,
+Law_P_hat(Y_n) = Law_P_hat(Y_0),
+E_hat[log+ Y_0] < infinity.
+```
+
+The amplitudes may be dependent on each other and on every prefix. The proof
+applies the already verified discounted-series theorem, compares real prefix
+and weighted-family terms, and uses native summability of nonnegative `ofReal`
+series. Finite prefixes and products are derived as above.
+
+`uniformIntegrable_totalWeight_of_negative_spineMean` replaces the slope
+premise with integrability, identical distributions and pairwise independence
+of the actual `X_n = spineLogIncrement B defaultChild n`, with
+`E_hat X_0 < 0`. Native SLLN plus the telescoping identity supplies the slope.
+Only the `Y_n` marginals and logarithmic moment are needed; there is no
+independence condition on `Y_n`, or between `Y_n` and `X_n`. A required
+regression composes this theorem with the existing RN equivalences to prove
+`E_P[limsup W_n] = 1`, the source sufficient-direction terminal-mass conclusion.
+
+### Source correspondence and remaining boundary
+
+The chain follows Lyons (1997), *A Simple Path to Biggins' Martingale
+Convergence for Branching Random Walk*, corrected author version of
+20 April 2012, p. 5, proof of (iv) ⇒ (iii),
+https://rdlyons.pages.iu.edu/pdf/biggins3.pdf. The conditioning is the existing
+stopped information of the first-normal line in the **role-valued** tree; it
+retains the chosen-address information needed by the products. Equality of
+that sigma-algebra with one generated by raw unselected family lists is not
+assumed or claimed.
+
+The new public sufficient criteria are **not a claim that arbitrary
+state-dependent kernels have i.i.d. spinal increments or stationary family
+weights**. Those hypotheses are explicit in their signatures. Their automatic
+instantiation from a homogeneous additive BRW offspring law (including the
+original-law `E[Y log+Y]` to biased `E_hat[log+Y]` identification and the drift
+integral in the source notation) remains a separate model-law bridge. There
+is no extra second moment, positive exponential moment, or biased first family
+moment hidden in the generic proof. The finite-log-increment mean version
+covers the finite-first-projected-moment source setting; an extended negative
+infinite drift case is not certified by silently invoking the finite-mean SLLN.
+
+The full converse, its critical oscillation/nondegeneracy distinction, and the
+non-mean-preserving optional-line zero-limit assertion remain open. Therefore
+neither the complete Biggins iff nor Kyprianou Theorem 9 is marked finished.
+The source's ordinary physical supercriticality is not silently used to rule
+out single-positive-weight degeneracy in a general local-bias model.
+
+No pre-existing source proof was replaced or removed: the new source step is
+assembled from the one production strong-branching proof, existing density
+identities, native CE/RN/SLLN and the existing generic discounted series. The
+renamed formerly private one-child product step is now the public
+`addressWeight_tree_snoc`; its old private name is not retained as an alias.
+
+### Placement and verification scope
+
+Deterministic ray exits remain in `Combinatorics/UlamHarris/Line/RayBoundary`;
+weight observations and deterministic mass identities are in
+`Spine/LocalBias/Weight/Immigration`; actual-law identities and UI criteria are
+in `Density/{Immigration,UniformIntegrability}`. These are complete reusable
+results, so none is placed under `Lemmas`. Existing result-specific cut
+partition support remains under its original `StoppingLine/Lemmas` owner.
+Direct file counts are seven in `UlamHarris/Line`, four in `LocalBias/Weight`,
+and eight in `LocalBias/Density`; no second support grouping is introduced.
+Only Lean, required regressions and Lean-internal documentation are changed.
+Thesis sources, PDFs and dependency pins remain frozen; main is not merged.
+
+
+Verification passed with `python3 scripts/check.py --public-api --output-dir
+.lake/spine-sufficiency-final`: 12,125 production build tasks, 169 required Lean
+regressions (including 39 reviewed declarations in the immigration regression),
+central axiom audit, import boundaries and Mathlib style checks. The separate
+`python3 scripts/check.py --scope literature --output-dir
+.lake/spine-sufficiency-literature` passed all ten preserved literature proofs.
+Full-check wall time was 447.14s and summed child CPU time was 867.25s. Advisory wall time was 109.43s.
+Measured step wall times (seconds): tooling 25.27, build 198.63, visualizers 2.31, regressions 211.41, imports 5.60, style 3.68.
+Toolchain: `leanprover/lean4:v4.36.0-rc2`; Mathlib `26573066084e6e2aa8526ea358bc43b66d96f970`. The existing local build cache was retained; no dependency pin or cache-download policy was changed.

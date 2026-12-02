@@ -27,6 +27,9 @@ public import Probability.BranchingProcess.Spine.Tree.Observation.Path
 * `ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_totalWeight_le_one`
   extends the upper bound to arbitrary root states, including absent and
   ineligible roots, without a measurable-singleton condition on states.
+* `ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_biasedTree_addressWeight_supported`
+  transports nonzero-address endpoint support to the actual biased tagged tree,
+  simultaneously over all addresses, using only finite-history absolute continuity.
 
 This sums the unique fixed-address induction of `Density.Basic` over the
 realized spine, following Zhan Shi, *Branching Random Walks* (2015),
@@ -229,5 +232,62 @@ theorem lintegral_totalWeight_le_one {S α : Type*} [MeasurableSpace S]
         exact ht ⟨s, hs, he⟩
       rw [lintegral_congr_ae hz]
       simp
+
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Local absolute continuity transports original address support to the
+actual biased tree, simultaneously at all addresses. Global absolute
+continuity and uniform integrability are not required. -/
+theorem ae_biasedTree_addressWeight_supported {S α : Type*} [MeasurableSpace S]
+    [MeasurableSpace α] [Countable α] [MeasurableSingletonClass α]
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q) (s : B.domain) :
+    ∀ᵐ t ∂treeKernel Q B hB (some (Sum.inr s)), ∀ n (z : Fin n → α),
+      addressWeight B n z (State.treeHistory n
+        (fun u => (t u).map (Sum.elim id Subtype.val))) ≠ 0 →
+      ∃ v, t (List.ofFn z) = some v ∧ Sum.elim id Subtype.val v ∈ B.domain := by
+  classical
+  simp only [ae_all_iff]
+  intro n z
+  let E := Set.range (some ∘ (Subtype.val : B.domain → S))
+  have hE : MeasurableSet E := (measurableEmbedding_option_some.comp
+    (MeasurableEmbedding.subtype_coe hB.measurableSet_domain)).measurableSet_range
+  let A := {x : Π k : Iic n, (Unit × (Fin k.1 → α)) → Option S |
+    addressWeight B n z x = 0 ∨ x ⟨n, by simp⟩ ((),z) ∈ E}
+  have hA : MeasurableSet A :=
+    ((measurable_addressWeight B hB.measurableSet_domain hB.measurable_density n z)
+      (measurableSet_singleton 0)).union
+      (hE.preimage ((measurable_pi_apply _).comp (measurable_pi_apply _)))
+  have ht : Measurable (State.treeHistory (S := S) (ι := α) n) := State.measurable_treeHistory n
+  have ha : ∀ᵐ x ∂(State.treeKernel Q (some s.1)).map (State.treeHistory n), x ∈ A := by
+    apply (ae_map_iff ht.aemeasurable hA).mpr
+    filter_upwards [ae_addressWeight_supported Q B hB s n z] with t ht
+    by_cases hz : addressWeight B n z (State.treeHistory n t) = 0
+    · exact Or.inl hz
+    · obtain ⟨v,hv,hD⟩ := ht hz
+      exact Or.inr (show t (List.ofFn z) ∈ E from ⟨⟨v,hD⟩,hv.symm⟩)
+  have hb := (withDensity_absolutelyContinuous
+    ((State.treeKernel Q (some s.1)).map (State.treeHistory n)) (totalWeight B n)).ae_le ha
+  change ∀ᵐ x ∂(((State.treeKernel Q (some s.1)).map
+    (fun t : List α → Option S => fun k : Iic n =>
+      fun p : Unit × (Fin k.1 → α) => t (List.ofFn p.2))).withDensity (totalWeight B n)), x ∈ A at hb
+  rw [← treeKernel_finiteHistory Q B hB s n] at hb
+  have he : Measurable (fun t : List α → Option (S ⊕ B.domain) =>
+      fun k : Iic n => fun p : Unit × (Fin k.1 → α) =>
+        (t (List.ofFn p.2)).map (Sum.elim id Subtype.val)) := by
+    have hm := measurable_option_map
+      (show Measurable (Sum.elim id (Subtype.val : B.domain → S)) from
+        measurable_id.sumElim measurable_subtype_coe)
+    fun_prop
+  filter_upwards [ae_of_ae_map he.aemeasurable hb] with t ht hz
+  obtain ⟨v,hv⟩ := ht.resolve_left hz
+  change some v.1 = (t (List.ofFn z)).map (Sum.elim id Subtype.val) at hv
+  cases hstate : t (List.ofFn z) with
+  | none => simp [hstate] at hv
+  | some a =>
+    refine ⟨a,rfl,?_⟩
+    rw [hstate] at hv
+    have heq : v.1 = Sum.elim id Subtype.val a := Option.some.inj hv
+    exact heq ▸ v.2
 
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias
