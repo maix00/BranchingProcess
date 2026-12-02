@@ -1727,3 +1727,112 @@ measurements, not cache-hit-rate measurements. Toolchain and Mathlib pin
 are unchanged. Focused intermediate failures and their corrections remain
 in ignored `.lake/mogulskii-{inverse-path-law,block-events,open-endpoint-rate}.log`;
 only the final successful full and advisory reports support the pass claim.
+
+## Full-horizon centered-corridor constant (2026-12-02)
+
+The previously open common-selector and full-horizon constant steps are now
+proved in the existing càdlàg Lévy model. The new public entry is
+`IsLevyProcess.corridor_logRate_of_stable_attraction` in
+`DomainOfAttraction/Corridor/LogarithmicRate`. Its assumptions are exactly
+the existing scalar attraction along `Bₙ`, source index-one sine centering,
+`κ(Bₙ)/n→1`, `xₙ→∞`, `xₙ/Bₙ→0`, a specified strictly stable Lévy reference,
+and `0<Fα(0)<1`. Its conclusion includes eventual positive source probability
+and the actual limit
+
+```text
+κ(xₙ)/n * log P(fullSegmentCorridorEvent X 0 n (-xₙ) xₙ) → C < 0,
+HasStableProcessEscapeRate α μ (reference unit-interval law) C.
+```
+
+The event controls all physical times in `[0,n]` with a uniform strict spatial
+margin. It is not merely a statement about the integer skeleton. On checking
+original p. 762 again, this centered rate is the counterpart of Lemma 4 (35);
+(36) is the later shifted-corridor/range comparison, not the displayed
+centered-rate formula. Theorem 4, §5, invokes the same proof chain.
+
+### One selector, with all comparisons proved before selection
+
+The existing `exists_slow_inverseTime_logRate` now accepts an internal
+fixed-parameter eventual predicate. Its one invocation of the native
+`Filter.exists_tendsto_slowDiagonal` retains that predicate together with
+its original (43)--(44) conditions. For each fixed `0<ε<1/4`,
+`BlockComparison` takes the finite intersection of:
+
+* the range upper probability comparison with reference radius `1/(a-1)`;
+  the freely chosen Portmanteau width slack is `2/(a-1)>0`;
+* the seven open terminal-window log lower comparisons, only when the
+  respective reference mass is positive.
+
+`BlockRates` passes exactly this predicate to the original selector. Thus
+`mₙ=kₙ⌊κ(xₙ)⌋`, `aₙ=kₙ^(1/α)`, the range comparison, all seven window
+comparisons, and (43)--(44) use the same `kₙ`. For a different fixed `ε` the
+selector may differ, as permitted in the subsequent spatial squeeze. No
+fixed-`a` eventual statement is applied directly at `a=aₙ`.
+
+The stable range rate at `1/(a-1)` has constant `C`, by the existing
+radius-ratio theorem, since `(1/a)/(1/(a-1))→1`. The seven stable open window
+rates are calls to the preceding stage's open-window theorem. Their negative
+limits force their probabilities to be positive eventually. Only then are
+the selected source comparisons applied. Each source open window is contained
+in the source centered corridor, and that corridor is contained in the range
+event of width `2xₙ`; the centered (44) rate supplies the other sides of the
+logarithmic squeezes. This proves actual source range and window block rates,
+all with constant `C`, without an atom-nullity or moment assumption.
+
+### Finite minimum, terminal block and spatial squeeze
+
+`Horizon` uses native `Finite.exists_min` to identify the attained minimum
+of the seven source window masses. Finite intersection of the seven rate
+neighborhoods proves its normalized log rate; finite intersection of their
+positivity statements proves the minimum positive before taking logarithms.
+Open windows are included in the existing half-open return events, so the
+existing generic covering product applies. The two coefficients are
+
+```text
+(mₙ/n) floor(n/mₙ) → 1,
+(mₙ/n) (floor(n/mₙ)+1) → 1.
+```
+
+The second retains the terminal covering block even when `n/mₙ` is integral.
+The rate bounds are obtained by log monotonicity and the exact probability
+power bounds, with all probabilities finite and the relevant lower masses
+positive. There is no discarded end block in the lower bound.
+
+For the lower bound on the original width, apply these same joint-block
+results to `yₙ=xₙ/(1+4ε)`. The widened corridor is then exactly `(-xₙ,xₙ)`;
+regular variation gives `κ(xₙ)/κ(yₙ)→(1+4ε)^α`. The resulting lower bounding
+sequence tends to `C(1+4ε)^α`. As `ε↓0` this tends to `C`; the range upper
+bound already has limit `C`. This proves the displayed full-horizon limit
+and eventual source positivity. A Gaussian-reference regression consumes
+that actual limit without assuming finite variance of the source increments.
+
+### Remaining original-model boundary
+
+The common slow-scale and full-horizon centered constant are no longer open.
+Original right-continuous-model càdlàg modification existence, remaining
+terminal-left prefix identifications and general path-class geometry are
+still separate obligations. This entry is not called complete Theorem 4.
+No thesis source, PDF, dependency revision or `main` change is included.
+
+### Full-constant stage verification
+
+```text
+python3 scripts/check.py --public-api --output-dir .lake/mogulskii-full-constant-required
+python3 scripts/check.py --scope literature --output-dir .lake/mogulskii-full-constant-literature
+```
+
+All commands and every reported step exited 0: 12,279 production build tasks,
+180 required Lean regressions with named axiom verification, 67 tooling tests,
+visualizer validation, import-boundary checks and Mathlib style on 1,943
+production modules. The Gaussian consumer now tests the actual full-horizon
+limit and eventual positive source mass without a source second-moment input.
+Required wall time: 210.425 seconds; aggregate child CPU:
+379.719 seconds. A subsequent comment-line wrapping change was rebuilt
+successfully before the sequential literature run; no proof body changed.
+All 17 independent literature entries passed. Advisory wall time:
+63.409 seconds; aggregate child CPU: 78.060 seconds.
+These are incremental local measurements; toolchain and Mathlib pin remain
+unchanged. Focused development failures and the final successful logs are
+retained under ignored `.lake/mogulskii-{joint-diagonal,block-comparison,block-rates,horizon-rates,full-rate}.log`
+and the report directories above. Only successful final runs support the pass
+claim; no theorem is certified by the tail of a failed compiler log.

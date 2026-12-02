@@ -1670,3 +1670,18 @@ All four new modules contain independently useful results and stay outside
 `Lemmas/`. The one-module canonical-evaluation helper is private. The
 unfinished slow-selection/rate assembly remains under the existing principal
 logarithmic-rate proof chain; no new parallel selector is introduced.
+
+### Full-horizon centered rate (2026-12-02)
+
+`Levy/DomainOfAttraction/Corridor/LogarithmicRate` now also owns
+`IsLevyProcess.corridor_logRate_of_stable_attraction`, the complete centered
+physical-horizon rate and eventual positivity under the existing raw
+attraction assumptions. Its single sibling `Lemmas/LogarithmicRate` chain
+contains the extended `Diagonal`, `BlockComparison`, `BlockRates` and
+`Horizon` assembly. These helpers encode this theorem's fixed seven windows,
+source scale and block counts; they are ordinary internal lemmas. The finite
+minimum argument is a private one-file helper, and uses Mathlib's
+`Finite.exists_min`. No second selector, probability law or generic
+asymptotic framework was added. Reusable corridor factorization, probability
+products, stable escape/endpoint rates and regular variation remain at their
+existing mathematical owners and are called by this proof chain.

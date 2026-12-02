@@ -2324,7 +2324,8 @@
         "ProbabilityTheory.HasPowerLawSmallDeviationRate.tendsto_mul_log_of_radius_ratio",
         "ProbabilityTheory.HasPowerLawSmallDeviationRate.spatialScale",
         "ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_timeRatio",
-        "ProbabilityTheory.IsLevyProcess.exists_slow_inverseTime_corridor_logRate"
+        "ProbabilityTheory.IsLevyProcess.exists_slow_inverseTime_corridor_logRate",
+        "ProbabilityTheory.IsLevyProcess.corridor_logRate_of_stable_attraction"
       ]
     },
     "BranchingProcessTest/Probability/Process/IndepIncrements/Corridor.lean": {

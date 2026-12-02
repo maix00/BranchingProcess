@@ -59,8 +59,33 @@ example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     norm_num
   simpa only [hw] using hlog
 
+example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
+    {P : Measure Ω} [IsProbabilityMeasure P] {P' : Measure Ω'} [IsProbabilityMeasure P']
+    {X : ℝ≥0 → Ω → ℝ} (h : IsLevyProcess X P)
+    (ν μ : ProbabilityMeasure ℝ) (hν : (ν : Measure ℝ) = P.map (fun ω => X 1 ω))
+    {Y : ℝ≥0 → Ω' → ℝ} (hY : IsStableLevyProcess 2 (μ : Measure ℝ) Y P')
+    {B scale : ℕ → ℝ}
+    (hDOA : IsInDomainOfAttractionAlong (ν : Measure ℝ) (μ : Measure ℝ) B (fun _ => 0))
+    (hinverse : Tendsto (fun n => stableScaleTime 2 (ν : Measure ℝ) (B n) / (n : ℝ))
+      atTop (nhds 1)) (hscale : Tendsto scale atTop atTop)
+    (hsmall : Tendsto (fun n => scale n / B n) atTop (nhds 0)) :
+    ∃ C : ℝ, C < 0 ∧
+      (∀ᶠ n : ℕ in atTop,
+        0 < P (fullSegmentCorridorEvent X 0 (n : ℝ≥0) (-scale n) (scale n))) ∧
+      Tendsto (fun n => stableScaleTime 2 (ν : Measure ℝ) (scale n) / (n : ℝ) *
+        Real.log (P (fullSegmentCorridorEvent X 0 (n : ℝ≥0) (-scale n) (scale n))).toReal)
+        atTop (nhds C) := by
+  obtain ⟨v, hv, hμ⟩ := hY.increments.strictlyStable.exists_gaussianReal_zero
+  have hcdf : 0 < cdf (μ : Measure ℝ) 0 ∧ cdf (μ : Measure ℝ) 0 < 1 := by
+    simpa only [hμ] using cdf_gaussianReal_zero_lt_one hv
+  obtain ⟨C, hC, _, hp, hr⟩ := h.corridor_logRate_of_stable_attraction ν μ hν hY hDOA
+    (by intro hh; norm_num at hh) hinverse hscale hsmall hcdf
+  exact ⟨C, hC, hp, hr⟩
+
 #print axioms ProbabilityTheory.eventually_log_bounds_of_liminf_limsup
 #print axioms ProbabilityTheory.HasPowerLawSmallDeviationRate.tendsto_mul_log_of_radius_ratio
 #print axioms ProbabilityTheory.HasPowerLawSmallDeviationRate.spatialScale
 #print axioms ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_timeRatio
 #print axioms ProbabilityTheory.IsLevyProcess.exists_slow_inverseTime_corridor_logRate
+
+#print axioms ProbabilityTheory.IsLevyProcess.corridor_logRate_of_stable_attraction

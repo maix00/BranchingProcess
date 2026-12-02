@@ -13,9 +13,10 @@ public import Analysis.Asymptotics.Scale.Block.Count
 public import Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Transfer
 public import Probability.Process.Stable.PathLaw.UnitInterval
 import all Probability.Process.Levy.DomainOfAttraction.Corridor.Lemmas.LogarithmicRate.Diagonal
+import all Probability.Process.Levy.DomainOfAttraction.Corridor.Lemmas.LogarithmicRate.Horizon
 
 /-!
-# Actual corridor logarithmic rate on a slow inverse time scale
+# Corridor escape rates from scalar stable attraction
 
 ## Public declarations
 
@@ -35,6 +36,16 @@ import all Probability.Process.Levy.DomainOfAttraction.Corridor.Lemmas.Logarithm
   covered-time coefficients tend to one; the lower corridor is widened by
   `1+4ε`. These bounds do not identify the extra range/endpoint log rates.
 
+- `ProbabilityTheory.IsLevyProcess.corridor_logRate_of_stable_attraction`:
+  under the same scalar attraction, inverse-normalization, index-one centering
+  and small-scale assumptions, the actual full-horizon corridor probabilities
+  are eventually positive and
+  `κ(xₙ)/n * log P(corridor to n, -xₙ, xₙ) → C < 0`, with exactly the
+  stable range escape constant. One slow selector simultaneously preserves
+  (43)--(44), the range upper comparison and all seven open terminal-window
+  lower comparisons. The last covering block is retained and the lower-width
+  enlargement is removed by regular variation and a spatial squeeze.
+
 The reference escape constant is derived from the existing stable process
 rate, not supplied as a new assumption. No increment moment, finite-prefix
 positivity, boundary-nullity or target-tightness premise is added. The proof
@@ -49,9 +60,10 @@ English translation, *Theory of Probability and Its Applications* 19(4)
 (1975), 726--736, DOI:10.1137/1119081. It concerns the actual càdlàg Lévy
 model. Choosing `aₙ^α` to be integer is an allowed slow parameter choice; no
 probability event is changed merely because two horizons have ratio one.
-Original-model modification existence, the remaining range/endpoint block
-log rates, full-horizon rate identification and path-class geometry remain separate steps;
-this is not stated as the whole Theorem 4.
+The full-horizon centered-corridor constant is identified below. Original-model
+càdlàg modification existence, terminal-left convention at remaining original
+interfaces and path-class geometry remain separate steps; this is not stated
+as the whole Theorem 4.
 -/
 
 @[expose] public section
@@ -126,9 +138,10 @@ theorem exists_slow_inverseTime_corridor_logRate
   have hQ := hY.isStableClockProcessLaw_unitIntervalPathLaw
   obtain ⟨C, hC, hEscape⟩ := hQ.exists_centeredCorridorEscapeRate_of_isStableLevyProcess hY hcdf
   obtain ⟨k, hkpos, hkmono, hktop, hamono, hatop, hproduct, hfloorRatio,
-      htimeSmall, htimeLe, hp, hlogRatio, hlog, hrate⟩ :=
+      htimeSmall, htimeLe, hp, hlogRatio, hlog, hrate, _⟩ :=
     h.exists_slow_inverseTime_logRate ν μ hν hY hDOA hcenter
-      hinverse hscale hsmall hcdf hEscape
+      hinverse hscale hsmall hcdf hEscape (extra := fun _ _ => True)
+        (fun _ => Eventually.of_forall fun _ => trivial)
   let time (n : ℕ) := k n * Asymptotics.floorBlockLength
     (fun n => stableScaleTime α (ν : Measure ℝ) (scale n)) n
   have hs := hY.increments.strictlyStable
@@ -167,6 +180,123 @@ theorem exists_slow_inverseTime_corridor_logRate
     simpa only [sub_neg_eq_add, ← two_mul] using
       h.indepIncrements.measure_fullCorridor_le_pow_rangeBlocks h.stationaryIncrements
         (n : ℝ≥0) (time n : ℝ≥0) (n / time n) hfits (-scale n) (scale n)
+
+/-- The centered full-horizon logarithmic limit in Mogul'skii (1974),
+Theorem 4, §5 (compare Lemma 4, equation (35)), obtained from
+(43)--(44) and Lemma 3 (31)--(34), DOI:10.1137/1119081. This statement is
+for the existing càdlàg independent stationary-increment model; it assumes
+neither a moment nor null mass on path-event boundaries. -/
+theorem corridor_logRate_of_stable_attraction
+    {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
+    {P : Measure Ω} [IsProbabilityMeasure P]
+    {P' : Measure Ω'} [IsProbabilityMeasure P']
+    {X : ℝ≥0 → Ω → ℝ} (h : IsLevyProcess X P)
+    (ν μ : ProbabilityMeasure ℝ)
+    (hν : (ν : Measure ℝ) = P.map (fun ω => X 1 ω))
+    {α : ℝ} {Y : ℝ≥0 → Ω' → ℝ}
+    (hY : IsStableLevyProcess α (μ : Measure ℝ) Y P')
+    {normalization : ℕ → ℝ}
+    (hDOA : IsInDomainOfAttractionAlong (ν : Measure ℝ) (μ : Measure ℝ)
+      normalization (fun _ => 0))
+    (hcenter : α = 1 → RandomWalk.FunctionalLimit.Stable.IsMogulskiiIndexOneCentered
+      (ν : Measure ℝ) normalization)
+    (hinverse : Tendsto (fun n => stableScaleTime α (ν : Measure ℝ) (normalization n) /
+      (n : ℝ)) atTop (nhds 1))
+    {scale : ℕ → ℝ} (hscale : Tendsto scale atTop atTop)
+    (hsmall : Tendsto (fun n => scale n / normalization n) atTop (nhds 0))
+    (hcdf : 0 < cdf (μ : Measure ℝ) 0 ∧ cdf (μ : Measure ℝ) 0 < 1) :
+    ∃ C : ℝ, C < 0 ∧ HasStableProcessEscapeRate α (μ : Measure ℝ)
+        (hY.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ)) C ∧
+      (∀ᶠ n : ℕ in atTop,
+        0 < P (fullSegmentCorridorEvent X 0 (n : ℝ≥0) (-scale n) (scale n))) ∧
+      Tendsto (fun n => stableScaleTime α (ν : Measure ℝ) (scale n) / (n : ℝ) *
+        Real.log (P (fullSegmentCorridorEvent X 0 (n : ℝ≥0) (-scale n) (scale n))).toReal)
+        atTop (nhds C) := by
+  have hQ := hY.isStableClockProcessLaw_unitIntervalPathLaw
+  obtain ⟨C, hC, hEscape⟩ := hQ.exists_centeredCorridorEscapeRate_of_isStableLevyProcess hY hcdf
+  obtain ⟨D, hRange⟩ := hQ.hasStableProcessEscapeRate_of_isStableLevyProcess hY hcdf
+  obtain ⟨E, _, hbaseE, hcenterE⟩ := hY.exists_centeredCorridor_escape_rate hcdf
+  have hcenterC : Tendsto (stableCenteredLogRate P' Y α) (𝓝[>] (0 : ℝ)) (nhds C) := by
+    have heq : (fun a : ℝ => a ^ α * Real.log
+        ((hY.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ))
+          (stableProcessCenteredCorridor a)).toReal) = stableCenteredLogRate P' Y α := by
+      funext a
+      rw [hQ.measure_stableProcessCenteredCorridor_eq hY a]
+      rfl
+    rw [← heq]
+    exact hEscape.tendsto
+  have hEC : E = C := tendsto_nhds_unique hcenterE hcenterC
+  have hDC : D = C := tendsto_nhds_unique
+    (hRange.tendsto_stableRangeLogRate_of_isStableLevyProcess hY) (hEC ▸ hbaseE)
+  subst D
+  let κ := stableScaleTime α (ν : Measure ℝ)
+  let probability (n : ℕ) := P (fullSegmentCorridorEvent X 0 (n : ℝ≥0) (-scale n) (scale n))
+  let rate (n : ℕ) := κ (scale n) / (n : ℝ) * Real.log (probability n).toReal
+  have hslow := hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable hY.increments.strictlyStable
+  have hκ := stableScaleTime_isRegularlyVaryingAtTop hslow
+  have hκtop := stableScaleTime_tendsto_atTop_of_stableSlowVariation
+    hY.increments.strictlyStable.isAlphaStable.alpha_pos
+    hY.increments.strictlyStable.isAlphaStable.alpha_le_two hslow
+  have hlower (ε : ℝ) (hε : 0 < ε) (hεsmall : ε < 1 / 4) :
+      ∃ lower : ℕ → ℝ,
+        Tendsto lower atTop (nhds (C * (1 + 4 * ε) ^ α)) ∧
+        ∀ᶠ n : ℕ in atTop, 0 < probability n ∧ lower n ≤ rate n := by
+    let b := 1 + 4 * ε
+    have hb : 0 < b := by dsimp [b]; positivity
+    let small (n : ℕ) := scale n / b
+    have hsmallTop : Tendsto small atTop atTop := hscale.atTop_div_const hb
+    have hsmallNorm : Tendsto (fun n => small n / normalization n) atTop (nhds 0) := by
+      simpa only [zero_div, small, div_div, mul_comm] using hsmall.div_const b
+    obtain ⟨L, U, hL, _, hbound⟩ := h.exists_inverseTime_horizon_log_bounds ν μ hν hY
+      hDOA hcenter hinverse hsmallTop hsmallNorm hcdf hEscape hRange hε hεsmall
+    have hwidth (n : ℕ) : small n * (1 + 4 * ε) = scale n := div_mul_cancel₀ _ hb.ne'
+    simp only [hwidth] at hbound
+    have hr : Tendsto (fun n => κ (scale n) / κ (small n)) atTop (nhds (b ^ α)) := by
+      have ht := (hκ.ratio_tendsto hb).comp hsmallTop
+      apply ht.congr'
+      filter_upwards [] with n
+      simp only [Function.comp_def]
+      congr 2
+      calc
+        b * small n = small n * b := mul_comm _ _
+        _ = scale n := hwidth n
+    refine ⟨fun n => κ (scale n) / κ (small n) * L n, ?_, ?_⟩
+    · simpa only [b, mul_comm] using hr.mul hL
+    · filter_upwards [hbound, (hκtop.comp hsmallTop).eventually_gt_atTop 0,
+        (hκtop.comp hscale).eventually_gt_atTop 0] with n hn hks hkx
+      change 0 < κ (small n) at hks
+      change 0 < κ (scale n) at hkx
+      refine ⟨hn.1, ?_⟩
+      have hh := mul_le_mul_of_nonneg_left hn.2.1 (div_nonneg hkx.le hks.le)
+      convert hh using 1
+      dsimp only [rate, probability]
+      field_simp [hks.ne']; ring
+  obtain ⟨L, _, hpositive⟩ := hlower (1 / 8) (by norm_num) (by norm_num)
+  have hpos : ∀ᶠ n : ℕ in atTop, 0 < probability n := hpositive.mono fun _ hn => hn.1
+  obtain ⟨_, U, _, hU, hbound⟩ := h.exists_inverseTime_horizon_log_bounds ν μ hν hY
+    hDOA hcenter hinverse hscale hsmall hcdf hEscape hRange
+      (ε := 1 / 8) (by norm_num) (by norm_num)
+  refine ⟨C, hC, hRange, hpos, tendsto_order.2 ⟨?_, ?_⟩⟩
+  · intro x hx
+    have ht : Tendsto (fun ε : ℝ => C * (1 + 4 * ε) ^ α) (nhds 0) (nhds C) := by
+      have hbase : ContinuousAt (fun ε : ℝ => 1 + 4 * ε) 0 := by fun_prop
+      have hh : ContinuousAt (fun ε : ℝ => C * (1 + 4 * ε) ^ α) 0 :=
+        continuousAt_const.mul
+          ((Real.continuousAt_rpow_const _ α (Or.inl (by norm_num))).comp hbase)
+      simpa using hh.tendsto
+    have hpositiveEps : ∀ᶠ ε : ℝ in 𝓝[>] (0 : ℝ), 0 < ε := self_mem_nhdsWithin
+    have he : ∀ᶠ ε : ℝ in 𝓝[>] (0 : ℝ),
+        0 < ε ∧ ε < 1 / 4 ∧ x < C * (1 + 4 * ε) ^ α :=
+      hpositiveEps.and
+        (((eventually_lt_nhds (by norm_num : (0 : ℝ) < 1 / 4)).filter_mono nhdsWithin_le_nhds).and
+          ((ht.eventually (Ioi_mem_nhds hx)).filter_mono nhdsWithin_le_nhds))
+    obtain ⟨ε, hε, hεsmall, htarget⟩ := he.exists
+    obtain ⟨l, hl, hb⟩ := hlower ε hε hεsmall
+    filter_upwards [hb, hl.eventually (Ioi_mem_nhds htarget)] with n hn hln
+    exact hln.trans_le hn.2
+  · intro x hx
+    filter_upwards [hbound, hpos, hU.eventually (Iio_mem_nhds hx)] with n hn hp hUn
+    exact (hn.2.2 hp).trans_lt hUn
 
 end ProbabilityTheory.IsLevyProcess
 

@@ -29343,3 +29343,18 @@ evaluation helper remains private. No directory gains a duplicate `Lemmas`
 grouping, stem conflict, or more than eight direct Lean files. The actual
 slow-selector and full-horizon constant obligations remain explicit in the
 checklist and proof-route audit.
+
+## Full-horizon centered constant (2026-12-02)
+
+The sole `Corridor/Lemmas/LogarithmicRate` grouping now has five direct
+support files: `FixedComparison`, `Diagonal`, `BlockComparison`, `BlockRates`
+and `Horizon`. The new support statements encode the principal rate theorem's
+seven windows, conditional reference positivity, slow scale and covering
+counts; they are not separate public abstractions. The attained-minimum
+helper stays private in `Horizon`. All production proofs share the existing
+extended slow selector and call the native finite-minimum and existing
+probability-product APIs. The public full-horizon theorem stays in
+`Corridor/LogarithmicRate` beside the earlier slow-block construction. No
+new foundational theme, compatibility alias, repeated law construction or
+parallel selector is introduced. Original right-continuous-model/path-class
+obligations remain explicit in the checklist and proof-route audit.

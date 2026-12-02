@@ -25,7 +25,9 @@ sample function space”, Theorem 4, §5, reusing equations (42)--(44),
 pp. 762--763, *Teoriya Veroyatnostei i ee Primeneniya* 19(4) (1974),
 755--765; English translation, *Theory of Probability and Its Applications*
 19(4) (1975), 726--736, DOI:10.1137/1119081. Open/closed width bounds
-replace an unnecessary exact fixed-width continuity premise. All selectors
+replace an unnecessary exact fixed-width continuity premise. Additional
+fixed-parameter eventual conditions are retained by the same selector, through
+finite intersection before diagonal selection. All selectors
 are deterministic and slow; no random-time increment property is used.
 -/
 
@@ -81,7 +83,8 @@ lemma exists_slow_inverseTime_logRate
     (hsmall : Tendsto (fun n => scale n / normalization n) atTop (nhds 0))
     (hcdf : 0 < cdf (μ : Measure ℝ) 0 ∧ cdf (μ : Measure ℝ) 0 < 1)
     {C : ℝ} (hEscape : HasStableCenteredCorridorEscapeRate α (μ : Measure ℝ)
-      (hY.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ)) C) :
+      (hY.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ)) C)
+    {extra : ℕ → ℕ → Prop} (hExtra : ∀ k, ∀ᶠ n : ℕ in atTop, extra k n) :
     ∃ k : ℕ → ℕ, (∀ n, 0 < k n) ∧ Monotone k ∧ Tendsto k atTop atTop ∧
       let a (n : ℕ) := (k n : ℝ) ^ (1 / α)
       let time (n : ℕ) := k n * Asymptotics.floorBlockLength
@@ -107,7 +110,8 @@ lemma exists_slow_inverseTime_logRate
       Tendsto (fun n =>
         (stableScaleTime α (ν : Measure ℝ) (scale n) / (time n : ℝ)) *
           Real.log (P (fullSegmentCorridorEvent X 0 (time n : ℝ≥0)
-            (-scale n) (scale n))).toReal) atTop (nhds C) := by
+            (-scale n) (scale n))).toReal) atTop (nhds C) ∧
+      (∀ᶠ n : ℕ in atTop, extra (k n) n) := by
   let Q := hY.unitIntervalPathLaw
   have hs := hY.increments.strictlyStable
   have hα := hs.isAlphaStable.alpha_pos
@@ -187,7 +191,7 @@ lemma exists_slow_inverseTime_logRate
       exact fun _ => ⟨hn.1, hn.2.1, hn.2.2, hpn, hrn⟩
     · exact Eventually.of_forall fun n hh => False.elim (hk hh)
   obtain ⟨d, hdmono, hd, hdiag⟩ :=
-    Filter.exists_tendsto_slowDiagonal (fun k => hfixed (k + 1))
+    Filter.exists_tendsto_slowDiagonal (fun k => (hfixed (k + 1)).and (hExtra (k + 1)))
   let k (n : ℕ) := d n + 1
   have hkpos (n : ℕ) : 0 < k n := Nat.succ_pos _
   have hkmono : Monotone k := fun i j hij => Nat.add_le_add_right (hdmono hij) 1
@@ -211,7 +215,7 @@ lemma exists_slow_inverseTime_logRate
         stableScaleTime α (ν : Measure ℝ) (scale n)) / (a n ^ α) - 1| <
         1 / ((k n : ℝ) + 1) := by
     filter_upwards [hdiag, hktop.eventually_gt_atTop 1] with n hn hkn
-    exact hn (by exact_mod_cast hkn)
+    exact hn.1 (by exact_mod_cast hkn)
   have htol : Tendsto (fun n => 1 / ((k n : ℝ) + 1)) atTop (nhds 0) := by
     simpa only [one_div, Function.comp_def] using tendsto_inv_atTop_zero.comp
       (tendsto_atTop_add_const_right atTop 1 (tendsto_natCast_atTop_atTop.comp hktop))
@@ -335,7 +339,8 @@ lemma exists_slow_inverseTime_logRate
     rw [Real.inv_rpow (hapos n).le α, hapow n, Nat.cast_mul]
     field_simp [hb', hk', hx.ne']
   exact ⟨k, hkpos, hkmono, hktop, hamono, hatop, hproduct, hfloorRatio, htimeSmall, htimeLe,
-    hdata.mono fun _ hn => hn.1, hlogRatio, hlog, hrate⟩
+    hdata.mono fun _ hn => hn.1, hlogRatio, hlog, hrate,
+    hdiag.mono fun _ hn => hn.2⟩
 
 end ProbabilityTheory.IsLevyProcess
 
