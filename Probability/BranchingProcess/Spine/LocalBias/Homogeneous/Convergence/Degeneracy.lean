@@ -5,7 +5,7 @@ Authors: WANG Yiyang
 -/
 module
 
-public import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.LogSlope
+public import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Convergence.LogSlope
 public import Probability.BranchingProcess.Spine.LocalBias.Density.AddressGrowth
 public import Probability.Process.RandomWalk.Fluctuation.Oscillation
 public import Probability.Sequence.IID.TailGrowth

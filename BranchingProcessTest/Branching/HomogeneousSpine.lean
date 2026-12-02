@@ -1,4 +1,6 @@
-import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Criterion
+import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Survival
+import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Examples
+import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Convergence.Criterion
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching
@@ -228,3 +230,69 @@ example : (∑' i : Bool, ∫⁻ _ξ : Step Bool Unit,
       ENNReal.ofReal |Real.log (if i then (1 : ℝ≥0∞) else 0).toReal|
     ∂Measure.dirac (fun _ => some ())) = 0 := by
   simp [tsum_fintype]
+
+namespace HomogeneousSpineExamples
+open ProbabilityTheory.BranchingProcess.Spine.LocalBias Filter
+
+-- The original physical supercriticality hypothesis is sufficient when all
+-- present children, and only those children, have nonzero weights. No finite
+-- family, normalization or logarithmic moment is supplied to this bridge.
+lemma weightedRay_of_physical_supercriticality
+    {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]
+    [Countable ι] [MeasurableSingletonClass ι]
+    (μ : Measure (Step ι S)) [IsProbabilityMeasure μ]
+    (r : Step ι S → ι → ℝ≥0∞) (hr : ∀ i, Measurable (r · i))
+    (hp : ∀ᵐ ξ ∂μ, ∀ i, r ξ i = 0 ↔ ξ i = none)
+    (hcount : 1 < ∫⁻ ξ, ∑' i, if ξ i = none then (0 : ℝ≥0∞) else 1 ∂μ) (s : S) :
+    ¬ ∀ᵐ x ∂BranchingProcess.State.pathKernel (Kernel.const S μ) (some s),
+      ∀ f : ℕ → ι, ∃ n, addressWeight (ofFamilyDensity r)
+        (Combinatorics.UlamHarris.lineagePrefix f n).length
+        (Combinatorics.UlamHarris.lineagePrefix f n).get
+        (BranchingProcess.State.treeHistory
+          (Combinatorics.UlamHarris.lineagePrefix f n).length
+          (fun u => BranchingProcess.State.stateAt ((), u) x)) = 0 := by
+  have hs : ∀ᵐ ξ ∂μ, ∀ i, r ξ i ≠ 0 → ∃ t, ξ i = some t := by
+    filter_upwards [hp] with ξ hξ i hi
+    cases he : ξ i with
+    | none => exact False.elim (hi ((hξ i).mpr he))
+    | some t => exact ⟨t, rfl⟩
+  apply not_ae_no_weightedRay_of_supercritical_positiveWeightCount μ r hr hs _ s
+  have he : (fun ξ => ∑' i, if r ξ i = 0 then (0 : ℝ≥0∞) else 1) =ᵐ[μ]
+      (fun ξ => ∑' i, if ξ i = none then (0 : ℝ≥0∞) else 1) := by
+    filter_upwards [hp] with ξ hξ
+    exact tsum_congr fun i => by simp only [hξ i]
+  rwa [lintegral_congr_ae he]
+
+end HomogeneousSpineExamples
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_ne_zero_of_density
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.not_ae_no_weightedRay_of_supercritical_positiveWeightCount
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.exists_supercritical_normalized_no_weightedRay
+#print axioms HomogeneousSpineExamples.weightedRay_of_physical_supercriticality
+
+namespace HomogeneousSpineExamples
+open ProbabilityTheory.BranchingProcess.Spine.LocalBias Filter
+
+-- A genuinely infinite deterministic family with infinite expected total
+-- weight is admitted: survival needs no weight normalization or moment.
+example :
+    ¬ ∀ᵐ x ∂BranchingProcess.State.pathKernel
+        (Kernel.const Unit (Measure.dirac (fun _ : ℕ => some ()))) (some ()),
+      ∀ f : ℕ → ℕ, ∃ n, addressWeight
+        (ofFamilyDensity (fun _ξ : Step ℕ Unit => fun _i : ℕ => (1 : ℝ≥0∞)))
+        (Combinatorics.UlamHarris.lineagePrefix f n).length
+        (Combinatorics.UlamHarris.lineagePrefix f n).get
+        (BranchingProcess.State.treeHistory
+          (Combinatorics.UlamHarris.lineagePrefix f n).length
+          (fun u => BranchingProcess.State.stateAt ((), u) x)) = 0 := by
+  apply not_ae_no_weightedRay_of_supercritical_positiveWeightCount
+    (Measure.dirac (fun _ : ℕ => some ())) (fun _ _ => 1) (fun _ => measurable_const) ?_ ?_ ()
+  · filter_upwards [ae_eq_dirac (id : Step ℕ Unit → Step ℕ Unit)] with ξ hξ
+    change ξ = (fun _ : ℕ => some ()) at hξ
+    subst ξ
+    exact fun _ _ => ⟨(), rfl⟩
+  · simp only [ite_false, one_ne_zero, lintegral_dirac]
+    rw [ENNReal.tsum_const_eq_top_of_ne_zero one_ne_zero]
+    exact ENNReal.one_lt_top
+
+end HomogeneousSpineExamples

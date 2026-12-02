@@ -184,7 +184,11 @@
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.logMoment_ne_zero_of_supercritical_positiveWeightCount",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.not_ae_limsup_totalWeight_eq_zero_iff_homogeneous_moments",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_iff_homogeneous_moments",
-        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_limsup_totalWeight_eq_one_iff_homogeneous_moments"
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_limsup_totalWeight_eq_one_iff_homogeneous_moments",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_ne_zero_of_density",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.not_ae_no_weightedRay_of_supercritical_positiveWeightCount",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.exists_supercritical_normalized_no_weightedRay",
+        "HomogeneousSpineExamples.weightedRay_of_physical_supercriticality"
       ]
     },
     "BranchingProcessTest/Branching/Line.lean": {

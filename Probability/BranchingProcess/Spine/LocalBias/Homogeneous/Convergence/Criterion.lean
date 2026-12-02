@@ -5,8 +5,8 @@ Authors: WANG Yiyang
 -/
 module
 
-public import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.UniformIntegrability
-public import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Degeneracy
+public import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Convergence.UniformIntegrability
+public import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Convergence.Degeneracy
 
 /-!
 # The homogeneous density convergence criterion

@@ -54,7 +54,7 @@ F = E_μ[Y log⁺Y],
 a = E_μ Σ_i r_i log r_i.
 ```
 
-`Homogeneous/Criterion` proves
+`Homogeneous/Convergence/Criterion` proves
 
 ```
 not (W_infinity = 0 a.s.)  <=>  UI(W_n)  <=>  E W_infinity = 1
@@ -127,7 +127,7 @@ the new mean-preservation theorem has been applied.
 ## Ownership and reuse
 
 Two complete moment results stay in `Homogeneous/Moments`; the three ordinary
-iff entries stay in `Homogeneous/Criterion`. Generic coverage and line L¹
+iff entries stay in `Homogeneous/Convergence/Criterion`. Generic coverage and line L¹
 convergence stay under `StoppingLine/Limit`. These are reusable mathematical
 results, not `Lemmas` support. Homogeneous has eight direct peer files and
 StoppingLine/Limit has seven. No new support directory, compatibility alias,

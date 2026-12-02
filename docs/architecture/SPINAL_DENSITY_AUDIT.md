@@ -518,11 +518,11 @@ log-increment identity, and the realized distinguished ray. It also gives
 their complete **joint** iid score law and the log-increment marginal law;
 it never asserts independence of the two scores within one generation.
 The domain is all original states, without positivity of every child weight.
-`Homogeneous/LogSlope` applies Mathlib's SLLN through that actual increment law
+`Homogeneous/Convergence/LogSlope` applies Mathlib's SLLN through that actual increment law
 and the original-law mean identity. Its only moment is
 E_μ Σᵢ rᵢ |log rᵢ| < ∞, with no sign or family-log-moment condition.
 
-`Homogeneous/UniformIntegrability` now exposes the sufficient criterion with
+`Homogeneous/Convergence/UniformIntegrability` now exposes the sufficient criterion with
 only original-law inputs: measurable coordinate densities, support at present
 children, E_μY=1, E_μΣᵢrᵢ|log rᵢ|<∞, E_μΣᵢrᵢlog rᵢ<0, and
 E_μ[Y log⁺Y]<∞. It derives a usable child-index default from normalization;
@@ -537,7 +537,7 @@ moment sufficient implication in Lyons, corrected author version of 20 April
 2012, (3)–(4), p. 4 and (iv) ⇒ (iii), p. 5,
 https://rdlyons.pages.iu.edu/pdf/biggins3.pdf.
 
-`Homogeneous/Degeneracy` also closes the **strict-positive** log-mean case:
+`Homogeneous/Convergence/Degeneracy` also closes the **strict-positive** log-mean case:
 with the same finite weighted absolute log moment, positive raw mean implies
 actual R_n→∞ under the biased law, and the existing address-growth/RN theorem
 gives limsup W_n=0 almost surely under the original law. No family log moment
@@ -570,7 +570,7 @@ All proofs use Mathlib's `HasLaw`, `IdentDistrib`, SLLN, Bochner map integrals
 and native product independence. The reviewed directories have respectively
 4 direct IID files, 7 homogeneous files, 4 local-bias tree files and 3 tree-
 observation files. None exceeds the directory review threshold. The only new
-same-file asymptotic comparison helper is private in `Homogeneous/Degeneracy`;
+same-file asymptotic comparison helper is private in `Homogeneous/Convergence/Degeneracy`;
 no reusable theorem is hidden in `Lemmas/`, and no compatibility alias is added.
 
 Validation for the product-law increment: full `scripts/check.py --public-api
@@ -628,7 +628,7 @@ The new independent owners are:
   `HasLaw` entry transports this proof to arbitrary realizations. Canonical
   product-law proof support and the finite-prefix arithmetic are private.
 
-`Homogeneous/Degeneracy.ae_limsup_totalWeight_eq_zero_of_zero_homogeneous_logMean`
+`Homogeneous/Convergence/Degeneracy.ae_limsup_totalWeight_eq_zero_of_zero_homogeneous_logMean`
 now uses the already proved actual spinal iid law and the raw-law moment
 formulas. Its inputs are a probability offspring law μ, measurable coordinate
 weights supported at existing children, E_μΣrᵢ=1,

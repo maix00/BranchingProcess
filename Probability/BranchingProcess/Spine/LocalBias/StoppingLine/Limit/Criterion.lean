@@ -5,7 +5,8 @@ Authors: WANG Yiyang
 -/
 module
 
-public import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Criterion
+public import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Convergence.Criterion
+public import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Survival
 public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.UniformIntegrability
 public import Combinatorics.UlamHarris.Line.Coverage
 
@@ -16,7 +17,8 @@ public import Combinatorics.UlamHarris.Line.Coverage
 
 * `ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.exists_line_martingale_limit_iff_homogeneous_moments`:
   the full equivalence for increasing generation-observable covering optional
-  lines with weighted node escape and positive-probability weighted-ray survival.
+  lines with weighted node escape and supercritical mean positive-weight child
+  count. Weighted-ray survival and selected-log nondegeneracy are derived.
 * `ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.homogeneous_moments_of_line_martingale_convergence`:
   a native line-mass martingale converging in `L¹` to the ordinary generation
   limit implies the homogeneous family-log and strict-drift conditions, if
@@ -26,12 +28,15 @@ public import Combinatorics.UlamHarris.Line.Coverage
 
 These are the moment-criterion and converse steps in A. E. Kyprianou, *Martingale convergence and the
 stopped branching random walk* (2000), Theorem 9, p. 415,
-DOI 10.1007/s004409900036. Weighted-ray survival is explicit. In the source it
-is supplied by supercritical reproduction, finite families and positive weights
-at present children; this module does not silently infer it from normalization.
+DOI 10.1007/s004409900036. The combined criterion now derives weighted-ray
+survival and log nondegeneracy from supercritical positive-weight child count.
+It needs neither finite families nor a separate survival input. Physical count
+is sufficient when all present children have positive weights; zero weights
+require counting only positive-weight children.
 Neither generation observability nor fixed-generation escape is needed for the
-necessary entry; both remain explicit for the combined iff. Only finite selected negative log moment and nonzero
-selected absolute log moment are imposed on the homogeneous density criterion.
+necessary entry; both remain explicit for the combined iff. The latter assumes
+only the finite selected negative log moment besides its structural count and
+normalization conditions.
 -/
 
 @[expose] public section
@@ -145,8 +150,8 @@ theorem homogeneous_moments_of_line_martingale_convergence
   change u x = 0
   simpa only [ENNReal.toReal_zero] using tendsto_nhds_unique hux hR
 
-/-- Kyprianou (2000), Theorem 9, with explicit state-observation and weighted
-survival hypotheses. The limit is the ordinary generation limit, not an
+/-- Kyprianou (2000), Theorem 9, with explicit state-observation hypotheses and
+supercritical positive-weight offspring. Survival is derived, not assumed. The limit is the ordinary generation limit, not an
 independently supplied terminal variable. Neither UI nor line mean one is input. -/
 theorem exists_line_martingale_limit_iff_homogeneous_moments
     (μ : Measure (Step α S)) [IsProbabilityMeasure μ]
@@ -154,7 +159,7 @@ theorem exists_line_martingale_limit_iff_homogeneous_moments
     (hmass : (∫⁻ ξ, ∑' i, r ξ i ∂μ) = 1)
     (hsupport : ∀ᵐ ξ ∂μ, ∀ i, r ξ i ≠ 0 → ∃ t, ξ i = some t)
     (hneg : (∑' i, ∫⁻ ξ, r ξ i * ENNReal.ofReal (max (-Real.log (r ξ i).toReal) 0) ∂μ) < ∞)
-    (hne : (∑' i, ∫⁻ ξ, r ξ i * ENNReal.ofReal |Real.log (r ξ i).toReal| ∂μ) ≠ 0)
+    (hcount : 1 < ∫⁻ ξ, ∑' i, if r ξ i = 0 then (0 : ℝ≥0∞) else 1 ∂μ)
     (s : S)
     {L : ℕ → (List α → Option S) → Set (Unit × List α)}
     (hL : ∀ j, Tree.IsOptionalLine (Tree.linePast
@@ -169,11 +174,7 @@ theorem exists_line_martingale_limit_iff_homogeneous_moments
     (hesc : ∀ a : List α, ∀ᵐ x ∂State.pathKernel (Kernel.const S μ) (some s),
       Tendsto (fun j => if ((), a) ∈ L j (readTree x) then
         (addressWeight (ofFamilyDensity r) a.length a.get (frestrictLe a.length x)).toReal else 0)
-        atTop (𝓝 0))
-    (hweightedSurvival : ¬ ∀ᵐ x ∂State.pathKernel (Kernel.const S μ) (some s),
-      ∀ f : ℕ → α, ∃ n, addressWeight (ofFamilyDensity r)
-        (lineagePrefix f n).length (lineagePrefix f n).get
-        (State.treeHistory (lineagePrefix f n).length (readTree x)) = 0) :
+        atTop (𝓝 0)) :
     (∃ u : (List α → Option S) → ℝ,
       (∀ᵐ t ∂State.treeKernel (Kernel.const S μ) (some s), Tendsto
         (fun n => (totalWeight (ofFamilyDensity r) n (State.treeHistory n t)).toReal)
@@ -185,6 +186,9 @@ theorem exists_line_martingale_limit_iff_homogeneous_moments
         u (readTree x)) 1 (State.pathKernel (Kernel.const S μ) (some s))) atTop (𝓝 0)) ↔
     (∫⁻ ξ, (∑' i, r ξ i) * ENNReal.ofReal (max (Real.log (∑' i, r ξ i).toReal) 0) ∂μ) < ∞ ∧
       (∑' i, ∫ ξ, (r ξ i).toReal * Real.log (r ξ i).toReal ∂μ) < 0 := by
+  have hne := logMoment_ne_zero_of_supercritical_positiveWeightCount μ r hr hmass hcount
+  have hweightedSurvival := not_ae_no_weightedRay_of_supercritical_positiveWeightCount
+    μ r hr hsupport hcount s
   let Q := Kernel.const S μ
   let B := ofFamilyDensity r
   let hB := ofFamilyDensity_isAdmissible μ r hr hmass hsupport

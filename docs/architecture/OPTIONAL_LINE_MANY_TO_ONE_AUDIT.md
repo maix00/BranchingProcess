@@ -3,6 +3,8 @@
 Audit updated: 2026-12-01. Pinned Mathlib:
 `26573066084e6e2aa8526ea358bc43b66d96f970`.
 
+Current supercritical positive-weight survival reduction: see
+[POSITIVE_WEIGHT_SURVIVAL_AUDIT.md](POSITIVE_WEIGHT_SURVIVAL_AUDIT.md).
 Current stopping-line converse and observation boundary: see
 [STOPPING_LINE_CRITERION_AUDIT.md](STOPPING_LINE_CRITERION_AUDIT.md).
 Current ordinary-iff and covering-line closure: see

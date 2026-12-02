@@ -16,6 +16,8 @@ public import Probability.BranchingProcess.State.Observation.History
 
 In `ProbabilityTheory.BranchingProcess.Spine.LocalBias`:
 
+* `addressWeight_ne_zero_of_density` transports positive ancestral products
+  along inclusion of eligible domains and supports of local densities.
 * `addressWeight_tree_snoc` factors one-child extensions.
 * `addressWeight_tree_append` factors the weight along `u ++ v` into the
   weight along `u` and the weight along `v` in the subtree at `u`.
@@ -39,6 +41,29 @@ open scoped ENNReal
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
 open Classical
 variable {S α : Type*}
+/-- Inclusion of local positive supports preserves every positive ancestral
+product. No normalization, probability law or measurable structure is needed. -/
+theorem addressWeight_ne_zero_of_density
+    (B C : LocalBias S α) (hD : C.domain ⊆ B.domain)
+    (hr : ∀ s ∈ C.domain, ∀ ξ i, C.density s ξ i ≠ 0 → B.density s ξ i ≠ 0)
+    (n : ℕ) (z : Fin n → α)
+    (H : Π k : Iic n, (Unit × (Fin k.1 → α)) → Option S)
+    (h : addressWeight C n z H ≠ 0) : addressWeight B n z H ≠ 0 := by
+  induction n with
+  | zero => simp [addressWeight]
+  | succ n ih =>
+    change _ * _ ≠ 0 at h ⊢
+    refine mul_ne_zero (ih _ _ (left_ne_zero_of_mul h)) ?_
+    have hs := right_ne_zero_of_mul h
+    generalize H ⟨n, by simp⟩ ((), Fin.init z) = o at hs ⊢
+    cases o with
+    | none => simp [stepWeight] at hs
+    | some s =>
+      by_cases hd : s ∈ C.domain
+      · simpa only [stepWeight, Option.elim_some, ite_eq_left (hD hd)] using
+          hr s hd _ _ (by simpa only [stepWeight, Option.elim_some, ite_eq_left hd] using hs)
+      · simp [stepWeight, hd] at hs
+
 /-- One-child extension reads exactly the local offspring factor. -/
 theorem addressWeight_tree_snoc (B : LocalBias S α) (t : List α → Option S)
     (n : ℕ) (z : Fin n → α) (i : α) :

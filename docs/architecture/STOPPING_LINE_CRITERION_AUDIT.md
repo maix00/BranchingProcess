@@ -1,5 +1,9 @@
 # Stopping-line converse and the life-observation boundary
 
+Subsequent automatic positive-weight survival reduction (now proved) and strengthened iff:
+[POSITIVE_WEIGHT_SURVIVAL_AUDIT.md](POSITIVE_WEIGHT_SURVIVAL_AUDIT.md). The
+raw-survival obligation below records the initial submission scope.
+
 Scope: 2026-12-02, subsequent to `c402eef4`. Thesis sources, PDFs, dependency
 pins and main remain unchanged. This supersedes the converse and information
 obligations recorded in the earlier homogeneous-criterion audit.
