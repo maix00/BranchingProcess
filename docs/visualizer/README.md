@@ -38,5 +38,21 @@ from the same entry.
 
 The Pages workflow runs `node scripts/build-pages-site.mjs` after checking the
 Lean declarations. It generates the selected declaration index at `/api/`,
-plus `robots.txt` and `sitemap.xml`; run it locally after changing the
-manifest to preview the same files.
+the precomputed N-BRW Monte Carlo page at `/simulation/`, plus `robots.txt` and
+`sitemap.xml`; run it locally after changing the manifest or simulation JSON to
+preview the same files. The simulation page never executes the Monte Carlo in
+the browser. Regenerate its committed data offline with the standard-library
+CLI from the repository root:
+
+```sh
+python3 scripts/simulate_nbrw_frontier.py --N 1000 --a 0.5 --t 0.2 0.4 0.6 \
+  --replicates 24 --seed 20261202 \
+  --output docs/visualizer/data/nbrw-frontier.json
+python3 -m unittest scripts.test_nbrw_simulation -v
+```
+
+The experiment reports variation across independent trajectories; it is an
+illustration, not theorem evidence. The JSON records the model, parameters,
+seed derivation, Python version, sample standard deviation, standard error,
+descriptive normal-approximation interval, candidate-position count, and local
+elapsed time.
