@@ -1,12 +1,11 @@
 """Portable experiment artifacts: data and a static accessible SVG; no website imports."""
 from __future__ import annotations
-import html
 import json
 from pathlib import Path
 from . import __version__
 
 
-def write_comparison(runs: list[dict], output: Path, source_ref: str) -> dict:
+def write_comparison(runs: list[dict], output: Path, source_ref: str, with_svg: bool = False) -> dict:
     output.mkdir(parents=True, exist_ok=True)
     rows = []
     for run in runs:
@@ -39,34 +38,32 @@ def write_comparison(runs: list[dict], output: Path, source_ref: str) -> dict:
         'assets': {'svg': 'initial-exponents.svg', 'alt': 'Six mean endpoint discrepancies, at two scaled times and three initial exponents; vertical bars show descriptive 1.96 standard errors.'},
         'runs': runs,
     }
-    colors = ['#14665a', '#8f5620', '#56529b']
-    lo = min(r['discrepancy']-r['half_width'] for r in rows)-0.08
-    hi = max(r['discrepancy']+r['half_width'] for r in rows)+0.08
-    y = lambda v: 305-(v-lo)/(hi-lo)*245
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" role="img" aria-labelledby="title desc">',
-             '<title id="title">Finite-N endpoint discrepancy across initial exponents</title>',
-             '<desc id="desc">'+html.escape(data['assets']['alt'])+'</desc>',
-             '<rect width="840" height="410" fill="#fafbf8"/>',
-             '<g font-family="sans-serif" font-size="15" fill="#1e3932">',
-             '<text x="65" y="30">N = 64; eight trajectories per exponent</text>']
-    for i in range(5):
-        value = lo+(hi-lo)*i/4
-        parts += [f'<path d="M85 {y(value):.2f} H800" stroke="#d6ded9"/>',
-                  f'<text x="75" y="{y(value)+5:.2f}" text-anchor="end">{value:.2f}</text>']
-    parts += [f'<path d="M85 {y(0):.2f} H800" stroke="#566a62" stroke-dasharray="6 5"/>',
-              '<text x="340" y="365">scaled observation time</text>',
-              '<text x="23" y="260" transform="rotate(-90 23 260)">normalized endpoint discrepancy</text>']
-    for k, a in enumerate([0, 0.5, 1]):
-        color = colors[k]
-        for row in [r for r in rows if r['a'] == a]:
-            x = 250 if row['t'] == 0.5 else 630
-            x += (k-1)*36
-            upper, lower = y(row['discrepancy']+row['half_width']), y(row['discrepancy']-row['half_width'])
-            parts += [f'<path d="M{x} {upper:.2f} V{lower:.2f} M{x-6} {upper:.2f} H{x+6} M{x-6} {lower:.2f} H{x+6}" fill="none" stroke="{color}" stroke-width="2"/>',
-                      f'<circle cx="{x}" cy="{y(row["discrepancy"]):.2f}" r="5" fill="{color}"/>']
-        parts += [f'<text x="{160+k*230}" y="395" fill="{color}">initial exponent {a:g}</text>']
-    parts += ['<text x="250" y="335" text-anchor="middle">0.5</text>',
-              '<text x="630" y="335" text-anchor="middle">1.0</text>', '</g></svg>']
-    (output/'initial-exponents.svg').write_text(''.join(parts)+'\n',encoding='utf-8')
+    if with_svg:
+        data['reproduce'] += ' --svg'
+        try:
+            import matplotlib
+            matplotlib.use('Agg')
+            import matplotlib.pyplot as plt
+        except ImportError as error:
+            raise RuntimeError("SVG output needs the optional plots extra: pip install 'branchingprocess-sim[plots]'") from error
+        matplotlib.rcParams['svg.hashsalt'] = 'branchingprocess-sim-v1'
+        fig, ax = plt.subplots(figsize=(8.4, 4.6), constrained_layout=True)
+        for k, a in enumerate([0, 0.5, 1]):
+            selected = [r for r in rows if r['a'] == a]
+            ax.errorbar([r['t']+(k-1)*0.025 for r in selected],
+                        [r['discrepancy'] for r in selected],
+                        yerr=[r['half_width'] for r in selected],fmt='o',capsize=4,
+                        label=f'initial exponent {a:g}')
+        ax.axhline(0,color='0.4',linestyle='--',linewidth=1)
+        ax.set(xticks=[0.5,1],xlim=(0.35,1.15),xlabel='scaled observation time',
+               ylabel='normalized endpoint discrepancy',
+               title='N = 64; eight trajectories per initial exponent')
+        ax.grid(axis='y',alpha=0.25)
+        ax.legend(loc='best')
+        fig.savefig(output/'initial-exponents.svg',metadata={'Date':None,'Description':data['assets']['alt']})
+        plt.close(fig)
+        data['software']['plotting'] = 'Matplotlib ' + matplotlib.__version__
+    else:
+        data['assets'].pop('svg')
     (output/'experiment.json').write_text(json.dumps(data,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     return data

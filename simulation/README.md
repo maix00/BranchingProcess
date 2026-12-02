@@ -38,3 +38,18 @@ No package-index registration or binary release is implied. Install from the
 versioned repository snapshot specified on the website. For fully offline use,
 prepare a wheel with `python -m pip wheel --no-deps ./simulation` and install it
 from that local file in the target environment.
+
+For a self-contained versioned experiment artifact:
+
+```
+branchingprocess-compare-a --output-dir experiment --source-ref YOUR_SOURCE_COMMIT
+```
+
+This core command needs no runtime dependency. It produces `experiment.json`
+using the documented `research-experiment-v1` schema, including the question,
+model conditions, parameters/units, master and replicate seeds, repetitions,
+uncertainty, all raw runs, a result table and the reproduction command. To also
+produce an exportable scientific SVG, install `./simulation[plots]` and add
+`--svg`; plotting uses Matplotlib's noninteractive Agg backend. The website is
+not imported or needed by either command. Assets can be copied to any static
+host or notebook. No website build runs a simulation.

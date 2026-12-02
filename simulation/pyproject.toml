@@ -12,6 +12,9 @@ license = {file = "LICENSE"}
 authors = [{name = "WANG Yiyang"}]
 dependencies = []
 
+[project.optional-dependencies]
+plots = ["matplotlib>=3.8,<4"]
+
 [project.scripts]
 branchingprocess-sim = "branchingprocess_sim.cli:main"
 branchingprocess-compare-a = "branchingprocess_sim.experiments:main"
