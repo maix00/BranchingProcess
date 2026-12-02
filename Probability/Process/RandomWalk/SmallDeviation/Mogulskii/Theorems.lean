@@ -15,6 +15,9 @@ public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Dis
 public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.PathClass.Rate
 public import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Rate
 
+public import Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate
+public import Probability.Process.Levy.PathLaw.TerminalLeft
+
 /-!
 # Main theorem entry points for Mogul'skii small deviations
 
@@ -30,8 +33,9 @@ a Space of Trajectories,” *Theory of Probability and Its Applications* 19(4)
 **Formalization status.** This is the Lean import entry for A. A. Mogul'skii's
 four theorems. Its imports make the formalized interfaces for Theorems 1–3
 available to clients, and the entries below give their source formulas, Lean
-declarations, and hypotheses. Theorem 4 is not a proved Lean declaration yet;
-its source statement and missing proof interfaces are recorded in
+declarations, and hypotheses. Theorem 4's centered rate and original-process
+path representation are proved; its general path-class conclusion remains open.
+Its source statement and missing proof interfaces are recorded in
 `docs/MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md`.
 
 * **Theorem 1, equation (15):** the discrete random-walk small-deviation rate
@@ -86,12 +90,15 @@ its source statement and missing proof interfaces are recorded in
   $\log\mathbb P(\xi(n\cdot)/x(n)\in G)\sim
   C H_\alpha(G)n x(n)^{-\alpha}L^*(x(n))$
   with the same $C<0$ as Theorem 1,
-  when $x(n)\to\infty$ and $x(n)/B(n)\to0$. This theorem does not yet have a Lean
-  declaration in the repository. The stable-process results imported above
-  concern the limiting stable process, while the random-walk results concern
-  the discrete skeleton; neither formalizes this full source-process
-  statement. Its missing interfaces are audited in
-  `docs/MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md`.
+  when $x(n)\to\infty$ and $x(n)/B(n)\to0$. The centered full-horizon
+  fragment is `HasIndepIncrements.corridor_logRate_of_stable_attraction`.
+  The source right-continuous model is regularized by `of_rightContinuous`;
+  `unitIntervalPathLaw_prefix` identifies arbitrary real-time prefixes, and
+  `ae_terminalLeft_scaled_unitIntervalPath_eq` identifies the source terminal
+  convention almost surely. These representation results do not establish
+  finite-partition energy rates or the general $\mathfrak M$ statement.
+  The remaining uniform endpoint-core lower estimate and rate assembly are
+  audited in `docs/MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md`.
 
 The other directories below `Mogulskii/` organize supporting mathematical
 interfaces rather than additional main theorems of the 1974 article:

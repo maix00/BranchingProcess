@@ -189,23 +189,8 @@ theorem unitIntervalPathLaw_measure_rangeInOpenInterval
       P (fullSegmentCorridorEvent X 0 horizon lower upper) := by
   let ν : ProbabilityMeasure (CadlagPath unitInterval ℝ) :=
     h.unitIntervalPathLaw horizon
-  have heval := h.unitIntervalPathLaw_finite_eval_hasLaw horizon 1
-    (fun _ => (⊥ : unitInterval))
-  have hzero : ∀ᵐ path ∂(ν : Measure (CadlagPath unitInterval ℝ)), path ⊥ = 0 := by
-    have hp : Measurable (fun v : Fin 1 → ℝ => v 0 = 0) := by
-      apply measurableSet_setOfPred.1
-      simpa only [Set.preimage, Set.mem_singleton_iff] using
-        (measurable_pi_apply (0 : Fin 1) : Measurable (fun v : Fin 1 → ℝ => v 0))
-          (measurableSet_singleton (0 : ℝ))
-    have hz : ∀ᵐ v ∂((ν : Measure (CadlagPath unitInterval ℝ)).map
-        (fun path (_ : Fin 1) => path ⊥)), v 0 = 0 := by
-      apply (heval.ae_iff hp).1
-      have htime : unitInterval.toNNReal (⊥ : unitInterval) = 0 := by
-        rfl
-      simpa only [htime, mul_zero] using h.ae_start_eq_zero
-    exact (ae_map_iff
-      ((Measurable.of_eval (fun _ : Fin 1 => Skorokhod.measurable_apply ⊥)).aemeasurable)
-      (measurableSet_setOfPred.2 hp)).1 hz
+  have hzero : ∀ᵐ path ∂(ν : Measure (CadlagPath unitInterval ℝ)), path ⊥ = 0 :=
+    h.unitIntervalPathLaw_ae_start_eq_zero horizon
   calc
     (ν : Measure (CadlagPath unitInterval ℝ)) (Skorokhod.rangeInOpenInterval lower upper) =
         (ν : Measure (CadlagPath unitInterval ℝ))

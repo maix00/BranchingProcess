@@ -1941,3 +1941,148 @@ These are incremental local measurements on Lean `v4.36.0-rc2` with Mathlib
 final successful logs remain under ignored `.lake/right-cont-*.log`; only the
 successful final runs justify these pass claims. Thesis sources, PDFs,
 dependency pins and `main` are unchanged.
+
+
+## Source endpoint, prefix and path-class bridge (2026-12-03)
+
+### Original definitions and minimal remaining obligations
+
+The Russian original p. 755 defines `D(0,1)` to be right-continuous before
+`1` and left-continuous at `1`, with no discontinuities of the second kind.
+Equation (5), p. 756, defines the discrete path on cells with `k=0,...,n−1`;
+its terminal-left value omits the final increment. Theorem 4, p. 765, instead
+uses the actual process `ξ(nt)/x(n)` for `0≤t≤1`. One cannot transfer the
+integer-step convention literally to this continuous-time process.
+
+On p. 757, (9) is the pointwise-strict finite-step corridor, (10) its width
+energy, (11)--(12) finite unions with positive minimum energy, and (13) the
+inner/outer corridor approximation class. Theorem 4 says to repeat Theorem 1's
+proof, not to identify these events with positive-uniform-clearance corridors.
+The minimum chain, after the already proved source centered rate, is:
+
+1. **Representation (now proved).** Identify actual scaled paths and prefixes
+   at every fixed nonnegative real horizon, including the terminal coordinate;
+   identify the terminal-left convention and its relative source domain.
+2. **Finite-partition source rates (still open).** For a deterministic cell of
+   physical length `Tₙ/n→ℓ>0` and spatial scale `xₙ`, prove the upper range
+   rate and the lower corridor/endpoint rate. The lower primitive must be
+   uniform for starting points in the compact endpoint cores used by the
+   existing partition geometry. In finite real bounds `l<u` with fixed
+   interior terminal interval `J`, the target coefficient is
+   `C ℓ / ((u−l)/2)^α`; ordinary fixed-start convergence alone is insufficient
+   for a random incoming endpoint. The normalization is `κ(xₙ)/n`.
+   Noninteger cell horizons are included, rather than rounded without a
+   proved error bound. Infinite boundary cells are handled by the existing
+   finite-width inner approximation and finite-width selected upper cells.
+3. **General path classes (existing assembly, not a substitute for step 2).**
+   Reuse the finite-cell independence/product geometry, exact width energy,
+   finite unions and relative vanishing-energy-gap approximation from
+   Theorems 1--3. The final energy is the same `Hα(G)`, and its coefficient
+   in normalization `κ(xₙ)/n` is `C·2^α·Hα(G)`. Do not assume these `M₂`
+   rates as a new source hypothesis and claim Theorem 4 complete.
+
+### What the representation proofs establish
+
+`prefixPath r f (u)=f(ru)` uses `CadlagPath.compMonotoneContinuous`. Its
+measurability follows from the existing rational-evaluation embedding and
+measurable coordinate evaluations. No new law or path representation is defined.
+For every real `T≥0` and `r∈[0,1]`,
+
+```text
+(unitIntervalPathLaw T).map (prefixPath r) = unitIntervalPathLaw (T r).
+```
+
+This includes zero prefixes and noninteger physical horizons. Every real
+spatial factor commutes with prefixing. The regression checks horizon `3/2`
+and prefix `2/3`, which gives physical time `1` exactly, without a floor.
+The simultaneous canonical path identity formerly private in `PathLaw/Range`
+is now owned by `PathLaw/UnitInterval`; finite-evaluation and range proofs
+reuse it. The canonical zero-start argument is shared with `Corridor`.
+
+The existing `ae_leftLim_eq_eval` now supplies `ae_continuousAt` at every
+fixed deterministic `T`, including zero. Composing with the affine clock
+makes the horizon path a.s. continuous at `1`, so terminal-left modification
+fixes the path. This is a proved absence of a jump at a fixed time, not an
+assumed zero mass for a corridor's path-space boundary. Each fixed horizon
+may have its own exceptional set; native `ae_all_iff` combines countably many
+deterministic horizons and spatial factors. No claim is made simultaneously
+for all real times of a jump process.
+
+Restriction and terminal-left modification do **not** commute for arbitrary
+paths: for `f(u)=floor(2u)` and `r=1/2`,
+`prefix(r,terminalLeft(f))(1)=1`, whereas
+`terminalLeft(prefix(r,f))(1)=0`. The regression proves this inequality.
+In particular, arbitrary prefixes do not preserve the terminal-left domain
+pointwise. The Lévy law at each fixed prefix horizon supplies the correct
+a.s. identification and full mass on the Borel domain `D₀`.
+
+For every path set `G`, without a measurability assumption, terminal-left
+and actual canonical source events have the same outer and inner probabilities
+on the **original** probability space. `innerMeasure_mono_ae` and
+`innerMeasure_congr` prove the required general inner-measure fact without
+measure completeness or finiteness. This does not assert that a pushforward's
+outer value on an arbitrary nonmeasurable set equals the original-space
+preimage probability: `HasLaw.measure_eq` is used only with measurable sets.
+The `M` conclusion must retain its inner/outer approximation argument.
+
+### Probability factors and actual rate consumption
+
+`HasLaw.iIndepFun_iff` transports independence of any family of measurable
+observations through an a.e.-measurable realization; no finite/countable index
+restriction, topology or measurable inverse is required. The proof uses native
+finite-event factorization and `HasLaw.measure_eq`. The pinned Mathlib native
+interfaces were checked first (`iIndepFun_iff_measure_inter_preimage_eq_mul`,
+`HasLaw.comp_of_hasLaw_comp`, `iIndepFun_iff_hasLaw_pi_pi`); no alternative
+independence or law predicate is introduced.
+
+`HasIndepIncrements.of_hasLaw_observation` applies this to finite increment
+grids. `HasStableClockIncrements.law_of_pathMap_ae` now calls it instead of
+repeating its own law/product calculation; the stable increment-law part of
+that theorem is unchanged. General `unitIntervalPathLaw_indepIncrements`
+then allows the existing nonuniform half-open common-cell range product
+bound to be applied directly to a general source Lévy law. The regression
+constructs this bound through the existing partition API; it does not supply
+cell energy rates as assumptions or rename a stable law as the source law.
+
+The already proved centered rate is also consumed, with its same `C`, for
+`terminalLeftPath(scalePath(xₙ⁻¹)(pathMap(X(n·))))` in the uniform-clearance
+corridor `(-1,1)`. That regression uses actual source assumptions and the
+existing rate theorem, law identity and event equality. It is a representation
+transfer, not a repeated proof of the centered rate. The direct pointwise
+strict `M₂` corridor rate has **not** been inferred from it: a càdlàg path
+can approach a boundary in an unattained left limit. The deterministic
+constant-corridor objects/comparisons have been moved to their topological
+owner and are shared with the stable proof, preserving that distinction.
+
+### Current exact proof boundary
+
+Original-process regularization, terminal-left identification, arbitrary real
+prefixes, canonical-law independent increments, and the nonuniform-cell
+probability factorization bridge are closed. The source local endpoint-core
+logarithmic lower estimate and finite-partition energy limits in step 2 are
+not yet proved. Existing stable-process energy estimates use stable scaling;
+they cannot be applied to the domain-of-attraction source process merely
+because its path law has been constructed. No new moment, no-atom,
+width-separation or time-scale hypothesis has been added to bypass this gap.
+The complete general path-class Theorem 4 remains open.
+
+### Verification of this stage (2026-12-03)
+
+Pinned toolchain `leanprover/lean4:v4.36.0-rc2`, Mathlib
+`26573066084e6e2aa8526ea358bc43b66d96f970`; dependency pins unchanged.
+
+- `python3 scripts/check.py --public-api --output-dir .lake/mogulskii-prefix-required`:
+  actual process exit 0; all six steps exited 0. Production build completed
+  12,307 tasks; all 182 required Lean entries and their reviewed axiom reports
+  passed, as did 67 tooling tests, import boundaries and style for 1,957 modules.
+  Total wall 336.462s; aggregate child CPU 659.092s.
+- After correcting only module-header inventories/status prose during the check,
+  `lake build Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Theorems`
+  exited 0 (8,268 tasks), rebuilding the affected stable-rate and index modules.
+- `python3 scripts/check.py --scope literature --output-dir .lake/mogulskii-prefix-literature`:
+  actual process exit 0; all 17 independent advisory entries passed. Total wall
+  82.421s; aggregate child CPU 106.410s.
+
+The reports and compiler logs remain ignored under `.lake/`. No thesis source,
+PDF, dependency pin or `main` branch is modified. These checks certify the
+statements implemented above, not the still-open finite-partition rate.

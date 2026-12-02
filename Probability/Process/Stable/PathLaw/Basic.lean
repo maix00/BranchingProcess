@@ -8,6 +8,7 @@ module
 
 public import Probability.Process.Stable.Process
 public import Probability.Process.Path.Representation.Skorokhod
+public import Probability.Process.IndepIncrements.Law
 
 /-!
 # Stable process laws on càdlàg path space
@@ -115,60 +116,8 @@ theorem law_of_pathMap_ae {X : Time → Ω → ℝ}
     calc
       path ω ⊥ = X ⊥ ω := hevalω
       _ = 0 := hω
-  · intro n t ht
-    let sourceIncrement : Ω → Fin n → ℝ := fun ω i =>
-      X (t i.succ) ω - X (t i.castSucc) ω
-    let pathIncrement : CadlagPath Time ℝ → Fin n → ℝ := fun f i =>
-      f (t i.succ) - f (t i.castSucc)
-    let incrementLaw : Fin n → Measure ℝ := fun i =>
-      μ.map fun x => (clock (t i.succ) - clock (t i.castSucc)) ^ (1 / α) * x
-    have hsourceJoint : HasLaw sourceIncrement (Measure.pi incrementLaw) P := by
-      simpa [sourceIncrement, incrementLaw] using hX.increments_hasLaw_pi n t ht
-    have hpathIncrementEq :
-        (fun ω => pathIncrement (path ω)) =ᵐ[P] sourceIncrement := by
-      have hcoordinate (i : Fin n) :
-          (fun ω => pathIncrement (path ω) i) =ᵐ[P]
-            (fun ω => sourceIncrement ω i) := by
-        filter_upwards [hpathEval (t i.succ), hpathEval (t i.castSucc)]
-          with ω hsucc hpred
-        simp [pathIncrement, sourceIncrement, hsucc, hpred]
-      filter_upwards [ae_all_iff.mpr hcoordinate] with ω hω
-      funext i
-      exact hω i
-    have hpathJointSource : HasLaw (fun ω => pathIncrement (path ω))
-        (Measure.pi incrementLaw) P :=
-      hsourceJoint.congr hpathIncrementEq
-    have hpathIncrementMeasurable : Measurable pathIncrement := by
-      apply Measurable.of_eval
-      intro i
-      exact (heval (t i.succ)).sub (heval (t i.castSucc))
-    have hpathJoint : HasLaw pathIncrement (Measure.pi incrementLaw) Q := by
-      have h := HasLaw.comp_of_hasLaw_comp
-        hpathIncrementMeasurable.aemeasurable
-        hpath HasLaw.id hpathJointSource
-      simpa [Function.comp_def] using h
-    have hcoordinate (i : Fin n) :
-        HasLaw (fun f : CadlagPath Time ℝ => pathIncrement f i)
-          (incrementLaw i) Q := by
-      let evalIncrement : CadlagPath Time ℝ → ℝ := fun f =>
-        f (t i.succ) - f (t i.castSucc)
-      have hevalIncrement : Measurable evalIncrement := by
-        exact (heval (t i.succ)).sub (heval (t i.castSucc))
-      have hsource : HasLaw (fun ω => evalIncrement (path ω))
-          (incrementLaw i) P := by
-        have h := hX.increment_hasLaw (t i.castSucc) (t i.succ)
-          (ht (Fin.castSucc_le_succ i))
-        have heq : (fun ω => evalIncrement (path ω)) =ᵐ[P]
-            (fun ω => X (t i.succ) ω - X (t i.castSucc) ω) := by
-          filter_upwards [hpathEval (t i.succ), hpathEval (t i.castSucc)]
-            with ω hsucc hpred
-          simp [evalIncrement, hsucc, hpred]
-        exact h.congr heq
-      have h := HasLaw.comp_of_hasLaw_comp
-        hevalIncrement.aemeasurable
-        hpath HasLaw.id hsource
-      simpa [evalIncrement, pathIncrement, Function.comp_def] using h
-    exact (iIndepFun_iff_hasLaw_pi_pi hcoordinate).2 hpathJoint
+  · exact hX.indepIncrements.of_hasLaw_observation hpath
+      (fun t (f : CadlagPath Time ℝ) => f t) heval hpathEval
   · intro s t hst
     let increment : CadlagPath Time ℝ → ℝ := fun f => f t - f s
     have hincrement : Measurable increment := (heval t).sub (heval s)

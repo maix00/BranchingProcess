@@ -1711,3 +1711,33 @@ existing mathematical owners and are called by this proof chain.
   `Lemmas/`. No new theorem-specific support grouping is needed. The public
   source rate stays in `Corridor/LogarithmicRate`, with its existing sole
   `Lemmas/LogarithmicRate` chain. Its raw hypotheses now derive left limits.
+
+
+### Source-process prefixes and canonical increments (2026-12-03)
+
+- `Topology/Cadlag/Skorokhod/Path/Prefix` owns `u ↦ f(ru)` via the existing
+  continuous monotone time-change operation. It keeps the actual endpoint.
+  `MeasureTheory/MeasurableSpace/CadlagPath/Prefix` proves Borel measurability
+  via the existing rational evaluation embedding; it does not assert J₁
+  continuity at jumps. There are eight direct mathematical peers under `Path`.
+- The deterministic constant-corridor objects and uniform/pointwise comparisons
+  have moved unchanged from `.../Probability/StableRate` to
+  `Topology/Cadlag/Skorokhod/PathClass/StepCorridor/Constant`. The source and
+  stable statements share these objects, with no old-name aliases. Probability
+  and stable asymptotics remain in the former owner and import this geometry.
+- `Levy/PathLaw/UnitInterval` owns simultaneous path realization, zero start and
+  independent increments under the canonical law. The former private realization
+  proof in `Range` and redundant zero-start calculation in `Corridor` now call
+  this owner. `Prefix` identifies its physical restrictions and `TerminalLeft`
+  proves endpoint identification and original-space inner/outer event equality.
+  There is no second path law or integer-only prefix object.
+- `Probability/Independence/Law` transports arbitrary-index independence under
+  native `HasLaw`; `IndepIncrements/Law` specializes observations to increments
+  without a path-space or stable-law assumption. The old stable-clock path-map
+  proof now invokes it, removing its independent transport calculation.
+  This replaces an internal law-realization proof, not an external reference's
+  geometric or asymptotic argument.
+- `MeasureTheory/Measure/InnerMeasure` owns a.e. monotonicity and congruence of
+  the existing inner measure, for arbitrary measures and arbitrary sets.
+- All are complete reusable mathematical statements and stay outside `Lemmas/`.
+  No new proof-only grouping or parallel generic framework is introduced.

@@ -27,6 +27,8 @@ public import Topology.Cadlag.Basic
   càdlàg path maps into `D₀`.
 - `Skorokhod.terminalLeftPath_eq_self_of_mem_space`: the modification fixes
   each path already in `D₀`.
+- `Skorokhod.terminalLeftPath_eq_self_of_continuousAt_top`: terminal
+  continuity implies that the modification is the identity.
 - `Skorokhod.terminalLeftPath_idempotent`: for a T₂ state space, applying
   the modification twice equals applying it once.
 
@@ -121,6 +123,18 @@ theorem terminalLeftPath_eq_self_of_mem_space
     change path ⊤ = Function.leftLim (fun s : unitInterval => path s) ⊤ at hpath
     simpa using hpath.symm
   · simp [terminalLeftPath, ht]
+
+/-- A path continuous at the terminal time is unchanged by terminal-left
+modification. This does not hold for an arbitrary prefix ending at a jump. -/
+theorem terminalLeftPath_eq_self_of_continuousAt_top [T2Space E]
+    (path : CadlagPath unitInterval E)
+    (hc : ContinuousAt (fun t => path t) ⊤) : terminalLeftPath path = path := by
+  apply terminalLeftPath_eq_self_of_mem_space
+  change path ⊤ = Function.leftLim (fun t : unitInterval => path t) ⊤
+  have hb : (⊥ : unitInterval) < ⊤ := by norm_num [unitInterval]
+  exact (leftLim_eq_of_tendsto
+    (h := nhdsLT_neBot_of_exists_lt ⟨⊥, hb⟩)
+    (hc.tendsto.mono_left nhdsWithin_le_nhds)).symm
 
 /-- For a T₂ state space, applying the terminal-left modification twice has
 the same effect as applying it once. -/

@@ -42,18 +42,6 @@ namespace ProbabilityTheory.IsLevyProcess
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {X : ℝ≥0 → Ω → ℝ}
 
-private lemma ae_horizon_pathMap (h : IsLevyProcess X P) (T : ℝ≥0) :
-    ∀ᵐ ω ∂P, ∀ t : unitInterval,
-      Process.Path.Cadlag.pathMap (fun t ω => X (T * unitInterval.toNNReal t) ω) ω t =
-        X (T * unitInterval.toNNReal t) ω := by
-  filter_upwards [h.ae_cadlag] with ω hω
-  have hc : IsCadlag (fun t : unitInterval => X (T * unitInterval.toNNReal t) ω) :=
-    hω.comp_monotone_continuous
-      (fun _ _ hst => mul_le_mul_of_nonneg_left hst T.property)
-      (continuous_const.mul unitInterval.toNNReal_continuous)
-  rw [Process.Path.Cadlag.pathMap_eq_of_cadlag _ ω hc]
-  exact fun _ => rfl
-
 /-- The complete-path range event is exactly the rational-coordinate event
 under the canonical horizon law. -/
 theorem unitIntervalPathLaw_measure_oscillationInOpenTube
@@ -65,7 +53,7 @@ theorem unitIntervalPathLaw_measure_oscillationInOpenTube
     (fun t => h.aemeasurable_eval _)
   have heq : {ω | Process.Path.Cadlag.pathMap process ω ∈ oscillationInOpenTube width}
       =ᵐ[P] rationalHorizonTubeEvent X T width := by
-    filter_upwards [h.ae_horizon_pathMap T] with ω hω
+    filter_upwards [h.ae_unitIntervalPath_eq T] with ω hω
     rw [← rationalOscillationInOpenTube_eq]
     change (∃ margin : ℚ, 0 < (margin : ℝ) ∧ ∀ s t : RationalCoordinate.UnitInterval,
       |Process.Path.Cadlag.pathMap process ω (RationalCoordinate.toUnitInterval s) -
@@ -106,7 +94,7 @@ theorem unitIntervalPathLaw_measure_rangeInOpenIntervalEndsIn
   have heq :
       {ω | Process.Path.Cadlag.pathMap process ω ∈ rangeInOpenIntervalEndsIn lower upper l u}
         =ᵐ[P] fullSegmentCorridorReturnEvent X 0 T lower upper l u := by
-    filter_upwards [h.ae_horizon_pathMap T, h.ae_start_eq_zero] with ω hω hzero
+    filter_upwards [h.ae_unitIntervalPath_eq T, h.ae_start_eq_zero] with ω hω hzero
     have hev (t : unitInterval) : Process.Path.Cadlag.pathMap process ω t =
         X (T * unitInterval.toNNReal t) ω := hω t
     change ((∃ margin > 0, ∀ t, lower + margin ≤ Process.Path.Cadlag.pathMap process ω t ∧
