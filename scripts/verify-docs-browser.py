@@ -9,7 +9,7 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--base',default='http://127.0.0.1:18772/BranchingProcess/')
 parser.add_argument('--chromium',required=True)
 args=parser.parse_args()
-base=args.base.rstrip('/')+'/' 
+base=args.base.rstrip('/')+'/'
 with urllib.request.urlopen(base+'sitemap.xml') as r:
  routes=[x.text.split('/BranchingProcess/')[1] for x in ET.fromstring(r.read()).iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 assert 'lab/' not in routes and 'simulation/' not in routes
