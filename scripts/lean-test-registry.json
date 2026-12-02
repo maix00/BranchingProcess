@@ -1454,7 +1454,11 @@
         "ProbabilityTheory.HasStationaryIncrements.eventually_uniform_measure_smul_increment_le",
         "ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_eventually_shortBlock_bound_of_attraction",
         "ProbabilityTheory.IsLevyProcess.exists_eventually_uniform_shortIncrement_bound_of_attraction",
-        "ProbabilityTheory.IsLevyProcess.exists_eventually_uniform_shortMaximum_bound_of_attraction"
+        "ProbabilityTheory.IsLevyProcess.exists_eventually_uniform_shortMaximum_bound_of_attraction",
+        "ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_shortBlock_constants_of_attraction",
+        "ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_localOscillation_constants_of_attraction",
+        "ProbabilityTheory.IsLevyProcess.exists_shortIncrement_constants_of_attraction",
+        "ProbabilityTheory.IsLevyProcess.exists_shortMaximum_constants_of_attraction"
       ]
     },
     "BranchingProcessTest/Probability/Process/Martingale/RadonNikodym.lean": {

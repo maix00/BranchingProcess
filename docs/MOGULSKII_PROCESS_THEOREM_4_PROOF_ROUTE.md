@@ -11,7 +11,7 @@ almost-surely right-continuous paths, and the stable domain-of-attraction
 condition
 
 ```text
-P(ξ(n) < x B(n)) → Fα(x),       0 < α < 2,
+P(ξ(n) < x B(n)) → Fα(x),       0 < α ≤ 2,
 0 < Fα(0) < 1,
 B*(B(n)) / n → 1,
 ```
@@ -262,12 +262,19 @@ nonstable small-deviation block-squeeze route is not used.
 
 ## 2026-12-02 source and probability-transfer audit
 
-The scan was rechecked at printed pp. 755, 762, 764--765. Theorem 4 has
-`0 < α < 2`, not the Gaussian endpoint. The index-one introduction condition
-is `β_n = o(1/n)`, not just `β_n → 0`; the earlier note omitted the essential
-factor `n`. The formal scalar attraction input is already the uncentered
-sum-law convergence, so this correction does not introduce a new independent
-Lean hypothesis. The right-continuity versus càdlàg-version issue remains.
+The scan was rechecked at printed pp. 755--756, 762, 764--765. **Correction to
+an earlier audit:** the process paragraph on p. 764 states `0 < α ≤ 2`, and
+Theorem 4 on p. 765 does not remove the Gaussian endpoint. Earlier versions of
+this note and the theorem-entry header incorrectly excluded it. The current
+Tauberian short-block tools cover `α<2`; the Gaussian process case remains an
+explicit obligation.
+
+The index-one introduction condition is `β_n = o(1/n)`, not just `β_n → 0`;
+the factor `n` is essential. Section 5 points back to the introduction for the
+conditions on (45). For the general Lean predicate `IsAlphaStable`, this sine
+condition is not treated as an automatic consequence of uncentered scalar
+attraction. The current source adapters retain it explicitly at index one.
+The right-continuity versus càdlàg-version issue also remains.
 
 The new transfer results are conditional on actual path-law convergence, not
 on a newly packaged small-deviation or tightness assumption. A required
@@ -310,8 +317,8 @@ proof obligation, thesis source or PDF was changed.
 ## Real-time marginal reduction (2026-12-02)
 
 Let `ν=Law(X₁)` and suppose `Sₙ/Bₙ ⇒ μ`, where `μ` is nondegenerate
-`α`-stable. The new marginal theorem allows `0<α≤2`, including the Gaussian
-endpoint not present in Mogul'skii's Theorem 4. Centering is exactly zero;
+`α`-stable. The marginal theorem allows `0<α≤2`, including the Gaussian
+endpoint that is also allowed in Mogul'skii's Section 5. Centering is exactly zero;
 the existing arbitrary-centered integer-time result is retained because it
 has a strictly different scope, rather than replaced by an uncentered wrapper.
 No moment, additional tail regular variation, monotonicity or explicit norming
@@ -496,7 +503,9 @@ allowance, thesis source, PDF or `main` was changed.
 
 ## Uniform short physical durations from scalar attraction (2026-12-02)
 
-The new statements cover `0<α<2`, **excluding `α=1`**. Their inputs are the
+At commit `6b5be67b`, these statements covered `0<α<2`, **excluding `α=1`**.
+The quantitative stage below includes index one with its explicit source
+sine-centering condition. The inputs at the earlier stage were the
 original uncentered scalar attraction, a nondegenerate stable limit, and the
 Lévy-process hypotheses. No tail regular variation, inverse-norming identity,
 mean, finite variance, positive exponential moment, or path tightness is added.
@@ -588,14 +597,12 @@ needed two-excursion estimate; the dependence between these parameters matters.
 The discrete source estimates retain their quantitative `O(δ)` cost, which is
 the next candidate for the continuous oscillation argument.
 
-Index one remains a proof gap, not a claim that the functional limit theorem
-fails there. The existing discrete helper takes the source sine-centering
-condition; the new raw-attraction adapter does not silently add that condition.
-A possible direct route is to bound the normalized truncated drift by comparing
-one full uncentered sum with its centered truncation: scalar convergence gives
-tightness of the former, while the established tail and truncated-second-moment
-bounds control the latter. This route has not yet been formalized. Stable
-corridor boundary nullity and final scale assembly also remain open.
+At that stage, index one remained a proof gap, not a claim that functional
+convergence fails there. The quantitative stage below resolves the source case
+by retaining and transferring its original sine-centering condition. Deriving
+a bounded drift from more general scalar attraction is a possible strengthening,
+but is not needed for this source step and is not pursued in this stage. Stable
+corridor boundary nullity and final scale assembly remain open.
 
 ### Short-time and generic-state verification
 
@@ -616,6 +623,135 @@ Total wall time: 254.95s; summed child CPU:
 `python3 scripts/check.py --scope literature --output-dir
 .lake/mogulskii-shorttime-literature` passed all ten preserved proofs in
 50.76s total wall time. Toolchain:
+`leanprover/lean4:v4.36.0-rc2`; Mathlib:
+`26573066084e6e2aa8526ea358bc43b66d96f970`. No dependency pin, axiom
+allowance, thesis source, PDF or `main` changed.
+
+## Source-route comparison and quantitative closure (2026-12-02)
+
+### Primary-source check before choosing the next step
+
+The original scan was visually rechecked on printed pp. 755--756 and 764--765.
+Page 756, (6), invokes functional convergence on Skorokhod path space for
+continuity sets and cites Gikhman--Skorokhod (1972), Vol. I, and Prokhorov
+(1956). Theorem 4, p. 765, says to repeat the proof of Theorem 1. Thus the
+source route is still (functional convergence) → (38) → (39)--(44) → the
+existing path-class argument. We are filling the functional-convergence
+input, not replacing the small-deviation argument by a nonstable block squeeze.
+
+The modern comparison statement was also visually rechecked in the published
+Broutin--Duquesne--Wang author copy, printed p. 966, Theorem B.8, which explicitly
+cites Jacod--Shiryaev (2003), VII.3.a, Corollary 3.6, p. 415. It concerns
+zero-start real Lévy processes and equates one positive-time marginal limit
+with the full path-law limit. Spectral positivity and integrability appear in
+the paragraph *after* B.8; they are not hypotheses of B.8. That general criterion
+is not yet proved in this library.
+
+Two source-reading corrections are recorded in the main statement above:
+Section 5 permits `0<α≤2`; and the introduction's index-one sine condition has
+the factor `n`. The current non-Gaussian short-time adapters now take
+`α=1 → IsMogulskiiIndexOneCentered ν B` explicitly on the original `ν,B`.
+The already proved reindexing theorem transfers this condition to the source
+norming used inside the block proof. No implication from the broader
+`IsAlphaStable`/uncentered-attraction input to that sine limit is assumed.
+The Gaussian endpoint remains outside these Tauberian block adapters.
+
+### Comparison of the two functional-limit implementations
+
+| Candidate | Available inputs | Actual missing work and cost | Decision |
+| --- | --- | --- | --- |
+| Discrete tightness plus a legal J₁ comparison with the continuous process | Stable discrete `Tightness.Result`, local `O(δ)` block bounds and `O(δ²)` two-excursion estimates; deterministic finite-partition time changes | A large jump can occur strictly inside a unit cell. Uniform path distance to the integer skeleton need not vanish. A J₁ comparison must locate and align large jumps and control multiple large oscillations inside a cell, with endpoint handling. There is no such completed bridge to invoke. | Retain as fallback. Do not call skeleton tightness continuous-time tightness. |
+| Direct continuous two-excursion/window/endpoint controls | Continuous Ottaviani bound, adjacent finite-path independence, quantitative short-increment/maximal bounds, native deterministic `DoubleExcursion.Converse` | Need the continuous two-excursion factorization/dense-time extension and window cover. These can then feed the existing partition and compact-range criterion. | Prioritize: it addresses the shared oscillation gap without adding a jump-matching construction. |
+
+This is a choice of implementation for the functional limit theorem already
+used by Mogul'skii, not a new small-deviation proof route. The quantitative
+work below is useful to both candidates. No broad new state/process framework
+or exponent representation was introduced. The previously proposed attempt to
+derive the index-one drift for every raw attraction is deferred: the original
+source already supplies its sine-centering condition. A further exploration
+round must produce the missing continuous two-excursion bridge or reassess the
+fallback, rather than continuing unrelated generalizations.
+
+### What is now quantitative and reusable
+
+`exists_shortBlock_constants_of_attraction` obtains constants `C,δ₀>0`
+*before* the block fraction and length profile. For every fixed `0<δ≤δ₀`,
+if `lengthₙ/n≤δ` and `lengthₙ>0` eventually, then
+
+```text
+P(max_{1≤j≤lengthₙ}|Sⱼ| ≥ εBₙ) ≤ ofReal(Cδ) eventually in n.
+```
+
+Index one invokes the existing source-centered truncated-bias estimate after
+reindexing. The older small-error declaration is derived from this result;
+its norming/first-moment proof is no longer a separate implementation.
+No moment, regular-variation or inverse-norming premise is added.
+
+The first attempted finite-family wrapper was replaced after finding the
+already existing distribution-independent owner
+`RandomWalk.FunctionalLimit.BlockOscillation`. The new
+`exists_localOscillation_constants_of_attraction` invokes that owner directly:
+for a positive integer window profile `wₙ`, with `nγ≤wₙ` and `2wₙ/n≤δ`
+eventually, the actual normalized **step** paths satisfy
+
+```text
+P(not HasDoubleExcursionBound(pathₙ,γ,ε))
+    ≤ (floor(n/wₙ)+1) * ofReal(Cδ)^2,
+P(not HasEndpointOscillationBound(pathₙ,γ,ε)) ≤ 2 * ofReal(Cδ).
+```
+
+The independent post-crossing increment factorization, deterministic window
+cover, and endpoint inclusion each have their existing proof. They were not
+reimplemented in the attraction adapter. These are discrete-path controls,
+not controls of the original continuous-time paths.
+
+For the latter, `IsLevyProcess.exists_shortIncrement_constants_of_attraction`
+now gives `Cδ` for every deterministic increment of duration `d≤δn`, uniformly
+in its starting time. The bounded fractional-time error can be made at most
+`δ` for each fixed `δ`, giving the coefficient `C+1`. The corresponding
+`exists_shortMaximum_constants_of_attraction` chooses a fixed upper fraction
+small enough that every terminal remainder is good with probability at least
+`1/2`, then applies Ottaviani to obtain another `Cδ` bound for the maximum on
+the whole interval. Both small-error versions derive from these quantitative
+owners. Constants do not depend on `δ`; the eventual horizon may depend on it.
+
+The new regression verifies the essential counting algebra: if `δ_k→0`,
+`δ_k>0` and `count_k≤K/δ_k`, then
+`count_k * ofReal(Cδ_k)^2 → 0`. This is *not* an assertion that one may replace
+fixed `δ` by a horizon-dependent `δ_n` in an eventual estimate without checking
+the cutoffs. The index-one regression supplies the sine condition at the
+original normalization and uses no additional moment or tail hypothesis.
+
+### Precise remaining obligations
+
+For the source non-Gaussian case, the quantitative one-block and actual
+continuous maximum bounds are now proved, including index one under the
+original condition. Continuous two-excursion and endpoint/partition controls
+are not yet assembled, so the path-law theorem still has its explicit J₁
+tightness premise. The Gaussian normal-attraction case, source right-continuity
+to càdlàg packaging, stable corridor boundary control, and (39)--(44) scale
+assembly remain separate obligations. None is hidden in a new renamed
+hypothesis, and no source theorem is marked complete from the discrete controls.
+
+### Quantitative/source-centering verification
+
+`python3 scripts/check.py --public-api --output-dir
+.lake/mogulskii-quantitative-full` passed 12,197 production tasks, all 173
+required Lean regressions, 67 tooling tests, visualizers, reviewed axiom
+reports, import boundaries and Mathlib style. The four new quantitative
+declarations have exact entries in the central registry; all use only
+`propext`, `Classical.choice` and `Quot.sound`. Existing small-error entries
+now derive from the quantitative statements, and their changed source-centering
+signatures and all callers were rechecked. The index-one source-condition and
+window-count algebra regressions passed.
+
+Total wall time: 215.21s; summed child CPU:
+370.33s (production build
+9.34s; required regressions
+170.05s). Separate
+`python3 scripts/check.py --scope literature --output-dir
+.lake/mogulskii-quantitative-literature` passed all ten preserved proofs in
+42.93s total wall time. Toolchain:
 `leanprover/lean4:v4.36.0-rc2`; Mathlib:
 `26573066084e6e2aa8526ea358bc43b66d96f970`. No dependency pin, axiom
 allowance, thesis source, PDF or `main` changed.
