@@ -131,6 +131,29 @@
         "generationSecondMoment_succ_eq_offspringMoments"
       ]
     },
+    "BranchingProcessTest/Branching/HomogeneousSpine.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.BranchingProcess.Spine.distinguishedIndex",
+        "ProbabilityTheory.BranchingProcess.Spine.distinguishedIndex_eq",
+        "ProbabilityTheory.BranchingProcess.Spine.measurable_distinguishedIndex",
+        "ProbabilityTheory.BranchingProcess.Spine.familyChild",
+        "ProbabilityTheory.BranchingProcess.Spine.measurable_familyChild",
+        "ProbabilityTheory.BranchingProcess.Spine.familyChild_distinguishChild",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.reproductionKernel_familyChild",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_familyChild",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ofFamilyDensity",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ofFamilyDensity_isAdmissible",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.familyChildKernel_const",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_familyChild_const",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_familyChildKernel_family",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.integrable_familyChildKernel_iff",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.integrable_familyChildKernel_family_iff",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_familyDensity_lt_top",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.integral_familyChildKernel",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.integral_familyChildKernel_normalized"
+      ]
+    },
     "BranchingProcessTest/Branching/Line.lean": {
       "category": "required",
       "declarations": [

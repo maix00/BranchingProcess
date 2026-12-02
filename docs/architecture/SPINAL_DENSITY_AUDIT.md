@@ -423,3 +423,73 @@ s-finite-only kernel signatures guard against introducing a probability
 hypothesis into one-generation statements. All public declarations remain
 in their mathematical namespaces, and the advisory proofs are not dependencies
 of production or required regressions.
+
+
+## Homogeneous offspring joint law and original-law moments (2026-12-02)
+
+Source rechecked: Russell Lyons, *A Simple Path to Biggins' Martingale
+Convergence for Branching Random Walk*, original 1997 publication, corrected
+author version dated 20 April 2012, construction pp. 3–4, (3) p. 4 and proof
+of (iv) ⇒ (iii), p. 5, https://rdlyons.pages.iu.edu/pdf/biggins3.pdf.
+The source conditions on both spinal families and the chosen children.
+The already identified selected-state path alone does not recover the family
+amplitudes, or establish independence of successive family/index observations.
+
+The deterministic `Spine.distinguishedIndex` observation and
+`Tree/Observation/Offspring.familyChild` recover that information, even when
+several children have exactly the same state. Their inverse identity is a
+measurable observation of the existing role-tagged family, not a second
+biased law. These complete reusable observations belong outside `Lemmas/`.
+`LocalBias/Tree/Family` proves that actual distinguished reproduction has
+exactly the existing `familyChildKernel`. This identification requires only
+measurable density/domain and current-parent support, with an s-finite
+original kernel; neither normalization nor eligible-root probability is
+assumed. Its whole-generation specialization needs a Markov original kernel
+and admissibility to construct that generation, but does not require other
+parents to be ordinary or unique.
+
+`LocalBias/Homogeneous/Basic` embeds any parent-independent family/index
+density r(ξ,i) using `ofFamilyDensity`, with all parent states eligible.
+For constant original reproduction μ, admissibility follows exactly from
+measurable coordinate densities, E_μ Σᵢrᵢ=1 and zero density at absent slots.
+There is no offspring-count moment, positivity-at-every-child, real/additive
+state or logarithmic moment requirement. The joint family/index law is
+constant in the parent state, also at a specified actual generation parent.
+The required test instantiates this with rᵢ=w(childᵢ), deriving support rather
+than requiring it as a new model assumption.
+
+`Homogeneous/Moments` derives absolute-moment integrability directly as
+Σᵢ ∫ rᵢ |g(ξ,i)| dμ < ∞, and family-only integrability as
+∫ Y |g(ξ)| dμ < ∞, Y=Σᵢrᵢ. In particular the required regression checks
+both the log-factor condition and precisely Y log⁺Y. Signed means are
+Σᵢ ∫ rᵢ g(ξ,i) dμ. A.s. finiteness of each density, needed by Mathlib's
+signed withDensity integral theorem, is derived from E_μY=1 in the normalized
+entry. Infinite families and zero weights are allowed. No biased E[Y], second
+moment or SFinite assumption on the biased joint law is introduced.
+The general density/integrability identities reuse Mathlib's `lintegral_tsum`,
+`integral_sum_measure`, `integral_map`, `ae_lt_top`, and Bochner withDensity
+integral theorem (pinned Mathlib 2657306608); there is no duplicate integration
+infrastructure. LocalBias's subject level gains no direct files; homogeneous
+laws and moments have their own semantic directory. Generic deterministic
+observations remain outside the local-bias namespace and dependency owner.
+
+**Remaining, not certified by these one-step results:** lift the constant
+conditional family/index law along the actual random distinguished parents to
+the full product path law, identify actual `spineLogIncrement` and
+`spineFamilyWeight` scores with it, and feed their derived iid and moments
+into `uniformIntegrable_totalWeight_of_negative_spineMean`. The original-law
+signed formula here does not yet identify the mean of that actual increment
+sequence. The converse, weighted nondegeneracy boundary, Kyprianou Theorem 9,
+and the non-mean-preserving stopping-line zero-limit corollary remain open.
+No thesis source/PDF is changed, and no full Biggins iff is claimed.
+
+Verification for this increment: `python3 scripts/check.py --public-api
+--output-dir .lake/homogeneous-spine-final` passed all 12,133 production jobs,
+170 required Lean regressions, reviewed axioms, import boundaries and native
+Mathlib style checks. Wall time 264.62 s; child CPU 462.76 s; production build
+36.20 s and required regressions 189.19 s. The independent advisory run
+`python3 scripts/check.py --scope literature --output-dir
+.lake/homogeneous-spine-literature` passed all 10 literature proof regressions
+in 56.84 s. Toolchain v4.36.0-rc2, Mathlib 2657306608. After the full run,
+the registry's pre-existing JSON entry order was restored; parsed registry
+contents were checked equal to those validated (only key order changed).
