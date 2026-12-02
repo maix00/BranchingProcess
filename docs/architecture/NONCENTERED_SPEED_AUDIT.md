@@ -2,12 +2,14 @@
 
 Audit: 2026-12-03, baseline `30304e74a81c45d244c441af2ce6c2d6688b9961`;
 Mathlib `26573066084e6e2aa8526ea358bc43b66d96f970`.
-**Status: a checked ordering-domain obstruction precedes affine transport.**
+**Status: the reusable lower-finite ranked construction is now proved; the old
+ordering-law interface still awaits migration before affine speed transport.**
 The centered weak-moment speed declaration is proved conditionally on `StepLaw`,
 but its current global ordering data cannot exist for identity or positive
 affine potentials on all countable real configurations. The physical-law speed
-statement below is not yet a nonvacuous public Lean result. This change adds a
-required counterexample regression and documentation, not a speed proof.
+statement below is not yet a nonvacuous public Lean result. The initial audit added a
+required counterexample regression; the follow-up adds the measurable ranked
+constructor and its proofs, not a speed proof.
 
 ## First blocker: global sorting is impossible on the declared domain
 
@@ -85,9 +87,10 @@ nonempty ordered reproduction. Finite configurations must produce a finite
 prefix followed by absent slots; infinite valid configurations must enumerate
 all present slots exactly once, including multiplicities.
 
-A concrete minimal constructor route is to reuse the totalized prefixes of
-sizes n and n+1, reading the new rank-n child when it exists and `none`
-otherwise. Existing finite `particleAtRankBy`, measurable rank/optional-lookup
+The implemented constructor reads the rank-n child from the totalized
+first-(n+1) prefix, with `none` when that rank is absent. Its proved
+`mem_prefix_iff_enumerateBy` identifies every finite first-N prefix with the
+returned labels at ranks below N. Existing finite `particleAtRankBy`, measurable rank/optional-lookup
 fibres in `MeasureTheory/Selection/NSelection/AtRank.lean`, and measurable
 finite-prefix selection supply the building blocks. Prove on D that these
 prefixes are nested, exhaust every candidate (its predecessor count is finite),
@@ -108,8 +111,8 @@ identification if it suffices. Do not assert that independently sorting at the
 same old addresses automatically performs that recursive relabeling.
 
 This chain establishes the a.s. domain from the requested original assumptions;
-the constructor's measurable exhaustive enumeration and the single-interface
-migration are the remaining proof obligations. No exceptional raw configuration
+the constructor's measurable exhaustive enumeration is now proved. The
+single-interface migration remains outstanding. No exceptional raw configuration
 needs global coverage, and no extra moment is to be assumed to avoid this issue.
 
 ## Original data, assumptions and intended conclusion
@@ -319,7 +322,7 @@ must not list (38)–(44) or the general-M assembly as open. This inventory refe
 to checked entries, not a new claim that every result in BRW.pdf or Shi's book
 has been audited or proved. No source conjecture is marked solved by renaming.
 
-## Verification
+## Initial audit verification
 
 The three counterexample declarations compile and use only the reviewed
 `propext`, `Classical.choice`, and `Quot.sound` axioms; they are registered in
@@ -331,3 +334,58 @@ import boundaries and Mathlib style. `git diff --check` passed. No production
 Lean declaration or dependency pin changed, so the existing literature proof
 sources were not rerun for this audit; no new speed theorem is certified by
 these checks. Chinese thesis sources, PDFs and main remain untouched.
+
+## Completed first repair step: ranked constructor
+
+The follow-up after `37e44c95` adds three subject-level modules without moving
+existing files or adding a probability-law interface:
+
+- `Combinatorics/Selection/NSelection/Enumeration.lean` defines `enumerateBy`
+  by native finite totalized first-(n+1) selection followed by optional rank
+  lookup. Its exact some-fibre counts complete-set strict predecessors. Finite
+  prefixes agree with the original first-N selector. Coverage is unique for
+  each **old label**, keys strictly increase along present ranks, there are no
+  gaps, finite candidates end at their cardinality, and infinite valid sets
+  have every rank. `enumerateBy_tsum` reindexes arbitrary topological additive
+  commutative monoid sums over original candidate labels; no summability premise
+  is needed for this bijective reindexing.
+- `MeasureTheory/Selection/NSelection/Enumeration.lean` proves optional-label
+  measurability from the existing measurable finite prefixes and rank fibres.
+  Labels are countable, with measurable singletons; ordered values need only
+  measurable pairwise key comparisons. No samplewise choice of an infinite
+  enumeration is used. Classical finite choices in native selectors have
+  unique mathematical specifications and proved measurability.
+- `Combinatorics/BranchingWalk/Step/Ordering/Ranked.lean` defines `Step.ranked`
+  for natural old slots and an arbitrary measurable mark space, using the
+  existing `Potential`. Sorted output is always ordered, including the empty
+  off-domain fallback. On the lower-finite domain every old present slot
+  occurs exactly once with its mark unchanged, and the full `stepPointMeasure`
+  is preserved. Equal marks are never identified: proof reindexes old labels,
+  then evaluates their Dirac sums. Finite supports terminate exactly at their
+  cardinality. The entire optional-step map is measurable without measurable
+  singleton or standard-Borel assumptions on the mark space.
+
+This leaves `MeasurableStepOrdering`/`StepLaw` unchanged: its universal coverage
+premise remains impossible in the cases proved by the counterexample. The new
+constructor supplies the lawful data on the actual domain for the next coherent
+migration. It does not assert arbitrary whole-tree lineage relabeling or the
+noncentered physical speed theorem. Existing `Step.order h` remains the chosen
+algebraic witness for its separate orderability predicate; no duplicate sorting
+law or replacement proof of its finite-support theorem is introduced.
+
+All one-file tactical support is private. The complete reusable constructions
+and invariants stay outside `Lemmas`; no new proof-support directory is needed.
+The required regression covers infinitely many coincident marks (a lower-finite
+key domain without finite exponential weight), a finite two-child repeated-mark
+step, measurable arbitrary mark spaces, and the actually decreasing invalid
+step whose entire output is empty. It also audits every new public declaration.
+
+Follow-up verification command:
+`python3 scripts/check.py --scope full --output-dir .lake/ranked-step-ordering-required`.
+All six steps returned exit 0: 67 tooling tests, the 12,405-task production
+build, visualizer validation, all 189 Lean regressions, import boundaries and
+Mathlib style on 1,977 production modules. All 23 new public declarations are
+registered for axiom inspection and use only `propext`, `Classical.choice`,
+and `Quot.sound`. `git diff --check` passed. No reference proof was replaced,
+so unchanged advisory literature proofs were not rerun. No dependency pin,
+existing `StepLaw` declaration, thesis source or PDF was changed.

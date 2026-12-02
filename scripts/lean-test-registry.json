@@ -2481,6 +2481,34 @@
         "BranchingProcessTest.StepOrderingDomain.no_real_ordering",
         "BranchingProcessTest.StepOrderingDomain.no_affine_ordering"
       ]
+    },
+    "BranchingProcessTest/Branching/RankedStepOrdering.lean": {
+      "category": "required",
+      "declarations": [
+        "Combinatorics.Selection.NSelection.IsFirstNBy.rankBy_eq_ncard",
+        "Combinatorics.Selection.NSelection.enumerateBy",
+        "Combinatorics.Selection.NSelection.enumerateBy_eq_some_iff",
+        "Combinatorics.Selection.NSelection.enumerateBy_eq_none_of_not_lowerFinite",
+        "Combinatorics.Selection.NSelection.mem_prefix_iff_enumerateBy",
+        "Combinatorics.Selection.NSelection.enumerateBy_covers",
+        "Combinatorics.Selection.NSelection.enumerateBy_index_unique",
+        "Combinatorics.Selection.NSelection.enumerateBy_key_lt",
+        "Combinatorics.Selection.NSelection.enumerateBy_eq_none_iff_of_finite",
+        "Combinatorics.Selection.NSelection.enumerateBy_ne_none_of_infinite",
+        "Combinatorics.Selection.NSelection.enumerateBy_ne_none_of_le",
+        "Combinatorics.Selection.NSelection.enumerateBy_tsum",
+        "Combinatorics.Selection.NSelection.measurable_enumerateBy",
+        "Combinatorics.Branching.Step.ranked",
+        "Combinatorics.Branching.Step.ranked_eq_some_iff",
+        "Combinatorics.Branching.Step.ranked_eq_none_of_not_lowerFinite",
+        "Combinatorics.Branching.Step.ranked_covers",
+        "Combinatorics.Branching.Step.ranked_siblingClosed",
+        "Combinatorics.Branching.Step.ranked_isOrderedBy",
+        "Combinatorics.Branching.Step.ranked_measurable",
+        "Combinatorics.Branching.Step.ranked_eq_none_iff",
+        "Combinatorics.Branching.Step.ranked_eq_none_iff_of_finite",
+        "Combinatorics.Branching.Step.ranked_pointMeasure"
+      ]
     }
   }
 }
