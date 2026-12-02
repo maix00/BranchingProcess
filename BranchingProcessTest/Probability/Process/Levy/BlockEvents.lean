@@ -39,6 +39,80 @@ example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure
     refine ⟨⟨1 / 2, by norm_num, fun _ => by norm_num⟩, by norm_num⟩
   rw [hevent, measure_univ]
 
+/- Both physical-time comparisons accept a bounded noninteger perturbation.
+The reference mass need not be positive and no two-sided CDF hypothesis is used. -/
+example
+    {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
+    {P : Measure Ω} [IsProbabilityMeasure P]
+    {P' : Measure Ω'} [IsProbabilityMeasure P']
+    {X : ℝ≥0 → Ω → ℝ} (h : IsLevyProcess X P)
+    (ν μ : ProbabilityMeasure ℝ)
+    (hν : (ν : Measure ℝ) = P.map (fun ω => X 1 ω))
+    {α : ℝ} {Y : ℝ≥0 → Ω' → ℝ}
+    (hY : IsStableLevyProcess α (μ : Measure ℝ) Y P')
+    {normalization : ℕ → ℝ}
+    (hDOA : IsInDomainOfAttractionAlong (ν : Measure ℝ) (μ : Measure ℝ)
+      normalization (fun _ => 0))
+    (hcenter : α = 1 → RandomWalk.FunctionalLimit.Stable.IsMogulskiiIndexOneCentered
+      (ν : Measure ℝ) normalization)
+    (hinverse : Tendsto (fun n => stableScaleTime α (ν : Measure ℝ) (normalization n) /
+      (n : ℝ)) atTop (nhds 1))
+    {scale : ℕ → ℝ} (hscale : Tendsto scale atTop atTop)
+    {a : ℝ} (ha : 0 < a) {m : ℕ → ℕ}
+    (hmratio : Tendsto (fun n => (m n : ℝ) /
+      stableScaleTime α (ν : Measure ℝ) (scale n)) atTop (nhds (a ^ α)))
+    (lower upper l u : ℝ) :
+    (hY.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ))
+        (rangeInOpenIntervalEndsIn (lower / a) (upper / a) (l / a) (u / a)) ≤
+      atTop.liminf (fun n => P (fullSegmentCorridorReturnEvent X 0 ((m n : ℝ≥0) + 1 / 2)
+        (lower * scale n) (upper * scale n) (l * scale n) (u * scale n))) ∧
+    atTop.limsup (fun n => P (rationalHorizonTubeEvent X ((m n : ℝ≥0) + 1 / 2) (2 * scale n))) ≤
+      (hY.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ))
+        (rangeTubeStartingAtZero ((2 + 1 / 2) / (2 * a))) := by
+  let time (n : ℕ) : ℝ≥0 := (m n : ℝ≥0) + 1 / 2
+  have hslow := hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable hY.increments.strictlyStable
+  have hκtop := (stableScaleTime_tendsto_atTop_of_stableSlowVariation
+    hY.increments.strictlyStable.isAlphaStable.alpha_pos
+    hY.increments.strictlyStable.isAlphaStable.alpha_le_two hslow).comp hscale
+  have hsmallTime := (tendsto_inv_atTop_zero.comp hκtop).const_mul (1 / 2 : ℝ)
+  have hratio : Tendsto (fun n => (time n : ℝ) /
+      stableScaleTime α (ν : Measure ℝ) (scale n)) atTop (nhds (a ^ α)) := by
+    have hsum := hmratio.add hsmallTime
+    simp only [mul_zero, add_zero] at hsum
+    apply hsum.congr'
+    filter_upwards [] with n
+    change (m n : ℝ) / _ + (1 / 2 : ℝ) * _⁻¹ = ((m n : ℝ) + 1 / 2) / _
+    dsimp only [Function.comp_def]
+    ring
+  exact ⟨h.endpoint_probability_liminf_of_timeRatio ν μ hν hY hDOA hcenter
+      hinverse hscale ha hratio lower upper l u,
+    h.range_probability_limsup_of_timeRatio ν μ hν hY hDOA hcenter
+      hinverse hscale ha hratio 2 (by norm_num : (0 : ℝ) < 1 / 2)⟩
+
+/- Only right continuity is required for the dense range-clock inclusion. -/
+example {Ω : Type*} (X : ℝ≥0 → Ω → ℝ) (ω : Ω)
+    (hc : IsRightContinuous (fun t => X t ω)) {short long : ℝ≥0}
+    (ht : short ≤ long) (width : ℝ) :
+    ω ∈ rationalHorizonTubeEvent X long width → ω ∈ rationalHorizonTubeEvent X short width :=
+  mem_rationalHorizonTubeEvent_mono_horizon X ω hc ht width
+
+/- Restriction preserves a corridor, but need not preserve its terminal
+window unless the terminal increment is controlled. -/
+example : let X (t : ℝ≥0) (_ : Unit) : ℝ := t
+    () ∈ fullSegmentCorridorReturnEvent X 0 1 (-1) 2 (1 / 2) (3 / 2) ∧
+      () ∉ fullSegmentCorridorReturnEvent X 0 0 (-1) 2 (1 / 2) (3 / 2) := by
+  dsimp only
+  constructor
+  · refine ⟨⟨1 / 2, by norm_num, ?_⟩, ?_⟩
+    · intro t
+      simp only [segmentIncrement, zero_add, one_mul, NNReal.coe_zero, sub_zero]
+      change -1 + (1 / 2 : ℝ) ≤ (t : ℝ) ∧ (t : ℝ) ≤ 2 - 1 / 2
+      constructor <;> linarith [t.property.1, t.property.2]
+    · norm_num [segmentIncrement]
+  · intro hh
+    have hx := hh.2.1
+    norm_num [segmentIncrement] at hx
+
 #print axioms MeasureTheory.ProbabilityMeasure.tendsto_map_scalePath
 #print axioms ProbabilityTheory.IsLevyProcess.tendsto_scaledPathLaw_of_timeRatio
 #print axioms ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_oscillationInOpenTube
@@ -48,3 +122,7 @@ example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure
 #print axioms ProbabilityTheory.IsLevyProcess.endpoint_probability_liminf_of_timeRatio
 #print axioms ProbabilityTheory.IsLevyProcess.range_probability_limsup_of_timeRatio
 #print axioms ProbabilityTheory.IsStableClockProcessLaw.tendsto_inv_rpow_mul_log_openEndpoint
+
+#print axioms ProbabilityTheory.fullReturn_inter_small_terminalIncrement_subset_prefixReturn
+#print axioms ProbabilityTheory.mem_rationalHorizonTubeEvent_mono_horizon
+#print axioms IsRightContinuous.dist_le_of_dense

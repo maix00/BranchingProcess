@@ -92,7 +92,8 @@ Its source statement and missing proof interfaces are recorded in
   C H_\alpha(G)n x(n)^{-\alpha}L^*(x(n))$
   with the same $C<0$ as Theorem 1,
   when $x(n)\to\infty$ and $x(n)/B(n)\to0$. The centered full-horizon
-  fragment is `HasIndepIncrements.corridor_logRate_of_stable_attraction`.
+  fragment is `HasIndepIncrements.corridor_logRate_of_stable_attraction`,
+  generalized to real horizons `Tₙ/n→ℓ` with normalized log rate `ℓ*C`.
   The source right-continuous model is regularized by `of_rightContinuous`;
   `unitIntervalPathLaw_prefix` identifies arbitrary real-time prefixes, and
   `ae_terminalLeft_scaled_unitIntervalPath_eq` identifies the source terminal
@@ -101,8 +102,9 @@ Its source statement and missing proof interfaces are recorded in
   `IsLevyProcess.exists_slow_uniformReturn_log_lower` gives common positive
   endpoint-return lower bounds for every start in an entire inner interval,
   on selected slow blocks; its rate is `C/w^α` for a shrunk half-width `w`.
-  Arbitrary prescribed cell horizons, including noninteger remainders, and
-  the remaining finite-partition rate assembly are
+  Real fixed-multiplier endpoint comparisons are proved; uniform-start
+  endpoint logarithmic rates at prescribed cell horizons and the remaining
+  finite-partition rate assembly are
   audited in `docs/MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md`.
 
 The other directories below `Mogulskii/` organize supporting mathematical

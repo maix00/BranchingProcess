@@ -143,22 +143,24 @@ example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     (hinverse : Tendsto (fun n => stableScaleTime α (ν : Measure ℝ) (B n) / (n : ℝ))
       atTop (𝓝 1)) (hscale : Tendsto scale atTop atTop)
     (hsmall : Tendsto (fun n => scale n / B n) atTop (𝓝 0))
+    {horizon : ℕ → ℝ≥0} {ell : ℝ}
+    (hH : Tendsto (fun n => (horizon n : ℝ) / (n : ℝ)) atTop (nhds ell))
     (hcdf : 0 < cdf (μ : Measure ℝ) 0 ∧ cdf (μ : Measure ℝ) 0 < 1) :
     ∃ C : ℝ, C < 0 ∧ Tendsto (fun n =>
       stableScaleTime α (ν : Measure ℝ) (scale n) / (n : ℝ) *
         Real.log (P {ω | terminalLeftPath (scalePath (scale n)⁻¹
           (Process.Path.Cadlag.pathMap
-            (fun t ω => X ((n : ℝ≥0) * unitInterval.toNNReal t) ω) ω)) ∈
-              rangeInOpenInterval (-1) 1}).toReal) atTop (𝓝 C) := by
+            (fun t ω => X ((horizon n) * unitInterval.toNNReal t) ω) ω)) ∈
+              rangeInOpenInterval (-1) 1}).toReal) atTop (𝓝 (ell * C)) := by
   have hL := IsLevyProcess.of_rightContinuous h0 h hs hr
   have heq (n : ℕ) (hn : 0 < scale n) :
       P {ω | terminalLeftPath (scalePath (scale n)⁻¹ (Process.Path.Cadlag.pathMap
-        (fun t ω => X ((n : ℝ≥0) * unitInterval.toNNReal t) ω) ω)) ∈
+        (fun t ω => X ((horizon n) * unitInterval.toNNReal t) ω) ω)) ∈
           rangeInOpenInterval (-1) 1} =
-        P (fullSegmentCorridorEvent X 0 (n : ℝ≥0) (-scale n) (scale n)) := by
-    let process (t : unitInterval) (ω : Ω) := X ((n : ℝ≥0) * unitInterval.toNNReal t) ω
+        P (fullSegmentCorridorEvent X 0 (horizon n) (-scale n) (scale n)) := by
+    let process (t : unitInterval) (ω : Ω) := X ((horizon n) * unitInterval.toNNReal t) ω
     have hm : HasLaw (Process.Path.Cadlag.pathMap process)
-        (hL.unitIntervalPathLaw (n : ℝ≥0) : Measure (CadlagPath unitInterval ℝ)) P :=
+        (hL.unitIntervalPathLaw (horizon n) : Measure (CadlagPath unitInterval ℝ)) P :=
       Process.Path.Cadlag.hasLaw_pathMap process (fun _ => hL.aemeasurable_eval _)
     have hsp : Measurable (scalePath (scale n)⁻¹ : CadlagPath unitInterval ℝ → _) :=
       (continuous_scalePath.comp (continuous_const.prodMk continuous_id)).measurable
@@ -167,14 +169,14 @@ example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
       _ = P {ω | scalePath (scale n)⁻¹ (Process.Path.Cadlag.pathMap process ω) ∈
           rangeInOpenInterval (-1) 1} :=
         hL.measure_terminalLeft_scaled_preimage_eq _ _ _
-      _ = ((hL.unitIntervalPathLaw (n : ℝ≥0)).map (scalePath (scale n)⁻¹) :
+      _ = ((hL.unitIntervalPathLaw (horizon n)).map (scalePath (scale n)⁻¹) :
           Measure (CadlagPath unitInterval ℝ)) (rangeInOpenInterval (-1) 1) :=
         hnorm.measure_eq (measurableSet_rangeInOpenInterval _ _)
       _ = _ := by
         rw [hL.unitIntervalPathLaw_measure_scaled_rangeInOpenInterval _ (inv_pos.2 hn)]
         simp only [div_inv_eq_mul, neg_one_mul, one_mul]
   obtain ⟨C, hC, _, _, hrate⟩ := h.corridor_logRate_of_stable_attraction
-    hs h0 hr ν μ hν hY hDOA hcenter hinverse hscale hsmall hcdf
+    hs h0 hr ν μ hν hY hDOA hcenter hinverse hscale hsmall hH hcdf
   refine ⟨C, hC, hrate.congr' ?_⟩
   filter_upwards [hscale.eventually_gt_atTop 0] with n hn
   rw [heq n hn]

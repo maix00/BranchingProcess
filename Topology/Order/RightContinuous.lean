@@ -7,6 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import Mathlib.Topology.Order.Cadlag
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.Order.IsLUB
 
 /-!
@@ -19,11 +20,13 @@ import Mathlib.Topology.Order.IsLUB
 - `IsRightContinuous.range_subset_of_dense`: if a dense observation set
   contains the terminal endpoint, a closed range constraint on that set
   extends to every time.
+- `IsRightContinuous.dist_le_of_dense`: a pairwise distance bound on a dense
+  set containing the terminal endpoint holds at all times.
 - `IsRightContinuous.eq_of_eqOn_dense`: on a first-countable densely ordered
   time space without a maximum, two right-continuous functions into a Hausdorff
   space agreeing on a dense set agree everywhere.
 
-Neither assertion needs left limits. This is the deterministic part of
+None of these assertions needs left limits. This is the deterministic part of
 passing from a coordinatewise modification to indistinguishable
 right-continuous processes. It also supplies the dense-observation step in
 continuous-time maximal inequalities before càdlàg regularity is established.
@@ -93,6 +96,39 @@ theorem eq_of_eqOn_dense
     funext fun n => heq (huD n).2
   rw [heq'] at hf'
   exact tendsto_nhds_unique hf' hg'
+
+/-- For a right-continuous metric-valued path, an oscillation bound on a dense
+time set containing the terminal endpoint holds at every time. -/
+theorem dist_le_of_dense
+    {T E : Type*} [PseudoMetricSpace E] [LinearOrder T] [TopologicalSpace T] [OrderTopology T]
+    [DenselyOrdered T] [FirstCountableTopology T] [OrderTop T]
+    {D : Set T} (hD : Dense D) (htop : ⊤ ∈ D)
+    {path : T → E} (hpath : IsRightContinuous path) {bound : ℝ}
+    (hDpath : ∀ s ∈ D, ∀ t ∈ D, dist (path s) (path t) ≤ bound) :
+    ∀ s t, dist (path s) (path t) ≤ bound := by
+  have happrox (x : T) :
+      ∃ u : ℕ → T, (∀ n, u n ∈ D) ∧
+        Tendsto (fun n => path (u n)) atTop (𝓝 (path x)) := by
+    by_cases hx : x = ⊤
+    · subst x
+      exact ⟨fun _ => ⊤, fun _ => htop, tendsto_const_nhds⟩
+    · have hxtop : x < ⊤ := lt_of_le_of_ne le_top hx
+      obtain ⟨u, _, humem, hulim⟩ :=
+        hD.exists_seq_strictAnti_tendsto_of_lt hxtop
+      have hwithin : Tendsto u atTop (𝓝[Set.Ioi x] x) := by
+        rw [tendsto_nhdsWithin_iff]
+        exact ⟨hulim, Filter.Eventually.of_forall fun n => (humem n).1.1⟩
+      refine ⟨u, fun n => (humem n).2, ?_⟩
+      exact (hpath x).tendsto.comp hwithin
+  intro s t
+  obtain ⟨us, husD, hus⟩ := happrox s
+  obtain ⟨ut, hutD, hut⟩ := happrox t
+  have hosc : Tendsto (fun n => dist (path (us n)) (path (ut n))) atTop
+      (𝓝 (dist (path s) (path t))) := hus.dist hut
+  have hbounded : ∀ᶠ n in atTop,
+      dist (path (us n)) (path (ut n)) ∈ Set.Iic bound :=
+    Filter.Eventually.of_forall fun n => hDpath (us n) (husD n) (ut n) (hutD n)
+  exact isClosed_Iic.mem_of_tendsto hosc hbounded
 
 end IsRightContinuous
 

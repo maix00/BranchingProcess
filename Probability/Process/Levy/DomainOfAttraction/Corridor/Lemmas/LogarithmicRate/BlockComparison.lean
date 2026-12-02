@@ -50,8 +50,7 @@ lemma eventually_inverseTime_block_comparisons
     (hinverse : Tendsto (fun n => stableScaleTime α (ν : Measure ℝ) (normalization n) /
       (n : ℝ)) atTop (nhds 1))
     {scale : ℕ → ℝ} (hscale : Tendsto scale atTop atTop)
-    {a : ℝ} (ha : 1 < a) {time : ℕ → ℕ}
-    (ht : Tendsto time atTop atTop)
+    {a : ℝ} (ha : 1 < a) {time : ℕ → ℝ≥0}
     (htime : Tendsto (fun n => (time n : ℝ) /
       stableScaleTime α (ν : Measure ℝ) (scale n)) atTop (nhds (a ^ α)))
 
@@ -77,7 +76,7 @@ lemma eventually_inverseTime_block_comparisons
           ENNReal.ofReal (2 * (Q (stableProcessTube (1 / (a - 1)))).toReal) := by
     by_cases hp : 0 < Q (stableProcessTube (1 / (a - 1)))
     · have hu := h.range_probability_limsup_of_timeRatio ν μ hν hY hDOA hcenter
-        hinverse hscale ha0 ht htime 2 (margin := 2 / (a - 1)) (by positivity)
+        hinverse hscale ha0 htime 2 (margin := 2 / (a - 1)) (by positivity)
       have hw : (2 + 2 / (a - 1)) / (2 * a) = 1 / (a - 1) := by
         field_simp [ha0.ne', (sub_pos.2 ha).ne']; ring
       rw [hw] at hu
@@ -103,7 +102,7 @@ lemma eventually_inverseTime_block_comparisons
     by_cases hp : 0 < Q (rangeInOpenIntervalEndsIn
         (lower i / a) (upper i / a) (l i / a) (u i / a))
     · have hl := h.endpoint_probability_liminf_of_timeRatio ν μ hν hY hDOA hcenter
-        hinverse hscale ha0 ht htime (lower i) (upper i) (l i) (u i)
+        hinverse hscale ha0 htime (lower i) (upper i) (l i) (u i)
       have hu : atTop.limsup (fun n : ℕ =>
           P (fullSegmentCorridorReturnEvent X 0 (time n : ℝ≥0)
             (lower i * scale n) (upper i * scale n) (l i * scale n) (u i * scale n))) ≤ 1 :=

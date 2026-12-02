@@ -41,11 +41,12 @@ import all Probability.Process.Levy.DomainOfAttraction.Corridor.Lemmas.Logarithm
   for the original a.e. right-continuous zero-start stationary independent-
   increment process, under the same scalar attraction, inverse-normalization,
   index-one centering and small-scale assumptions, the actual full-horizon
-  corridor probabilities are eventually positive and
-  `κ(xₙ)/n * log P(corridor to n, -xₙ, xₙ) → C < 0`, with exactly the
+  corridor probabilities at arbitrary real horizons `Tₙ/n→ℓ` are eventually
+  positive and `κ(xₙ)/n * log P(corridor to Tₙ, -xₙ, xₙ) → ℓ*C`, where
+  `C<0` is exactly the
   stable range escape constant. One slow selector simultaneously preserves
   (43)--(44), the range upper comparison and all seven open terminal-window
-  lower comparisons. The last covering block is retained and the lower-width
+  lower comparisons. No positivity assumption on `ℓ` is needed. The last covering block is retained and the lower-width
   enlargement is removed by regular variation and a spatial squeeze.
 
 The reference escape constant is derived from the existing stable process
@@ -214,18 +215,20 @@ theorem corridor_logRate_of_stable_attraction
       (n : ℝ)) atTop (nhds 1))
     {scale : ℕ → ℝ} (hscale : Tendsto scale atTop atTop)
     (hsmall : Tendsto (fun n => scale n / normalization n) atTop (nhds 0))
+    {horizon : ℕ → ℝ≥0} {ell : ℝ}
+    (hH : Tendsto (fun n => (horizon n : ℝ) / (n : ℝ)) atTop (nhds ell))
     (hcdf : 0 < cdf (μ : Measure ℝ) 0 ∧ cdf (μ : Measure ℝ) 0 < 1) :
     ∃ C : ℝ, C < 0 ∧ HasStableProcessEscapeRate α (μ : Measure ℝ)
         (hY.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ)) C ∧
       (∀ᶠ n : ℕ in atTop,
-        0 < P (fullSegmentCorridorEvent X 0 (n : ℝ≥0) (-scale n) (scale n))) ∧
+        0 < P (fullSegmentCorridorEvent X 0 (horizon n) (-scale n) (scale n))) ∧
       Tendsto (fun n => stableScaleTime α (ν : Measure ℝ) (scale n) / (n : ℝ) *
-        Real.log (P (fullSegmentCorridorEvent X 0 (n : ℝ≥0) (-scale n) (scale n))).toReal)
-        atTop (nhds C) := by
+        Real.log (P (fullSegmentCorridorEvent X 0 (horizon n) (-scale n) (scale n))).toReal)
+        atTop (nhds (ell * C)) := by
   have h := IsLevyProcess.of_rightContinuous hstart h hstationary hright
   obtain ⟨C, hC, hEscape, hRange⟩ := hY.exists_jointCorridorEscapeRate hcdf
   let κ := stableScaleTime α (ν : Measure ℝ)
-  let probability (n : ℕ) := P (fullSegmentCorridorEvent X 0 (n : ℝ≥0) (-scale n) (scale n))
+  let probability (n : ℕ) := P (fullSegmentCorridorEvent X 0 (horizon n) (-scale n) (scale n))
   let rate (n : ℕ) := κ (scale n) / (n : ℝ) * Real.log (probability n).toReal
   have hslow := hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable hY.increments.strictlyStable
   have hκ := stableScaleTime_isRegularlyVaryingAtTop hslow
@@ -234,7 +237,7 @@ theorem corridor_logRate_of_stable_attraction
     hY.increments.strictlyStable.isAlphaStable.alpha_le_two hslow
   have hlower (ε : ℝ) (hε : 0 < ε) (hεsmall : ε < 1 / 4) :
       ∃ lower : ℕ → ℝ,
-        Tendsto lower atTop (nhds (C * (1 + 4 * ε) ^ α)) ∧
+        Tendsto lower atTop (nhds ((ell * C) * (1 + 4 * ε) ^ α)) ∧
         ∀ᶠ n : ℕ in atTop, 0 < probability n ∧ lower n ≤ rate n := by
     let b := 1 + 4 * ε
     have hb : 0 < b := by dsimp [b]; positivity
@@ -243,7 +246,7 @@ theorem corridor_logRate_of_stable_attraction
     have hsmallNorm : Tendsto (fun n => small n / normalization n) atTop (nhds 0) := by
       simpa only [zero_div, small, div_div, mul_comm] using hsmall.div_const b
     obtain ⟨L, U, hL, _, hbound⟩ := h.exists_inverseTime_horizon_log_bounds ν μ hν hY
-      hDOA hcenter hinverse hsmallTop hsmallNorm hcdf hEscape hRange hε hεsmall
+      hDOA hcenter hinverse hsmallTop hsmallNorm hcdf hEscape hRange hH hε hεsmall
     have hwidth (n : ℕ) : small n * (1 + 4 * ε) = scale n := div_mul_cancel₀ _ hb.ne'
     simp only [hwidth] at hbound
     have hr : Tendsto (fun n => κ (scale n) / κ (small n)) atTop (nhds (b ^ α)) := by
@@ -256,7 +259,7 @@ theorem corridor_logRate_of_stable_attraction
         b * small n = small n * b := mul_comm _ _
         _ = scale n := hwidth n
     refine ⟨fun n => κ (scale n) / κ (small n) * L n, ?_, ?_⟩
-    · simpa only [b, mul_comm] using hr.mul hL
+    · simpa only [b, mul_comm, mul_left_comm, mul_assoc] using hr.mul hL
     · filter_upwards [hbound, (hκtop.comp hsmallTop).eventually_gt_atTop 0,
         (hκtop.comp hscale).eventually_gt_atTop 0] with n hn hks hkx
       change 0 < κ (small n) at hks
@@ -269,19 +272,19 @@ theorem corridor_logRate_of_stable_attraction
   obtain ⟨L, _, hpositive⟩ := hlower (1 / 8) (by norm_num) (by norm_num)
   have hpos : ∀ᶠ n : ℕ in atTop, 0 < probability n := hpositive.mono fun _ hn => hn.1
   obtain ⟨_, U, _, hU, hbound⟩ := h.exists_inverseTime_horizon_log_bounds ν μ hν hY
-    hDOA hcenter hinverse hscale hsmall hcdf hEscape hRange
+    hDOA hcenter hinverse hscale hsmall hcdf hEscape hRange hH
       (ε := 1 / 8) (by norm_num) (by norm_num)
   refine ⟨C, hC, hRange, hpos, tendsto_order.2 ⟨?_, ?_⟩⟩
   · intro x hx
-    have ht : Tendsto (fun ε : ℝ => C * (1 + 4 * ε) ^ α) (nhds 0) (nhds C) := by
+    have ht : Tendsto (fun ε : ℝ => (ell * C) * (1 + 4 * ε) ^ α) (nhds 0) (nhds (ell * C)) := by
       have hbase : ContinuousAt (fun ε : ℝ => 1 + 4 * ε) 0 := by fun_prop
-      have hh : ContinuousAt (fun ε : ℝ => C * (1 + 4 * ε) ^ α) 0 :=
+      have hh : ContinuousAt (fun ε : ℝ => (ell * C) * (1 + 4 * ε) ^ α) 0 :=
         continuousAt_const.mul
           ((Real.continuousAt_rpow_const _ α (Or.inl (by norm_num))).comp hbase)
       simpa using hh.tendsto
     have hpositiveEps : ∀ᶠ ε : ℝ in 𝓝[>] (0 : ℝ), 0 < ε := self_mem_nhdsWithin
     have he : ∀ᶠ ε : ℝ in 𝓝[>] (0 : ℝ),
-        0 < ε ∧ ε < 1 / 4 ∧ x < C * (1 + 4 * ε) ^ α :=
+        0 < ε ∧ ε < 1 / 4 ∧ x < (ell * C) * (1 + 4 * ε) ^ α :=
       hpositiveEps.and
         (((eventually_lt_nhds (by norm_num : (0 : ℝ) < 1 / 4)).filter_mono nhdsWithin_le_nhds).and
           ((ht.eventually (Ioi_mem_nhds hx)).filter_mono nhdsWithin_le_nhds))

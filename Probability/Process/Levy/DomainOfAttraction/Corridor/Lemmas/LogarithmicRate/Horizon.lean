@@ -20,13 +20,14 @@ import Analysis.Asymptotics.Sequence.LogSum
 
 - `ProbabilityTheory.IsLevyProcess.exists_inverseTime_horizon_log_bounds`:
   the jointly selected range/window rates give convergent lower and upper
-  bounding sequences with limit `C`. The lower probability is for the corridor
-  enlarged by `1+4ε`; the upper bound is for the original corridor and is used
+  bounding sequences with limit `ℓ*C` at real horizons `Tₙ/n→ℓ`. The lower
+  probability is for the corridor enlarged by `1+4ε`; the upper bound is for the original corridor and is used
   after its positivity has been established.
 
 Mogul'skii (1974), “Small deviations in the sample function space”, Theorem 4,
 §5, immediately after (44), invoking Lemma 3 (31)--(34), pp. 761--763,
-DOI:10.1137/1119081. The covering block count includes the last partial block.
+DOI:10.1137/1119081. The real quotient floor counts complete blocks, and the
+lower cover includes the last partial block.
 The seven-window minimum is controlled by finite intersection and an attained
 minimum, before logarithmic multiplication. No boundary-nullity premise.
 -/
@@ -62,17 +63,19 @@ lemma exists_inverseTime_horizon_log_bounds
 
     (hRange : HasStableProcessEscapeRate α (μ : Measure ℝ)
       (hY.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ)) C)
+    {horizon : ℕ → ℝ≥0} {ell : ℝ}
+    (hH : Tendsto (fun n => (horizon n : ℝ) / (n : ℝ)) atTop (nhds ell))
     {ε : ℝ} (hε : 0 < ε) (hεsmall : ε < 1 / 4) :
-    ∃ lower upper : ℕ → ℝ, Tendsto lower atTop (nhds C) ∧ Tendsto upper atTop (nhds C) ∧
+    ∃ lower upper : ℕ → ℝ, Tendsto lower atTop (nhds (ell * C)) ∧ Tendsto upper atTop (nhds (ell * C)) ∧
       ∀ᶠ n : ℕ in atTop,
-        0 < P (fullSegmentCorridorEvent X 0 (n : ℝ≥0)
+        0 < P (fullSegmentCorridorEvent X 0 (horizon n)
           (-(scale n * (1 + 4 * ε))) (scale n * (1 + 4 * ε))) ∧
         lower n ≤ stableScaleTime α (ν : Measure ℝ) (scale n) / (n : ℝ) *
-          Real.log (P (fullSegmentCorridorEvent X 0 (n : ℝ≥0)
+          Real.log (P (fullSegmentCorridorEvent X 0 (horizon n)
             (-(scale n * (1 + 4 * ε))) (scale n * (1 + 4 * ε)))).toReal ∧
-        (0 < P (fullSegmentCorridorEvent X 0 (n : ℝ≥0) (-scale n) (scale n)) →
+        (0 < P (fullSegmentCorridorEvent X 0 (horizon n) (-scale n) (scale n)) →
           stableScaleTime α (ν : Measure ℝ) (scale n) / (n : ℝ) *
-            Real.log (P (fullSegmentCorridorEvent X 0 (n : ℝ≥0)
+            Real.log (P (fullSegmentCorridorEvent X 0 (horizon n)
               (-scale n) (scale n))).toReal ≤ upper n) := by
   have hwindowBounds (i : Fin 7) :
       -1 < (Corridor.EndpointBlocks.shift i - 1) * ε ∧
@@ -101,28 +104,30 @@ lemma exists_inverseTime_horizon_log_bounds
       ((Corridor.EndpointBlocks.shift i + 1) * ε * scale n))
   let q (n : ℕ) := ⨅ i : Fin 7, p i n
   let R (n : ℕ) := P (rationalHorizonTubeEvent X (time n : ℝ≥0) (2 * scale n))
+  let count (n : ℕ) := ⌊(horizon n : ℝ) / (time n : ℝ)⌋₊
   let lower (n : ℕ) :=
-    ((time n : ℝ) / (n : ℝ) * ((n / time n + 1 : ℕ) : ℝ)) *
+    ((time n : ℝ) / (n : ℝ) * ((count n + 1 : ℕ) : ℝ)) *
       (κ (scale n) / (time n : ℝ) * Real.log (q n).toReal)
   let upper (n : ℕ) :=
-    ((time n : ℝ) / (n : ℝ) * ((n / time n : ℕ) : ℝ)) *
+    ((time n : ℝ) / (n : ℝ) * ((count n : ℕ) : ℝ)) *
       (κ (scale n) / (time n : ℝ) * Real.log (R n).toReal)
-  have hcount := Asymptotics.tendsto_blockCount_mul_blockLength_div_nat htimePos htimeSmall
-  have hcount' : Tendsto (fun n => (time n : ℝ) / (n : ℝ) * ((n / time n : ℕ) : ℝ))
-      atTop (nhds 1) := by
-    change Tendsto (fun n => (((n / time n) * time n : ℕ) : ℝ) / (n : ℝ))
-      atTop (nhds 1) at hcount
+  have hcount := Asymptotics.tendsto_floorBlockCount_mul_length_div_nat
+    (horizon := horizon) (length := fun n => (time n : ℝ≥0)) hH htimeSmall
+    (htimePos.mono fun _ hn => by exact_mod_cast hn)
+  have hcount' : Tendsto (fun n => (time n : ℝ) / (n : ℝ) * (count n : ℝ))
+      atTop (nhds ell) := by
     convert hcount using 1
     funext n
-    simp only [Nat.cast_mul]
+    dsimp only [count]
+    simp only [NNReal.coe_natCast]
     ring
-  have hcover : Tendsto (fun n => (time n : ℝ) / (n : ℝ) * ((n / time n + 1 : ℕ) : ℝ))
-      atTop (nhds 1) := by
+  have hcover : Tendsto (fun n => (time n : ℝ) / (n : ℝ) * ((count n + 1 : ℕ) : ℝ))
+      atTop (nhds ell) := by
     simpa only [Nat.cast_add, Nat.cast_one, mul_add, mul_one, add_zero] using hcount'.add htimeSmall
   have hminimum := Asymptotics.tendsto_mul_log_iInf hendRate
   refine ⟨lower, upper, ?_, ?_, ?_⟩
-  · simpa only [one_mul] using hcover.mul hminimum
-  · simpa only [one_mul] using hcount'.mul hrangeRate
+  · exact hcover.mul hminimum
+  · exact hcount'.mul hrangeRate
   have hslow := hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable hY.increments.strictlyStable
   have hκtop := (stableScaleTime_tendsto_atTop_of_stableSlowVariation
     hY.increments.strictlyStable.isAlphaStable.alpha_pos
@@ -137,21 +142,26 @@ lemma exists_inverseTime_horizon_log_bounds
   have hqeq : q n = p i n := le_antisymm (iInf_le _ i) (le_iInf hi)
   have hq : 0 < q n := by rw [hqeq]; exact he i
   have hqTop : q n ≠ ⊤ := by rw [hqeq]; exact measure_ne_top _ _
-  have hpow : (q n) ^ (n / time n + 1) ≤
-      P (fullSegmentCorridorEvent X 0 (n : ℝ≥0)
+  have hpow : (q n) ^ (count n + 1) ≤
+      P (fullSegmentCorridorEvent X 0 (horizon n)
         (-(scale n * (1 + 4 * ε))) (scale n * (1 + 4 * ε))) := by
-    have hc : (n : ℝ≥0) ≤ ((n / time n + 1 : ℕ) : ℝ≥0) * (time n : ℝ≥0) := by
-      exact_mod_cast (Asymptotics.blockCount_mul_blockLength_le_lt_succ time n hm).2.le
+    have hc : (horizon n) ≤ ((count n + 1 : ℕ) : ℝ≥0) * (time n : ℝ≥0) := by
+      apply NNReal.coe_le_coe.mp
+      have hmR : 0 < (time n : ℝ) := by exact_mod_cast hm
+      have hf := (div_lt_iff₀ hmR).1
+        (Nat.lt_floor_add_one ((horizon n : ℝ) / (time n : ℝ)))
+      simpa only [count, NNReal.coe_mul, NNReal.coe_add, NNReal.coe_one, NNReal.coe_natCast, Nat.cast_add,
+        Nat.cast_one] using hf.le
     have hb := h.indepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_cover
       h.stationaryIncrements (fun t => h.aemeasurable_eval t) h.ae_cadlag
-      (n : ℝ≥0) (time n : ℝ≥0) (n / time n + 1) (Nat.succ_pos _) hc (scale n) ε hx hε
+      (horizon n) (time n : ℝ≥0) (count n + 1) (Nat.succ_pos _) hc (scale n) ε hx hε
     apply le_trans (pow_le_pow_left₀ (by positivity : (0 : ℝ≥0∞) ≤ q n) ?_ _) hb
     apply iInf_mono
     intro j
     apply measure_mono
     intro ω hω
     exact ⟨hω.1, hω.2.1, hω.2.2.le⟩
-  have hwide : 0 < P (fullSegmentCorridorEvent X 0 (n : ℝ≥0)
+  have hwide : 0 < P (fullSegmentCorridorEvent X 0 (horizon n)
       (-(scale n * (1 + 4 * ε))) (scale n * (1 + 4 * ε))) :=
     (ENNReal.pow_pos hq _).trans_le hpow
   refine ⟨hwide, ?_, ?_⟩
@@ -164,10 +174,12 @@ lemma exists_inverseTime_horizon_log_bounds
     dsimp only [lower, Function.comp_def]
     field_simp [hm', hn']
   · intro hp
-    have hfits : ((n / time n : ℕ) : ℝ≥0) * (time n : ℝ≥0) ≤ (n : ℝ≥0) := by
-      exact_mod_cast Nat.div_mul_le_self n (time n)
+    have hfits : ((count n : ℕ) : ℝ≥0) * (time n : ℝ≥0) ≤ (horizon n) := by
+      apply NNReal.coe_le_coe.mp
+      have hmR : 0 < (time n : ℝ) := by exact_mod_cast hm
+      exact (le_div_iff₀ hmR).1 (Nat.floor_le (div_nonneg (horizon n).property hmR.le))
     have hb := h.indepIncrements.measure_fullCorridor_le_pow_rangeBlocks h.stationaryIncrements
-      (n : ℝ≥0) (time n : ℝ≥0) (n / time n) hfits (-scale n) (scale n)
+      (horizon n) (time n : ℝ≥0) (count n) hfits (-scale n) (scale n)
     simp only [sub_neg_eq_add, ← two_mul] at hb
     have hlog := Real.log_le_log (ENNReal.toReal_pos hp.ne' (measure_ne_top _ _))
       (ENNReal.toReal_mono (ENNReal.pow_ne_top (measure_ne_top _ _)) hb)

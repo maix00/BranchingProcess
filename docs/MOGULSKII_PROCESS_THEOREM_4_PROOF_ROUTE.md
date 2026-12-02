@@ -2210,3 +2210,65 @@ Compiler diagnostics and reports, including intermediate implementation checks,
 remain ignored under `.lake/`. These checks do not certify the still-open
 prescribed-horizon or finite-partition source rates. Thesis sources and PDFs,
 `main`, dependency pins and external library sources are untouched.
+
+
+## Real physical horizons and bounded terminal increments (2026-12-03)
+
+### Completed mathematics
+
+The previous fixed-multiplier bridge is now proved. The existing endpoint
+liminf and range limsup entries accept arbitrary nonnegative real times
+`tₙ/κ(xₙ)→a^α`. Time divergence is derived, not assumed. For the lower bound,
+round up, shrink the open endpoint interval by η, and intersect with the event
+that the increment between the target and ceiling time has norm less than ηxₙ.
+The existing stationary bounded-duration convergence in measure makes its
+complement vanish. This is an absolute probability comparison at fixed a;
+only afterwards is the slow selector applied. Exhausting the open interval
+removes η without atom-nullity. For the range upper bound, restrict the longer
+full-path event to the floor horizon. Rational observations at different
+horizons need not nest; right continuity extends their bound to all times.
+
+The original full-horizon centered-corridor proof, rather than a second rate
+implementation, now proves eventual positivity and
+`κ(xₙ)/n * log P(corridor to Tₙ, ±xₙ)→ℓ*C` for every nonnegative real horizon
+sequence `Tₙ/n→ℓ`. The same slow blocks and seven windows are used. Complete
+blocks have count `⌊Tₙ/mₙ⌋`; the lower cover retains one extra block. Both
+covered durations divided by n tend to ℓ, and the existing spatial squeeze
+removes the enlarged lower corridor. No positive ℓ, source moment, additional
+scale, boundary-nullity or target-tightness premise is added. Real block-count
+limits are the primary reusable theorem; their Nat cases derive from it.
+
+Regressions check a fixed-multiplier time `mₙ+1/2`, a full source horizon
+`n/2+1/3` with rate `C/2`, arbitrary source prefix-law transfer, and a deterministic
+counterexample to preserving a terminal window under bare prefix restriction.
+The dense-observation tool is generalized to pseudometric states and right
+continuity in its topology owner, removing its former càdlàg-real proof.
+
+### Remaining mathematical obligations
+
+The centered real-horizon rate is not yet the uniform-start endpoint-window
+logarithmic rate at prescribed cell horizons. Restriction preserves a corridor
+but can lose its terminal window. Finite-partition energy rates and the general
+M-class approximation therefore remain open. Complete Theorem 4 is not claimed.
+
+The shortest next route appears to reuse the existing stable endpoint-bin proof
+(`Stable/SmallDeviation/EndpointComparison`) with source slow steering blocks:
+entrance and exit costs have normalized logs tending to zero because their
+durations are o(n); the middle residual real horizon has the centered rate just
+proved. A finite endpoint-bin cover and the existing fixed-cut return product
+inequality suffice; disjoint bins, a new Markov framework and source exact stable
+scaling are unnecessary. Uniform starting cores require an explicit entrance
+step and interior margin hierarchy. This is a proof plan, not a proved interface.
+
+### Verification of the real-horizon interfaces
+
+Toolchain `leanprover/lean4:v4.36.0-rc2`, Mathlib
+`26573066084e6e2aa8526ea358bc43b66d96f970`; no dependency or vendor changes.
+
+- Full public-API check (`.lake/mogulskii-real-required`): actual process exit 0; all six steps exit 0. Production build: 12,309 tasks. All 183 required Lean entries and their reviewed axiom inventories pass, as do 67 tooling tests, import boundaries and style for 1,958 production modules. Total wall 518.358s; aggregate child CPU 1050.048s.
+- Independent literature check (`.lake/mogulskii-real-literature`): actual process exit 0 and all 17 advisory entries pass. Total wall 87.939s; aggregate child CPU 103.375s.
+
+The three focused source regressions (`BlockEvents`, `LogarithmicRate`,
+`PathPrefixes`) also exit 0. Logs and reports remain ignored under `.lake/`.
+These checks certify the statements above, not the still-open prescribed-window
+or finite-partition rates. Thesis sources/PDFs and `main` remain untouched.

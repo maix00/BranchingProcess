@@ -80,9 +80,52 @@ example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   obtain ⟨v, hv, hμ⟩ := hY.increments.strictlyStable.exists_gaussianReal_zero
   have hcdf : 0 < cdf (μ : Measure ℝ) 0 ∧ cdf (μ : Measure ℝ) 0 < 1 := by
     simpa only [hμ] using cdf_gaussianReal_zero_lt_one hv
+  have hH : Tendsto (fun n : ℕ => ((n : ℝ≥0) : ℝ) / (n : ℝ)) atTop (nhds 1) := by
+    apply tendsto_const_nhds.congr'
+    filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
+    simp only [NNReal.coe_natCast, div_self (by exact_mod_cast hn.ne' : (n : ℝ) ≠ 0)]
   obtain ⟨C, hC, _, hp, hr⟩ := h.corridor_logRate_of_stable_attraction hs h0 hr ν μ hν hY hDOA
-    (by intro hh; norm_num at hh) hinverse hscale hsmall hcdf
-  exact ⟨C, hC, hp, hr⟩
+    (by intro hh; norm_num at hh) hinverse hscale hsmall hH hcdf
+  exact ⟨C, hC, hp, by simpa only [one_mul] using hr⟩
+
+/- The source horizon is n/2+1/3, so no integer-time replacement is available. -/
+example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
+    {P : Measure Ω} [IsProbabilityMeasure P] {P' : Measure Ω'} [IsProbabilityMeasure P']
+    {X : ℝ≥0 → Ω → ℝ} (h : HasIndepIncrements X P)
+    (hs : HasStationaryIncrements X P) (h0 : ∀ᵐ ω ∂P, X 0 ω = 0)
+    (hr : ∀ᵐ ω ∂P, IsRightContinuous (fun t => X t ω))
+    (ν μ : ProbabilityMeasure ℝ) (hν : (ν : Measure ℝ) = P.map (fun ω => X 1 ω))
+    {Y : ℝ≥0 → Ω' → ℝ} (hY : IsStableLevyProcess 2 (μ : Measure ℝ) Y P')
+    {B scale : ℕ → ℝ}
+    (hDOA : IsInDomainOfAttractionAlong (ν : Measure ℝ) (μ : Measure ℝ) B (fun _ => 0))
+    (hinverse : Tendsto (fun n => stableScaleTime 2 (ν : Measure ℝ) (B n) / (n : ℝ))
+      atTop (nhds 1)) (hscale : Tendsto scale atTop atTop)
+    (hsmall : Tendsto (fun n => scale n / B n) atTop (nhds 0)) :
+    ∃ C : ℝ, C < 0 ∧
+      (∀ᶠ n : ℕ in atTop,
+        0 < P (fullSegmentCorridorEvent X 0 ((n : ℝ≥0) / 2 + 1 / 3) (-scale n) (scale n))) ∧
+      Tendsto (fun n => stableScaleTime 2 (ν : Measure ℝ) (scale n) / (n : ℝ) *
+        Real.log (P (fullSegmentCorridorEvent X 0 ((n : ℝ≥0) / 2 + 1 / 3) (-scale n) (scale n))).toReal)
+        atTop (nhds (C / 2)) := by
+  obtain ⟨v, hv, hμ⟩ := hY.increments.strictlyStable.exists_gaussianReal_zero
+  have hcdf : 0 < cdf (μ : Measure ℝ) 0 ∧ cdf (μ : Measure ℝ) 0 < 1 := by
+    simpa only [hμ] using cdf_gaussianReal_zero_lt_one hv
+  have hsmallTime : Tendsto (fun n : ℕ => (1 / 3 : ℝ) / (n : ℝ)) atTop (nhds 0) := by
+    simpa only [div_eq_mul_inv, mul_zero, Function.comp_def] using
+      (tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop).const_mul (1 / 3 : ℝ)
+  have hH : Tendsto (fun n : ℕ => (((n : ℝ≥0) / 2 + 1 / 3 : ℝ≥0) : ℝ) / (n : ℝ))
+      atTop (nhds (1 / 2 : ℝ)) := by
+    have hsum := (tendsto_const_nhds (x := (1 / 2 : ℝ))).add hsmallTime
+    simp only [add_zero] at hsum
+    apply hsum.congr'
+    filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
+    change 1 / 2 + (1 / 3 : ℝ) / (n : ℝ) = ((n : ℝ) / 2 + 1 / 3) / (n : ℝ)
+    have hnR : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
+    field_simp [hnR]
+    <;> ring
+  obtain ⟨C, hC, _, hp, hr⟩ := h.corridor_logRate_of_stable_attraction hs h0 hr ν μ hν hY hDOA
+    (by intro hh; norm_num at hh) hinverse hscale hsmall hH hcdf
+  exact ⟨C, hC, hp, by simpa only [div_eq_mul_inv, mul_comm, one_mul] using hr⟩
 
 #print axioms ProbabilityTheory.eventually_log_bounds_of_liminf_limsup
 #print axioms ProbabilityTheory.HasPowerLawSmallDeviationRate.tendsto_mul_log_of_radius_ratio
@@ -91,3 +134,5 @@ example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
 #print axioms ProbabilityTheory.IsLevyProcess.exists_slow_inverseTime_corridor_logRate
 
 #print axioms ProbabilityTheory.HasIndepIncrements.corridor_logRate_of_stable_attraction
+
+#print axioms Asymptotics.tendsto_floorBlockCount_mul_length_div_nat

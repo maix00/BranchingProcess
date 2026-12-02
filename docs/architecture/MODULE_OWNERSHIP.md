@@ -1760,3 +1760,25 @@ once by `IsStableLevyProcess.exists_jointCorridorEscapeRate` under the existing
 stable path-law owner; source rate proofs reuse it. None of these moves puts
 complete reusable mathematics inside `Lemmas/`, introduces a new law, or leaves
 a compatibility alias.
+
+
+### Real-horizon stable-attraction rates (2026-12-03)
+
+The existing `Levy/DomainOfAttraction/Corridor/BlockEvents` public comparisons
+accept real nonnegative horizons. Their integer path-law core is private;
+there are no old-path aliases or parallel real-time implementations. The lower
+comparison uses an inner terminal window at the ceiling time and the existing
+stationary bounded-duration increment limit. The upper comparison restricts the
+full range event to the floor time. Time divergence follows from the positive
+inverse-time ratio and is not an additional input.
+
+The original `Corridor/LogarithmicRate` entry and its single `Lemmas/` chain now
+handle `Tₙ/n→ℓ`, with rate `ℓ*C`, including noninteger remainders and `ℓ=0`.
+The reusable real block-count limit belongs to `Analysis/Asymptotics/Scale/Block/Count`;
+its natural-number cases derive from it. The deterministic return-window
+inclusion belongs to `Process/Corridor/Segment`. Dense pairwise distance bounds
+need only right continuity and a pseudometric state space: their owner is
+`Topology/Order/RightContinuous`, replacing the stronger Skorokhod-specific
+proof without a compatibility alias. The rational-horizon event inclusion uses
+that result. Prescribed-horizon endpoint log rates and finite-partition energy
+assembly remain open; they are not consequences of prefix restriction alone.

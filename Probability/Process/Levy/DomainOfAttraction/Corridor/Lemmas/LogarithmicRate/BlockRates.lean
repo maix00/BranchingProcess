@@ -114,13 +114,11 @@ lemma exists_slow_inverseTime_block_rates
   have hfixed (j : ℕ) : ∀ᶠ n : ℕ in atTop, extra j n := by
     by_cases hj : 1 < j
     · have hja : 1 < A j := Real.one_lt_rpow (by exact_mod_cast hj) (one_div_pos.2 hα)
-      have ht : Tendsto (fun n => j * base n) atTop atTop :=
-        tendsto_atTop_mono (fun n => Nat.le_mul_of_pos_left _ (by omega)) hbaseTop
       have htr : Tendsto (fun n => ((j * base n : ℕ) : ℝ) / κ (scale n))
           atTop (nhds (A j ^ α)) := by
         simpa only [Nat.cast_mul, mul_div_assoc, mul_one, hA] using hbaseRatio.const_mul (j : ℝ)
       have he := h.eventually_inverseTime_block_comparisons ν μ hν hY hDOA hcenter
-        hinverse hscale hja ht htr (fun i => d i - 1) (fun i => d i + 1) l u
+        hinverse hscale hja (time := fun n => ((j * base n : ℕ) : ℝ≥0)) htr (fun i => d i - 1) (fun i => d i + 1) l u
       exact he.mono fun _ hn _ => hn
     · exact Eventually.of_forall fun _ hh => False.elim (hj hh)
   obtain ⟨k, hkpos, hkmono, hktop, _, hatop, _, _, htimeSmall, _, hcenterPos,

@@ -2325,7 +2325,8 @@
         "ProbabilityTheory.HasPowerLawSmallDeviationRate.spatialScale",
         "ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_timeRatio",
         "ProbabilityTheory.IsLevyProcess.exists_slow_inverseTime_corridor_logRate",
-        "ProbabilityTheory.HasIndepIncrements.corridor_logRate_of_stable_attraction"
+        "ProbabilityTheory.HasIndepIncrements.corridor_logRate_of_stable_attraction",
+        "Asymptotics.tendsto_floorBlockCount_mul_length_div_nat"
       ]
     },
     "BranchingProcessTest/Probability/Process/IndepIncrements/Corridor.lean": {
@@ -2370,7 +2371,10 @@
         "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_scaled_rangeInOpenIntervalEndsIn",
         "ProbabilityTheory.IsLevyProcess.endpoint_probability_liminf_of_timeRatio",
         "ProbabilityTheory.IsLevyProcess.range_probability_limsup_of_timeRatio",
-        "ProbabilityTheory.IsStableClockProcessLaw.tendsto_inv_rpow_mul_log_openEndpoint"
+        "ProbabilityTheory.IsStableClockProcessLaw.tendsto_inv_rpow_mul_log_openEndpoint",
+        "ProbabilityTheory.fullReturn_inter_small_terminalIncrement_subset_prefixReturn",
+        "ProbabilityTheory.mem_rationalHorizonTubeEvent_mono_horizon",
+        "IsRightContinuous.dist_le_of_dense"
       ]
     },
     "BranchingProcessTest/Probability/Process/Levy/Regularity.lean": {
