@@ -2272,3 +2272,64 @@ The three focused source regressions (`BlockEvents`, `LogarithmicRate`,
 `PathPrefixes`) also exit 0. Logs and reports remain ignored under `.lake/`.
 These checks certify the statements above, not the still-open prescribed-window
 or finite-partition rates. Thesis sources/PDFs and `main` remain untouched.
+
+
+## Finite endpoint cover and source terminal steering (2026-12-03)
+
+The proof follows the existing finite endpoint-bin argument in
+`Stable/SmallDeviation/EndpointComparison`, substituting already-proved source
+slow steering for stable exact scaling. Its reusable deterministic-cut core is
+now in `IndepIncrements/Corridor/Concatenation`:
+
+- A finite open-window cover of all prefix endpoints and a common continuation
+  lower bound q give `q P(prefix corridor) ≤ #F P(full return)`. The prefix
+  corridor may be narrower than the target corridor. Overlap is allowed: the
+  union bound is enough. Each term uses the existing `measure_fullReturn_ge_return_mul_return`.
+- Covering normalized endpoints in `[-r,r]` by radius ε gives one positive
+  finite cardinality valid for every spatial scale and deterministic cut.
+  The target corridor is widened from half-width 1 to `1+ε`, and its terminal
+  interval from `(l,u)` to `(l−ε,u+ε)`. These geometric costs are explicit;
+  they have not been silently removed.
+
+The original `exists_slow_uniformReturn_log_lower` construction now proves
+`κ(xₙ)/n log pₙ→0` as well as its local rate: multiply the local normalized
+log by `mₙ/n→0`, using eventual positivity of mₙ for cancellation. No new
+moment, finite-prefix positivity or probability-relative error assumption is
+introduced. `Corridor/EndpointComparison.exists_slow_endpoint_comparison`
+instantiates the finite cover with this actual source process. For the same
+mₙ=o(n), positive pₙ and fixed finite N, eventually every real `T>mₙ` obeys
+
+`pₙ P(corridor to T−mₙ, ±r xₙ) ≤ N P(return to T, ±(1+ε)xₙ,
+ ((l−ε)xₙ,(u+ε)xₙ))`.
+
+The terminal source law is transferred by the existing stationary-segment
+identity, with independence used at the deterministic cut T−mₙ only. The
+statement therefore applies directly to noninteger requested horizons; it
+neither assumes a strong Markov property nor postulates a transition kernel.
+The source regression checks common cardinality, arbitrary real total horizons,
+a positive slow block, and zero full-horizon log cost, for explicit interior
+and enlarged terminal windows. Existing core and boundary-reaching-window
+regressions still use the sole original construction.
+
+Still open: combine this endpoint comparison with the centered rate at the
+residual real horizon, control the finite cardinality after logarithmic
+normalization, prepend uniform-start entrance steering, and remove spatial
+margins. The prescribed-horizon uniform endpoint log rate, finite-partition
+energy bounds and general M-class assembly are not yet claimed. This round
+closes the deterministic-cut cover and actual-source terminal comparison,
+not that full assembly. Native Mathlib finite-cover, finite-union measure and
+ENNReal sum/multiplication APIs are reused. The stable bin-dependent-time proof
+is not forced through a common-time interface by adding hypotheses.
+
+### Verification of endpoint-cover and steering-cost changes
+
+Toolchain `leanprover/lean4:v4.36.0-rc2`; pinned Mathlib
+`26573066084e6e2aa8526ea358bc43b66d96f970`, with no dependency changes.
+
+- Public-API full check (`.lake/mogulskii-steering-required`): actual process exit 0; all six steps exit 0. Build succeeds with 12,311 tasks, all 183 required Lean entries and reviewed axiom inventories pass, and all 67 tooling tests, import boundaries and style for 1,959 modules pass. Total wall 323.815s; aggregate child CPU 626.211s.
+- Independent literature check (`.lake/mogulskii-steering-literature`): actual process exit 0; all 17 advisory entries pass. Total wall 70.918s; aggregate child CPU 87.883s.
+
+The focused independent-increment corridor and source uniform-return regressions
+also exit 0. Reports and compiler diagnostics stay ignored under `.lake/`.
+This verifies the comparison and cost statements, not the remaining endpoint
+rate assembly. Thesis sources/PDFs, `main`, vendor sources and pins are untouched.

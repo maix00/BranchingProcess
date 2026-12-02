@@ -23,7 +23,8 @@ import Mathlib.Topology.MetricSpace.Pseudo.Basic
   with an interior subwindow, there are slow block times `mₙ=o(n)`,
   positive common lower probabilities `pₙ`, and the stable range constant
   `C<0`, such that every start `z xₙ`, `-w<z<w`, has corridor/return probability
-  at least `pₙ`, and `κ(xₙ)/mₙ log pₙ→C/w^α`.
+  at least `pₙ`, `κ(xₙ)/mₙ log pₙ→C/w^α`, and the full-horizon
+  steering cost `κ(xₙ)/n log pₙ→0`.
 
 This is the finite-start-cover and window-shrinking step of A. A. Mogul'skii,
 “Small deviations in the sample function space”, Theorem 4, §5, using
@@ -83,6 +84,8 @@ theorem exists_slow_uniformReturn_log_lower
         ∃ p : ℕ → ℝ≥0∞, (∀ᶠ n : ℕ in atTop, 0 < p n) ∧
           Tendsto (fun n => stableScaleTime α (ν : Measure ℝ) (scale n) / (time n : ℝ) *
             Real.log (p n).toReal) atTop (nhds (C / w ^ α)) ∧
+          Tendsto (fun n => stableScaleTime α (ν : Measure ℝ) (scale n) / (n : ℝ) *
+            Real.log (p n).toReal) atTop (nhds 0) ∧
           ∀ᶠ n : ℕ in atTop, ∀ z ∈ Ioo (-w) w,
             p n ≤ P (fullSegmentCorridorReturnEvent X 0 (time n : ℝ≥0)
               ((-1 - z) * scale n) ((1 - z) * scale n)
@@ -161,16 +164,26 @@ theorem exists_slow_uniformReturn_log_lower
     field_simp [hb', hk', hn.ne']
     change κ (scale n) = κ (scale n) * (base n : ℝ) / (base n : ℝ)
     rw [mul_div_cancel_right₀ _ hb']
-  refine ⟨C, hC, hRange, time, htimeTop, htimeSmall, htimeRatio, htimePos, p, hpos, ?_, ?_⟩
-  · have ht := hratio.mul hpRate
+  have hlocal : Tendsto (fun n => κ (scale n) / (time n : ℝ) *
+      Real.log (p n).toReal) atTop (nhds (C / w ^ α)) := by
+    have ht := hratio.mul hpRate
     apply (show Tendsto (fun n => κ (scale n) / κ (small n) *
       (κ (small n) / (time n : ℝ) * Real.log (p n).toReal)) atTop
       (nhds (C / w ^ α)) by simpa only [div_eq_mul_inv, mul_comm C] using ht).congr'
     filter_upwards [(hκtop.comp hsmallTop).eventually_gt_atTop 0] with n hn
     change 0 < κ (small n) at hn
     field_simp [hn.ne']
-    change κ (scale n) * _ / _ = _ * κ (scale n) / _
-    ring
+  refine ⟨C, hC, hRange, time, htimeTop, htimeSmall, htimeRatio, htimePos,
+    p, hpos, hlocal, ?_, ?_⟩
+  · have hz := htimeSmall.mul hlocal
+    simp only [zero_mul] at hz
+    apply hz.congr'
+    filter_upwards [htimePos] with n hn
+    have ht : (time n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
+    change (time n : ℝ) / (n : ℝ) *
+      (κ (scale n) / (time n : ℝ) * Real.log (p n).toReal) =
+      κ (scale n) / (n : ℝ) * Real.log (p n).toReal
+    field_simp [ht]
   · filter_upwards [hscale.eventually_gt_atTop 0] with n hx z hz
     obtain ⟨zi, hzi, hzbin⟩ := mem_iUnion₂.1 (hF hz)
     let i : I := ⟨zi, hzi⟩

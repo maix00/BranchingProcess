@@ -1,6 +1,6 @@
 module
 
-import Probability.Process.Levy.DomainOfAttraction.Corridor.UniformReturn
+import Probability.Process.Levy.DomainOfAttraction.Corridor.EndpointComparison
 import MeasureTheory.Measure.InnerMeasure
 
 open Filter MeasureTheory ProbabilityTheory Set Skorokhod
@@ -40,7 +40,7 @@ example
   have hcore : Icc (-1 / 2 : ℝ) (1 / 2) ⊆ Ioo (- (3 / 4 : ℝ)) (3 / 4) := by
     intro z hz
     constructor <;> linarith [hz.1, hz.2]
-  obtain ⟨C, hC, _, time, htime, hsmallTime, _, _, p, hp, hrate, hbound⟩ :=
+  obtain ⟨C, hC, _, time, htime, hsmallTime, _, _, p, hp, hrate, _, hbound⟩ :=
     h.exists_slow_uniformReturn_log_lower ν μ hν hY hDOA hcenter hinverse
       hscale hsmall hcdf
       (w := 3 / 4) (δ := 1 / 8) (l := -1 / 4) (u := 1 / 4)
@@ -82,7 +82,7 @@ example
   have hcore : Icc (-1 / 2 : ℝ) (1 / 2) ⊆ Ioo (- (3 / 4 : ℝ)) (3 / 4) := by
     intro z hz
     constructor <;> linarith [hz.1, hz.2]
-  obtain ⟨C, hC, _, time, htime, hsmallTime, _, _, p, hp, hrate, hbound⟩ :=
+  obtain ⟨C, hC, _, time, htime, hsmallTime, _, _, p, hp, hrate, _, hbound⟩ :=
     h.exists_slow_uniformReturn_log_lower ν μ hν hY hDOA hcenter hinverse
       hscale hsmall hcdf
       (w := 3 / 4) (δ := 1 / 8) (l := -1) (u := 1)
@@ -113,3 +113,46 @@ example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure
 #print axioms Asymptotics.tendsto_mul_log_iInf
 #print axioms ProbabilityTheory.IsStableLevyProcess.exists_jointCorridorEscapeRate
 #print axioms ProbabilityTheory.IsLevyProcess.exists_slow_uniformReturn_log_lower
+
+/- The same comparison controls all real horizons exceeding the steering time, with one cardinality
+constant and a steering cost tending to zero at the full-horizon log scale. -/
+example
+    {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
+    {P : Measure Ω} [IsProbabilityMeasure P]
+    {P' : Measure Ω'} [IsProbabilityMeasure P']
+    {X : ℝ≥0 → Ω → ℝ} (h : IsLevyProcess X P)
+    (ν μ : ProbabilityMeasure ℝ)
+    (hν : (ν : Measure ℝ) = P.map (fun ω => X 1 ω))
+    {α : ℝ} {Y : ℝ≥0 → Ω' → ℝ}
+    (hY : IsStableLevyProcess α (μ : Measure ℝ) Y P')
+    {normalization : ℕ → ℝ}
+    (hDOA : IsInDomainOfAttractionAlong (ν : Measure ℝ) (μ : Measure ℝ)
+      normalization (fun _ => 0))
+    (hcenter : α = 1 → RandomWalk.FunctionalLimit.Stable.IsMogulskiiIndexOneCentered
+      (ν : Measure ℝ) normalization)
+    (hinverse : Tendsto (fun n => stableScaleTime α (ν : Measure ℝ) (normalization n) /
+      (n : ℝ)) atTop (nhds 1))
+    {scale : ℕ → ℝ} (hscale : Tendsto scale atTop atTop)
+    (hsmall : Tendsto (fun n => scale n / normalization n) atTop (nhds 0))
+    (hcdf : 0 < cdf (μ : Measure ℝ) 0 ∧ cdf (μ : Measure ℝ) 0 < 1)
+    : ∃ time : ℕ → ℕ, Tendsto time atTop atTop ∧
+      Tendsto (fun n => (time n : ℝ) / (n : ℝ)) atTop (nhds 0) ∧
+      ∃ p : ℕ → ℝ≥0∞, (∀ᶠ n : ℕ in atTop, 0 < p n) ∧
+        Tendsto (fun n => stableScaleTime α (ν : Measure ℝ) (scale n) / (n : ℝ) *
+          Real.log (p n).toReal) atTop (nhds 0) ∧
+        ∃ N : ℕ, 0 < N ∧ ∀ᶠ n : ℕ in atTop, ∀ total : ℝ≥0, (time n : ℝ≥0) < total →
+          p n * P (fullSegmentCorridorEvent X 0 (total - (time n : ℝ≥0)) (-(1 / 2) * scale n) ((1 / 2) * scale n)) ≤
+            (N : ℝ≥0∞) * P (fullSegmentCorridorReturnEvent X 0 total
+              (-(17 / 16) * scale n) ((17 / 16) * scale n)
+              (-(5 / 16) * scale n) ((5 / 16) * scale n)) := by
+  have hh := h.exists_slow_endpoint_comparison ν μ hν hY hDOA hcenter hinverse
+    hscale hsmall hcdf
+    (w := 3 / 4) (δ := 1 / 8) (l := -1 / 4) (u := 1 / 4)
+    (innerLower := -1 / 8) (innerUpper := 1 / 8)
+    (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (r := 1 / 2) (ε := 1 / 16) (by norm_num) (by norm_num) (by norm_num)
+  norm_num at hh ⊢
+  exact hh
+
+#print axioms ProbabilityTheory.IsLevyProcess.exists_slow_endpoint_comparison

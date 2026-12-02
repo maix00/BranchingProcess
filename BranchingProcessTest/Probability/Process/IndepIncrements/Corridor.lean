@@ -53,3 +53,6 @@ example {Ω : Type*} (X : ℝ≥0 → Ω → ℝ) (start : ℝ≥0)
 #print axioms ProbabilityTheory.HasIndepIncrements.pow_le_measure_prefixCorridorReturn_of_bins
 #print axioms ProbabilityTheory.HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_cover
 #print axioms ProbabilityTheory.HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon
+
+#print axioms ProbabilityTheory.HasIndepIncrements.measure_corridor_mul_le_card_mul_return
+#print axioms ProbabilityTheory.HasIndepIncrements.exists_card_mul_return_bound_of_uniform_continuation

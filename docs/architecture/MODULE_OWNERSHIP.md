@@ -1782,3 +1782,26 @@ need only right continuity and a pseudometric state space: their owner is
 proof without a compatibility alias. The rational-horizon event inclusion uses
 that result. Prescribed-horizon endpoint log rates and finite-partition energy
 assembly remain open; they are not consequences of prefix restriction alone.
+
+
+### Endpoint covers and source terminal steering (2026-12-03)
+
+`IndepIncrements/Corridor/Concatenation` owns the finite-window consequence of
+its existing deterministic-cut return product inequality. Its general finite
+cover permits a narrower prefix corridor and overlapping windows; the scaled
+cover corollary chooses one finite cardinality before spatial scales, cuts and
+continuation times are supplied. This is independent-increment mathematics,
+not stable attraction or a source-specific proof helper, so it stays outside
+`Lemmas/`. Stationarity is needed only to replace the continuation's shifted law.
+
+`Levy/DomainOfAttraction/Corridor/UniformReturn` retains its sole slow-steering
+construction and now also gives its full-horizon normalized logarithmic cost
+zero, derived from its existing local rate and `mₙ/n→0`. The new source entry
+`Corridor/EndpointComparison` derives from that construction and the generic
+finite cover: the same block and constant work for every real total horizon
+`T>mₙ`, with prefix length `T−mₙ`. There is no second steering implementation,
+new Markov law or compatibility alias. The earlier stable endpoint comparison
+has bin-dependent exact-scaling cut times; it is not replaced by an interface
+requiring a common continuation time, which would strengthen its premises.
+The new source comparison does not by itself close endpoint log rates or
+finite-partition energy assembly.
