@@ -493,3 +493,91 @@ Mathlib style checks. Wall time 264.62 s; child CPU 462.76 s; production build
 in 56.84 s. Toolchain v4.36.0-rc2, Mathlib 2657306608. After the full run,
 the registry's pre-existing JSON entry order was restored; parsed registry
 contents were checked equal to those validated (only key order changed).
+
+
+## Actual homogeneous spinal iid law and raw-law criterion (2026-12-02)
+
+This increment closes the product-law and sufficient-direction obligations
+listed in the preceding section. `Homogeneous/PathLaw` proves that the actual
+successive spinal family/index observations have the native iid product of
+`familyChildKernel (const μ) (ofFamilyDensity r) s`. The observation is read
+from generation n+1 alone: its unique distinguished child identifies its
+parent, its whole sibling family and its selected slot. No independent spinal
+sequence or probability law is assumed or constructed as an alternative.
+The root law and each next-step law are identified from native generations;
+`Kernel.map_eq_trajMeasure` identifies the entire path law. The new
+`Kernel.trajMeasure_const` reduces history-independent trajectories to native
+`Measure.infinitePi`, via Mathlib's projective-limit uniqueness and singleton
+initial-product identity. It does not implement a new extension theorem.
+
+`Homogeneous/Observation` proves the actual family weight and actual
+log-prefix increment equal the total-density and selected-log-density scores
+of that very same observed pair, simultaneously at all generations. The
+proof uses the existing positive finite prefix support, the existing
+log-increment identity, and the realized distinguished ray. It also gives
+their complete **joint** iid score law and the log-increment marginal law;
+it never asserts independence of the two scores within one generation.
+The domain is all original states, without positivity of every child weight.
+`Homogeneous/LogSlope` applies Mathlib's SLLN through that actual increment law
+and the original-law mean identity. Its only moment is
+E_μ Σᵢ rᵢ |log rᵢ| < ∞, with no sign or family-log-moment condition.
+
+`Homogeneous/UniformIntegrability` now exposes the sufficient criterion with
+only original-law inputs: measurable coordinate densities, support at present
+children, E_μY=1, E_μΣᵢrᵢ|log rᵢ|<∞, E_μΣᵢrᵢlog rᵢ<0, and
+E_μ[Y log⁺Y]<∞. It derives a usable child-index default from normalization;
+no nonempty index assumption is added. All actual spinal law and moment
+premises are proved and the result calls the existing general local-bias
+negative-slope/immigration UI theorem. The required regression derives
+E_P[limsup W_n]=1 through the existing RN/UI equivalences. Arbitrary measurable
+states and countably infinite families are allowed; neither additive motion,
+a supercritical offspring-count condition, biased first moment of Y, offspring
+second moment nor assumed UI is supplied. This is the finite-weighted-first-
+moment sufficient implication in Lyons, corrected author version of 20 April
+2012, (3)–(4), p. 4 and (iv) ⇒ (iii), p. 5,
+https://rdlyons.pages.iu.edu/pdf/biggins3.pdf.
+
+`Homogeneous/Degeneracy` also closes the **strict-positive** log-mean case:
+with the same finite weighted absolute log moment, positive raw mean implies
+actual R_n→∞ under the biased law, and the existing address-growth/RN theorem
+gives limsup W_n=0 almost surely under the original law. No family log moment
+is used. This corresponds to the strict case in Lyons (4), (5), (7), p. 4.
+It does not cover zero drift or infinite family log moment. A zero-drift
+necessity theorem in the general weighted setting must account for the
+single-positive-weight-one degeneracy; physical branching count alone does
+not exclude that case. No full Biggins iff or Kyprianou Theorem 9 is claimed.
+The non-mean-preserving increasing-line zero-limit theorem is also still open.
+No global UI premise was inserted to bypass any of those obligations.
+
+The original unique-child support argument was extracted from
+`LocalBias/StateChain/Generation` into the complete reusable generation
+support/projection results in `LocalBias/Tree/Generation`. The old state-path
+projection now calls that shared theorem, and its two old private normal-
+family helpers were removed there. Their single private owner is now the
+new generation module. The recovered source proof already retained in
+`LiteratureProofTest/Shi2015/StatePath` is unchanged; the extraction does not
+replace Shi's argument by a different proof strategy. Deterministic population
+observations remain under `Spine/Tree/Observation`; probability-law assertions
+remain under `LocalBias/Tree` and `LocalBias/Homogeneous`.
+
+The law-level SLLN adapter belongs to `Probability.Sequence.IID.StrongLaw`,
+namespace `ProbabilityTheory.HasLaw`, independently of branching. It works
+for a Banach codomain with its Borel measurable space, retaining exactly
+Mathlib's Borel-space hypothesis without adding second countability, and
+requires no supplied probability instance on the observed sample space.
+It derives canonical coordinate integrability by native `HasLaw.integrable`.
+All proofs use Mathlib's `HasLaw`, `IdentDistrib`, SLLN, Bochner map integrals
+and native product independence. The reviewed directories have respectively
+4 direct IID files, 7 homogeneous files, 4 local-bias tree files and 3 tree-
+observation files. None exceeds the directory review threshold. The only new
+same-file asymptotic comparison helper is private in `Homogeneous/Degeneracy`;
+no reusable theorem is hidden in `Lemmas/`, and no compatibility alias is added.
+
+Validation for the product-law increment: full `scripts/check.py --public-api
+--output-dir .lake/homogeneous-spine-iid-final` passed 12,147 production jobs,
+170 required Lean regressions, axioms, import boundaries and native Mathlib
+style. Total wall 233.99 s; child CPU 400.55 s; build 22.28 s and required
+regressions 171.83 s. Independent advisory `scripts/check.py --scope literature
+--output-dir .lake/homogeneous-spine-iid-literature` passed all 10 literature
+proof regressions in 47.65 s. Toolchain v4.36.0-rc2, Mathlib 2657306608.
+No thesis source/PDF, dependency pin or main branch was modified.

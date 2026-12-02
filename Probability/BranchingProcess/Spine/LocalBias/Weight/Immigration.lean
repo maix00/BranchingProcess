@@ -23,6 +23,7 @@ In `ProbabilityTheory.BranchingProcess.Spine.LocalBias`:
   product and the total local weight of its offspring family.
 * `spineLogIncrement` records successive log-prefix differences, and
   `sum_spineLogIncrement` gives their telescoping sum.
+* `measurable_spineLogIncrement` proves measurability of actual log-prefix differences.
 * `measurable_spineWeight` and `measurable_spineFamilyWeight` give their
   measurability from measurable bias data, without stochastic premises.
 * `mass_truncate_rayBoundary` identifies truncated first-exit mass with
@@ -92,6 +93,16 @@ theorem measurable_spineWeight [MeasurableSpace S] [MeasurableSpace α]
       (measurable_addressWeight _ (measurableSet_domain_comap B hf hD)
         (measurable_density_comap B hf hr) n z).comp (State.measurable_treeHistory n))
   exact hm.comp ((measurable_spinePrefix defaultChild n).prodMk measurable_id)
+
+/-- Log-prefix differences are measurable without positivity or moment hypotheses. -/
+@[fun_prop] theorem measurable_spineLogIncrement [MeasurableSpace S] [MeasurableSpace α]
+    [Countable α] [MeasurableSingletonClass α]
+    (B : LocalBias S α) (hD : MeasurableSet B.domain)
+    (hr : ∀ i, Measurable (Function.uncurry (fun s ξ => B.density s ξ i)))
+    (d : α) (n : ℕ) : Measurable (spineLogIncrement B d n) := by
+  unfold spineLogIncrement
+  exact ((measurable_spineWeight B hD hr d (n+1)).ennreal_toReal.log).sub
+    ((measurable_spineWeight B hD hr d n).ennreal_toReal.log)
 
 /-- The full family weight is observed jointly with the chosen child, without
 imposing integrability of that weight under the biased law. -/

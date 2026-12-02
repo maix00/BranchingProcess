@@ -1,4 +1,5 @@
-import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Moments
+import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.UniformIntegrability
+import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Degeneracy
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching
@@ -58,6 +59,45 @@ example : Integrable (fun p : Step ι S × ι =>
     LocalBias.integrable_familyChildKernel_family_iff μ r hr s hm
 
 end Scores
+
+section OriginalLaw
+open BranchingProcess.Spine.LocalBias Filter
+variable {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]
+  [Countable ι] [MeasurableSingletonClass ι]
+
+-- Source sufficiency reaches mean-one terminal density from the raw original
+-- law alone. No spinal iid, actual-increment moment or assumed UI is supplied.
+lemma mean_one_terminal_density
+    (μ : Measure (Step ι S)) [IsProbabilityMeasure μ]
+    (r : Step ι S → ι → ℝ≥0∞) (hr : ∀ i, Measurable (r · i))
+    (hmass : (∫⁻ ξ, ∑' i, r ξ i ∂μ) = 1)
+    (hs : ∀ᵐ ξ ∂μ, ∀ i, r ξ i ≠ 0 → ∃ t, ξ i = some t)
+    (hlogFactor : (∑' i, ∫⁻ ξ, r ξ i * ENNReal.ofReal |Real.log (r ξ i).toReal| ∂μ) < ∞)
+    (hdrift : (∑' i, ∫ ξ, (r ξ i).toReal * Real.log (r ξ i).toReal ∂μ) < 0)
+    (hlogFamily : (∫⁻ ξ, (∑' i, r ξ i) *
+      ENNReal.ofReal (max (Real.log (∑' i, r ξ i).toReal) 0) ∂μ) < ∞)
+    (s : S) :
+    (∫⁻ t, limsup (fun n => totalWeight (ofFamilyDensity r) n
+      (BranchingProcess.State.treeHistory n t)) atTop
+      ∂BranchingProcess.State.treeKernel (Kernel.const S μ) (some s)) = 1 := by
+  let B := ofFamilyDensity r
+  let hB := ofFamilyDensity_isAdmissible μ r hr hmass hs
+  let v : B.domain := ⟨s, Set.mem_univ s⟩
+  apply (absolutelyContinuous_iff_lintegral_limsup_totalWeight_eq_one (Kernel.const S μ) B hB v).mp
+  apply (uniformIntegrable_totalWeight_iff (Kernel.const S μ) B hB v).mp
+  exact uniformIntegrable_totalWeight_of_homogeneous_moments μ r hr hmass hs
+    hlogFactor hdrift hlogFamily s
+
+-- An arbitrary underlying measure needs no probability instance supplied
+-- separately when the complete observed law is a probability product.
+example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {ν : Measure ℝ} [IsProbabilityMeasure ν] {X : Ω → ℕ → ℝ}
+    (hX : HasLaw X (iidSequenceLaw ν) P) (hint : Integrable id ν) :
+    ∀ᵐ ω ∂P, Tendsto (fun n => (∑ k ∈ Finset.range n, X ω k) / (n : ℝ))
+      atTop (nhds (∫ x, x ∂ν)) := by
+  simpa only [smul_eq_mul, div_eq_mul_inv, mul_comm] using hX.ae_tendsto_average hint
+
+end OriginalLaw
 end HomogeneousSpineExamples
 
 #print axioms ProbabilityTheory.BranchingProcess.Spine.distinguishedIndex
@@ -78,3 +118,21 @@ end HomogeneousSpineExamples
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_familyDensity_lt_top
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.integral_familyChildKernel
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.integral_familyChildKernel_normalized
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.generationFamilyChild
+#print axioms ProbabilityTheory.BranchingProcess.Spine.measurable_generationFamilyChild
+#print axioms ProbabilityTheory.BranchingProcess.Spine.generationFamilyChild_eq
+#print axioms ProbabilityTheory.BranchingProcess.Spine.generationFamilyChild_eq_of_isRay
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_generationKernel_distinguishedChild
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_generationFamilyChild
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_spineFamilyPath
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_homogeneous_spineScores
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_spineWeightPath
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_spineLogIncrementPath
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_spineLogIncrement
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_homogeneous_spineLog_slope
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_of_homogeneous_moments
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_positive_homogeneous_logMean
+#print axioms ProbabilityTheory.Kernel.trajMeasure_const
+#print axioms ProbabilityTheory.HasLaw.ae_tendsto_average
+#print axioms HomogeneousSpineExamples.mean_one_terminal_density

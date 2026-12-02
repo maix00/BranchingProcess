@@ -151,7 +151,24 @@
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.integrable_familyChildKernel_family_iff",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_familyDensity_lt_top",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.integral_familyChildKernel",
-        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.integral_familyChildKernel_normalized"
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.integral_familyChildKernel_normalized",
+        "ProbabilityTheory.BranchingProcess.Spine.generationFamilyChild",
+        "ProbabilityTheory.BranchingProcess.Spine.measurable_generationFamilyChild",
+        "ProbabilityTheory.BranchingProcess.Spine.generationFamilyChild_eq",
+        "ProbabilityTheory.BranchingProcess.Spine.generationFamilyChild_eq_of_isRay",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_generationKernel_distinguishedChild",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_generationFamilyChild",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_spineFamilyPath",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_homogeneous_spineScores",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_spineWeightPath",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_spineLogIncrementPath",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_spineLogIncrement",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_homogeneous_spineLog_slope",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_of_homogeneous_moments",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_positive_homogeneous_logMean",
+        "ProbabilityTheory.Kernel.trajMeasure_const",
+        "ProbabilityTheory.HasLaw.ae_tendsto_average",
+        "HomogeneousSpineExamples.mean_one_terminal_density"
       ]
     },
     "BranchingProcessTest/Branching/Line.lean": {
