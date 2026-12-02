@@ -19,7 +19,9 @@ B*(B(n)) / n → 1,
 Write `ν = Law(ξ(1))`; homogeneity and independent increments identify the law
 of `ξ(n)` with the sum of `n` independent variables of law `ν`. The article
 assumes `E[ξ(t)] = 0` whenever this expectation exists and, at `α = 1`, also
-assumes `∫_ℝ sin(z / B(n)) ν(dz) → 0`. Here `B*(u) = u^α / L*(u)` and
+requires the uncentered-attraction centering condition
+`∫_ℝ sin(z / B(n)) ν(dz) = o(1/n)` (equivalently, multiplying this integral
+by `n` gives a limit of zero; introduction, p. 755). Here `B*(u) = u^α / L*(u)` and
 `L*(u) = u^(α-2) ∫_{[-u,u]} z² ν(dz)`. For
 `x(n) → ∞` with `x(n) / B(n) → 0`, the process path is
 `s_n(t) = ξ(nt) / x(n)`, with the terminal value taken as the left limit. The
@@ -72,8 +74,12 @@ between `-a⁻¹` and `a⁻¹`; the terminal value in `D(0,1)` is the left limit
   probability of a zero-start open corridor with the original process's
   complete-segment corridor probability, and also handles a corridor with an
   open terminal window. These are path-representation identities needed when
-  equation (38) is applied to tube events; the weak convergence and boundary
-  comparison remain separate obligations.
+  equation (38) is applied to tube events. The same module now transfers weak
+  path-law convergence to open/closed corridor probability bounds, also for a
+  converging positive spatial factor. Its exact probability-convergence entry
+  requires zero limiting mass on the closed-minus-open corridor boundary.
+  This boundary property and the process weak convergence remain obligations;
+  neither follows merely from the event representation.
 - `Probability/Process/Stable/PathLaw/SelfSimilarity.lean` identifies stable
   unit-interval path laws from their rational-coordinate laws and proves the
   stable time-space identity
@@ -220,6 +226,12 @@ the process in Theorem 4 has been given a càdlàg version.
    process event. The remaining fixed-tube comparison uses the process limit
    in equation (38) together with the boundary condition or the open/closed
    tube squeeze required by Portmanteau.
+   The generic moving-corridor Portmanteau squeeze is now proved in
+   `Probability.ConvergenceInDistribution.CadlagPath.Corridor`, with a direct
+   process-event specialization in `Levy/PathLaw/Corridor`. It requires no
+   stable law or moments; exact convergence explicitly requires zero
+   closed-minus-open boundary mass. The stable-process boundary input, or a
+   squeeze sufficient for the later rate argument, still has to be supplied.
    Then formalize the arbitrary `y(n)` comparison, the choice
    `y(n) = ⌊B*(a x(n))⌋`, the asymptotic-inverse estimate, the slowly
    increasing diagonal `a(n)`, and the regular-variation calculation in
@@ -243,3 +255,50 @@ comparison and Mogul'skii's scale calculations in equations (39)--(44). The
 path-law/process-event identity needed by the tube comparison is formalized.
 The previous proposed nonstable block-squeeze route has been removed because
 it does not follow the article's proof.
+
+
+## 2026-12-02 source and probability-transfer audit
+
+The scan was rechecked at printed pp. 755, 762, 764--765. Theorem 4 has
+`0 < α < 2`, not the Gaussian endpoint. The index-one introduction condition
+is `β_n = o(1/n)`, not just `β_n → 0`; the earlier note omitted the essential
+factor `n`. The formal scalar attraction input is already the uncentered
+sum-law convergence, so this correction does not introduce a new independent
+Lean hypothesis. The right-continuity versus càdlàg-version issue remains.
+
+The new transfer results are conditional on actual path-law convergence, not
+on a newly packaged small-deviation or tightness assumption. A required
+regression uses the zero-start continuous paths `f_c(t)=ct`, `0<c<1`:
+`δ_{f_c} ⇒ δ_{f_1}` as `c→1`, but their `(-1,1)` open-corridor masses are
+one and the limiting open-corridor mass is zero. The limiting closed-minus-open
+mass is one. Thus fixed-time no-jump alone does not establish the boundary
+input. This is not a counterexample for the stable limiting process, whose
+additional structure must still be used.
+
+Ownership: deterministic corridor scaling belongs in
+`Topology/Cadlag/Skorokhod/Corridor/Scaling.lean`; the endpoint-window scaling
+proof now invokes it rather than repeating the margin argument. General
+weak-law probability transfer belongs at `ConvergenceInDistribution/CadlagPath`;
+Lévy process-event identities and specializations remain at `Levy/PathLaw`.
+No new source-specific public theorem or compatibility alias is introduced.
+
+
+### Verification
+
+`python3 scripts/check.py --public-api --output-dir
+.lake/mogulskii-process-transfer-final` passed all 12,177 production build tasks,
+171 required Lean regressions, 67 tooling tests, the visualizer manifests,
+reviewed axiom reports, import boundaries and native Mathlib style. The seven
+new public declarations have exact entries in the central test registry; the
+zero-start continuous boundary example is checked in the same required test.
+The run took 458.72s wall time and 888.13s summed child CPU time (production build
+190.31s; required regressions 232.56s). A preliminary invocation was stopped while
+removing the redundant eventual-positivity hypothesis; no result from that
+incomplete invocation is used as verification.
+
+The independent advisory command `python3 scripts/check.py --scope literature
+--output-dir .lake/mogulskii-process-transfer-literature` passed all ten
+preserved proofs (90.05s total wall time). Toolchain:
+`leanprover/lean4:v4.36.0-rc2`; pinned Mathlib:
+`26573066084e6e2aa8526ea358bc43b66d96f970`. No dependency pin, axiom allowlist,
+proof obligation, thesis source or PDF was changed.

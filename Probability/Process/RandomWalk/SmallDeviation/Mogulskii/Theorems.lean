@@ -80,7 +80,7 @@ its source statement and missing proof interfaces are recorded in
   the strictly stable domain of attraction with $0 < \alpha<2$ and
   $0<F_\alpha(0)<1$, subject to the source centering conditions
   $\mathbb E[\xi(t)]=0$ whenever the expectation exists and, for $\alpha=1$,
-  $\int_{\mathbb R}\sin(z/B(n))\,\operatorname{Law}(\xi(1))(dz)\to0$,
+  $n\int_{\mathbb R}\sin(z/B(n))\,\operatorname{Law}(\xi(1))(dz)\to0$ (p. 755),
   with $B^*(B(n))/n\to1$ and $B^*(u)=u^\alpha/L^*(u)$, the rescaled path
   $t\mapsto\xi(nt)/x(n)$ has the rate for $G\in\mathfrak M$
   $\log\mathbb P(\xi(n\cdot)/x(n)\in G)\sim

@@ -1640,6 +1640,18 @@
         "MeasureTheory.isTightMeasureSet_range_of_eventually_compactRange_and_oscillationPartitions"
       ]
     },
+    "BranchingProcessTest/Skorokhod/Convergence/Corridor.lean": {
+      "category": "required",
+      "declarations": [
+        "Skorokhod.mem_rangeInOpenInterval_scalePath_iff",
+        "Skorokhod.mem_rangeInClosedInterval_scalePath_iff",
+        "MeasureTheory.ProbabilityMeasure.corridor_probability_bounds_of_tendsto_scale",
+        "MeasureTheory.ProbabilityMeasure.tendsto_measure_corridor_of_tendsto_scale",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_rangeInOpenInterval",
+        "ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_tendsto_pathLaw",
+        "ProbabilityTheory.IsLevyProcess.tendsto_measure_corridor_of_tendsto_pathLaw"
+      ]
+    },
     "BranchingProcessTest/Skorokhod/Evaluation/ContinuityTimes.lean": {
       "category": "required",
       "declarations": [
