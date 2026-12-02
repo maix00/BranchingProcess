@@ -21,6 +21,7 @@ const relevantPrefixes = [
   "Topology/",
   "Vendor/",
   "docs/visualizer/",
+  "docs/proofs/",
   "scripts/",
 ];
 

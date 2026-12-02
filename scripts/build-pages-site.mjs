@@ -1,3 +1,4 @@
+import "./build-proof-pages.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -208,7 +209,7 @@ fs.mkdirSync(path.join(siteDirectory, "simulation"), { recursive: true });
 fs.writeFileSync(path.join(siteDirectory, "simulation/index.html"), simulationHtml);
 fs.writeFileSync(path.join(siteDirectory, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`);
 
-const routes = ["", "mathematics/", "api/", "lab/", "simulation/"];
+const routes = ["", "mathematics/", "api/", "lab/", "simulation/", "proofs/", "proofs/endpoint/", "proofs/single-root/", "proofs/speed/"];
 const sitemapEntries = routes.map((route) => `  <url><loc>${siteUrl}${route}</loc></url>`).join("\n");
 fs.writeFileSync(path.join(siteDirectory, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries}\n</urlset>\n`);
 
@@ -227,7 +228,8 @@ const htmlFiles = [
   path.join(siteDirectory, "mathematics/index.html"),
   path.join(siteDirectory, "api/index.html"),
   path.join(siteDirectory, "lab/index.html"),
-  path.join(siteDirectory, "simulation/index.html")
+  path.join(siteDirectory, "simulation/index.html"),
+  ...["", "endpoint/", "single-root/", "speed/"].map(route => path.join(siteDirectory, "proofs", route, "index.html"))
 ];
 for (const file of htmlFiles) {
   assert(fs.existsSync(file), `missing page: ${path.relative(siteDirectory, file)}`);
