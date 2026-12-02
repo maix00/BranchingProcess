@@ -32,8 +32,8 @@ import Combinatorics.Enumerative.Composition.FirstPart
   `nonnegativeEndpointProbability_recurrence` connect the composition identity
   to finite random-walk probabilities.
 
-These declarations support only
-`Probability.Process.RandomWalk.Fluctuation.SparreAndersen.Survival.Recurrence`.
+These declarations support the finite recurrence and its formal generating function
+in `Probability.Process.RandomWalk.Fluctuation.SparreAndersen.Survival`.
 
 If $C_n$ is the signed composition coefficient, $F(n)$ the survival
 probability, and $Q(n)$ the nonnegative-endpoint probability, then

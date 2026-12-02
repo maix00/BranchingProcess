@@ -2464,6 +2464,15 @@
         "ProbabilityTheory.IsLevyProcess.finiteCorridorUnion_rate",
         "ProbabilityTheory.HasIndepIncrements.approximableSet_innerOuterRate_of_stable_attraction"
       ]
+    },
+    "BranchingProcessTest/Probability/RandomWalk/SurvivalGeneratingFunction.lean": {
+      "category": "required",
+      "declarations": [
+        "PowerSeries.eq_of_derivative_eq_mul",
+        "PowerSeries.eq_exp_subst_of_derivative_eq_mul",
+        "PowerSeries.mk_eq_exp_subst_of_convolution",
+        "ProbabilityTheory.RandomWalk.nonnegativeSurvival_generatingFunction"
+      ]
     }
   }
 }

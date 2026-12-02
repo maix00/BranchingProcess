@@ -2,7 +2,9 @@
 
 Audit date: 2026-12-03. Source baseline: `59727f737`; pinned Mathlib:
 `26573066084e6e2aa8526ea358bc43b66d96f970`.
-This is an audit, not a newly proved asymptotic. No Lean declaration changes.
+The survival asymptotic remains open. The subsequent bounded implementation
+adds the formal ordinary generating-function identity described below; it does
+not claim an analytic or Tauberian conclusion.
 
 ## Object and exact source statement
 
@@ -76,7 +78,7 @@ random-walk modules belong to `ProbabilityTheory.RandomWalk`.
 | `Fluctuation/Ladder/Descending/StableAttraction.lean` | `firstDescendingLadderTimeTailReal_regularVariation_of_stableAttraction` proves tail regular variation **assuming attraction of the law of T₁ itself** and a.s. finiteness. Its attraction input is not an assumption on ν. |
 | `Probability/Distributions/Stable/Attraction/NormingRatios/Tauberian.lean` | Native stable-attraction tail tools already include `IsInDomainOfAttractionAlong.tendsto_twoSidedTail_div_cosineDefect`. Reuse these for tail normalization once ladder attraction is proved; do not rebuild stable tail analysis. |
 | `Analysis/Asymptotics/RegularVariation/{AsymptoticInverse,MonotoneDensity}.lean` | Inverse-scale transfer and continuous monotone-density tools exist. They are not a discrete power-series Karamata theorem. |
-| `Fluctuation/SparreAndersen/Survival/Recurrence.lean` | `measureReal_nonnegative_endpoint_recurrence` is a finite coefficient recurrence. It is not yet the exponential identity for the ordinary generating function or its coefficient asymptotic. |
+| `Fluctuation/SparreAndersen/Survival/Recurrence.lean` | `measureReal_nonnegative_endpoint_recurrence` is a finite coefficient recurrence. Its formal generating-function consequence is now proved in the sibling `GeneratingFunction.lean`; analytic evaluation and coefficient asymptotics remain open. |
 | `Fluctuation/Ladder/Descending/RenewalFunction.lean` | V is defined as an ENNReal sum, with measurability, monotonicity and counting identities. Finiteness, renewal asymptotics and killed-walk harmonicity are not established by those definitions. |
 | `Probability/Process/RandomWalk/Kernel/Markov/Stopping.lean` and `Probability/Sequence/IID/Blocks/StoppingTime.lean` | Native strong Markov/fresh-block tools already exist, without moments. Reuse them for ladder regeneration. |
 | `Probability/Process/RandomWalk/FunctionalLimit/Conditioned/Meander/FiniteVariance.lean` | `tendstoInDistribution_survivalConditionedPath_meander_of_centeredSecondMoment` is proved. It does not provide the missing normalizer or the infinite-horizon V-transform. |
@@ -109,39 +111,73 @@ native interfaces. Do not introduce a second filtration or restart construction.
    additionally needs finite positive V and its killed-kernel harmonicity.
 
 A natural weaker eventual interface is a sign/Spitzer-condition theorem, with
-finite variance and stable attraction derived as applications. This is a
-prospective design, **not** an implemented theorem. The existing recurrence
-suggests an analytic dependency route through
+finite variance and stable attraction derived as applications. This remains a
+prospective interface. The finite recurrence now gives the **formal** identity
 
 \[
- \sum_{n\ge0}q_nz^n
- =\exp\left(\sum_{n\ge1}\frac{\mathbb P(S_n\ge0)}n z^n\right),
- \qquad 0\le z<1.
+ \sum_{n\ge0}q_nX^n
+ =\exp\left(\sum_{n\ge1}\frac{\mathbb P(S_n\ge0)}n X^n\right).
 \]
 
-Proving this identity and a suitable coefficient/tail Tauberian implication
-would itself be substantial work. Searches of the pinned Mathlib and owned
-sources found no matching public Wiener–Hopf/ladder-attraction or discrete
-power-series Tauberian entry that directly closes step 1. The finite recurrence
-must not be advertised as this analytic theorem. Adopting a replacement route
-requires the repository's source-proof review; this audit changes no proof route.
+`ProbabilityTheory.RandomWalk.nonnegativeSurvival_generatingFunction` in
+`Probability/Process/RandomWalk/Fluctuation/SparreAndersen/Survival/GeneratingFunction.lean`
+proves this for every probability increment law, with nonnegative inequalities
+on both sides, no moments and no lattice restrictions. It follows the existing
+finite coefficient proof of Bauer–Godrèche–Luck (1999), (2.1)–(2.2), Appendix A
+(A.7)–(A.8), DOI 10.1023/A:1004636216365. The universal coefficient-to-exponential
+step is `PowerSeries.mk_eq_exp_subst_of_convolution` in
+`Algebra/PowerSeries/Exponential.lean`, over any characteristic-zero field.
+Formal differential uniqueness only requires an additively torsion-free
+commutative semiring; exponential substitution uses a commutative rational
+algebra. Both reuse native Mathlib power series and the chain rule.
+The probability specialization reuses the finite recurrence: with Q = ∑qₙXⁿ
+and H = ∑ₙ≥₁pₙXⁿ/n it gives Q′ = QH′, Q(0) = 1 and H(0) = 0.
+Native exponential substitution solves that equation; formal coefficient
+induction proves uniqueness. There is no second composition proof or replacement
+of the ladder model.
+
+**Remaining:** the equality is in native `PowerSeries`, not an equality of real
+`tsum` values at 0 ≤ z < 1. Convergence/evaluation and the discrete Tauberian
+implication are not proved by formal substitution. Searches of the pinned
+Mathlib and owned sources found no matching public Wiener–Hopf/ladder-attraction
+or discrete power-series Tauberian entry directly closing step 1. No new
+Tauberian, height/renewal or survival-asymptotic framework is started this round.
 The closed Mogulskii path-class rates do not supply this half-line normalizer:
 its path starts on the boundary and the required polynomial normalization is
 not the positive-energy two-sided small-deviation rate already proved.
 
-**Stop for this round:** step 1 is a genuine missing theorem, so there is no
-small direct closure from current dependencies. No target conclusion is moved
+**Stopping point:** the formal generating-function bridge is complete, but
+step 1 and the calibrated asymptotic are not closed. No target conclusion is moved
 into a hypothesis and no new parallel API is introduced. Future reusable ladder
 results belong under `RandomWalk/Fluctuation/Ladder`; conditioned-law applications
 reuse that owner. Any generic Tauberian result belongs in analysis. Single-file
 support remains private; only nonreusable cross-file support belongs in the
-owner's single `Lemmas` grouping. No new module hierarchy is needed for this audit.
+owner's single `Lemmas` grouping. The reusable algebraic bridge stays outside
+`Lemmas`; the probability entry stays beside the recurrence. No new probability-law definitions are added.
 
 ## Verification scope
 
-`python3 scripts/check.py --output-dir .lake/conditioned-survival-audit-required`
-returned exit 0 with both changed Markdown files selected and an empty command
-plan, as specified for prose-only changes. `git diff --check` passed. This
-round did not rebuild Lean or rerun the literature proofs; the earlier full
-verification is not relabelled as validation of a new theorem. Thesis sources,
-PDFs, dependency pins and Lean declarations are unchanged.
+The initial audit-only commit `85c06632` passed the prose-only check with an
+empty build plan. That result does not certify the subsequent Lean addition.
+The implementation regression
+`BranchingProcessTest/Probability/RandomWalk/SurvivalGeneratingFunction.lean`
+checks all-zero increments (atoms at zero must survive) and a signed rational
+coefficient example; it audits all four new public declarations against the
+shared axiom registry. Full required verification is run for the public addition.
+Thesis sources, PDFs, dependency pins and main remain unchanged.
+
+Final required command:
+`python3 scripts/check.py --scope full --output-dir .lake/survival-generating-function-final-required`.
+All six steps returned exit 0: 67 tooling tests, the full 12,399-task build,
+visualizer validation, all 187 Lean regressions and their axiom audits, import
+boundaries, and Mathlib style checks on 1,974 production modules. The earlier
+`.lake/survival-generating-function-required` attempt failed after a signature
+change during its run left the new natural-coefficient test reading the old
+compiled interface. The affected modules were rebuilt, the regression passed,
+and the entire required command above was rerun on the final Lean sources;
+no heartbeat limit or mathematical assumption was increased.
+
+Independent advisory command:
+`python3 scripts/check.py --scope literature --output-dir .lake/survival-generating-function-literature`
+returned exit 0 for all 17 registered literature-proof entries. This does not
+claim a new analytic generating-function or ladder-attraction proof.
