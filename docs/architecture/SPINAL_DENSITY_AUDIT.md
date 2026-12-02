@@ -581,3 +581,94 @@ regressions 171.83 s. Independent advisory `scripts/check.py --scope literature
 --output-dir .lake/homogeneous-spine-iid-literature` passed all 10 literature
 proof regressions in 47.65 s. Toolchain v4.36.0-rc2, Mathlib 2657306608.
 No thesis source/PDF, dependency pin or main branch was modified.
+
+
+## Critical zero-mean converse with only a first moment (2026-12-02)
+
+The critical case in Lyons, *A Simple Path to Biggins' Martingale Convergence
+for Branching Random Walk* (1997), corrected author version of 20 April 2012,
+p. 4 following (7), uses centered random-walk oscillation. Pinned Mathlib
+2657306608 and the owned random-walk modules were searched for first-moment
+oscillation/Chung–Fuchs results; no matching result was found. Native strong
+laws alone do not exclude sublinear divergence. The external
+Deicyde/atlas-lean commit 035e1808ca0c8983682b74153a02628d616d77ce contains
+`MathlibExt/Probability/RandomWalkDichotomy.lean`; its classification does
+not supply the centered first-moment exclusion of one-sided drift. No external
+code or dependency was copied. A finite-variance CLT would strengthen the
+hypotheses and was not substituted.
+
+The new independent owners are:
+
+* `Probability/MeasureTheory/IdentDistrib`: on a finite measure space,
+  equally distributed real f,g with integrable difference satisfy
+  E(f−g)=0, even if neither mean exists. Common clipping is 1-Lipschitz,
+  so native dominated convergence uses |f−g|. Finiteness is retained:
+  under Lebesgue measure, indicators of (−∞,0] and (−∞,1] have the same
+  infinite marginal masses but an integrable difference of mean −1.
+* `RandomWalk/Fluctuation/Reflection/Stationary`: a finite nonnegative
+  stationary Lindley height with independent centered integrable innovation
+  forces that innovation to vanish. In M=max(0,X+M'), the difference is
+  dominated by |X|. Equal laws give E(M−M')=0; comparison with X forces
+  M=X+M'. Put U=exp(−M') and E=exp(−X). Native independent-product
+  integration derives integrability of E from integrability of EU and U>0;
+  it does not assume an exponential moment. Stationarity gives E[E]=1.
+  The nonnegative defect exp(−X)−1+X then has mean zero, and strictness of
+  exp(x)≥1+x forces X=0. Stationary heights need no first moment.
+  The recursion's reference is Andersen–Asmussen–Glynn–Pihlsgård,
+  *Lévy Processes with Two-Sided Reflection*, LNM 2149 (2015), §2,
+  DOI 10.1007/978-3-319-23138-9_2; the argument above is our auxiliary proof.
+* `RandomWalk/Fluctuation/Oscillation`: the event that all partial sums
+  are bounded above is measurable in every tail sigma algebra: deleting
+  a finite prefix changes neither boundedness nor unboundedness. Native
+  Kolmogorov zero-one reduces it to probability zero or one. In the latter
+  case the all-time maximum and the future all-time maximum are finite,
+  identically distributed and solve the stationary recursion. Native product
+  independence makes the first increment independent of the future path;
+  the preceding obstruction excludes probability one. The public native
+  `HasLaw` entry transports this proof to arbitrary realizations. Canonical
+  product-law proof support and the finite-prefix arithmetic are private.
+
+`Homogeneous/Degeneracy.ae_limsup_totalWeight_eq_zero_of_zero_homogeneous_logMean`
+now uses the already proved actual spinal iid law and the raw-law moment
+formulas. Its inputs are a probability offspring law μ, measurable coordinate
+weights supported at existing children, E_μΣrᵢ=1,
+0<E_μΣrᵢ|log rᵢ|<∞, and E_μΣrᵢ log rᵢ=0. Countably infinite families,
+zero weights and arbitrary measurable states are allowed. The moment's
+nonzero condition is exactly nonzero selected logarithmic innovation under
+the existing biased joint law. No family LlogL moment, spinal variance,
+additive motion, assumed UI, actual iid premise or extra probability law is
+supplied. Unbounded partial log sums telescope to log R_n; finite prefixes
+cannot produce unboundedness, so limsup R_n=∞. The existing address-growth/RN
+result gives limsup W_n=0 under the **original** tree measure.
+
+Nondegeneracy is not silently inferred from physical branching. A deterministic
+single-child family of weight 1 has X=0 and W_n=1 for every n. The required
+regression proves this exact totalWeight identity. Even adding physical
+zero-weight children does not change it. In Lyons' exponential source weights,
+every existing child has positive weight; a zero logarithmic increment then
+forces each such weight to be 1, so normalization forces mean offspring count
+1, incompatible with the source's supercritical count. That source-specific
+exclusion has not yet been formalized as a separate corollary. The weighted
+theorem keeps the weaker exact nondegeneracy condition visible. Some zero-
+increment models can nevertheless have zero terminal mass (critical random
+unit-weight reproduction); the new theorem does not assert an iff there.
+
+All complete reusable results are outside Lemmas. Same-file support is private;
+there is one oscillation proof and one existing tagged-tree construction.
+No reference-specialized proof was replaced, so no duplicate literature proof
+was introduced. No old alias, dependency pin, thesis source/PDF or main branch
+was changed. Still open: the infinite-family-log-moment converse, the complete
+source iff/Theorem 9, and the non-mean-preserving optional-line zero-limit
+identification. The critical result is not presented as any of those.
+
+Validation: `python3 scripts/check.py --public-api --output-dir
+.lake/critical-spine-final` passed all 12,153 production tasks, 170 required
+Lean regressions, reviewed axioms (40 declarations in HomogeneousSpine),
+import boundaries and native Mathlib style. Wall 221.03 s; child CPU 374.99 s;
+incremental production build 6.10 s and regressions 172.45 s. Toolchain
+v4.36.0-rc2, Mathlib 2657306608. The verification report records the baseline
+commit and dirty working tree, as the tested code was not yet committed.
+Independent advisory `python3 scripts/check.py --scope literature --output-dir
+.lake/critical-spine-literature` passed all 10 preserved literature proofs
+in 43.32 s. No theorem source or dependency changed after the complete checks;
+only this validation record and the concise status descriptions were finalized.

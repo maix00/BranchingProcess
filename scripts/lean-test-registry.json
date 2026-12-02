@@ -168,7 +168,12 @@
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_positive_homogeneous_logMean",
         "ProbabilityTheory.Kernel.trajMeasure_const",
         "ProbabilityTheory.HasLaw.ae_tendsto_average",
-        "HomogeneousSpineExamples.mean_one_terminal_density"
+        "HomogeneousSpineExamples.mean_one_terminal_density",
+        "ProbabilityTheory.IdentDistrib.integral_sub_eq_zero_of_integrable_sub",
+        "ProbabilityTheory.RandomWalk.ae_eq_zero_of_stationary_reflection",
+        "ProbabilityTheory.HasLaw.ae_not_bddAbove_displacement_of_zeroMean",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_zero_homogeneous_logMean",
+        "HomogeneousSpineExamples.unary_unitWeight_conservation"
       ]
     },
     "BranchingProcessTest/Branching/Line.lean": {

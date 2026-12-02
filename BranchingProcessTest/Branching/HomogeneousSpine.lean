@@ -136,3 +136,39 @@ end HomogeneousSpineExamples
 #print axioms ProbabilityTheory.Kernel.trajMeasure_const
 #print axioms ProbabilityTheory.HasLaw.ae_tendsto_average
 #print axioms HomogeneousSpineExamples.mean_one_terminal_density
+
+namespace HomogeneousSpineExamples
+open ProbabilityTheory.BranchingProcess.Spine.LocalBias
+
+-- A zero spinal logarithmic increment alone cannot imply degeneracy.
+-- This unary deterministic tree conserves its entire density at every generation.
+lemma unary_unitWeight_conservation (n : ℕ) :
+    totalWeight (ofFamilyDensity (fun _ξ : Step Unit Unit => fun _i : Unit => 1)) n
+      (fun _k _node => some ()) = 1 := by
+  have ha (m : ℕ) (z : Fin m → Unit) :
+      addressWeight (ofFamilyDensity (fun _ξ : Step Unit Unit => fun _i : Unit => 1)) m z
+        (fun _k _node => some ()) = 1 := by
+    induction m with
+    | zero => rfl
+    | succ m ih =>
+      simp only [addressWeight]
+      rw [ih]
+      simp [stepWeight, ofFamilyDensity]
+  simp [totalWeight, ha]
+
+-- The general iid-law entry needs only one absolute moment, and does not
+-- ask for any variance or extra independence premise on this realization.
+example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {ν : Measure ℝ} [IsProbabilityMeasure ν] {X : Ω → ℕ → ℝ}
+    (hX : HasLaw X (iidSequenceLaw ν) P) (hint : Integrable id ν)
+    (hmean : (∫ x, x ∂ν) = 0) (hne : ¬(id : ℝ → ℝ) =ᵐ[ν] 0) :
+    ∀ᵐ ω ∂P, ¬BddAbove (Set.range (fun n => AdditivePath.displacement n (X ω))) :=
+  hX.ae_not_bddAbove_displacement_of_zeroMean hint hmean hne
+
+end HomogeneousSpineExamples
+
+#print axioms ProbabilityTheory.IdentDistrib.integral_sub_eq_zero_of_integrable_sub
+#print axioms ProbabilityTheory.RandomWalk.ae_eq_zero_of_stationary_reflection
+#print axioms ProbabilityTheory.HasLaw.ae_not_bddAbove_displacement_of_zeroMean
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_zero_homogeneous_logMean
+#print axioms HomogeneousSpineExamples.unary_unitWeight_conservation
