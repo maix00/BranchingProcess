@@ -16,6 +16,10 @@ import Mathlib.MeasureTheory.Measure.Prokhorov
 
 ## Public declarations
 
+- `ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_shortMaximum`:
+  scalar stable attraction (including index two) and quantitative short
+  maxima imply actual J₁ tightness through the shared partition proof.
+
 - `ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_attraction`:
   scalar attraction of the time-one law to a stable law with `0<α<2`, with
   Mogul'skii's sine centering at index one, implies J₁ tightness of
@@ -29,7 +33,7 @@ high-probability partition. No tightness, moment, regular-variation or
 simultaneous-cutoff assumption is added. This proves the non-Gaussian
 functional-tightness input (6) in A. A. Mogul'skii, “Small deviations in the
 sample function space”, Theorem 4, §5 (1974), DOI:10.1137/1119081.
-The source Gaussian endpoint remains separate.
+The Gaussian adapter in `Gaussian/Tightness` invokes this same assembly.
 -/
 
 @[expose] public section
@@ -37,22 +41,25 @@ The source Gaussian endpoint remains separate.
 set_option backward.isDefEq.respectTransparency false
 
 open Filter MeasureTheory Set
-open scoped NNReal Topology
+open scoped NNReal ENNReal Topology
 
 namespace ProbabilityTheory.IsLevyProcess
 
-/-- Non-Gaussian scalar stable attraction gives tightness of the actual
-normalized Lévy path laws, not only of their discrete skeletons. -/
-theorem isTightMeasureSet_normalizedPathLaws_of_attraction
+/-- Scalar stable attraction and proved short maxima give actual normalized
+Lévy path tightness through a stable-index-independent assembly. -/
+theorem isTightMeasureSet_normalizedPathLaws_of_shortMaximum
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {X : ℝ≥0 → Ω → ℝ} (h : IsLevyProcess X P)
     (ν μ : ProbabilityMeasure ℝ) (hν : (ν : Measure ℝ) = P.map (fun ω => X 1 ω))
     {α : ℝ} (hlimit : IsAlphaStable α (μ : Measure ℝ))
     {normalization : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν : Measure ℝ) (μ : Measure ℝ)
-      normalization (fun _ => 0)) (hα₂ : α < 2)
-    (hcenter : α = 1 → RandomWalk.FunctionalLimit.Stable.IsMogulskiiIndexOneCentered
-      (ν : Measure ℝ) normalization) :
+      normalization (fun _ => 0))
+    (hmaximum : ∀ ε : ℝ, 0 < ε →
+      ∃ C : ℝ, 0 < C ∧ ∃ δ₀ : ℝ, 0 < δ₀ ∧
+        ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → ∀ᶠ n : ℕ in atTop, ∀ s d : ℝ≥0,
+          (d : ℝ) ≤ δ * n → P {ω | ∃ t ∈ Icc s (s + d),
+            ε * normalization n < ‖X t ω - X s ω‖} ≤ ENNReal.ofReal (C * δ)) :
     IsTightMeasureSet (Set.range fun n : ℕ =>
       (((h.unitIntervalPathLaw (n : ℝ≥0)).map (Skorokhod.scalePath (normalization n)⁻¹)) :
         Measure (CadlagPath unitInterval ℝ))) := by
@@ -109,7 +116,26 @@ theorem isTightMeasureSet_normalizedPathLaws_of_attraction
     · rintro ⟨v, ⟨n, rfl⟩, rfl⟩
       exact ⟨n, rfl⟩
   · intro ε hε η hη
-    exact h.exists_eventually_partitionBound_of_attraction ν μ hν hlimit hDOA hα₂ hcenter hε hη
+    exact h.exists_eventually_partitionBound_of_shortMaximum hDOA.eventually_scale_pos hmaximum hε hη
+
+/-- Non-Gaussian stable attraction supplies the common actual-path tightness
+criterion with its proved short-maximum bounds. -/
+theorem isTightMeasureSet_normalizedPathLaws_of_attraction
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {X : ℝ≥0 → Ω → ℝ} (h : IsLevyProcess X P)
+    (ν μ : ProbabilityMeasure ℝ) (hν : (ν : Measure ℝ) = P.map (fun ω => X 1 ω))
+    {α : ℝ} (hlimit : IsAlphaStable α (μ : Measure ℝ))
+    {normalization : ℕ → ℝ}
+    (hDOA : IsInDomainOfAttractionAlong (ν : Measure ℝ) (μ : Measure ℝ)
+      normalization (fun _ => 0)) (hα₂ : α < 2)
+    (hcenter : α = 1 → RandomWalk.FunctionalLimit.Stable.IsMogulskiiIndexOneCentered
+      (ν : Measure ℝ) normalization) :
+    IsTightMeasureSet (Set.range fun n : ℕ =>
+      (((h.unitIntervalPathLaw (n : ℝ≥0)).map (Skorokhod.scalePath (normalization n)⁻¹)) :
+        Measure (CadlagPath unitInterval ℝ))) := by
+  exact h.isTightMeasureSet_normalizedPathLaws_of_shortMaximum ν μ hν hlimit hDOA
+    (fun ε hε => h.exists_shortMaximum_constants_of_attraction ν μ hν hlimit hDOA
+      hα₂ hcenter hε)
 
 end ProbabilityTheory.IsLevyProcess
 

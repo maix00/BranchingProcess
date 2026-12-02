@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reference": {
+    "key": "Mogulskii1974",
+    "author": "A. A. Mogul'skii",
+    "title": "Small deviations in the sample function space",
+    "year": 1974,
+    "results": [
+      "Theorem 4, Section 5, pp. 764–765; functional-limit input (6)"
+    ],
+    "identifier": "DOI:10.1137/1119081",
+    "recovery_revision": "b5eb386ae1940c7ba97fe9e72b29ddee076705c3",
+    "replacement_production_entries": [
+      "Probability.Process.Levy.Maximal.ShortTime",
+      "Probability.Process.IndepIncrements.Maximal.ShortTime",
+      "Probability.Process.Levy.DomainOfAttraction.Gaussian.ShortTime"
+    ]
+  },
+  "entries": [
+    {
+      "module": "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions",
+      "recovery_revision": "b5eb386ae1940c7ba97fe9e72b29ddee076705c3",
+      "source_correspondence": "Recovered quantitative formalization: integer-time IID block bound, bounded fractional-time remainder, stationary increments, then Ottaviani. Production now uses a common distribution-independent transfer. The reference uses functional convergence as input; the exact quantitative adapter is not asserted to be printed verbatim.",
+      "source_review_status": "recovered_formalization_route_preserved"
+    }
+  ]
+}

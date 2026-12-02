@@ -42,8 +42,7 @@ moment assumption. -/
 theorem isTightMeasureSet_range_normalizedStepPathLaw_of_gaussian
     {ν : Measure ℝ} [IsProbabilityMeasure ν]
     {normalization : ℕ → ℝ} (h : IsInDomainOfAttractionAlong ν
-      (gaussianReal 0 1) normalization (fun _ => 0))
-    (hnormalization : ∀ n, 0 < n → 0 < normalization n) :
+      (gaussianReal 0 1) normalization (fun _ => 0)) :
     IsTightMeasureSet (Set.range
       (fun n => normalizedStepPathLaw ν normalization n)) := by
   apply MeasureTheory.isTightMeasureSet_range_of_eventually_compactRange_and_oscillationPartitions
@@ -53,7 +52,7 @@ theorem isTightMeasureSet_range_normalizedStepPathLaw_of_gaussian
     exact MeasureTheory.exists_eventually_compactRange_bound_of_real_error
       (μ := fun n => normalizedStepPathLaw ν normalization n)
       (fun ε hε => exists_eventually_compactRange_bound_of_gaussian
-        h hnormalization hε) hη
+        h hε) hη
   · intro η hη
     let η' := min η (1 / 2 : ℝ≥0∞)
     have hη' : 0 < η' := by
@@ -64,7 +63,7 @@ theorem isTightMeasureSet_range_normalizedStepPathLaw_of_gaussian
       exact lt_of_le_of_lt (min_le_right _ _) (by norm_num)
     obtain ⟨gap, tolerance, hgap, htolerance, htendsto, hmass⟩ :=
       exists_eventually_oscillationPartitions_bound_of_gaussian
-        h hnormalization hη' hη'one
+        h hη' hη'one
     refine ⟨gap, tolerance, hgap, htolerance, htendsto, ?_⟩
     filter_upwards [hmass] with n hn
     exact hn.trans (min_le_left _ _)

@@ -367,11 +367,9 @@ theorem existsUnique_inner_outer_log_probability_ratio_of_hasVanishingEnergyGapA
       (hX.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ))
       hX.unitIntervalPathLaw.property G := by
   have hslow := hDOA.stableSlowVariation_two_isSlowlyVarying_of_gaussian
-  have hnormalization : ∀ n, 0 < n → 0 < normalization n :=
-    hscale.stableNorming.1
   have htightBase :=
     FunctionalLimit.Normal.isTightMeasureSet_range_normalizedStepPathLaw_of_gaussian
-      hDOA hnormalization
+      hDOA
   have hcdf : 0 < cdf (gaussianReal 0 1) 0 ∧
       cdf (gaussianReal 0 1) 0 < 1 :=
     cdf_gaussianReal_zero_lt_one (v := 1) (by norm_num)

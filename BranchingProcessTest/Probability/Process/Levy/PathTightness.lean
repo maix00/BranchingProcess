@@ -28,7 +28,7 @@ example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
       (Skorokhod.scalePath (B n)⁻¹)) atTop
         (𝓝 (hY.toIsLevyProcess.unitIntervalPathLaw 1)) := by
   exact h.tendsto_normalizedPathLaw_of_stable_attraction ν μ hν hY hDOA
-    (by norm_num) (fun _ => hcenter)
+    (fun _ => hcenter)
 
 example (μ : ℕ → ProbabilityMeasure (CadlagPath unitInterval ℝ))
     (hlevel : ∀ ε : ℝ, 0 < ε → ∀ η : ℝ≥0∞, 0 < η →

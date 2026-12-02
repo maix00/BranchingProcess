@@ -61,7 +61,7 @@ lemma eventually_measure_not_hasDoubleExcursionBound_le_of_gaussian
     {ν : Measure ℝ} [IsProbabilityMeasure ν]
     {normalization : ℕ → ℝ} (h : IsInDomainOfAttractionAlong ν
       (gaussianReal 0 1) normalization (fun _ => 0))
-    (hnormalization : ∀ n, 0 < n → 0 < normalization n)
+
     {radiusMultiplier ε endpointDelta blockFraction : ℝ}
     (hradius : 0 < radiusMultiplier) (hε : 0 < ε)
     (_hendpointDelta : 0 < endpointDelta) (hblockFraction : 0 ≤ blockFraction)
@@ -88,7 +88,7 @@ lemma eventually_measure_not_hasDoubleExcursionBound_le_of_gaussian
     simpa [length] using hn
   have hblock := eventually_measure_blockPrefixExceedance_le_of_gaussian
     (thresholdMultiplier := ε / 2) (δ := blockFraction) (ε := 1)
-    (length := length) h hnormalization hradius (by positivity) hblockFraction
+    (length := length) h hradius (by positivity) hblockFraction
     (by norm_num : 0 < (1 : ℝ)) (Filter.Eventually.of_forall hlength) hratio
   have hblock' : ∀ᶠ n : ℕ in atTop,
       iidSequenceLaw ν
@@ -104,9 +104,7 @@ lemma eventually_measure_not_hasDoubleExcursionBound_le_of_gaussian
           blockFraction * gaussianOscillationBlockCoefficient ε := by
       rfl
     simpa [length, hthreshold, hcoefficient] using hn
-  have hscale : ∀ᶠ n : ℕ in atTop, 0 < normalization n := by
-    filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
-    exact hnormalization n hn
+  have hscale : ∀ᶠ n : ℕ in atTop, 0 < normalization n := h.eventually_scale_pos
   exact eventually_measure_not_hasDoubleExcursionBound_le_of_blockPrefixBound
     hε (ENNReal.ofReal
       (blockFraction * gaussianOscillationBlockCoefficient ε)) hscale width hwidth
@@ -118,7 +116,7 @@ lemma eventually_measure_not_hasEndpointOscillationBound_le_of_gaussian
     {ν : Measure ℝ} [IsProbabilityMeasure ν]
     {normalization : ℕ → ℝ} (h : IsInDomainOfAttractionAlong ν
       (gaussianReal 0 1) normalization (fun _ => 0))
-    (hnormalization : ∀ n, 0 < n → 0 < normalization n)
+
     {radiusMultiplier ε endpointDelta blockFraction : ℝ}
     (hradius : 0 < radiusMultiplier) (hε : 0 < ε)
     (hendpointDelta : 0 < endpointDelta) (hblockFraction : 0 ≤ blockFraction)
@@ -142,7 +140,7 @@ lemma eventually_measure_not_hasEndpointOscillationBound_le_of_gaussian
     exact_mod_cast hwR
   have hblock := eventually_measure_blockPrefixExceedance_le_of_gaussian
     (thresholdMultiplier := ε / 2) (δ := blockFraction) (ε := 1)
-    (length := width) h hnormalization hradius (by positivity) hblockFraction
+    (length := width) h hradius (by positivity) hblockFraction
     (by norm_num : 0 < (1 : ℝ)) hlength hlengthRatio
   have hblock' : ∀ᶠ n : ℕ in atTop,
       iidSequenceLaw ν
@@ -158,9 +156,7 @@ lemma eventually_measure_not_hasEndpointOscillationBound_le_of_gaussian
           blockFraction * gaussianOscillationBlockCoefficient ε := by
       rfl
     simpa [hthreshold, hcoefficient] using hn
-  have hscale : ∀ᶠ n : ℕ in atTop, 0 < normalization n := by
-    filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
-    exact hnormalization n hn
+  have hscale : ∀ᶠ n : ℕ in atTop, 0 < normalization n := h.eventually_scale_pos
   exact eventually_measure_not_hasEndpointOscillationBound_le_of_blockPrefixBound
     hε (ENNReal.ofReal
       (blockFraction * gaussianOscillationBlockCoefficient ε)) hscale width

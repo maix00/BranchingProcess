@@ -66,12 +66,9 @@ theorem exists_preBrownianReal_cadlag :
     simpa [hRademacher.2] using
       isInDomainOfAttractionAlong_gaussianReal_zero_one_of_centered_posSecondMoment
         rademacherMeasure hRademacher.1 hSecondPositive
-  have hPositiveScale : ∀ n : ℕ, 0 < n → 0 < Real.sqrt n := by
-    intro n hn
-    exact Real.sqrt_pos.2 (by exact_mod_cast hn)
   have hTight :=
     RandomWalk.FunctionalLimit.Normal.isTightMeasureSet_range_normalizedStepPathLaw_of_gaussian
-      hDOA hPositiveScale
+      hDOA
   have hStable : IsStrictlyAlphaStable 2 (gaussianReal 0 1) :=
     isStrictlyAlphaStable_gaussianReal_zero (by norm_num)
   obtain ⟨Q, B, hB⟩ :=

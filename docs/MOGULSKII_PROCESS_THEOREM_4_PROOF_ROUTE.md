@@ -1007,3 +1007,155 @@ interface difference still requires a checked repair. The existing
 reference law, but its normalization and variance transfer have not been
 assembled here. These are pending obligations, not new assumptions added
 to the completed non-Gaussian theorem.
+
+
+## Gaussian functional endpoint and shared assembly (2026-12-02)
+
+The index-two functional endpoint is now connected to the actual continuous
+path law. No finite-variance assumption on the increment law was introduced.
+The existing normal-domain block bound in `Normal/BlockTail` uses Feller's
+tail, truncated variance and truncated mean profiles; these apply also when
+the full second moment is infinite. Its public bias, accumulated-bias and
+block results now take only scalar Gaussian attraction. The earlier global
+positivity premise `∀ n>0, Bₙ>0` has been removed.
+
+A private positive scale agrees eventually with `Bₙ`; only that proof witness
+is used for the truncated-profile calculation. The new general
+`IsInDomainOfAttractionAlong.congr_normalization` transports attraction under
+eventual equality, and the result is then returned to the original scale.
+The actual path laws and every finite prefix remain those of the original
+`Bₙ`. The existing discrete normal-domain tightness and path-limit entries
+were likewise weakened to the attraction hypothesis alone, and Brownian,
+entrance, escape-rate and Mogul'skii callers were updated. Local positive-scale
+facts used only by the old tighter signature were removed; positivity needed
+to build a globally positive `IsStableNorming` object was retained where that
+stronger object is actually constructed.
+
+### Reference variance versus increment moments
+
+The already proved
+`IsStrictlyAlphaStable.exists_gaussianReal_zero` gives
+`μ=N(0,v)` with `v>0` from the index-two reference law. This is a fact about
+**the limit law**, not the original increment law. The new
+`standardize_gaussian_limit` invokes the general rescaling owner and Mathlib's
+Gaussian pushforward identity:
+
+```text
+N(0,v) mapped by x↦x/√v is N(0,1),
+Sₙ/Bₙ ⇒ N(0,v)  implies  Sₙ/(√v Bₙ) ⇒ N(0,1).
+```
+
+The deterministic centering sequence is unchanged. The continuous maximum
+estimate is applied at multiplier `ε/√v` on scale `√v Bₙ`, so its physical
+threshold is exactly `εBₙ`. No variance factor is silently absorbed. A
+regression explicitly checks `v=4` gives scale `2Bₙ`, not `4Bₙ`.
+
+### One continuous proof for both regimes
+
+The original integer/fractional-duration proof was moved to its actual
+owner `Levy/Maximal/ShortTime`. Its first result transfers a discrete IID
+maximum bound `Cδ` to the uniform physical-time increment bound `(C+1)δ`,
+requiring only scale divergence and eventual positivity. The Ottaviani
+transfer is owned separately by `IndepIncrements/Maximal/ShortTime` because
+it uses neither a zero initial value nor stationarity: measurable coordinates,
+a.e. càdlàg paths, independent increments, the increment bound and the derived
+good-remainder probability suffice for the `2Cδ` continuous maximum bound.
+This split removes unnecessary Lévy assumptions from the reusable maximum
+step. Neither theorem assumes attraction or a stable index.
+
+Both the non-Gaussian source adapter and the Gaussian normal-domain adapter
+invoke these same proofs. The existing partition assembly was factored as
+`exists_eventually_partitionBound_of_shortMaximum`, and the actual tightness
+assembly as `isTightMeasureSet_normalizedPathLaws_of_shortMaximum`. These
+owners perform the same fixed-window counting, endpoint control, finite-prefix
+handling, countable probability sum and finite-observation compact-range
+proof exactly once. The Gaussian specialization only supplies its proved
+`Cδ` maximum provider; it contains no parallel partition or tightness proof.
+The older non-Gaussian adapter is retained because it accepts the broader
+`IsAlphaStable` hypothesis below two, whereas the index-two Gaussian
+identification uses strict stability of the specified reference process.
+
+`tendsto_normalizedPathLaw_of_stable_attraction` no longer takes `α<2`.
+It splits using the proved stable-index bound `α≤2`: below two it invokes
+the existing attraction adapter; at two it derives `N(0,v)` from strict
+stability and invokes the Gaussian adapter. The conditional original
+sine-centering premise remains only relevant at index one. The actual
+càdlàg path-law limit is now proved for `0<α≤2`, to a specified strictly
+stable Lévy process, without a target-tightness or increment-moment premise.
+The lower `_of_tight` reduction remains useful without the source sine
+condition and shares the final marginal-to-path proof with this entry.
+
+### Preservation, regressions and remaining source obligations
+
+The former direct positive-prefix normal-block proof and the former direct
+continuous integer/fractional-time/Ottaviani proof were recovered from root
+revision `b5eb386ae1940c7ba97fe9e72b29ddee076705c3` under
+`LiteratureProofTest/Feller1971/NormalBlocks` and
+`LiteratureProofTest/Mogulskii1974/ContinuousShortExcursions`. Their manifests
+record the exact references, result locations, recovery revision and limits
+of source correspondence. They retain the direct calculations rather than
+call the new general transfers. The continuous quantitative adapter is a
+recovered formalization of the functional-limit input, not a claim that
+Mogul'skii prints these exact APIs. They remain advisory and are excluded
+from production and required regressions.
+
+New required regressions check an explicitly negative first 38 normalization
+values, the variance-four/standard-deviation-two conversion, and the actual
+index-two functional-limit call with no separate normality, finite-variance,
+positivity or tightness premise. The existing index-one regression was
+updated only to remove the now-unnecessary strict index bound. All new
+reusable operations remain outside `Lemmas/`; the finite-prefix repair is
+private, and the Gaussian adapter has a coherent two-module subdirectory.
+
+The remaining source gap is now **not** Gaussian tightness. The source starts
+from right-continuous independent stationary increments; the current Lévy
+interface additionally has a.e. càdlàg paths. Converting the source model to
+that interface is still open and must not be assumed. Stable moving-corridor
+boundary mass and the original inverse-norming/slow-multiplier (39)--(44)
+assembly also remain separate obligations. In particular, the variance
+conversion above does not yet certify every constant in that final scale
+assembly. No thesis source, PDF or `main` was changed.
+
+
+### Gaussian-endpoint verification
+
+Commands, from the Lean root:
+
+```text
+python3 scripts/check.py --public-api --output-dir .lake/mogulskii-gaussian-endpoint-full-rerun
+python3 scripts/check.py --scope literature --output-dir .lake/mogulskii-gaussian-endpoint-literature
+```
+
+The full required run passed on `leanprover/lean4:v4.36.0-rc2` with Mathlib
+`26573066084e6e2aa8526ea358bc43b66d96f970`: 12,237 production build tasks,
+176 required Lean regressions and their explicit axiom inventories, 67 tooling
+tests, visualizer validation, import boundaries and Mathlib style checks over
+1,925 project modules. It took 271.507 seconds wall time and 502.433 seconds
+aggregate child CPU time; production build 60.992 seconds, required regressions
+178.547 seconds. These are local incremental-build measurements; no cache-hit
+rate is inferred from the task count.
+
+The independent advisory run passed all 12 preserved literature proofs,
+including both recovered routes added here, in 68.994 seconds wall time and
+84.402 seconds child CPU time. Its compiler, reference-manifest and axiom
+results remain separate from the required check category.
+
+The first full attempt failed in 32.989 seconds wall / 41.710 seconds child
+CPU: three terminal-left/normal-domain callers still passed the removed
+full-prefix positivity premise. Their calls and now-unused local assumptions
+were corrected, and the complete required check was rerun successfully.
+The failed log remains under `.lake/mogulskii-gaussian-endpoint-full`; the
+successful reports use the two output directories above. Generated artifacts
+are not committed.
+
+For the next regularity step, the pinned BrownianMotion source already
+provides real-quasimartingale and Banach-valued martingale càdlàg
+modifications in `StochasticIntegral/Quasimartingale/CadlagModification`
+and `CadlagModificationBanach`. In particular,
+`ProbabilityTheory.cadlagModifReal_ae_eq_of_tendstoInMeasure` identifies the
+real modification under a proved quasimartingale and right stochastic
+continuity hypothesis. This is a possible reusable component, not a completed
+conversion for an arbitrary stable-domain independent-increment process:
+those additional premises and indistinguishability with the source's
+right-continuous paths still need proofs. No moment premise is being added
+to the source theorem through that observation.

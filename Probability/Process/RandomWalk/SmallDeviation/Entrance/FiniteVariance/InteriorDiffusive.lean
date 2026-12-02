@@ -110,12 +110,9 @@ theorem eventually_diffusiveInteriorProbability_pos_uniform_of_centeredSecondMom
   have hunitDOA : IsInDomainOfAttractionAlong νunit (gaussianReal 0 1)
       (fun n => Real.sqrt n) (fun _ => 0) := by
     simpa [hνunit.2] using hunitDOA'
-  have hnormalization : ∀ n : ℕ, 0 < n → 0 < Real.sqrt (n : ℝ) := by
-    intro n hn
-    exact Real.sqrt_pos.2 (by exact_mod_cast hn)
   have htight :=
     RandomWalk.FunctionalLimit.Normal.isTightMeasureSet_range_normalizedStepPathLaw_of_gaussian
-      hunitDOA hnormalization
+      hunitDOA
   have hstable : IsStrictlyAlphaStable 2 (gaussianReal 0 1) :=
     isStrictlyAlphaStable_gaussianReal_zero (v := 1) (by norm_num)
   obtain ⟨P, hP, _sub, _strict, _limit⟩ :=

@@ -8,6 +8,7 @@ module
 
 public import Probability.Process.Levy.DomainOfAttraction.RealTime
 public import Probability.Process.Levy.DomainOfAttraction.Tightness
+public import Probability.Process.Levy.DomainOfAttraction.Gaussian.Tightness
 public import Probability.Process.Levy.PathLaw.Convergence
 public import Probability.Process.Stable.Levy
 
@@ -17,7 +18,7 @@ public import Probability.Process.Stable.Levy
 ## Public declarations
 
 - `ProbabilityTheory.IsLevyProcess.tendsto_normalizedPathLaw_of_stable_attraction`:
-  for `0<α<2`, scalar attraction, with the original sine centering at index
+  for `0<α≤2`, scalar attraction, with the original sine centering at index
   one, gives the actual path-law limit without a tightness premise.
 
 - `ProbabilityTheory.IsLevyProcess.tendsto_normalizedPathLaw_of_stable_attraction_of_tight`:
@@ -29,9 +30,9 @@ public import Probability.Process.Stable.Levy
 Real-time marginal convergence, the stable scaling law, and the independent-
 increment finite-grid assembly are derived through the existing APIs. For the tightness-supplied entry, only path tightness remains an input beyond
 the process and scalar attraction data.
-The tightness-supplied entry remains more general in the stable index and
-centering data; the non-Gaussian entry derives its premise from scalar
-attraction. The latter is the non-Gaussian part of the functional limit in
+The tightness-supplied entry remains available without the original
+sine-centering premise; the source entry derives its premise from scalar
+attraction. The latter includes the Gaussian endpoint of the functional limit in
 Jacod--Shiryaev, *Limit Theorems for Stochastic Processes*, 2nd ed. (2003),
 Chapter VII, Corollary 3.6, p. 415, DOI:10.1007/978-3-662-05265-5.
 It is used for Mogul'skii, *Small deviations in the sample function space*,
@@ -104,7 +105,7 @@ theorem tendsto_normalizedPathLaw_of_stable_attraction_of_tight
     scaled hY.toIsLevyProcess (fun n : ℕ => (n : ℝ≥0)) htight' hmarginals
   simpa only [hlaw] using hpath
 
-/-- The actual non-Gaussian stable functional limit follows from scalar
+/-- The actual stable functional limit, including index two, follows from scalar
 attraction: continuous-time J₁ tightness is proved, not assumed. Mogul'skii's
 original sine-centering condition remains explicit at index one. -/
 theorem tendsto_normalizedPathLaw_of_stable_attraction
@@ -118,15 +119,23 @@ theorem tendsto_normalizedPathLaw_of_stable_attraction
     (hY : IsStableLevyProcess α (μ : Measure ℝ) Y P')
     {normalization : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν : Measure ℝ) (μ : Measure ℝ)
-      normalization (fun _ => 0)) (hα₂ : α < 2)
+      normalization (fun _ => 0))
     (hcenter : α = 1 → RandomWalk.FunctionalLimit.Stable.IsMogulskiiIndexOneCentered
       (ν : Measure ℝ) normalization) :
     Tendsto (fun n : ℕ => (h.unitIntervalPathLaw (n : ℝ≥0)).map
         (Skorokhod.scalePath (normalization n)⁻¹)) atTop
-      (nhds (hY.toIsLevyProcess.unitIntervalPathLaw 1)) :=
-  h.tendsto_normalizedPathLaw_of_stable_attraction_of_tight ν μ hν hY hDOA
-    (h.isTightMeasureSet_normalizedPathLaws_of_attraction ν μ hν
-      hY.increments.strictlyStable.isAlphaStable hDOA hα₂ hcenter)
+      (nhds (hY.toIsLevyProcess.unitIntervalPathLaw 1)) := by
+  have hindex := hY.increments.strictlyStable.isAlphaStable.alpha_le_two
+  rcases lt_or_eq_of_le hindex with hlt | heq
+  · exact h.tendsto_normalizedPathLaw_of_stable_attraction_of_tight ν μ hν hY hDOA
+      (h.isTightMeasureSet_normalizedPathLaws_of_attraction ν μ hν
+        hY.increments.strictlyStable.isAlphaStable hDOA hlt hcenter)
+  · subst α
+    obtain ⟨v, hv, hμ⟩ := hY.increments.strictlyStable.exists_gaussianReal_zero
+    have hgaussian : IsInDomainOfAttractionAlong (ν : Measure ℝ) (gaussianReal 0 v)
+        normalization (fun _ => 0) := by simpa only [hμ] using hDOA
+    exact h.tendsto_normalizedPathLaw_of_stable_attraction_of_tight ν μ hν hY hDOA
+      (h.isTightMeasureSet_normalizedPathLaws_of_gaussian_attraction ν hν hv hgaussian)
 
 end ProbabilityTheory.IsLevyProcess
 

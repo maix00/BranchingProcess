@@ -2242,6 +2242,36 @@
         "ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_attraction",
         "ProbabilityTheory.IsLevyProcess.tendsto_normalizedPathLaw_of_stable_attraction"
       ]
+    },
+    "LiteratureProofTest/Mogulskii1974/ContinuousShortExcursions.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions.exists_shortIncrement_constants_of_attraction",
+        "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions.exists_shortMaximum_constants_of_attraction",
+        "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions.exists_eventually_uniform_shortIncrement_bound_of_attraction",
+        "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions.exists_eventually_uniform_shortMaximum_bound_of_attraction"
+      ]
+    },
+    "LiteratureProofTest/Feller1971/NormalBlocks.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Feller1971.NormalBlocks.tendsto_nat_mul_abs_truncatedIncrementMean_div_scale_zero_of_gaussian",
+        "LiteratureProofTest.Feller1971.NormalBlocks.eventually_truncatedIncrementBias_le_of_gaussian",
+        "LiteratureProofTest.Feller1971.NormalBlocks.eventually_measure_blockPrefixExceedance_le_of_gaussian"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/GaussianAttraction.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.IsInDomainOfAttractionAlong.congr_normalization",
+        "ProbabilityTheory.IsInDomainOfAttractionAlong.standardize_gaussian_limit",
+        "ProbabilityTheory.IsLevyProcess.eventually_shortIncrement_bound_of_discreteMaximum",
+        "ProbabilityTheory.HasIndepIncrements.eventually_shortMaximum_bound_of_incrementBound",
+        "ProbabilityTheory.IsLevyProcess.exists_shortMaximum_constants_of_gaussian_attraction",
+        "ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_gaussian_attraction",
+        "ProbabilityTheory.IsLevyProcess.exists_eventually_partitionBound_of_shortMaximum",
+        "ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_shortMaximum"
+      ]
     }
   }
 }

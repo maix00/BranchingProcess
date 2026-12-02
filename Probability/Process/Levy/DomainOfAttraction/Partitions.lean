@@ -17,6 +17,10 @@ public import Topology.Cadlag.Skorokhod.Path.Separable
 
 ## Public declarations
 
+- `ProbabilityTheory.IsLevyProcess.exists_eventually_partitionBound_of_shortMaximum`:
+  quantitative short maxima and eventual scale positivity give partition
+  bounds, independently of any attraction or stable index.
+
 - `ProbabilityTheory.IsLevyProcess.exists_eventually_partitionBound_of_attraction`:
   for every tolerance `ε>0` and probability budget `η>0`, a fixed positive
   partition gap controls the actual normalized path laws eventually.
@@ -33,7 +37,8 @@ introduced. A fixed uniform grid has `m+1` windows, short-maximum error
 individual tightness in the existing Polish Skorokhod space before taking
 any countable intersection. This is the functional-limit input (6) used by
 A. A. Mogul'skii, “Small deviations in the sample function space”, Theorem 4,
-§5 (1974), DOI:10.1137/1119081; the source Gaussian endpoint remains separate.
+§5 (1974), DOI:10.1137/1119081. The generic maximum-input assembly also
+serves the Gaussian endpoint.
 -/
 
 @[expose] public section
@@ -47,16 +52,16 @@ namespace ProbabilityTheory.IsLevyProcess
 
 /-- Uniform finite windows and both endpoint estimates control partitions
 under the actual normalized Lévy path law, without a tightness input. -/
-theorem exists_eventually_partitionBound_of_attraction
+theorem exists_eventually_partitionBound_of_shortMaximum
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {X : ℝ≥0 → Ω → ℝ} (h : IsLevyProcess X P)
-    (ν μ : ProbabilityMeasure ℝ) (hν : (ν : Measure ℝ) = P.map (fun ω => X 1 ω))
-    {α : ℝ} (hlimit : IsAlphaStable α (μ : Measure ℝ))
     {normalization : ℕ → ℝ}
-    (hDOA : IsInDomainOfAttractionAlong (ν : Measure ℝ) (μ : Measure ℝ)
-      normalization (fun _ => 0)) (hα₂ : α < 2)
-    (hcenter : α = 1 → RandomWalk.FunctionalLimit.Stable.IsMogulskiiIndexOneCentered
-      (ν : Measure ℝ) normalization)
+    (hscalePos : ∀ᶠ n : ℕ in atTop, 0 < normalization n)
+    (hmaximum : ∀ ε : ℝ, 0 < ε →
+      ∃ C : ℝ, 0 < C ∧ ∃ δ₀ : ℝ, 0 < δ₀ ∧
+        ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → ∀ᶠ n : ℕ in atTop, ∀ s d : ℝ≥0,
+          (d : ℝ) ≤ δ * n → P {ω | ∃ t ∈ Icc s (s + d),
+            ε * normalization n < ‖X t ω - X s ω‖} ≤ ENNReal.ofReal (C * δ))
     {ε : ℝ} (hε : 0 < ε) {η : ℝ≥0∞} (hη : 0 < η) :
     ∃ g : ℝ, 0 < g ∧ ∀ᶠ n : ℕ in atTop,
       (((h.unitIntervalPathLaw (n : ℝ≥0)).map
@@ -64,8 +69,7 @@ theorem exists_eventually_partitionBound_of_attraction
         (Skorokhod.admitsOscillationPartition (E := ℝ) g ε)ᶜ ≤ η := by
   let a := ε / 12
   have ha : 0 < a := by dsimp [a]; positivity
-  obtain ⟨C, hC, δ₀, hδ₀, hbound⟩ := h.exists_shortMaximum_constants_of_attraction
-    ν μ hν hlimit hDOA hα₂ hcenter ha
+  obtain ⟨C, hC, δ₀, hδ₀, hbound⟩ := hmaximum a ha
   let budget := min η 1
   have hbudget : 0 < budget.toReal :=
     ENNReal.toReal_pos (ne_of_gt (lt_min hη (by norm_num)))
@@ -104,7 +108,7 @@ theorem exists_eventually_partitionBound_of_attraction
     rw [heq]
     exact ((ENNReal.ofReal_le_iff_le_toReal (by dsimp [budget]; simp)).2 herr.le).trans (min_le_left _ _)
   refine ⟨1 / (32 * m), by positivity, ?_⟩
-  filter_upwards [hbound (2 / m) hδ hδsmall.le, hDOA.eventually_scale_pos] with n hn hB
+  filter_upwards [hbound (2 / m) hδ hδsmall.le, hscalePos] with n hn hB
   let clock (t : unitInterval) : ℝ≥0 := (n : ℝ≥0) * unitInterval.toNNReal t
   have hmono : Monotone clock := fun _ _ hst => mul_le_mul_of_nonneg_left hst (by positivity)
   have hcont : Continuous clock := continuous_const.mul unitInterval.toNNReal_continuous
@@ -144,6 +148,27 @@ theorem exists_eventually_partitionBound_of_attraction
   rw [hlaw]
   have heps : 12 * a = ε := by dsimp [a]; ring
   exact (by simpa only [heps] using hp.trans hnum)
+
+/-- The non-Gaussian attraction adapter supplies its short-maximum bounds to
+the shared continuous window and partition assembly. -/
+theorem exists_eventually_partitionBound_of_attraction
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {X : ℝ≥0 → Ω → ℝ} (h : IsLevyProcess X P)
+    (ν μ : ProbabilityMeasure ℝ) (hν : (ν : Measure ℝ) = P.map (fun ω => X 1 ω))
+    {α : ℝ} (hlimit : IsAlphaStable α (μ : Measure ℝ))
+    {normalization : ℕ → ℝ}
+    (hDOA : IsInDomainOfAttractionAlong (ν : Measure ℝ) (μ : Measure ℝ)
+      normalization (fun _ => 0)) (hα₂ : α < 2)
+    (hcenter : α = 1 → RandomWalk.FunctionalLimit.Stable.IsMogulskiiIndexOneCentered
+      (ν : Measure ℝ) normalization)
+    {ε : ℝ} (hε : 0 < ε) {η : ℝ≥0∞} (hη : 0 < η) :
+    ∃ g : ℝ, 0 < g ∧ ∀ᶠ n : ℕ in atTop,
+      (((h.unitIntervalPathLaw (n : ℝ≥0)).map
+        (Skorokhod.scalePath (normalization n)⁻¹)) : Measure (CadlagPath unitInterval ℝ))
+        (Skorokhod.admitsOscillationPartition (E := ℝ) g ε)ᶜ ≤ η := by
+  exact h.exists_eventually_partitionBound_of_shortMaximum hDOA.eventually_scale_pos
+    (fun ε hε => h.exists_shortMaximum_constants_of_attraction ν μ hν hlimit hDOA
+      hα₂ hcenter hε) hε hη
 
 /-- Every fixed-scale cutoff is absorbed before the countable intersection;
 no common cutoff for infinitely many scales is assumed. -/

@@ -165,12 +165,10 @@ private lemma rademacher_openCenteredTube_rate
   have hslow : Asymptotics.IsSlowlyVaryingAtTop
       (stableSlowVariation 2 rademacherMeasure) :=
     hDOA.stableSlowVariation_two_isSlowlyVarying_of_gaussian
-  have hnormalizationPos : ∀ n : ℕ, 0 < n → 0 < Real.sqrt n :=
-    hscale.stableNorming.1
   have htight : IsTightMeasureSet (Set.range fun n =>
       RandomWalk.normalizedStepPathLaw rademacherMeasure
         (fun n => Real.sqrt n) n) :=
-    isTightMeasureSet_range_normalizedStepPathLaw_of_gaussian hDOA hnormalizationPos
+    isTightMeasureSet_range_normalizedStepPathLaw_of_gaussian hDOA
   have hcdf : 0 < cdf (gaussianReal 0 1) 0 ∧
       cdf (gaussianReal 0 1) 0 < 1 :=
     cdf_gaussianReal_zero_lt_one (v := 1) (by norm_num)

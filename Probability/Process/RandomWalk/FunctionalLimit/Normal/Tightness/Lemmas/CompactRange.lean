@@ -43,7 +43,7 @@ lemma exists_eventually_compactRange_bound_of_gaussian
     {ν : Measure ℝ} [IsProbabilityMeasure ν]
     {normalization : ℕ → ℝ} (h : IsInDomainOfAttractionAlong ν
       (gaussianReal 0 1) normalization (fun _ => 0))
-    (hnormalization : ∀ n, 0 < n → 0 < normalization n)
+
     {ε : ℝ} (hε : 0 < ε) :
     ∃ range : Set ℝ, IsCompact range ∧
       ∀ᶠ n : ℕ in atTop,
@@ -98,11 +98,9 @@ lemma exists_eventually_compactRange_bound_of_gaussian
   have hblock := eventually_measure_blockPrefixExceedance_le_of_gaussian
     (radiusMultiplier := 1) (thresholdMultiplier := thresholdMultiplier)
     (δ := 1) (ε := profileError) (length := length)
-    h hnormalization (by norm_num) hthreshold (by norm_num)
+    h (by norm_num) hthreshold (by norm_num)
     hprofileError hlength hratio
-  have hscale : ∀ᶠ n : ℕ in atTop, 0 < normalization n := by
-    filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
-    exact hnormalization n hn
+  have hscale : ∀ᶠ n : ℕ in atTop, 0 < normalization n := h.eventually_scale_pos
   have hbound : ∀ᶠ n : ℕ in atTop,
       (iidSequenceLaw ν)
         (blockPrefixExceedance 0 n (thresholdMultiplier * normalization n)) ≤
