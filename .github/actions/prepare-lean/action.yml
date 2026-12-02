@@ -4,6 +4,9 @@ inputs:
   category:
     description: Required or advisory cache writer; both may reuse completed workspace builds.
     required: true
+  source-sha:
+    description: Commit SHA to key the cache to; defaults to the current workflow SHA.
+    required: false
 outputs:
   cache-key:
     description: Exact source and pinned-dependency cache key to save after checks.
@@ -29,6 +32,7 @@ runs:
       shell: bash
       env:
         CACHE_CATEGORY: ${{ inputs.category }}
+        SOURCE_SHA: ${{ inputs.source-sha }}
         TOOLCHAIN_HASH: ${{ hashFiles('lean-toolchain') }}
         MANIFEST_HASH: ${{ hashFiles('lake-manifest.json') }}
       run: |
@@ -36,15 +40,20 @@ runs:
         case "$CACHE_CATEGORY" in required|advisory) ;; *) exit 2 ;; esac
         cache_mathlib_rev=$(git -C Vendor/Mathlib rev-parse HEAD)
         cache_brownian_rev=$(git -C Vendor/BrownianMotion rev-parse HEAD)
+        cache_source_sha=${SOURCE_SHA:-$GITHUB_SHA}
+        if ! [[ "$cache_source_sha" =~ ^[0-9a-f]{40}$ ]]; then
+          echo "invalid source SHA for workspace cache: $cache_source_sha" >&2
+          exit 2
+        fi
         cache_seed="lake-${RUNNER_OS}-${RUNNER_ARCH}-${TOOLCHAIN_HASH}-${MANIFEST_HASH}-"
         cache_pins="${cache_mathlib_rev}-${cache_brownian_rev}"
         cache_required="${cache_seed}required-${cache_pins}-"
         cache_advisory="${cache_seed}advisory-${cache_pins}-"
-        echo "key=${cache_seed}${CACHE_CATEGORY}-${cache_pins}-${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+        echo "key=${cache_seed}${CACHE_CATEGORY}-${cache_pins}-${cache_source_sha}" >> "$GITHUB_OUTPUT"
         {
           echo 'restore-keys<<CACHE_KEYS'
           if [ "$CACHE_CATEGORY" = advisory ]; then
-            echo "${cache_required}${GITHUB_SHA}"
+            echo "${cache_required}${cache_source_sha}"
             echo "$cache_advisory"
           fi
           echo "$cache_required"
