@@ -181,3 +181,84 @@ Independent advisory command:
 `python3 scripts/check.py --scope literature --output-dir .lake/survival-generating-function-literature`
 returned exit 0 for all 17 registered literature-proof entries. This does not
 claim a new analytic generating-function or ladder-attraction proof.
+
+## Bounded follow-up: analytic evaluation on the unit interval
+
+Baseline: `3bed80055898e5186699ddd66a6bdbd16cc5b1e2` (same pinned Mathlib).
+The follow-up inspection does **not** complete analytic evaluation. It changes
+no Lean declaration and starts no Tauberian or new power-series framework.
+
+Write Q(z) = ∑ₙ≥₀qₙzⁿ and H(z) = ∑ₙ≥₁pₙzⁿ/n. Since both finite-event
+probabilities lie in [0,1], for 0 ≤ z < 1 the absolute terms of both series
+are bounded by zⁿ (with the zeroth H coefficient zero). Thus geometric
+comparison supplies their convergence. Convergence of the two displayed
+series alone is not a Lean justification for applying a ring homomorphism
+to every formal series or interchanging exponential substitution and summation.
+
+### Pinned APIs and the exact mismatch
+
+- `Mathlib/RingTheory/PowerSeries/Evaluation.lean` defines `eval₂`, `aeval`
+  and `eval₂_eq_tsum`. Its multiplicative evaluation theory requires a
+  complete separated algebra with `IsLinearTopology S S`: a neighborhood basis
+  of ideals. The usual real topology is not such a topology. The condition
+  `|z| < 1`, even though powers of z tend to zero, does not discharge this
+  hypothesis. Do not use that evaluator by introducing a false topology instance
+  or silently evaluating only at z = 0.
+- `Mathlib/Analysis/Analytic/OfScalars.lean` already owns the native analytic
+  scalar series: `FormalMultilinearSeries.ofScalars`, `ofScalarsSum`,
+  `ofScalars_sum_eq` and `coeff_ofScalars`. Together with
+  `FormalMultilinearSeries.le_radius_of_bound` in `ConvergenceRadius.lean`,
+  these provide a suitable existing representation and radius bounds.
+  They are not the same type as ring-theoretic `PowerSeries`.
+- `Mathlib/Analysis/Calculus/FDeriv/Analytic.lean` supplies
+  `FormalMultilinearSeries.hasFDerivAt_sum`. Alternatively,
+  `hasDerivAt_tsum_of_isPreconnected` in `Calculus/SmoothSeries.lean`
+  justifies differentiation from summable derivative majorants.
+- `Mathlib/Analysis/Normed/Ring/InfiniteSum.lean` supplies
+  `tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm` for the needed
+  analytic Cauchy product. `IsOpen.is_const_of_deriv_eq_zero` in
+  `Calculus/MeanValue.lean` supplies uniqueness after differentiation.
+
+No directly applicable theorem identifying the real sum of the existing
+formal exponential substitution with `Real.exp` was found in these pinned
+sources or the owned library. This is a missing **interface proof**, not an
+obstruction to the mathematical identity or evidence that the reference is wrong.
+In particular, do not add `|H(z)| < 1`: the exponential has infinite radius,
+and this extra condition is neither necessary nor supplied by the model.
+
+### Smallest remaining analytic chain
+
+For each fixed |z| < 1, choose |z| < r < 1. The bounds on the coefficients
+control the derivative series uniformly on (-r,r) by multiples of the
+summable series (n+1)rⁿ. Using the native analytic tools above, identify
+
+\[
+ Q'(z)=\sum_{n\ge0}(n+1)q_{n+1}z^n,\qquad
+ H'(z)=\sum_{n\ge0}p_{n+1}z^n.
+\]
+
+Extract Q′ = QH′ formally from the already proved exponential identity using
+native formal differentiation, then use the absolutely convergent Cauchy
+product to obtain this equality for the real derivatives. Finally,
+
+\[
+ \frac{d}{dz}\bigl(Q(z)e^{-H(z)}\bigr)=0,\qquad
+ Q(0)e^{-H(0)}=1
+ \quad\Longrightarrow\quad Q(z)=e^{H(z)}\quad (|z|<1).
+\]
+
+This is the same logarithmic-derivative step as Bauer–Godrèche–Luck,
+Appendix A, (A.8) and (A.2), with an integrating factor avoiding any need to assume
+Q(z) is nonzero before the identity is established. A future implementation
+should reuse native scalar series and the existing formal identity; it must
+not repeat the finite composition proof, introduce a second series object,
+or take these derivative identities or analytic evaluation as hypotheses of
+the final probability theorem. The analytic bridge belongs in analysis if
+independently reusable; its random-walk specialization stays with the current
+survival generating-function entry. The bounded follow-up stops here, before
+implementing this additional interface chain.
+
+Follow-up verification:
+`python3 scripts/check.py --output-dir .lake/survival-analytic-evaluation-audit`
+returned exit 0 with an empty command plan for this Markdown-only change;
+`git diff --check` passed. No Lean rebuild or new proof is claimed for this audit.
