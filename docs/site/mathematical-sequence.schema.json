@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Portable mathematical SVG frame sequence",
+  "type":"object",
+  "required":["schema","id","title","kind","question","provenance","frames"],
+  "properties":{
+    "schema":{"const":"mathematical-sequence-v1"},
+    "kind":{"enum":["proof-schematic","simulation"]},
+    "provenance":{"type":"object","required":["sourceRef","description"]},
+    "frames":{"type":"array","minItems":2,"items":{"type":"object","required":["asset","alt","caption"]}}
+  }
+}

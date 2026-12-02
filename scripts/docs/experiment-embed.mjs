@@ -1,0 +1,15 @@
+// Render portable precomputed artifacts. This module never imports or runs a simulator.
+const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+export function validateExperiment(data) {
+  if (data.artifact_schema !== 'research-experiment-v1' || !data.id || !data.question || !data.software?.version || !data.software?.source_ref) throw Error('Unversioned experiment artifact');
+  for (const key of ['parameters','units','model_conditions','uncertainty','limitations','reproduce','table','assets']) if (!data[key]) throw Error(`Missing experiment metadata: ${key}`);
+  if (!Array.isArray(data.table.columns) || !Array.isArray(data.table.rows) || !data.table.rows.length) throw Error('Experiment table missing');
+  return data;
+}
+export function renderExperiment(data, base) {
+  validateExperiment(data);
+  const asset = name => { if (!/^[A-Za-z0-9_.-]+$/.test(name)) throw Error('Invalid artifact asset'); return `${base}/${name}`; };
+  const diagram = data.assets.svg ? `<figure><img class="experiment-image" loading="lazy" decoding="async" width="840" height="460" src="${asset(data.assets.svg)}" alt="${escape(data.assets.alt)}"><figcaption>${escape(data.uncertainty)}</figcaption></figure>` : '';
+  const video = data.assets.video ? `<video controls preload="none" ${data.assets.poster ? `poster="${asset(data.assets.poster)}"` : ''} aria-label="${escape(data.assets.alt)}"><source src="${asset(data.assets.video)}" type="video/mp4"><p>Motion is optional. The static table below contains the results.</p></video>` : '';
+  return `<section class="experiment-embed" id="experiment-${escape(data.id)}"><h2>${escape(data.title)}</h2><p><strong>Question:</strong> ${escape(data.question)}</p><p>${escape(data.limitations)}</p>${diagram}${video}<div class="table-scroll"><table><caption>Precomputed results; the complete table is available without JavaScript</caption><thead><tr>${data.table.columns.map(c=>`<th scope="col">${escape(c.label)}</th>`).join('')}</tr></thead><tbody>${data.table.rows.map(row=>`<tr>${data.table.columns.map(c=>`<td>${escape(typeof row[c.key]==='number' ? (Number.isInteger(row[c.key]) ? String(row[c.key]) : Number(row[c.key]).toFixed(4)) : row[c.key])}</td>`).join('')}</tr>`).join('')}</tbody></table></div><details><summary>Model, parameters, units and reproducibility</summary><p><strong>Software:</strong> ${escape(data.software.name)} ${escape(data.software.version)}, source <code>${escape(data.software.source_ref)}</code></p><pre><code>${escape(JSON.stringify({parameters:data.parameters,units:data.units},null,2))}</code></pre><ul>${data.model_conditions.map(c=>`<li>${escape(c)}</li>`).join('')}</ul><p>${escape(data.uncertainty)}</p><pre><code>${escape(data.reproduce)}</code></pre><p><a href="${base}/experiment.json">Download complete data, raw runs and replicate seeds</a> · <a href="${base}/schema.json">Artifact schema</a>${data.assets.svg ? ` · <a href="${asset(data.assets.svg)}">Download static SVG</a>` : ''}</p></details></section>`;
+}

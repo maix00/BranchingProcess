@@ -25,6 +25,7 @@ test("Pages deploy runs after reused validation only when the build succeeded", 
 
 test("classifies site, Lean, workflow and dependency inputs for Pages", () => {
   assert.equal(classifySitePaths(["docs/visualizer/index.html"]).publish, true);
+  assert.equal(classifySitePaths(["docs/site/catalogue.json"]).publish, true);
   assert.equal(classifySitePaths(["Probability/Branching.lean"]).publish, true);
   assert.equal(classifySitePaths([".github/workflows/build.yml"]).publish, true);
   assert.equal(classifySitePaths(["lake-manifest.json"]).publish, true);

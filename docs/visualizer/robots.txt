@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://maix00.github.io/BranchingProcess/sitemap.xml

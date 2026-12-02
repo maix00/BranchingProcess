@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "topics": [
+    {
+      "id": "construction-and-recursion",
+      "title": "Construction and recursion",
+      "description": "Build mathematical objects from local data and identify their deterministic structure."
+    },
+    {
+      "id": "order-and-selection",
+      "title": "Order and selection",
+      "description": "Compare ordered populations, selection operations and their extremal quantities."
+    },
+    {
+      "id": "convergence-and-integrability",
+      "title": "Convergence and integrability",
+      "description": "Relate modes of convergence, moment estimates and limiting constants."
+    },
+    {
+      "id": "path-constraints-and-tails",
+      "title": "Path constraints and tail estimates",
+      "description": "Describe constrained paths and use probability estimates to control exceptional events."
+    }
+  ],
+  "results": [
+    {
+      "id": "walk-of-increments",
+      "title": "Walk.ofIncrements",
+      "declaration": "Combinatorics.Branching.Walk.ofIncrements",
+      "topics": [
+        "construction-and-recursion"
+      ],
+      "route": "results/walk-of-increments/"
+    },
+    {
+      "id": "walk-position",
+      "title": "Walk.position_lineNode",
+      "declaration": "Combinatorics.Branching.Walk.position_lineNode",
+      "topics": [
+        "construction-and-recursion",
+        "order-and-selection"
+      ],
+      "route": "results/walk-position/"
+    },
+    {
+      "id": "surviving-particles",
+      "title": "survivingParticlesAt",
+      "declaration": "Combinatorics.Branching.survivingParticlesAt",
+      "topics": [
+        "construction-and-recursion"
+      ],
+      "route": "results/surviving-particles/"
+    },
+    {
+      "id": "finite-step-corridor",
+      "title": "FiniteStepCorridor",
+      "declaration": "Skorokhod.PathClass.StepCorridor.FiniteStepCorridor",
+      "topics": [
+        "path-constraints-and-tails",
+        "construction-and-recursion"
+      ],
+      "route": "results/finite-step-corridor/"
+    },
+    {
+      "id": "step-corridor-class",
+      "title": "isStepCorridor_corridorSet",
+      "declaration": "Skorokhod.PathClass.StepCorridor.isStepCorridor_corridorSet",
+      "topics": [
+        "path-constraints-and-tails"
+      ],
+      "route": "results/step-corridor-class/"
+    },
+    {
+      "id": "continuous-admissible-energy",
+      "title": "ContinuousAdmissibleStepCorridor.energy",
+      "declaration": "Skorokhod.PathClass.StepCorridor.ContinuousAdmissibleStepCorridor.energy",
+      "topics": [
+        "path-constraints-and-tails",
+        "convergence-and-integrability"
+      ],
+      "route": "results/continuous-admissible-energy/"
+    },
+    {
+      "id": "proof-endpoint",
+      "title": "The L¹ endpoint limit, including a = 0",
+      "declaration": "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_eLpNorm_one_countableRootEndpointMinimum_div_sub_of_spinalWeightTail",
+      "topics": [
+        "convergence-and-integrability",
+        "order-and-selection",
+        "path-constraints-and-tails"
+      ],
+      "route": "results/proof-endpoint/"
+    },
+    {
+      "id": "proof-single-root",
+      "title": "The a = 0 entrance and continuation argument",
+      "declaration": "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_eLpNorm_one_singleRootEndpointMinimum_div_sub_of_spinalWeightTail",
+      "topics": [
+        "convergence-and-integrability",
+        "path-constraints-and-tails"
+      ],
+      "route": "results/proof-single-root/"
+    },
+    {
+      "id": "proof-speed",
+      "title": "The common speed and its logarithmic asymptotic",
+      "declaration": "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.exists_speed_with_logSq_limit",
+      "topics": [
+        "convergence-and-integrability",
+        "order-and-selection"
+      ],
+      "route": "results/proof-speed/"
+    }
+  ]
+}

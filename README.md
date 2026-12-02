@@ -8,7 +8,7 @@ proof-support declarations are documented in their owning modules.
 Project site: [overview](https://maix00.github.io/BranchingProcess/),
 [mathematical index](https://maix00.github.io/BranchingProcess/mathematics/),
 [selected Lean API](https://maix00.github.io/BranchingProcess/api/), and
-[interactive lab](https://maix00.github.io/BranchingProcess/lab/).
+[mathematical topic catalogue](https://maix00.github.io/BranchingProcess/topics/).
 
 ## Trees and stopping lines
 

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "topics": [
+    {
+      "id": "construction-and-recursion",
+      "title": "Construction and recursion",
+      "description": "Build mathematical objects from local data and identify their deterministic structure."
+    },
+    {
+      "id": "order-and-selection",
+      "title": "Order and selection",
+      "description": "Compare ordered populations, selection operations and their extremal quantities."
+    },
+    {
+      "id": "convergence-and-integrability",
+      "title": "Convergence and integrability",
+      "description": "Relate modes of convergence, moment estimates and limiting constants."
+    },
+    {
+      "id": "path-constraints-and-tails",
+      "title": "Path constraints and tail estimates",
+      "description": "Describe constrained paths and use probability estimates to control exceptional events."
+    }
+  ],
+  "declarations": {
+    "walk-of-increments": [
+      "construction-and-recursion"
+    ],
+    "walk-position": [
+      "construction-and-recursion",
+      "order-and-selection"
+    ],
+    "surviving-particles": [
+      "construction-and-recursion"
+    ],
+    "finite-step-corridor": [
+      "path-constraints-and-tails",
+      "construction-and-recursion"
+    ],
+    "step-corridor-class": [
+      "path-constraints-and-tails"
+    ],
+    "continuous-admissible-energy": [
+      "path-constraints-and-tails",
+      "convergence-and-integrability"
+    ]
+  },
+  "experiments": [
+    {
+      "id": "early-time-endpoint",
+      "artifact": "experiments/early-time-endpoint/trajectory.json",
+      "topics": [
+        "convergence-and-integrability"
+      ],
+      "proofs": [
+        "endpoint"
+      ]
+    }
+  ],
+  "packages": {
+    "version": "0.1.1",
+    "sourceCommit": "b1a988ee069f0561bfcd890f5b592e4bb1253498",
+    "leanToolchain": "leanprover/lean4:v4.36.0-rc2",
+    "leanVerifiedCommit": "49128140bd4916e7096a7466b7b682a134f6fc57",
+    "simulationName": "branchingprocess-sim",
+    "simulationWheel": "downloads/branchingprocess_sim-0.1.1-py3-none-any.whl",
+    "simulationWheelSHA256": "2479c077478f399bb594797da3e613203d3edf6093deafe0125abbd34a1e20e5",
+    "sourceInstant": "2026-12-02T16:39:40+08:00",
+    "leanVersion": "0.1.0"
+  }
+}
