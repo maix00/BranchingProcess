@@ -2417,6 +2417,14 @@
         "ProbabilityTheory.HasIndepIncrements.of_hasLaw_observation",
         "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_indepIncrements"
       ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/UniformReturn.lean": {
+      "category": "required",
+      "declarations": [
+        "Asymptotics.tendsto_mul_log_iInf",
+        "ProbabilityTheory.IsStableLevyProcess.exists_jointCorridorEscapeRate",
+        "ProbabilityTheory.IsLevyProcess.exists_slow_uniformReturn_log_lower"
+      ]
     }
   }
 }

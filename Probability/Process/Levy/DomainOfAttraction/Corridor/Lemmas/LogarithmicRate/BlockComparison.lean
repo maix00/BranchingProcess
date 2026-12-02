@@ -17,7 +17,7 @@ import Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Basic
 
 - `ProbabilityTheory.IsLevyProcess.eventually_inverseTime_block_comparisons`:
   for fixed `a>1` and `mₙ/κ(xₙ)→a^α`, retain the range upper comparison
-  at reference radius `1/(a-1)` and all seven open endpoint lower log bounds.
+  at reference radius `1/(a-1)` and any finite family of open endpoint lower log bounds.
   A reference window is only used once its mass is positive.
 
 This is the finite-intersection step for Mogul'skii (1974), “Small deviations
@@ -55,20 +55,20 @@ lemma eventually_inverseTime_block_comparisons
     (htime : Tendsto (fun n => (time n : ℝ) /
       stableScaleTime α (ν : Measure ℝ) (scale n)) atTop (nhds (a ^ α)))
 
-    (l u : Fin 7 → ℝ) :
+    {I : Type*} [Finite I] (lower upper l u : I → ℝ) :
     let Q := (hY.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ))
     ∀ᶠ n : ℕ in atTop,
       (0 < Q (stableProcessTube (1 / (a - 1))) →
         P (rationalHorizonTubeEvent X (time n : ℝ≥0) (2 * scale n)) ≤
           ENNReal.ofReal (2 * (Q (stableProcessTube (1 / (a - 1)))).toReal)) ∧
-      ∀ i : Fin 7,
-        0 < Q (rangeInOpenIntervalEndsIn (-1 / a) (1 / a) (l i / a) (u i / a)) →
+      ∀ i : I,
+        0 < Q (rangeInOpenIntervalEndsIn (lower i / a) (upper i / a) (l i / a) (u i / a)) →
         0 < P (fullSegmentCorridorReturnEvent X 0 (time n : ℝ≥0)
-          (-scale n) (scale n) (l i * scale n) (u i * scale n)) ∧
+          (lower i * scale n) (upper i * scale n) (l i * scale n) (u i * scale n)) ∧
         Real.log (Q (rangeInOpenIntervalEndsIn
-          (-1 / a) (1 / a) (l i / a) (u i / a))).toReal - Real.log 2 ≤
+          (lower i / a) (upper i / a) (l i / a) (u i / a))).toReal - Real.log 2 ≤
           Real.log (P (fullSegmentCorridorReturnEvent X 0 (time n : ℝ≥0)
-            (-scale n) (scale n) (l i * scale n) (u i * scale n))).toReal := by
+            (lower i * scale n) (upper i * scale n) (l i * scale n) (u i * scale n))).toReal := by
   let Q := (hY.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ))
   have ha0 : 0 < a := lt_trans zero_lt_one ha
   have hrange : ∀ᶠ n : ℕ in atTop,
@@ -92,22 +92,21 @@ lemma eventually_inverseTime_block_comparisons
       have he := eventually_lt_of_limsup_lt (hu.trans_lt hstrict)
       exact he.mono fun _ hn _ => hn.le
     · exact Eventually.of_forall fun _ hh => False.elim (hp hh)
-  have hwindow (i : Fin 7) : ∀ᶠ n : ℕ in atTop,
-      0 < Q (rangeInOpenIntervalEndsIn (-1 / a) (1 / a) (l i / a) (u i / a)) →
+  have hwindow (i : I) : ∀ᶠ n : ℕ in atTop,
+      0 < Q (rangeInOpenIntervalEndsIn (lower i / a) (upper i / a) (l i / a) (u i / a)) →
       0 < P (fullSegmentCorridorReturnEvent X 0 (time n : ℝ≥0)
-        (-scale n) (scale n) (l i * scale n) (u i * scale n)) ∧
+        (lower i * scale n) (upper i * scale n) (l i * scale n) (u i * scale n)) ∧
       Real.log (Q (rangeInOpenIntervalEndsIn
-        (-1 / a) (1 / a) (l i / a) (u i / a))).toReal - Real.log 2 ≤
+        (lower i / a) (upper i / a) (l i / a) (u i / a))).toReal - Real.log 2 ≤
         Real.log (P (fullSegmentCorridorReturnEvent X 0 (time n : ℝ≥0)
-          (-scale n) (scale n) (l i * scale n) (u i * scale n))).toReal := by
+          (lower i * scale n) (upper i * scale n) (l i * scale n) (u i * scale n))).toReal := by
     by_cases hp : 0 < Q (rangeInOpenIntervalEndsIn
-        (-1 / a) (1 / a) (l i / a) (u i / a))
+        (lower i / a) (upper i / a) (l i / a) (u i / a))
     · have hl := h.endpoint_probability_liminf_of_timeRatio ν μ hν hY hDOA hcenter
-        hinverse hscale ha0 ht htime (-1) 1 (l i) (u i)
-      simp only [neg_one_mul, one_mul] at hl
+        hinverse hscale ha0 ht htime (lower i) (upper i) (l i) (u i)
       have hu : atTop.limsup (fun n : ℕ =>
           P (fullSegmentCorridorReturnEvent X 0 (time n : ℝ≥0)
-            (-scale n) (scale n) (l i * scale n) (u i * scale n))) ≤ 1 :=
+            (lower i * scale n) (upper i * scale n) (l i * scale n) (u i * scale n))) ≤ 1 :=
         limsup_le_of_le (by isBoundedDefault) (Eventually.of_forall fun _ => prob_le_one)
       have he := eventually_log_bounds_of_liminf_limsup hp (measure_ne_top _ _)
         (by norm_num : (0 : ℝ≥0∞) < 1) (by simp)

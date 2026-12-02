@@ -17,6 +17,7 @@ public import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.R
 
 public import Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate
 public import Probability.Process.Levy.PathLaw.TerminalLeft
+public import Probability.Process.Levy.DomainOfAttraction.Corridor.UniformReturn
 
 /-!
 # Main theorem entry points for Mogul'skii small deviations
@@ -97,7 +98,11 @@ Its source statement and missing proof interfaces are recorded in
   `ae_terminalLeft_scaled_unitIntervalPath_eq` identifies the source terminal
   convention almost surely. These representation results do not establish
   finite-partition energy rates or the general $\mathfrak M$ statement.
-  The remaining uniform endpoint-core lower estimate and rate assembly are
+  `IsLevyProcess.exists_slow_uniformReturn_log_lower` gives common positive
+  endpoint-return lower bounds for every start in an entire inner interval,
+  on selected slow blocks; its rate is `C/w^α` for a shrunk half-width `w`.
+  Arbitrary prescribed cell horizons, including noninteger remainders, and
+  the remaining finite-partition rate assembly are
   audited in `docs/MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md`.
 
 The other directories below `Mogulskii/` organize supporting mathematical

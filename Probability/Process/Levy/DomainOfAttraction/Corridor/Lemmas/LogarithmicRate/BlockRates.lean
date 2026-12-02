@@ -9,7 +9,6 @@ module
 import all Probability.Process.Levy.DomainOfAttraction.Corridor.Lemmas.LogarithmicRate.Diagonal
 import all Probability.Process.Levy.DomainOfAttraction.Corridor.Lemmas.LogarithmicRate.BlockComparison
 import Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Endpoint
-import Probability.Process.Path.Skorokhod.Corridor.EndpointBlocks
 
 /-!
 # Joint slow-scale range and endpoint rates
@@ -18,8 +17,9 @@ import Probability.Process.Path.Skorokhod.Corridor.EndpointBlocks
 
 - `ProbabilityTheory.IsLevyProcess.exists_slow_inverseTime_block_rates`:
   one slow multiplier retains (43)--(44), the range upper comparison and
-  all seven open endpoint lower comparisons; their source log rates use the
-  same stable escape constant.
+  any finite family of translated open endpoint lower comparisons; their source
+  log rates use the same stable escape constant. Each corridor has boundaries
+  `(dᵢ−1)xₙ,(dᵢ+1)xₙ`, `−1<dᵢ<1`, and an interior terminal window.
 
 Proof support for A. A. Mogul'skii (1974), “Small deviations in the sample
 function space”, Theorem 4, §5, equations (43)--(44) and Lemma 3 (31)--(34),
@@ -59,7 +59,9 @@ lemma exists_slow_inverseTime_block_rates
 
     (hRange : HasStableProcessEscapeRate α (μ : Measure ℝ)
       (hY.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ)) C)
-    {ε : ℝ} (hε : 0 < ε) (hεsmall : ε < 1 / 4) :
+    {I : Type*} [Finite I] (d c b : I → ℝ)
+    (hd : ∀ i, -1 < d i ∧ d i < 1)
+    (hc : ∀ i, -1 < c i) (hcb : ∀ i, c i < b i) (hb : ∀ i, b i ≤ 1) :
     ∃ k : ℕ → ℕ, (∀ n, 0 < k n) ∧ Monotone k ∧ Tendsto k atTop atTop ∧
       let time (n : ℕ) := k n * Asymptotics.floorBlockLength
         (fun n => stableScaleTime α (ν : Measure ℝ) (scale n)) n
@@ -69,34 +71,33 @@ lemma exists_slow_inverseTime_block_rates
       Tendsto (fun n => stableScaleTime α (ν : Measure ℝ) (scale n) / (time n : ℝ) *
         Real.log (P (rationalHorizonTubeEvent X (time n : ℝ≥0) (2 * scale n))).toReal)
         atTop (nhds C) ∧
-      (∀ i : Fin 7, ∀ᶠ n : ℕ in atTop,
-        0 < P (fullSegmentCorridorReturnEvent X 0 (time n : ℝ≥0) (-scale n) (scale n)
-          ((Corridor.EndpointBlocks.shift i - 1) * ε * scale n)
-          ((Corridor.EndpointBlocks.shift i + 1) * ε * scale n))) ∧
-      ∀ i : Fin 7, Tendsto (fun n =>
+      (∀ i : I, ∀ᶠ n : ℕ in atTop,
+        0 < P (fullSegmentCorridorReturnEvent X 0 (time n : ℝ≥0)
+          ((d i - 1) * scale n) ((d i + 1) * scale n)
+          ((d i + c i) * scale n) ((d i + b i) * scale n))) ∧
+      ∀ i : I, Tendsto (fun n =>
         stableScaleTime α (ν : Measure ℝ) (scale n) / (time n : ℝ) *
           Real.log (P (fullSegmentCorridorReturnEvent X 0 (time n : ℝ≥0)
-            (-scale n) (scale n)
-            ((Corridor.EndpointBlocks.shift i - 1) * ε * scale n)
-            ((Corridor.EndpointBlocks.shift i + 1) * ε * scale n))).toReal)
+            ((d i - 1) * scale n) ((d i + 1) * scale n)
+            ((d i + c i) * scale n) ((d i + b i) * scale n))).toReal)
         atTop (nhds C) := by
   let Q := (hY.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ))
   let κ := stableScaleTime α (ν : Measure ℝ)
   let base := Asymptotics.floorBlockLength (fun n => κ (scale n))
   let A (j : ℕ) : ℝ := (j : ℝ) ^ (1 / α)
-  let l (i : Fin 7) := (Corridor.EndpointBlocks.shift i - 1) * ε
-  let u (i : Fin 7) := (Corridor.EndpointBlocks.shift i + 1) * ε
+  let l (i : I) := d i + c i
+  let u (i : I) := d i + b i
   let rangeRef (j : ℕ) := Q (stableProcessTube (1 / (A j - 1)))
-  let endRef (i : Fin 7) (j : ℕ) :=
-    Q (rangeInOpenIntervalEndsIn (-1 / A j) (1 / A j) (l i / A j) (u i / A j))
+  let endRef (i : I) (j : ℕ) :=
+    Q (rangeInOpenIntervalEndsIn ((d i - 1) / A j) ((d i + 1) / A j) (l i / A j) (u i / A j))
   let rangeProb (j n : ℕ) :=
     P (rationalHorizonTubeEvent X ((j * base n : ℕ) : ℝ≥0) (2 * scale n))
-  let endProb (i : Fin 7) (j n : ℕ) :=
+  let endProb (i : I) (j n : ℕ) :=
     P (fullSegmentCorridorReturnEvent X 0 ((j * base n : ℕ) : ℝ≥0)
-      (-scale n) (scale n) (l i * scale n) (u i * scale n))
+      ((d i - 1) * scale n) ((d i + 1) * scale n) (l i * scale n) (u i * scale n))
   let extra (j n : ℕ) : Prop := 1 < j →
     (0 < rangeRef j → rangeProb j n ≤ ENNReal.ofReal (2 * (rangeRef j).toReal)) ∧
-    ∀ i : Fin 7, 0 < endRef i j → 0 < endProb i j n ∧
+    ∀ i : I, 0 < endRef i j → 0 < endProb i j n ∧
       Real.log (endRef i j).toReal - Real.log 2 ≤ Real.log (endProb i j n).toReal
   have hα := hY.increments.strictlyStable.isAlphaStable.alpha_pos
   have hA (j : ℕ) : A j ^ α = (j : ℝ) := by
@@ -119,7 +120,7 @@ lemma exists_slow_inverseTime_block_rates
           atTop (nhds (A j ^ α)) := by
         simpa only [Nat.cast_mul, mul_div_assoc, mul_one, hA] using hbaseRatio.const_mul (j : ℝ)
       have he := h.eventually_inverseTime_block_comparisons ν μ hν hY hDOA hcenter
-        hinverse hscale hja ht htr l u
+        hinverse hscale hja ht htr (fun i => d i - 1) (fun i => d i + 1) l u
       exact he.mono fun _ hn _ => hn
     · exact Eventually.of_forall fun _ hh => False.elim (hj hh)
   obtain ⟨k, hkpos, hkmono, hktop, _, hatop, _, _, htimeSmall, _, hcenterPos,
@@ -154,22 +155,14 @@ lemma exists_slow_inverseTime_block_rates
     simpa only [Real.one_rpow, one_mul, Function.comp_def] using
       (hRange.2.tendsto_mul_log_of_radius_ratio hradius hratio (by norm_num : (0 : ℝ) < 1)).comp hatop'
   have hbaseStable := hRange.tendsto_stableRangeLogRate_of_isStableLevyProcess hY
-  have hwindowBounds (i : Fin 7) : -1 < l i ∧ l i < u i ∧ u i ≤ 1 := by
-    have hi := i.isLt
-    have hin : (i.val : ℝ) ≤ 6 := by exact_mod_cast (show i.val ≤ 6 by omega)
-    have hi0 : (0 : ℝ) ≤ i.val := Nat.cast_nonneg _
-    dsimp [l, u, Corridor.EndpointBlocks.shift]
-    constructor
-    · nlinarith
-    constructor <;> nlinarith
-  have hendRef (i : Fin 7) : Tendsto (fun n => (a n)⁻¹ ^ α *
+  have hendRef (i : I) : Tendsto (fun n => (a n)⁻¹ ^ α *
       Real.log (endRef i (k n)).toReal) atTop (nhds C) := by
     have he := hY.isStableClockProcessLaw_unitIntervalPathLaw.tendsto_inv_rpow_mul_log_openEndpoint
-      hY hcdf hbaseStable (d := 0) (radius := 1) (by norm_num)
-      (hwindowBounds i).1 (hwindowBounds i).2.1 (hwindowBounds i).2.2 (by norm_num)
-    simpa [endRef, Q, a, one_div, mul_comm, Function.comp_def, div_eq_mul_inv] using he.comp hatop'
+      hY hcdf hbaseStable (d := d i) (radius := 1) (hd i)
+      (hc i) (hcb i) (hb i) (by norm_num)
+    simpa [endRef, Q, a, l, u, one_div, mul_comm, Function.comp_def, div_eq_mul_inv] using he.comp hatop'
   have hrefPos : (∀ᶠ n : ℕ in atTop, 0 < rangeRef (k n)) ∧
-      ∀ i : Fin 7, ∀ᶠ n : ℕ in atTop, 0 < endRef i (k n) := by
+      ∀ i : I, ∀ᶠ n : ℕ in atTop, 0 < endRef i (k n) := by
     have hpos_of_rate {p : ℕ → ℝ≥0∞}
         (hp : Tendsto (fun n => (a n)⁻¹ ^ α * Real.log (p n).toReal) atTop (nhds C)) :
         ∀ᶠ n : ℕ in atTop, 0 < p n := by
@@ -185,11 +178,10 @@ lemma exists_slow_inverseTime_block_rates
           (-scale n) (scale n))).toReal ≤ Real.log (rangeProb (k n) n).toReal ∧
         Real.log (rangeProb (k n) n).toReal ≤
           Real.log (rangeRef (k n)).toReal + Real.log 2) ∧
-      ∀ i : Fin 7, 0 < endProb i (k n) n ∧
+      ∀ i : I, 0 < endProb i (k n) n ∧
         Real.log (endRef i (k n)).toReal - Real.log 2 ≤ Real.log (endProb i (k n) n).toReal ∧
         Real.log (endProb i (k n) n).toReal ≤
-          Real.log (P (fullSegmentCorridorEvent X 0 (time n : ℝ≥0)
-            (-scale n) (scale n))).toReal := by
+          Real.log (rangeProb (k n) n).toReal := by
     filter_upwards [hextra, hktop.eventually_gt_atTop 1, hrefPos.1,
       eventually_all.2 hrefPos.2, hcenterPos, hscale.eventually_gt_atTop 0]
       with n he hkn hrpos hepos hcpos hx
@@ -225,7 +217,20 @@ lemma exists_slow_inverseTime_block_rates
     refine ⟨hi.1, hi.2, ?_⟩
     apply Real.log_le_log (ENNReal.toReal_pos hi.1.ne' (measure_ne_top _ _))
     apply ENNReal.toReal_mono (measure_ne_top _ _)
-    exact measure_mono (fun _ hω => hω.1)
+    change P _ ≤ P (rationalHorizonTubeEvent X (time n : ℝ≥0) (2 * scale n))
+    have hevent := h.unitIntervalPathLaw_measure_scaled_rangeInOpenIntervalEndsIn
+      (time n : ℝ≥0) (inv_pos.2 hx) (d i - 1) (d i + 1) (l i) (u i)
+    simp only [div_inv_eq_mul] at hevent
+    change P (fullSegmentCorridorReturnEvent X 0 (time n : ℝ≥0)
+      ((d i - 1) * scale n) ((d i + 1) * scale n)
+      (l i * scale n) (u i * scale n)) ≤ _
+    rw [← hr, ← hevent]
+    apply measure_mono
+    intro f hf
+    obtain ⟨δ, hδ, hf⟩ := hf.1
+    refine ⟨2 * δ, by positivity, fun s t => ?_⟩
+    rw [Real.dist_eq, abs_le]
+    constructor <;> linarith [(hf s).1, (hf s).2, (hf t).1, (hf t).2]
   have hrangeLog : Tendsto (fun n => (a n)⁻¹ ^ α *
       Real.log (rangeProb (k n) n).toReal) atTop (nhds C) := by
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' hcenterLog
@@ -236,10 +241,10 @@ lemma exists_slow_inverseTime_block_rates
       have he := mul_le_mul_of_nonneg_left hn.1.2.2
         (Real.rpow_nonneg (inv_nonneg.2 (hapos n).le) α)
       simpa only [mul_add] using he
-  have hendLog (i : Fin 7) : Tendsto (fun n => (a n)⁻¹ ^ α *
+  have hendLog (i : I) : Tendsto (fun n => (a n)⁻¹ ^ α *
       Real.log (endProb i (k n) n).toReal) atTop (nhds C) := by
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le'
-      (by simpa only [zero_mul, sub_zero] using (hendRef i).sub (hzero.mul_const (Real.log 2))) hcenterLog
+      (by simpa only [zero_mul, sub_zero] using (hendRef i).sub (hzero.mul_const (Real.log 2))) hrangeLog
     · filter_upwards [hdata] with n hn
       have he := mul_le_mul_of_nonneg_left (hn.2 i).2.1
         (Real.rpow_nonneg (inv_nonneg.2 (hapos n).le) α)

@@ -2086,3 +2086,127 @@ Pinned toolchain `leanprover/lean4:v4.36.0-rc2`, Mathlib
 The reports and compiler logs remain ignored under `.lake/`. No thesis source,
 PDF, dependency pin or `main` branch is modified. These checks certify the
 statements implemented above, not the still-open finite-partition rate.
+
+## Uniform starting cores on slow source blocks (2026-12-03)
+
+### Source route and bounded implementation choice
+
+Theorem 4, §5, p. 765 invokes the preceding block proof; Lemma 3 (31)--(34),
+pp. 761--763, supplies its window comparisons. The existing proof already
+retained the range upper comparison and seven endpoint comparisons before
+choosing one slow multiplier. Rebuilding that selector or a new path-law
+convergence argument would repeat its core work. Instead, the same selector
+now retains an arbitrary finite family of translated corridors of the same
+width, with arbitrary interior terminal windows. The original seven windows
+are its instance in `Horizon`, with their endpoint-bin geometry unchanged.
+The probability upper bound for a translated corridor is its range event,
+not a centered-corridor inclusion (which would be false). All fixed-family
+eventual bounds are intersected before selecting the growing multiplier.
+
+### Exact implemented statement and proof
+
+`IsLevyProcess.exists_slow_uniformReturn_log_lower` retains scalar stable
+attraction, its inverse normalization, the original index-one sine condition,
+`xₙ→∞`, `xₙ/Bₙ→0`, and two-sided stable mass. It adds only explicit geometry
+for the requested event: `w>0`, an open-cover
+radius `δ>0` with `w+δ≤1`, and a separately chosen interior terminal subwindow
+`-w<v₁<v₂≤w` with `l+δ≤v₁` and `v₂≤u−δ`. The target terminal window may
+extend to, or beyond, a corridor boundary; it need only contain such a subwindow. There is no new moment, boundary-nullity or input source rate.
+
+The conclusion constructs the same stable range constant `C<0`, deterministic
+integer block times `mₙ→∞` with `mₙ/n→0` and `κ(xₙ)/mₙ→0`, and one positive
+sequence `pₙ` such that, eventually simultaneously for **every** `-w<z<w`,
+
+```text
+pₙ ≤ P(fullSegmentCorridorReturnEvent X 0 mₙ
+          ((-1-z)xₙ) ((1-z)xₙ) ((l-z)xₙ) ((u-z)xₙ)),
+κ(xₙ)/mₙ * log pₙ → C / w^α.
+```
+
+The event controls `z xₙ + (X_s−X_0)` with a positive uniform corridor
+margin and an open terminal window. It is not merely a pointwise-strict
+corridor. Mathlib's `totallyBounded_Ioo` and
+`Metric.finite_approx_of_totallyBounded` give finitely many centres
+`zᵢ∈(-w,w)` with `|z−zᵢ|<δ` for every `z∈(-w,w)`. No compactness,
+closedness or separate measurability assumption on a starting subset is needed.
+The prototype increment corridor is `(-zᵢ−w,-zᵢ+w)xₙ`, with terminal
+window `(v₁−zᵢ,v₂−zᵢ)xₙ`. Its containment in the target for every start
+in that cover element follows from `w+δ≤1`; it uses the existing deterministic
+segment-event monotonicity and holds at every real time, including endpoints.
+The prototype family uses spatial scale `w xₙ`, so each source block log rate
+is `C` at that scale. Taking the attained finite minimum preserves this
+limit, and regular variation `κ(w xₙ)/κ(xₙ)→w^α` gives `C/w^α`.
+The finite family is nonempty because it covers zero (`w>0`). In particular,
+any compact starting core contained in this inner interval is covered, but
+compactness is not a theorem hypothesis.
+
+The generic finite-minimum argument has been moved from the old private
+seven-window helper to `Asymptotics.tendsto_mul_log_iInf`. It needs neither
+positive probabilities nor a sign restriction on its arbitrary normalizer;
+positivity of this source lower sequence is proved separately. The stable
+centered/range constant identification is also shared rather than copied.
+
+### Remaining proof boundary
+
+This closes the uniform-start lower bound **on the selected slow blocks**.
+It does not supply the endpoint rate for an arbitrary prescribed local horizon
+`Tₙ/n→ℓ>0`, nor a terminal remainder of noninteger length. Restricting a longer
+block retains its corridor but does not retain its terminal window; a ratio of
+horizons tending to one alone is therefore insufficient. Those cell bounds
+(and their finite-partition energy assembly) remain open. The existing real-time
+prefix identities and arbitrary-target inner/outer equalities remain available;
+they are not themselves logarithmic rate estimates. Complete Theorem 4 is not
+claimed. The implemented proof follows the finite-cover/window-shrinking route
+and introduces no alternative asymptotic strategy.
+
+For the remaining noninteger fixed-multiplier comparison, a bounded final
+interval is a potentially shorter bridge than a new J₁ restriction theorem:
+compare with the ceiling horizon in a narrower terminal window, and exclude
+a terminal increment larger than `η xₙ`. The fixed-unit càdlàg range tail
+vanishes as `xₙ→∞`. This comparison must be proved at a fixed multiplier,
+where the stable reference window has positive fixed mass, before the slow
+diagonal. Subtracting an unspecified `o(1)` error from an already exponentially
+small source block probability would not justify a relative or log bound.
+This bridge is a remaining proof obligation, not an added theorem assumption.
+
+The public geometry was audited once more before submission: the inner
+terminal interval is independent of the starting-cover radius. Reusing
+`(l+δ,u−δ)` as the only prototype interval would impose an unnecessary
+coupling and exclude some windows reaching a corridor boundary. Separate
+`innerLower, innerUpper` remove that restriction. The required regression now
+checks both a narrow terminal window and a window reaching both corridor
+boundaries, together with the same compact starting interval. It also checks
+the inner-probability consequence at a noninteger physical time using existing
+null-measurability, without claiming the remaining noninteger rate estimate.
+
+The bounded-duration tool for that remaining bridge already exists and should
+be reused: `HasStationaryIncrements.eventually_uniform_measure_smul_increment_le`
+and `tendstoInMeasure_smul_increment_of_bounded_duration` in
+`Probability/Process/StationaryIncrements/Convergence.lean`. They require no
+independence or moments and allow arbitrary deterministic starting times. The
+remaining work is the prefix-and-terminal-window event comparison, ceiling-time
+ratio bookkeeping, and the open-window limit, not a new short-increment theorem.
+At fixed multiplier, use an inner endpoint interval, bound the bounded-duration
+terminal increment by its margin, and only then take the finite-family eventual
+intersection and slow diagonal. The noninteger *scalar* remainder is also already
+handled by `Levy/DomainOfAttraction/RealTime`; it is not a whole-path rate theorem.
+
+### Final verification of the unrestricted inner-core interface
+
+The final run follows both geometric interface weakenings above. Toolchain
+`leanprover/lean4:v4.36.0-rc2`, pinned Mathlib
+`26573066084e6e2aa8526ea358bc43b66d96f970`; no dependency changes.
+
+- `python3 scripts/check.py --public-api --output-dir .lake/mogulskii-uniform-open-required`:
+  actual process exit 0, all six steps exit 0. Full production build: 12,309
+  tasks; all 183 required Lean regressions and reviewed axiom inventories pass.
+  All 67 tooling tests, import boundaries and style for 1,958 modules pass.
+  Total wall 210.579s, aggregate child CPU 385.240s.
+- `python3 scripts/check.py --scope literature --output-dir .lake/mogulskii-uniform-open-literature`:
+  actual process exit 0; all 17 independent advisory entries pass. Total wall
+  62.450s, aggregate child CPU 78.305s.
+
+Compiler diagnostics and reports, including intermediate implementation checks,
+remain ignored under `.lake/`. These checks do not certify the still-open
+prescribed-horizon or finite-partition source rates. Thesis sources and PDFs,
+`main`, dependency pins and external library sources are untouched.

@@ -11,6 +11,7 @@ import Probability.Process.IndepIncrements.Corridor.Blocks
 import Probability.Process.IndepIncrements.Corridor.EndpointBlocks
 import Analysis.Asymptotics.Scale.Block.Count
 import Mathlib.Data.Fintype.Lattice
+import Analysis.Asymptotics.Sequence.LogSum
 
 /-!
 # Full-horizon logarithmic bounds on the same slow blocks
@@ -36,19 +37,6 @@ open scoped Topology NNReal ENNReal
 set_option backward.isDefEq.respectTransparency false
 
 namespace ProbabilityTheory.IsLevyProcess
-
-private lemma tendsto_window_minimum_log {p : Fin 7 → ℕ → ℝ≥0∞}
-    {r : ℕ → ℝ} {C : ℝ}
-    (hp : ∀ i, Tendsto (fun n => r n * Real.log (p i n).toReal) atTop (nhds C)) :
-    Tendsto (fun n => r n * Real.log (⨅ i : Fin 7, p i n).toReal) atTop (nhds C) := by
-  rw [Metric.tendsto_nhds]
-  intro δ hδ
-  filter_upwards [eventually_all.2 (fun i => (hp i).eventually (Metric.ball_mem_nhds C hδ))]
-    with n hn
-  obtain ⟨i, hi⟩ := Finite.exists_min (fun i : Fin 7 => p i n)
-  have he : (⨅ j : Fin 7, p j n) = p i n := le_antisymm (iInf_le _ i) (le_iInf hi)
-  rw [he]
-  exact hn i
 
 lemma exists_inverseTime_horizon_log_bounds
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
@@ -86,9 +74,26 @@ lemma exists_inverseTime_horizon_log_bounds
           stableScaleTime α (ν : Measure ℝ) (scale n) / (n : ℝ) *
             Real.log (P (fullSegmentCorridorEvent X 0 (n : ℝ≥0)
               (-scale n) (scale n))).toReal ≤ upper n) := by
+  have hwindowBounds (i : Fin 7) :
+      -1 < (Corridor.EndpointBlocks.shift i - 1) * ε ∧
+        (Corridor.EndpointBlocks.shift i - 1) * ε <
+          (Corridor.EndpointBlocks.shift i + 1) * ε ∧
+        (Corridor.EndpointBlocks.shift i + 1) * ε ≤ 1 := by
+    have hi := i.isLt
+    have hin : (i.val : ℝ) ≤ 6 := by exact_mod_cast (show i.val ≤ 6 by omega)
+    have hi0 : (0 : ℝ) ≤ i.val := Nat.cast_nonneg _
+    dsimp [Corridor.EndpointBlocks.shift]
+    constructor
+    · nlinarith
+    constructor <;> nlinarith
   obtain ⟨k, hkpos, _, _, htimeSmall, htimePos, hrangePos, hrangeRate, hendPos, hendRate⟩ :=
     h.exists_slow_inverseTime_block_rates ν μ hν hY hDOA hcenter hinverse hscale hsmall
-      hcdf hEscape hRange hε hεsmall
+      hcdf hEscape hRange (fun _ : Fin 7 => 0)
+      (fun i => (Corridor.EndpointBlocks.shift i - 1) * ε)
+      (fun i => (Corridor.EndpointBlocks.shift i + 1) * ε)
+      (fun _ => by norm_num) (fun i => (hwindowBounds i).1)
+      (fun i => (hwindowBounds i).2.1) (fun i => (hwindowBounds i).2.2)
+  simp only [zero_sub, zero_add, neg_one_mul, one_mul] at hrangePos hrangeRate hendPos hendRate
   let κ := stableScaleTime α (ν : Measure ℝ)
   let time (n : ℕ) := k n * Asymptotics.floorBlockLength (fun n => κ (scale n)) n
   let p (i : Fin 7) (n : ℕ) := P (fullSegmentCorridorReturnEvent X 0 (time n : ℝ≥0)
@@ -114,7 +119,7 @@ lemma exists_inverseTime_horizon_log_bounds
   have hcover : Tendsto (fun n => (time n : ℝ) / (n : ℝ) * ((n / time n + 1 : ℕ) : ℝ))
       atTop (nhds 1) := by
     simpa only [Nat.cast_add, Nat.cast_one, mul_add, mul_one, add_zero] using hcount'.add htimeSmall
-  have hminimum := tendsto_window_minimum_log hendRate
+  have hminimum := Asymptotics.tendsto_mul_log_iInf hendRate
   refine ⟨lower, upper, ?_, ?_, ?_⟩
   · simpa only [one_mul] using hcover.mul hminimum
   · simpa only [one_mul] using hcount'.mul hrangeRate

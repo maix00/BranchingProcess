@@ -1741,3 +1741,22 @@ existing mathematical owners and are called by this proof chain.
   the existing inner measure, for arbitrary measures and arbitrary sets.
 - All are complete reusable mathematical statements and stay outside `Lemmas/`.
   No new proof-only grouping or parallel generic framework is introduced.
+
+### Uniform source starting cores (2026-12-03)
+
+`Levy/DomainOfAttraction/Corridor/UniformReturn` is a reusable source-process
+result, outside `Lemmas/`: one positive lower sequence controls all starts in
+the entire inner starting interval on selected slow blocks, without a compactness
+assumption. It reuses native total-boundedness and finite approximation. The finite-family selector
+and its comparisons stay in the sole `Corridor/Lemmas/LogarithmicRate/` proof
+chain. They now accept arbitrary finite translated window families. `Horizon`
+instantiates the original seven windows; no seven-window implementation is
+retained alongside the generalized proof.
+
+The finite-minimum log-limit argument is deterministic and now belongs to
+`Analysis/Asymptotics/Sequence/LogSum`; the old private specialized copy in
+`Horizon` is removed. The shared stable centered/range constant is identified
+once by `IsStableLevyProcess.exists_jointCorridorEscapeRate` under the existing
+stable path-law owner; source rate proofs reuse it. None of these moves puts
+complete reusable mathematics inside `Lemmas/`, introduces a new law, or leaves
+a compatibility alias.

@@ -223,23 +223,7 @@ theorem corridor_logRate_of_stable_attraction
         Real.log (P (fullSegmentCorridorEvent X 0 (n : ℝ≥0) (-scale n) (scale n))).toReal)
         atTop (nhds C) := by
   have h := IsLevyProcess.of_rightContinuous hstart h hstationary hright
-  have hQ := hY.isStableClockProcessLaw_unitIntervalPathLaw
-  obtain ⟨C, hC, hEscape⟩ := hQ.exists_centeredCorridorEscapeRate_of_isStableLevyProcess hY hcdf
-  obtain ⟨D, hRange⟩ := hQ.hasStableProcessEscapeRate_of_isStableLevyProcess hY hcdf
-  obtain ⟨E, _, hbaseE, hcenterE⟩ := hY.exists_centeredCorridor_escape_rate hcdf
-  have hcenterC : Tendsto (stableCenteredLogRate P' Y α) (𝓝[>] (0 : ℝ)) (nhds C) := by
-    have heq : (fun a : ℝ => a ^ α * Real.log
-        ((hY.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ))
-          (stableProcessCenteredCorridor a)).toReal) = stableCenteredLogRate P' Y α := by
-      funext a
-      rw [hQ.measure_stableProcessCenteredCorridor_eq hY a]
-      rfl
-    rw [← heq]
-    exact hEscape.tendsto
-  have hEC : E = C := tendsto_nhds_unique hcenterE hcenterC
-  have hDC : D = C := tendsto_nhds_unique
-    (hRange.tendsto_stableRangeLogRate_of_isStableLevyProcess hY) (hEC ▸ hbaseE)
-  subst D
+  obtain ⟨C, hC, hEscape, hRange⟩ := hY.exists_jointCorridorEscapeRate hcdf
   let κ := stableScaleTime α (ν : Measure ℝ)
   let probability (n : ℕ) := P (fullSegmentCorridorEvent X 0 (n : ℝ≥0) (-scale n) (scale n))
   let rate (n : ℕ) := κ (scale n) / (n : ℝ) * Real.log (probability n).toReal
