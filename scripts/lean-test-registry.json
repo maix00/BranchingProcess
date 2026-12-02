@@ -2457,6 +2457,13 @@
         "ProbabilityTheory.IsLevyProcess.eventually_corridorLog_le_energyRate",
         "ProbabilityTheory.IsLevyProcess.tendsto_corridorLog_eq_energyRate"
       ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/MogulskiiM.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.IsLevyProcess.finiteCorridorUnion_rate",
+        "ProbabilityTheory.HasIndepIncrements.approximableSet_innerOuterRate_of_stable_attraction"
+      ]
     }
   }
 }

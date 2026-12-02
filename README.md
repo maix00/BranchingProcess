@@ -127,14 +127,14 @@ normalization or additive state space.
 | Full-horizon corridor escape rate | For right-continuous zero-start stationary independent-increment processes under scalar stable attraction, the original index-one centering, `κ(Bₙ)/n→1`, `xₙ→∞`, `xₙ/Bₙ→0`, and two-sided stable mass, the actual corridor through real `Tₙ/n→ℓ` is eventually positive and `κ(xₙ) log P(corridor)/n→ℓ*C`, with stable range constant `C<0`; no extra moment, target tightness or boundary-null premise | [`Corridor/LogarithmicRate`](Probability/Process/Levy/DomainOfAttraction/Corridor/LogarithmicRate.lean) |
 | Uniform source endpoint rate | Under the same scalar-attraction assumptions, at every real `Tₙ/n→ℓ>0`, `κ(xₙ) log P(corridor and endpoint window)/n→ℓ*C` uniformly over each fixed interior starting interval. The open terminal window need only intersect the corridor interior; no moment or boundary-nullity premise | [`Corridor/EndpointLogarithmicRate`](Probability/Process/Levy/DomainOfAttraction/Corridor/EndpointLogarithmicRate.lean) |
 | Stable Lévy functional limit | For `0<α≤2`, scalar attraction with the original sine centering at index one gives actual continuous-time J₁ tightness and convergence to a specified strictly stable Lévy path law. The Gaussian endpoint uses normal-domain truncation and no finite-variance or full-prefix positivity premise | [`DomainOfAttraction/PathLaw`](Probability/Process/Levy/DomainOfAttraction/PathLaw.lean) |
-| Source finite-partition energy rate | Under the same scalar attraction, every continuous-admissible step corridor has eventual positive probability and normalized log limit `C*2^α*energy`; includes infinite-width cells, with no added source moment or boundary-nullity premise. General M-class assembly remains open | [`Partition/Energy`](Probability/Process/Levy/DomainOfAttraction/Partition/Energy.lean) |
-| Mogul'skii small deviations | Discrete stable-domain, stable-process and finite-variance path-class rates, with explicit approximation and measurability hypotheses. In the finite-variance case the energy coefficient is `−π²σ²/2` | [`Mogulskii/Theorems`](Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Theorems.lean) |
+| Source finite-partition energy rate | Under the same scalar attraction, every continuous-admissible step corridor has eventual positive probability and normalized log limit `C*2^α*energy`; includes infinite-width cells, with no added source moment or boundary-nullity premise. General M-class rates follow through the entry below | [`Partition/Energy`](Probability/Process/Levy/DomainOfAttraction/Partition/Energy.lean) |
+| Mogul'skii small deviations | Discrete stable-domain, stable-process, finite-variance and actual homogeneous-process path-class rates. Theorem 4 covers the original relative M class with unique positive energy and matching inner/outer rates, without target measurability or extra source moments | [`Mogulskii/Theorems`](Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Theorems.lean) · [source M rate](Probability/Process/Levy/DomainOfAttraction/PathClass/Rate.lean) |
 
-The Mogul'skii entry identifies Theorems 1–3 of A. A. Mogul'skii, *Small
-Deviations in a Space of Trajectories*, DOI
-[10.1137/1119081](https://doi.org/10.1137/1119081). Theorem 4 for the full
-source process remains open; a theorem for its discrete skeleton is not
-counted as that result.
+The Mogul'skii entry identifies Theorems 1–4 of A. A. Mogul'skii (1974),
+[*Small Deviations in a Space of Trajectories*, English translation (1975)](https://doi.org/10.1137/1119081). Each entry records its exact
+hypotheses and path-space convention; general relative-M targets use matching
+inner and outer probabilities rather than an implicit measurability assumption.
+The finite-variance energy coefficient remains `−π²σ²/2`.
 
 ## Build and contribute
 

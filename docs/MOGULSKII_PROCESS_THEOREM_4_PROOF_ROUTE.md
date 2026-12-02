@@ -1,12 +1,12 @@
 # Mogul'skii Theorem 4: source-faithful formalization route
 
-Current checkpoint (2026-12-03): the actual source centered rate, prescribed
-real-horizon endpoint rate uniform over fixed interior starting intervals,
-and exact finite-partition step-corridor energy rate are proved. The latest
-entry is `IsLevyProcess.tendsto_corridorLog_eq_energyRate`. General M-class
-finite-union and relative-approximation assembly remains open. Earlier
-checkpoint sections below are historical; the latest section records the
-closed finite-partition theorem. Complete Theorem 4 is not claimed.
+Current checkpoint (2026-12-03): Theorem 4 is proved for the original general
+relative M class, with matching inner/outer rates and unique positive common
+energy, in `HasIndepIncrements.approximableSet_innerOuterRate_of_stable_attraction`.
+The finite-union entry is `IsLevyProcess.finiteCorridorUnion_rate`. The native
+step-corridor, centered, uniform endpoint and source-representation components
+remain available. Earlier checkpoint sections below are historical; the latest
+section gives the completed source statement and assumption audit.
 
 ## Source statement
 
@@ -2568,3 +2568,86 @@ all 17 entries. `BranchingProcessTest/Probability/Process/Levy/PartitionEnergy`
 now checks the exact energy-limit public signature and audits the new generic
 block product, canonical increment law, range transport and upper/limit entries.
 No thesis source, PDF, dependency pin or main branch was changed.
+
+
+## General M assembly: original source statement closed (2026-12-03)
+
+The Russian original was checked directly: p. 755 defines D(0,1) with the
+terminal-left convention; §1 (9)--(13), pp. 756--758, defines finite corridors,
+positive-minimum-energy finite unions, inner/outer inclusions and vanishing
+energy gap; Theorem 4, p. 765, states the same general-M asymptotic for
+`ξ(nt)/x(n)` and explicitly repeats Theorem 1's proof. In the ambient closed-
+interval càdlàg space the exact counterpart is the existing
+`HasRelativeVanishingEnergyGapApproximation α terminalLeftPathSpace G`.
+No new definition of M, law or normalized source model was introduced.
+
+The principal declaration is
+`ProbabilityTheory.HasIndepIncrements.approximableSet_innerOuterRate_of_stable_attraction`
+in `Levy/DomainOfAttraction/PathClass/Rate`. For the original a.e. right-
+continuous, zero-start, stationary independent-increment source, the same scalar
+attraction/sine-centering, inverse norming and two-scale conditions imply
+
+```text
+∃ C<0, HasStableProcessEscapeRate α μ stablePathLaw C ∧
+  ∃! H, H is the common energy of a relative approximation,
+    0<H≤energy(A.inner 0),
+    inner and outer target probabilities are eventually positive,
+    κ(xₙ)/n * log P_*(normalizedPathₙ ∈ G) → C*2^α*H,
+    κ(xₙ)/n * log P^*(normalizedPathₙ ∈ G) → C*2^α*H.
+```
+
+`normalizedPathₙ` in the statement is the existing canonical realization of
+`t↦X(nt)` followed by spatial scaling `1/xₙ`, on the original probability
+space. Existing simultaneous evaluation identities identify that realization
+with the original process a.s. at each deterministic n. The theorem derives
+càdlàg regularity via `IsLevyProcess.of_rightContinuous`, instead of adding it
+as an input. The source may have infinite variance, including the index-two
+attraction branch. There is no target-measurability, boundary-event-nullity,
+extra moment, assumed energy-limit or source functional-tightness premise.
+The α=1 sine condition and inverse normalization are retained exactly. The
+factor `2^α` converts the native half-width-one escape constant to the source's
+full-width energy convention.
+
+The three one-file support lemmas (scalar sign conversion, step-rate data
+and finite-union rate data) are private. The assembly follows these steps:
+
+1. The existing scalar slow-variation theorem gives `κ(xₙ)/n→0`; eventual
+   positivity yields `gₙ=−(κ(xₙ)/n)⁻¹→−∞`. Mathlib `Measure.map_apply₀`
+   transports *null-measurable* corridor probabilities from the canonical
+   horizon law to the original space. It is not restricted to Borel corridors.
+   The exact finite-partition theorem then gives the generic negative-
+   denominator step rates.
+2. The existing finite-union rate theorem adds no new probabilistic argument:
+   it gives the minimum component energy and null-measurability/positivity.
+   `IsLevyProcess.finiteCorridorUnion_rate` exposes the actual-source result.
+3. For the relative-M proof, apply `terminalLeftPath` internally so **every**
+   represented path lies in the relative domain. The previously proved a.e.
+   terminal-left identity gives the same finite-union rates and the same
+   arbitrary target's inner/outer probabilities. The existing relative
+   approximation theorem derives cross-energy order, convergence, positivity
+   and the asymptotic squeeze. Its energy-uniqueness theorem proves independence
+   from the approximation witness. Return to the unmodified actual path in
+   the public conclusion; there is no change of process law or hidden
+   measurability assumption on G.
+
+Ownership: the public source results are at `Levy/DomainOfAttraction/PathClass`;
+all three one-file adapters are private, so no new Lemmas group is needed.
+The general finite-union/relative structures and proofs remain in their
+existing measure/path probability owners, and the stable/discrete special
+regimes are not made to assume stronger source-process premises. Historical
+Theorem 4 now imports this genuine source entry directly, with no aliases.
+No mathematical obligation in the original relative-M assembly remains open.
+The countable-union or arbitrary path-set cases outside the defined M class
+are not asserted. Thesis sources, PDFs and main remain frozen.
+
+
+Verification for the completed M checkpoint: `.lake/mogulskii-general-m-required`
+records all six full required steps at exit 0: 67 tooling tests, 12,337 build
+tasks, visualizer validation, 186 required Lean entries with axiom checks,
+import boundaries and Mathlib style on 1,972 production modules. The subsequent
+independent literature run `.lake/mogulskii-general-m-literature` exited 0 for
+all 17 entries. The new `BranchingProcessTest/Probability/Process/Levy/MogulskiiM`
+imports the historical theorem entry and checks the index-two original-source
+M theorem with arbitrary target, no source variance or measurability premise,
+and no assumed energy convergence. Both new public entries are axiom-audited.
+Only Lean code, Lean tests and internal documentation were changed.

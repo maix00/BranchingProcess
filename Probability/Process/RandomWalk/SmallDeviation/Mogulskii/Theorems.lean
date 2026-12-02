@@ -15,9 +15,7 @@ public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Dis
 public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.PathClass.Rate
 public import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Rate
 
-public import Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate
-public import Probability.Process.Levy.PathLaw.TerminalLeft
-public import Probability.Process.Levy.DomainOfAttraction.Corridor.UniformReturn
+public import Probability.Process.Levy.DomainOfAttraction.PathClass.Rate
 
 /-!
 # Main theorem entry points for Mogul'skii small deviations
@@ -32,12 +30,12 @@ a Space of Trajectories,” *Theory of Probability and Its Applications* 19(4)
 ## Public declarations
 
 **Formalization status.** This is the Lean import entry for A. A. Mogul'skii's
-four theorems. Its imports make the formalized interfaces for Theorems 1–3
-available to clients, and the entries below give their source formulas, Lean
-declarations, and hypotheses. Theorem 4's centered rate and original-process
-path representation are proved; its general path-class conclusion remains open.
-Its source statement and missing proof interfaces are recorded in
-`docs/MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md`.
+four theorems. The entries below identify each source formula, declaration
+and explicit hypotheses. Theorem 4 now includes the actual-source finite
+partition, finite-union and general relative-M inner/outer rates. The
+original right-continuous model is regularized without extra moments; the
+terminal-left source convention is identified almost surely, including
+nonmeasurable targets through their inner/outer probabilities.
 
 * **Theorem 1, equation (15):** the discrete random-walk small-deviation rate
   in the stable domain of attraction. For $0<\alpha\le2$,
@@ -91,23 +89,23 @@ Its source statement and missing proof interfaces are recorded in
   $\log\mathbb P(\xi(n\cdot)/x(n)\in G)\sim
   C H_\alpha(G)n x(n)^{-\alpha}L^*(x(n))$
   with the same $C<0$ as Theorem 1,
-  when $x(n)\to\infty$ and $x(n)/B(n)\to0$. The centered full-horizon
-  fragment is `HasIndepIncrements.corridor_logRate_of_stable_attraction`,
-  generalized to real horizons `Tₙ/n→ℓ` with normalized log rate `ℓ*C`.
-  The source right-continuous model is regularized by `of_rightContinuous`;
-  `unitIntervalPathLaw_prefix` identifies arbitrary real-time prefixes, and
-  `ae_terminalLeft_scaled_unitIntervalPath_eq` identifies the source terminal
-  convention almost surely. These representation results do not establish
-  finite-partition energy rates or the general $\mathfrak M$ statement.
-  `IsLevyProcess.exists_slow_uniformReturn_log_lower` gives common positive
-  endpoint-return lower bounds for every start in an entire inner interval,
-  on selected slow blocks; its rate is `C/w^α` for a shrunk half-width `w`.
-  `HasIndepIncrements.endpoint_logRate_of_stable_attraction` proves the
-  source endpoint log rate at real `Tₙ/n→ℓ>0`, uniformly over every fixed
-  interior starting interval. The open endpoint window need only intersect
-  the corridor interior; no boundary-nullity or source moment is added.
-  The remaining source finite-partition energy rates and general M-class
-  assembly are audited in `docs/MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md`.
+  when $x(n)\to\infty$ and $x(n)/B(n)\to0$.
+  `ProbabilityTheory.HasIndepIncrements.approximableSet_innerOuterRate_of_stable_attraction`
+  in `Probability.Process.Levy.DomainOfAttraction.PathClass.Rate` proves the
+  source statement for `HasRelativeVanishingEnergyGapApproximation α
+  terminalLeftPathSpace G`, with a unique positive common approximation
+  energy and matching inner/outer rates; target measurability is not assumed.
+  `ProbabilityTheory.IsLevyProcess.finiteCorridorUnion_rate` gives the
+  finite-union rate from the minimum component energy, and
+  `ProbabilityTheory.IsLevyProcess.tendsto_corridorLog_eq_energyRate` gives
+  the finite-partition step rate. All are derived from the same source
+  centered/endpoint estimates and generic finite-union/relative approximation
+  arguments. The native range-escape constant uses half-width one, so the
+  full-width energy coefficient is `2^α*C` (the C in the source formula).
+  Raw right continuity is converted by `IsLevyProcess.of_rightContinuous`,
+  and existing terminal-left path identities transfer both inner and outer
+  probabilities to the actual source path representation. No source moment,
+  target tightness, boundary-nullity or assumed energy-limit premise is added.
 
 The other directories below `Mogulskii/` organize supporting mathematical
 interfaces rather than additional main theorems of the 1974 article:

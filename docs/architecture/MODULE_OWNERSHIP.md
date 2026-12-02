@@ -1862,3 +1862,17 @@ from it. The source Horizon helper reuses its original slow upper sequence
 for both corridor and range events. Deterministic scaled-corridor inclusion
 now belongs to generic Path partition Range, with no Stable-path alias.
 General M-class finite-union/approximation assembly remains open.
+
+
+### Actual-source general relative M rate (2026-12-03)
+
+`Levy/DomainOfAttraction/PathClass/Rate` owns finite-union and general relative
+M rates of the actual homogeneous process. The scalar sign conversion and source step/finite-union rate-data
+adapters used only in this module are private. The module reuses Mathlib
+`Measure.map_apply₀` for null-measurable source-law transport, the existing
+finite-union theorem, and the existing relative energy convergence/uniqueness
+and inner/outer squeeze. Terminal-left modification is an internal proof
+representation; the public events use the original canonical source path and
+original probability space. No second M structure, law or approximation
+implementation, public compatibility alias or extra source moment condition
+was added. The historical Mogulskii theorem entry imports this result owner.
