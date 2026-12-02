@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The a = 0 entrance and continuation argument — BranchingProcess</title><meta name="description" content="A readable proof of the single-root first-moment N-BRW endpoint limit, with a diagram of the stopped entrance, fresh continuation and failure truncation."><meta name="robots" content="index,follow"><link rel="canonical" href="https://maix00.github.io/BranchingProcess/proofs/single-root/"><link rel="stylesheet" href="../../site.css"><link rel="stylesheet" href="../proofs.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="../../">Branching<span>Process</span></a><nav aria-label="Main navigation"><a href="https://maix00.github.io/BranchingProcess/mathematics/">Mathematics</a><a href="https://maix00.github.io/BranchingProcess/api/">Lean API</a><a href="https://maix00.github.io/BranchingProcess/lab/">Interactive lab</a><a href="https://maix00.github.io/BranchingProcess/simulation/">Simulation</a><a href="https://maix00.github.io/BranchingProcess/proofs/" >Readable proofs</a></nav></header><main id="main" class="proof-page"><p class="eyebrow">Source-mapped mathematical exposition · pilot</p><h1>The a = 0 entrance and continuation argument</h1><aside class="provenance"><strong>Preflight snapshot, not the published main theorem version.</strong><p>Source commit <a href="https://github.com/maix00/BranchingProcess/tree/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8"><code>0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8</code></a> · <a href="https://github.com/maix00/BranchingProcess/actions/runs/46827088737">successful Lean CI at that commit</a>. Compared with main <code>54b7d0b983</code>. Lean checks the formal declarations; it does not certify the semantic equivalence of this prose. The mathematical exposition and selected dependency links were reviewed against the source; they are not an automatic proof translation or a complete dependency graph.</p></aside><p class="lead">Under the assumptions on the endpoint page, start from one particle at zero. For Nₙ → ∞ and Hₙ/(log Nₙ)³ → t &gt; 0, the actual endpoint satisfies E|Mₙ/log Nₙ − π²σ²t/2| → 0.</p><div class="formula" role="math" aria-label="a = 0: E|Mₙ / log Nₙ − c₀t| → 0">a = 0: E|Mₙ / log Nₙ − c₀t| → 0</div><p class="scope">The growth exponent and entrance budget are chosen for each error tolerance. The uniform estimate below concerns deterministic remaining horizons in a shrinking window, not uniform-in-time convergence of the random trajectory.</p><section id="assumptions"><h2>Model and hypotheses</h2><p>The child family may be countably infinite; its law is <code>StepLaw ℕ ℕ ℝ</code> with the measurable ordering used in Lean. Children are nonempty almost surely. Write Xᵢ for the child potential and W = ∑ᵢ exp(−Xᵢ). Boundary normalization is E[W] = 1. The tilted child law μ̂, obtained by weighting a family-child pair by exp(−Xᵢ), has mean zero and second moment σ² ∈ (0,∞).</p><p>The reproductive assumption is x² μ̂{log W + Xᵢ &gt; x} → 0 as x → ∞ (<code>HasSpinalWeightTail</code>). The leftmost moment is E[Y⁺] &lt; ∞, where Y is the ordered leftmost displacement. Boundary normalization controls Y⁻. Neither independence of the family weight and distinguished displacement nor an exponential/fourth leftmost moment is added.</p><p><a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Assumptions/SpinalWeightTail.lean#L105">Exact weak-tail predicate</a> · <a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Assumptions/Moments.lean#L99">Exact moment predicate</a></p></section><nav aria-label="Proof steps"><ol><li><a href="#step-1">Fix the error budget before the entrance</a></li><li><a href="#step-2">Split at a successful stopped entrance</a></li><li><a href="#step-3">Control every remaining horizon in the window</a></li><li><a href="#step-4">Truncate the failure contribution with a first moment</a></li><li><a href="#step-5">Apply the shared L¹ closure</a></li></ol></nav><section id="step-1"><h2>1. Fix the error budget before the entrance</h2><p>Fix ε &gt; 0 and put η = ε/6. Boundary normalization and positive centered spinal variance imply supercriticality. The logarithmic growth-trial construction selects a displacement cutoff M, a growth factor ρ &gt; 1 and an exponent α ∈ (0,1) with Mα/log ρ &lt; η. A bounded supercritical subfamily supplies growth while the comparison is constructed inside the original selected process. Set K = ⌊η log N/(M+1)⌋. These parameters depend on ε; a fixed entrance loss cannot prove the exact a = 0 limit.</p><details><summary>Lean source mapping: FirstMoment/Lemmas/SingleRootMean.lean, line 63</summary><p><a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Lemmas/SingleRootMean.lean#L63">Open immutable source at this step</a>. Selected reference, not a kernel-extracted dependency.</p><pre><code>lemma eventually_singleRootEndpointMean_div_log_le_of_remainingMean
+    (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
+    (hsuper : BranchingProcess.OffspringConfigurationLaw.IsSupercritical
+      (⟨L.raw, inferInstance⟩ : BranchingProcess.OffspringConfigurationLaw ℕ ℝ))
+    (hne : L.raw nonemptySupport = 1)
+    (hnorm : HasBoundaryNormalization L.potential L.raw) (hfirst : HasLeftmostFirstMoment L)
+    {c t : ℝ} (hc : 0 ≤ c) (ht : 0 &lt; t)
+    {N H : ℕ → ℕ} (hN : Tendsto N atTop atTop)
+    (hH : Tendsto (fun n =&gt; (H n : ℝ) / Real.log (N n : ℝ) ^ 3) atTop (𝓝 t))
+    {ε : ℝ} (hε : 0 &lt; ε)
+    (hremaining : ∀ a : ℝ, 0 &lt; a → a &lt; 1 → ∀ T : ℕ → ℕ,
+      Tendsto (fun n =&gt; (T n : ℝ) / Real.log (N n : ℝ) ^ 3) atTop (𝓝 0) →
+      ∀ᶠ n in atTop, ∀ i ≤ T n,
+        (∫ field, @firstNSelectedEndpointMinimum ⌊(N n : ℝ) ^ a⌋₊ (N n) (H n - i)</code></pre></details></section><section id="step-2"><h2>2. Split at a successful stopped entrance</h2><p>Pre-sample trial and reserve fields on separate root indices. Stop when a growth trial installs enough descendants for a positive initial exponent. The deadline Tₙ is o((log Nₙ)³); the logarithmic-trial failure probability is polynomially small. The position estimate budgets at most 3η log N for entrance. Causal stopping-time continuation and the reserve field give the correct fresh future law after the random entrance time; no independence of an event and an arbitrarily reused field is assumed.</p><figure><svg viewBox="0 0 760 260" role="img" aria-labelledby="entrance-title entrance-desc"><title id="entrance-title">Two stages on one pre-sampled environment</title><desc id="entrance-desc">Entrance ends at a stopping time tau no later than T_N. Continuation runs for H_N minus tau using a fresh reserve field. Failure is treated separately by first-moment truncation.</desc><path d="M50 150H710M220 130V170M320 130V170M710 130V170"/><rect class="shade" x="50" y="65" width="170" height="60"/><rect class="shade2" x="220" y="65" width="490" height="60"/><text x="60" y="100">growth trials</text><text x="350" y="100">stopped fresh continuation</text><text x="50" y="190">0</text><text x="210" y="190">τ</text><text x="300" y="190">Tₙ</text><text x="685" y="190">Hₙ</text><text x="70" y="35">entrance budget ≤ 3η log N</text><text x="320" y="230">Tₙ / (log Nₙ)³ → 0; failure contribution = o(log N)</text></svg><figcaption>Schematic, not simulation data; not drawn to scale. Entrance ends at a stopping time tau no later than T_N. Continuation runs for H_N minus tau using a fresh reserve field. Failure is treated separately by first-moment truncation.</figcaption></figure><details><summary>Lean source mapping: FirstMoment/Lemmas/SingleRootMean.lean, line 95</summary><p><a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Lemmas/SingleRootMean.lean#L95">Open immutable source at this step</a>. Selected reference, not a kernel-extracted dependency.</p><pre><code>  let growth := B.belowPotential realPotential (M : ℝ)
+  let hR := firstOrBelowPotential_measurable B firstTwoBySlotOrder_measurable realPotential M
+  let hgrowth := B.belowPotential_measurable firstTwoBySlotOrder_measurable realPotential M
+  let d n := ⌊a * logN n / Real.log ρ⌋₊ + 2
+  let lower n := ⌈(N n : ℝ) ^ a⌉₊
+  let upper n := 2 ^ d n
+  let m n := ⌊(N n : ℝ) ^ a⌋₊
+  let τ n := Completion.time R growth hR hgrowth (lower n) (upper n) (d n) (0 : ℕ)
+  let hτ n := Completion.time_isStoppingTime R growth hR hgrowth (lower n) (upper n) (d n) (0 : ℕ)
+  obtain ⟨hRne, hmarks⟩ := firstOrBelowPotential_field_marks_ae L hne (M : ℝ)
+  obtain ⟨θ, hθ, hratio⟩ := exists_splitWaitingTime_expParameter μ R hsplit
+  let δ : ℝ := η / ((M : ℝ) + 1)
+  have hδ : 0 &lt; δ := by dsimp [δ]; positivity
+  let cost := δ + a / Real.log ρ + δ / θ *</code></pre></details></section><section id="step-3"><h2>3. Control every remaining horizon in the window</h2><p>If the entrance occurs at i ≤ Tₙ, the remaining time is Hₙ − i and (Hₙ − i)/(log Nₙ)³ tends to t uniformly in that deterministic window. A subsequence-selection argument promotes the positive-start mean estimate to a bound valid for every i ≤ Tₙ. Consequently the continuation mean is at most (c₀t + ε/6)log N eventually; the negative initial-exponent offset may be discarded for this upper bound.</p><details><summary>Lean source mapping: Sequence/FirstMoment/HorizonWindow.lean, line 44</summary><p><a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/HorizonWindow.lean#L44">Open immutable source at this step</a>. Selected reference, not a kernel-extracted dependency.</p><pre><code>theorem eventually_countableRootEndpointMean_sub_horizon_le_of_spinalWeightTail
+    (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
+    (hnonempty : L.raw nonemptySupport = 1)
+    (hboundary : HasBoundaryNormalization L.potential L.raw)
+    (htail : HasSpinalWeightTail L.potential L.raw)
+    (hfirst : HasLeftmostFirstMoment L)
+    {sigma a t ε : ℝ} (hsigma : 0 &lt; sigma)
+    (hspine : IsCenteredSecondMoment
+      (tiltedPotentialLaw realPotential (-1) L.sortedPotentialImage) (sigma ^ 2))
+    (ha : 0 &lt; a) (ha1 : a ≤ 1) (ht : 0 &lt; t) (hε : 0 &lt; ε)
+    {N H T : ℕ → ℕ}
+    (hN : Tendsto N atTop atTop)
+    (hH : Tendsto (fun n =&gt; (H n : ℝ) / Real.log (N n : ℝ) ^ 3) atTop (𝓝 t))
+    (hT : Tendsto (fun n =&gt; (T n : ℝ) / Real.log (N n : ℝ) ^ 3) atTop (𝓝 0)) :</code></pre></details></section><section id="step-4"><h2>4. Truncate the failure contribution with a first moment</h2><p>On failure the proof uses a reserve-lineage comparison and truncates its integrable positive increment: bound the part below a cutoff by the small failure probability and the remaining part by its first-moment tail. Let the cutoff grow so this contribution is o(log N). This is the step that permits E[Y⁺] &lt; ∞ rather than a positive exponential or fourth moment. Add entrance, successful continuation and failure terms to get E[Mₙ]/log Nₙ ≤ c₀t + ε.</p><details><summary>Lean source mapping: FirstMoment/Lemmas/SingleRootMean.lean, line 18</summary><p><a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Lemmas/SingleRootMean.lean#L18">Open immutable source at this step</a>. Selected reference, not a kernel-extracted dependency.</p><pre><code>import all Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Lemmas.FirstMomentFailure
+import all Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Lemmas.ReserveContinuation
+import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Splits
+
+/-!
+# Single-root endpoint mean from the stopped continuation
+
+## Internal proof declarations
+
+* `eventually_singleRootEndpointMean_div_log_le_of_remainingMean`: if the
+  expected centered continuation is at most $(ct+ε/6)\log N$ for remaining
+  times $\ell_N-i$, $0\le i\le T_N=o(\log^3 N)$, the single-root endpoint
+  satisfies $\mathbb E[M^{N|0}_{\ell_N}]/\log N\le ct+ε$ eventually,
+  for every $ε&gt;0$. The entrance coefficient is chosen before the deadline;</code></pre></details></section><section id="step-5"><h2>5. Apply the shared L¹ closure</h2><p>Insert the upper mean into the lower-tail/exponential-negative-tail criterion from the endpoint page with a = 0. This gives the claimed L¹ convergence on the countable-root field law.</p><p><a href="../endpoint/">Read the endpoint proof →</a></p><details><summary>Lean source mapping: Sequence/FirstMoment/SingleRoot.lean, line 149</summary><p><a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/SingleRoot.lean#L149">Open immutable source at this step</a>. Selected reference, not a kernel-extracted dependency.</p><pre><code>  have hi := tendsto_endpoint_L1_of_upper_mean L hnonempty hboundary hfirst hsigma hspine
+    (a := 0) le_rfl (by norm_num) ht hN hH (by
+      simpa only [heq, neg_zero, zero_add] using hmean)
+  simpa only [heq, neg_zero, zero_add] using hi
+
+/-- Expectation convergence follows from the same single-root `L¹` theorem by
+native continuity of the Bochner integral; no separate integrability assumption
+on a high moment or endpoint maximum is introduced. -/
+theorem tendsto_integral_singleRootEndpointMinimum_div_of_spinalWeightTail
+    (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
+    (hnonempty : L.raw nonemptySupport = 1)
+    (hboundary : HasBoundaryNormalization L.potential L.raw)
+    (htail : HasSpinalWeightTail L.potential L.raw)
+    (hfirst : HasLeftmostFirstMoment L)</code></pre></details></section><section><h2>Exact formal statement</h2><p><a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/SingleRoot.lean#L123">tendsto_eLpNorm_one_singleRootEndpointMinimum_div_sub_of_spinalWeightTail</a></p><details><summary>Show all formal hypotheses and the conclusion</summary><pre><code>theorem tendsto_eLpNorm_one_singleRootEndpointMinimum_div_sub_of_spinalWeightTail
+    (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
+    (hnonempty : L.raw nonemptySupport = 1)
+    (hboundary : HasBoundaryNormalization L.potential L.raw)
+    (htail : HasSpinalWeightTail L.potential L.raw)
+    (hfirst : HasLeftmostFirstMoment L)
+    {sigma t : ℝ} (hsigma : 0 &lt; sigma)
+    (hspine : IsCenteredSecondMoment
+      (tiltedPotentialLaw realPotential (-1) L.sortedPotentialImage) (sigma ^ 2))
+    (ht : 0 &lt; t) {N H : ℕ → ℕ} (hN : Tendsto N atTop atTop)
+    (hH : Tendsto (fun n =&gt; (H n : ℝ) / Real.log (N n : ℝ) ^ 3) atTop (𝓝 t)) :
+    let P := RootIndexed.stepFieldLaw (Root := ℕ) L.sortedPotentialImage
+    Tendsto (fun n =&gt; eLpNorm (fun field =&gt;
+      @countableRootEndpointMinimum 1 (N n) (H n)
+        (RootIndexed.addressLinearOrder (Fin 1) ℕ) field / Real.log (N n : ℝ) -
+          (Real.pi ^ 2 / 2) * sigma ^ 2 * t) 1 P) atTop (𝓝 0) := by</code></pre></details></section></main><footer class="site-footer"><a href="https://github.com/maix00/BranchingProcess">GitHub source</a> · <a href="https://maix00.github.io/BranchingProcess/proofs/">Proof index</a></footer></body></html>

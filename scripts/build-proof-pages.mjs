@@ -1,0 +1,69 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const directory = path.join(root, 'docs/visualizer/proofs');
+const bundle = JSON.parse(fs.readFileSync(path.join(root, 'docs/proofs/sources.json')));
+const {pages} = JSON.parse(fs.readFileSync(path.join(root, 'docs/proofs/pilot.json')));
+const records = JSON.parse(execFileSync('python3', ['-B', path.join(root, 'scripts/docs/proof-source-records.py')], { encoding: 'utf8' }));
+const site = 'https://maix00.github.io/BranchingProcess/';
+const repo = 'https://github.com/maix00/BranchingProcess';
+const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function check(ok,message) { if (!ok) throw Error(message); }
+check(/^[a-f0-9]{40}$/.test(bundle.commit), 'source commit must be pinned');
+for (const s of Object.values(bundle.sources)) {
+  check(crypto.createHash('sha256').update(s.text).digest('hex') === s.sha256, `snapshot hash mismatch: ${s.path}`);
+  check(!/^\s*(?:axiom|.*\bsorry\b)/m.test(s.text), `unreviewed axiom/sorry in ${s.path}`);
+}
+function source(key,needle) {
+  const s = bundle.sources[key]; check(s,`unknown source ${key}`);
+  const lines = s.text.split('\n');
+  const start = needle ? lines.findIndex(line => line.includes(needle)) : 0;
+  check(start >= 0, `missing source anchor: ${needle}`);
+  return { ...s, line:start+1, url:`${repo}/blob/${bundle.commit}/${s.path}#L${start+1}`, excerpt:lines.slice(start,start+14).join('\n') };
+}
+function figure(id) {
+  const shared = 'viewBox="0 0 760 260" role="img"';
+  const diagrams = {
+    tube: ['An auxiliary affine corridor with logarithmic width', 'An affine center and parallel boundaries enclose an auxiliary spinal path. Width is L = w log N. Root, capacity and terminal margins are checked separately; this is not a constraint on the full selected population.', '<path d="M65 215H710M65 215V30"/><polygon points="90,185 680,70 680,30 90,145" class="shade"/><path d="M90 165L680 50" stroke-dasharray="7 5"/><path d="M90 165L150 160L205 130L260 134L340 113L410 110L480 80L550 79L620 61L680 50"/><text x="115" y="55">auxiliary spine corridor</text><text x="410" y="170">width L = w log N</text><text x="170" y="245">root margin βw &lt; a; capacity γ &lt; 1; endpoint U/log N &lt; ζ</text>'],
+    tails: ['Negative-tail control and the upper mean close L¹', 'The error is split at c minus epsilon and c. A polynomial lower tail and an exponential far negative tail control the negative part; an upper mean estimate controls the total first moment.',
+      '<path d="M55 170H715M360 150V190M460 150V190"/><rect x="55" y="85" width="305" height="55" class="shade"/><text x="70" y="115">lower tail + far-negative tail</text><text x="330" y="220">c − ε</text><text x="455" y="220">c</text><text x="490" y="115">upper mean: E[X] ≤ c + ε</text><text x="100" y="45">E|X − c| = E[X − c] + 2 E[(c − X)⁺]</text>'],
+    entrance: ['Two stages on one pre-sampled environment', 'Entrance ends at a stopping time tau no later than T_N. Continuation runs for H_N minus tau using a fresh reserve field. Failure is treated separately by first-moment truncation.',
+      '<path d="M50 150H710M220 130V170M320 130V170M710 130V170"/><rect class="shade" x="50" y="65" width="170" height="60"/><rect class="shade2" x="220" y="65" width="490" height="60"/><text x="60" y="100">growth trials</text><text x="350" y="100">stopped fresh continuation</text><text x="50" y="190">0</text><text x="210" y="190">τ</text><text x="300" y="190">Tₙ</text><text x="685" y="190">Hₙ</text><text x="70" y="35">entrance budget ≤ 3η log N</text><text x="320" y="230">Tₙ / (log Nₙ)³ → 0; failure contribution = o(log N)</text>'],
+    blocks: ['Finite-horizon comparisons sandwich the same speed', 'The lower block starts at full capacity. The upper restart block starts at one root. The expectation inequalities compare both blocks to the same fixed-capacity speed.',
+      '<rect class="shade" x="35" y="30" width="690" height="75"/><rect class="shade2" x="35" y="130" width="690" height="75"/><text x="55" y="60">full capacity:  E[Mᴺ_H] / H ≤ v_N</text><text x="55" y="90">liminf (log N)² v_N ≥ c₀ − 1/t</text><text x="55" y="160">one-root restart:  v_N ≤ E[M¹_H] / H</text><text x="55" y="190">limsup (log N)² v_N ≤ c₀   (then choose long blocks)</text><text x="145" y="245">H / (log N)³ → t; take the time limit at fixed N first</text>']
+  };
+  const d = diagrams[id]; check(d,`unknown diagram ${id}`);
+  return `<figure><svg ${shared} aria-labelledby="${id}-title ${id}-desc"><title id="${id}-title">${d[0]}</title><desc id="${id}-desc">${d[1]}</desc>${d[2]}</svg><figcaption>Schematic, not simulation data; not drawn to scale. ${d[1]}</figcaption></figure>`;
+}
+const assumptions = `<section id="assumptions"><h2>Model and hypotheses</h2><p>The child family may be countably infinite; its law is <code>StepLaw ℕ ℕ ℝ</code> with the measurable ordering used in Lean. Children are nonempty almost surely. Write Xᵢ for the child potential and W = ∑ᵢ exp(−Xᵢ). Boundary normalization is E[W] = 1. The tilted child law μ̂, obtained by weighting a family-child pair by exp(−Xᵢ), has mean zero and second moment σ² ∈ (0,∞).</p><p>The reproductive assumption is x² μ̂{log W + Xᵢ &gt; x} → 0 as x → ∞ (<code>HasSpinalWeightTail</code>). The leftmost moment is E[Y⁺] &lt; ∞, where Y is the ordered leftmost displacement. Boundary normalization controls Y⁻. Neither independence of the family weight and distinguished displacement nor an exponential/fourth leftmost moment is added.</p><p><a href="${source('weight','def HasSpinalWeightTail').url}">Exact weak-tail predicate</a> · <a href="${source('moments','def HasLeftmostFirstMoment').url}">Exact moment predicate</a></p></section>`;
+function shell(title,description,route,body) {
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} — BranchingProcess</title><meta name="description" content="${esc(description)}"><meta name="robots" content="index,follow"><link rel="canonical" href="${site}proofs/${route}"><link rel="stylesheet" href="${route ? '../../' : '../'}site.css"><link rel="stylesheet" href="${route ? '../' : './'}proofs.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="${route ? '../../' : '../'}">Branching<span>Process</span></a><nav aria-label="Main navigation"><a href="${site}mathematics/">Mathematics</a><a href="${site}api/">Lean API</a><a href="${site}lab/">Interactive lab</a><a href="${site}simulation/">Simulation</a><a href="${site}proofs/" ${route ? '' : 'aria-current="page"'}>Readable proofs</a></nav></header><main id="main" class="proof-page"><p class="eyebrow">Source-mapped mathematical exposition · pilot</p><h1>${esc(title)}</h1>${body}</main><footer class="site-footer"><a href="${repo}">GitHub source</a> · <a href="${site}proofs/">Proof index</a></footer></body></html>`;
+}
+const provenance = `<aside class="provenance"><strong>Preflight snapshot, not the published main theorem version.</strong><p>Source commit <a href="${repo}/tree/${bundle.commit}"><code>${bundle.commit}</code></a> · <a href="${bundle.ci}">successful Lean CI at that commit</a>. Compared with main <code>${bundle.mainCompared.slice(0,10)}</code>. Lean checks the formal declarations; it does not certify the semantic equivalence of this prose. The mathematical exposition and selected dependency links were reviewed against the source; they are not an automatic proof translation or a complete dependency graph.</p></aside>`;
+fs.mkdirSync(directory,{recursive:true});
+for (const p of pages) {
+ check(/^[a-z-]+$/.test(p.id),'invalid proof route');
+ const matched = records[p.source].filter(r => r.name === p.declaration && r.type === 'theorem');
+ check(matched.length === 1, `MerLean census missing or ambiguous: ${p.declaration}`);
+ const theorem=source(p.source,`theorem ${p.declaration}`);
+ check(matched[0].line === theorem.line, 'MerLean/source line mismatch');
+ check(!theorem.identicalToMain,'update provenance for main-identical theorem');
+ const lines = theorem.text.split('\n'); const end = lines.findIndex((l,i)=>i>=theorem.line-1 && l.includes(':= by'));
+ check(end >= theorem.line-1,'missing theorem body boundary');
+ const statement=lines.slice(theorem.line-1,end+1).join('\n');
+ const steps=p.steps.map((step,i)=>{
+  const s=source(step.source,step.needle);
+  return `<section id="step-${i+1}"><h2>${esc(step.title)}</h2><p>${esc(step.text)}</p>${step.link ? `<p><a href="../${step.link}/">Read the ${esc(step.link)} proof →</a></p>` : ''}${step.figure ? figure(step.figure) : ''}<details><summary>Lean source mapping: ${esc(s.path.split('/').slice(-3).join('/'))}, line ${s.line}</summary><p><a href="${s.url}">Open immutable source at this step</a>. Selected reference, not a kernel-extracted dependency.</p><pre><code>${esc(s.excerpt)}</code></pre></details></section>`;
+ }).join('');
+ const toc=p.steps.map((s,i)=>`<li><a href="#step-${i+1}">${esc(s.title.replace(/^\d+\. /, ""))}</a></li>`).join('');
+ const body=`${provenance}<p class="lead">${esc(p.statement)}</p><div class="formula" role="math" aria-label="${esc(p.formula)}">${esc(p.formula)}</div><p class="scope">${esc(p.scope)}</p>${assumptions}<nav aria-label="Proof steps"><ol>${toc}</ol></nav>${steps}<section><h2>Exact formal statement</h2><p><a href="${theorem.url}">${esc(p.declaration)}</a></p><details><summary>Show all formal hypotheses and the conclusion</summary><pre><code>${esc(statement)}</code></pre></details></section>`;
+ fs.mkdirSync(path.join(directory,p.id),{recursive:true});
+ fs.writeFileSync(path.join(directory,p.id,'index.html'),shell(p.title,p.description,`${p.id}/`,body));
+}
+fs.writeFileSync(path.join(directory,'index.html'),shell('Readable mathematical proofs','Source-mapped proofs of the first-moment endpoint limit, the single-root entrance and the asymptotic speed of N-branching random walks.','',`${provenance}<p class="lead">Read the argument in mathematical order, then open the exact Lean statement or the source behind each step. The diagrams explain estimates and stopping-time structure. They are not sampled paths.</p><ol class="proof-index">${pages.map(p=>`<li><h2><a href="${p.id}/">${esc(p.title)}</a></h2><p>${esc(p.description)}</p></li>`).join('')}</ol><h2>How these pages are produced</h2><p>A single structured proof record supplies the statements, steps, selected source mappings and diagrams. The static build reuses the pinned Apache-2.0 MerLean declaration census, validates snapshot hashes and source anchors and generates the HTML and exact formal-statement panels. Proof exposition remains an editorial mathematical task. No model API is called during the build.</p><p><a href="${repo}/blob/main/docs/proofs/README.md">Reproduction and upstream reuse audit</a> · <a href="sources.json">Download the pinned source snapshot and hashes</a> · <a href="pilot.json">Download the structured proof record</a></p>`));
+fs.copyFileSync(path.join(root,'docs/proofs/sources.json'),path.join(directory,'sources.json'));
+fs.copyFileSync(path.join(root,'docs/proofs/pilot.json'),path.join(directory,'pilot.json'));
+console.log(`Generated ${pages.length} source-mapped proof pages from ${bundle.commit}.`);

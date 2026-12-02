@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The L¹ endpoint limit, including a = 0 — BranchingProcess</title><meta name="description" content="A source-mapped mathematical proof of the logarithmic-time N-branching random walk endpoint limit under a weak spinal weight tail and a leftmost positive first moment."><meta name="robots" content="index,follow"><link rel="canonical" href="https://maix00.github.io/BranchingProcess/proofs/endpoint/"><link rel="stylesheet" href="../../site.css"><link rel="stylesheet" href="../proofs.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="../../">Branching<span>Process</span></a><nav aria-label="Main navigation"><a href="https://maix00.github.io/BranchingProcess/mathematics/">Mathematics</a><a href="https://maix00.github.io/BranchingProcess/api/">Lean API</a><a href="https://maix00.github.io/BranchingProcess/lab/">Interactive lab</a><a href="https://maix00.github.io/BranchingProcess/simulation/">Simulation</a><a href="https://maix00.github.io/BranchingProcess/proofs/" >Readable proofs</a></nav></header><main id="main" class="proof-page"><p class="eyebrow">Source-mapped mathematical exposition · pilot</p><h1>The L¹ endpoint limit, including a = 0</h1><aside class="provenance"><strong>Preflight snapshot, not the published main theorem version.</strong><p>Source commit <a href="https://github.com/maix00/BranchingProcess/tree/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8"><code>0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8</code></a> · <a href="https://github.com/maix00/BranchingProcess/actions/runs/46827088737">successful Lean CI at that commit</a>. Compared with main <code>54b7d0b983</code>. Lean checks the formal declarations; it does not certify the semantic equivalence of this prose. The mathematical exposition and selected dependency links were reviewed against the source; they are not an automatic proof translation or a complete dependency graph.</p></aside><p class="lead">Put c₀ = π²σ²/2. Start the N-selected branching random walk from mₙ = ⌊Nₙᵃ⌋ particles at zero, retain the leftmost Nₙ particles, and write Mₙ for its minimum at generation Hₙ. For every fixed a ∈ [0, 1] and t &gt; 0, if Nₙ → ∞ and Hₙ/(log Nₙ)³ → t, then E|Mₙ/log Nₙ − (−a + c₀t)| → 0.</p><div class="formula" role="math" aria-label="E|Mₙ / log Nₙ − (−a + π²σ²t/2)| → 0">E|Mₙ / log Nₙ − (−a + π²σ²t/2)| → 0</div><p class="scope">This is convergence of endpoints at each prescribed positive rescaled time (and each prescribed horizon sequence). It does not assert convergence in a path norm or uniform convergence in t. The case a = 0 is included under the same first-moment assumptions; do not import the stronger exponential-moment hypothesis from the older L² theorem.</p><section id="assumptions"><h2>Model and hypotheses</h2><p>The child family may be countably infinite; its law is <code>StepLaw ℕ ℕ ℝ</code> with the measurable ordering used in Lean. Children are nonempty almost surely. Write Xᵢ for the child potential and W = ∑ᵢ exp(−Xᵢ). Boundary normalization is E[W] = 1. The tilted child law μ̂, obtained by weighting a family-child pair by exp(−Xᵢ), has mean zero and second moment σ² ∈ (0,∞).</p><p>The reproductive assumption is x² μ̂{log W + Xᵢ &gt; x} → 0 as x → ∞ (<code>HasSpinalWeightTail</code>). The leftmost moment is E[Y⁺] &lt; ∞, where Y is the ordered leftmost displacement. Boundary normalization controls Y⁻. Neither independence of the family weight and distinguished displacement nor an exponential/fourth leftmost moment is added.</p><p><a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Assumptions/SpinalWeightTail.lean#L105">Exact weak-tail predicate</a> · <a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Assumptions/Moments.lean#L99">Exact moment predicate</a></p></section><nav aria-label="Proof steps"><ol><li><a href="#step-1">Normalize the model and identify the limit</a></li><li><a href="#step-2">The tube estimate supplies the upper tail</a></li><li><a href="#step-3">Prove the upper mean for positive initial exponent</a></li><li><a href="#step-4">Enter from one root when a = 0</a></li><li><a href="#step-5">Close L¹ using the lower tail and upper mean</a></li><li><a href="#step-6">Obtain expectation convergence</a></li></ol></nav><section id="step-1"><h2>1. Normalize the model and identify the limit</h2><p>Let ℓₙ = log Nₙ, Xₙ = Mₙ/ℓₙ, and c = −a + c₀t. Since Nₙ tends to infinity, eventually Nₙ &gt; 1 and 1 ≤ ⌊Nₙᵃ⌋ ≤ Nₙ. All random variables are placed on the same countable-root product field; restricting to the first mₙ roots preserves the finite-root law. This is what makes the L¹ distance meaningful as mₙ changes.</p><details><summary>Lean source mapping: Sequence/FirstMoment/Basic.lean, line 60</summary><p><a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Basic.lean#L60">Open immutable source at this step</a>. Selected reference, not a kernel-extracted dependency.</p><pre><code>theorem tendsto_eLpNorm_one_countableRootEndpointMinimum_div_sub_of_spinalWeightTail
+    (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
+    (hnonempty : L.raw nonemptySupport = 1)
+    (hboundary : HasBoundaryNormalization L.potential L.raw)
+    (htail : HasSpinalWeightTail L.potential L.raw)
+    (hfirst : HasLeftmostFirstMoment L)
+    {sigma a t : ℝ} (hsigma : 0 &lt; sigma)
+    (hspine : IsCenteredSecondMoment
+      (tiltedPotentialLaw realPotential (-1) L.sortedPotentialImage) (sigma ^ 2))
+    (ha : 0 ≤ a) (ha1 : a ≤ 1) (ht : 0 &lt; t)
+    {N H : ℕ → ℕ} (hN : Tendsto N atTop atTop)
+    (hH : Tendsto (fun n =&gt; (H n : ℝ) / Real.log (N n : ℝ) ^ 3) atTop (𝓝 t)) :
+    let P := RootIndexed.stepFieldLaw (Root := ℕ) L.sortedPotentialImage
+    let m n := ⌊(N n : ℝ) ^ a⌋₊</code></pre></details></section><section id="step-2"><h2>2. The tube estimate supplies the upper tail</h2><p>For 0 &lt; a &lt; 1 and a target ζ &gt; −a + c₀t, choose internal affine-corridor parameters with strict root, capacity and terminal margins. The spatial tube width is L = w log N. The root margin βw &lt; a supplies enough initial trials; the capacity exponent γ &lt; 1 leaves room under N; the terminal budget U/log N &lt; ζ places the successful endpoint below the target. The weak reproductive-tail cutoff moment estimate then makes the event M ≥ ζ log N polynomially unlikely. This is an auxiliary spinal corridor, not a claim that every selected particle stays inside a deterministic tube. Full capacity is handled by monotone comparison with positive exponents below one.</p><figure><svg viewBox="0 0 760 260" role="img" aria-labelledby="tube-title tube-desc"><title id="tube-title">An auxiliary affine corridor with logarithmic width</title><desc id="tube-desc">An affine center and parallel boundaries enclose an auxiliary spinal path. Width is L = w log N. Root, capacity and terminal margins are checked separately; this is not a constraint on the full selected population.</desc><path d="M65 215H710M65 215V30"/><polygon points="90,185 680,70 680,30 90,145" class="shade"/><path d="M90 165L680 50" stroke-dasharray="7 5"/><path d="M90 165L150 160L205 130L260 134L340 113L410 110L480 80L550 79L620 61L680 50"/><text x="115" y="55">auxiliary spine corridor</text><text x="410" y="170">width L = w log N</text><text x="170" y="245">root margin βw &lt; a; capacity γ &lt; 1; endpoint U/log N &lt; ζ</text></svg><figcaption>Schematic, not simulation data; not drawn to scale. An affine center and parallel boundaries enclose an auxiliary spinal path. Width is L = w log N. Root, capacity and terminal margins are checked separately; this is not a constraint on the full selected population.</figcaption></figure><details><summary>Lean source mapping: Lemmas/SpinalWeight/Logarithmic.lean, line 42</summary><p><a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/UpperTail/Lemmas/SpinalWeight/Logarithmic.lean#L42">Open immutable source at this step</a>. Selected reference, not a kernel-extracted dependency.</p><pre><code>lemma eventually_endpointUpperTail_of_weakTail_logarithmicMargins
+    {N H : ℕ → ℕ} (hN : Tendsto N atTop atTop)
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization realPotential μ)
+    (htail : HasSpinalWeightTail realPotential μ)
+    {σ A T ζ w α a b ρ dUpper dLower β : ℝ}
+    (hσ : 0 &lt; σ)
+    (hcentered : IsCenteredSecondMoment (tiltedPotentialLaw realPotential (-1) μ) (σ ^ 2))
+    (hA : 0 &lt; A) (hT : 0 &lt; T) (hw : 0 &lt; w) (hα : 0 &lt; α)
+    (ha : -(1 / 2 : ℝ) &lt; a) (ha' : a &lt; 1 / 2)
+    (hb : -(1 / 2 : ℝ) &lt; b) (hb' : b &lt; 1 / 2) (hρ : 0 &lt; ρ)
+    (hdUpper : 0 &lt; dUpper) (hUpper : dUpper &lt; (Real.pi ^ 2 / 2) * σ ^ 2)
+    (hLower : (Real.pi ^ 2 / 2) * σ ^ 2 &lt; dLower)
+    (hβ : α + 4 * ρ + a + 1 / 2 + 2 * (dLower - dUpper) * (T / w ^ 3) &lt; β)</code></pre></details></section><section id="step-3"><h2>3. Prove the upper mean for positive initial exponent</h2><p>For 0 &lt; a ≤ 1, the weak-tail upper endpoint estimate makes {Mₙ ≥ (c + ε/2)ℓₙ} polynomially unlikely. Small probability alone does not control its expectation. The proof uses two independent leftmost lineages from the initial population to bound the endpoint on this exceptional event, then applies first-moment truncation. Thus E[Xₙ] ≤ c + ε eventually. This also covers full capacity a = 1.</p><details><summary>Lean source mapping: FirstMoment/Lemmas/PositiveMean.lean, line 44</summary><p><a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Lemmas/PositiveMean.lean#L44">Open immutable source at this step</a>. Selected reference, not a kernel-extracted dependency.</p><pre><code>lemma eventually_endpointMean_div_log_le_of_firstMoment
+    (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
+    (hne : L.raw nonemptySupport = 1)
+    (hboundary : HasBoundaryNormalization L.potential L.raw)
+    (htail : HasSpinalWeightTail L.potential L.raw)
+    (hfirst : HasLeftmostFirstMoment L)
+    {sigma a t ε : ℝ} (hsigma : 0 &lt; sigma)
+    (hspine : IsCenteredSecondMoment
+      (tiltedPotentialLaw realPotential (-1) L.sortedPotentialImage) (sigma ^ 2))
+    (ha : 0 &lt; a) (ha1 : a ≤ 1) (ht : 0 &lt; t) (hε : 0 &lt; ε)
+    {N H : ℕ → ℕ} (hN : Tendsto N atTop atTop)
+    (hH : Tendsto (fun n =&gt; (H n : ℝ) / Real.log (N n : ℝ) ^ 3) atTop (𝓝 t)) :
+    let P := RootIndexed.stepFieldLaw (Root := ℕ) L.sortedPotentialImage
+    let m n := ⌊(N n : ℝ) ^ a⌋₊</code></pre></details></section><section id="step-4"><h2>4. Enter from one root when a = 0</h2><p>Here ⌊Nₙ⁰⌋ = 1. For each ε &gt; 0, choose a small positive growth exponent and an entrance budget before choosing the logarithmic deadline. A pre-sampled restart reaches a positive-start population, and a remaining-horizon mean estimate controls continuation uniformly over the possible entrance times. The entrance and failure contributions are o(ℓₙ) or bounded by the chosen ε budget. The resulting upper mean is E[Xₙ] ≤ c₀t + ε. The dedicated single-root proof is expanded on the next page.</p><p><a href="../single-root/">Read the single-root proof →</a></p><details><summary>Lean source mapping: Sequence/FirstMoment/SingleRoot.lean, line 123</summary><p><a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/SingleRoot.lean#L123">Open immutable source at this step</a>. Selected reference, not a kernel-extracted dependency.</p><pre><code>theorem tendsto_eLpNorm_one_singleRootEndpointMinimum_div_sub_of_spinalWeightTail
+    (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
+    (hnonempty : L.raw nonemptySupport = 1)
+    (hboundary : HasBoundaryNormalization L.potential L.raw)
+    (htail : HasSpinalWeightTail L.potential L.raw)
+    (hfirst : HasLeftmostFirstMoment L)
+    {sigma t : ℝ} (hsigma : 0 &lt; sigma)
+    (hspine : IsCenteredSecondMoment
+      (tiltedPotentialLaw realPotential (-1) L.sortedPotentialImage) (sigma ^ 2))
+    (ht : 0 &lt; t) {N H : ℕ → ℕ} (hN : Tendsto N atTop atTop)
+    (hH : Tendsto (fun n =&gt; (H n : ℝ) / Real.log (N n : ℝ) ^ 3) atTop (𝓝 t)) :
+    let P := RootIndexed.stepFieldLaw (Root := ℕ) L.sortedPotentialImage
+    Tendsto (fun n =&gt; eLpNorm (fun field =&gt;
+      @countableRootEndpointMinimum 1 (N n) (H n)</code></pre></details></section><section id="step-5"><h2>5. Close L¹ using the lower tail and upper mean</h2><p>For every z &lt; c, the finite-variance small-deviation argument gives P(Xₙ ≤ z) ≤ Nₙ⁻ᵖ for some p &gt; 0, eventually. The original exponential-weight estimate gives E exp(−Mₙ) ≤ mₙ ≤ Nₙ, controlling the far negative tail. Together these estimates imply E[(c − Xₙ)⁺] → 0. The upper mean gives limsup E[Xₙ − c] ≤ 0. Apply E|Xₙ − c| = E[Xₙ − c] + 2E[(c − Xₙ)⁺] to conclude E|Xₙ − c| → 0.</p><figure><svg viewBox="0 0 760 260" role="img" aria-labelledby="tails-title tails-desc"><title id="tails-title">Negative-tail control and the upper mean close L¹</title><desc id="tails-desc">The error is split at c minus epsilon and c. A polynomial lower tail and an exponential far negative tail control the negative part; an upper mean estimate controls the total first moment.</desc><path d="M55 170H715M360 150V190M460 150V190"/><rect x="55" y="85" width="305" height="55" class="shade"/><text x="70" y="115">lower tail + far-negative tail</text><text x="330" y="220">c − ε</text><text x="455" y="220">c</text><text x="490" y="115">upper mean: E[X] ≤ c + ε</text><text x="100" y="45">E|X − c| = E[X − c] + 2 E[(c − X)⁺]</text></svg><figcaption>Schematic, not simulation data; not drawn to scale. The error is split at c minus epsilon and c. A polynomial lower tail and an exponential far negative tail control the negative part; an upper mean estimate controls the total first moment.</figcaption></figure><details><summary>Lean source mapping: FirstMoment/Lemmas/FromMean.lean, line 41</summary><p><a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Lemmas/FromMean.lean#L41">Open immutable source at this step</a>. Selected reference, not a kernel-extracted dependency.</p><pre><code>lemma tendsto_endpoint_L1_of_upper_mean
+    (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
+    (hnonempty : L.raw nonemptySupport = 1)
+    (hboundary : HasBoundaryNormalization L.potential L.raw)
+    (hfirst : HasLeftmostFirstMoment L)
+    {sigma a t : ℝ} (hsigma : 0 &lt; sigma)
+    (hspine : IsCenteredSecondMoment
+      (tiltedPotentialLaw realPotential (-1) L.sortedPotentialImage) (sigma ^ 2))
+    (ha : 0 ≤ a) (ha1 : a ≤ 1) (ht : 0 &lt; t)
+    {N H : ℕ → ℕ} (hN : Tendsto N atTop atTop)
+    (hH : Tendsto (fun n =&gt; (H n : ℝ) / Real.log (N n : ℝ) ^ 3) atTop (𝓝 t))
+    (hmean : ∀ ε &gt; 0, ∀ᶠ n in atTop,
+      (∫ field, @countableRootEndpointMinimum ⌊(N n : ℝ) ^ a⌋₊ (N n) (H n)
+        (RootIndexed.addressLinearOrder (Fin ⌊(N n : ℝ) ^ a⌋₊) ℕ) field /</code></pre></details></section><section id="step-6"><h2>6. Obtain expectation convergence</h2><p>The L¹ limit implies eventual integrability of Xₙ. The inequality |E[Xₙ] − c| ≤ E|Xₙ − c| now gives E[Xₙ] → c. In Lean this is continuity of the Bochner integral via tendsto_integral_of_L1'.</p><details><summary>Lean source mapping: Sequence/FirstMoment/Basic.lean, line 100</summary><p><a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Basic.lean#L100">Open immutable source at this step</a>. Selected reference, not a kernel-extracted dependency.</p><pre><code>theorem tendsto_integral_countableRootEndpointMinimum_div_of_spinalWeightTail
+    (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
+    (hnonempty : L.raw nonemptySupport = 1)
+    (hboundary : HasBoundaryNormalization L.potential L.raw)
+    (htail : HasSpinalWeightTail L.potential L.raw)
+    (hfirst : HasLeftmostFirstMoment L)
+    {sigma a t : ℝ} (hsigma : 0 &lt; sigma)
+    (hspine : IsCenteredSecondMoment
+      (tiltedPotentialLaw realPotential (-1) L.sortedPotentialImage) (sigma ^ 2))
+    (ha : 0 ≤ a) (ha1 : a ≤ 1) (ht : 0 &lt; t)
+    {N H : ℕ → ℕ} (hN : Tendsto N atTop atTop)
+    (hH : Tendsto (fun n =&gt; (H n : ℝ) / Real.log (N n : ℝ) ^ 3) atTop (𝓝 t)) :
+    let P := RootIndexed.stepFieldLaw (Root := ℕ) L.sortedPotentialImage
+    let m n := ⌊(N n : ℝ) ^ a⌋₊</code></pre></details></section><section><h2>Exact formal statement</h2><p><a href="https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Basic.lean#L60">tendsto_eLpNorm_one_countableRootEndpointMinimum_div_sub_of_spinalWeightTail</a></p><details><summary>Show all formal hypotheses and the conclusion</summary><pre><code>theorem tendsto_eLpNorm_one_countableRootEndpointMinimum_div_sub_of_spinalWeightTail
+    (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
+    (hnonempty : L.raw nonemptySupport = 1)
+    (hboundary : HasBoundaryNormalization L.potential L.raw)
+    (htail : HasSpinalWeightTail L.potential L.raw)
+    (hfirst : HasLeftmostFirstMoment L)
+    {sigma a t : ℝ} (hsigma : 0 &lt; sigma)
+    (hspine : IsCenteredSecondMoment
+      (tiltedPotentialLaw realPotential (-1) L.sortedPotentialImage) (sigma ^ 2))
+    (ha : 0 ≤ a) (ha1 : a ≤ 1) (ht : 0 &lt; t)
+    {N H : ℕ → ℕ} (hN : Tendsto N atTop atTop)
+    (hH : Tendsto (fun n =&gt; (H n : ℝ) / Real.log (N n : ℝ) ^ 3) atTop (𝓝 t)) :
+    let P := RootIndexed.stepFieldLaw (Root := ℕ) L.sortedPotentialImage
+    let m n := ⌊(N n : ℝ) ^ a⌋₊
+    let endpoint n := @countableRootEndpointMinimum (m n) (N n) (H n)
+      (RootIndexed.addressLinearOrder (Fin (m n)) ℕ)
+    let c := -a + (Real.pi ^ 2 / 2) * sigma ^ 2 * t
+    Tendsto (fun n =&gt; eLpNorm (fun field =&gt; endpoint n field / Real.log (N n : ℝ) - c)
+      1 P) atTop (𝓝 0) := by</code></pre></details></section></main><footer class="site-footer"><a href="https://github.com/maix00/BranchingProcess">GitHub source</a> · <a href="https://maix00.github.io/BranchingProcess/proofs/">Proof index</a></footer></body></html>

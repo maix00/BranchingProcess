@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/MerLeanProver/MerLean",
+  "commit": "4d9c24a72d988e57867d67cd825bd4b0299780c7",
+  "upstreamDirectory": "plugins/paper-writing-codex/src/plan_store/_vendor",
+  "license": "Apache-2.0",
+  "files": {
+    "LICENSE": "75f1803505bb5337042bd4a35badb2c08321e9949ee065cdbf260202e86a343d",
+    "lean_parser.py": "dcf3b638ee28cc098838e94127183308127a36575924e157523ef19e7a4b1e66",
+    "NOTICE": "01ee8fa8769d3b7d8414961cb14d17a8d6973e93464c0a886076444b8bfaf006",
+    "lean_models.py": "863757bf64108bb0f833ac8a005ad358fd3b00068c6299f7713ceba350170363"
+  }
+}
