@@ -1107,7 +1107,7 @@
     "BranchingProcessTest/Mogulskii/Stable/Discrete/Bridge/TerminalLeftDecay.lean": {
       "category": "required",
       "declarations": [
-        "ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.tendsto_stableSmallDeviationRate_zero_of_slowVariation",
+        "ProbabilityTheory.tendsto_stableSmallDeviationRate_zero_of_slowVariation",
         "ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.tendsto_sourceEndpointCorridor_toReal_zero_of_strictStableDomain_slowVariation",
         "ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_source_equation34_log_ratio_lower_of_stableDomain_slowVariation"
       ]
@@ -1839,7 +1839,7 @@
       "declarations": [
         "ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.tendsto_stableBlockLength_div_stableScaleTime",
         "ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.tendsto_stableScaleTime_div_nat_mul_stableBlockCount",
-        "ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.tendsto_stableSmallDeviationRate_zero_of_slowVariation",
+        "ProbabilityTheory.tendsto_stableSmallDeviationRate_zero_of_slowVariation",
         "Asymptotics.IsRegularlyVaryingAtTop.mul",
         "Asymptotics.IsRegularlyVaryingAtTop.inv",
         "Asymptotics.IsRegularlyVaryingAtTop.exists_potter_upper_bound",
@@ -2302,6 +2302,29 @@
         "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_scaled_rangeInOpenInterval",
         "ProbabilityTheory.IsInDomainOfAttractionAlong.isSlowlyVarying_stableSlowVariation_of_strictStable",
         "ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_on_inverseScale"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/CenteredCorridorRate.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.CenteredCorridorRate.centered_corridor_scaling",
+        "LiteratureProofTest.Mogulskii1974.CenteredCorridorRate.stable_reference_block_rate"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/InverseTimeCorridor.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.InverseTimeCorridor.inverse_time_corridor_bounds"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/LogarithmicRate.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.eventually_log_bounds_of_liminf_limsup",
+        "ProbabilityTheory.HasPowerLawSmallDeviationRate.tendsto_mul_log_of_radius_ratio",
+        "ProbabilityTheory.HasPowerLawSmallDeviationRate.spatialScale",
+        "ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_timeRatio",
+        "ProbabilityTheory.IsLevyProcess.exists_slow_inverseTime_corridor_logRate"
       ]
     }
   }

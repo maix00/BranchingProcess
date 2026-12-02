@@ -128,12 +128,16 @@ between `-a⁻¹` and `a⁻¹`; the terminal value in `D(0,1)` is the left limit
   $\lfloor B^*(a_nx_n)\rfloor/(a_n^\alpha B^*(x_n))\to1$. This proves the
   floor step from regular variation and $B^*(a_nx_n)\to\infty$; it does not
   supply the preceding fixed-tube probability comparison.
-- `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Lemmas/Theorem4/Scale/EscapeRate.lean`
-  combines that rounded ratio with the centered stable path-law escape rate to prove
-  $B^*(x_n)\lfloor B^*(a_nx_n)\rfloor^{-1}
-  \log\mathbb P_P(a_n^{-1}I_{-1}^{1})\to C$, the stable-path contribution
-  to equation (44). The comparison between the original process tube and
-  this stable corridor remains a separate step.
+- `Probability/Process/Levy/DomainOfAttraction/Corridor/LogarithmicRate.lean`
+  now proves the actual slow source-process block log-rate at the exact
+  horizon in (44), together with a logarithmic comparison at that horizon
+  and the scale relation (43).
+  The obsolete stable-reference-only support has been removed; its direct
+  argument is retained under `LiteratureProofTest/Mogulskii1974/CenteredCorridorRate.lean`.
+- `Probability/Distributions/Stable/Attraction/Norming/Asymptotics/SmallScale.lean`
+  owns the Potter proof of `κ(xₙ)/n→0` under `Bₙ→∞`, `κ(Bₙ)/n→1`,
+  `xₙ→∞`, `xₙ/Bₙ→0` and slow variation. Discrete and continuous callers
+  use this one proof, without full-prefix positivity.
 - The deterministic corridor comparisons and the finite-partition extension
   for Theorem 1 are already formalized under
   `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Rate/`.
@@ -1342,3 +1346,128 @@ compiler logs remain in the named ignored `.lake/` directories.
 
 No new axioms, `sorry`, compatibility aliases, external dependency changes,
 thesis-source/PDF changes or merge to `main` were introduced.
+
+
+## Actual slow source block rate: (41)–(44), December 2, 2026
+
+### Source correspondence and exact scope
+
+The Russian-original p. 762 equation (41) compares logarithms of source and
+stable corridor probabilities; p. 763 equation (44) uses the time
+`aₙ^α⌊κ(xₙ)⌋`, not `⌊κ(aₙxₙ)⌋`. A ratio-one relation between times does
+not by itself justify replacing the probability event. The construction
+therefore chooses positive integers `kₙ` and sets `aₙ=kₙ^(1/α)`. This is an
+allowed deterministic slow-scale choice, not an additional assumption.
+The source event is directly evaluated at the exact time
+`mₙ=kₙ⌊κ(xₙ)⌋=aₙ^α⌊κ(xₙ)⌋`.
+
+For fixed `a>1`, the general time-ratio corridor transfer, at any integer
+time sequence with `mₙ/κ(xₙ)→a^α`, and widening give eventually
+
+```text
+log Q(I centered at radius 1/(a+1)) − log 2
+  ≤ log P(source corridor of width xₙ through mₙ)
+  ≤ log Q(I centered at radius 1/(a−1)) + log 2.
+```
+
+The scalar logarithmic comparison works for arbitrary eventually finite
+ENNReal values, not only probability values. Positivity of the stable masses
+comes from the original two-sided condition `0<Fα(0)<1`. There is no assumed
+exact continuity of stable corridor probability at radius `1/a`. Exact
+fixed-a (41) is stronger than needed to obtain the slow (42) rate.
+
+`Filter.exists_tendsto_slowDiagonal` preserves these fixed-k comparisons,
+`aₙxₙ/Bₙ→0` and the regular-variation ratio simultaneously. The shifted
+stable radii have the same limit after multiplying logarithms by `aₙ^(−α)`;
+the additive `log 2` errors vanish. Squeezing yields
+
+```text
+C < 0,
+log P(source corridor through mₙ) / log Q(I at radius 1/aₙ) → 1,
+aₙ^(−α) log P(source corridor through mₙ) → C,
+⌊κ(aₙxₙ)⌋ / (aₙ^α κ(xₙ)) → 1,
+κ(xₙ) log P(source corridor through mₙ) / mₙ → C.
+```
+
+The stable constant and escape-rate property are derived from the specified
+stable Lévy target and the original CDF condition; neither is an additional
+input to the public source theorem. For `α=2`, the required regression derives
+the CDF condition from the nondegenerate Gaussian law. The original index-one
+sine condition remains explicit. No added moment, full-prefix positivity,
+boundary-nullity or tightness hypothesis is used.
+
+The shared Potter estimate proves `κ(aₙxₙ)/n→0`; the selected ratio and floor
+estimate give `mₙ/κ(aₙxₙ)→1`. Hence `mₙ/n→0` and eventually `mₙ≤n`.
+The total time restriction in (39) has thus been checked for the actual
+selected block horizon, not left as an assumed side condition.
+
+### Owners and eliminated duplication
+
+- `Probability.MeasureTheory.Asymptotics.LogarithmicRate` owns scalar ENNReal
+  logarithmic comparisons from liminf/limsup bounds.
+- `Probability.MeasureTheory.Asymptotics.SmallDeviation` owns logarithmic
+  rate transport under a converging radius ratio. Its spatial-scaling special
+  case and the stable path-law scaling theorem derive from that result.
+- Stable `Attraction/Norming/Asymptotics/SmallScale` owns the existing Potter
+  proof for locally finite measures with weaker explicit norming inputs; all
+  prior discrete callers were
+  updated, with no compatibility name.
+- `Levy/DomainOfAttraction/Corridor/InverseTime` owns general deterministic
+  time-ratio transfer; rounded inverse time is its special case. The previous
+  direct proof is archived as an independent literature regression.
+- `Corridor/LogarithmicRate` exposes the actual source-process block rate.
+  Its constant-specific width comparison and slow assembly are non-exported
+  support in its single sibling `Lemmas/LogarithmicRate/` grouping.
+- The obsolete stable-reference-only block support was removed. Its original
+  radius algebra and rate assembly are preserved in the independent recovered
+  `LiteratureProofTest/Mogulskii1974/CenteredCorridorRate` entry, recovered
+  from `c81bd2e0b0ba45ebcfe781bc5aac9c6a812614b5`.
+
+### Remaining obligations
+
+This proves (44) directly through a slow logarithmic comparison at its own
+exact horizon. It does not separately prove the literal prefix event in
+(42), nor full Theorem 4.
+The original right-continuous process still needs a proved càdlàg modification
+existence theorem. The physical block event still needs identification with
+the source full-path prefix operator. The full-horizon upper/lower extension
+via the source Lemma 3 (31)–(34), and its path-class geometry assembly, are
+still open. No argument here substitutes a discrete skeleton result for that
+continuous-time conclusion. The older open-status paragraphs above document
+previous stages; this section and the checklist give the current boundary.
+
+### Verification
+
+```text
+python3 scripts/check.py --public-api --output-dir .lake/mogulskii-slow-log-rate-final
+python3 scripts/check.py --scope literature --output-dir .lake/mogulskii-slow-log-rate-literature-final
+```
+
+The final required run passed all 12,261 production build tasks, 178 Lean
+regressions and their named axiom inventories, 67 tooling tests, visualizer
+validation, import boundaries, and Mathlib style checks on 1,934 project
+modules. Wall time: 243.431 seconds; aggregate child CPU: 450.657 seconds.
+Production build: 35.900 seconds; regressions: 175.443 seconds. Toolchain:
+`leanprover/lean4:v4.36.0-rc2`; Mathlib:
+`26573066084e6e2aa8526ea358bc43b66d96f970`. These are local incremental
+measurements, not a measured cache-hit rate.
+
+A preceding required run also passed before the final locally-finite-measure
+weakening. Its concurrently started advisory run passed the four Mogul'skii
+entries but one unrelated endpoint entry encountered a missing dependency
+`.olean` while another Lake process was rebuilding that dependency. The
+advisory category is therefore rerun sequentially after the final required
+run; the initial advisory failure remains recorded in
+`.lake/mogulskii-slow-log-rate-literature/`. Only a completed sequential run
+can certify the final advisory result.
+
+No thesis source, PDF, dependency revision or `main` change is part of this
+stage. No new axiom, `sorry`, compatibility alias, target-tightness or
+boundary-null assumption was added.
+
+The completed sequential advisory run passed all 15 recovered literature
+entries, including both new direct Mogul'skii proof recoveries. Wall time:
+66.724 seconds; aggregate child CPU: 75.309 seconds. Compiler logs,
+source metadata and the named axiom checks are retained under the final
+ignored report directory. Every reported declaration uses only the reviewed
+`propext`, `Classical.choice` and `Quot.sound` allowlist.

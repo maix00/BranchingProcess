@@ -6,49 +6,80 @@ Authors: WANG Yiyang
 
 module
 
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Scale.SlowMultiplier
-import Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Basic
-import Analysis.Asymptotics.Scale.Block.Length
-import Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Inverse
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Scale.SlowMultiplier
+public import Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Basic
+public import Analysis.Asymptotics.Scale.Block.Length
+public import Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Inverse
+
 /-!
-# Stable centered-corridor probability on the rounded characteristic time scale
+# Recovered centered-corridor scaling and reference block rate
 
-This module combines the stable centered-corridor escape rate with the rounded
-regular-variation scale used in A. A. Mogul'skii, Theorem 4, Section 5,
-equations (43)--(44):
-\[
-  \frac{B^*(x_n)}{\lfloor B^*(a_nx_n)\rfloor}
-    \log \mathbb P_P(a_n^{-1}I_{-1}^{1}) \longrightarrow C.
-\]
-
-## Internal proof declarations
-
-- `ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.IsStableMogulskiiScale.exists_tendsto_slowMultiplier_centeredCorridorLogRatio_of_escapeRate`
-  chooses $a_n\to\infty$ with $a_nx_n/b_n\to0$ and proves the displayed
-  logarithmic ratio for the path event $a_n^{-1}I_{-1}^{1}$, given its stable
-  path-law escape rate $C$. The norming law and limiting stable path law are
-  separate inputs. This combines the two preceding limits for the proof of
-  Theorem 4, equation (44), and is kept in its proof-support module.
-
-The cited result is A. A. Mogul'skii, “Small deviations in the sample
-function space,” *Teoriya Veroyatnostei i ee Primeneniya* 19(4) (1974),
-755--765; English translation, “Small Deviations in a Space of Trajectories,”
-*Theory of Probability and Its Applications* 19(4) (1975), 726--736,
-DOI 10.1137/1119081.
+Recovered from root commit `c81bd2e0b0ba45ebcfe781bc5aac9c6a812614b5`.
+The direct radius-scaling algebra and stable-reference (43)--(44) assembly
+are preserved, rather than calling their generalized production replacements.
+The reference is A. A. Mogul'skii, “Small deviations in the sample function
+space”, Lemma 1(II) and Theorem 4, §5, reusing (43)--(44), pp. 762--763,
+*Teoriya Veroyatnostei i ee Primeneniya* 19(4) (1974), 755--765;
+English translation, *Theory of Probability and Its Applications* 19(4)
+(1975), 726--736, DOI:10.1137/1119081. This is the recovered formalization
+route and its original deterministic scale inputs, not a claim that the
+article prints these exact APIs. It does not replace the actual-process
+probability comparison needed in (42).
 -/
 
-open Filter MeasureTheory
+@[expose] public section
+
+open Filter MeasureTheory ProbabilityTheory
+open ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
 open scoped Topology
+
+namespace LiteratureProofTest.Mogulskii1974.CenteredCorridorRate
 
 section
 
-namespace ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
+variable {α : ℝ} {μ : Measure ℝ} {P : Measure (CadlagPath unitInterval ℝ)} {C : ℝ}
+variable [IsProbabilityMeasure P]
 
-namespace IsStableMogulskiiScale
+/-- Rescaling the centered-corridor radius by a diverging spatial factor
+converts its small-radius escape rate into a logarithmic rate in that factor.
+For fixed `r > 0`, `c⁻ᵅ log P(I^{r/c}_{-r/c}) → C / r^α` as `c → ∞`. -/
+theorem centered_corridor_scaling
+    (h : HasStableCenteredCorridorEscapeRate α μ P C) {r : ℝ} (hr : 0 < r) :
+    Tendsto (fun c : ℝ => c⁻¹ ^ α *
+      Real.log ((P (stableProcessCenteredCorridor (r / c))).toReal))
+      atTop (𝓝 (C / r ^ α)) := by
+  have hzero : Tendsto (fun c : ℝ => r / c) atTop (𝓝 0) := by
+    simpa [div_eq_mul_inv] using
+      (tendsto_const_nhds.mul tendsto_inv_atTop_zero :
+        Tendsto (fun c : ℝ => r * c⁻¹) atTop (𝓝 (r * 0)))
+  have hpos : ∀ᶠ c : ℝ in atTop, 0 < r / c := by
+    filter_upwards [eventually_gt_atTop (0 : ℝ)] with c hc
+    exact div_pos hr hc
+  have hwithin : Tendsto (fun c : ℝ => r / c) atTop
+      (nhdsWithin 0 (Set.Ioi 0)) :=
+    tendsto_nhdsWithin_iff.mpr ⟨hzero, hpos⟩
+  have hcomp := h.tendsto.comp hwithin
+  have hquot : Tendsto (fun c : ℝ =>
+      ((r / c) ^ α *
+        Real.log ((P (stableProcessCenteredCorridor (r / c))).toReal)) /
+          r ^ α) atTop (𝓝 (C / r ^ α)) := by
+    simpa using hcomp.div_const (r ^ α)
+  apply hquot.congr'
+  filter_upwards [eventually_gt_atTop (0 : ℝ)] with c hc
+  have hrc : (r / c) ^ α = r ^ α / c ^ α :=
+    Real.div_rpow hr.le hc.le α
+  have hcInv : (c⁻¹) ^ α = (c ^ α)⁻¹ := Real.inv_rpow hc.le α
+  rw [hrc, hcInv]
+  have hrpow : r ^ α ≠ 0 := (Real.rpow_pos_of_pos hr α).ne'
+  have hcpow : c ^ α ≠ 0 := (Real.rpow_pos_of_pos hc α).ne'
+  field_simp
+
+
+end
 
 /-- Combine Lemma 1(II)'s centered-corridor escape rate with the rounded
 scale relation in Mogul'skii's Theorem 4, Section 5, equation (44). -/
-lemma exists_tendsto_slowMultiplier_centeredCorridorLogRatio_of_escapeRate
+theorem stable_reference_block_rate
     {α : ℝ} {ν μ : Measure ℝ} [IsFiniteMeasure ν]
     {normalization scale : ℕ → ℝ}
     (hscale : IsStableMogulskiiScale α ν normalization scale)
@@ -70,7 +101,7 @@ lemma exists_tendsto_slowMultiplier_centeredCorridorLogRatio_of_escapeRate
     hscale.exists_tendsto_slowStableScaleTime_floor_scaleTime_ratio
       hslow hα₀ hα_le_two
   have hEscapeRate :=
-    hEscape.tendsto_inv_rpow_mul_log
+    centered_corridor_scaling hEscape
       (r := 1) (by norm_num : (0 : ℝ) < 1)
   have hlog := hEscapeRate.comp haTop
   have hax : Tendsto (fun n => a n * scale n) atTop atTop :=
@@ -129,8 +160,10 @@ lemma exists_tendsto_slowMultiplier_centeredCorridorLogRatio_of_escapeRate
   refine ⟨a, haMono, haTop, hsmall, ?_⟩
   simpa only [one_mul] using hproduct.congr' heq.symm
 
-end IsStableMogulskiiScale
 
-end ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
+end LiteratureProofTest.Mogulskii1974.CenteredCorridorRate
+
+#print axioms LiteratureProofTest.Mogulskii1974.CenteredCorridorRate.centered_corridor_scaling
+#print axioms LiteratureProofTest.Mogulskii1974.CenteredCorridorRate.stable_reference_block_rate
 
 end

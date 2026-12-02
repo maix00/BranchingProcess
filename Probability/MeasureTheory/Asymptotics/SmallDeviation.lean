@@ -7,6 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 /-!
 # Power-law small-deviation rates
@@ -27,6 +28,9 @@ $p$.
 
 The declarations are:
 
+* `HasPowerLawSmallDeviationRate.tendsto_mul_log_of_radius_ratio`: replacing
+  the normalizing radius by an asymptotically positive multiple gives the
+  corresponding power of that multiple in the log-rate limit.
 * `HasPowerLawSmallDeviationRate`: the scalar power-law logarithmic
   small-deviation property above.
 * `HasPowerLawSmallDeviationRate.exponent_pos`,
@@ -73,6 +77,27 @@ namespace HasPowerLawSmallDeviationRate
 
 variable {α C : ℝ} {p : ℝ → ℝ}
 
+/-- A reference radius asymptotic to a positive multiple of the evaluated
+radius rescales the power-law logarithmic rate by that multiple's power. -/
+theorem tendsto_mul_log_of_radius_ratio
+    (h : HasPowerLawSmallDeviationRate α C p)
+    {ι : Type*} {l : Filter ι} {radius reference : ι → ℝ} {c : ℝ}
+    (hradius : Tendsto radius l (𝓝[>] (0 : ℝ)))
+    (hratio : Tendsto (fun i => reference i / radius i) l (nhds c)) (hc : 0 < c) :
+    Tendsto (fun i => reference i ^ α * Real.log (p (radius i))) l
+      (nhds (c ^ α * C)) := by
+  have hpow := ((Real.continuousAt_rpow_const c α (Or.inl hc.ne')).tendsto.comp hratio)
+  have hbase := h.2.2.2.comp hradius
+  have hprod := hpow.mul hbase
+  apply hprod.congr'
+  have hr : ∀ᶠ i in l, 0 < radius i := hradius.eventually self_mem_nhdsWithin
+  have hq : ∀ᶠ i in l, 0 < reference i / radius i := hratio.eventually (Ioi_mem_nhds hc)
+  filter_upwards [hr, hq] with i hi hqi
+  have hs : 0 < reference i := (div_pos_iff.1 hqi).resolve_right (by intro hh; linarith [hh.2]) |>.1
+  dsimp only [Function.comp_def]
+  rw [Real.div_rpow hs.le hi.le]
+  field_simp [ne_of_gt (Real.rpow_pos_of_pos hi α)]
+
 theorem exponent_pos (h : HasPowerLawSmallDeviationRate α C p) : 0 < α := h.1
 
 theorem negative (h : HasPowerLawSmallDeviationRate α C p) : C < 0 := h.2.1
@@ -104,28 +129,12 @@ theorem spatialScale {q : ℝ} (h : HasPowerLawSmallDeviationRate α C p)
     tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ hratioNhd hratioPos
   have hscaledPos : ∀ᶠ ε : ℝ in 𝓝[>] (0 : ℝ), 0 < p (ε / q) :=
     hratio.eventually h.eventually_probability_pos
-  have hcomp := h.tendsto.comp hratio
-  have hproduct :=
-    (tendsto_const_nhds : Tendsto (fun _ : ℝ => q ^ α)
-      (𝓝[>] (0 : ℝ)) (𝓝 (q ^ α))).mul hcomp
-  have hpow : ∀ᶠ ε : ℝ in 𝓝[>] (0 : ℝ),
-      ε ^ α = q ^ α * (ε / q) ^ α := by
+  have hquot : Tendsto (fun ε : ℝ => ε / (ε / q)) (𝓝[>] (0 : ℝ)) (nhds q) := by
+    apply tendsto_const_nhds.congr'
     filter_upwards [self_mem_nhdsWithin] with ε hε
-    have hε_nonneg : 0 ≤ ε := le_of_lt hε
-    have hdiv_nonneg : 0 ≤ ε / q := div_nonneg hε_nonneg hq.le
-    have hmul : q * (ε / q) = ε := by field_simp [ne_of_gt hq]
-    calc
-      ε ^ α = (q * (ε / q)) ^ α :=
-        congrArg (fun x : ℝ => x ^ α) hmul.symm
-      _ = q ^ α * (ε / q) ^ α := Real.mul_rpow hq.le hdiv_nonneg
-  have heq : (fun ε : ℝ => ε ^ α * Real.log (p (ε / q))) =ᶠ[
-      𝓝[>] (0 : ℝ)]
-      (fun ε => q ^ α * ((ε / q) ^ α * Real.log (p (ε / q)))) := by
-    filter_upwards [hpow] with ε hε
-    rw [hε]
-    ring
-  refine ⟨h.exponent_pos, mul_neg_of_pos_of_neg hqα h.negative, hscaledPos, ?_⟩
-  exact hproduct.congr' heq.symm
+    field_simp [hq.ne', ne_of_gt hε]
+  exact ⟨h.exponent_pos, mul_neg_of_pos_of_neg hqα h.negative, hscaledPos,
+    h.tendsto_mul_log_of_radius_ratio hratio hquot hq⟩
 
 end HasPowerLawSmallDeviationRate
 

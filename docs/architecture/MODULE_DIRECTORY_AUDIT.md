@@ -29289,3 +29289,23 @@ with only the two construction-specific finite-history assembly steps.
 Reusable structural observations are in `Tree/Observation/Path`. The former
 harmonic-only `Tree/Density/Lemmas` files are removed; the harmonic entries
 and BRW model adapters use the single local-density construction and proof.
+
+
+## Actual Lévy inverse-time logarithmic rate (2026-12-02)
+
+`Probability/Process/Levy/DomainOfAttraction/Corridor` now has three direct
+public modules (`FixedWidth`, `InverseTime`, `LogarithmicRate`) and one
+`Lemmas/` grouping. Its `LogarithmicRate/` support contains only the
+constant-specific fixed-width comparison and slow source-rate assembly;
+reusable scalar log comparisons and radius transport stay under
+`Probability/MeasureTheory/Asymptotics`. The actual source (44) rate is the
+public entry, not its stable-reference-only predecessor. The latter
+`Mogulskii/Lemmas/Theorem4/Scale/EscapeRate` module has been removed; its
+original direct proof is retained as an advisory literature regression.
+
+`Probability/Distributions/Stable/Attraction/Norming/Asymptotics/SmallScale`
+owns the existing Potter small-scale proof, now for locally finite measures
+and without full-prefix positivity. Discrete and continuous callers use that
+one implementation; no old-name alias remains. Current source correspondence
+and unresolved full Theorem 4 obligations are recorded in
+[the proof-route audit](../MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md).

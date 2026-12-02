@@ -13,7 +13,9 @@
     "replacement_production_entries": [
       "Probability.Process.Levy.Maximal.ShortTime",
       "Probability.Process.IndepIncrements.Maximal.ShortTime",
-      "Probability.Process.Levy.DomainOfAttraction.Gaussian.ShortTime"
+      "Probability.Process.Levy.DomainOfAttraction.Gaussian.ShortTime",
+      "Probability.MeasureTheory.Asymptotics.SmallDeviation",
+      "Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate"
     ]
   },
   "entries": [
@@ -27,6 +29,18 @@
       "module": "LiteratureProofTest.Mogulskii1974.InverseNorming",
       "recovery_revision": "34f68977c7cbd62a6bc45e9d00b5f2c77d19e944",
       "source_correspondence": "Recovered direct rounded and sequential truncated-moment inverse proofs for the deterministic (39)--(41) calculation. Production removes unused finite-prefix positivity and derives the rounded case from the sequential case; the reference does not print these exact Lean interfaces.",
+      "source_review_status": "recovered_formalization_route_preserved"
+    },
+    {
+      "module": "LiteratureProofTest.Mogulskii1974.CenteredCorridorRate",
+      "recovery_revision": "c81bd2e0b0ba45ebcfe781bc5aac9c6a812614b5",
+      "source_correspondence": "Recovered direct centered-corridor radius scaling and stable-reference rounded block log-rate assembly for Lemma 1(II) and (43)--(44). The source-process probability diagonal is not claimed by this archived proof. Production now reuses the general radius-ratio rate theorem and assembles the actual Levy source through widened open/closed bounds.",
+      "source_review_status": "recovered_formalization_route_preserved"
+    },
+    {
+      "module": "LiteratureProofTest.Mogulskii1974.InverseTimeCorridor",
+      "recovery_revision": "c81bd2e0b0ba45ebcfe781bc5aac9c6a812614b5",
+      "source_correspondence": "Preserves the direct (39)--(41) rounded inverse-time corridor calculation before replacing it by the general deterministic time-ratio transfer. The old proof derives inverse scaling, then composes the actual functional limit and applies moving-corridor Portmanteau bounds.",
       "source_review_status": "recovered_formalization_route_preserved"
     }
   ]

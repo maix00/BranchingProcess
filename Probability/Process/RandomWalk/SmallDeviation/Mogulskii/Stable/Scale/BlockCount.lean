@@ -208,7 +208,7 @@ theorem tendsto_stableScaleTime_div_nat_mul_segmentBlockCount
   let blockLength : ℕ → ℕ := stableBlockLength α ν constant scale
   have hscaleTop := hscale.scale_tendsto_atTop
   have hrate := tendsto_stableSmallDeviationRate_zero_of_slowVariation
-    hscale.stableNorming hscaleTop hscale.scale_div_normalization_tendsto_zero
+    hscale.stableNorming.2.1 hscale.stableNorming.2.2 hscaleTop hscale.scale_div_normalization_tendsto_zero
     hα hα₂ hslow
   have hblockPos : ∀ᶠ n in atTop, 0 < blockLength n := by
     simpa [blockLength] using eventually_stableBlockLength_pos_of_slowVariation
