@@ -3,12 +3,18 @@
 No elaboration, model call, shell command or access to project proof state.
 The pinned upstream private API is deliberately isolated here.
 """
+import hashlib
 import json
 import pathlib
 import re
 from merlean_vendor.lean_parser import DependencyAnalyzer
 
 root = pathlib.Path(__file__).resolve().parents[2]
+vendor = pathlib.Path(__file__).resolve().parent / 'merlean_vendor'
+upstream = json.loads((vendor / 'UPSTREAM.json').read_text())
+for filename, expected in upstream['files'].items():
+    if hashlib.sha256((vendor / filename).read_bytes()).hexdigest() != expected:
+        raise ValueError(f'Pinned MerLean file changed: {filename}')
 bundle = json.loads((root / 'docs/proofs/sources.json').read_text())
 analyzer = DependencyAnalyzer(root)
 records = {}
