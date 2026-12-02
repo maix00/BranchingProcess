@@ -405,7 +405,7 @@ theorem stableBlockCorridorProbability_tendsto_of_stableDomain
   have hratio : Tendsto (fun n => normalization (block n) / scale n)
       atTop (nhds (constant ^ (1 / α))) := by
     rw [hblockEq]
-    exact hnorm.tendsto_floorBlock_normalization_div_scale
+    exact tendsto_floorBlock_normalization_div_scale hnorm.2.1 hnorm.2.2
       hα hα_le_two hslow hscale hconstant
   have hlimit :=
     ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendstoInDistribution_normalizedStepBlockPathLaw_of_baseTightness

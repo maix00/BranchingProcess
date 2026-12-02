@@ -148,7 +148,7 @@ theorem eventually_openHorizontalTubeProbability_ge_exp_of_stableEscapeRate
       ⌊c ^ α * stableScaleTime α ν (scale n)⌋₊
     rw [stableBlockArgument_eq_constant_mul_stableScaleTime]
   have hnormRatioBase :=
-    hscale.stableNorming.tendsto_floorBlock_normalization_div_scale
+    tendsto_floorBlock_normalization_div_scale hscale.stableNorming.2.1 hscale.stableNorming.2.2
       hα hα₂ hslow hscaleTop hcPower
   have hnormRatio : Tendsto
       (fun n => normalization (blockLength n) / scale n)

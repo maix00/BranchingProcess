@@ -122,7 +122,7 @@ theorem eventually_horizontalTubeProbability_le_pow_stableBlock_endpointMass
   have hnormRatio : Tendsto
       (fun n => normalization (block n) / scale n) atTop
       (nhds (constant ^ (1 / α))) := by
-    have hbase := hnorm.tendsto_floorBlock_normalization_div_scale
+    have hbase := tendsto_floorBlock_normalization_div_scale hnorm.2.1 hnorm.2.2
       hα hα₂ hslow hscale hconstant
     apply hbase.congr'
     filter_upwards [] with n

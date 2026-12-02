@@ -7,7 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import Probability.Process.Levy.DomainOfAttraction.RealTime
-public import Probability.Process.IndepIncrements.Maximal.Cadlag
+public import Probability.Process.IndepIncrements.Maximal.RightContinuous
 public import Probability.Process.RandomWalk.FunctionalLimit.Stable.Tightness.Attraction
 
 /-!
@@ -271,7 +271,7 @@ theorem exists_shortMaximum_constants_of_attraction
       _ ≤ 1 - P goodᶜ := tsub_le_tsub_left (hbad.trans hζhalf) 1
       _ = P good := heq.symm
   have hmax := h.indepIncrements.measure_intervalMaximum_mul_le h.aemeasurable_eval
-    h.ae_cadlag s d (a := ε * normalization n / 2) (b := ε * normalization n / 2)
+    (h.ae_cadlag.mono fun _ hc => hc.isRightContinuous) s d (a := ε * normalization n / 2) (b := ε * normalization n / 2)
     (q := (1 / 2 : ℝ≥0∞)) hgood
   rw [add_halves] at hmax
   have hdoub := mul_le_mul_of_nonneg_left hmax (bot_le : 0 ≤ (2 : ℝ≥0∞))

@@ -122,7 +122,7 @@ theorem eventually_horizontalTubeProbability_ge_pow_of_stableDomain
   have hratio : Tendsto
       (fun n => normalization (blockLength n) / scale n)
       atTop (nhds 1) := by
-    have hratio' := hnorm.tendsto_floorBlock_normalization_div_scale
+    have hratio' := tendsto_floorBlock_normalization_div_scale hnorm.2.1 hnorm.2.2
       hα hαle hslow hscale (by norm_num : (0 : ℝ) < 1)
     simpa [blockLength, stableBlockLength, stableBlockArgument,
       stableScaleTime, Asymptotics.floorBlockLength] using hratio'

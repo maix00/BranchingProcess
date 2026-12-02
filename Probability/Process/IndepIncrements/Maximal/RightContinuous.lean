@@ -7,7 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import Probability.Process.IndepIncrements.Maximal.Countable
-public import Topology.Cadlag.Range
+public import Topology.Order.RightContinuous
 public import Probability.Process.IndepIncrements.TimeChange
 public import Topology.Order.UnitInterval.Time
 
@@ -16,12 +16,12 @@ public import Topology.Order.UnitInterval.Time
 
 ## Public declarations
 
-- `ProbabilityTheory.HasIndepIncrements.measure_cadlagMaximum_mul_le`:
+- `ProbabilityTheory.HasIndepIncrements.measure_rightContinuousMaximum_mul_le`:
   on a separable, first-countable densely ordered time interval with endpoints,
   `q P(∃t, a+b<‖X(t)−X(⊥)‖) ≤ P(a<‖X(⊤)−X(⊥)‖)` whenever
   `q ≤ P(‖X(⊤)−X(t)‖≤b)` for every `t`.
   Coordinates are almost everywhere measurable and paths are almost surely
-  càdlàg. No moment, stationarity, zero-start or strong Markov assumption is used.
+  right-continuous. No moment, stationarity, zero-start or strong Markov assumption is used.
 - `ProbabilityTheory.HasIndepIncrements.measure_intervalMaximum_mul_le`:
   the same bound on every physical time interval `[start,start+length]` in
   `ℝ≥0`, including zero length, with increments relative to `X(start)`.
@@ -31,7 +31,7 @@ subtraction and measurable open sets; no vector-space, completeness or
 state-space separability assumption is required.
 
 The countable-observation inequality extends to all times using the existing
-closed-range extension theorem for càdlàg paths. The terminal time is explicitly
+closed-range extension theorem for right-continuous functions. The terminal time is explicitly
 included in the dense observation set, so a jump at that endpoint is retained.
 -/
 
@@ -44,9 +44,9 @@ open scoped ENNReal NNReal
 
 namespace ProbabilityTheory.HasIndepIncrements
 
-/-- Ottaviani's inequality for the maximum over every time of a càdlàg path,
+/-- Ottaviani's inequality for the maximum over every time of a right-continuous path,
 including the terminal endpoint. -/
-theorem measure_cadlagMaximum_mul_le
+theorem measure_rightContinuousMaximum_mul_le
     {Time Ω E : Type*} [LinearOrder Time] [TopologicalSpace Time]
     [OrderTopology Time] [OrderBot Time] [OrderTop Time]
     [DenselyOrdered Time] [FirstCountableTopology Time] [TopologicalSpace.SeparableSpace Time]
@@ -55,7 +55,7 @@ theorem measure_cadlagMaximum_mul_le
     [MeasurableSub₂ E]
     {P : Measure Ω} {X : Time → Ω → E} (h : HasIndepIncrements X P)
     (hmeas : ∀ t, AEMeasurable (X t) P)
-    (hcadlag : ∀ᵐ ω ∂P, IsCadlag (fun t => X t ω))
+    (hright : ∀ᵐ ω ∂P, IsRightContinuous (fun t => X t ω))
     {a b : ℝ} {q : ℝ≥0∞}
     (hgood : ∀ t, q ≤ P {ω | ‖X ⊤ ω - X t ω‖ ≤ b}) :
     q * P {ω | ∃ t, a + b < ‖X t ω - X ⊥ ω‖} ≤
@@ -65,7 +65,7 @@ theorem measure_cadlagMaximum_mul_le
   have hsd : Dense s := hDd.mono (subset_insert _ _)
   have heq : {ω | ∃ t ∈ s, a + b < ‖X t ω - X ⊥ ω‖} =ᵐ[P]
       {ω | ∃ t, a + b < ‖X t ω - X ⊥ ω‖} := by
-    filter_upwards [hcadlag] with ω hω
+    filter_upwards [hright] with ω hω
     constructor
     · rintro ⟨t, _, ht⟩
       exact ⟨t, ht⟩
@@ -93,7 +93,7 @@ theorem measure_intervalMaximum_mul_le
     [MeasurableSub₂ E] {P : Measure Ω}
     {X : ℝ≥0 → Ω → E} (h : HasIndepIncrements X P)
     (hmeas : ∀ t, AEMeasurable (X t) P)
-    (hcadlag : ∀ᵐ ω ∂P, IsCadlag (fun t => X t ω))
+    (hright : ∀ᵐ ω ∂P, IsRightContinuous (fun t => X t ω))
     (start length : ℝ≥0) {a b : ℝ} {q : ℝ≥0∞}
     (hgood : ∀ t ∈ Icc start (start + length),
       q ≤ P {ω | ‖X (start + length) ω - X t ω‖ ≤ b}) :
@@ -123,10 +123,10 @@ theorem measure_intervalMaximum_mul_le
       rw [hbot]
       exact le_antisymm ht.1 (by simpa [hl] using ht.2)
     · exact unitInterval.exists_add_mul_eq start length t (pos_iff_ne_zero.mpr hl) ht.1 ht.2
-  have hc : ∀ᵐ ω ∂P, IsCadlag (fun u : unitInterval => X (clock u) ω) := by
-    filter_upwards [hcadlag] with ω hω
+  have hc : ∀ᵐ ω ∂P, IsRightContinuous (fun u : unitInterval => X (clock u) ω) := by
+    filter_upwards [hright] with ω hω
     exact hω.comp_monotone_continuous hmono hcont
-  have hbound := (h.comp_time clock hmono).measure_cadlagMaximum_mul_le
+  have hbound := (h.comp_time clock hmono).measure_rightContinuousMaximum_mul_le
     (fun u => hmeas (clock u)) hc (a := a) (b := b) (q := q)
     (fun u => by simpa only [htop] using hgood (clock u) (hmem u))
   have hevent : {ω | ∃ u, a + b < ‖X (clock u) ω - X start ω‖} =

@@ -65,11 +65,12 @@ between `-a⁻¹` and `a⁻¹`; the terminal value in `D(0,1)` is the left limit
   `μ`. The underlying exact equality between `Law(X(n))` and the canonical
   i.i.d. sum law is in `Levy/MarginalLaws.lean`.
 - `Probability/Process/Levy/DomainOfAttraction/RealTime.lean` derives all
-  normalized real-time marginals from uncentered scalar stable attraction.
-  `DomainOfAttraction/PathLaw.lean` then reduces the full unit-interval law
-  limit to J₁ tightness, using the existing stable target and generic path-law
-  convergence API. No separate exponent-convergence premise is needed for
-  this stable-domain marginal proof.
+  normalized real-time marginals from raw scalar stable attraction.
+  `DomainOfAttraction/PathLaw.lean` now derives actual J₁ tightness and path-law
+  convergence for `0<α≤2`, with the original index-one sine condition and a
+  specified strictly stable target. Gaussian and non-Gaussian cases use one
+  shared continuous-time assembly. No target-tightness or moment premise is
+  added. Source right-continuity-to-càdlàg packaging remains open.
 - `Probability/Process/Levy/PathLaw/UnitInterval.lean` constructs the law of
   `t ↦ X(Tt)` on `CadlagPath unitInterval ℝ`, identifies every finite
   evaluation law, identifies the unit-interval law of `t ↦ X(Tt)` with the
@@ -206,41 +207,35 @@ the process in Theorem 4 has been given a càdlàg version.
 
 ## Remaining formalization work, in source order
 
-1. **Package the process.** Mogul'skii's Theorem 4 assumes almost-sure right
-   continuity. The current `IsLevyProcess` requires càdlàg paths. Prove the
-   left-limit existence needed for a right-continuous independent-increment
-   process under the article's hypotheses, or state exactly which standard
-   càdlàg modification theorem is being formalized. Preserve the original
-   assumptions and centering, especially at `α = 1`.
-2. **Obtain process-level convergence from scalar attraction.**
-   `Levy/DomainOfAttraction/RealTime.lean` now derives every fixed-time marginal
-   `X(nt)/Bₙ ⇒ t^(1/α)Z` directly from uncentered scalar stable attraction of
-   `Law(X₁)`. Existing norming theorems derive divergence and the floor-index
-   ratio. `Levy/DomainOfAttraction/PathLaw.lean` identifies the marginal target
-   with a specified stable Lévy process, then calls the existing stationary-
-   and independent-increment finite-grid/path-law theorem. It needs only J₁
-   tightness of the actual normalized process laws beyond that scalar/process
-   data. This tightness is **not yet derived** from scalar attraction; it is
-   a remaining proof obligation, not a new assumption in the article. The
-   right-continuous-to-càdlàg packaging and stable target construction, when
-   not already supplied, remain separate. No whole-half-line restriction
-   theorem is needed for this unit-interval reduction.
-3. **Formalize equations (38)--(44) exactly.** The unit-interval path-law
-   module now identifies the centered corridor event with the corresponding
-   process event. The remaining fixed-tube comparison uses the process limit
-   in equation (38) together with the boundary condition or the open/closed
-   tube squeeze required by Portmanteau.
-   The generic moving-corridor Portmanteau squeeze is now proved in
-   `Probability.ConvergenceInDistribution.CadlagPath.Corridor`, with a direct
-   process-event specialization in `Levy/PathLaw/Corridor`. It requires no
-   stable law or moments; exact convergence explicitly requires zero
-   closed-minus-open boundary mass. The stable-process boundary input, or a
-   squeeze sufficient for the later rate argument, still has to be supplied.
-   Then formalize the arbitrary `y(n)` comparison, the choice
-   `y(n) = ⌊B*(a x(n))⌋`, the asymptotic-inverse estimate, the slowly
-   increasing diagonal `a(n)`, and the regular-variation calculation in
-   (43)--(44). Reuse the existing regular-variation and inverse-scale APIs
-   after checking their hypotheses against the article.
+1. **Package the source process (open).** Theorem 4 assumes almost-sure
+   right continuity. The current `IsLevyProcess` requires càdlàg paths.
+   Right-continuous coordinatewise modifications are now proved
+   indistinguishable, and càdlàg regularity transfers through such a
+   modification. Existence of the modification from the original homogeneous
+   independent-increment hypotheses is still needed; native martingale/
+   quasimartingale modification theorems cannot be used without proving their
+   corresponding premises. Continuous-time Ottaviani already needs only
+   right continuity.
+2. **Functional limit under the càdlàg model (proved).** Raw scalar stable
+   attraction gives actual J₁ tightness and convergence of normalized path
+   laws for `0<α≤2`; source sine centering is retained at index one. The
+   Gaussian endpoint uses normal-domain truncated profiles and limit-variance
+   standardization, without finite increment variance or full-prefix norming
+   positivity. The target is a specified strictly stable process.
+3. **Probability transfer and scales (partially proved).**
+   `Levy/DomainOfAttraction/Corridor/FixedWidth` proves all-width open/closed
+   bounds and exact convergence outside a proved countable exceptional set
+   of widths. `Corridor/InverseTime` derives slow variation, the rounded
+   inverse limit `B(⌊κ(a xₙ)⌋)/xₙ→a`, and the corresponding open/closed
+   corridor probability bounds from the explicitly stated source inverse
+   relation `κ(Bₙ)/n→1`. No zero boundary mass is assumed. These are the
+   probability inequalities underlying (39)--(41), not yet (41)'s full
+   logarithmic equivalence. The original prefix representation with
+   `⌊y(n)⌋≤n`, its use of smallness, and the slow probability diagonal (42)
+   still need assembly. The rounded regular-variation factor (43) and stable
+   escape-rate contribution to (44) are already available; their combination
+   with the source probability comparison remains open. Exact convergence
+   at every stable width is not being claimed.
 4. **Reuse Theorem 1's geometric proof.** Apply the existing finite-partition
    and inner/outer corridor argument to extend the tube estimate to every
    `G ∈ 𝔐` and recover `Hα(G)`. Keep this proof structurally aligned with the
@@ -1159,3 +1154,191 @@ conversion for an arbitrary stable-domain independent-increment process:
 those additional premises and indistinguishability with the source's
 right-continuous paths still need proofs. No moment premise is being added
 to the source theorem through that observation.
+
+
+## Right-continuous observations and inverse-time corridor transfer (2026-12-02)
+
+### Source audit and regularity boundary
+
+The Russian original, p. 764, §5, assumes almost-surely right-continuous
+sample paths, homogeneous independent increments, and zero expectation when
+that expectation exists. Page 765 explicitly normalizes the characteristic
+time by `κ(B(n))/n→1`; this is not a consequence for an arbitrarily scaled
+strictly stable reference law. The index-one sine condition remains the one
+on p. 755. Theorem 4's two-sided condition `0<Fα(0)<1` is needed by its
+subsequent stable escape rate, not by the probability-transfer step alone.
+No moment or two-sidedness premise was added to that step.
+
+The pinned BrownianMotion càdlàg modification results require martingale or
+quasimartingale structure. That structure has not yet been established for
+all source processes; it would be incorrect simply to assume it. What is
+now proved is the complete, general **transport** step: coordinatewise
+right-continuous modifications on a separable first-countable densely
+ordered time space without a maximum, with Hausdorff state space, are
+indistinguishable. Consequently a right-continuous process which has a
+càdlàg modification is itself a.e. càdlàg. Neither result needs a probability
+measure, measurable coordinates, moments or independent increments. Existence
+of that modification for the source model is still open.
+
+The deterministic dense-observation argument used only right continuity.
+It now has the owner `Topology/Order/RightContinuous`, together with
+continuous monotone time changes and uniqueness from dense observations.
+`Topology/Cadlag/Basic` derives its right-continuity component from it.
+`IsCadlag.range_subset_of_dense` was removed, and every production caller
+uses the general `IsRightContinuous.range_subset_of_dense`; there is no old
+name alias. `IndepIncrements/Maximal/Cadlag` was likewise replaced by
+`IndepIncrements/Maximal/RightContinuous`, and its maximal inequality and
+physical-interval form now need no left limits. The common short-increment
+to short-maximum transfer uses this weaker result. The source discrete-to-
+continuous fractional-remainder step still uses the current Lévy model;
+these changes do not certify source regularity by themselves.
+
+### Strict and closed corridors, and continuity widths
+
+Write `O(l,u)` for a **positive uniform-margin** corridor and `C(l,u)` for
+the pointwise closed corridor. Pointwise strict bounds alone would not define
+the required open Skorokhod event: an unachieved left limit can touch a
+boundary. For `r<s`, the deterministic inclusion
+
+```text
+C(c-r,c+r) ⊆ O(c-s,c+s)
+```
+
+shows that the shells `C(c-r,c+r) ∖ O(c-r,c+r)` are pairwise disjoint as
+`r` varies. Mathlib's native
+`countable_meas_pos_of_disjoint_iUnion` therefore proves that an arbitrary
+s-finite path measure charges at most countably many shells. Mathlib's
+`Set.Countable.dense_compl` gives dense continuity widths. No stable-law
+regularity is assumed for these conclusions.
+
+The source functional limit now feeds two direct actual-process entries in
+`Levy/DomainOfAttraction/Corridor/FixedWidth`:
+
+```text
+Q(O(-r,r)) ≤ liminf P(source corridor (-rBₙ,rBₙ)),
+limsup P(source corridor (-rBₙ,rBₙ)) ≤ Q(O(-s,s))  for r<s;
+```
+
+and exact convergence at every `r` outside one proved countable exceptional
+set. The all-width upper bound is obtained by widening the closed limiting
+corridor; it does not remove a boundary assumption by pretending it follows
+from no fixed-time jumps. A regression uses the deterministic continuous,
+zero-start path `f(t)=t`: its Dirac law gives mass one to
+`C(-1,1)∖O(-1,1)`, despite having no jumps at any time. This is a counterexample
+to the proposed general boundary inference, not to a stable-specific theorem.
+
+Positive spatial scaling of a path-law corridor is identified with dividing
+its physical endpoints by that factor in `Levy/PathLaw/Corridor`. Both fixed-
+width and inverse-time transfers use this one identity. Source-only algebra
+stays in the caller; no parallel path law or event object was introduced.
+
+### The rounded inverse time in (39)--(41)
+
+The source relation is an explicit input:
+
+```text
+κ(Bₙ)/n → 1,       κ(u)=u^α/L*(u).
+```
+
+Slow variation of `L*` is now derived for every strictly stable attraction
+limit, including index two. Below two it invokes the existing Tauberian
+result; at two it identifies `N(0,v)`, standardizes by `√v Bₙ`, and invokes
+the existing normal-domain theorem. This does not assume finite increment
+variance or confuse reference variance with an increment moment.
+
+Both existing inverse proofs used only `Bₙ→∞` and the displayed ratio, not
+the first component of `IsStableNorming`. Those premises are now individual
+inputs under `ProbabilityTheory.tendsto_normalization_div_scale_of_blockLengthRatio`.
+The rounded `tendsto_floorBlock_normalization_div_scale` derives its block
+ratio by the floor/argument limit and calls that general result. All actual
+random-walk and endpoint callers were updated, and the old extension names
+were removed. The original two direct proofs were recovered from root
+`34f68977c7cbd62a6bc45e9d00b5f2c77d19e944` under the independent advisory
+`LiteratureProofTest/Mogulskii1974/InverseNorming`, with source metadata and
+explicit axiom inventories. No retained production proof repeats the
+rounded inverse calculation.
+
+For fixed `a>0` and any `xₙ→∞`, set `mₙ=⌊κ(a xₙ)⌋`. The new entry
+`IsLevyProcess.corridor_probability_bounds_on_inverseScale` derives
+
+```text
+mₙ→∞,       B(mₙ)/(a xₙ)→1,       B(mₙ)/xₙ→a,
+Q(O(-1/a,1/a)) ≤ liminf P(corridor (-xₙ,xₙ) up to mₙ),
+limsup P(corridor (-xₙ,xₙ) up to mₙ) ≤ Q(C(-1/a,1/a)).
+```
+
+It composes the already proved actual path-law convergence with `mₙ`, then
+uses the moving-factor Portmanteau theorem. It assumes neither path tightness
+nor a zero boundary probability. The scale smallness `xₙ/Bₙ→0` is not needed
+for this fixed-multiplier step and has not been added. The separate source
+inverse relation, however, is retained exactly; it is not silently deduced
+from raw attraction to an arbitrarily normalized Gaussian or stable law.
+
+### Exact remaining obligations
+
+- Prove càdlàg modification existence from the original right-continuous
+  homogeneous independent-increment process; then use the new regularity
+  transport. Do not replace this proof by a quasimartingale assumption.
+- Complete the probability diagonal in (42). The newly proved countable
+  exceptional widths can be avoided; an integer multiplier cannot simply be
+  presumed to avoid that countable set. Alternatively keep the open/closed
+  width squeeze through the escape-rate limit. A choice and its proof are
+  still required.
+- Combine that diagonal with the already formalized rounded regular-variation
+  factor (43) and stable escape rate (44), then reuse the existing finite-
+  partition/inner-outer path-class argument. Keep deterministic endpoint
+  values and terminal-left conventions identified using the existing fixed-
+  time no-jump theorem; no arbitrary random-time no-jump claim is permitted.
+
+New reusable entries remain outside `Lemmas/`; single-use calculations stay
+local. The `Corridor/FixedWidth` and `Corridor/InverseTime` grouping keeps the
+Lévy attraction subject at seven direct modules. No thesis source, PDF,
+external dependency revision or `main` has been modified.
+
+
+### Further source-order clarification
+
+The current inverse-time entry estimates the actual process through the
+integer horizon `mₙ`; it does not yet identify that event with the prefix
+operator `X(0,mₙ/n)` on the original full-horizon path. In (39), the article
+requires `0<y(n)≤n`; the later small-deviation scale condition must ensure
+that the chosen block horizon is eventually within `n`. Existing
+`Stable/Scale/{Rate,BlockLength}` tools cover vanishing block fractions under
+their stated norming hypotheses, but the source bridge with the weakened
+norming data has not been assembled here. Likewise, (41) is a **logarithmic
+equivalence**; open/closed probability inequalities alone are not that result.
+
+A candidate next step which avoids any assumption on exceptional integer
+widths is to retain a fixed enlargement `ε>0`. The available liminf/limsup
+bounds and positivity of stable open-corridor masses should give, for each
+fixed multiplier `a`, eventual comparisons between half the open mass at
+radius `1/a`, the source probability, and twice the open mass at radius
+`(1+ε)/a`. After the slow natural-valued diagonal, the stable escape-rate
+limits would squeeze the normalized logarithm between `C` and
+`C/(1+ε)^α`, followed by `ε↓0`. This is a proposed continuation of the
+article's width/scale squeeze, **not a theorem certified by this commit**;
+target positivity, eventual comparisons, the diagonal and all rate
+normalizations still require proofs. It uses the existing source scale
+rather than silently choosing integers outside a countable exceptional set.
+
+### Continuity/inverse-time verification
+
+```text
+python3 scripts/check.py --public-api --output-dir .lake/mogulskii-continuity-inverse-full
+python3 scripts/check.py --scope literature --output-dir .lake/mogulskii-continuity-inverse-literature
+```
+
+The required run passed: 12,255 production build tasks, all 177 required Lean
+regressions with their explicit axiom inventories, 67 tooling tests,
+visualizer validation, import boundaries, and Mathlib style checks on 1,931
+project modules. Toolchain: `leanprover/lean4:v4.36.0-rc2`; Mathlib:
+`26573066084e6e2aa8526ea358bc43b66d96f970`. Wall time was 434.076 seconds and
+aggregate child CPU time 885.398 seconds; production build 220.646 seconds,
+required regressions 180.370 seconds. The independent advisory run passed all
+13 recovered literature proofs in 234.031 seconds wall and 422.998 seconds
+child CPU time. These runs overlapped locally; the measurements are not an
+isolated performance comparison or a measured cache-hit rate. Reports and
+compiler logs remain in the named ignored `.lake/` directories.
+
+No new axioms, `sorry`, compatibility aliases, external dependency changes,
+thesis-source/PDF changes or merge to `main` were introduced.

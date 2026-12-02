@@ -82,7 +82,7 @@ theorem exists_shortMaximum_constants_of_gaussian_attraction
     have hh := (le_div_iff₀ (show 0 < 4 * C by positivity)).1 hδle
     nlinarith
   have hm := h.indepIncrements.eventually_shortMaximum_bound_of_incrementBound
-    h.aemeasurable_eval h.ae_cadlag ha.eventually_scale_pos
+    h.aemeasurable_eval (h.ae_cadlag.mono fun _ hc => hc.isRightContinuous) ha.eventually_scale_pos
     hquarter hi
   have hθeq : (ε / σ) / 2 = θ := rfl
   have heq (n : ℕ) : (ε / σ) * scale n = ε * normalization n := by

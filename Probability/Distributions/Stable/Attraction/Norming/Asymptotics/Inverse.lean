@@ -26,19 +26,29 @@ With `V_ν(u)=∫_{|x|≤u}x²ν(dx)` and `κ_ν(u)=u^α/L^*_ν(u)`, slow variat
 κ_ν(u)=\frac{u^2}{V_ν(u)}\quad(u>0,\ V_ν(u)>0).
 \]
 
-If `B` is a stable norming, `a_n→∞`, `c>0`, and `0<α≤2`, the rounded block
+If `Bₙ → ∞` and `κν(Bₙ)/n → 1`, `a_n→∞`, `c>0`, and `0<α≤2`, the rounded block
 length `m_n=⌊cκ_ν(a_n)⌋` satisfies
 
 \[
 \frac{B_{m_n}}{a_n}\longrightarrow c^{1/α}.
 \]
 
+This is the deterministic inverse-scale calculation in A. A. Mogul'skii,
+“Small deviations in the sample function space”, Theorem 4, §5, reusing
+(39)--(41), p. 762, *Teoriya Veroyatnostei i ee Primeneniya* 19(4)
+(1974), 755--765; English translation, *Theory of Probability and Its
+Applications* 19(4) (1975), 726--736, DOI:10.1137/1119081.
+
 ## Public declarations
 
-- Slow variation of `L*ν` implies `κν ∈ RV_α` and `Vν ∈ RV_(2-α)`, where `Vν(u) = ∫_{|x| ≤ u} x² ν(dx)`.
-- For `u > 0` and `Vν(u) > 0`, `κν(u) = u² / Vν(u)`; under `0 < α ≤ 2` and slow variation, `κν(u) → ∞`.
-- If `B` is an `α`-stable norming, `aₙ → ∞`, `0 < α ≤ 2`, and `c > 0`, then `B_{⌊c κν(aₙ)⌋} / aₙ → c^(1/α)`.
-- More generally, if integer block lengths `mₙ → ∞` satisfy `mₙ / κν(aₙ) → c > 0`, then `B_{mₙ} / aₙ → c^(1/α)`.
+- `ProbabilityTheory.stableScaleTime_isRegularlyVaryingAtTop` and
+  `ProbabilityTheory.truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation`:
+  slow variation of `L*ν` implies `κν ∈ RV_α` and `Vν ∈ RV_(2-α)`, where `Vν(u) = ∫_{|x| ≤ u} x² ν(dx)`.
+- `ProbabilityTheory.stableScaleTime_eq_square_div_truncatedSecondMoment`: for `u > 0` and `Vν(u) > 0`, `κν(u) = u² / Vν(u)`;
+  `ProbabilityTheory.stableScaleTime_tendsto_atTop_of_stableSlowVariation` gives
+  `κν(u) → ∞` under `0 < α ≤ 2` and slow variation.
+- `ProbabilityTheory.tendsto_floorBlock_normalization_div_scale`: if `Bₙ → ∞` and `κν(Bₙ)/n → 1`, `aₙ → ∞`, `0 < α ≤ 2`, and `c > 0`, then `B_{⌊c κν(aₙ)⌋} / aₙ → c^(1/α)`.
+- `ProbabilityTheory.tendsto_normalization_div_scale_of_blockLengthRatio`: if integer block lengths `mₙ → ∞` satisfy `mₙ / κν(aₙ) → c > 0`, then `B_{mₙ} / aₙ → c^(1/α)`.
 -/
 
 open Filter MeasureTheory
@@ -204,158 +214,20 @@ theorem stableScaleTime_tendsto_atTop_of_stableSlowVariation
     with u hlarge hbound
   exact le_trans hlarge hbound
 
-/-- For a stable norming sequence `B`, a block of length
-`⌊c κ(aₙ)⌋₊` has spatial normalization asymptotic to `c^(1/α) aₙ` for
-`0 < α ≤ 2`. In particular, this includes the Gaussian attraction scale
-`κ(u) = u² / V(u)` when the truncated second moment `V` is slowly varying.
-The inverse argument uses the monotone regularly varying truncated second
-moment, rather than assuming monotonicity of `κ`. -/
-theorem IsStableNorming.tendsto_floorBlock_normalization_div_scale
-    {α : ℝ} {ν : Measure ℝ} [IsFiniteMeasure ν]
-    {normalization scale : ℕ → ℝ} {constant : ℝ}
-    (hα₀ : 0 < α) (hα_le_two : α ≤ 2)
-    (hslow : Asymptotics.IsSlowlyVaryingAtTop
-      (stableSlowVariation α ν))
-    (hnorm : IsStableNorming α ν normalization)
-    (hscale : Tendsto scale atTop atTop) (hconstant : 0 < constant) :
-    Tendsto
-      (fun n => normalization
-        (Asymptotics.floorBlockLength
-          (fun n => constant * stableScaleTime α ν (scale n)) n) / scale n)
-      atTop (nhds (constant ^ (1 / α))) := by
-  let block : ℕ → ℕ := Asymptotics.floorBlockLength
-    (fun n => constant * stableScaleTime α ν (scale n))
-  let κ : ℝ → ℝ := stableScaleTime α ν
-  let V : ℝ → ℝ := truncatedSecondMoment ν
-  let β : ℝ := 2 - α
-  have hβ : 0 ≤ β := by dsimp [β]; linarith
-  have hβ₂ : β < 2 := by dsimp [β]; linarith
-  have hVreg : Asymptotics.IsRegularlyVaryingAtTop V β := by
-    simpa [V, β] using
-      truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation hslow
-  have hVmono : Asymptotics.IsEventuallyMonotoneAtTop V := by
-    simpa [V] using truncatedSecondMoment_isEventuallyMonotone ν
-  have hκtop := stableScaleTime_tendsto_atTop_of_stableSlowVariation
-    hα₀ hα_le_two hslow
-  have hargTop : Tendsto (fun n : ℕ => constant * κ (scale n)) atTop atTop := by
-    exact (hκtop.comp hscale).const_mul_atTop hconstant
-  have hblockTop : Tendsto block atTop atTop := by
-    simpa [block] using Asymptotics.tendsto_floorBlockLength_atTop hargTop
-  have hfloor : Tendsto
-      (fun n => (block n : ℝ) / (constant * κ (scale n))) atTop (nhds 1) := by
-    simpa [block] using Asymptotics.tendsto_floorBlockLength_div_argument hargTop
-  have hκScalePos : ∀ᶠ n in atTop, 0 < κ (scale n) := by
-    have hVpos : ∀ᶠ n in atTop, 0 < V (scale n) :=
-      hscale.eventually hVreg.eventually_pos
-    filter_upwards [hscale.eventually (eventually_gt_atTop 0), hVpos]
-      with n hscalePos hVpos
-    change 0 < stableScaleTime α ν (scale n)
-    rw [stableScaleTime_eq_square_div_truncatedSecondMoment hscalePos hVpos]
-    positivity
-  have hblockDiv : Tendsto (fun n => (block n : ℝ) / κ (scale n))
-      atTop (nhds constant) := by
-    have hargDiv : Tendsto
-        (fun n => (constant * κ (scale n)) / κ (scale n)) atTop
-        (nhds constant) := by
-      have heq : (fun n => (constant * κ (scale n)) / κ (scale n)) =ᶠ[atTop]
-          fun _ => constant := by
-        filter_upwards [hκScalePos] with n hκ
-        field_simp [hκ.ne']
-      exact tendsto_const_nhds.congr' heq.symm
-    have hmul := hfloor.mul hargDiv
-    have heq : (fun n => (block n : ℝ) / κ (scale n)) =ᶠ[atTop]
-        fun n => (block n : ℝ) / (constant * κ (scale n)) *
-          ((constant * κ (scale n)) / κ (scale n)) := by
-      filter_upwards [hκScalePos] with n hκ
-      field_simp [hκ.ne', hconstant.ne']
-    simpa only [one_mul] using hmul.congr' heq.symm
-  have hnormAtBlock : Tendsto
-      (fun n => κ (normalization (block n)) / (block n : ℝ))
-      atTop (nhds 1) := by
-    have hnorm' := hnorm.2.2.comp hblockTop
-    have hnorm'' : Tendsto
-        (fun n => normalization (block n) ^ α /
-          stableSlowVariation α ν (normalization (block n)) / (block n : ℝ))
-        atTop (nhds 1) := by
-      change Tendsto
-        ((fun m : ℕ => normalization m ^ α /
-          stableSlowVariation α ν (normalization m) / (m : ℝ)) ∘ block)
-        atTop (nhds 1)
-      exact hnorm'
-    simpa only [κ, stableScaleTime] using hnorm''
-  have hblockPos : ∀ᶠ n in atTop, 0 < (block n : ℝ) := by
-    filter_upwards [hblockTop.eventually (eventually_gt_atTop 0)] with n hn
-    exact_mod_cast hn
-  have hκBlockScale : Tendsto
-      (fun n => κ (normalization (block n)) / κ (scale n))
-      atTop (nhds constant) := by
-    have hmul := hnormAtBlock.mul hblockDiv
-    have hblockPos : ∀ᶠ n in atTop, 0 < block n :=
-      hblockTop.eventually (eventually_gt_atTop 0)
-    have heq : (fun n => κ (normalization (block n)) / (block n : ℝ) *
-        ((block n : ℝ) / κ (scale n))) =ᶠ[atTop]
-        fun n => κ (normalization (block n)) / κ (scale n) := by
-      filter_upwards [hblockPos, hκScalePos] with n hn hκ
-      field_simp [show (block n : ℝ) ≠ 0 by exact_mod_cast hn.ne', hκ.ne']
-    simpa only [one_mul] using hmul.congr' heq
-  have hVpos : ∀ᶠ n in atTop, 0 < V (scale n) :=
-    hscale.eventually hVreg.eventually_pos
-  have hVnormPos : ∀ᶠ n in atTop,
-      0 < V (normalization (block n)) := by
-    have hnormTop : Tendsto (fun n => normalization (block n)) atTop atTop :=
-      hnorm.2.1.comp hblockTop
-    exact hnormTop.eventually hVreg.eventually_pos
-  have hquotient : Tendsto
-      (fun n => normalization (block n) ^ 2 / V (normalization (block n)) /
-        (scale n ^ 2 / V (scale n))) atTop (nhds constant) := by
-    have heq : (fun n => normalization (block n) ^ 2 /
-        V (normalization (block n)) /
-        (scale n ^ 2 / V (scale n))) =ᶠ[atTop]
-        fun n => κ (normalization (block n)) / κ (scale n) := by
-      filter_upwards [hVpos, hVnormPos,
-        hscale.eventually (eventually_gt_atTop 0),
-        (hnorm.2.1.comp hblockTop).eventually (eventually_gt_atTop 0)]
-        with n hVx hVy hx hy
-      dsimp [κ]
-      have hy' : 0 < normalization (block n) := by
-        simpa only [Function.comp_apply] using hy
-      rw [stableScaleTime_eq_square_div_truncatedSecondMoment hy' hVy,
-        stableScaleTime_eq_square_div_truncatedSecondMoment hx hVx]
-    have h := hκBlockScale.congr' heq.symm
-    simpa [Real.rpow_one] using h
-  have hrootPos : 0 < constant ^ (1 / α) :=
-    Real.rpow_pos_of_pos hconstant _
-  have hrootPower : (constant ^ (1 / α)) ^ α = constant := by
-    rw [← Real.rpow_mul hconstant.le]
-    rw [one_div_mul_cancel hα₀.ne', Real.rpow_one]
-  have hquotient' : Tendsto
-      (fun n => normalization (block n) ^ 2 / V (normalization (block n)) /
-        (scale n ^ 2 / V (scale n))) atTop
-        (nhds ((constant ^ (1 / α)) ^ (2 - β))) := by
-    have hindex : 2 - β = α := by dsimp [β]; ring
-    simpa only [hindex, hrootPower] using hquotient
-  have hquotientRpow : Tendsto
-      (fun n => normalization (block n) ^ (2 : ℝ) / V (normalization (block n)) /
-        (scale n ^ (2 : ℝ) / V (scale n))) atTop
-        (nhds ((constant ^ (1 / α)) ^ (2 - β))) := by
-    simpa only [Real.rpow_two] using hquotient'
-  have hinverse := Asymptotics.IsRegularlyVaryingAtTop.tendsto_div_of_tendsto_powerQuotient_ratio
-      (q := 2) (x := scale) (y := fun n => normalization (block n))
-      hVreg hVmono hβ hβ₂ hrootPos hscale
-      (hnorm.2.1.comp hblockTop) hquotientRpow
-  simpa [block] using hinverse
-
 /-- A block length asymptotic to `constant * stableScaleTime (scale n)` has
 the corresponding stable spatial normalization, even when the length is not
 obtained by rounding that scale. This sequential form is needed for exact
-partitions whose balanced cell blocks vary by a vanishing relative amount. -/
-theorem IsStableNorming.tendsto_normalization_div_scale_of_blockLengthRatio
+partitions whose balanced cell blocks vary by a vanishing relative amount. This is the sequential
+inverse-scale step used in Mogul'skii (1974), Theorem 4, §5, (39)--(41). -/
+theorem tendsto_normalization_div_scale_of_blockLengthRatio
     {α : ℝ} {ν : Measure ℝ} [IsFiniteMeasure ν]
     {normalization scale : ℕ → ℝ} {block : ℕ → ℕ} {constant : ℝ}
+    (hnormTop : Tendsto normalization atTop atTop)
+    (hnormRatio : Tendsto (fun n => stableScaleTime α ν (normalization n) / (n : ℝ))
+      atTop (nhds 1))
     (hα₀ : 0 < α) (hα_le_two : α ≤ 2)
     (hslow : Asymptotics.IsSlowlyVaryingAtTop
       (stableSlowVariation α ν))
-    (hnorm : IsStableNorming α ν normalization)
     (hscale : Tendsto scale atTop atTop) (hconstant : 0 < constant)
     (hblockTop : Tendsto block atTop atTop)
     (hblockRatio : Tendsto
@@ -380,7 +252,7 @@ theorem IsStableNorming.tendsto_normalization_div_scale_of_blockLengthRatio
   have hnormAtBlock : Tendsto
       (fun n => κ (normalization (block n)) / (block n : ℝ))
       atTop (nhds 1) := by
-    have hnorm' := hnorm.2.2.comp hblockTop
+    have hnorm' := hnormRatio.comp hblockTop
     have hnorm'' : Tendsto
         (fun n => normalization (block n) ^ α /
           stableSlowVariation α ν (normalization (block n)) /
@@ -414,7 +286,7 @@ theorem IsStableNorming.tendsto_normalization_div_scale_of_blockLengthRatio
     simpa only [one_mul] using hmul.congr' heq
   have hVnormPos : ∀ᶠ n in atTop,
       0 < V (normalization (block n)) := by
-    exact (hnorm.2.1.comp hblockTop).eventually hVreg.eventually_pos
+    exact (hnormTop.comp hblockTop).eventually hVreg.eventually_pos
   have hVscalePos : ∀ᶠ n in atTop, 0 < V (scale n) :=
     hscale.eventually hVreg.eventually_pos
   have hquotient : Tendsto
@@ -427,7 +299,7 @@ theorem IsStableNorming.tendsto_normalization_div_scale_of_blockLengthRatio
         fun n => κ (normalization (block n)) / κ (scale n) := by
       filter_upwards [hκScalePos, hVnormPos, hVscalePos,
         hscale.eventually (eventually_gt_atTop 0),
-        (hnorm.2.1.comp hblockTop).eventually (eventually_gt_atTop 0)]
+        (hnormTop.comp hblockTop).eventually (eventually_gt_atTop 0)]
         with n hκ hVnorm hVscale hscalePos hnormPos
       dsimp [κ, V]
       have hnormPos' : 0 < normalization (block n) := by
@@ -459,8 +331,46 @@ theorem IsStableNorming.tendsto_normalization_div_scale_of_blockLengthRatio
     Asymptotics.IsRegularlyVaryingAtTop.tendsto_div_of_tendsto_powerQuotient_ratio
       (q := 2) (x := scale) (y := fun n => normalization (block n))
       hVreg hVmono hβ hβ₂ hrootPos hscale
-      ((hnorm.2.1.comp hblockTop)) hquotientRpow
+      ((hnormTop.comp hblockTop)) hquotientRpow
   simpa [V] using hinverse
+
+/-- The rounded version of the inverse-norming calculation in Mogul'skii
+(1974), Theorem 4, §5, equations (39)--(41). Divergence and the inverse-time
+ratio suffice; no assumption on finitely many normalization values is used. -/
+theorem tendsto_floorBlock_normalization_div_scale
+    {α : ℝ} {ν : Measure ℝ} [IsFiniteMeasure ν]
+    {normalization scale : ℕ → ℝ} {constant : ℝ}
+    (hnormTop : Tendsto normalization atTop atTop)
+    (hnormRatio : Tendsto (fun n => stableScaleTime α ν (normalization n) / (n : ℝ))
+      atTop (nhds 1))
+    (hα₀ : 0 < α) (hα_le_two : α ≤ 2)
+    (hslow : Asymptotics.IsSlowlyVaryingAtTop (stableSlowVariation α ν))
+    (hscale : Tendsto scale atTop atTop) (hconstant : 0 < constant) :
+    Tendsto (fun n => normalization (Asymptotics.floorBlockLength
+      (fun n => constant * stableScaleTime α ν (scale n)) n) / scale n)
+      atTop (nhds (constant ^ (1 / α))) := by
+  have hκ := (stableScaleTime_tendsto_atTop_of_stableSlowVariation
+    hα₀ hα_le_two hslow).comp hscale
+  have htime := hκ.const_mul_atTop hconstant
+  have hfloor := Asymptotics.tendsto_floorBlockLength_div_argument htime
+  have hratio : Tendsto (fun n =>
+      (Asymptotics.floorBlockLength
+        (fun n => constant * stableScaleTime α ν (scale n)) n : ℝ) /
+        stableScaleTime α ν (scale n)) atTop (nhds constant) := by
+    have hmul := hfloor.mul_const constant
+    have heq : (fun n =>
+        (Asymptotics.floorBlockLength
+          (fun n => constant * stableScaleTime α ν (scale n)) n : ℝ) /
+          (constant * stableScaleTime α ν (scale n)) * constant) =ᶠ[atTop]
+        (fun n => (Asymptotics.floorBlockLength
+          (fun n => constant * stableScaleTime α ν (scale n)) n : ℝ) /
+          stableScaleTime α ν (scale n)) := by
+      filter_upwards [hκ.eventually_gt_atTop 0] with n hn
+      field_simp [hconstant.ne', hn.ne']
+    simpa only [one_mul] using hmul.congr' heq
+  exact tendsto_normalization_div_scale_of_blockLengthRatio hnormTop hnormRatio
+    hα₀ hα_le_two hslow hscale hconstant
+    (Asymptotics.tendsto_floorBlockLength_atTop htime) hratio
 
 end ProbabilityTheory
 

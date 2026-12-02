@@ -250,7 +250,7 @@ lemma eventually_endpointBandReturnBlockProbability_ge_of_stableScaleTimeRatio
     (hscale.stableNorming.2.1.comp hblockTop).eventually
       (eventually_gt_atTop 0)
   have hnormRatio' :=
-    hscale.stableNorming.tendsto_normalization_div_scale_of_blockLengthRatio
+    tendsto_normalization_div_scale_of_blockLengthRatio hscale.stableNorming.2.1 hscale.stableNorming.2.2
       hα hα₂ hslow hscaleTop
       (Real.rpow_pos_of_pos hamplitude α) hblockTop hblockRatio
   have hroot : (amplitude ^ α) ^ (1 / α) = amplitude := by
@@ -319,7 +319,7 @@ lemma eventually_endpointCorridorBlockProbability_ge_of_stableScaleTimeRatio
     (hscale.stableNorming.2.1.comp hblockTop).eventually
       (eventually_gt_atTop 0)
   have hnormRatio' :=
-    hscale.stableNorming.tendsto_normalization_div_scale_of_blockLengthRatio
+    tendsto_normalization_div_scale_of_blockLengthRatio hscale.stableNorming.2.1 hscale.stableNorming.2.2
       hα hα₂ hslow hscaleTop
       (Real.rpow_pos_of_pos hamplitude α) hblockTop hblockRatio
   have hroot : (amplitude ^ α) ^ (1 / α) = amplitude := by

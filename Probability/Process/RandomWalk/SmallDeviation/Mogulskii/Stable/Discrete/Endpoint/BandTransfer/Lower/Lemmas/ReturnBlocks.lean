@@ -623,7 +623,7 @@ lemma exists_eventually_endpointBandReturnBlockProbability_ge_exp_of_stableEscap
     change ⌊stableBlockArgument α ν (amplitude ^ α) scale n⌋₊ =
       ⌊amplitude ^ α * stableScaleTime α ν (scale n)⌋₊
     rw [stableBlockArgument_eq_constant_mul_stableScaleTime]
-  have hnormRatioBase := hscale.stableNorming.tendsto_floorBlock_normalization_div_scale
+  have hnormRatioBase := tendsto_floorBlock_normalization_div_scale hscale.stableNorming.2.1 hscale.stableNorming.2.2
     hα hα₂ hslow hscaleTop (Real.rpow_pos_of_pos hamplitude α)
   have hnormRatio : Tendsto
       (fun n => normalization (blockLength n) / scale n)

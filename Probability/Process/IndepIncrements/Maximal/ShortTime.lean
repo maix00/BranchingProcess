@@ -6,7 +6,7 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.IndepIncrements.Maximal.Cadlag
+public import Probability.Process.IndepIncrements.Maximal.RightContinuous
 
 /-!
 # Short continuous maxima from uniform increment bounds
@@ -14,7 +14,7 @@ public import Probability.Process.IndepIncrements.Maximal.Cadlag
 ## Public declarations
 
 - `ProbabilityTheory.HasIndepIncrements.eventually_shortMaximum_bound_of_incrementBound`:
-  for a real independent-increment process with a.e. càdlàg paths and a.e.
+  for a real independent-increment process with a.e. right-continuous paths and a.e.
   measurable coordinates, a uniform increment bound `Cδ` at threshold `εBₙ/2`,
   with `Cδ≤1/4` and eventual `Bₙ>0`, implies a uniform continuous maximum bound
   `2Cδ` at threshold `εBₙ` on deterministic durations at most `δn`.
@@ -40,7 +40,7 @@ theorem eventually_shortMaximum_bound_of_incrementBound
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {X : ℝ≥0 → Ω → ℝ} (h : HasIndepIncrements X P)
     (hmeas : ∀ t, AEMeasurable (X t) P)
-    (hcadlag : ∀ᵐ ω ∂P, IsCadlag (fun t => X t ω))
+    (hright : ∀ᵐ ω ∂P, IsRightContinuous (fun t => X t ω))
     {normalization : ℕ → ℝ} (hscalePos : ∀ᶠ n : ℕ in atTop, 0 < normalization n)
     {ε δ C : ℝ} (hquarter : C * δ ≤ 1 / 4)
     (hinc : ∀ᶠ n : ℕ in atTop, ∀ s d : ℝ≥0, (d : ℝ) ≤ δ * n →
@@ -93,7 +93,7 @@ theorem eventually_shortMaximum_bound_of_incrementBound
       _ ≤ 1 - P goodᶜ := tsub_le_tsub_left (hbad.trans hζhalf) 1
       _ = P good := heq.symm
   have hmax := h.measure_intervalMaximum_mul_le hmeas
-    hcadlag s d (a := ε * normalization n / 2) (b := ε * normalization n / 2)
+    hright s d (a := ε * normalization n / 2) (b := ε * normalization n / 2)
     (q := (1 / 2 : ℝ≥0∞)) hgood
   rw [add_halves] at hmax
   have hdoub := mul_le_mul_of_nonneg_left hmax (bot_le : 0 ≤ (2 : ℝ≥0∞))

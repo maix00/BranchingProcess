@@ -22,6 +22,12 @@
       "recovery_revision": "b5eb386ae1940c7ba97fe9e72b29ddee076705c3",
       "source_correspondence": "Recovered quantitative formalization: integer-time IID block bound, bounded fractional-time remainder, stationary increments, then Ottaviani. Production now uses a common distribution-independent transfer. The reference uses functional convergence as input; the exact quantitative adapter is not asserted to be printed verbatim.",
       "source_review_status": "recovered_formalization_route_preserved"
+    },
+    {
+      "module": "LiteratureProofTest.Mogulskii1974.InverseNorming",
+      "recovery_revision": "34f68977c7cbd62a6bc45e9d00b5f2c77d19e944",
+      "source_correspondence": "Recovered direct rounded and sequential truncated-moment inverse proofs for the deterministic (39)--(41) calculation. Production removes unused finite-prefix positivity and derives the rounded case from the sequential case; the reference does not print these exact Lean interfaces.",
+      "source_review_status": "recovered_formalization_route_preserved"
     }
   ]
 }

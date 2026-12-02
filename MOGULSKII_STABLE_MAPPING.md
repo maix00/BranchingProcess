@@ -273,7 +273,7 @@ The code parameter `aₙ` is the corridor scale; the symbol `α` is the stable i
 
 `κν(u) = u ^ α / L*ν(u)` — the function `B*` of (4), whose asymptotic inverse is the norming `B`, and whose regular variation is used in (43) — is `stableScaleTime` in `Distributions/Stable/Attraction/Norming/Basic.lean`. The theorem `stableRateNormalization_eq_natCast_div_stableScaleTime` expresses `λ n = n / κν(aₙ)`.
 
-The formal block length uses corridor scale `aₙ` and includes `L*ν(aₙ)` in its denominator. Under `0 < α ≤ 2`, slow variation of `L*ν`, and stable norming `B`, `IsStableNorming.tendsto_floorBlock_normalization_div_scale` proves `B_{⌊c κν(aₙ)⌋₊}/aₙ → c^(1/α)`. The normal-domain theorem supplies the α=2 slow-variation and norming hypotheses, including infinite variance. Both discrete endpoint conventions consume the resulting variable-block estimates; the source convention shortens only the last block by one increment exactly.
+The formal block length uses corridor scale `aₙ` and includes `L*ν(aₙ)` in its denominator. Under `0 < α ≤ 2`, slow variation of `L*ν`, divergence of `B`, and the inverse ratio `κν(Bₙ)/n→1`, `ProbabilityTheory.tendsto_floorBlock_normalization_div_scale` proves `B_{⌊c κν(aₙ)⌋₊}/aₙ → c^(1/α)`. The normal-domain theorem supplies the α=2 slow-variation and norming hypotheses, including infinite variance. Both discrete endpoint conventions consume the resulting variable-block estimates; the source convention shortens only the last block by one increment exactly.
 
 ## Finite-prefix API
 

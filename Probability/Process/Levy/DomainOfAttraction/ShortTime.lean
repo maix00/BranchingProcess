@@ -132,7 +132,8 @@ theorem exists_shortMaximum_constants_of_attraction
     nlinarith
   have hinc := hincProvider δ hδ (hδle.trans (min_le_left _ _))
   exact h.indepIncrements.eventually_shortMaximum_bound_of_incrementBound
-    h.aemeasurable_eval h.ae_cadlag hDOA.eventually_scale_pos
+    h.aemeasurable_eval (h.ae_cadlag.mono fun _ hc => hc.isRightContinuous)
+    hDOA.eventually_scale_pos
     hquarter hinc
 
 /-- Small-error form of the quantitative short-increment estimate. -/

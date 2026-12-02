@@ -26,7 +26,8 @@
         "Asymptotics.IsRegularlyVaryingAtTop.tendsto_div_of_tendsto_powerQuotient_ratio",
         "ProbabilityTheory.truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation",
         "ProbabilityTheory.stableScaleTime_tendsto_atTop_of_stableSlowVariation",
-        "ProbabilityTheory.IsStableNorming.tendsto_floorBlock_normalization_div_scale"
+        "ProbabilityTheory.tendsto_floorBlock_normalization_div_scale",
+        "ProbabilityTheory.tendsto_normalization_div_scale_of_blockLengthRatio"
       ]
     },
     "BranchingProcessTest/Analysis/Asymptotics/RegularVariationSlowScale.lean": {
@@ -2210,7 +2211,7 @@
         "ProbabilityTheory.measure_finiteMaximum_mul_le_of_indep_past",
         "ProbabilityTheory.HasIndepIncrements.measure_finiteMaximum_mul_le",
         "ProbabilityTheory.HasIndepIncrements.measure_countableMaximum_mul_le",
-        "ProbabilityTheory.HasIndepIncrements.measure_cadlagMaximum_mul_le",
+        "ProbabilityTheory.HasIndepIncrements.measure_rightContinuousMaximum_mul_le",
         "ProbabilityTheory.HasIndepIncrements.measure_intervalMaximum_mul_le",
         "ProbabilityTheory.Process.Path.Cadlag.ae_tendsto_smul_eval_of_bounded_random_times"
       ]
@@ -2271,6 +2272,36 @@
         "ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_gaussian_attraction",
         "ProbabilityTheory.IsLevyProcess.exists_eventually_partitionBound_of_shortMaximum",
         "ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_shortMaximum"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/InverseNorming.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.stableScaleTime_isRegularlyVaryingAtTop",
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation",
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.stableScaleTime_eq_square_div_truncatedSecondMoment",
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.stableScaleTime_tendsto_atTop_of_stableSlowVariation",
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.tendsto_floorBlock_normalization_div_scale",
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.tendsto_normalization_div_scale_of_blockLengthRatio"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/RegularityCorridor.lean": {
+      "category": "required",
+      "declarations": [
+        "IsRightContinuous.comp_monotone_continuous",
+        "IsRightContinuous.range_subset_of_dense",
+        "IsRightContinuous.eq_of_eqOn_dense",
+        "Skorokhod.rangeInClosedInterval_subset_rangeInOpenInterval",
+        "ProbabilityTheory.indist_of_ae_eq_of_rightContinuous",
+        "ProbabilityTheory.ae_isCadlag_of_rightContinuous_modification",
+        "MeasureTheory.Measure.countable_centeredCorridorBoundary",
+        "MeasureTheory.ProbabilityMeasure.centeredCorridor_probability_bounds_of_tendsto_scale_of_lt",
+        "MeasureTheory.ProbabilityMeasure.dense_tendsto_measure_centeredCorridor",
+        "ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_stable_attraction",
+        "ProbabilityTheory.IsLevyProcess.exists_countable_exceptionalWidths_corridor_of_stable_attraction",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_scaled_rangeInOpenInterval",
+        "ProbabilityTheory.IsInDomainOfAttractionAlong.isSlowlyVarying_stableSlowVariation_of_strictStable",
+        "ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_on_inverseScale"
       ]
     }
   }

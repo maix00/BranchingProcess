@@ -43,6 +43,9 @@ requires no stable-law assumptions.
   \]
 - `ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_rangeInOpenInterval`:
   the same complete-segment identity without the redundant zero-start constraint.
+- `ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_scaled_rangeInOpenInterval`:
+  mapping paths by a positive factor divides both physical corridor endpoints
+  by that factor.
 - `ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_tendsto_pathLaw`:
   if the full path laws converge weakly and `cᵢ → c > 0`, the process corridor
   probabilities with boundaries `(l/cᵢ,u/cᵢ)` have liminf at least the limiting
@@ -213,6 +216,24 @@ theorem unitIntervalPathLaw_measure_rangeInOpenInterval
         Set.mem_ofPred, hp, true_and]
     _ = P (fullSegmentCorridorEvent X 0 horizon lower upper) :=
       h.unitIntervalPathLaw_measure_corridorStartingAtZero horizon lower upper
+
+/-- A positive spatial scaling of the path law corresponds to dividing both
+physical corridor endpoints by that factor. No stable-law assumption is used. -/
+theorem unitIntervalPathLaw_measure_scaled_rangeInOpenInterval
+    (h : IsLevyProcess X P) (horizon : ℝ≥0)
+    {factor : ℝ} (hfactor : 0 < factor) (lower upper : ℝ) :
+    (((h.unitIntervalPathLaw horizon).map (Skorokhod.scalePath factor)) :
+      Measure (CadlagPath unitInterval ℝ)) (Skorokhod.rangeInOpenInterval lower upper) =
+      P (fullSegmentCorridorEvent X 0 horizon (lower / factor) (upper / factor)) := by
+  have hm : Measurable (Skorokhod.scalePath factor) :=
+    (Skorokhod.continuous_scalePath.comp (continuous_const.prodMk continuous_id)).measurable
+  rw [ProbabilityMeasure.toMeasure_map, Measure.map_apply hm
+    (Skorokhod.measurableSet_rangeInOpenInterval _ _)]
+  have heq : Skorokhod.scalePath factor ⁻¹' Skorokhod.rangeInOpenInterval lower upper =
+      Skorokhod.rangeInOpenInterval (lower / factor) (upper / factor) := by
+    ext f
+    exact Skorokhod.mem_rangeInOpenInterval_scalePath_iff hfactor f
+  rw [heq, h.unitIntervalPathLaw_measure_rangeInOpenInterval]
 
 /-- Assuming weak convergence of the full path laws, open process corridors
 with convergent positive spatial factors satisfy the open/closed limiting

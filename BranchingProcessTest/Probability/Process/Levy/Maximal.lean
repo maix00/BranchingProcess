@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.IndepIncrements.Maximal.Cadlag
+import Probability.Process.IndepIncrements.Maximal.RightContinuous
 import Probability.Process.Path.Scaling.Cadlag
 
 open Filter MeasureTheory ProbabilityTheory Set
@@ -38,12 +38,12 @@ example {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
 example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : ℝ≥0 → Ω → ℝ} (h : HasIndepIncrements X P)
     (hmeas : ∀ t, AEMeasurable (X t) P)
-    (hcadlag : ∀ᵐ ω ∂P, IsCadlag (fun t => X t ω))
+    (hright : ∀ᵐ ω ∂P, IsRightContinuous (fun t => X t ω))
     (start : ℝ≥0) {a b : ℝ} {q : ℝ≥0∞}
     (hgood : q ≤ P {ω | |X start ω - X start ω| ≤ b}) :
     q * P {ω | a + b < |X start ω - X start ω|} ≤
       P {ω | a < |X start ω - X start ω|} := by
-  have hz := h.measure_intervalMaximum_mul_le hmeas hcadlag start 0
+  have hz := h.measure_intervalMaximum_mul_le hmeas hright start 0
     (a := a) (b := b) (q := q) (by simpa using hgood)
   simpa using hz
 
@@ -53,13 +53,13 @@ example {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
     [MeasurableSpace E] [OpensMeasurableSpace E] [MeasurableSub₂ E]
     {P : Measure Ω} {X : ℝ≥0 → Ω → E} (h : HasIndepIncrements X P)
     (hmeas : ∀ t, AEMeasurable (X t) P)
-    (hcadlag : ∀ᵐ ω ∂P, IsCadlag (fun t => X t ω))
+    (hright : ∀ᵐ ω ∂P, IsRightContinuous (fun t => X t ω))
     (start length : ℝ≥0) {a b : ℝ} {q : ℝ≥0∞}
     (hgood : ∀ t ∈ Icc start (start + length),
       q ≤ P {ω | ‖X (start + length) ω - X t ω‖ ≤ b}) :
     q * P {ω | ∃ t ∈ Icc start (start + length), a + b < ‖X t ω - X start ω‖} ≤
       P {ω | a < ‖X (start + length) ω - X start ω‖} :=
-  h.measure_intervalMaximum_mul_le hmeas hcadlag start length hgood
+  h.measure_intervalMaximum_mul_le hmeas hright start length hgood
 
 example {ι : Type*} (P : Measure ℝ) {l : Filter ι}
     (times : ι → ℝ → ℝ≥0)
@@ -76,6 +76,6 @@ example {ι : Type*} (P : Measure ℝ) {l : Filter ι}
 #print axioms ProbabilityTheory.measure_finiteMaximum_mul_le_of_indep_past
 #print axioms ProbabilityTheory.HasIndepIncrements.measure_finiteMaximum_mul_le
 #print axioms ProbabilityTheory.HasIndepIncrements.measure_countableMaximum_mul_le
-#print axioms ProbabilityTheory.HasIndepIncrements.measure_cadlagMaximum_mul_le
+#print axioms ProbabilityTheory.HasIndepIncrements.measure_rightContinuousMaximum_mul_le
 #print axioms ProbabilityTheory.HasIndepIncrements.measure_intervalMaximum_mul_le
 #print axioms ProbabilityTheory.Process.Path.Cadlag.ae_tendsto_smul_eval_of_bounded_random_times
