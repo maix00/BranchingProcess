@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "declaration": {
+    "name": "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.exists_speed_with_logSq_limit",
+    "sourceVersion": "0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8",
+    "sourceUri": "https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/Limit/Speed.lean#L49"
+  },
+  "entries": [
+    {
+      "id": "model",
+      "label": "model",
+      "scope": "0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8:Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Basic.lean:endpoint:model",
+      "symbols": [
+        "a",
+        "N_n",
+        "m_n",
+        "M_n"
+      ],
+      "reviewStatus": "source-reviewed",
+      "meaning": "$a\\in[0,1]$ is the fixed initial-population exponent, $N_n\\in\\mathbb{N}$ is capacity with $N_n\\to\\infty$, and $m_n=\\lfloor N_n^a\\rfloor$ is the number of roots at zero. Eventually $N_n>1$. The cases $a=0$ and $a=1$ mean one root and full capacity. These inputs are fixed before the proof's error-dependent choices. The minimum $M_n$ is the actual selected minimum at generation $H_n$; it is not the entrance displacement cutoff $M$.",
+      "constraints": "Input population and actual endpoint, specified in the theorem.",
+      "choiceOrder": "Fixed before any error-dependent auxiliary choices.",
+      "motivation": "The initial exponent interpolates between one root and full capacity; the endpoint is measured on the common root-field law.",
+      "uses": [
+        {
+          "label": "1. Establish one speed for all deterministic initial clouds",
+          "href": "#step-1",
+          "kind": "step"
+        }
+      ],
+      "references": [
+        {
+          "label": "Lean lemma/source for this choice",
+          "href": "https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Basic.lean#L60",
+          "kind": "lemma"
+        }
+      ]
+    },
+    {
+      "id": "scales",
+      "label": "scales",
+      "scope": "0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8:Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/UpperTail/Lemmas/SpinalWeight/Logarithmic.lean:tube:scales",
+      "symbols": [
+        "H_n",
+        "t",
+        "\\sigma^2",
+        "c_0"
+      ],
+      "reviewStatus": "source-reviewed",
+      "meaning": "$H_n$ counts generations, and $H_n/(\\log N_n)^3\\to t>0$ fixes the macroscopic time. The model fixes the positive finite centered spinal variance $\\sigma^2$ and $c_0=\\pi^2\\sigma^2/2$. A logarithmic corridor has width of order $\\log N$; its small-deviation rate is of order $H/(\\log N)^2$. Taking $H$ on the cubic-log scale makes this exponent of order $\\log N$, the same logarithmic scale as the polynomial capacity budget (and, for a positive start, initial log population $a\\log N$). This rate balance explains the normalization; the actual theorem assumes the stated horizon limit.",
+      "constraints": "The time limit is strictly positive; the spinal variance is finite, centered and strictly positive.",
+      "choiceOrder": "The model fixes the variance; the theorem fixes the horizon sequence and its limit.",
+      "motivation": "Cubic logarithmic time balances the corridor small-deviation exponent against polynomial population/capacity budgets.",
+      "uses": [],
+      "references": [
+        {
+          "label": "Lean lemma/source for this choice",
+          "href": "https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/UpperTail/Lemmas/SpinalWeight/Logarithmic.lean#L68",
+          "kind": "lemma"
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "label": "blocks",
+      "scope": "0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8:Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/Limit/SpeedUpperBound.lean:speedupper:blocks",
+      "symbols": [
+        "r",
+        "t_{\\rm block}",
+        "H_N"
+      ],
+      "reviewStatus": "source-reviewed",
+      "meaning": "The speed proof chooses an error side r before choosing block time. For $r<c_0$, use $t_{\\rm block}=2/(c_0-r)$; for $r>c_0$, use $t_{\\rm block}=12/(r-c_0)$. Then choose $H_N/(\\log N)^3\\to t_{\\rm block}$. Long blocks make the full-capacity loss $1/t_{\\rm block}$ and the relaxed upper allowance $6/t_{\\rm block}$ small enough for the chosen side. These constants are sufficient proof choices, not claimed optimal values.",
+      "constraints": "The lower side requires r below the limiting rate; the upper side requires r above it; block time is positive.",
+      "choiceOrder": "Fix the side/error threshold before choosing the sufficient block time and corresponding integer horizons.",
+      "motivation": "Long blocks absorb the finite entrance/initial-population losses; the two comparisons bound the same speed.",
+      "uses": [
+        {
+          "label": "2. Bound the speed below using full-capacity blocks",
+          "href": "#step-2",
+          "kind": "step"
+        },
+        {
+          "label": "3. Bound the speed above with single-root restart blocks (with diagram)",
+          "href": "#step-3",
+          "kind": "step"
+        },
+        {
+          "label": "4. Choose a long logarithmic block",
+          "href": "#step-4",
+          "kind": "step"
+        },
+        {
+          "label": "5. Squeeze the rescaled speed",
+          "href": "#step-5",
+          "kind": "step"
+        }
+      ],
+      "references": [
+        {
+          "label": "Lean lemma/source for this choice",
+          "href": "https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/Limit/SpeedUpperBound.lean#L68",
+          "kind": "lemma"
+        },
+        {
+          "label": "Diagram for step 3",
+          "href": "#step-3",
+          "kind": "figure"
+        }
+      ]
+    }
+  ]
+}

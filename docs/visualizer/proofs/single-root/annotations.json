@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "declaration": {
+    "name": "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_eLpNorm_one_singleRootEndpointMinimum_div_sub_of_spinalWeightTail",
+    "sourceVersion": "0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8",
+    "sourceUri": "https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/SingleRoot.lean#L123"
+  },
+  "entries": [
+    {
+      "id": "model",
+      "label": "model",
+      "scope": "0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8:Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Basic.lean:endpoint:model",
+      "symbols": [
+        "a",
+        "N_n",
+        "m_n",
+        "M_n"
+      ],
+      "reviewStatus": "source-reviewed",
+      "meaning": "$a\\in[0,1]$ is the fixed initial-population exponent, $N_n\\in\\mathbb{N}$ is capacity with $N_n\\to\\infty$, and $m_n=\\lfloor N_n^a\\rfloor$ is the number of roots at zero. Eventually $N_n>1$. The cases $a=0$ and $a=1$ mean one root and full capacity. These inputs are fixed before the proof's error-dependent choices. The minimum $M_n$ is the actual selected minimum at generation $H_n$; it is not the entrance displacement cutoff $M$.",
+      "constraints": "Input population and actual endpoint, specified in the theorem.",
+      "choiceOrder": "Fixed before any error-dependent auxiliary choices.",
+      "motivation": "The initial exponent interpolates between one root and full capacity; the endpoint is measured on the common root-field law.",
+      "uses": [
+        {
+          "label": "5. Apply the shared L¹ closure",
+          "href": "#step-5",
+          "kind": "step"
+        }
+      ],
+      "references": [
+        {
+          "label": "Lean lemma/source for this choice",
+          "href": "https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Basic.lean#L60",
+          "kind": "lemma"
+        }
+      ]
+    },
+    {
+      "id": "scales",
+      "label": "scales",
+      "scope": "0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8:Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/UpperTail/Lemmas/SpinalWeight/Logarithmic.lean:tube:scales",
+      "symbols": [
+        "H_n",
+        "t",
+        "\\sigma^2",
+        "c_0"
+      ],
+      "reviewStatus": "source-reviewed",
+      "meaning": "$H_n$ counts generations, and $H_n/(\\log N_n)^3\\to t>0$ fixes the macroscopic time. The model fixes the positive finite centered spinal variance $\\sigma^2$ and $c_0=\\pi^2\\sigma^2/2$. A logarithmic corridor has width of order $\\log N$; its small-deviation rate is of order $H/(\\log N)^2$. Taking $H$ on the cubic-log scale makes this exponent of order $\\log N$, the same logarithmic scale as the polynomial capacity budget (and, for a positive start, initial log population $a\\log N$). This rate balance explains the normalization; the actual theorem assumes the stated horizon limit.",
+      "constraints": "The time limit is strictly positive; the spinal variance is finite, centered and strictly positive.",
+      "choiceOrder": "The model fixes the variance; the theorem fixes the horizon sequence and its limit.",
+      "motivation": "Cubic logarithmic time balances the corridor small-deviation exponent against polynomial population/capacity budgets.",
+      "uses": [],
+      "references": [
+        {
+          "label": "Lean lemma/source for this choice",
+          "href": "https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/UpperTail/Lemmas/SpinalWeight/Logarithmic.lean#L68",
+          "kind": "lemma"
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "label": "budget",
+      "scope": "0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8:Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Lemmas/SingleRootMean.lean:entrance:budget",
+      "symbols": [
+        "\\varepsilon",
+        "\\eta"
+      ],
+      "reviewStatus": "source-reviewed",
+      "meaning": "The single-root mean proof first fixes $\\varepsilon>0$ and then sets $\\eta=\\varepsilon/6$. The cutoff and positive growth exponent are selected to meet this budget. The order matters: an entrance cost with a fixed coefficient of $\\log N$ would leave a nonvanishing error in the limit.",
+      "constraints": "The error tolerance and its allocated entrance budget are positive.",
+      "choiceOrder": "Choose ε first, then η, before the cutoff, growth exponent and deadline.",
+      "motivation": "This permits the entrance error to be arbitrarily small after division by the logarithmic position scale.",
+      "uses": [
+        {
+          "label": "1. Fix the error budget before the entrance",
+          "href": "#step-1",
+          "kind": "step"
+        },
+        {
+          "label": "4. Truncate the failure contribution with a first moment",
+          "href": "#step-4",
+          "kind": "step"
+        }
+      ],
+      "references": [
+        {
+          "label": "Lean lemma/source for this choice",
+          "href": "https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Lemmas/SingleRootMean.lean#L84",
+          "kind": "lemma"
+        }
+      ]
+    },
+    {
+      "id": "growth",
+      "label": "growth",
+      "scope": "0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8:Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Lemmas/SingleRootMean.lean:entrance:growth",
+      "symbols": [
+        "M",
+        "\\alpha",
+        "\\rho",
+        "d_n"
+      ],
+      "reviewStatus": "source-reviewed",
+      "meaning": "For the entrance only, $M$ is a finite displacement cutoff and $\\rho>1$ a supercritical growth factor. Choose the small exponent $\\alpha\\in(0,1)$ so $M\\alpha/\\log\\rho<\\eta$. The source calls this exponent a, distinct from the theorem's fixed a=0. A growth trial has length $d_n=\\lfloor\\alpha\\log N_n/\\log\\rho\\rfloor+2$, hence order $\\log N_n$, and targets at least $\\lceil N_n^\\alpha\\rceil$ descendants. $d_n$ is an auxiliary trial length, not the long endpoint horizon.",
+      "constraints": "The growth exponent is strictly between zero and one; the growth factor exceeds one; the cutoff is finite.",
+      "choiceOrder": "After the error budget, choose a bounded supercritical subfamily and a sufficiently small growth exponent; then set trial duration.",
+      "motivation": "Bounded growth trials provide enough descendants while keeping entrance displacement inside the selected budget.",
+      "uses": [
+        {
+          "label": "1. Fix the error budget before the entrance",
+          "href": "#step-1",
+          "kind": "step"
+        },
+        {
+          "label": "2. Split at a successful stopped entrance (with diagram)",
+          "href": "#step-2",
+          "kind": "step"
+        }
+      ],
+      "references": [
+        {
+          "label": "Lean lemma/source for this choice",
+          "href": "https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Lemmas/SingleRootMean.lean#L98",
+          "kind": "lemma"
+        },
+        {
+          "label": "Diagram for step 2",
+          "href": "#step-2",
+          "kind": "figure"
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "label": "clock",
+      "scope": "0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8:Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Lemmas/SingleRootMean.lean:entrance:clock",
+      "symbols": [
+        "\\delta",
+        "K_n",
+        "T_n",
+        "\\tau_n"
+      ],
+      "reviewStatus": "source-reviewed",
+      "meaning": "After $M,\\alpha,\\rho$ are fixed, set $\\delta=\\eta/(M+1)$ and $K_n=\\lfloor\\delta\\log N_n\\rfloor$. A positive exponential parameter for geometric split waiting times determines a cost; choose a deadline coefficient larger than that cost, then $T_n=\\lfloor\\gamma_{\\mathrm{clock}}\\log N_n\\rfloor$. Here the source names that coefficient γ. The stopping time $\\tau_n$ is the actual random entrance, while $T_n$ is a deterministic deadline. This gives $T_n=o((\\log N_n)^3)$ and a polynomial failure estimate. The waiting-time parameter is derived from split probability, not an assumed exponential moment of displacement.",
+      "constraints": "The budget coefficient and deadline coefficient are positive; the actual entrance must occur before the deterministic deadline on success.",
+      "choiceOrder": "Choose these after the displacement cutoff, growth factor and split waiting-time parameter.",
+      "motivation": "The deadline is logarithmic in capacity, hence negligible compared with the cubic-log endpoint horizon; failure has a polynomial estimate.",
+      "uses": [
+        {
+          "label": "2. Split at a successful stopped entrance (with diagram)",
+          "href": "#step-2",
+          "kind": "step"
+        },
+        {
+          "label": "4. Truncate the failure contribution with a first moment",
+          "href": "#step-4",
+          "kind": "step"
+        }
+      ],
+      "references": [
+        {
+          "label": "Lean lemma/source for this choice",
+          "href": "https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Lemmas/SingleRootMean.lean#L106",
+          "kind": "lemma"
+        },
+        {
+          "label": "Diagram for step 2",
+          "href": "#step-2",
+          "kind": "figure"
+        }
+      ]
+    },
+    {
+      "id": "remaining",
+      "label": "remaining",
+      "scope": "0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8:Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/HorizonWindow.lean:window:remaining",
+      "symbols": [
+        "H_n-\\tau_n",
+        "\\Delta_n"
+      ],
+      "reviewStatus": "source-reviewed",
+      "meaning": "On successful entrance, continuation has remaining length $H_n-\\tau_n$. If one writes $\\Delta_n=H_n-\\tau_n$, Δ is explanatory notation on this page, not a new independent Lean parameter. The proof first controls every deterministic $H_n-i$ with $0\\le i\\le T_n$, then uses stopped continuation. The short window is negligible on the cubic-log scale. This is uniformity of deterministic mean estimates over a window, not uniform convergence of sample paths.",
+      "constraints": "The deterministic window is bounded by the entrance deadline; the random remaining horizon is used only on successful entrance.",
+      "choiceOrder": "First prove the bound for every deterministic remaining horizon in the window, then apply stopped continuation.",
+      "motivation": "A uniform deterministic mean bound avoids making a false uniform sample-path convergence claim.",
+      "uses": [
+        {
+          "label": "3. Control every remaining horizon in the window",
+          "href": "#step-3",
+          "kind": "step"
+        }
+      ],
+      "references": [
+        {
+          "label": "Lean lemma/source for this choice",
+          "href": "https://github.com/maix00/BranchingProcess/blob/0ecfa389eb65eba3d3ae11ac81bdeee9ee879fc8/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/HorizonWindow.lean#L44",
+          "kind": "lemma"
+        }
+      ]
+    }
+  ]
+}
