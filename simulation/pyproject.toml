@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "branchingprocess-sim"
-version = "0.1.0"
+version = "0.1.1"
 description = "Offline seeded finite-N branching random walk experiments"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -17,10 +17,11 @@ plots = ["matplotlib>=3.8,<4"]
 
 [project.scripts]
 branchingprocess-sim = "branchingprocess_sim.cli:main"
+branchingprocess-trajectories = "branchingprocess_sim.trajectory:main"
 branchingprocess-compare-a = "branchingprocess_sim.experiments:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-branchingprocess_sim = ["experiment.schema.json"]
+branchingprocess_sim = ["experiment.schema.json", "trajectory.schema.json"]

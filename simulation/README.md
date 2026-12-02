@@ -1,4 +1,4 @@
-# BranchingProcess simulation tools 0.1.0
+# BranchingProcess simulation tools 0.1.1
 
 A small independently installable Python CLI, reusing the repository's original
 seeded N-BRW simulation implementation. It has no runtime dependencies and does
@@ -53,3 +53,21 @@ produce an exportable scientific SVG, install `./simulation[plots]` and add
 `--svg`; plotting uses Matplotlib's noninteractive Agg backend. The website is
 not imported or needed by either command. Assets can be copied to any static
 host or notebook. No website build runs a simulation.
+
+
+## Positive-time endpoint transient
+
+`branchingprocess-trajectories --output-dir trajectory --N 256 --a 0 0.5
+--replicates 12 --seed 20261202 --source-ref SOURCE_COMMIT` exports independent
+raw histories, model/seed/uncertainty metadata and a `frontier-trajectory-v1`
+schema. Add `--svg` with the optional plots dependency to export each revealed
+history as an SVG frame. No website module is imported. A document component
+can consume those frames to animate without performing simulation.
+
+This experiment asks how the frontier leaves its deterministic zero initial
+value. For positive a, the positive-time reference t-a has right limit -a at
+zero, so it cannot be used as an initial condition. The static reference is
+open at zero. Time coordinates use the realized integer generation divided by (log N)^3; requested times and downward generation rounding are recorded separately. All frames share fixed axes, raw replicate paths, a sample mean
+and descriptive mean +/-1.96 SE band. They do not establish a convergence rate
+or uniform path convergence. The old small error-bar comparison is retained
+only as an installation diagnostic under `examples/initial-exponents`.
