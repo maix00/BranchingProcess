@@ -6,100 +6,69 @@ Authors: WANG Yiyang
 
 module
 
-import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Partition.Lower.Geometry
-import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Partition.Lower.Kernel
-import Topology.Cadlag.Skorokhod.Path.Scaling
+public import Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Partition.Scaling
+public import Topology.Cadlag.Skorokhod.Corridor.Dense
+public import Topology.Cadlag.Skorokhod.Path.Scaling
+import all Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Partition.Lemmas.ReturnBounds
 
 /-!
-# Internal geometry for the partition lower bound
+# Endpoint-return events and deterministic finite-cell concatenation
 
-These deterministic results support the finite-partition lower-bound proof.
-They establish the return-window margins, construct the translated path on a
-cell, transfer rational-coordinate bounds to the whole cell, and concatenate
-cell events into the global corridor event.
+## Public declarations
 
-## Internal proof declarations
+- `Skorokhod.PathClass.StepCorridor.scaledNormalizedCellIocReturnEvent`:
+  a scaled rational cell path stays uniformly inside a real corridor and
+  ends in a left-open/right-closed window.
+- `Skorokhod.PathClass.StepCorridor.commonPartitionCellCoreReturnEvent`:
+  the corridor contracted by the incoming core and the increasing-core
+  terminal window for one cell.
+- `Skorokhod.PathClass.StepCorridor.inter_commonPartitionCellCoreReturnEvent_subset_corridorSet`:
+  the intersection of these cell events, with zero start, is contained in
+  the scaled strict step corridor, including the constraints at common knots.
 
-* `commonPartitionCellCoreReturnBounds` places the translated return window
-  strictly inside the cell corridor from the neighboring-core hypotheses.
-* `commonPartitionCellIncrementPath` and
-  `commonPartitionCellIncrementPath_apply` define the path translated and
-  rescaled to one partition cell.
-* `scaledNormalizedCellIocReturnEvent_implies_cellBounds` turns the
-  rational-coordinate event into corridor bounds and an endpoint return bound
-  on the full cell.
-* `inter_commonPartitionCellCoreReturnEvent_subset_corridorSet` combines all
-  cell events, together with the pinned-zero start, into the global scaled
-  corridor event.
-
-The cell constructions give the local-to-global event inclusion
-\[
- \bigcap_{j<m} E_j\cap\{X(0)=0\}
-   \subseteq \{X\text{ lies in the scaled global corridor}},
-\]
-with each $E_j$ supplying the full-cell corridor bounds and the endpoint
-return on cell $j$.
-
+These are deterministic path events and gluing. No stable law, independence
+or moment condition is used. Mogul'skii (1974), “Small deviations in the
+sample function space”, Theorem 1, (15), and Theorem 4, §5,
+DOI:10.1137/1119081.
 -/
 
-open MeasureTheory
+@[expose] public section
+
 open scoped Topology
 
-section
+namespace Skorokhod.PathClass.StepCorridor
 
-namespace ProbabilityTheory
+/-- A normalized cell path, multiplied by a positive scale, belongs to a
+fixed open corridor with a left-open, right-closed terminal window. -/
+noncomputable def scaledNormalizedCellIocReturnEvent
+    {α : ℝ} (upper lower : StepBoundary)
+    (i : Fin ((StepBoundary.commonKnots upper lower).card - 1))
+    (scale lo hi coreLo coreHi : ℝ) : Set (CadlagPath unitInterval ℝ) :=
+  (fun f q => scale *
+    normalizedCommonPartitionCellPath (α := α) upper lower i q f) ⁻¹'
+      Skorokhod.rationalCoordinateCorridorIocReturnWithMargin
+        lo hi coreLo coreHi
 
-open Skorokhod.PathClass.StepCorridor
-
-/-- The strict trace separation between neighboring cores makes the local
-return interval a nonempty subinterval of the contracted cell corridor. -/
-lemma commonPartitionCellCoreReturnBounds
-    (upper lower : StepBoundary)
+/-- On one cell, the increment corridor is contracted by the incoming core;
+the return window is centered at the displacement between adjacent core
+centers and has half the increase in core radius. -/
+noncomputable def commonPartitionCellCoreReturnEvent
+    {α : ℝ} (scale : ℝ) (upper lower : StepBoundary)
     (center radius : Fin (StepBoundary.commonKnots upper lower).card → ℝ)
     (innerLower innerUpper :
       Fin ((StepBoundary.commonKnots upper lower).card - 1) → ℝ)
-    (i : Fin ((StepBoundary.commonKnots upper lower).card - 1))
-    (hgeometry :
-      lower.rightTrace (StepBoundary.commonPartitionGrid upper lower i.val) <
-          innerLower i ∧
-        innerLower i <
-          center (commonPartitionCellLeftKnotIndex upper lower i) -
-            radius (commonPartitionCellLeftKnotIndex upper lower i) ∧
-        innerLower i <
-          center (commonPartitionCellRightKnotIndex upper lower i) -
-            radius (commonPartitionCellRightKnotIndex upper lower i) ∧
-        center (commonPartitionCellLeftKnotIndex upper lower i) +
-            radius (commonPartitionCellLeftKnotIndex upper lower i) <
-          innerUpper i ∧
-        center (commonPartitionCellRightKnotIndex upper lower i) +
-            radius (commonPartitionCellRightKnotIndex upper lower i) <
-          innerUpper i ∧
-        innerUpper i <
-          upper.rightTrace (StepBoundary.commonPartitionGrid upper lower i.val))
-    (hradius : radius (commonPartitionCellLeftKnotIndex upper lower i) <
-      radius (commonPartitionCellRightKnotIndex upper lower i)) :
-    let i₀ := commonPartitionCellLeftKnotIndex upper lower i
-    let i₁ := commonPartitionCellRightKnotIndex upper lower i
-    let lo := innerLower i + radius i₀ - center i₀
-    let hi := innerUpper i - radius i₀ - center i₀
-    let band := (radius i₁ - radius i₀) / 2
-    lo < 0 ∧ 0 < hi ∧ lo < center i₁ - center i₀ - band ∧
-      center i₁ - center i₀ - band < center i₁ - center i₀ + band ∧
-      center i₁ - center i₀ + band < hi := by
-  dsimp
-  constructor
-  · linarith [hgeometry.2.1]
-  constructor
-  · linarith [hgeometry.2.2.2.1]
-  constructor
-  · linarith [hgeometry.2.2.1, hradius]
-  constructor
-  · have hband : 0 <
-        (radius (commonPartitionCellRightKnotIndex upper lower i) -
-          radius (commonPartitionCellLeftKnotIndex upper lower i)) / 2 :=
-      half_pos (sub_pos.mpr hradius)
-    linarith
-  · linarith [hgeometry.2.2.2.2.1, hradius]
+    (i : Fin ((StepBoundary.commonKnots upper lower).card - 1)) :
+    Set (CadlagPath unitInterval ℝ) := by
+  let i₀ := commonPartitionCellLeftKnotIndex upper lower i
+  let i₁ := commonPartitionCellRightKnotIndex upper lower i
+  let band := (radius i₁ - radius i₀) / 2
+  exact scaledNormalizedCellIocReturnEvent (α := α) upper lower i
+    (scale / commonPartitionCellSpatialScale α upper lower i)
+    (innerLower i + radius i₀ - center i₀)
+    (innerUpper i - radius i₀ - center i₀)
+    (center i₁ - center i₀ - band)
+    (center i₁ - center i₀ + band)
+
 
 /-- The translated path restricted to one closed common-partition cell. -/
 private noncomputable def commonPartitionCellIncrementPath
@@ -493,6 +462,6 @@ lemma inter_commonPartitionCellCoreReturnEvent_subset_corridorSet
     (scaled t : EReal) < upper.eval t
   exact ⟨by simp [scaled, Skorokhod.scalePath, hstart], hcorridor⟩
 
-end ProbabilityTheory
+end Skorokhod.PathClass.StepCorridor
 
 end

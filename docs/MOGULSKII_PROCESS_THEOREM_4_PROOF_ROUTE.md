@@ -3,8 +3,9 @@
 Current checkpoint (2026-12-03): the actual source centered rate and the
 prescribed real-horizon endpoint rate, uniform over each fixed interior
 starting interval, are proved. The principal new entry is
-`HasIndepIncrements.endpoint_logRate_of_stable_attraction`. Source finite-partition
-energy rates and the general M-class assembly remain open. Earlier checkpoint
+`HasIndepIncrements.endpoint_logRate_of_stable_attraction`. The actual-source finite-partition lower energy bound is also proved in
+`IsLevyProcess.eventually_corridorLog_ge_energyRate`. The corresponding upper
+energy bound and general M-class assembly remain open. Earlier checkpoint
 sections below are historical; the latest endpoint section records the closed
 proof and the precise remaining boundary. Complete Theorem 4 is not claimed.
 
@@ -2438,3 +2439,56 @@ The focused `EndpointLogarithmicRate`, `UniformReturn`, `LogarithmicRate` and
 `.lake/`. These checks certify the uniform endpoint statement above, not the
 still-open finite-partition or M-class conclusion. Thesis sources/PDFs, main,
 vendor sources and dependency pins are untouched.
+
+
+## Actual-source finite partition products and lower energy (2026-12-03)
+
+Theorem 4 reuses the finite-partition argument of Theorem 1, (15). The actual
+source cell, not a stable substitute, is now identified at real duration
+`n*Δᵢ` in `Levy/PathLaw/Partition/Return`. The arbitrary power normalization
+in the cell coordinates cancels the reciprocal cell factor in the event.
+`DomainOfAttraction/Partition/Return` applies the prescribed-horizon endpoint
+rate to this law. For `lo<0<hi` and `lo<a<b<hi`, its Ioc return event is
+sandwiched between the open windows `(a,b)` and `(a,b+1)`. Both have the same
+rate, so no endpoint atom hypothesis is needed. The local normalized log rate
+is `C*Δᵢ/((hi-lo)/2)^α`, with eventual positive probability.
+
+`Partition/Lemmas/Lower` combines these local rates through existing strictly
+intersecting knot cores and a finite independent product. Incoming core radii
+are contracted to zero; zero start and every common-knot constraint are
+retained. `Partition/Energy` chooses the existing finite inner-width geometry
+and uses `tendsto_commonPartitionApproxRate` to identify the limit with
+`C*2^α*(c.energy α).toReal`. Infinite-width cells are approximated by finite
+widths tending to infinity. The constant C uses half-width one, so the factor
+`2^α` is essential when writing the energy using full boundary width.
+
+This is only the lower rate for the existing continuous-admissible
+step-corridor object. Its `StartAdmissible` and `TraceSeparated` consequences
+are derived internally, not repeated as public premises. It is not a two-sided
+finite-partition rate or complete Theorem 4. The upper half still needs the
+actual-source half-open cell-range comparison, before finite unions and the
+general M-class approximation can be assembled. No new source moment,
+boundary-nullity, or target convergence premise was added.
+
+Ownership was corrected instead of duplicating the stable lower proof.
+Power-normalized paths and return geometry now belong to the deterministic
+Topology partition owner. Cell independence and product lower bounds belong
+to `Probability/Process/Path/.../Partition/{Scaling,Lower}` and assume only
+independent increments and a.s. zero start where needed. Stable rate kernels
+remain under Stable and call these generic results. The varying-measure
+finite-product log transfer belongs to `Probability/MeasureTheory/FiniteProduct`.
+Removed stable-only owner modules have no forwarding aliases. The prescribed-width source assembly is private; finite-core source assembly
+is internal to `Partition/Lemmas/Lower`. The two cross-file deterministic support
+lemmas share the single Topology partition `Lemmas/` group.
+
+
+Verification for this checkpoint: `scripts/check.py --public-api` completed
+with all six steps at exit 0 (`.lake/mogulskii-partition-final3-required`):
+67 tooling tests, the 12,329-job production build, visualizer validation,
+185 required Lean entries with axiom checks, import boundaries and Mathlib
+style over 1,968 production modules. The subsequent independent literature
+run also exited 0 (`.lake/mogulskii-partition-final-literature`, 17 entries).
+The new required entry `Probability/Process/Levy/PartitionEnergy` exercises
+the public energy signature without repeating start/trace consequences and
+audits the generic product, source cell-law/rate and final energy declarations.
+Thesis sources, PDFs, dependency pins and main were not changed.

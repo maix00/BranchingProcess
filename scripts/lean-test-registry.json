@@ -2440,6 +2440,17 @@
         "Asymptotics.eventually_nnreal_block_lt_horizon_of_positive_density",
         "Asymptotics.tendsto_nnreal_sub_div_nat_of_horizon_and_vanishingBlock"
       ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/PartitionEnergy.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.eventually_mul_log_measure_ge_sum_of_product_le",
+        "ProbabilityTheory.HasIndepIncrements.iIndepFun_scaledNormalizedCommonPartitionCellPaths",
+        "ProbabilityTheory.HasIndepIncrements.measure_scalePath_preimage_corridorSet_ge_coreReturnProduct",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_cellIocReturn",
+        "ProbabilityTheory.IsLevyProcess.cellIocReturn_logRate_of_stable_attraction",
+        "ProbabilityTheory.IsLevyProcess.eventually_corridorLog_ge_energyRate"
+      ]
     }
   }
 }

@@ -6,10 +6,8 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Partition.Lower.Geometry
-import Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Independence
-import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Partition.Independence
-import all Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Partition.Lower.Lemmas.Geometry
+public import Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Partition.Return
+public import Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Scaling
 
 /-!
 # Finite-partition lower bound from endpoint-return kernels
@@ -22,7 +20,7 @@ inclusion; it does not change its probability.
 ## Public declarations
 
 * `measure_scalePath_preimage_corridorSet_ge_coreReturnProduct`: under the
-  stated stable-law, core-geometry, and scaling hypotheses,
+  independent-increment, core-geometry, and scaling hypotheses,
   \[
     \prod_{i\in\mathrm{Fin}(|K|-1)} P(\mathcal R_i)
       \le P\bigl((\operatorname{scalePath}_{s})^{-1}(\mathcal C)\bigr),
@@ -44,17 +42,16 @@ open scoped NNReal
 
 @[expose] public section
 
-namespace ProbabilityTheory
+namespace ProbabilityTheory.HasIndepIncrements
 
 open Skorokhod.PathClass.StepCorridor
 open Skorokhod.PathClass.StepCorridor
 
 /-- The endpoint-return events on the finitely many normalized partition
-cells factor under the stable clock path law. -/
+cells factor under the coordinate-path law with independent increments. -/
 private theorem measure_iInter_scaledNormalizedCellIocReturnEvent_eq_prod
-    {α : ℝ} {μ : Measure ℝ}
-    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
-    (hP : IsStableClockProcessLaw α μ unitInterval.clock P)
+    {α : ℝ} {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hP : HasIndepIncrements (fun t (f : CadlagPath unitInterval ℝ) => f t) P)
     (upper lower : StepBoundary)
     (scale lo hi coreLo coreHi :
       Fin ((StepBoundary.commonKnots upper lower).card - 1) → ℝ) :
@@ -66,8 +63,8 @@ private theorem measure_iInter_scaledNormalizedCellIocReturnEvent_eq_prod
       (f : CadlagPath unitInterval ℝ) (q : RationalCoordinate.UnitInterval) =>
         scale i * normalizedCommonPartitionCellPath (α := α) upper lower i q f
   have hindep :=
-    ProbabilityTheory.IsStableClockProcessLaw.iIndepFun_scaledNormalizedCommonPartitionCellPaths
-      hP upper lower scale
+    ProbabilityTheory.HasIndepIncrements.iIndepFun_scaledNormalizedCommonPartitionCellPaths
+      (α := α) hP upper lower scale
   have hfactor := hindep.measure_inter_preimage_eq_mul
     (Finset.univ : Finset (Fin ((StepBoundary.commonKnots upper lower).card - 1)))
     (sets := fun i => Skorokhod.rationalCoordinateCorridorIocReturnWithMargin
@@ -79,13 +76,13 @@ private theorem measure_iInter_scaledNormalizedCellIocReturnEvent_eq_prod
   simpa [cellPath, scaledNormalizedCellIocReturnEvent] using hfactor
 
 /-- The product of the independent endpoint-return kernels is a lower bound
-for the probability that the scaled stable path stays in the step corridor.
+for the probability that the scaled path stays in the step corridor.
 The proof keeps the almost-sure pinned-start condition explicit, because the
 deterministic concatenation uses the value at time zero. -/
 theorem measure_scalePath_preimage_corridorSet_ge_coreReturnProduct
-    {α scale : ℝ} {μ : Measure ℝ}
-    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
-    (hP : IsStableClockProcessLaw α μ unitInterval.clock P)
+    {α scale : ℝ} {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hP : HasIndepIncrements (fun t (f : CadlagPath unitInterval ℝ) => f t) P)
+    (hzero : ∀ᵐ f ∂P, f ⊥ = 0)
     (upper lower : StepBoundary)
     (center radius : Fin (StepBoundary.commonKnots upper lower).card → ℝ)
     (innerLower innerUpper :
@@ -154,7 +151,7 @@ theorem measure_scalePath_preimage_corridorSet_ge_coreReturnProduct
         (radius (commonPartitionCellRightKnotIndex upper lower i) -
           radius (commonPartitionCellLeftKnotIndex upper lower i)) / 2
     have h := measure_iInter_scaledNormalizedCellIocReturnEvent_eq_prod
-      hP upper lower cellScale lo hi coreLo coreHi
+      (α := α) hP upper lower cellScale lo hi coreLo coreHi
     simpa [events, commonPartitionCellCoreReturnEvent, cellScale, lo, hi,
       coreLo, coreHi] using h
   let startZero : Set (CadlagPath unitInterval ℝ) := {f | f ⊥ = 0}
@@ -169,7 +166,7 @@ theorem measure_scalePath_preimage_corridorSet_ge_coreReturnProduct
       hcenter0 hradius0 hscale hcores hradiusStep hgeometry f hf.2 hevents
   have hstartMeasure : P ((⋂ i, events i) ∩ startZero) = P (⋂ i, events i) := by
     apply measure_congr
-    filter_upwards [hP.ae_start_eq_zero] with f hf
+    filter_upwards [hzero] with f hf
     simp [startZero, hf]
   calc
     _ = P (⋂ i, events i) := hfactor.symm
@@ -177,6 +174,6 @@ theorem measure_scalePath_preimage_corridorSet_ge_coreReturnProduct
     _ ≤ P ((Skorokhod.scalePath scale) ⁻¹' corridorSet upper lower) :=
       measure_mono hstart
 
-end ProbabilityTheory
+end ProbabilityTheory.HasIndepIncrements
 
 end

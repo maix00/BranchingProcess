@@ -7,20 +7,21 @@ Authors: WANG Yiyang
 module
 
 public import Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Independence
-public import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Partition.Core.Stable
+public import Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Partition.Scaling
+public import MeasureTheory.MeasurableSpace.CadlagPath.Basic
 
 /-!
-# Independence of normalized stable partition paths
+# Independence of power-normalized partition paths
 
 Independent increments make the translated paths on disjoint cells
-independent. Applying the cell-specific stable spatial scaling and any
+independent. Applying the cell-specific power normalization and any
 additional positive scale preserves this independence.
 
 ## Public declarations
 
-* `IsStableClockProcessLaw.iIndepFun_scaledNormalizedCommonPartitionCellPaths`
+* `HasIndepIncrements.iIndepFun_scaledNormalizedCommonPartitionCellPaths`
   states that the family `q ↦ scale i * normalizedCommonPartitionCellPath i q`
-  is mutually independent under the stable clock path law.
+  is mutually independent under the independent coordinate-path law.
 
 For every finite partition and every coordinatewise spatial scale, the
 normalized paths on its disjoint cells remain mutually independent:
@@ -46,10 +47,9 @@ open Skorokhod.PathClass.StepCorridor
 /-- Independent normalized cell paths, each multiplied by its own spatial
 scale. This is the family of local paths used by the lower partition bound.
 -/
-theorem IsStableClockProcessLaw.iIndepFun_scaledNormalizedCommonPartitionCellPaths
-    {α : ℝ} {μ : Measure ℝ}
-    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
-    (hP : IsStableClockProcessLaw α μ unitInterval.clock P)
+theorem HasIndepIncrements.iIndepFun_scaledNormalizedCommonPartitionCellPaths
+    {α : ℝ} {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hP : HasIndepIncrements (fun t (f : CadlagPath unitInterval ℝ) => f t) P)
     (upper lower : StepBoundary)
     (scale : Fin ((StepBoundary.commonKnots upper lower).card - 1) → ℝ) :
     iIndepFun
@@ -57,10 +57,8 @@ theorem IsStableClockProcessLaw.iIndepFun_scaledNormalizedCommonPartitionCellPat
           (f : CadlagPath unitInterval ℝ) q =>
         scale i * normalizedCommonPartitionCellPath (α := α)
           upper lower i q f) P := by
-  let hbase : HasStableClockIncrements α μ unitInterval.clock
-      cadlagPathProcess P := hP
   have hindepRaw := HasIndepIncrements.iIndepFun_commonStepBoundaryCells
-    hbase.indepIncrements (fun t => hbase.aemeasurable_eval t) upper lower
+    hP (fun t => (Skorokhod.measurable_apply t).aemeasurable) upper lower
   have hspatialMeas : ∀ i, Measurable (fun path :
       RationalCoordinate.UnitInterval → ℝ =>
         fun q => commonPartitionCellSpatialScale α upper lower i * path q) := by

@@ -7,10 +7,11 @@ Authors: WANG Yiyang
 module
 
 public import Probability.MeasureTheory.FiniteProduct
-public import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Partition.Lower.Assembly
+public import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Partition.Lower.Kernel
+public import Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Lower
 
-import all Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Partition.Lower.Lemmas.CoreShrink
-import all Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Partition.Lower.Lemmas.Geometry
+import all Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Partition.Lemmas.CoreShrink
+import all Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Partition.Lemmas.ReturnBounds
 
 /-!
 # Logarithmic lower rate for a fixed inner partition corridor
@@ -199,158 +200,19 @@ theorem HasStableProcessEscapeRate.eventually_scaledCorridorLog_ge_innerPartitio
       rw [hzero, Real.log_zero] at hlog
       exact (lt_irrefl 0) hlog
     exact (ENNReal.toReal_pos_iff.mp htoReal).1
-  have hallPositive : ∀ᶠ scale : ℝ in atTop,
-      ∀ i : Fin ((StepBoundary.commonKnots upper lower).card - 1),
-        0 < P (localEvent scale i) := by
-    have h' : ∀ᶠ scale : ℝ in atTop,
-        ∀ i ∈ (Finset.univ : Finset (Fin ((StepBoundary.commonKnots upper lower).card - 1))),
-          0 < P (localEvent scale i) := by
-      apply Finset.univ.eventually_all.2
-      intro i hi
-      exact hfactorPositive i
-    filter_upwards [h'] with scale h scaleIndex
-    exact h scaleIndex (Finset.mem_univ scaleIndex)
-  have hsumRate : Tendsto (fun scale : ℝ =>
-      ∑ i : Fin ((StepBoundary.commonKnots upper lower).card - 1),
-        scale⁻¹ ^ α * Real.log ((P (localEvent scale i)).toReal))
-      atTop (𝓝 (∑ i, localRate i)) := by
-    apply tendsto_finsetSum Finset.univ
-    intro i hi
-    exact hcellRate i
-  have hsumEventually : ∀ᶠ scale : ℝ in atTop,
-      (∑ i : Fin ((StepBoundary.commonKnots upper lower).card - 1),
-        scale⁻¹ ^ α * Real.log ((P (localEvent scale i)).toReal)) >
-          (∑ i, localRate i) - ε := by
-    have hnbhd : (∑ i : Fin ((StepBoundary.commonKnots upper lower).card - 1),
-        localRate i) - ε < ∑ i, localRate i := by linarith
-    exact hsumRate.eventually (Ioi_mem_nhds hnbhd)
-  have hscalePositive : ∀ᶠ scale : ℝ in atTop, 0 < scale :=
-    eventually_gt_atTop 0
-  filter_upwards [hallPositive, hsumEventually, hscalePositive]
-    with scale hpositive hsum hscale
-  have hproductPositive : 0 < ∏ i : Fin ((StepBoundary.commonKnots upper lower).card - 1),
-      P (localEvent scale i) := by
-    apply pos_iff_ne_zero.mpr
-    apply Finset.prod_ne_zero_iff.mpr
-    intro i hi
-    exact pos_iff_ne_zero.mp (hpositive i)
-  have hlower := measure_scalePath_preimage_corridorSet_ge_coreReturnProduct
-    hEscape.isStableClockProcessLaw upper lower center radius innerLower innerUpper
-    hcenter0 hradius0 hscale hcores hradiusStep hgeometry
-  have hcorridorPositive : 0 < P ((Skorokhod.scalePath scale) ⁻¹' corridorSet upper lower) :=
-    lt_of_lt_of_le hproductPositive hlower
-  have hlogBound := ProbabilityTheory.sum_log_toReal_le_measure_log_toReal_of_finsetProduct_le
-    P Finset.univ _ (localEvent scale) hlower hproductPositive
-  have hcoef : 0 < scale⁻¹ ^ α := by
-    exact Real.rpow_pos_of_pos (inv_pos.mpr hscale) α
-  have hscaledBound := mul_le_mul_of_nonneg_left hlogBound hcoef.le
-  have hsumEq : scale⁻¹ ^ α *
-      (∑ i : Fin ((StepBoundary.commonKnots upper lower).card - 1),
-        Real.log ((P (localEvent scale i)).toReal)) =
-      ∑ i, scale⁻¹ ^ α * Real.log ((P (localEvent scale i)).toReal) := by
-    rw [Finset.mul_sum]
-  rw [hsumEq] at hscaledBound
-  have htarget : ∑ i : Fin ((StepBoundary.commonKnots upper lower).card - 1),
-      localRate i = ∑ i, C * commonPartitionCellLength upper lower i /
-        ((((innerUpper i - innerLower i) -
-          2 * radius (commonPartitionCellLeftKnotIndex upper lower i)) / 2) ^ α) := by
-    rfl
-  rw [← htarget]
-  exact ⟨hcorridorPositive, le_of_lt (hsum.trans_le hscaledBound)⟩
-
-/-- As the incoming endpoint-core radii are uniformly contracted to zero,
-the finite sum of the fixed-inner-corridor cell rates converges to the rate
-with the uncontracted inner widths. -/
-theorem tendsto_scaledCore_innerPartitionRate
-    {α C : ℝ} (upper lower : StepBoundary)
-    (center radius : Fin (StepBoundary.commonKnots upper lower).card → ℝ)
-    (innerLower innerUpper :
-      Fin ((StepBoundary.commonKnots upper lower).card - 1) → ℝ)
-    (hradiusNonneg : ∀ j : Fin (StepBoundary.commonKnots upper lower).card,
-      0 ≤ radius j)
-    (hgeometry : ∀ i : Fin ((StepBoundary.commonKnots upper lower).card - 1),
-      lower.rightTrace (StepBoundary.commonPartitionGrid upper lower i.val) <
-          innerLower i ∧
-        innerLower i <
-          center (commonPartitionCellLeftKnotIndex upper lower i) -
-            radius (commonPartitionCellLeftKnotIndex upper lower i) ∧
-        innerLower i <
-          center (commonPartitionCellRightKnotIndex upper lower i) -
-            radius (commonPartitionCellRightKnotIndex upper lower i) ∧
-        center (commonPartitionCellLeftKnotIndex upper lower i) +
-            radius (commonPartitionCellLeftKnotIndex upper lower i) <
-          innerUpper i ∧
-        center (commonPartitionCellRightKnotIndex upper lower i) +
-            radius (commonPartitionCellRightKnotIndex upper lower i) <
-          innerUpper i ∧
-        innerUpper i <
-          upper.rightTrace (StepBoundary.commonPartitionGrid upper lower i.val)) :
-    Tendsto (fun θ : ℝ =>
-      ∑ i : Fin ((StepBoundary.commonKnots upper lower).card - 1),
-        C * commonPartitionCellLength upper lower i /
-          (((innerUpper i - innerLower i -
-            2 * θ * radius (commonPartitionCellLeftKnotIndex upper lower i)) / 2) ^ α))
-      (𝓝[>] (0 : ℝ))
-      (𝓝 (∑ i : Fin ((StepBoundary.commonKnots upper lower).card - 1),
-        C * commonPartitionCellLength upper lower i /
-          (((innerUpper i - innerLower i) / 2) ^ α))) := by
-  have hterm (i : Fin ((StepBoundary.commonKnots upper lower).card - 1)) :
-      Tendsto (fun θ : ℝ =>
-        C * commonPartitionCellLength upper lower i /
-          (((innerUpper i - innerLower i -
-            2 * θ * radius (commonPartitionCellLeftKnotIndex upper lower i)) / 2) ^ α))
-        (𝓝[>] (0 : ℝ))
-        (𝓝 (C * commonPartitionCellLength upper lower i /
-          (((innerUpper i - innerLower i) / 2) ^ α))) := by
-    let i₀ := commonPartitionCellLeftKnotIndex upper lower i
-    let width := (innerUpper i - innerLower i) / 2
-    let r := radius i₀
-    have hwidth : 0 < width := by
-      have hlow := (hgeometry i).2.1
-      have hhigh := (hgeometry i).2.2.2.1
-      dsimp [width]
-      have hr := hradiusNonneg i₀
-      linarith
-    have hid : Tendsto (fun θ : ℝ => θ) (𝓝[>] (0 : ℝ)) (𝓝 0) :=
-      tendsto_id.mono_left nhdsWithin_le_nhds
-    have hlinear : Tendsto (fun θ : ℝ => width - θ * r)
-        (𝓝[>] (0 : ℝ)) (𝓝 width) := by
-      simpa [sub_zero] using
-        (tendsto_const_nhds.sub (hid.mul_const r) :
-          Tendsto (fun θ : ℝ => width - θ * r)
-            (𝓝[>] (0 : ℝ)) (𝓝 (width - 0 * r)))
-    have hpow :=
-      (Real.continuousAt_rpow_const width α (Or.inl (ne_of_gt hwidth))).tendsto.comp hlinear
-    have hpowPos : 0 < width ^ α := Real.rpow_pos_of_pos hwidth α
-    have hquotient : Tendsto
-        (fun θ : ℝ =>
-          (C * commonPartitionCellLength upper lower i) / (width - θ * r) ^ α)
-        (𝓝[>] (0 : ℝ))
-        (𝓝 ((C * commonPartitionCellLength upper lower i) / width ^ α)) :=
-      tendsto_const_nhds.div hpow (ne_of_gt hpowPos)
-    have hwidthEq (θ : ℝ) :
-        (innerUpper i - innerLower i -
-          2 * θ * radius (commonPartitionCellLeftKnotIndex upper lower i)) / 2 =
-        width - θ * r := by
-      dsimp [width, r, i₀]
-      ring
-    have hfunctionEq :
-        (fun θ : ℝ =>
-          C * commonPartitionCellLength upper lower i /
-            (((innerUpper i - innerLower i -
-              2 * θ * radius (commonPartitionCellLeftKnotIndex upper lower i)) / 2) ^ α)) =
-        fun θ => C * commonPartitionCellLength upper lower i /
-          (width - θ * r) ^ α := by
-      funext θ
-      rw [hwidthEq]
-    rw [hfunctionEq]
-    simpa [width] using hquotient
-  have hsum := tendsto_finsetSum
-    (Finset.univ : Finset (Fin ((StepBoundary.commonKnots upper lower).card - 1)))
-    (by
-      intro i hi
-      exact hterm i)
-  simpa using hsum
+  have hbase : HasStableClockIncrements α μ unitInterval.clock cadlagPathProcess P :=
+    hEscape.isStableClockProcessLaw
+  have hproduct : ∀ᶠ scale : ℝ in atTop,
+      ∏ i, P (localEvent scale i) ≤ P ((Skorokhod.scalePath scale) ⁻¹' corridorSet upper lower) := by
+    filter_upwards [eventually_gt_atTop (0 : ℝ)] with scale hs
+    exact hbase.indepIncrements.measure_scalePath_preimage_corridorSet_ge_coreReturnProduct
+      (α := α) hEscape.isStableClockProcessLaw.ae_start_eq_zero upper lower center radius
+      innerLower innerUpper hcenter0 hradius0 hs hcores hradiusStep hgeometry
+  exact eventually_mul_log_measure_ge_sum_of_product_le (fun _ : ℝ => P)
+    (fun scale => scale⁻¹ ^ α) (fun scale => (Skorokhod.scalePath scale) ⁻¹' corridorSet upper lower)
+    localEvent localRate
+    ((eventually_gt_atTop (0 : ℝ)).mono fun scale hs => (Real.rpow_pos_of_pos (inv_pos.2 hs) α).le)
+    hfactorPositive hproduct hcellRate hε
 
 /-- Letting the endpoint cores shrink removes their width loss from the
 finite-partition lower bound. The finite inner corridor is fixed throughout;

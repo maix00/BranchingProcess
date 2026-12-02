@@ -11,7 +11,7 @@ import Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Boundary.Partition
 import Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Partition.LowerGeometry
 
 /-!
-# Core contraction step for the stable partition-rate proof
+# Core contraction step for finite-partition rates
 
 ## Internal proof declarations
 
@@ -25,11 +25,10 @@ argument in the stable partition lower-rate assembly.
   three preservation conclusions for a fixed step corridor.
 -/
 
-open MeasureTheory
 
 section
 
-namespace ProbabilityTheory
+namespace Skorokhod.PathClass.StepCorridor
 
 open Skorokhod.PathClass.StepCorridor
 
@@ -149,6 +148,6 @@ lemma commonPartitionLowerGeometry_shrinkCore
         center i₁ + θ * radius i₁ < innerUpper i)
 
 
-end ProbabilityTheory
+end Skorokhod.PathClass.StepCorridor
 
 end
