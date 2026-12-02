@@ -18,12 +18,17 @@ In `ProbabilityTheory.BranchingProcess.Spine.LocalBias`:
 
 * `addressWeight_tree_append` factors the weight along `u ++ v` into the
   weight along `u` and the weight along `v` in the subtree at `u`.
+* `addressWeight_mul_tsum_stepWeight_le_totalWeight` bounds one parent’s
+  weighted offspring contribution by total next-generation weight.
 
 This deterministic identity uses no measurable space, probability law or
 normalization. It preserves the existing eligibility guards and is the
 multiplicative identity used in the stopped-tree decomposition of Biggins and
 Kyprianou, *Measure change in multitype branching* (2004), §14, Lemma 14.2,
-p. 578, DOI 10.1239/aap/1086957585.
+p. 578, DOI 10.1239/aap/1086957585. The one-parent bound is the
+deterministic domination in Russell Lyons, *A Simple Path to Biggins’ Martingale
+Convergence for Branching Random Walk* (1997), (7), corrected version of
+20 April 2012, https://rdlyons.pages.iu.edu/pdf/biggins3.pdf.
 -/
 
 @[expose] public section
@@ -77,4 +82,19 @@ theorem addressWeight_tree_append (B : LocalBias S α) (t : List α → Option S
     rw [← List.append_assoc, node_snoc, node_snoc, ih]
     simp only [List.append_assoc]
     exact mul_assoc _ _ _
+
+/-- The weighted offspring of one parent contribute at most the whole next
+generation. This includes zero or infinite weights and countably many slots. -/
+theorem addressWeight_mul_tsum_stepWeight_le_totalWeight
+    (B : LocalBias S α) (t : List α → Option S) (n : ℕ) (z : Fin n → α) :
+    addressWeight B n z (State.treeHistory n t) *
+        (∑' i, stepWeight B (t (List.ofFn z)) (fun j => t (List.ofFn z ++ [j])) i) ≤
+      totalWeight B (n+1) (State.treeHistory (n+1) t) := by
+  rw [← ENNReal.tsum_mul_left]
+  calc
+    _ = ∑' i, addressWeight B (n+1) (Fin.snoc z i) (State.treeHistory (n+1) t) :=
+      tsum_congr (fun i => (snoc_weight B t n z i).symm)
+    _ ≤ _ := tsum_comp_le_tsum_of_injective (Fin.snoc_right_injective z)
+      (fun a => addressWeight B (n+1) a (State.treeHistory (n+1) t))
+
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias

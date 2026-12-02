@@ -174,6 +174,21 @@ theorem absolutelyContinuous_iff_lintegral_limsup_totalWeight_eq_one :
     (ae_limsup_rnDeriv_eq_totalWeight Q B hB s)).2
   exact hi.trans (he ▸ (measure_univ (μ := P̂) ▸ Iff.rfl))
 
+/-- Divergence of the density under the complete biased marginal is equivalent
+to singularity. This is the native RN criterion behind Lyons (1997), (5). -/
+theorem mutuallySingular_iff_limsup_totalWeight_eq_top :
+    P̂ ⟂ₘ P ↔ ∀ᵐ t ∂P̂, limsup (fun n => M n t) atTop = ∞ := by
+  rw [mutuallySingular_iff_limsup_rnDeriv_trim_eq_top
+    (μ := P) (ν := P̂) (ℱ := F)
+    (State.iSup_treeFiltration (S := S) (ι := ι))
+    (fun n => marginal_local_ac Q B hB s n)]
+  have he := (ae_add_measure_iff.mp (ae_limsup_rnDeriv_eq_totalWeight Q B hB s)).1
+  constructor <;> intro h
+  · filter_upwards [h, he] with t ht het
+    exact het ▸ ht
+  · filter_upwards [h, he] with t ht het
+    exact het.symm ▸ ht
+
 /-- Vanishing mass under the original tree law is equivalent to singularity
 of the complete biased marginal. -/
 theorem mutuallySingular_iff_limsup_totalWeight_eq_zero :

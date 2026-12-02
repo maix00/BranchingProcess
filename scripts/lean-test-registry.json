@@ -225,7 +225,11 @@
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.martingale_truncatedMass",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_truncatedMass_eq",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.integral_truncatedMass",
-        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncatedMass"
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncatedMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.mutuallySingular_iff_limsup_totalWeight_eq_top",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_addressWeight_limsup_top",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_mul_tsum_stepWeight_le_totalWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_familyWeight_limsup_top"
       ]
     },
     "BranchingProcessTest/Branching/ManyToOneLawTransport.lean": {
@@ -2035,6 +2039,19 @@
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncateMass_of_weighted_escape",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_eq_limits_of_weighted_escape",
         "WeightedEscapeExamples.empty_line_cut_approximates"
+      ]
+    },
+    "BranchingProcessTest/Probability/Sequence/ExponentialSeries.lean": {
+      "category": "required",
+      "declarations": [
+        "Asymptotics.summable_exp_mul_of_slope_gap",
+        "ProbabilityTheory.ae_eventually_abs_le_mul_nat_of_identDistrib",
+        "ProbabilityTheory.ae_eventually_abs_le_exp_mul_nat_of_integrable_logPlus",
+        "ProbabilityTheory.ae_summable_exp_mul_of_negative_slope_of_integrable_logPlus",
+        "ProbabilityTheory.ae_summable_exp_sum_mul_of_negative_mean",
+        "ExponentialSeriesExamples.repeated_amplitude_summable",
+        "ExponentialSeriesExamples.zero_drift_series_not_summable",
+        "ExponentialSeriesExamples.conserved_density_ui_zero_log"
       ]
     }
   }

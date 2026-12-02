@@ -525,3 +525,130 @@ fixed-generation approximation are now proved without either dependency.
 
 Continuous-time life-history models are not asserted by this discrete state
 realization. No thesis source or PDF was changed.
+
+## 2026-12-02: Lyons inputs, corrected source and exact remaining bridge
+
+The checked version is Russell Lyons, *A Simple Path to Biggins' Martingale
+Convergence for Branching Random Walk*, in *Classical and Modern Branching
+Processes* (1997), pp. 217–222, author-corrected version dated 20 April 2012:
+https://rdlyons.pages.iu.edu/pdf/biggins3.pdf. Its original theorem permits a
+countably infinite offspring family (`L=∞`, p. 1), unlike the a.s. finite-family
+assumption in Kyprianou (2000). No finite-offspring restriction is added to the
+new inputs. The theorem statement on p. 2 assumes a finite weighted derivative;
+its first remark distinguishes the directions and allows an extended derivative
+in parts of the proof, while the necessity implication needs an additional
+exclusion of a negative-infinite signed derivative. The current SLLN corollary
+covers integrable log increments, matching Kyprianou's finite projected-moment
+scope; it does not claim that this is necessary for every extended-mean
+sufficient-direction extension. The exact normalized quantities used for sign checks are
+`A_i=exp(-θ·ζ_i)/m(θ)`, `Y=∑A_i`, and the selected log-weight `log A_I`.
+The mean of that log-weight is `-D` with the previously defined Kyprianou `D`;
+this identity fixes the drift sign directly from the weights.
+
+The author also supplied an erratum dated 18 April 2012:
+https://rdlyons.pages.iu.edu/errata/biggins.pdf. It corrects the reciprocal-density
+process near the end of the proof from a martingale to a **supermartingale**, since
+the original density can be zero (see also Harris–Roberts, *Measure changes with
+extinction*, *Statistics & Probability Letters* 79(8), 1129–1133, cited there).
+The present implementation uses the already proved full RN/mixture decomposition
+and singularity criteria; it does not introduce a false reciprocal martingale.
+
+### Completed growth and summability inputs
+
+`Probability/Sequence/Growth.lean` proves
+`ae_eventually_abs_le_mul_nat_of_identDistrib`: for identically distributed
+integrable `X_n`, `|X_n|≤εn` eventually a.s., for each fixed `ε>0`. The proof
+uses Mathlib's `tsum_prob_mem_Ioi_lt_top` on `|X_0|/ε`, transfers the tail
+probabilities through identical laws, and applies the first Borel–Cantelli lemma.
+Independence is unnecessary. Applying this to `max(log |Y_n|,0)` yields
+`ae_eventually_abs_le_exp_mul_nat_of_integrable_logPlus`. Only that logarithmic
+moment is required; the amplitudes themselves need not be integrable.
+
+The deterministic owner
+`Analysis/Asymptotics/Sequence/ExponentialSeries.lean` proves summability of
+`exp(S_n)Y_n` from `S_n/n→a`, eventual `|Y_n|≤exp(bn)` and `a+b<0`. It compares
+with Mathlib's summable exponential series, without a ratio-test or positivity
+assumption on amplitudes. The probability owner composes it with the growth
+bound to prove a.s. absolute summability for `a<0`. Its second entry calls native
+`strong_law_ae`, needing only pairwise independent identically distributed
+integrable increments of negative mean. Neither amplitude independence nor
+independence between amplitudes and increments is imposed. These are the exact
+sequence-level inputs to the sufficient direction on corrected p. 5.
+
+Required regressions include completely dependent repeated amplitudes, the
+failure of the total-family series bound at zero drift with unit amplitudes,
+and a constant unit density that is UI despite zero log-weight. The last is a
+scalar degeneracy witness, not a claimed newly instantiated branching model.
+It explains why the total-family upper bound is a sufficient route, not a
+necessary characterization: a conserved single-positive-weight lineage has zero
+sibling immigration even though the total-family-weight series may diverge.
+
+### Completed biased-growth implication
+
+`LocalBias.mutuallySingular_iff_limsup_totalWeight_eq_top` transfers the native
+RN singularity criterion to the existing complete biased tree marginal.
+`Density/AddressGrowth.lean` then proves
+`ae_limsup_totalWeight_eq_zero_of_addressWeight_limsup_top`. For **any** chosen
+address at each generation, its nonnegative weight is at most the total weight.
+Infinite limsup under the actual biased tagged-tree law therefore gives infinite
+total-density limsup under its existing erased marginal, hence singularity and
+zero original density limit. Address selection need not be measurable or define
+a ray; the measurable total-density event suffices for the law transport.
+The genuine observed spine prefixes are an instance. This is the domination
+and measure-change step in corrected (5), (7), p. 4, without a parallel tree law.
+The second public criterion
+`ae_limsup_totalWeight_eq_zero_of_familyWeight_limsup_top` handles an entire
+weighted offspring family at selected parents, using
+`addressWeight_mul_tsum_stepWeight_le_totalWeight` in `Weight/Concatenation`:
+
+`r_u ∑_i r(u,i) ≤ W_(n+1)` for `|u|=n`.
+
+That deterministic bound reuses the existing snoc factorization and native
+injective sum comparison; it allows zero/infinite weights and arbitrary child
+index types without probability assumptions. It is the form needed when a
+large family, rather than one selected child weight, drives the infinite-log-
+moment necessity argument. Both growth criteria share the same private
+biased-marginal transport and native RN singularity proof.
+
+### Source directions still not certified
+
+The full iff remains open. Needed next are: identify the actual homogeneous
+spine increments and family observations with the one-step biased law and their
+joint sequence law; prove the conditional sibling-immigration decomposition of
+`E_bias[W_n | spine family and selected-index information]`; combine its finite envelope with
+conditional Fatou and the existing RN finiteness criterion. Correlation between
+a selected displacement and its family is allowed and must be retained.
+In particular the conditioning observation must retain the chosen indices (or
+an equivalent family representation with the distinguished child identified),
+so the displayed ancestral products are measurable in it. Recording only raw
+unselected family lists does not establish that measurability. Lyons' shorthand
+for the conditioning information must be made explicit in the model-level
+instantiation; no formula with the smaller information is certified here.
+The converse additionally needs the infinite-log-moment Borel–Cantelli direction,
+positive log-drift growth and the zero-drift oscillation/Chung–Fuchs step under
+precise nondegeneracy. Native SLLN itself is already available; the missing step
+is identifying the actual homogeneous spinal increments/family observations
+and their expectations with its hypotheses. For the critical oscillation step,
+the source assumes a finite first weighted projected moment, not a finite
+variance, so a CLT proof with an added variance hypothesis would not complete
+the source theorem. None follows merely by declaring global UI. Existing
+local joint-bias, tree density, state-path law and RN results are reused, rather
+than a second Lyons spinal construction. No complete Biggins or Theorem 9 claim
+is made by the new independent inputs.
+
+### Zero ordinary limit and line limits: checked scope
+
+For simple mean-preserving increasing optional lines satisfying weighted escape,
+`ae_eq_limits_of_weighted_escape` already gives the zero-line-limit subcase by
+setting the ordinary a.s. limit to zero. A separate public alias would duplicate
+that theorem. The minimum-depth escape condition audited above implies the
+node escape premise. This existing assertion adds no global UI requirement.
+For arbitrary **non-mean-preserving** lines, that theorem cannot be applied by
+silently supplying `E W_Lj=1`. The missing separate step is a generation-wise
+upper conditional bound on full line mass (followed by one conditional Fatou
+and Lévy-upward argument); this more general zero-limit result is not yet
+certified. Eventual a.s. escape with a sample-dependent threshold must not be
+replaced unnoticed by one deterministic threshold valid a.s. for every later line.
+
+All additions are Lean, required tests or Lean-internal documentation. No thesis
+source, PDF, dependency pin or main-branch merge is part of this stage.

@@ -1,3 +1,4 @@
+import Probability.BranchingProcess.Spine.LocalBias.Density.AddressGrowth
 import Probability.BranchingProcess.Spine.LocalBias.Density.Limit
 import Probability.BranchingProcess.Spine.LocalBias.Density.Conditional
 import Probability.BranchingProcess.Spine.LocalBias.Path
@@ -335,3 +336,9 @@ end LocalSpineBiasExamples
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_truncatedMass_eq
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.integral_truncatedMass
 #print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncatedMass
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.mutuallySingular_iff_limsup_totalWeight_eq_top
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_addressWeight_limsup_top
+
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_mul_tsum_stepWeight_le_totalWeight
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_familyWeight_limsup_top
