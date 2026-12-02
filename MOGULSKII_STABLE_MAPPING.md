@@ -11,7 +11,7 @@ and its text layer; original numbering is retained.
 * **(2)** `ξ₁, ξ₂, …` are i.i.d. with increment law `F` and
   `P((ξ₁+…+ξₙ)/B(n) < x) → F_α(x)`, where `F_α` is **strictly stable** and
   **`0 < α ≤ 2`**. Mogul'skii also assumes `E ξ₁ = 0` when this expectation exists;
-  at `α = 1` it additionally assumes `∫ sin(t/B(n)) F(dt) → 0`. In (3), `F`
+  at `α = 1` it additionally assumes `n · ∫ sin(t/B(n)) F(dt) → 0`. In (3), `F`
   is the increment law and `F_α` the limiting law.
 * **(3)**
   `L*(u) = u^{α−2} ∫_{−u}^{u} x² F(dx)`, a slowly varying function under the
@@ -42,17 +42,24 @@ and its text layer; original numbering is retained.
   the infinite-variance normal domain of attraction.
 * **Теорема 4 (section 5).** For a homogeneous process `ξ(t)` with stationary
   independent increments and right-continuous paths, whose unit-time increment
-  law is in the strictly stable domain of attraction with `0 < α < 2`, the
+  law is in the strictly stable domain of attraction with `0 < α ≤ 2`, the
   article's source assumptions include `E ξ(t) = 0` whenever the expectation
   exists and, at `α = 1`,
-  `∫ sin(z/B(n)) Law(ξ(1))(dz) → 0`. Under `0 < F_α(0) < 1`, the rescaled
+  `n · ∫ sin(z/B(n)) Law(ξ(1))(dz) → 0`. Under `0 < F_α(0) < 1`, the rescaled
   full path `t ↦ ξ(nt)/x(n)` has the same rate as Theorem 1 when the norming
   satisfies (4), `x(n) → ∞`, and `x(n)/B(n) → 0`:
   `ln P(ξ(n·)/x(n) ∈ G) ~ C H_α(G) n x(n)^{-α} L*(x(n))`.
-  This full-process statement is not yet formalized. The process-level
-  convergence input in (38) and the scaling comparison in (39)--(44) remain
-  open; the source then reuses Theorem 1's geometric proof. See
-  `docs/MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md`.
+  The actual-source relative general-M statement is proved in
+  `Probability/Process/Levy/DomainOfAttraction/PathClass/Rate.lean` by
+  `HasIndepIncrements.approximableSet_innerOuterRate_of_stable_attraction`.
+  It derives càdlàg regularity from the source right-continuous model and
+  assembles the full-horizon, endpoint and finite-partition rates with the
+  source terminal-left path convention. Arbitrary relative-M targets have
+  matching inner/outer rates and a unique positive approximation energy;
+  target measurability is not silently assumed. The source centerings,
+  `κ(Bₙ)/n→1`, diverging subnorming widths and two-sided stable mass remain
+  explicit. The coefficient is `2^α*C` when C uses the native half-width
+  reference corridor. See `docs/MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md`.
 
 Mogul'skii's path space `D(0,1)` consists of paths right-continuous before `1`
 and left-continuous at `1`. Its classes `𝔐₁`, `𝔐₂`, `𝔐₃`, and `𝔐` are subsets
@@ -169,7 +176,7 @@ again after replacing `C₀` by its rescaled value.
 | Теорема 1: discrete random-walk path-class rate | `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/PathClass/Rate.lean`, `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/FromIncrementLaw/Stable/Domain.lean`, `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/FromIncrementLaw/Normal/Domain.lean` | The stable-domain path-class rate is assembled from the finite-partition estimate and inner/outer approximation. Raw increment-law wrappers cover `0 < α < 2` and the index-two normal domain under their stated approximation and measurability hypotheses. |
 | Теорема 2: single stable block | `Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor/Rate.lean` | The stable-process M₂, M₃, and M rates are assembled. For an arbitrary `IsM` set, the event need not be measurable; inner and outer probabilities have matching rates. The ordinary probability API keeps its explicit null-measurability premise. |
 | Теорема 3: finite-variance Gaussian constant | `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/FromIncrementLaw/Normal/FiniteVariance.lean`, `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/TerminalLeft/Partition/Limit.lean` | The centered unit-variance path-class rate and the terminal-left finite-partition rate are formalized. The raw normal-domain route also covers infinite-variance attraction, which is broader than the original finite-variance theorem. |
-| Теорема 4, §5: full continuous-time source process | Not yet implemented; see `docs/MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md` | The stable-process rate covers the limiting stable process, and the random-walk rate covers its discrete skeleton. The rounded regular-variation ratio in equation (43), the stable centered-corridor probability contribution in equation (44), and transfer of Lemma 1(II)'s rate to the stable path law are formalized. Functional convergence in equation (38), the original-process probability comparison in equations (39)--(42), and the final application of Theorem 1's geometric argument remain. |
+| Теорема 4, §5: full continuous-time source process | `Probability/Process/Levy/DomainOfAttraction/PathClass/Rate.lean`; numbered import `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Theorems.lean` | **Proved for the original relative general M class**, including the index-two normal-domain branch without a finite-variance premise and the original index-one `n·sin` centering. Actual-source inner/outer normalized log probabilities converge to `2^α*C*H` with unique H>0, under the explicit source attraction, scale and two-sided-mass hypotheses. Right-continuous regularization, the source prefix convention, (38)–(44), endpoint/partition assembly and relative approximation are completed; no target measurability or boundary-null premise is added. |
 | §3: partition, product bound, `(1−δ)`-shrink | `Probability/Process/RandomWalk/Path/Block/Partition/`, `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Scale/BlockCount.lean`, `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/Partition/Lower/Lemmas/`, `Analysis/Asymptotics/Sequence/SlowDiagonal.lean` | The stable-scale block-count limits are available at the scale owner. Independent cell products, endpoint-core gluing, and its extra-bridge count remain under the lower partition proof support; the stable scale diagonal is in `Stable/Scale/Basic.lean`. |
 | the two `ε`-approximations of a corridor | `Probability/Process/RandomWalk/Path/Corridor/Basic.lean` and `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Rate/Energy.lean` | present (`InOpenCorridorOn.of_shrunk`, `.relax`, `corridorEnergy_add_sub`, `corridorEnergy_sub_add`) |
 | Later `α = 2` input | `Probability/Distributions/Stable/Attraction/Normal/`, `Probability/Process/RandomWalk/FunctionalLimit/Normal/`, `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Gaussian/`, `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/FromIncrementLaw/` | Infinite-variance truncated-moment asymptotics, quadratic norming, the normal-domain FCLT, and raw-source `α = 2` path-class and continuous-boundary rate adapters are implemented. The integrated `BranchingProcessTest/Mogulskii/Rates/IncrementLawRates.lean` target builds, and its named declarations pass the reviewed axiom allowlist. The separate explicit Gaussian constant adapter still takes `hB : IsBrownianReal B Q`; it is not the raw-source route. This is broader in its attraction input than Mogul'skii's Theorem 3, which assumes finite variance one. |

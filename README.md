@@ -72,8 +72,8 @@ obligations are recorded in the [formalization checklist](FORMALIZATION_CHECKLIS
 | Positive-weight survival | A mean positive-weight child count above one implies positive-probability existence of an infinite ray of nonzero ancestral products. Countably infinite families and infinite expected total weight are allowed; no normalization or logarithmic moment is required. Physical supercriticality plus normalization alone is disproved by an actual homogeneous counterexample with zero weights | [`Homogeneous/Survival`](Probability/BranchingProcess/Spine/LocalBias/Homogeneous/Survival.lean), [`Examples`](Probability/BranchingProcess/Spine/LocalBias/Homogeneous/Examples.lean) |
 | Covering optional lines | Ordinary density UI implies mean preservation at every optional line covering all realized infinite rays. Increasing generation-observable covering lines with original-law weighted node escape converge a.s. and in `L¹` to the ordinary limit. For the homogeneous model with supercritical mean positive-weight child count, native line-martingale `L¹` convergence to that limit is equivalent to the family-log and strict-drift conditions; UI and line mean one are derived | [`Limit/Coverage`](Probability/BranchingProcess/Spine/LocalBias/StoppingLine/Limit/Coverage.lean), [`Limit/Criterion`](Probability/BranchingProcess/Spine/LocalBias/StoppingLine/Limit/Criterion.lean) |
 | Selection and capacity `N` | Threshold-count domination gives an injective order-preserving matching. Adapted selection and first-`N` populations admit pathwise and probabilistic coupling | [`ThresholdCount`](Combinatorics/Matching/ThresholdCount.lean), [`SelectedPopulation`](Combinatorics/Selection/NSelection/Matching/SelectedPopulation.lean), [`Causal/Restarted/Coupling`](Probability/BranchingRandomWalk/Selection/NSelection/Law/Causal/Restarted/Coupling.lean) |
-| Selected-population endpoint | From `⌊Nᵃ⌋` initial particles, `a ∈ [0,1]`, at times `n_N/log³ N → t > 0`, the normalized minimum converges in `L¹` to `−a + π²σ²t/2` under the weak reproductive tail, nonempty normalized offspring, centered positive finite spinal variance and the leftmost positive first moment. No separate supercriticality, finite cross weight or positive exponential leftmost moment is required; stronger moments give `L²` | [`FirstMoment/Basic`](Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Basic.lean), [`L2Limit`](Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/L2Limit.lean) |
-| Asymptotic speed | For each positive capacity, every deterministic nonempty initial cloud of size at most `N` has the same almost-sure and `L¹` speed; `v_N log² N → π²σ²/2` under the theorem's first-moment assumptions | [`Limit/Speed`](Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/Limit/Speed.lean) |
+| Conditional selected-population endpoint | From `⌊Nᵃ⌋` initial particles, `a ∈ [0,1]`, at times `n_N/log³ N → t > 0`, the normalized minimum converges in `L¹` to `−a + π²σ²t/2` under the weak reproductive tail, nonempty normalized offspring, centered positive finite spinal variance and the leftmost positive first moment. No separate supercriticality, finite cross weight or positive exponential leftmost moment is required; stronger moments give `L²` | [`FirstMoment/Basic`](Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FirstMoment/Basic.lean), [`L2Limit`](Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/L2Limit.lean) |
+| Conditional centered asymptotic speed | For each positive capacity, every deterministic nonempty initial cloud of size at most `N` has the same a.s. and `L¹` speed; `v_N log² N → π²σ²/2` under nonempty boundary-normalized offspring, centered positive finite spinal variance, the weak reproductive tail and the leftmost positive first moment; supercriticality is derived | [`Limit/Speed`](Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/Limit/Speed.lean) |
 
 For a mean-harmonic state kernel, the canonical distinguished tree has one
 measurably observed realized spine. Its complete untyped tree law is uniquely
@@ -106,8 +106,18 @@ path laws; its endpoint and first-entry formulas are corollaries of
 [`Density/PathPayoff`](Probability/BranchingProcess/Spine/Tree/Density/PathPayoff.lean),
 with no parallel branching-expectation induction.
 
-The endpoint and speed results formalize Theorems 1.1 and 1.2 (including the
-first-moment formulation) in Wang Yiyang, *Asymptotic Speed of the N-Branching
+The selected-BRW endpoint and speed entries above are checked conditional
+statements on `StepLaw`. Its current ordering interface requires a covering
+monotone enumeration for every raw step. A [checked counterexample](BranchingProcessTest/Branching/StepOrderingDomain.lean)
+shows that such data cannot exist for identity or positive affine potentials
+on all countable real steps. Thus these entries do not yet instantiate the
+usual raw real-displacement model. The [speed audit](docs/architecture/NONCENTERED_SPEED_AUDIT.md)
+records the required ordering-domain repair, followed by actual selected-process
+and law transport under `Y=θ(X−v*)`. The general state-kernel branching and
+stopping-line results do not use this `StepLaw` interface.
+
+The conditional endpoint and speed declarations follow Theorems 1.1 and 1.2
+(including the first-moment formulation) in Wang Yiyang, *Asymptotic Speed of the N-Branching
 Random Walk with Infinite Offspring* (Fudan University, 2026). The abstract
 branching and selection interfaces do not require that reference's boundary
 normalization or additive state space.

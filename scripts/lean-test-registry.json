@@ -2473,6 +2473,14 @@
         "PowerSeries.mk_eq_exp_subst_of_convolution",
         "ProbabilityTheory.RandomWalk.nonnegativeSurvival_generatingFunction"
       ]
+    },
+    "BranchingProcessTest/Branching/StepOrderingDomain.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchingProcessTest.StepOrderingDomain.no_global_ordering_of_unbounded_potential",
+        "BranchingProcessTest.StepOrderingDomain.no_real_ordering",
+        "BranchingProcessTest.StepOrderingDomain.no_affine_ordering"
+      ]
     }
   }
 }
