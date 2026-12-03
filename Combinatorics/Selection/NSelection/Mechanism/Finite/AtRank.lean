@@ -42,6 +42,10 @@ the dynamic-value declarations below.
   `Combinatorics.Selection.NSelection.particleAtRankBy_eq_none_iff`,
   which states that it is `none` exactly when $|s|\le k$.
 
+- `Combinatorics.Selection.NSelection.valueAtRankBy?` observes a rank as
+  an optional value; `valueAtRankBy?_eq_none_iff` records absent ranks, and
+  `valueAtRankBy?_eq_of_thresholdCounts` identifies entire ranked observations
+  from equal sizes and threshold counts.
 - `Combinatorics.Selection.NSelection.valueAtRankBy` is the observed
   value at a selected rank, totalized by an explicit default value.
   `valueAtRankBy_eq_of_thresholdCounts` proves that two finite selections of
@@ -168,6 +172,20 @@ noncomputable def particleAtRankBy [LinearOrder ι] [LinearOrder Value]
   rw [particleAtRankBy, Option.map_eq_none_iff,
     particleAtRank_eq_none_iff,
     Finset.card_image_of_injective _ (valueKey_injective value)]
+
+/-- The optional observed value at a finite population rank. Absence records
+that the rank exceeds the population size, rather than a fictitious particle. -/
+noncomputable def valueAtRankBy?
+    {ι Value : Type*} [LinearOrder ι] [LinearOrder Value]
+    (value : ι → Value) (selected : Finset ι) (k : ℕ) : Option Value :=
+  (particleAtRankBy value selected k).map value
+
+@[simp] theorem valueAtRankBy?_eq_none_iff
+    {ι Value : Type*} [LinearOrder ι] [LinearOrder Value]
+    (value : ι → Value) (selected : Finset ι) (k : ℕ) :
+    valueAtRankBy? value selected k = none ↔ selected.card ≤ k := by
+  unfold valueAtRankBy?
+  rw [Option.map_eq_none_iff, particleAtRankBy_eq_none_iff]
 
 /-- The value at a prescribed rank in a finite selected set. The fallback is
 irrelevant when the set has at least `k + 1` elements. -/
@@ -326,6 +344,34 @@ theorem valueAtRankBy_eq_of_thresholdCounts
             valueAtRankBy valueRight selectedRight fallbackRight i.val).card := hcountRight.symm
         _ ≤ i.val := hcountLeftLe
     omega
+/-- Equal finite sizes and threshold counts identify optional ranked values,
+including absent ranks and repeated values with different label tie orders. -/
+theorem valueAtRankBy?_eq_of_thresholdCounts
+    {ι κ Value : Type*} [LinearOrder ι] [LinearOrder κ] [LinearOrder Value]
+    (value : ι → Value) (other : κ → Value) (s : Finset ι) (t : Finset κ)
+    (hcard : s.card = t.card)
+    (hcounts : ∀ a, (s.filter fun p => value p ≤ a).card =
+      (t.filter fun p => other p ≤ a).card) (k : ℕ) :
+    valueAtRankBy? value s k = valueAtRankBy? other t k := by
+  by_cases hk : k < s.card
+  · have hp : particleAtRankBy value s k ≠ none := by
+      intro hn
+      have h := particleAtRankBy_eq_none_iff.mp hn
+      omega
+    have hq : particleAtRankBy other t k ≠ none := by
+      intro hn
+      have h := particleAtRankBy_eq_none_iff.mp hn
+      omega
+    obtain ⟨p, hp⟩ := Option.ne_none_iff_exists'.mp hp
+    obtain ⟨q, hq⟩ := Option.ne_none_iff_exists'.mp hq
+    have h := valueAtRankBy_eq_of_thresholdCounts value other s t (value p) (value p)
+      rfl hcard.symm hcounts ⟨k, hk⟩
+    simpa only [valueAtRankBy, valueAtRankBy?, hp, hq, Option.map_some, Option.getD_some,
+      Option.some.injEq] using congrArg some h
+  · have hs : valueAtRankBy? value s k = none := (valueAtRankBy?_eq_none_iff _ _ _).2 (by omega)
+    have ht : valueAtRankBy? other t k = none := (valueAtRankBy?_eq_none_iff _ _ _).2 (by omega)
+    exact hs.trans ht.symm
+
 
 end Combinatorics.Selection.NSelection
 

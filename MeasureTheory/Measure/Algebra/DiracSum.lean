@@ -32,6 +32,8 @@ retaining repeated values with their multiplicities:
 \mathbf 1_{\{\exists x,\ f(i)=\operatorname{some}(x)\land x\in A\}}.
 \]
 
+* `MeasureTheory.Measure.measurable_finsetDiracSum` gives joint measurability
+  in a finite index set and its locations, on any measurable mark space.
 * `MeasureTheory.Measure.iOptionDiracSum f = ∑ i, (f i).elim 0 dirac` defines
   the measure of an option-valued family; `measurable_option_dirac` states that the
   one-slot map `Option X → Measure X` is measurable.
@@ -61,6 +63,15 @@ variable {ι X : Type*} [MeasurableSpace X]
 /-- The Dirac sum of an option-valued family: absent slots contribute zero. -/
 noncomputable def iOptionDiracSum (f : ι → Option X) : Measure X :=
   sum fun i => (f i).elim 0 dirac
+
+/-- A finite atomic measure is jointly measurable in its finite index set
+and indexed locations. Repeated locations retain multiplicity. -/
+theorem measurable_finsetDiracSum [Countable ι] :
+    Measurable (fun p : Finset ι × (ι → X) => ∑ q ∈ p.1, dirac (p.2 q)) := by
+  apply measurable_from_prod_countable_right
+  intro s
+  change Measurable (fun v : ι → X => ∑ q ∈ s, dirac (v q))
+  exact Finset.measurable_sum s fun q _ => measurable_dirac.comp (measurable_pi_apply q)
 
 /-- The measure contributed by one optional point is measurable in that
 optional point. Absence contributes the zero measure, independently of any
