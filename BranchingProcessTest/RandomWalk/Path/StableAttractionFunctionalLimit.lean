@@ -1,5 +1,9 @@
 module
 
+public import BranchProc.Probability.Process.RandomWalk.Path.Window.ContinuousBoundary
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.ClosedGrid
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.Uniform
+
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Stable.Normalization
 
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.StableRate
@@ -228,3 +232,17 @@ example (scale : ℕ → ℝ) (ξ η : ℕ → ℝ) :
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.exists_source_reindexed_mogulskii_data
 
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.exists_source_finiteCorridorUnion_rates_of_rawSource
+
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measurableSet_closedGridCorridorEvent
+
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.initial_mem_of_mem_closedGridCorridorEvent
+
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.eventually_closedGrid_subset_enlargedPath
+
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.exists_closedGridCorridorLowerRate_of_stableDomain
+
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_closedGridProbability_le_exp_of_stableDomain
+
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.exists_sup_closedGridLogRate_of_stableDomain
+
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measure_continuousCorridorEvent_le_closedGrid

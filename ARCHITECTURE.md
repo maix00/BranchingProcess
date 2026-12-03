@@ -79,3 +79,24 @@ by the continuous unmarked rate and marked squeeze, avoiding an unjustified
 identification of two existential constants or a second probability proof.
 Horizontal arbitrary-horizon windows remain foundational and also cover horizons
 not treated by the curved n-step entry; the latter derives from them, not conversely.
+
+## Uniform starting positions and first crossing
+
+`RandomWalk/Path/Window/ContinuousBoundary` owns the unmarked full-grid event;
+the marked event reuses it. `FromIncrementLaw/Path/Uniform` uses the finite
+initial cover and widened continuous corridors for an upper bound over every
+initial position. Its supremum rate uses the shared ordinary one-start lower
+entry, obtained from zero marks, without another probability proof. The former
+marked one-start upper proof now delegates to this more general upper bound.
+
+`Spine/Path/Crossing` owns the actual ancestral first-crossing inclusion and
+finite first-moment bound. Generic child-pair and continuation estimates have
+moved from `Tube/MRCA` to `Path/SecondMoment/{ChildPairs,ChildContinuation}`;
+the latter's reusable results no longer sit in Lemmas. Its private calculations
+remain private. `Path/SecondMoment/FamilySelection` owns the existing general
+selection comparison, reused by the affine estimates without duplicate proofs.
+These seven direct SecondMoment files are peer interfaces for history counts,
+subtree laws, MRCA expansion, child continuations and selection. The relative
+exponential-weight identity belongs to deterministic Step/Measure. Its sibling
+budget corollary is for the original reproductive law, with no assumed second
+moment or selected-law normalization.

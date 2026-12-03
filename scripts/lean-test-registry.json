@@ -698,7 +698,17 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_crossPotentialWeight_on_totalWeight_le_of_boundary",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedFamilyChildLaw_restrict_family",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.exists_lintegral_pathGeneration_affineCorridor_sq_le_crossWeight_mul_exp_sum_of_finiteVariance",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.exists_lintegral_pathGeneration_affineCorridor_sq_le_exp_sum_of_finiteVariance"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.exists_lintegral_pathGeneration_affineCorridor_sq_le_exp_sum_of_finiteVariance",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.measurableSet_firstDownCrossingHistory",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.hasPathHistoryIn_upper_subset_iUnion_firstDownCrossing",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.measure_upperPath_le_sum_exp_mul_spinePrefix",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_pathGenerationChildObservable_le_firstWindowProbability_mul_weight",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.ennreal_tsum_offDiagonal_mul_le_crossPotentialWeight_of_childMomentBound",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.siblingContinuationMean_le_of_weight_bound",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.siblingContinuationMean_le_of_relative_log_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathGenerationChildMeanOffDiagonal_selectFamily_le",
+        "BranchProc.Combinatorics.Branching.totalPotentialWeight_eq_relative_exp_mul",
+        "BranchProc.Combinatorics.Branching.totalPotentialWeight_le_of_relative_log_le"
       ]
     },
     "BranchingProcessTest/Branching/SpineDensity.lean": {
@@ -2612,7 +2622,14 @@
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.tendsto_stableScaleTime_div_of_smallDeviationScale",
         "BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_source_stable_norming",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.exists_source_reindexed_mogulskii_data",
-        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.exists_source_finiteCorridorUnion_rates_of_rawSource"
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.exists_source_finiteCorridorUnion_rates_of_rawSource",
+        "BranchProc.ProbabilityTheory.RandomWalk.measurableSet_closedGridCorridorEvent",
+        "BranchProc.ProbabilityTheory.RandomWalk.initial_mem_of_mem_closedGridCorridorEvent",
+        "BranchProc.ProbabilityTheory.RandomWalk.eventually_closedGrid_subset_enlargedPath",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.exists_closedGridCorridorLowerRate_of_stableDomain",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_closedGridProbability_le_exp_of_stableDomain",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.exists_sup_closedGridLogRate_of_stableDomain",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measure_continuousCorridorEvent_le_closedGrid"
       ]
     }
   }

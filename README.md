@@ -63,3 +63,12 @@ uses the same cutoff. The proof retains only raw stable attraction, the
 small-deviation scale and the explicit mark-tail condition, without additional
 increment moments. The original stable-law constant and raw clock are identified
 across the marked lower and unmarked upper arguments.
+
+The continuous-corridor upper bound is uniform over **all** initial positions,
+without a mark-tail assumption. Its supremum has the same raw-clock logarithmic
+rate; starts outside the initial section contribute zero. See
+[uniform continuous corridors](BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/FromIncrementLaw/Path/Uniform.lean).
+For branching paths, the first-crossing bound gives the finite sum of weighted
+spinal prefix probabilities before a terminally collapsing corridor. The general
+sibling-continuation estimate uses an actual relative sibling-weight budget,
+without a finite cross moment or an unjustified whole-family-tail substitution.

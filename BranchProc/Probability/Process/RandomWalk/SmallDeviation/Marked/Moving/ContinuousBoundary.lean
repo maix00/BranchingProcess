@@ -7,7 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.Partition
-public import BranchProc.Probability.Process.RandomWalk.Path.Skorokhod.TerminalLeft.Grid
+public import BranchProc.Probability.Process.RandomWalk.Path.Window.ContinuousBoundary
 public import BranchProc.Probability.Process.RandomWalk.Path.Skorokhod.TerminalLeft.ContinuousBoundary
 
 namespace BranchProc
@@ -25,6 +25,7 @@ In `ProbabilityTheory.RandomWalk.SmallDeviation.Marked`:
 * `measurableSet_continuousCorridorEvent` proves its measurability.
 * `movingCorridorEndpointEvent_subset_continuousCorridorEvent` adds the
   initial grid point and identifies the positive-scale physical positions.
+* `measure_continuousCorridorEvent_le_closedGrid` discards marks using the original marginal.
 * `eventually_measure_continuousCorridorEvent_le_enlargedPath` discards the
   marks and compares this event with the terminal-left path in the strict
   continuous corridor enlarged by any fixed ε>0. The displacement law is
@@ -45,30 +46,15 @@ open scoped _root_.Topology _root_.Classical
 /-- The source full grid, including the initial position and all n joint marks. -/
 def continuousCorridorEvent (lower upper : C(unitInterval, ℝ))
     (scale threshold : ℕ → ℝ) (n : ℕ) (initial : ℝ) : Set (ℕ → ℝ × ℝ) :=
-  {ω | (∀ j : Fin (n + 1),
-      lower (Set.projIcc 0 1 zero_le_one ((j : ℝ) / n)) ≤
-        initial + (scale n)⁻¹ * AdditivePath.displacement j (fun k => (ω k).1) ∧
-      initial + (scale n)⁻¹ * AdditivePath.displacement j (fun k => (ω k).1) ≤
-        upper (Set.projIcc 0 1 zero_le_one ((j : ℝ) / n))) ∧
+  {ω | (fun k => (ω k).1) ∈ closedGridCorridorEvent lower upper scale n initial ∧
     ∀ j : Fin n, (ω j).2 ≤ threshold n}
 
 theorem measurableSet_continuousCorridorEvent (lower upper : C(unitInterval, ℝ))
     (scale threshold : ℕ → ℝ) (n : ℕ) (initial : ℝ) :
     MeasurableSet (continuousCorridorEvent lower upper scale threshold n initial) := by
-  have hp (j : ℕ) : Measurable (fun ω : ℕ → ℝ × ℝ =>
-      initial + (scale n)⁻¹ * AdditivePath.displacement j (fun k => (ω k).1)) :=
-    measurable_const.add (measurable_const.mul
-      ((displacement_measurable j).comp
-        (show Measurable (fun ω : ℕ → ℝ × ℝ => fun k => (ω k).1) from
-          measurable_pi_iff.mpr fun k => measurable_fst.comp (measurable_pi_apply k))))
-  have hgrid : MeasurableSet {ω : ℕ → ℝ × ℝ | ∀ j : Fin (n + 1),
-      lower (Set.projIcc 0 1 zero_le_one ((j : ℝ) / n)) ≤
-        initial + (scale n)⁻¹ * AdditivePath.displacement j (fun k => (ω k).1) ∧
-      initial + (scale n)⁻¹ * AdditivePath.displacement j (fun k => (ω k).1) ≤
-        upper (Set.projIcc 0 1 zero_le_one ((j : ℝ) / n))} := by
-    simpa only [Set.ofPred_forall, Set.ofPred_and, Function.comp_apply] using MeasurableSet.iInter fun j : Fin (n + 1) =>
-      (measurableSet_le measurable_const (hp j)).inter
-        (measurableSet_le (hp j) measurable_const)
+  have hgrid := (measurableSet_closedGridCorridorEvent lower upper scale n initial).preimage
+    (show Measurable (fun ω : ℕ → ℝ × ℝ => fun k => (ω k).1) from
+      measurable_pi_iff.mpr fun k => measurable_fst.comp (measurable_pi_apply k))
   have hm : MeasurableSet {ω : ℕ → ℝ × ℝ | ∀ j : Fin n, (ω j).2 ≤ threshold n} := by
     simpa only [Set.ofPred_forall, Set.ofPred_and, Function.comp_apply] using MeasurableSet.iInter fun j : Fin n =>
       measurableSet_le (measurable_snd.comp (measurable_pi_apply (j : ℕ))) measurable_const
@@ -105,6 +91,18 @@ theorem movingCorridorEndpointEvent_subset_continuousCorridorEvent
     rw [heq]
     exact ⟨(le_div_iff₀ hs).2 h.1, (div_le_iff₀ hs).2 h.2⟩
 
+/-- Discarding marks preserves the original displacement marginal, including all grid points. -/
+theorem measure_continuousCorridorEvent_le_closedGrid
+    (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
+    (lower upper : C(unitInterval, ℝ)) (scale threshold : ℕ → ℝ) (n : ℕ) (initial : ℝ) :
+    iidSequenceLaw ν (continuousCorridorEvent lower upper scale threshold n initial) ≤
+      iidSequenceLaw (ν.map Prod.fst) (closedGridCorridorEvent lower upper scale n initial) := by
+  rw [← iidSequenceLaw_map_coordinatewise ν Prod.fst measurable_fst,
+    Measure.map_apply (show Measurable (fun ω : ℕ → ℝ × ℝ => fun k => (ω k).1) from
+      measurable_pi_iff.mpr fun k => measurable_fst.comp (measurable_pi_apply k))
+      (measurableSet_closedGridCorridorEvent lower upper scale n initial)]
+  exact measure_mono (fun _ h => h.1)
+
 /-- A closed full-grid corridor is bounded above by any fixed positive
 continuous enlargement under the original displacement marginal. -/
 theorem eventually_measure_continuousCorridorEvent_le_enlargedPath
@@ -118,46 +116,12 @@ theorem eventually_measure_continuousCorridorEvent_le_enlargedPath
             relativeContinuousBoundaryCorridorSet
               (lower - ContinuousMap.const unitInterval (initial + ε))
               (upper - ContinuousMap.const unitInterval (initial - ε))} := by
-  let l := lower - ContinuousMap.const unitInterval initial
-  let u := upper - ContinuousMap.const unitInterval initial
-  have hg := eventually_terminalLeft_between_of_closedGrid l u hε
-  filter_upwards [hg] with n hn
-  obtain ⟨hn, hcomp⟩ := hn
-  let E : Set (ℕ → ℝ) := {increment |
-    terminalLeftNormalizedStepCadlagPathIcc scale n increment ∈
-      relativeContinuousBoundaryCorridorSet
-        (lower - ContinuousMap.const unitInterval (initial + ε))
-        (upper - ContinuousMap.const unitInterval (initial - ε))}
-  have hE : MeasurableSet E :=
-    measurableSet_terminalLeftNormalizedStepCadlagPathIcc_preimage_relativeContinuousBoundaryCorridorSet
-      _ _ scale n
-  have hmap : iidSequenceLaw (ν.map Prod.fst) E =
-      iidSequenceLaw ν {ω | (fun j => (ω j).1) ∈ E} := by
-    rw [← iidSequenceLaw_map_coordinatewise ν Prod.fst measurable_fst,
-      Measure.map_apply (show Measurable (fun ω : ℕ → ℝ × ℝ => fun k => (ω k).1) from
-        measurable_pi_iff.mpr fun k => measurable_fst.comp (measurable_pi_apply k)) hE]
-    rfl
-  change _ ≤ iidSequenceLaw (ν.map Prod.fst) E
-  rw [hmap]
-  apply measure_mono
-  intro ω hω
-  have hpath := hcomp scale (fun j => (ω j).1) (by
-    intro k
-    have hb := hω.1 k
-    rw [Set.projIcc_of_mem zero_le_one
-      (show (k : ℝ) / n ∈ Set.Icc (0 : ℝ) 1 from
-        ⟨div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _),
-          (div_le_one (by exact_mod_cast hn)).mpr (by exact_mod_cast k.is_le)⟩)] at hb
-    change lower _ - initial ≤ _ ∧ _ ≤ upper _ - initial
-    constructor <;> linarith [hb.1, hb.2])
-  refine ⟨Skorokhod.terminalLeftPath_mem_space (normalizedStepCadlagPathIcc scale n _), ?_, ?_⟩
-  · rw [terminalLeftNormalizedStepCadlagPathIcc_apply_of_ne_top scale n _ (by norm_num : (⊥ : unitInterval) ≠ ⊤)]
-    simp [normalizedStepPath]
-  · intro t
-    have ht := hpath t
-    change lower t - (initial + ε) < _ ∧ _ < upper t - (initial - ε)
-    dsimp only [l, u, ContinuousMap.sub_apply, ContinuousMap.const_apply] at ht
-    constructor <;> linarith [ht.1, ht.2]
+  have he : 0 < ε / 2 := by positivity
+  filter_upwards [eventually_closedGrid_subset_enlargedPath lower upper he scale] with n hn
+  have h := hn initial initial (by simpa using he)
+  simp only [mul_div_cancel₀ _ (by norm_num : (2 : ℝ) ≠ 0)] at h
+  exact (measure_continuousCorridorEvent_le_closedGrid ν lower upper scale threshold n initial).trans
+    (measure_mono h)
 
 end ProbabilityTheory.RandomWalk.SmallDeviation.Marked
 end

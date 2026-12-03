@@ -45,6 +45,10 @@ is inherited by every random step by composition.
 - `totalChildWeight ξ = ∑' i, realizedChildWeight ξ i`;
   `totalPotentialWeight_real_neg_one` identifies it with the potential sum,
   and `totalChildWeight_measurable` proves measurability for countable slots.
+- `totalPotentialWeight_eq_relative_exp_mul` identifies
+  `W=exp(log(W.toReal)−θX_i)w_i` at every present child of a finite-weight family.
+- `totalPotentialWeight_le_of_relative_log_le` gives `W≤exp(T)w_i`
+  under the corresponding relative-log cutoff, without probability assumptions.
 - `finite_realized_children_potential_below` states that finite total
   negative exponential potential weight makes every lower potential level
   finite; `finite_realized_children_below` is its real-valued specialization.
@@ -265,5 +269,35 @@ theorem finite_realized_children_below {ι : Type*} (ξ : Step ι ℝ)
     have hle := ENNReal.ofReal_le_ofReal
       (Real.exp_le_exp.mpr (neg_le_neg hi.2))
     simpa [realizedChildWeight, hi.1] using hle
+
+/-- A finite family's total weight is the distinguished child's weight
+multiplied by its relative family factor, for any exponential tilt. -/
+theorem totalPotentialWeight_eq_relative_exp_mul
+    {ι X : Type*} [MeasurableSpace X] (φ : Potential X) (θ : ℝ)
+    (ξ : Step ι X) (i : ι) (hs : survive ξ i)
+    (hf : totalPotentialWeight φ θ ξ ≠ ∞) :
+    totalPotentialWeight φ θ ξ =
+      ENNReal.ofReal (Real.exp (Real.log (totalPotentialWeight φ θ ξ).toReal -
+        θ * ξ.potentialValue' φ i)) * realizedPotentialWeight φ θ ξ i := by
+  have hw : 0 < realizedPotentialWeight φ θ ξ i := by
+    simp only [realizedPotentialWeight, hs, ↓reduceIte]
+    exact ENNReal.ofReal_pos.mpr (Real.exp_pos _)
+  have hW : 0 < totalPotentialWeight φ θ ξ := hw.trans_le
+    (le_tsum (realizedPotentialWeight φ θ ξ) i)
+  have hp : 0 < (totalPotentialWeight φ θ ξ).toReal :=
+    ENNReal.toReal_pos hW.ne' hf
+  rw [realizedPotentialWeight, ite_eq_left hs, ← ENNReal.ofReal_mul (Real.exp_nonneg _),
+    ← Real.exp_add, sub_add_cancel, Real.exp_log hp, ENNReal.ofReal_toReal hf]
+
+/-- A relative-log cutoff controls total weight by the distinguished child's
+weight; it does not assume a bounded family total or a finite cross moment. -/
+theorem totalPotentialWeight_le_of_relative_log_le
+    {ι X : Type*} [MeasurableSpace X] (φ : Potential X) (θ : ℝ)
+    (ξ : Step ι X) (i : ι) (hs : survive ξ i)
+    (hf : totalPotentialWeight φ θ ξ ≠ ∞) {T : ℝ}
+    (hT : Real.log (totalPotentialWeight φ θ ξ).toReal - θ * ξ.potentialValue' φ i ≤ T) :
+    totalPotentialWeight φ θ ξ ≤ ENNReal.ofReal (Real.exp T) * realizedPotentialWeight φ θ ξ i := by
+  rw [totalPotentialWeight_eq_relative_exp_mul φ θ ξ i hs hf]
+  exact mul_le_mul_left (ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr hT)) _
 
 end Combinatorics.Branching

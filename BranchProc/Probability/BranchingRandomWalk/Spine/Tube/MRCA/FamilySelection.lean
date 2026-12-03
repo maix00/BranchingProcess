@@ -6,7 +6,8 @@ Authors: WANG Yiyang
 
 module
 
-public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.FamilySelection
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.FamilySelection
+import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.ChildPairs
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.MRCA.PositiveDepth
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.FamilyCutoff
 import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.MRCA.Prefix
@@ -48,30 +49,6 @@ open scoped _root_.ENNReal _root_.Classical
 
 set_option backward.isDefEq.respectTransparency false
 
-private lemma childMeanOffDiagonal_selectFamily_le {X : Type*} [MeasurableSpace X]
-    (φ : Potential X) (μ : Measure (Step ℕ X)) [IsProbabilityMeasure μ]
-    {A : Set (Step ℕ X)} (hA : MeasurableSet A) (n : ℕ)
-    {F : (Fin (n + 2) → ℝ) → ℝ≥0∞} (hF : Measurable F) (x : ℝ) (ξ : Step ℕ X) :
-    pathGenerationChildMeanOffDiagonal φ (μ.map (Step.selectFamily A)) n F x ξ ≤
-      pathGenerationChildMeanOffDiagonal φ μ n F x ξ := by
-  have hchild (i : ℕ) :
-      (∫⁻ η, pathGenerationChildObservable φ n F x i ξ η
-        ∂offspringFieldLaw (μ.map (Step.selectFamily A))) ≤
-      ∫⁻ η, pathGenerationChildObservable φ n F x i ξ η ∂offspringFieldLaw μ := by
-    by_cases hi : survive ξ i
-    · simp only [pathGenerationChildObservable, survivingPotentialTest, hi, ↓reduceIte]
-      exact lintegral_pathGeneration_selectFamily_le φ μ hA n
-        (hF.comp ((prependHistory_joint_measurable n).comp (measurable_const.prodMk measurable_id))) _
-    · simp [pathGenerationChildObservable, survivingPotentialTest, hi]
-  unfold pathGenerationChildMeanOffDiagonal
-  apply tsum_le_tsum
-  intro i
-  apply tsum_le_tsum
-  intro j
-  dsimp only
-  split_ifs with hij
-  · exact mul_le_mul' (hchild i) (hchild j)
-  · exact le_refl _
 
 private lemma squarePrefixMass_eq_pathGeneration {X : Type*} [MeasurableSpace X]
     (φ : Potential X) (m : ℕ) (F : (Fin (m + 1) → ℝ) → ℝ≥0∞)
@@ -147,7 +124,7 @@ theorem affineTubeMRCAPairContribution_selectFamily_le
   have hbound (x : ℝ) (ξ : Step ℕ X) :
       ENNReal.ofReal (Real.exp (2 * x)) * pathGenerationChildMeanOffDiagonal φ μA n G x ξ ≤
         C * crossPotentialWeight φ (-1) ξ := by
-    refine (mul_le_mul' le_rfl (childMeanOffDiagonal_selectFamily_le φ μ hA n hG x ξ)).trans ?_
+    refine (mul_le_mul' le_rfl (pathGenerationChildMeanOffDiagonal_selectFamily_le φ μ hA n hG x ξ)).trans ?_
     exact pathGenerationChildMeanOffDiagonal_normalized_le_of_shiftedProbability
       φ μ hboundary n x U _
       (measurableSet_affineCorridorHistoryEndpointCutoff n _ _ _ _)

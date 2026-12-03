@@ -6,7 +6,7 @@ Authors: WANG Yiyang
 
 module
 
-import all BranchProc.Probability.BranchingRandomWalk.Spine.Tube.MRCA.ChildPairBound
+import all BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.ChildPairs
 public import BranchProc.Probability.Process.RandomWalk.Path.Corridor.Affine
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.CrossWeight
 public import BranchProc.Combinatorics.BranchingWalk.StepField
