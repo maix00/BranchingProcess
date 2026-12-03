@@ -8,6 +8,7 @@ public import BranchProc.Probability.BranchingProcess.State.Observation.MarkedPa
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.StateKernel
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.RelativeWeight
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Decomposition.Generation
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.ManyToOne.Marked
 namespace BranchProc
 /-!
 # Relative reproductive marks in the additive state realization
@@ -22,6 +23,10 @@ In `ProbabilityTheory.BranchingRandomWalk.Spine.Additive`:
   `log(∑ exp(−φ(e_i)))+φ(e_j)` at each present ancestral child.
 * `map_relativeMarkedPathCount_law` transfers the complete distribution of
   that count to the existing offspring-state kernel `y_i=x+φ(e_i)`.
+
+* `lintegral_relativeMarkedPathCount` identifies the first moment of the actual
+  state-tree count with its original joint marked-walk many-to-one integral,
+  retaining every endpoint and ancestral reproductive observation.
 
 * `markedPathCount_statePayoff` recovers the existing BRW `pathGeneration`
   when the payoff ignores the family marks, pointwise without probability premises.
@@ -105,6 +110,86 @@ theorem map_relativeMarkedPathCount_law {ι E : Type*} [Countable ι] [Measurabl
   filter_upwards [ha] with field hh
   exact hh.symm.trans (State.markedPathCount_stateTree
     (fun y e => y + φ e) x d (relativeSpinalWeight (ι := ι) realPotential) n F field)
+
+/-- The first moment of the existing state-tree marked count is the original
+joint increment/family-mark many-to-one integral. This is the first-moment
+identity in Mallein, arXiv:1503.03762v2, Lemma 3.4, p.10. -/
+theorem lintegral_relativeMarkedPathCount {ι E : Type*} [Countable ι]
+    [MeasurableSpace ι] [MeasurableSingletonClass ι] [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ) (x d : ℝ) (n : ℕ)
+    {F : (Fin (n + 1) → ℝ) × (Fin n → ℝ) → ℝ≥0∞} (hF : Measurable F) :
+    (∫⁻ t, State.markedPathCount d (relativeSpinalWeight (ι := ι) realPotential) n F t
+      ∂State.treeKernel (offspringKernel φ μ) (some x)) =
+      ∫⁻ sequence, ENNReal.ofReal (Real.exp (∑ j : Fin n, (sequence j).1)) *
+        F (AdditivePath.finitePrefix x (fun j => (sequence j).1),
+          fun j : Fin n => (sequence j).2)
+        ∂iidSequenceLaw (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)) := by
+  have hc : Measurable (State.markedPathCount d
+      (relativeSpinalWeight (ι := ι) realPotential) n F) :=
+    (State.markedPathCount_measurable d _
+      (relativeSpinalWeight_measurable_fixedSlot realPotential) n hF).mono
+        (State.treeFiltration.le n) le_rfl
+  have hr : Measurable (fun field : StepField ι E =>
+      ∑' z : Fin n → ι, if surviveAlong field [] (List.ofFn z) then
+        F ((fun j => stateAlong (fun y e => y + φ e) field x [] ((List.ofFn z).take j)),
+          fun j => relativeSpinalWeight φ (field ((List.ofFn z).take j), z j)) else 0) := by
+    apply Measurable.tsum
+    intro z
+    apply Measurable.ite (Combinatorics.Branching.surviveAlong_measurableSet [] (List.ofFn z))
+    · apply hF.comp
+      apply Measurable.prodMk
+      · apply Measurable.of_eval
+        intro j
+        simpa only [stateAlong_add,
+          _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathHistory,
+          _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathPotential,
+          Function.comp_def] using
+          (measurable_pi_apply j).comp (pathHistory_measurable φ n x (List.ofFn z))
+      · exact Measurable.of_eval (fun j =>
+          (relativeSpinalWeight_measurable_fixedSlot φ (z j)).comp (measurable_pi_apply _))
+    · exact measurable_const
+  have hmap := map_relativeMarkedPathCount_law φ μ
+    (hb.ae_totalPotentialWeight_ne_top φ μ) x d n hF
+  have hpay : Measurable (fun s : Fin n → ℝ × ℝ =>
+      F (AdditivePath.finitePrefix x (fun j => (s j).1), fun j => (s j).2)) := by
+    apply hF.comp
+    apply Measurable.prodMk
+    · apply Measurable.of_eval
+      intro j
+      induction j using Fin.induction with
+      | zero => simp
+      | succ j ih =>
+        simp only [AdditivePath.finitePrefix_succ]
+        exact ih.add (measurable_fst.comp (measurable_pi_apply j))
+    · fun_prop
+  calc
+    _ = ∫⁻ field, ∑' z : Fin n → ι, if surviveAlong field [] (List.ofFn z) then
+        F ((fun j => stateAlong (fun y e => y + φ e) field x [] ((List.ofFn z).take j)),
+          fun j => relativeSpinalWeight φ (field ((List.ofFn z).take j), z j)) else 0
+        ∂offspringFieldLaw μ := by
+      calc
+        _ = ∫⁻ y, y ∂((State.treeKernel (offspringKernel φ μ) (some x)).map
+            (State.markedPathCount d (relativeSpinalWeight (ι := ι) realPotential) n F)) :=
+          (lintegral_map (measurable_id' : Measurable (fun y : ℝ≥0∞ => y)) hc).symm
+        _ = _ := by
+          rw [← hmap]
+          exact lintegral_map (measurable_id' : Measurable (fun y : ℝ≥0∞ => y)) hr
+    _ = _ := by
+      have hi := markedPathManyToOne φ μ hb (relativeSpinalWeight_measurable φ) n hpay
+      refine (lintegral_congr fun field => ?_).trans hi
+      apply tsum_congr
+      intro z
+      split_ifs
+      · congr 1
+        apply Prod.ext
+        · funext j
+          simpa only [stateAlong_add,
+            _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathHistory,
+            _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathPotential] using
+            congrFun (pathHistory_eq_finitePrefix_records φ n x field z) j
+        · rfl
+      · rfl
 
 /-- Ignoring the family observations recovers the existing raw-field path count,
 without adding a parallel unmarked count. -/

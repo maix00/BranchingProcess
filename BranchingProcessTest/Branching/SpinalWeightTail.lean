@@ -293,6 +293,7 @@ example {E : Type*} [MeasurableSpace E] (φ : Potential E) (x : ℝ)
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_markedPathCount_stateTree
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.map_relativeMarkedPathCount_law
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_relativeMarkedPathCount
 
 -- Dropping family restrictions before averaging does not need exponential
 -- normalization, finite family weight, or even measurability of the smaller
