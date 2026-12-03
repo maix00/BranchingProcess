@@ -59,7 +59,7 @@ The public declarations are:
 -/
 
 open _root_.MeasureTheory _root_.Set
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.Rademacher.FiniteInterval
 

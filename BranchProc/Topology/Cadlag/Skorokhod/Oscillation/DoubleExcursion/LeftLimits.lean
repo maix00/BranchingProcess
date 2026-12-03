@@ -33,7 +33,7 @@ as the existing oscillation-partition API, before càdlàg regularity is known.
 @[expose] public section
 
 open _root_.Filter _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Skorokhod
 

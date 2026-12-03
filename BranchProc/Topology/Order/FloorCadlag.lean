@@ -29,7 +29,7 @@ order-topology layer.
 @[expose] public section
 
 open _root_.Filter _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 /-- The integer floor function is càdlàg on the real line. -/
 theorem IsCadlag.floor_int : IsCadlag (fun x : ℝ => ⌊x⌋) where

@@ -41,7 +41,7 @@ are inherited from `tiltedFamilyChildLaw`; no second spinal bias is constructed.
 namespace ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching
-open scoped ENNReal Classical
+open scoped _root_.ENNReal _root_.Classical
 
 variable {ι X M : Type*} [Countable ι] [MeasurableSpace ι]
   [MeasurableSingletonClass ι] [MeasurableSpace X] [MeasurableSpace M]

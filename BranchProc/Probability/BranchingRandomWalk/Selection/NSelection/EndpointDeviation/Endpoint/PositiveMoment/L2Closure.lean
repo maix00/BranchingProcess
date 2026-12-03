@@ -38,7 +38,7 @@ initial-population trajectory.
 -/
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
 open _root_.ProbabilityTheory

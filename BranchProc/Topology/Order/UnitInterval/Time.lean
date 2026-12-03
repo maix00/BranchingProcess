@@ -74,7 +74,7 @@ are
 namespace unitInterval
 open _root_.unitInterval
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Every point of a nonnegative interval is reached by the normalized
 unit-interval clock when the interval has positive length. -/

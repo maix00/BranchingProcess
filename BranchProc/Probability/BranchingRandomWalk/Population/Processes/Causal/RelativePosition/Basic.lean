@@ -46,7 +46,7 @@ a_c(n)&=\begin{cases}0,&n\le c,\\c,&c<n.\end{cases}
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk
 open _root_.ProbabilityTheory

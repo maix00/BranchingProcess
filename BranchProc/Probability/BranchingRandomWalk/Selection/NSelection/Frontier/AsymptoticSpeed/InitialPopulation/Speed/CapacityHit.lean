@@ -31,7 +31,7 @@ Infinite Offspring* (Fudan University, 2026), Chapter 3, Corollary 3.14.
 -/
 
 open _root_.Asymptotics _root_.BranchProc.Asymptotics _root_.Filter _root_.MeasureTheory
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 @[expose] public section
 

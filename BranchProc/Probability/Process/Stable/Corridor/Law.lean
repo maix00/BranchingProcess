@@ -33,7 +33,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 /-- Stable Lévy processes with the same index and one-step law have the same
 rational range-tube probabilities at every width. -/

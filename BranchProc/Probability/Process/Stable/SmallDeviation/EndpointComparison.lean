@@ -57,7 +57,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.Filter
-open scoped NNReal ENNReal Topology
+open scoped _root_.NNReal _root_.ENNReal _root_.Topology
 
 private lemma exists_finset_open_cover_Icc
     {r : ℝ} (hr : 0 < r) :

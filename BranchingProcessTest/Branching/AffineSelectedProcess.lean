@@ -10,7 +10,7 @@ open BranchProc
 
 open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace BranchingProcessTest.AffineSelectedProcess
 

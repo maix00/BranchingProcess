@@ -65,7 +65,7 @@ Erwin Bolthausen, *On a Functional Central Limit Theorem for Random Walks Condit
 namespace ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Restrict a continuous path to the closed interval $[0,s]$. -/
 noncomputable def restrictPathTo (s : ℝ≥0) (f : C(ℝ≥0, ℝ)) :

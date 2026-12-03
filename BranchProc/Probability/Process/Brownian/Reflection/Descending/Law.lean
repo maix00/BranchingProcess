@@ -36,7 +36,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The fixed-level Brownian hitting-time distribution, directly from
 the reflection principle for the running minimum. -/

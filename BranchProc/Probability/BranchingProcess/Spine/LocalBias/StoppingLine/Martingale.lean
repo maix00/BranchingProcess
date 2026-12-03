@@ -53,7 +53,7 @@ namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine
 open _root_.ProbabilityTheory
 
 open _root_.Classical _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris _root_.Finset
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 variable {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]
   [Countable ι] [MeasurableSingletonClass ι]

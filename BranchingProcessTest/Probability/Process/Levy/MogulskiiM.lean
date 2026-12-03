@@ -13,7 +13,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Skorokhod _root_.BranchProc.Skorokhod.PathClass.StepCorridor
-open scoped Topology NNReal ENNReal
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 /- Index two is included without a source finite-variance assumption. The
 source is only a.e. right continuous, and the arbitrary relative-M target

@@ -47,7 +47,7 @@ in Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite O
 -/
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 section
 

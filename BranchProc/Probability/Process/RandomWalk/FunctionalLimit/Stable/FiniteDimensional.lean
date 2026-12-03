@@ -32,7 +32,7 @@ explicit inputs, so the result does not claim path-space tightness.
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.FiniteDimensional
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

@@ -36,7 +36,7 @@ J. Neveu, "Arbres et processus de Galton--Watson", Section 2,
 https://www.numdam.org/item/AIHPB_1986__22_2_199_0/.
 -/
 @[expose] public section
-open scoped Topology
+open scoped _root_.Topology
 namespace Combinatorics.UlamHarris.Tree
 variable {α : Type*} [LT α]
 

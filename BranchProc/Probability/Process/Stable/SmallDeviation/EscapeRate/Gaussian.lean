@@ -52,7 +52,7 @@ Trajectories,” *Theory of Probability and Its Applications* 19(4) (1975),
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Asymptotics _root_.BranchProc.Asymptotics
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Normal
 open ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.Rademacher.FiniteInterval

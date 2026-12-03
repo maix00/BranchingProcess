@@ -33,7 +33,7 @@ Bolthausen, *On a Functional Central Limit Theorem for Random Walks Conditioned 
 section
 
 open _root_.MeasureTheory _root_.Set
-open scoped ENNReal NNReal
+open scoped _root_.ENNReal _root_.NNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

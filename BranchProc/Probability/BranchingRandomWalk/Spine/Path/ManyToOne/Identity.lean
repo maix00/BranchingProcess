@@ -41,7 +41,7 @@ Compare Zhan Shi, *Branching Random Walks* (2015), Theorems 1.1, 4.3 and
 @[expose] public section
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal Classical
+open scoped _root_.ENNReal _root_.Classical
 
 set_option backward.isDefEq.respectTransparency false
 

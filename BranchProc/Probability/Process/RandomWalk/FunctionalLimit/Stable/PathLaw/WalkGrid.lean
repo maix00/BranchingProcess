@@ -53,7 +53,7 @@ $X_{t_i}-X_{t_{i-1}}$ and derive convergence of the path's finite-grid vector.
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.FiniteDimensional
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

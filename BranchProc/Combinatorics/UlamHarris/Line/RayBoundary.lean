@@ -37,7 +37,7 @@ and no tree, weight, probability, finite branching or coverage assumption.
 -/
 
 @[expose] public section
-open scoped ENNReal
+open scoped _root_.ENNReal
 namespace Combinatorics.UlamHarris.RootIndexed.Line
 open _root_.Classical
 variable {Root α : Type*}

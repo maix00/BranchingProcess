@@ -37,7 +37,7 @@ The finite-family translation argument used to cover this event is stated
 independently of the Rademacher model in `Order.Bounds`.
 -/
 
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

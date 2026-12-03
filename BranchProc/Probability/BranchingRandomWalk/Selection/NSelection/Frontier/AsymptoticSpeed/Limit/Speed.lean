@@ -39,7 +39,7 @@ arXiv:1503.03762v2, in the reflected finite-variance setting.
 -/
 
 open _root_.Asymptotics _root_.BranchProc.Asymptotics _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Filter
-open scoped Topology ENNReal
+open scoped _root_.Topology _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
 open _root_.ProbabilityTheory

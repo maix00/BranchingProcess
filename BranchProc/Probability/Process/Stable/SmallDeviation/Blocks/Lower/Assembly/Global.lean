@@ -54,7 +54,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 theorem rationalUniformPrefixCorridorReturnEvent_subset_rationalHorizonTubeEvent
     {Ω : Type*} (X : ℝ≥0 → Ω → ℝ)

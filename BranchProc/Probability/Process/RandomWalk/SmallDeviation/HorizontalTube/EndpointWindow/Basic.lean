@@ -44,7 +44,7 @@ open _root_.ProbabilityTheory
 
 open _root_.BranchProc.ProbabilityTheory.RandomWalk
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- A horizontal tube with a specified lower edge and endpoint window. -/
 def relativeHorizontalTubeEndpointWindowEvent (lower width : ℝ)

@@ -44,7 +44,7 @@ namespace ProbabilityTheory.RandomWalk
 open _root_.ProbabilityTheory
 
 open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- An eligible unit window can be moved left across a segment on which
 the path is nondecreasing. -/

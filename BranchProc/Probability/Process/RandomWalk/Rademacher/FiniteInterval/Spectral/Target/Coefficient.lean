@@ -45,7 +45,7 @@ fraction of an interior region therefore has a coefficient bounded away
 from zero uniformly in the lattice width.
 -/
 
-open scoped BigOperators Matrix
+open scoped _root_.BigOperators _root_.Matrix
 
 @[expose] public section
 

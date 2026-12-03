@@ -58,7 +58,7 @@ part of the reusable first-window-time interface.
 section
 
 open _root_.Filter
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 namespace ProbabilityTheory
 

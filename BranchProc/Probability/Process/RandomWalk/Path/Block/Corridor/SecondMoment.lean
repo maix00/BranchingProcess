@@ -67,7 +67,7 @@ centered finite-second-moment maximal inequality.
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.Filter
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

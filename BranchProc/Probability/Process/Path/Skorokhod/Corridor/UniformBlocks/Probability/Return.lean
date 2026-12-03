@@ -55,7 +55,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 theorem HasIndepIncrements.measure_prefixCorridorReturn_succ_ge_mul
     {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]

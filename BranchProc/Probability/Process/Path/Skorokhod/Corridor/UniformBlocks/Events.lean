@@ -46,7 +46,7 @@ The prefix event imposes the common path condition on every `\(j<N\)` with
 namespace ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The tube event for one translated block of a real-time process. -/
 def rationalUniformBlockTubeEvent {Ω : Type*} (X : ℝ≥0 → Ω → ℝ)

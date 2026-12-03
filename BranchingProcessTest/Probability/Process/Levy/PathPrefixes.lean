@@ -21,7 +21,7 @@ open BranchProc
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Skorokhod _root_.Set
 open _root_.BranchProc.ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
 open _root_.BranchProc.ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability.HasIndepIncrements
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 -- A noninteger physical horizon is restricted without rounding; scaling is arbitrary.
 example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]

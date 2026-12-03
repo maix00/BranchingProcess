@@ -8,7 +8,7 @@ open BranchProc
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.BranchProc.ProbabilityTheory.RandomWalk
-open scoped NNReal
+open scoped _root_.NNReal
 
 example (ν : Measure ℝ) [IsProbabilityMeasure ν] (radius : ℝ) :
     Integrable (fun x : ℝ =>

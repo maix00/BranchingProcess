@@ -40,7 +40,7 @@ Chapter 4, Theorem 1.1 at $a=0$.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped BigOperators ENNReal Topology
+open scoped _root_.BigOperators _root_.ENNReal _root_.Topology
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.Lemmas
 open _root_.ProbabilityTheory

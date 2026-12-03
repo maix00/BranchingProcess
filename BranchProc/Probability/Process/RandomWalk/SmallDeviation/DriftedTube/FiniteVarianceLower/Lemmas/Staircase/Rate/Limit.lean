@@ -33,7 +33,7 @@ Chapter 3, proof of Lemma 3.5.
 section
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.DriftedTube
 

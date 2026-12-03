@@ -51,7 +51,7 @@ The dense-grid approximation and law-extension steps remain private.
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.BranchProc.MeasureTheory.CadlagPath
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

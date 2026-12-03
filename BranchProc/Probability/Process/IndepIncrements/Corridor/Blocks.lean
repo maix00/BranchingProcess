@@ -41,7 +41,7 @@ Theorem 4, §5; *Teoriya Veroyatnostei i ee Primeneniya* 19(4) (1974),
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

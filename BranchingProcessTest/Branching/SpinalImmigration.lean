@@ -7,7 +7,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.UlamHarris
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace SpinalImmigrationExamples
 
@@ -62,7 +62,7 @@ example {S : Type*} (B : BranchingProcess.Spine.LocalBias S Unit)
 
 section MeanOne
 open _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 variable {S α : Type*} [MeasurableSpace S] [MeasurableSpace α]
   [Countable α] [MeasurableSingletonClass α]
   (Q : Kernel S (Combinatorics.Branching.Step α S)) [IsMarkovKernel Q]

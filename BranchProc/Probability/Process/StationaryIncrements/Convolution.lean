@@ -24,7 +24,7 @@ namespace BranchProc
 -/
 
 open _root_.MeasureTheory
-open scoped MeasureTheory
+open scoped _root_.MeasureTheory
 
 @[expose] public section
 

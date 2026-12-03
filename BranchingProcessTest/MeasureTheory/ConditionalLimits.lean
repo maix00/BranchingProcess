@@ -8,7 +8,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 -- The two limit sequences need not be uniformly integrable. The second
 -- filtration need not generate the ambient sigma algebra.

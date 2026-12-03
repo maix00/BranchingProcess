@@ -37,7 +37,7 @@ declarations are:
   $|c_k(\mathbf1)|\le2$.
 -/
 
-open scoped Matrix
+open scoped _root_.Matrix
 @[expose] public section
 
 namespace ProbabilityTheory.RandomWalk.Rademacher.FiniteInterval

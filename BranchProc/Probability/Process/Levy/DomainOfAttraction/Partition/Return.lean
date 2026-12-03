@@ -30,7 +30,7 @@ DOI:10.1137/1119081. All probabilities are for the original source process.
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.Skorokhod.PathClass.StepCorridor
-open scoped Topology NNReal ENNReal
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 namespace ProbabilityTheory.IsLevyProcess
 open _root_.ProbabilityTheory

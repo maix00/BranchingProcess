@@ -47,7 +47,7 @@ established in Appendix A.2, Lemma A.7, by the Brownian-meander argument.
 section
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped Topology
+open scoped _root_.Topology
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Entrance
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.DriftedTube

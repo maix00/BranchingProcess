@@ -70,7 +70,7 @@ $A_n g(x)=\operatorname{birkhoffAverage}(\mathbb R,T,g,n,x)$.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Filter _root_.BranchProc.Filter _root_.Topology
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

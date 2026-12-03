@@ -11,7 +11,7 @@ open ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
 open _root_.BranchProc.ProbabilityTheory.RandomWalk
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
 open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 example {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P]

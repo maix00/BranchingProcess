@@ -37,7 +37,7 @@ real-time processes and form tube events.
 
 @[expose] public section
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory
 

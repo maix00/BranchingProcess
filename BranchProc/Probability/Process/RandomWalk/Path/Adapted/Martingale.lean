@@ -50,7 +50,7 @@ submartingale. In the IID case,
 -/
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped BigOperators NNReal
+open scoped _root_.BigOperators _root_.NNReal
 
 @[expose] public section
 

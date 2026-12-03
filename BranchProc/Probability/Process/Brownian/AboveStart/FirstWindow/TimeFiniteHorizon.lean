@@ -35,7 +35,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Bolthausen's almost-sure continuity statement for $T^s$ under $P^s$. -/
 theorem IsBrownianReal.ae_continuousAt_firstWindowTimeFiniteHorizon

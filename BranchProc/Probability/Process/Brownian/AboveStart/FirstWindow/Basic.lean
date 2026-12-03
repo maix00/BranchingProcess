@@ -37,7 +37,7 @@ cited there to Paul Lévy, *Processus Stochastique et Mouvement Brownien*
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.Filter
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

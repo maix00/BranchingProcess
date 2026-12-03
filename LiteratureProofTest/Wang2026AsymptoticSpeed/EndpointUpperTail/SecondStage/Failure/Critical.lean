@@ -34,7 +34,7 @@ The one-root estimate is Lemma 3.7, equation (3.8).
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 @[expose] public section
 

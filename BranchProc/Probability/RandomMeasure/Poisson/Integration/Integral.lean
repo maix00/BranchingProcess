@@ -48,7 +48,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.Filter
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- For an integrable function, its realized Poisson integral is the sum of
 its contributions over the canonical countable partition. -/

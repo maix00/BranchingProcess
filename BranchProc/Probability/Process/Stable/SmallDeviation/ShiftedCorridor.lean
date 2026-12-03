@@ -58,7 +58,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.Filter
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 /-- A fixed-time entrance, scaled into an initial interval of length
 `T * a ^ α`, gives the finite-scale shifted-corridor inequality from Lemma

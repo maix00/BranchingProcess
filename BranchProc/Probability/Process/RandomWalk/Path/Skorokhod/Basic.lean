@@ -32,7 +32,7 @@ the theorem proves continuity of this map for the \(J_1\) topology.
 -/
 
 open _root_.Filter _root_.Set
-open scoped BigOperators ENNReal Topology
+open scoped _root_.BigOperators _root_.ENNReal _root_.Topology
 
 @[expose] public section
 

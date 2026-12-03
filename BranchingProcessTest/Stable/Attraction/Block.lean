@@ -8,7 +8,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped Topology BigOperators
+open scoped _root_.Topology _root_.BigOperators
 
 /-- The stable-domain block endpoint interface is directly callable with a
 general centering sequence; the limiting shift is the limit of the scaled

@@ -44,7 +44,7 @@ uniform-integrability estimate used to prove convergence in `L²`.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Filter
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

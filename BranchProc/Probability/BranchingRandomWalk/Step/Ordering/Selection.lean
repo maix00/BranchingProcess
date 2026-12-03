@@ -37,7 +37,7 @@ namespace BranchProc
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.Selection.NSelection
 open _root_.BranchProc.Combinatorics.Branching.Population
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk
 open _root_.ProbabilityTheory

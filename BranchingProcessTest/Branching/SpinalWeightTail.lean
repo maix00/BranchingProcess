@@ -22,7 +22,7 @@ open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.BranchProc.Combinatorics.Branching
 open _root_.Filter
-open scoped ENNReal Topology Classical
+open scoped _root_.ENNReal _root_.Topology _root_.Classical
 
 -- Perfectly correlated displacement and mark: the joint law is supported
 -- on the diagonal, rather than constructed as a product of marginal laws.

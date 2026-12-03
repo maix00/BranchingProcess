@@ -45,7 +45,7 @@ and $p_n$ is measurable in the generation-$n$ domain flow.
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.Filter _root_.Topology
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 section
 

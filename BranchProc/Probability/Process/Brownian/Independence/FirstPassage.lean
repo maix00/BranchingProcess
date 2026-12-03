@@ -44,7 +44,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Every finite first-passage time is approached from above by the
 expanding first-passage observation grids. -/

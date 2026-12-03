@@ -33,7 +33,7 @@ is needed. The reference range rate is identified, not independently chosen.
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.Skorokhod
-open scoped Topology NNReal
+open scoped _root_.Topology _root_.NNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

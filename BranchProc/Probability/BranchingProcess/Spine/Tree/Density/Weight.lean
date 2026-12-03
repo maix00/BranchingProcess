@@ -41,7 +41,7 @@ namespace ProbabilityTheory.BranchingProcess.Spine
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.Finset _root_.Preorder
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- Successive fixed-child Radon--Nikodym ratios, with eligibility checked at each parent. -/
 noncomputable def addressWeight {S ι : Type*} (h : S → ℝ≥0∞) (n : ℕ)

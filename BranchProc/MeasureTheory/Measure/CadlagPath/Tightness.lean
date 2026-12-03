@@ -40,7 +40,7 @@ space. It does not assume that the path space is Polish.
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Set
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace MeasureTheory
 open _root_.MeasureTheory

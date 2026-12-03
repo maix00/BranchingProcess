@@ -33,7 +33,7 @@ probability comparison needed in (42).
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
-open scoped Topology
+open scoped _root_.Topology
 
 namespace LiteratureProofTest.Mogulskii1974.CenteredCorridorRate
 

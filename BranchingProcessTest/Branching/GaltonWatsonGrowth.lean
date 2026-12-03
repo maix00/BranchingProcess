@@ -27,9 +27,9 @@ available in the Galton--Watson API.
 noncomputable section
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.unitInterval
-open scoped ENNReal
+open scoped _root_.ENNReal
 
-namespace ProbabilityTheory.BranchingProcess.GaltonWatson
+namespace BranchProc.ProbabilityTheory.BranchingProcess.GaltonWatson
 open _root_.ProbabilityTheory
 
 def pThreeQuarters : I := ⟨3 / 4, by constructor <;> norm_num⟩
@@ -235,6 +235,6 @@ example (field : Combinatorics.Branching.StepField (Fin 2) PUnit) (n : ℕ) :
 #print axioms generationSize_one_law
 #print axioms generationSecondMoment_succ_eq_offspringMoments
 
-end ProbabilityTheory.BranchingProcess.GaltonWatson
+end BranchProc.ProbabilityTheory.BranchingProcess.GaltonWatson
 
 end

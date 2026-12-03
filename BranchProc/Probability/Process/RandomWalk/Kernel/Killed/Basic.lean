@@ -48,7 +48,7 @@ uses $A$ itself as the state space. The public constructions and theorems are:
 -/
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Set
-open scoped ENNReal ProbabilityTheory
+open scoped _root_.ENNReal _root_.ProbabilityTheory
 
 @[expose] public section
 

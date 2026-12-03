@@ -47,7 +47,7 @@ The boundary is the existing first entrance into the complement of the ray.
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
 open _root_.ProbabilityTheory
 open _root_.Classical _root_.MeasureTheory Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris _root_.Finset
-open scoped ENNReal
+open scoped _root_.ENNReal
 variable {S α : Type*}
 
 /-- Actual prefix density at the observed distinguished generation address. -/

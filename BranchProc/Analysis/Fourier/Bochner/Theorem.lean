@@ -54,7 +54,7 @@ measure; the condition `φ 0 = 1` makes its total mass one.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Complex _root_.ComplexConjugate _root_.Filter _root_.Topology _root_.Set _root_.Function
-open scoped NNReal ENNReal FourierTransform RealInnerProductSpace
+open scoped _root_.NNReal _root_.ENNReal _root_.FourierTransform _root_.RealInnerProductSpace
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

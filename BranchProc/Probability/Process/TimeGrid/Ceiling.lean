@@ -41,7 +41,7 @@ selector itself uses Mathlib's general finite hitting-time construction.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped NNReal Classical
+open scoped _root_.NNReal _root_.Classical
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

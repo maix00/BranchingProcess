@@ -39,7 +39,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Filter
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 /-- Two-sided one-step mass around the prescribed slope gives positive
 probability to a complete unit-time tube around that slope at index one. -/

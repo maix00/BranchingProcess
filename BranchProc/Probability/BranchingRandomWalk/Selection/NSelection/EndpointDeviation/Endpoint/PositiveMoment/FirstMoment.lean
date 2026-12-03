@@ -38,7 +38,7 @@ leftmost addresses in the actual finite-root field.
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

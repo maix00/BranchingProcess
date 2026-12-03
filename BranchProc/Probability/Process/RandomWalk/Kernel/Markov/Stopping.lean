@@ -33,7 +33,7 @@ identities from the general discrete-time Markov-chain result.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ProbabilityTheory
+open scoped _root_.ProbabilityTheory
 
 namespace ProbabilityTheory.RandomWalk
 open _root_.ProbabilityTheory

@@ -43,7 +43,7 @@ the ordinary and final block cases in that proof.
 section
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.DriftedTube
 open _root_.ProbabilityTheory

@@ -57,7 +57,7 @@ a Space of Trajectories,” *Theory of Probability and Its Applications* 19(4)
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 section
 

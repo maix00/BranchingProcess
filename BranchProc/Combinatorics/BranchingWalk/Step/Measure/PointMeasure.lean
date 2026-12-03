@@ -66,7 +66,7 @@ extended child count:
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
 open _root_.Classical
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

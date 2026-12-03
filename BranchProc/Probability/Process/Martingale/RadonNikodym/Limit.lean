@@ -57,7 +57,7 @@ namespace MeasureTheory
 open _root_.MeasureTheory
 
 open _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ ν : Measure Ω}
   [IsFiniteMeasure μ] [IsFiniteMeasure ν] {ℱ : Filtration ℕ mΩ}

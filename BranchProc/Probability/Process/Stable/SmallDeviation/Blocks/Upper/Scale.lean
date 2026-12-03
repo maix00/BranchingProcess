@@ -32,7 +32,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The unit-time tube probability is at most the `blocks`-th power of a
 unit-time tube widened by the stable scale of one block. -/

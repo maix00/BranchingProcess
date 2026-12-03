@@ -39,7 +39,7 @@ sizes is bounded using the critical drift from Chapter 3, Lemma 3.7.
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 @[expose] public section
 

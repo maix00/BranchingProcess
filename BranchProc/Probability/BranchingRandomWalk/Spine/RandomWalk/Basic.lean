@@ -62,7 +62,7 @@ The unweighted identity includes the reciprocal exponential factor:
 @[expose] public section
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.ProbabilityTheory

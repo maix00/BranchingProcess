@@ -30,7 +30,7 @@ The application $D_n=H_n-\ell_n$, $L_n=\log N_n$ occurs in Wang Yiyang,
 -/
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

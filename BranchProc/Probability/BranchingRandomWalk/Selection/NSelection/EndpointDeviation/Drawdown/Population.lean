@@ -70,7 +70,7 @@ arXiv:2512.23266 (2025).
 attribute [local instance] Classical.propDecidable Classical.decEq
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
 open _root_.ProbabilityTheory

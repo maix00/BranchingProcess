@@ -33,7 +33,7 @@ public section
 -/
 
 open _root_.Filter _root_.ProbabilityTheory
-open scoped Topology
+open scoped _root_.Topology
 
 namespace MeasureTheory
 open _root_.MeasureTheory

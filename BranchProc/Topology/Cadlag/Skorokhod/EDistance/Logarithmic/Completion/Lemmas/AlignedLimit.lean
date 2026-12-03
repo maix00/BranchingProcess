@@ -37,7 +37,7 @@ pp. 115–116 ([text](https://ru.djvu.online/file/vaaIHv9IWlVeK)).
 section
 
 open _root_.Filter
-open scoped ENNReal NNReal UniformConvergence
+open scoped _root_.ENNReal _root_.NNReal _root_.UniformConvergence
 
 namespace Skorokhod
 

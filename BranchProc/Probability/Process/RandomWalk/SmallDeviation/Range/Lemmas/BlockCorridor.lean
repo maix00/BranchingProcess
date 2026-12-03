@@ -49,7 +49,7 @@ the enlarged source corridor and source-path range-tube events.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Range
 open _root_.ProbabilityTheory

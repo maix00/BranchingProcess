@@ -28,7 +28,7 @@ DOI:10.1137/1119081. Only deterministic cuts and stationary increments are used.
 -/
 
 open _root_.Filter _root_.MeasureTheory Skorokhod _root_.Set
-open scoped Topology NNReal ENNReal
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 namespace ProbabilityTheory.IsLevyProcess
 open _root_.ProbabilityTheory

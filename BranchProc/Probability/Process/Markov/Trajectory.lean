@@ -30,7 +30,7 @@ See O. Kallenberg, *Foundations of Modern Probability*, third edition
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Finset _root_.Preorder
-open scoped ProbabilityTheory
+open scoped _root_.ProbabilityTheory
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

@@ -51,7 +51,7 @@ Lemma 2.3 of Erwin Bolthausen, *On a Functional Central Limit Theorem for Random
 
 @[expose] public section
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

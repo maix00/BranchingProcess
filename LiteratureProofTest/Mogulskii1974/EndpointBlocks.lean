@@ -42,7 +42,7 @@ open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 theorem measure_prefixCorridorReturn_succ_ge_mul
     {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
@@ -278,7 +278,7 @@ theorem pow_le_measure_prefixCorridorReturn_of_bins
 
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The integer shift represented by one of seven endpoint windows. -/
 def blockEndpointShift (i : Fin 7) : ℝ := 3 - (i.val : ℝ)

@@ -36,7 +36,7 @@ DOI:10.1137/1119081.
 
 @[expose] public section
 
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Skorokhod.PathClass.StepCorridor
 

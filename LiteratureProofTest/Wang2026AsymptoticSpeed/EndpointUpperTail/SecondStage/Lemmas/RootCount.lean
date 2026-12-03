@@ -54,7 +54,7 @@ failure decomposition. The proof uses Lemma 3.8, equation (3.10), of Wang Yiyang
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed.SecondStage.Lemmas
 

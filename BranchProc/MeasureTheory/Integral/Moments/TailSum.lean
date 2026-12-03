@@ -30,7 +30,7 @@ Borel–Cantelli argument, not another Borel–Cantelli proof.
 @[expose] public section
 namespace MeasureTheory
 open _root_.MeasureTheory
-open scoped ENNReal BigOperators
+open scoped _root_.ENNReal _root_.BigOperators
 
 /-- A discrete upper bound for the positive first moment, valid for any measure. -/
 theorem lintegral_ofReal_le_mul_tsum_tail {Ω : Type*} [MeasurableSpace Ω]

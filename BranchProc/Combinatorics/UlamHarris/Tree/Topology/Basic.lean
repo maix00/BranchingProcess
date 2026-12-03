@@ -71,7 +71,7 @@ The Borel comparison of these topologies with the cylinder σ-algebra lives in
 
 @[expose] public section
 
-open scoped Topology
+open scoped _root_.Topology
 open _root_.TopologicalSpace
 
 set_option linter.style.haveILetI false

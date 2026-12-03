@@ -42,7 +42,7 @@ the finite-partition lower rate with the `Hα` energy.
 open _root_.Filter
 open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
 open _root_.MeasureTheory
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 @[expose] public section
 

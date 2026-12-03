@@ -33,7 +33,7 @@ Cambridge University Press (1987), DOI 10.1017/CBO9780511721434.
 @[expose] public section
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Asymptotics.IsRegularlyVaryingAtTop
 open _root_.Asymptotics

@@ -7,7 +7,7 @@ open BranchProc
 
 @[expose] public section
 
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 #check Finset.weightedSum_bounds_of_sum_eq
 #check Finset.div_le_sum_of_weightedSum_eq

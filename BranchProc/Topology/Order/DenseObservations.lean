@@ -32,7 +32,7 @@ uniform continuity or continuity across jumps.
 @[expose] public section
 
 open _root_.Filter _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 namespace IsRightContinuous
 open _root_.IsRightContinuous

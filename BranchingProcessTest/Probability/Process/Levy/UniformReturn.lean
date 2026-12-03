@@ -6,7 +6,7 @@ import BranchProc.MeasureTheory.Measure.InnerMeasure
 open BranchProc
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Set Skorokhod
-open scoped Topology NNReal ENNReal
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 /- A concrete compact core includes positive and negative starts. A single
 probability sequence controls the entire uncountable interval, retaining the

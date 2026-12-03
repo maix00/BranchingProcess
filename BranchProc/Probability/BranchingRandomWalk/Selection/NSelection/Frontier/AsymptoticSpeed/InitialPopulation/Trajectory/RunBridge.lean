@@ -38,7 +38,7 @@ the comparison independent of address tie breaks.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 @[expose] public section
 

@@ -40,7 +40,7 @@ the concatenation argument on a full horizon of order `L³`.
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {B : ℕ → Ω → ℝ} {ν : Measure ℝ}

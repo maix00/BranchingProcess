@@ -55,7 +55,7 @@ matrix is substochastic at the two edge sites.  The public declarations are:
   consequences are grouped under `Spectral/Survival/`.
 -/
 
-open scoped BigOperators Matrix
+open scoped _root_.BigOperators _root_.Matrix
 
 @[expose] public section
 

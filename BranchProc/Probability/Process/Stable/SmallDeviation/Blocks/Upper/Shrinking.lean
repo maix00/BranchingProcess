@@ -38,7 +38,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.Filter
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 /-- The probability of any fixed-shape full-path corridor vanishes under
 positive scaling towards zero as soon as the stable law charges the positive

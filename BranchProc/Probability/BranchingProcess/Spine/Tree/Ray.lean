@@ -41,7 +41,7 @@ namespace ProbabilityTheory.BranchingProcess.Spine
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- The canonical normal/distinguished tree has exactly one realized infinite spine. -/
 theorem ae_treeKernel_unique_spine {S ι : Type*} [MeasurableSpace S]

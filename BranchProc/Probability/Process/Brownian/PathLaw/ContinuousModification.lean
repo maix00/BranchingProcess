@@ -35,7 +35,7 @@ the definition of a Brownian process.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

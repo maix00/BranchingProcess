@@ -48,7 +48,7 @@ imply that some finite partition \(P\) satisfies
 
 open _root_.Set
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Skorokhod
 

@@ -9,7 +9,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped NNReal ENNReal
+open scoped _root_.NNReal _root_.ENNReal
 
 #check ProbabilityTheory.IsStableLevyProcess.measure_rationalTube_le_pow_floor_inv_horizon
 #check ProbabilityTheory.HasIndepIncrements.measure_fullCorridor_le_pow_floor_div

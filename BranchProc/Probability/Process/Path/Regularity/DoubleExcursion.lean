@@ -31,7 +31,7 @@ positive tolerances then give the deterministic left-limit criterion.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace ProbabilityTheory
 

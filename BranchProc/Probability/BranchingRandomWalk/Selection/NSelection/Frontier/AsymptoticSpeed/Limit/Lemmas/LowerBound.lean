@@ -33,7 +33,7 @@ Taking $t\to\infty$ gives the lower bound.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
 open _root_.ProbabilityTheory

@@ -30,7 +30,7 @@ population or probabilistic assumption.
 @[expose] public section
 namespace Combinatorics.Branching.Step
 open _root_.MeasureTheory
-open scoped Classical
+open scoped _root_.Classical
 
 /-- Retain an accepted offspring family and remove every child otherwise. -/
 noncomputable def selectFamily {ι X : Type*} (accepted : Set (Step ι X))

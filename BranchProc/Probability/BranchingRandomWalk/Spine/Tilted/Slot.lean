@@ -73,7 +73,7 @@ for measurable `A ⊆ ℝ`, its mass is
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 
@@ -81,7 +81,7 @@ namespace ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.ProbabilityTheory
 
 open _root_.BranchProc.Combinatorics.Branching _root_.MeasureTheory
-open scoped Classical
+open scoped _root_.Classical
 
 noncomputable def tiltedSlotPMF {ι X : Type*} [MeasurableSpace X]
     (φ : Potential X) (θ : ℝ) (ξ : Combinatorics.Branching.Step ι X)

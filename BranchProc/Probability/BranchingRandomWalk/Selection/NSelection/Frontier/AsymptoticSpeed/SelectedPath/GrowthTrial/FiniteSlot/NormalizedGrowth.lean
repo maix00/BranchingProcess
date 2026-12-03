@@ -40,7 +40,7 @@ Here the normalized generation sizes form a martingale bounded in $L^2$.
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Filter
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.FiniteSlot
 open _root_.ProbabilityTheory

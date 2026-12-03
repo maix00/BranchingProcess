@@ -69,7 +69,7 @@ Springer (1991), DOI 10.1007/978-1-4612-0949-2.
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.Set
-open scoped ENNReal
+open scoped _root_.ENNReal
 open ProbabilityTheory.Process.Path
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube
 

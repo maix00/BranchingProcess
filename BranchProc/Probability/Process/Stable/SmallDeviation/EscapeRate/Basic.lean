@@ -51,7 +51,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 /-- The normalized logarithmic probability of the full range tube. -/
 noncomputable def stableRangeLogRate

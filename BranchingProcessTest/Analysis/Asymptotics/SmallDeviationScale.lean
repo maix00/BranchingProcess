@@ -7,7 +7,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 example {scale normalization normalization' : ℕ → ℝ}
     (h : Asymptotics.IsSmallDeviationScale scale normalization)

@@ -75,7 +75,7 @@ root-indexed trees, `\(treeDist(T,T')=\sup_r treeDist(T(r),T'(r))\)`.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped Topology ENNReal
+open scoped _root_.Topology _root_.ENNReal
 
 set_option linter.style.haveILetI false
 

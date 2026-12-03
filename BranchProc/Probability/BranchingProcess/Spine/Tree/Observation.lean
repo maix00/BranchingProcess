@@ -35,7 +35,7 @@ namespace ProbabilityTheory.BranchingProcess.Spine
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.UlamHarris
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- The canonical tree's measurable address observation is its actual distinguished ray. -/
 theorem ae_treeKernel_spineRay {S ι : Type*} [MeasurableSpace S]

@@ -53,7 +53,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.Filter
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Two-sided increment mass supplies a single positive unit-time constant
 for both directional return events, after choosing a sufficiently wide

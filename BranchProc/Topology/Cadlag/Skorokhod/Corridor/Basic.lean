@@ -53,7 +53,7 @@ equivalent to \(f([0,1])\subset(a,b)\).
 @[expose] public section
 
 open _root_.Set
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace Skorokhod
 

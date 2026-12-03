@@ -15,7 +15,7 @@ open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheo
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked
-open scoped ENNReal Topology Classical
+open scoped _root_.ENNReal _root_.Topology _root_.Classical
 
 -- The long-horizon theorem consumes a joint law, not the product of its
 -- marginals. No within-step independence or reproductive log-moment is used.

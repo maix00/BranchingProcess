@@ -43,7 +43,7 @@ control its complement by Hölder's inequality and a fourth moment.
 
 open _root_.MeasureTheory
 open _root_.Filter
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

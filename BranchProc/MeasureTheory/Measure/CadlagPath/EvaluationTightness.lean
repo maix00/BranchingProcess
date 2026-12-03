@@ -34,7 +34,7 @@ Theorem 14.4, p. 119, https://ru.djvu.online/file/vaaIHv9IWlVeK.
 @[expose] public section
 
 open _root_.Filter _root_.Set
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace MeasureTheory
 open _root_.MeasureTheory

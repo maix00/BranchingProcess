@@ -29,7 +29,7 @@ walk or small-deviation construction.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Set
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

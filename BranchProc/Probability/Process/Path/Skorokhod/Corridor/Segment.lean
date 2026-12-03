@@ -56,7 +56,7 @@ the return versions additionally impose
 namespace ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 theorem isCadlag_segmentIncrement {Ω : Type*}
     (X : ℝ≥0 → Ω → ℝ) (start length : ℝ≥0) (ω : Ω)

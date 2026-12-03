@@ -36,7 +36,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 theorem rationalHorizonTubeEvent_disjoint_largePositiveIncrement
     {Ω : Type*} (X : ℝ≥0 → Ω → ℝ) (width : ℝ) :

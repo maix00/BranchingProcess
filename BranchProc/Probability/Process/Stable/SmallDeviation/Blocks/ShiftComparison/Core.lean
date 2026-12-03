@@ -42,7 +42,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.Filter
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 theorem IsStableLevyProcess.measure_shiftedFullCorridor_ge_entrance_mul
     {Ω : Type*} [MeasurableSpace Ω]

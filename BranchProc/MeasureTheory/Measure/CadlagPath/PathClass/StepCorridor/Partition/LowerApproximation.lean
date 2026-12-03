@@ -43,7 +43,7 @@ r<U_{\mathbb R}-L_{\mathbb R}\right)
 
 open _root_.Filter _root_.MeasureTheory
 open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 @[expose] public section
 

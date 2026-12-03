@@ -36,7 +36,7 @@ It is independent of a particular probability or path-space application.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 namespace MeasureTheory.Measure
 open _root_.MeasureTheory _root_.MeasureTheory.Measure

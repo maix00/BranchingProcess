@@ -33,7 +33,7 @@ that they normalize under biased reproduction.
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.Finset
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- Pull back local weights through a state observation, including the entire
 observed offspring family in a family-dependent density. -/

@@ -34,7 +34,7 @@ Infinite Offspring* (Fudan University, 2026), Chapter 4, Theorem 1.1 at $a=0$.
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial
 open _root_.ProbabilityTheory

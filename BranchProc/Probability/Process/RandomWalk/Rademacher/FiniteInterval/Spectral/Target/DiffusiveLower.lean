@@ -35,7 +35,7 @@ Rademacher kernel.
 -/
 
 open _root_.Filter _root_.Topology
-open scoped BigOperators Matrix
+open scoped _root_.BigOperators _root_.Matrix
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.Rademacher.FiniteInterval
 
 @[expose] public section

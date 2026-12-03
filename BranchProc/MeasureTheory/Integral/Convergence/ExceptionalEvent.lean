@@ -32,7 +32,7 @@ and its cubic moment envelope.
 
 @[expose] public section
 open _root_.MeasureTheory _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 namespace MeasureTheory
 open _root_.MeasureTheory
 

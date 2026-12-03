@@ -45,7 +45,7 @@ observable success event for each enabled growth-trial candidate.
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial
 open _root_.ProbabilityTheory

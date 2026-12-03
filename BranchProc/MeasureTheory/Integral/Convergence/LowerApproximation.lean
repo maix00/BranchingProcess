@@ -32,7 +32,7 @@ set_option backward.isDefEq.respectTransparency false
 namespace MeasureTheory
 open _root_.MeasureTheory
 open _root_.Filter
-open scoped Topology ENNReal
+open scoped _root_.Topology _root_.ENNReal
 
 /-- A common nonnegative lower approximation and convergence of the means
 imply `L¹` convergence. No probability, filtration or monotonicity is required. -/

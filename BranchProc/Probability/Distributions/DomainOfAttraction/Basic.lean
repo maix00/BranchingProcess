@@ -35,7 +35,7 @@ limit laws are added in the stable-distribution layer.
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

@@ -35,7 +35,7 @@ those ratios in later applications.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

@@ -52,7 +52,7 @@ V_\mu\in RV_0,\ c>0
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

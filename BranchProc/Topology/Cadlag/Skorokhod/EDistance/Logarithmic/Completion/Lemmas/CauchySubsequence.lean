@@ -48,7 +48,7 @@ equations (A4.27)–(A4.29), p. 115
 section
 
 open _root_.Filter
-open scoped NNReal UniformConvergence
+open scoped _root_.NNReal _root_.UniformConvergence
 
 namespace Skorokhod
 

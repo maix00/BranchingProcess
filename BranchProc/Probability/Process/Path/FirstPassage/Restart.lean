@@ -39,7 +39,7 @@ DOI 10.1214/aop/1176996098.
 
 @[expose] public section
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

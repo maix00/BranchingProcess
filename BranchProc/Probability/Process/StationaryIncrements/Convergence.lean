@@ -40,7 +40,7 @@ increment law, rather than estimating moments of the remainder.
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped Topology NNReal ENNReal
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 namespace ProbabilityTheory.HasStationaryIncrements
 open _root_.ProbabilityTheory

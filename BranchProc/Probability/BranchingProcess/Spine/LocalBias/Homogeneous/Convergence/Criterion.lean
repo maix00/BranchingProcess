@@ -42,7 +42,7 @@ claim, not part of these three equivalences.
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.Filter
-open scoped ENNReal
+open scoped _root_.ENNReal
 set_option backward.isDefEq.respectTransparency false
 variable {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]
   [Countable ι] [MeasurableSingletonClass ι]

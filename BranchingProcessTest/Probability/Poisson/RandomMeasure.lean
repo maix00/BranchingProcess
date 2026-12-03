@@ -8,7 +8,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 -- The measure-valued map and its nonnegative integrals require no point in `E`.
 example {Ω E : Type} [MeasurableSpace Ω] [MeasurableSpace E]

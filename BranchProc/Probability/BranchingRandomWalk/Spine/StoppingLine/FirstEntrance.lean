@@ -49,7 +49,7 @@ open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.ProbabilityTheory.RandomWalk
 open _root_.BranchProc.ProbabilityTheory.BranchingProcess (offspringFieldLaw)
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 private def entranceHistory (B : Set ℝ) (n : ℕ) : Set (Fin (n + 1) → ℝ) :=
   {p | p (Fin.last n) ∈ B ∧ ∀ k : Fin n, p k.castSucc ∉ B}
@@ -89,7 +89,7 @@ private theorem entranceHistory_iff_firstEntrance {ι X : Type*} [MeasurableSpac
   · rintro ⟨hu, hp⟩
     exact ⟨hu, fun k => hp k k.isLt⟩
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- The generation-sum implementation is the mass of the existing first-entrance line. -/
 theorem firstEntranceWeight_eq_tsum {ι X : Type*} [MeasurableSpace X]
     (φ : Potential X) (B : Set ℝ) (x : ℝ) (ω : StepField ι X) :

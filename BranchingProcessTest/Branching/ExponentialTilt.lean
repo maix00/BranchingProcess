@@ -10,7 +10,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 -- BRW.pdf, Chapter II, p. 25, Exercise 5: both exponential parameters
 -- enter only through integrability. Even the base measure need not be finite.

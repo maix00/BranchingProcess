@@ -42,7 +42,7 @@ Writing \(P_{\mathrm{off}}=\operatorname{offspringFieldLaw}(\mu)\),
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

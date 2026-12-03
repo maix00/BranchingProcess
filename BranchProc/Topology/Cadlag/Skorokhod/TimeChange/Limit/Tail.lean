@@ -35,7 +35,7 @@ For every starting index \(m\), the cumulative limit factors as
 @[expose] public section
 
 open _root_.Filter
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace Skorokhod
 

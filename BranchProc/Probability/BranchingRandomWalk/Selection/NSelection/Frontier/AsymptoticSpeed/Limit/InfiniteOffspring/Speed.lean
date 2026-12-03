@@ -65,7 +65,7 @@ Annals of Probability* 13(4) (1985), 1279–1285, Theorem 1, DOI
 -/
 
 open _root_.MeasureTheory _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 @[expose] public section
 

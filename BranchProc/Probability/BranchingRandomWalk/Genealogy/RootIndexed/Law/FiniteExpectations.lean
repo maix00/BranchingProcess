@@ -43,7 +43,7 @@ many-to-one theorem is reused for finitely many initial particles.
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
 @[expose] public section
-open scoped BigOperators ENNReal
+open scoped _root_.BigOperators _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk
 open _root_.ProbabilityTheory

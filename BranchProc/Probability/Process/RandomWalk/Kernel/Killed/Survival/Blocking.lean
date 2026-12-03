@@ -31,7 +31,7 @@ For $0\le a\le1$, width $D\ge0$, and horizon $n$, the public theorems are:
 -/
 
 open _root_.MeasureTheory _root_.Set
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

@@ -51,7 +51,7 @@ correspondence and its Hermitian condition; the proceedings scan is available at
 @[expose] public section
 
 open _root_.Complex _root_.ComplexConjugate _root_.Finset
-open scoped ComplexOrder
+open scoped _root_.ComplexOrder
 
 /-- A function `ψ : G → ℂ` is conditionally positive definite when every finite
 quadratic form `∑ᵢ ∑ⱼ conj(cᵢ) cⱼ ψ(xᵢ - xⱼ)` is real and nonnegative for weights

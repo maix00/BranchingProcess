@@ -35,7 +35,7 @@ P(fullSegmentCorridorReturnEvent(X,0,1,a,b,c,d))>0\)`.
 namespace ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Transfer the path-support criterion to the full segment event of a
 process. The path-valued representative need only agree almost surely with

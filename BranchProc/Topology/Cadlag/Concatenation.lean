@@ -51,7 +51,7 @@ It uses the general block-time coordinate defined in
 @[expose] public section
 
 open _root_.Filter _root_.Set
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 namespace Topology
 open _root_.Topology
@@ -129,7 +129,7 @@ private lemma isCadlag_translatedUnitBlock [ContinuousAdd E]
     (f : ℕ → CadlagPath unitInterval E) (n : ℕ) :
     IsCadlag (translatedUnitBlock f n) := by
   have hcomp : IsCadlag (fun t : ℝ≥0 => f n (unitInterval.blockParameter n t)) :=
-    (f n)(BranchProc.IsCadlag.comp_monotone_continuous (hf := .isCadlag_toFun))
+    BranchProc.IsCadlag.comp_monotone_continuous (hf := (f n).isCadlag_toFun)
       (unitInterval.monotone_blockParameter n) (unitInterval.continuous_blockParameter n)
   exact hcomp.continuous_comp (g := fun x => unitBlockEndpointSum f n + x) (by fun_prop)
 
@@ -267,7 +267,7 @@ end
 namespace Topology
 open _root_.Topology
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 section FiniteSum
 

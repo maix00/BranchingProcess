@@ -40,7 +40,7 @@ namespace ProbabilityTheory.RandomWalk
 open _root_.ProbabilityTheory
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- With diffusive normalization, stretching the time interval by
 `m` multiplies the unit-time path values by $\sqrt m$. -/

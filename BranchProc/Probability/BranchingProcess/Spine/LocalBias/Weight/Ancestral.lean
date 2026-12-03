@@ -34,7 +34,7 @@ no new weight or path representation is defined.
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris _root_.Finset _root_.Preorder
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 variable {Root α S : Type*} [MeasurableSpace S]
 local notation "initialInformation" => MeasurableSpace.comap

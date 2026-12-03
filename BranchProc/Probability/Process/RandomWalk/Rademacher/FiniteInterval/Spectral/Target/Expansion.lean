@@ -49,7 +49,7 @@ file supplies that target-sensitive version without adding a second killed
 kernel.
 -/
 
-open scoped BigOperators Matrix
+open scoped _root_.BigOperators _root_.Matrix
 
 @[expose] public section
 

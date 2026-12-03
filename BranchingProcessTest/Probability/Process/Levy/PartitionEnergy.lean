@@ -18,7 +18,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Skorokhod.PathClass.StepCorridor
-open scoped Topology NNReal ENNReal
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 /- Actual source law, strict knot constraints, extended boundaries and native
 energy normalization. No source moment or boundary-nullity input. -/

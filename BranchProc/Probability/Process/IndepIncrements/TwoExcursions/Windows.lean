@@ -44,7 +44,7 @@ https://ru.djvu.online/file/vaaIHv9IWlVeK, via the existing deterministic conver
 set_option backward.isDefEq.respectTransparency false
 
 open _root_.MeasureTheory _root_.Set
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.HasIndepIncrements
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.HasIndepIncrements

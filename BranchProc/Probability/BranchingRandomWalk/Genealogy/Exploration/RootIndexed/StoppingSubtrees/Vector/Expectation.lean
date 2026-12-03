@@ -29,7 +29,7 @@ namespace BranchProc
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal BigOperators
+open scoped _root_.ENNReal _root_.BigOperators
 
 @[expose] public section
 

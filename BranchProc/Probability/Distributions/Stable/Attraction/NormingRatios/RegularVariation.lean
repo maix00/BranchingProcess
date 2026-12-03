@@ -45,7 +45,7 @@ Write $\varphi_\nu$ for the characteristic function of the increment law.
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

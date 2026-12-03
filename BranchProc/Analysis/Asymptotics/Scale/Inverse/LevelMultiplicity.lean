@@ -43,7 +43,7 @@ assume that `L` is monotone and tends to infinity.
 public section
 
 open _root_.Filter
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 namespace Asymptotics
 

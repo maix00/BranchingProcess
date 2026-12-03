@@ -33,7 +33,7 @@ The statement itself is independent of branching and of logarithmic scales.
 
 @[expose] public section
 open _root_.MeasureTheory _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 

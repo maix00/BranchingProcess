@@ -38,7 +38,7 @@ namespace ProbabilityTheory.RandomWalk.FunctionalLimit.Conditioned
 open _root_.ProbabilityTheory
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The centered finite-horizon continuous-mapping step required by
 Bolthausen's Theorem 3.2. The integer `m` covers the real horizon `s`. -/

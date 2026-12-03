@@ -83,7 +83,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Filter
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 theorem IsStableLevyProcess.tendsto_measure_shortCorridor
     {Ω : Type*} [MeasurableSpace Ω]

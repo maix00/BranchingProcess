@@ -13,7 +13,7 @@ namespace BranchProc
 
 public section
 
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 /-!
 # Finite trigonometric sums

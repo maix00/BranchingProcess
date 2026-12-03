@@ -34,7 +34,7 @@ reflection principle for Brownian motion*, Theory Stoch. Process.
 
 @[expose] public section
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory
 

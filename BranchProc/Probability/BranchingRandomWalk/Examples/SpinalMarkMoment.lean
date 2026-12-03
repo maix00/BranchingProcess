@@ -36,7 +36,7 @@ arXiv:1503.03762v2, from a finite reproductive-mark second moment.
 namespace ProbabilityTheory.BranchingRandomWalk.Examples
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine _root_.Filter
-open scoped ENNReal Topology Classical
+open scoped _root_.ENNReal _root_.Topology _root_.Classical
 
 set_option backward.isDefEq.respectTransparency false
 

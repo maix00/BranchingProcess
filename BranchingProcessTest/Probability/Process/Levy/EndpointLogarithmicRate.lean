@@ -14,7 +14,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Set
-open scoped Topology NNReal ENNReal
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 /- A varying deterministic start is controlled by the uniform theorem, not
 by a pointwise-in-start limit. The terminal window reaches the lower boundary. -/

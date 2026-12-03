@@ -36,7 +36,7 @@ minimum, before logarithmic multiplication. No boundary-nullity premise.
 -/
 
 open _root_.Filter _root_.MeasureTheory Skorokhod
-open scoped Topology NNReal ENNReal
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 set_option backward.isDefEq.respectTransparency false
 

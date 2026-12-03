@@ -48,7 +48,7 @@ serves the Gaussian endpoint.
 set_option backward.isDefEq.respectTransparency false
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Set
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 namespace ProbabilityTheory.IsLevyProcess
 open _root_.ProbabilityTheory

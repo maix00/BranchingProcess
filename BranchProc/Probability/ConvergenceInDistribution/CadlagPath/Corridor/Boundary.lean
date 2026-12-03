@@ -43,7 +43,7 @@ is made, even for a measure carried by paths with no fixed-time jumps.
 @[expose] public section
 
 open _root_.Filter _root_.Function _root_.Set _root_.BranchProc.Skorokhod
-open scoped Topology
+open scoped _root_.Topology
 
 namespace MeasureTheory.Measure
 open _root_.MeasureTheory _root_.MeasureTheory.Measure

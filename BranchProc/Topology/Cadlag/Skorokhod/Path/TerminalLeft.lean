@@ -51,7 +51,7 @@ Trajectories,” *Theory of Probability and Its Applications* 19(4) (1975),
 @[expose] public section
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Skorokhod
 

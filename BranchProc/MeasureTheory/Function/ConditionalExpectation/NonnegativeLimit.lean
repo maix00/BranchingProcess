@@ -42,7 +42,7 @@ https://rdlyons.pages.iu.edu/pdf/biggins3.pdf.
 namespace MeasureTheory
 open _root_.MeasureTheory
 open _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 variable {Ω : Type*} {m₀ m : MeasurableSpace Ω} {μ : Measure[m₀] Ω}
 set_option backward.isDefEq.respectTransparency false
 

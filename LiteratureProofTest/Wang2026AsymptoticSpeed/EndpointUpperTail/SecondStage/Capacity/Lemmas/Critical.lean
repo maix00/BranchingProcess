@@ -34,7 +34,7 @@ same upper bound as Chapter 3, Lemma 3.7, equation (3.9).
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal BigOperators
+open scoped _root_.ENNReal _root_.BigOperators
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 

@@ -38,7 +38,7 @@ Applications* 19(4) (1975), 726--736, DOI 10.1137/1119081.
 
 open _root_.MeasureTheory
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped Topology
+open scoped _root_.Topology
 
 example (μ : Measure ℝ) [IsProbabilityMeasure μ] {α : ℝ}
     (hα₀ : 0 < α) (hα₂ : α < 2)

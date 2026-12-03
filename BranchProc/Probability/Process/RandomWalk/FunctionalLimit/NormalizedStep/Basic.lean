@@ -42,7 +42,7 @@ path, and suppose $\mathcal L(X_n)\Rightarrow\mathcal L(X)$.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

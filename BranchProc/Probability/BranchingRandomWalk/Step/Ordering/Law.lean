@@ -63,7 +63,7 @@ variables are read only after applying this code.
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

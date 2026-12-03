@@ -73,7 +73,7 @@ applications are special cases.
 
 namespace ProbabilityTheory
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- A segment of a process, translated to start at zero. -/
 def segmentIncrement {Ω : Type*} (X : ℝ≥0 → Ω → ℝ)

@@ -59,7 +59,7 @@ namespace ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- The law of the possibly infinite number of children in an offspring
 configuration. -/
@@ -173,7 +173,7 @@ open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
 open _root_.BranchProc.Combinatorics.Branching
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-! ### Splitting configurations -/
 

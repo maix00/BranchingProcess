@@ -37,7 +37,7 @@ This finite expansion is independent of probability and of any particular
 matrix realization.
 -/
 
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 namespace Module.End
 open _root_.Module _root_.Module.End

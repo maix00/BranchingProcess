@@ -40,8 +40,8 @@ namespace BranchProc
 -/
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal
-open scoped BigOperators
+open scoped _root_.NNReal
+open scoped _root_.BigOperators
 
 @[expose] public section
 

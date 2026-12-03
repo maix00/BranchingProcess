@@ -46,7 +46,7 @@ Mathlib's `lintegral_prod_eq_prod_lintegral_of_indepFun` and
 -/
 
 open _root_.MeasureTheory
-open scoped BigOperators ENNReal
+open scoped _root_.BigOperators _root_.ENNReal
 
 @[expose] public section
 

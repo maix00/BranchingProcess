@@ -40,7 +40,7 @@ inclusion; it does not change its probability.
 
 open _root_.MeasureTheory
 open ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

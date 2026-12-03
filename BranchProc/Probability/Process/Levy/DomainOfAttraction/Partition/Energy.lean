@@ -46,7 +46,7 @@ separate; the full Theorem 4 is not claimed here.
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.Skorokhod.PathClass.StepCorridor
 open _root_.BranchProc.ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
-open scoped Topology NNReal ENNReal
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 namespace ProbabilityTheory.IsLevyProcess
 open _root_.ProbabilityTheory

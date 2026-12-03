@@ -42,7 +42,7 @@ Chapter 4, Theorems 1.1 and 1.2.
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal BigOperators
+open scoped _root_.ENNReal _root_.BigOperators
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.Lemmas
 open _root_.ProbabilityTheory

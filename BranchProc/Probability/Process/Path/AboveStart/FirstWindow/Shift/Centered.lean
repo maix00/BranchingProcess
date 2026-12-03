@@ -51,7 +51,7 @@ $W(T+t)-W(T)$ stated on p. 484.
 namespace ProbabilityTheory
 
 open _root_.Filter
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 /-- Rebase the first eligible unit window at its starting height. -/
 noncomputable def centeredFirstWindowShift

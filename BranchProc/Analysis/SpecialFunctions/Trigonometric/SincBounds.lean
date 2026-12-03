@@ -41,7 +41,7 @@ comparable to the quadratic truncation weight:
 -/
 
 open _root_.Complex _root_.MeasureTheory
-open scoped Real
+open scoped _root_.Real
 
 namespace Real
 open _root_.Real

@@ -29,7 +29,7 @@ cell estimate apply directly to the process small-deviation event.
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

@@ -47,7 +47,7 @@ extended-real envelopes:
 -/
 
 open _root_.MeasureTheory _root_.Filter _root_.Topology
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.Kingman
 open _root_.ProbabilityTheory

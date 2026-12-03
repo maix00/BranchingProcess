@@ -54,7 +54,7 @@ is inherited by every random step by composition.
 -/
 
 open _root_.MeasureTheory _root_.Classical
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

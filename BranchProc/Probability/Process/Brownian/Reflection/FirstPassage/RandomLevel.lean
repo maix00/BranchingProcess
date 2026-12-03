@@ -41,7 +41,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- A future Brownian passage at a positive level and positive time
 selected measurably from a deterministic-time stopped past has

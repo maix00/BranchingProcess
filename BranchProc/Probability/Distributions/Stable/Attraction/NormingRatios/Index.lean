@@ -40,7 +40,7 @@ a_n\longrightarrow\infty.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped Topology Uniformity
+open scoped _root_.Topology _root_.Uniformity
 
 @[expose] public section
 

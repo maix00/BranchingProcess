@@ -50,7 +50,7 @@ any probability model.
 @[expose] public section
 
 open _root_.Filter _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 namespace ContinuousMap
 open _root_.ContinuousMap

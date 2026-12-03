@@ -29,7 +29,7 @@ open BranchProc
 #print axioms BranchProc.Skorokhod.isOpen_admitsOscillationPartition
 #print axioms BranchProc.Skorokhod.measurableSet_admitsOscillationPartition
 
-namespace Skorokhod
+namespace BranchProc.Skorokhod
 
 private def oneCellPoints : Fin 2 → unitInterval := fun i =>
   if i.val = 0 then ⊥ else ⊤
@@ -59,4 +59,4 @@ example : OscillationBoundedOnPartition oneCellPartition terminalJump 0 := by
   intro s t hs ht _
   simp [terminalJump, hs, ht]
 
-end Skorokhod
+end BranchProc.Skorokhod

@@ -37,7 +37,7 @@ $i=\max\{j<n:t_j\le t\}$; the terminal point $1$ is assigned to cell $n-1$.
 @[expose] public section
 
 open _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Skorokhod
 

@@ -38,7 +38,7 @@ countability assumption is imposed on the noise space.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Set
-open scoped ENNReal ProbabilityTheory
+open scoped _root_.ENNReal _root_.ProbabilityTheory
 
 namespace ProbabilityTheory.Kernel
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.Kernel

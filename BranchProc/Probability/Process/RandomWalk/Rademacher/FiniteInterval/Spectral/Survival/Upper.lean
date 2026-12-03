@@ -27,7 +27,7 @@ $q_N=\cos(\pi/(N+1))$.  The public declarations are:
   $\sum_j K_N^t(i,j)\le4q_N^t/(1-q_N^t)$.
 -/
 
-open scoped Matrix
+open scoped _root_.Matrix
 @[expose] public section
 
 namespace ProbabilityTheory.RandomWalk.Rademacher.FiniteInterval

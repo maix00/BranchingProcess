@@ -13,7 +13,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Set
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 /-!
 The index-one call has only the original scalar attraction and sine-centering

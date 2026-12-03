@@ -36,7 +36,7 @@ by applying these sequence results to the existing biased tree law.
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
 
 /-- An a.s. negative slope discounts identically distributed logarithmically

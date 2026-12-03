@@ -77,7 +77,7 @@ The public declarations are:
   whose $k$th vector is exactly $v_{N,k}$.
 -/
 
-open scoped Matrix
+open scoped _root_.Matrix
 @[expose] public section
 
 /-! ### Principal eigenvalue signs

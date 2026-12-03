@@ -11,7 +11,7 @@ to tails and truncated second moments. Intermediate positivity, Potter
 bounds, and the Mellin limit are proved internally, not supplied by callers. -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 example {α : ℝ} {ν limit : Measure ℝ} [IsProbabilityMeasure ν]
     (hstable : ProbabilityTheory.IsAlphaStable α limit)

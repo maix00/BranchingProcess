@@ -33,7 +33,7 @@ branching processes and state-space regularity of the underlying sample space.
 namespace ProbabilityTheory.HasLaw
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.HasLaw
 open _root_.MeasureTheory _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 /-- A process whose complete law is the native iid product satisfies the
 strong law under only the original one-coordinate absolute first moment. -/

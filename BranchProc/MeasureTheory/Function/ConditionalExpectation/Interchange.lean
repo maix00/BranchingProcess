@@ -36,7 +36,7 @@ No generation of all information by `G_j` is required.
 namespace MeasureTheory
 open _root_.MeasureTheory
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMeasure μ]
 set_option backward.isDefEq.respectTransparency false
 

@@ -41,7 +41,7 @@ Ann. Probab. 4(3) (1976), 480--485, DOI 10.1214/aop/1176996098.
 namespace ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The first eligible unit-window time determined by a path on $[0,s]$. -/
 noncomputable def firstWindowTimeFiniteHorizon (s : ℝ≥0)

@@ -32,8 +32,8 @@ keeps the functional theorem independent of a particular Brownian construction.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped Topology
-open scoped NNReal
+open scoped _root_.Topology
+open scoped _root_.NNReal
 
 @[expose] public section
 

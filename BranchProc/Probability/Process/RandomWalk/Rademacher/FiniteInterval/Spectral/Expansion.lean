@@ -34,7 +34,7 @@ The public declarations are:
   $\sum_jK_N^n(i,j)\le2\sum_k|\lambda_k|^n$.
 -/
 
-open scoped Matrix
+open scoped _root_.Matrix
 @[expose] public section
 
 namespace ProbabilityTheory.RandomWalk.Rademacher.FiniteInterval

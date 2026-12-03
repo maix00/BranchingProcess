@@ -48,7 +48,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.Filter
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 private def rationalUniformBlockEndpointSet (δ d r R : ℝ) :
     Set (↑RationalCoordinate.UnitInterval → ℝ) :=

@@ -54,7 +54,7 @@ In namespace `BranchProc.Skorokhod.PathClass.StepCorridor.StepBoundary`:
 -/
 
 open _root_.Filter _root_.Set
-open scoped BigOperators Topology
+open scoped _root_.BigOperators _root_.Topology
 
 @[expose] public section
 

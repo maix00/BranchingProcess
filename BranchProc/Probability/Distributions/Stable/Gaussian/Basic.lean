@@ -50,7 +50,7 @@ Conversely, every nondegenerate strictly `2`-stable probability measure on
 -/
 
 open _root_.Filter _root_.Topology _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.MeasureTheory.Measure _root_.BranchProc.MeasureTheory.Measure _root_.ComplexConjugate
-open scoped BigOperators NNReal
+open scoped _root_.BigOperators _root_.NNReal
 
 @[expose] public section
 

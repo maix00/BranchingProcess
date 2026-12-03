@@ -41,7 +41,7 @@ For every `ε > 0`, the large-jump set and the full discontinuity set satisfy
 @[expose] public section
 
 open _root_.Filter _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 private noncomputable def selectedLeftOscillationRadius
     {T E : Type*} [LinearOrder T] [PseudoMetricSpace T] [PseudoMetricSpace E]

@@ -52,7 +52,7 @@ namespace LiteratureProofTest.Mogulskii1974.FixedCutCorridors
 open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Independence of the entrance segment from its translated continuation,
 used internally by the event-factorization results below. -/

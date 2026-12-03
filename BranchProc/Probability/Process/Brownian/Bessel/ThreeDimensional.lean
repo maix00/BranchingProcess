@@ -42,7 +42,7 @@ DOI: 10.2307/3213612.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory.BrownianBessel3
 open _root_.ProbabilityTheory

@@ -38,7 +38,7 @@ by a starting generation and a block length.
 -/
 
 open _root_.MeasureTheory _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 @[expose] public section
 

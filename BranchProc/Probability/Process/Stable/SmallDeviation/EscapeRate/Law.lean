@@ -38,7 +38,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.Filter _root_.MeasureTheory
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 /-- Whenever the normalized rational range log probabilities for two stable
 processes have limits, the limits agree if their stable increment laws agree.

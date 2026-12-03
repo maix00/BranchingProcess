@@ -44,7 +44,7 @@ stochastic continuity to linear short-time tails without integrability.
 set_option backward.isDefEq.respectTransparency false
 
 open _root_.MeasureTheory _root_.Set _root_.Filter
-open scoped NNReal ENNReal Topology
+open scoped _root_.NNReal _root_.ENNReal _root_.Topology
 
 namespace ProbabilityTheory.HasIndepIncrements
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.HasIndepIncrements

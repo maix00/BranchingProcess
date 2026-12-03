@@ -66,7 +66,7 @@ are handled by the branching-random-walk layer.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.RandomWalk
 

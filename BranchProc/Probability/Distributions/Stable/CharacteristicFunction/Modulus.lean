@@ -51,7 +51,7 @@ Continuity and the scaling identity then give a constant `c>0` such that
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.MeasureTheory.Measure
 open _root_.Filter _root_.Topology
-open scoped MeasureTheory NNReal
+open scoped _root_.MeasureTheory _root_.NNReal
 
 @[expose] public section
 

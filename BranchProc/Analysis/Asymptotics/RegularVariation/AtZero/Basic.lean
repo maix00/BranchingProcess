@@ -32,7 +32,7 @@ is obtained by reciprocating the argument.
 -/
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

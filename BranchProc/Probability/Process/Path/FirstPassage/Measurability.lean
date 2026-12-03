@@ -34,7 +34,7 @@ path-time hitting set, then identify the sublevel sets of the passage-time maps.
 
 @[expose] public section
 
-open scoped NNReal Classical
+open scoped _root_.NNReal _root_.Classical
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

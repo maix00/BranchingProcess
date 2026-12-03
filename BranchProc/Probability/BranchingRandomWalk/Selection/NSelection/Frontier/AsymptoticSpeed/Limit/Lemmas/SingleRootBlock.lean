@@ -43,7 +43,7 @@ noncomputable local instance blockUpperAddressOrder (s : ℕ) :
     LinearOrder (RootIndexed.TreeNode (Fin s) ℕ) :=
   RootIndexed.addressLinearOrder (Fin s) ℕ
 
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 /-- At each block start, retain a particle at the current minimum. Its
 translated fresh continuation bounds the conditional endpoint mean. -/

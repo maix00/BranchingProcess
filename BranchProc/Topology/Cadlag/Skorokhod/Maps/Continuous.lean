@@ -37,7 +37,7 @@ so \(C([0,1],E)\to D([0,1],E)\) is continuous.
 @[expose] public section
 
 open _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace Skorokhod
 

@@ -38,7 +38,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The terminal excursion before time one has positive duration almost
 surely because the Brownian endpoint has a nonatomic Gaussian law. -/

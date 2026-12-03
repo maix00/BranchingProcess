@@ -45,7 +45,7 @@ Theorem for Random Walks Conditioned to Stay Positive*, Ann. Probab. 4(3)
 
 @[expose] public section
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

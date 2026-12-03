@@ -35,7 +35,7 @@ f(1)\in(c,d)\}\).
 
 @[expose] public section
 
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace Skorokhod
 

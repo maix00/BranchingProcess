@@ -28,7 +28,7 @@ Galton--Watson", Section 2, *Annales de l'I.H.P. Probabilités et statistiques*
 -/
 @[expose] public section
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 namespace Combinatorics.UlamHarris.Tree
 
 private theorem completeSpace_of_truncationBalls {α : Type*} [LT α]

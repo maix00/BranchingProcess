@@ -48,7 +48,7 @@ For a live selected path with nonempty ordered offspring through generation
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Lemmas
 open _root_.ProbabilityTheory

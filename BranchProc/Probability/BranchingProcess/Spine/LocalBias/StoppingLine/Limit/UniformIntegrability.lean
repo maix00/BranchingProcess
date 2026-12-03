@@ -35,7 +35,7 @@ identification; no unrestricted source-convention equivalence is asserted.
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine
 open _root_.ProbabilityTheory
 open _root_.Classical _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris _root_.Filter _root_.Preorder
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 variable {S α : Type*} [MeasurableSpace S] [MeasurableSpace α]
   [Countable α] [MeasurableSingletonClass α]
 local notation "readTree" => fun x : Π k : ℕ, (Unit × (Fin k → α)) → Option S =>

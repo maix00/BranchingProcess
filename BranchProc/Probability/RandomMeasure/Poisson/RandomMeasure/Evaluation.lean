@@ -42,7 +42,7 @@ the real-valued count is integrable and has integral `(m A).toReal`.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Filter _root_.Complex
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

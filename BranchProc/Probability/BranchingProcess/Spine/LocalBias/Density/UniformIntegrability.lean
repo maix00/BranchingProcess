@@ -44,7 +44,7 @@ https://rdlyons.pages.iu.edu/pdf/biggins3.pdf. No new probability law is defined
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
 open _root_.ProbabilityTheory
 open _root_.Classical _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching Combinatorics.UlamHarris _root_.Finset _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 variable {S α : Type*} [MeasurableSpace S] [MeasurableSpace α]
   [Countable α] [MeasurableSingletonClass α]
 

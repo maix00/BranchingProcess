@@ -31,7 +31,7 @@ second path law or endpoint kernel is introduced.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.Skorokhod.PathClass.StepCorridor
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 namespace ProbabilityTheory.IsLevyProcess
 open _root_.ProbabilityTheory

@@ -39,7 +39,7 @@ open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchPr
 open _root_.MeasureTheory.Measure
 open _root_.BranchProc.ProbabilityTheory.RandomWalk
 open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 section
 

@@ -40,7 +40,7 @@ $|A|\,K$ denotes the natural multiple of $K$ by the finite cardinality $|A|$.
   |\{i\in s:E_i\}|\,K$.
 -/
 
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

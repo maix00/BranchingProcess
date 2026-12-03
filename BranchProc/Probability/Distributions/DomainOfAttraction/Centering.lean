@@ -32,7 +32,7 @@ using a bounded continuous test function that vanishes at both infinities.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

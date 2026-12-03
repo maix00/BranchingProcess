@@ -27,7 +27,7 @@ filter and does not depend on probability or on a particular scale sequence.
 @[expose] public section
 
 open _root_.Filter
-open scoped BigOperators Topology
+open scoped _root_.BigOperators _root_.Topology
 
 namespace Asymptotics
 open _root_.Asymptotics

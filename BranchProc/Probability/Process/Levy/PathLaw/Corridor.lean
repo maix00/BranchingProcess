@@ -67,7 +67,7 @@ DOI:10.1137/1119081; it does not prove functional convergence from scalar attrac
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 namespace ProbabilityTheory.IsLevyProcess
 open _root_.ProbabilityTheory

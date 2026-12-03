@@ -54,7 +54,7 @@ one-step first moment divided by \(p\):
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 namespace BranchingProcessTest.GeometricSplitReward
 

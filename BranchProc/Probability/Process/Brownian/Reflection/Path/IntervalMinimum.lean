@@ -41,7 +41,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The minimum on any nondegenerate deterministic Brownian interval
 has an atomless law. -/

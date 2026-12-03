@@ -65,7 +65,7 @@ a specialization.
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

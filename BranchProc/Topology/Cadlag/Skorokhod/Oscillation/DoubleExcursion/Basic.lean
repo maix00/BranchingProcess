@@ -51,7 +51,7 @@ The endpoint condition bounds \(d(f(s),f(t))\le\varepsilon\) both when
 
 open _root_.Set
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Skorokhod
 

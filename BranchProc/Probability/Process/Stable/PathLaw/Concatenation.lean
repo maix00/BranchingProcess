@@ -59,7 +59,7 @@ unit-interval position-grid laws; grid-factorization details remain private.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory
@@ -283,7 +283,7 @@ end ProbabilityTheory
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
-open scoped NNReal
+open scoped _root_.NNReal
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
 open _root_.BranchProc.MeasureTheory.CadlagPath
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable

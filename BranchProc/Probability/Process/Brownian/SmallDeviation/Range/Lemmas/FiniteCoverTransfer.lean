@@ -55,7 +55,7 @@ where $L_n$ is the rounded lattice width associated with $w$.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped Topology
+open scoped _root_.Topology
 
 namespace ProbabilityTheory.Process.Brownian.SmallDeviation.Range
 open _root_.ProbabilityTheory

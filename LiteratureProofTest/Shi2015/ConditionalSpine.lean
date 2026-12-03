@@ -45,7 +45,7 @@ or alternative strategy is claimed.
 namespace LiteratureProofTest.Shi2015
 open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.ProbabilityTheory.BranchingProcess _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine
 open _root_.Classical _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.Finset _root_.Preorder
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- Shi Theorem 4.4(i), (4.9), conditioned on the full untyped finite tree. -/
 theorem condLExp_treeKernel_fixedAddress {S ι : Type*} [MeasurableSpace S]

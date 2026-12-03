@@ -41,7 +41,7 @@ namespace ProbabilityTheory.RandomWalk
 open _root_.ProbabilityTheory
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Bolthausen's terminal polygonal path converges to his Brownian
 sign-stable transform under the fair simple symmetric walk law. -/

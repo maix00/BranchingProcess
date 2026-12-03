@@ -28,7 +28,7 @@ namespace BranchProc
   to a Hausdorff topological real vector space satisfies
   $f(x)=x\cdot f(1)$.
 -/
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

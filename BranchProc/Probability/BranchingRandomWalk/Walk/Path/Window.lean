@@ -31,7 +31,7 @@ ordinary increment-window events. The general measurable window API lives in
 -/
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

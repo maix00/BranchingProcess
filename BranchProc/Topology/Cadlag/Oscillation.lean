@@ -40,7 +40,7 @@ such that
 @[expose] public section
 
 open _root_.Filter _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 variable {T E : Type*} [LinearOrder T]
   [PseudoMetricSpace T] [PseudoMetricSpace E]

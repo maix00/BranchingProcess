@@ -45,7 +45,7 @@ open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
 open _root_.ProbabilityTheory

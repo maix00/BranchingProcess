@@ -7,23 +7,15 @@ import sys
 
 
 LEAN_ROOT = Path(__file__).resolve().parents[1]
-SOURCE_ROOTS = (
-    "Algebra",
-    "Analysis",
-    "Combinatorics",
-    "LinearAlgebra",
-    "MeasureTheory",
-    "Order",
-    "Probability",
-    "Topology",
-)
+SOURCE_ROOTS = ("BranchProc",)
 
 
 def project_modules() -> list[str]:
     return sorted(
         ".".join(path.relative_to(LEAN_ROOT).with_suffix("").parts)
         for root in SOURCE_ROOTS
-        for path in (LEAN_ROOT / root).rglob("*.lean")
+        for path in [LEAN_ROOT / f"{root}.lean", *(LEAN_ROOT / root).rglob("*.lean")]
+        if path.is_file()
     )
 
 

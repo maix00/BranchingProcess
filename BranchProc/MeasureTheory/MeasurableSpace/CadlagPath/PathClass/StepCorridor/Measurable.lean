@@ -46,7 +46,7 @@ open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Skorokhod.PathClass.StepCorridor
 

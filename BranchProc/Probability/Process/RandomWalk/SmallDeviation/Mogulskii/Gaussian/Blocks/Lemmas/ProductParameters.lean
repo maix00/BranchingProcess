@@ -50,7 +50,7 @@ Gaussian interval positivity itself belongs to the distribution layer.
 section
 
 open _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Blocks
 open _root_.ProbabilityTheory

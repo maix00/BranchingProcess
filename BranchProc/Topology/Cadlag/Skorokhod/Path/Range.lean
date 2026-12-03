@@ -29,7 +29,7 @@ Skorokhod `J₁` topology. The underlying set is defined generically in
 @[expose] public section
 
 open _root_.Set
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace Skorokhod
 

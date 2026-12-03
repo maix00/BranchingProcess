@@ -36,7 +36,7 @@ Skorokhod `J₁` path space.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

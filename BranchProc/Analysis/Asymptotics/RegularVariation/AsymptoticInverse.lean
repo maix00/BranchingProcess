@@ -31,7 +31,7 @@ hypothesis are not used as if they implied uniform convergence.
 -/
 
 open _root_.Filter _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

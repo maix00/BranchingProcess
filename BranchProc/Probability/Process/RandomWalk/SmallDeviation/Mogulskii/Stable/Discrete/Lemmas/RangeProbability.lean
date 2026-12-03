@@ -45,7 +45,7 @@ function space,” *Teoriya Veroyatnostei i ee Primeneniya* 19(4) (1974),
 section
 
 open _root_.Filter _root_.MeasureTheory
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete
 open _root_.ProbabilityTheory

@@ -45,7 +45,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- A Brownian descending hitting-time increment is independent of
 the complete path stopped at the preceding level. -/

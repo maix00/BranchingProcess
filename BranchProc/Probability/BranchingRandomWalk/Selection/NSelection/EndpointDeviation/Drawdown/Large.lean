@@ -66,7 +66,7 @@ properties are defined in `Drawdown/Population.lean`. The one-root event
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
 open _root_.ProbabilityTheory

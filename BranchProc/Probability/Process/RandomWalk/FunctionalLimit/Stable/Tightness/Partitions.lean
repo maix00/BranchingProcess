@@ -51,7 +51,7 @@ names the exact source-centering hypotheses in its Lean type.
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.RandomWalk.FunctionalLimit.Stable
 open _root_.ProbabilityTheory

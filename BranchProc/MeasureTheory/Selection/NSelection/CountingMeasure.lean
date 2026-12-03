@@ -43,7 +43,7 @@ namespace BranchProc
 namespace Combinatorics.Selection.NSelection
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 private theorem sum_dirac_Iic {ι : Type*} (value : ι → ℝ) (s : Finset ι) (a : ℝ) :
     (∑ q ∈ s, Measure.dirac (value q)) (Set.Iic a) =

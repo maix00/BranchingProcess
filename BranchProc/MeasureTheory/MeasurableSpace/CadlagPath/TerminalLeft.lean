@@ -32,7 +32,7 @@ terminal value by that left limit are Borel measurable for the Skorokhod
 
 open _root_.Filter
 open _root_.BranchProc.Skorokhod
-open scoped Topology
+open scoped _root_.Topology
 
 namespace MeasureTheory.CadlagPath
 open _root_.MeasureTheory

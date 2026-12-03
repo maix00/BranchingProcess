@@ -39,8 +39,8 @@ recursions into a bound on reaching capacity by a fixed horizon.
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology
-open scoped ENNReal
+open scoped _root_.Topology
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.FiniteSlot
 open _root_.ProbabilityTheory

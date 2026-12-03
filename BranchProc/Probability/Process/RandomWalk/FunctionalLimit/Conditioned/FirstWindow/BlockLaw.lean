@@ -42,7 +42,7 @@ for Random Walks Conditioned to Stay Positive*, Ann. Probab. 4(3) (1976),
 @[expose] public section
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.RandomWalk.FunctionalLimit.Conditioned
 open _root_.ProbabilityTheory

@@ -45,7 +45,7 @@ assert coverage on inadmissible configurations, or define a second offspring law
 
 @[expose] public section
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 open _root_.MeasureTheory
 open _root_.BranchProc.Combinatorics.Selection.NSelection

@@ -44,7 +44,7 @@ is deterministic; no law of a centered conditioned walk is introduced.
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Marked
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory
-open scoped Classical
+open scoped _root_.Classical
 
 set_option backward.isDefEq.respectTransparency false
 

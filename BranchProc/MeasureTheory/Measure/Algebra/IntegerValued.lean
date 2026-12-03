@@ -38,7 +38,7 @@ infinite mass:
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace MeasureTheory
 open _root_.MeasureTheory

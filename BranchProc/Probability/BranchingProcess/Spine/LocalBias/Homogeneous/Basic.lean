@@ -40,7 +40,7 @@ is a separate path-law obligation, not a premise or conclusion here.
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching
-open scoped ENNReal
+open scoped _root_.ENNReal
 variable {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι] [Countable ι]
 
 /-- Parent-independent family/index bias, with no restriction on the parent state. -/

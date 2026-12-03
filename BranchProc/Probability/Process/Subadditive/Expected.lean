@@ -28,7 +28,7 @@ measure-preserving shift or claim almost-sure convergence of the random array.
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

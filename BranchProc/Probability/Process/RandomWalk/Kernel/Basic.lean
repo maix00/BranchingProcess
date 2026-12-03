@@ -45,7 +45,7 @@ specialization of a branching random walk.
 -/
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped ProbabilityTheory
+open scoped _root_.ProbabilityTheory
 
 @[expose] public section
 

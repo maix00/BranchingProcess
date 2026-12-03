@@ -33,7 +33,7 @@ no branching process or independence is involved.
 namespace MeasureTheory
 open _root_.MeasureTheory
 open _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 set_option backward.isDefEq.respectTransparency false
 

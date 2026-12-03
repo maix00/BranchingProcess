@@ -43,7 +43,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- First-passage observation times are finite-valued pathwise stopping
 times, so their shifted future paths have Brownian law. -/

@@ -35,7 +35,7 @@ branching application is unnecessary for these growth bounds themselves.
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
 set_option backward.isDefEq.respectTransparency false
 

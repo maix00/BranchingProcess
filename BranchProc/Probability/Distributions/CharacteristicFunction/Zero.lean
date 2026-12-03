@@ -41,7 +41,7 @@ With `\widehat\mu(\xi)=\operatorname{charFun}(\mu,\xi)`, the midpoint estimate i
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.MeasureTheory.Measure _root_.ProbabilityTheory _root_.Complex
-open scoped NNReal ENNReal
+open scoped _root_.NNReal _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

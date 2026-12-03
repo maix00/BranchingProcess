@@ -41,7 +41,7 @@ open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.Probability
 open _root_.BranchProc.ProbabilityTheory.RandomWalk
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube
 open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 section
 

@@ -43,7 +43,7 @@ namespace Asymptotics
 open _root_.Asymptotics
 
 open _root_.Filter
-open scoped Topology ENNReal
+open scoped _root_.Topology _root_.ENNReal
 
 /-- A finite minimum selects an attained term. Uniform eventual control of
 all terms transfers their common logarithmic limit, even when the normalizer

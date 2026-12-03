@@ -36,7 +36,7 @@ namespace ProbabilityTheory.BranchingRandomWalk
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.Branching.Population
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 private theorem map_batchObservation_embed
     {Parent NewParent ι Mark T : Type*} [Fintype Parent] [Fintype NewParent]

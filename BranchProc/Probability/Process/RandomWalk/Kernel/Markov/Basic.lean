@@ -38,7 +38,7 @@ where the one-step kernel is given by
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped BigOperators MeasureTheory ProbabilityTheory
+open scoped _root_.BigOperators _root_.MeasureTheory _root_.ProbabilityTheory
 
 namespace ProbabilityTheory.RandomWalk
 open _root_.ProbabilityTheory

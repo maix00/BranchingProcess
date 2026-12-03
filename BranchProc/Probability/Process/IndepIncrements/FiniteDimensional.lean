@@ -53,7 +53,7 @@ additive commutative group `E` with measurable addition:
 -/
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

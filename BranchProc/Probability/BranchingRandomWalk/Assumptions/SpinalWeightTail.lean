@@ -54,7 +54,7 @@ namespace ProbabilityTheory.BranchingRandomWalk
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
-open scoped ENNReal Classical
+open scoped _root_.ENNReal _root_.Classical
 
 variable {ι X : Type*} [Countable ι] [MeasurableSpace ι]
   [MeasurableSingletonClass ι] [MeasurableSpace X]

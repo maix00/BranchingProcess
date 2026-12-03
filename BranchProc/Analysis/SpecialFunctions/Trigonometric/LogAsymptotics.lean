@@ -32,7 +32,7 @@ namespace BranchProc
   $\cos^{t_n}(\pi/L_n)\to0$. -/
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

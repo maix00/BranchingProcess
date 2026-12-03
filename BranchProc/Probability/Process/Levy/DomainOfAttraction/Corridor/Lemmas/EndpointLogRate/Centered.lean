@@ -25,7 +25,7 @@ Mogul'skii (1974), “Small deviations in the sample function space”, Theorem 
 -/
 
 open _root_.Filter _root_.MeasureTheory Skorokhod _root_.Set
-open scoped Topology NNReal ENNReal
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 namespace ProbabilityTheory.IsLevyProcess
 open _root_.ProbabilityTheory

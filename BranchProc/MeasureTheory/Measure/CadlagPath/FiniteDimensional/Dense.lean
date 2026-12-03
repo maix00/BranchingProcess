@@ -40,7 +40,7 @@ times depend on a weak cluster law.
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
 open Skorokhod
-open scoped Topology
+open scoped _root_.Topology
 
 namespace MeasureTheory.CadlagPath
 open _root_.MeasureTheory

@@ -56,7 +56,7 @@ characteristic exponent is well-defined.
 @[expose] public section
 
 open _root_.ENNReal _root_.Set
-open scoped NNReal ENNReal
+open scoped _root_.NNReal _root_.ENNReal
 
 namespace MeasureTheory
 open _root_.MeasureTheory

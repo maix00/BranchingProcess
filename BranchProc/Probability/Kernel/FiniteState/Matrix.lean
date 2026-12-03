@@ -67,7 +67,7 @@ M\text{ row-substochastic}&\Longrightarrow K_M\text{ is sub-Markov}.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Set
-open scoped BigOperators ENNReal
+open scoped _root_.BigOperators _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory
@@ -202,8 +202,8 @@ theorem isSubMarkovKernel_ofRealMatrix {matrix : Matrix ι ι ℝ}
     IsSubMarkovKernel (ofRealMatrix matrix) where
   measure_univ_le_one i := by
     rw [ofRealMatrix_apply_univ, ← ENNReal.ofReal_sum_of_nonneg]
-    · exact ENNReal.ofReal_le_one.2 (BranchProc.Matrix.IsRowSubstochastic.rowSum_le_one (matrix := hmatrix) i)
-    · exact fun j _ => BranchProc.Matrix.IsRowSubstochastic.nonneg (matrix := hmatrix) i j
+    · exact ENNReal.ofReal_le_one.2 (hmatrix.rowSum_le_one i)
+    · exact fun j _ => hmatrix.nonneg i j
 
 end Kernel
 

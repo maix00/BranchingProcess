@@ -54,7 +54,7 @@ A\cap B=\varnothing&\Longrightarrow
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Filter _root_.Complex
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

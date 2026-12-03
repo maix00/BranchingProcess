@@ -83,7 +83,7 @@ Here $\bar\nu_s$ and $\bar\nu$ denote the corresponding two-sided tails.
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 open _root_.BranchProc.Analysis.Fourier.CosineTauberian
 
 @[expose] public section

@@ -43,7 +43,7 @@ For increments $ξ : ℕ → E$, let $D_n(ξ)=AdditivePath.displacement(n,ξ)$.
   common norm bound on those increments.
 -/
 
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

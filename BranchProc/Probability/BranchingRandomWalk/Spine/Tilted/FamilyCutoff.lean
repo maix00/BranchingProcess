@@ -43,7 +43,7 @@ the boundary condition.
 namespace ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 theorem lintegral_crossPotentialWeight_on_totalWeight_le {ι X : Type*}
     [Countable ι] [MeasurableSpace X]

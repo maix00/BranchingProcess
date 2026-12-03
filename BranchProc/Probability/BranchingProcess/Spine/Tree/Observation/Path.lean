@@ -33,7 +33,7 @@ They are independent of the local bias and of any harmonic weight.
 @[expose] public section
 namespace ProbabilityTheory.BranchingProcess.Spine
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.UlamHarris
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- The sequence of states read from distinguished nodes of each generation. -/
 noncomputable def statePath {S T ι : Type*} (d : T)

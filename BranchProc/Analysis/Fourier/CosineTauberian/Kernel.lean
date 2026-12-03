@@ -39,7 +39,7 @@ continuity, bounds, decay, and Mellin integrability.
 
 open _root_.MeasureTheory _root_.Set
 open _root_.Filter _root_.Asymptotics
-open scoped Interval RealInnerProductSpace Complex Topology
+open scoped _root_.Interval _root_.RealInnerProductSpace _root_.Complex _root_.Topology
 
 @[expose] public section
 

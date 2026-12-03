@@ -40,7 +40,7 @@ within-block oscillations in path tightness arguments.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Topology
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

@@ -54,7 +54,7 @@ The declarations are:
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 
@@ -65,7 +65,7 @@ open _root_.BranchProc.Combinatorics.Branching
 open _root_.Filter _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.BranchProc.ProbabilityTheory.BranchingProcess (offspringFieldLaw)
 open _root_.BranchProc.ProbabilityTheory.BranchingProcess.Offspring
-open scoped Topology
+open scoped _root_.Topology
 
 /-- A split at the first active rank in generation `n`. The sequence of
 these events is independent because it reads disjoint generation coordinates

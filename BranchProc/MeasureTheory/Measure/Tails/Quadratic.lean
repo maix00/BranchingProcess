@@ -45,7 +45,7 @@ namespace MeasureTheory
 open _root_.MeasureTheory
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 /-- A strict upper tail which is little-o of the inverse squared threshold. -/
 def HasVanishingQuadraticTail {Ω : Type*} [MeasurableSpace Ω]

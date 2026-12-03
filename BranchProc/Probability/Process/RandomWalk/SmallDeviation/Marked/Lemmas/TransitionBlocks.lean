@@ -43,7 +43,7 @@ arXiv:1510.00602v2.
 -/
 
 open _root_.MeasureTheory _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Marked
 open _root_.ProbabilityTheory
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube.EndpointWindow

@@ -27,7 +27,7 @@ $\sum_{k=0}^{m}(k+1)^{\gamma-1}$.
 @[expose] public section
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Asymptotics
 open _root_.Asymptotics

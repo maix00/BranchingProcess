@@ -44,7 +44,7 @@ between sums over distinct pieces and between consecutive blocks.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

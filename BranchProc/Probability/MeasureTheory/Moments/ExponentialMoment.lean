@@ -48,7 +48,7 @@ probability spaces. They do not depend on a particular distribution.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

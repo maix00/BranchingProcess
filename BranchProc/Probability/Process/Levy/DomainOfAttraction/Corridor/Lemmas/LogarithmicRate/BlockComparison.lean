@@ -29,7 +29,7 @@ second selector or a boundary-continuity assumption.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.Skorokhod
-open scoped Topology NNReal ENNReal
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 set_option backward.isDefEq.respectTransparency false
 

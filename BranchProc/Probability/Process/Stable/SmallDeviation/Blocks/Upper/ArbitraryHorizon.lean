@@ -44,7 +44,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The unit-time range tube is bounded by the power of the range tube on a
 shorter prescribed horizon. The proof first partitions into `blocks` equal

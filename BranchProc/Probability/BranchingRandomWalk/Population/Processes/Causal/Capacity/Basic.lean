@@ -54,7 +54,7 @@ event satisfy
 open _root_.MeasureTheory
 
 @[expose] public section
-open scoped ENNReal BigOperators
+open scoped _root_.ENNReal _root_.BigOperators
 
 namespace ProbabilityTheory.BranchingRandomWalk
 open _root_.ProbabilityTheory

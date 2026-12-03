@@ -40,7 +40,7 @@ namespace ProbabilityTheory.RandomWalk.FunctionalLimit.Conditioned
 open _root_.ProbabilityTheory
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal ENNReal Topology
+open scoped _root_.NNReal _root_.ENNReal _root_.Topology
 
 /-- The conditioned path limit supplies the transition estimate once the
 support of its explicit Brownian first-window limit is established. -/

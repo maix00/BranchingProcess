@@ -12,7 +12,7 @@ open BranchProc
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.ProbabilityTheory.Tree _root_.BranchProc.Combinatorics.UlamHarris _root_.Filter
 
-open scoped Topology
+open scoped _root_.Topology
 
 namespace OptionalLineFiltrationExamples
 
@@ -236,7 +236,7 @@ namespace OptionalLineRandomCutExamples
 open _root_.Classical
 
 open _root_.BranchProc.ProbabilityTheory.BranchingProcess.State _root_.BranchProc.Combinatorics.Branching
-open _root_.BranchProc.OptionalLineLocalizationExamples
+open _root_.OptionalLineLocalizationExamples
 
 abbrev History := Π n : ℕ, (Unit × (Fin n → Bool)) → Option Bool
 
@@ -313,7 +313,7 @@ end OptionalLineRandomCutExamples
 #print axioms OptionalLineRandomCutExamples.branching_on_decision
 
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 -- No selector can exist on an empty line. The empty tested family still gives
 -- the full conditional identity, including an infinite payoff, on that line.
@@ -345,7 +345,7 @@ example {S : Type*} [MeasurableSpace S]
 namespace OptionalLineRandomCutExamples
 
 open _root_.BranchProc.ProbabilityTheory.BranchingProcess.State _root_.BranchProc.Combinatorics.Branching
-open _root_.BranchProc.OptionalLineLocalizationExamples
+open _root_.OptionalLineLocalizationExamples
 
 -- This line is empty on one initial-state event and contains different depths
 -- on its complement. Infinite payoffs can be localized without choosing a root

@@ -54,7 +54,7 @@ sufficiently large $\Delta$,
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 section
 

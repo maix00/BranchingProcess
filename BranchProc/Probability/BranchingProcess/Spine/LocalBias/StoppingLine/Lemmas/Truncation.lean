@@ -32,7 +32,7 @@ p. 578, DOI 10.1239/aap/1086957585.
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris _root_.Finset _root_.Preorder
-open scoped ENNReal
+open scoped _root_.ENNReal
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine
 open _root_.ProbabilityTheory
 open _root_.Classical

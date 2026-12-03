@@ -44,7 +44,7 @@ with a Lévy measure:
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.MeasureTheory.Measure _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Complex _root_.Filter _root_.Topology
-open scoped NNReal ENNReal ComplexOrder
+open scoped _root_.NNReal _root_.ENNReal _root_.ComplexOrder
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

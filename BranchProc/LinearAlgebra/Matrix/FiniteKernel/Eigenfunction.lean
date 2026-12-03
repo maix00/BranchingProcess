@@ -52,7 +52,7 @@ These are algebraic results for finite nonnegative kernels. A killed Markov
 kernel is one application, but no probability-kernel structure is required.
 -/
 
-open scoped BigOperators Matrix
+open scoped _root_.BigOperators _root_.Matrix
 
 namespace Matrix
 open _root_.Matrix

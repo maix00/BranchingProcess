@@ -54,7 +54,7 @@ namespace ProbabilityTheory.BranchingProcess.GaltonWatson
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 private lemma surviveAlong_measurableSet_under_law {ι : Type*}
     (v u : Combinatorics.UlamHarris.TreeNode ι) :

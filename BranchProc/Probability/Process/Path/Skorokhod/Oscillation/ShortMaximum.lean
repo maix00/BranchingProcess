@@ -32,7 +32,7 @@ The deterministic window and endpoint estimates are reused from
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Set
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.HasIndepIncrements
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.HasIndepIncrements

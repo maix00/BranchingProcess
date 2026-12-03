@@ -37,7 +37,7 @@ drift, and $\ell$ the lower corridor level.
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.ProbabilityTheory

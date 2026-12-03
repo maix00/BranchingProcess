@@ -49,7 +49,7 @@ uniformBall T n\)`.
 -/
 
 open _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 set_option linter.style.haveILetI false
 

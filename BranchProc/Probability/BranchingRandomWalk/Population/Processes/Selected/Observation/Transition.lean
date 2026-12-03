@@ -40,7 +40,7 @@ open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
 open _root_.BranchProc.Combinatorics.Branching.Population _root_.BranchProc.Combinatorics.Selection.NSelection
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 set_option maxHeartbeats 800000 in
 /-- The actual full-candidate process has the canonical position transition

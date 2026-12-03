@@ -54,7 +54,7 @@ stopped state:
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal ProbabilityTheory
+open scoped _root_.ENNReal _root_.ProbabilityTheory
 
 @[expose] public section
 

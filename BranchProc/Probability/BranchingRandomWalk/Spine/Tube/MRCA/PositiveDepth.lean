@@ -72,7 +72,7 @@ The one-use affine-corridor continuation estimate supplying the bound is in
 
 open _root_.MeasureTheory
 open _root_.Filter
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.ProbabilityTheory

@@ -66,7 +66,7 @@ simple-symmetric-walk argument on page 484 of Erwin Bolthausen,
 @[expose] public section
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.RandomWalk
 open _root_.ProbabilityTheory

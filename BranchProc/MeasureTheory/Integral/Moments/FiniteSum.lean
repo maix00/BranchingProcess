@@ -33,7 +33,7 @@ pow_sum_le_card_mul_sum_pow with linearity and monotonicity of the integral.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 namespace MeasureTheory
 open _root_.MeasureTheory

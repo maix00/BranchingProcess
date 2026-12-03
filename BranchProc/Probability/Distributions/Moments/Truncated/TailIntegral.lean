@@ -42,7 +42,7 @@ expressions for a probability law's truncated second moment.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.Set
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 @[expose] public section
 

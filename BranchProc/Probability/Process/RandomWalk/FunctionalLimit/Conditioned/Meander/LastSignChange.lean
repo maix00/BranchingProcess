@@ -37,7 +37,7 @@ namespace ProbabilityTheory.RandomWalk.FunctionalLimit.Conditioned
 open _root_.ProbabilityTheory
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Donsker convergence transfers to Bolthausen's sign-stable terminal path by
 continuous mapping at almost every Brownian sample path. -/

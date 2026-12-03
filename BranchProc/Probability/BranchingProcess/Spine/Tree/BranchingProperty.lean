@@ -39,7 +39,7 @@ namespace ProbabilityTheory.BranchingProcess.Spine
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- Keep the first spine index while disintegrating all complete child subtrees.
 This is the first-edge recursive split in Zhan Shi, *Branching Random Walks*

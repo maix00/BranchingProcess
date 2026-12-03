@@ -331,7 +331,7 @@ theorem RootIndexed.measure_selectedPopulationEndpointBelow_mono_roots
   rw [hsubsetNSelectedBRWMarginal, hsupersetNSelectedBRWMarginal] at heventMeasureLe
   simpa [μRoot] using heventMeasureLe
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 open _root_.BranchProc.Combinatorics.Selection.NSelection
 
 noncomputable local instance natAddressOrder : LinearOrder (RootIndexed.TreeNode ℕ ℕ) :=

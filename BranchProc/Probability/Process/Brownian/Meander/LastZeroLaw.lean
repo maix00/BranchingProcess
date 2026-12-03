@@ -56,7 +56,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The path-valued normalized Brownian terminal excursion. -/
 noncomputable def IsBrownianReal.lastZeroMeanderPath

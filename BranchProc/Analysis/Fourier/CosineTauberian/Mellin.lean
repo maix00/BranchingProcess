@@ -52,7 +52,7 @@ nonnegative.
 -/
 
 open _root_.MeasureTheory _root_.Set
-open scoped Interval RealInnerProductSpace
+open scoped _root_.Interval _root_.RealInnerProductSpace
 
 @[expose] public section
 

@@ -34,7 +34,7 @@ recovering a tail from an integrated tail.
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

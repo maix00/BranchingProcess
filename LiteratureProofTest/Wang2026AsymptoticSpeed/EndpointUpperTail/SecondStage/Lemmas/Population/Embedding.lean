@@ -74,7 +74,7 @@ up to a null set.
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal BigOperators
+open scoped _root_.ENNReal _root_.BigOperators
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 

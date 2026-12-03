@@ -39,7 +39,7 @@ page 484.
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Minimum on `[r,q]`, represented through the running minimum of the
 path shifted to zero at `r`. -/

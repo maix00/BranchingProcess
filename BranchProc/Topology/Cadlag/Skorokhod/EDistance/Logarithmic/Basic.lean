@@ -45,7 +45,7 @@ and 14.2, pp. 114–116.
 
 @[expose] public section
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace Skorokhod
 

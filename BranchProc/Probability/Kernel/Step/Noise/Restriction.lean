@@ -35,7 +35,7 @@ existing partial-step interfaces, rather than a second process definition.
 namespace ProbabilityTheory.Kernel
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.Kernel
 open _root_.MeasureTheory
-open scoped Classical
+open scoped _root_.Classical
 
 /-- Retain the original partial transition only for accepted noise values. -/
 noncomputable def restrictNoise {S E : Type*} (step : S → E → Option S)

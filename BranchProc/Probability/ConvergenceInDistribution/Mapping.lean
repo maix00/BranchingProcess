@@ -31,7 +31,7 @@ Erwin Bolthausen, *On a Functional Central Limit Theorem for Random Walks Condit
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.Set _root_.Topology
-open scoped Topology
+open scoped _root_.Topology
 
 namespace MeasureTheory
 open _root_.MeasureTheory

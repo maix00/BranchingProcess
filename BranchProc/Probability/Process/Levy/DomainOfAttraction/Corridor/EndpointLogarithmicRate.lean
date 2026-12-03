@@ -40,7 +40,7 @@ finite-partition energy and general path-class assembly are separate.
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory Skorokhod _root_.Set
-open scoped Topology NNReal ENNReal
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 namespace ProbabilityTheory.HasIndepIncrements
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.HasIndepIncrements

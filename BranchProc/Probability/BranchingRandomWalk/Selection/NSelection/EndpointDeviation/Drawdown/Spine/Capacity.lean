@@ -40,7 +40,7 @@ graph*, arXiv:2512.23266 (2025).
 
 @[expose] public section
 open _root_.Filter _root_.MeasureTheory
-open scoped ENNReal BigOperators Topology
+open scoped _root_.ENNReal _root_.BigOperators _root_.Topology
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
 open _root_.ProbabilityTheory

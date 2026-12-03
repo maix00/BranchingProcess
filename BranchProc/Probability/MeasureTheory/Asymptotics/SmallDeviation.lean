@@ -59,7 +59,7 @@ a Space of Trajectories,” *Theory of Probability and Its Applications* 19(4)
 -/
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

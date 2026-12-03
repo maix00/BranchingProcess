@@ -36,7 +36,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The centered Brownian first-window paths stabilize almost surely as
 the finite cutoff tends to infinity. -/

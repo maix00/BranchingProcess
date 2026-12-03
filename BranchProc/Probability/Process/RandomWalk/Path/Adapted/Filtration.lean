@@ -43,7 +43,7 @@ block sum `\(\sum_{start\le k<start+length}\xi_k\)`.
 -/
 
 open _root_.MeasureTheory
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

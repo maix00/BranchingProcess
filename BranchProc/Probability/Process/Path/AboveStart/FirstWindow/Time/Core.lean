@@ -47,7 +47,7 @@ DOI 10.1214/aop/1176996098.
 @[expose] public section
 
 open _root_.Filter
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 namespace ProbabilityTheory
 

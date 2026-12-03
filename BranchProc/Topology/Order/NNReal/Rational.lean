@@ -27,7 +27,7 @@ provide the countable dense observation set used by continuous-path laws.
 
 @[expose] public section
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace NNRat
 open _root_.NNRat

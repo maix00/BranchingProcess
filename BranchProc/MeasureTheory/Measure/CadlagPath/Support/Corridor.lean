@@ -31,7 +31,7 @@ not require a process realization or a particular path law.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace MeasureTheory.CadlagPath
 open _root_.MeasureTheory

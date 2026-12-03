@@ -48,7 +48,7 @@ open _root_.BranchProc.ProbabilityTheory.Process.Path.PathClass.StepCorridor.Pro
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
 open _root_.ProbabilityTheory

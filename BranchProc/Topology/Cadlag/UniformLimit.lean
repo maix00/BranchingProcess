@@ -36,7 +36,7 @@ In formula form,
 @[expose] public section
 
 open _root_.Filter _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 variable {X E : Type*} [Preorder X] [TopologicalSpace X] [PseudoMetricSpace E]
   [CompleteSpace E]

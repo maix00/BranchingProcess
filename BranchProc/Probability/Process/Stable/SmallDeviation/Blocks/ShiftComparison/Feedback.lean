@@ -36,7 +36,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- For stable index greater than one, finite feedback blocks give the
 fixed entrance probability, while the strict tube upper bound gives the

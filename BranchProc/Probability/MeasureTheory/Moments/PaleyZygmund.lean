@@ -56,7 +56,7 @@ Cambridge Philosophical Society* 28(2) (1932), 190–205, Lemma 19, p. 192]
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

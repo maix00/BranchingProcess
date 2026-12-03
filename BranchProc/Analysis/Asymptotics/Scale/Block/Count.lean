@@ -51,7 +51,7 @@ If `\ell_n/n → 0`, then `c_n\ell_n/n → 1`; more generally, for
 public section
 
 open _root_.Filter _root_.Topology
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace Asymptotics
 

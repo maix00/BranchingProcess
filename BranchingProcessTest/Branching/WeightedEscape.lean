@@ -9,7 +9,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris _root_.Filter _root_.Preorder
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 namespace WeightedEscapeExamples
 open _root_.BranchProc.ProbabilityTheory.BranchingProcess _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias
 

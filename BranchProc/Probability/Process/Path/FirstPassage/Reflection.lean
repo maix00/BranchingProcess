@@ -34,7 +34,7 @@ principle for Brownian motion*, Theory Stoch. Process. 21(37):2 (2016),
 
 @[expose] public section
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

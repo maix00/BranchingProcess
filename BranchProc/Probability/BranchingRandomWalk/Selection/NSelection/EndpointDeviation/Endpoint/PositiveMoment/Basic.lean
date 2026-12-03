@@ -40,7 +40,7 @@ negative-part fourth-moment input for the trajectory `L²` argument.
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal BigOperators
+open scoped _root_.ENNReal _root_.BigOperators
 
 @[expose] public section
 

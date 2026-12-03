@@ -41,7 +41,7 @@ remains continuous, positive-definite, normalized, and integrable.
 -/
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Complex _root_.ComplexConjugate _root_.Filter _root_.Topology _root_.Set _root_.Function
-open scoped NNReal ENNReal FourierTransform RealInnerProductSpace
+open scoped _root_.NNReal _root_.ENNReal _root_.FourierTransform _root_.RealInnerProductSpace
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

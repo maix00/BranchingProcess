@@ -38,7 +38,7 @@ statement requires a standard-Borel value space.
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped MeasureTheory ProbabilityTheory
+open scoped _root_.MeasureTheory _root_.ProbabilityTheory
 
 @[expose] public section
 

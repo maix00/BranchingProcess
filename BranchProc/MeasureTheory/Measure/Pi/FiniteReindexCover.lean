@@ -40,7 +40,7 @@ cyclically reindexed random-walk increments in the entrance estimates.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace MeasureTheory
 open _root_.MeasureTheory

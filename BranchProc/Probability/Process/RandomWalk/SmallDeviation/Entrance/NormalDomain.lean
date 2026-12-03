@@ -54,7 +54,7 @@ proof of Chapter 3, Lemma 3.5.
 public section
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Entrance
 open _root_.ProbabilityTheory

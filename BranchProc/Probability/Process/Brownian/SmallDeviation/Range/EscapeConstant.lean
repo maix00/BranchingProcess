@@ -41,7 +41,7 @@ sample function space,” *Teoriya Veroyatnostei i ee Primeneniya* 19(4) (1974),
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

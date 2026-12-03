@@ -55,7 +55,7 @@ a+\delta\le x(q)\le b-\delta\}\), and positive scaling obeys
 namespace Skorokhod
 
 open _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 /-- Countable-coordinate strict corridor with a positive real uniform margin.
 The rational time coordinates make the event countably measurable. -/

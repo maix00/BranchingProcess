@@ -66,7 +66,7 @@ family specialization is Mathlib's locally finite-on-compacts property:
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace MeasureTheory
 open _root_.MeasureTheory

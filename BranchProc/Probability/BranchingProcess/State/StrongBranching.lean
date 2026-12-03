@@ -78,7 +78,7 @@ specializations live in `State/Descendants/Observed.lean` and use this interface
 namespace ProbabilityTheory.BranchingProcess.State
 open _root_.ProbabilityTheory
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 open _root_.MeasureTheory _root_.MeasurableSpace _root_.BranchProc.Combinatorics.UlamHarris _root_.BranchProc.Combinatorics.Branching
 

@@ -48,7 +48,7 @@ address belongs to that root's population:
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 
@@ -62,7 +62,7 @@ namespace SplitSchedule
 open _root_.ProbabilityTheory
 
 open _root_.BranchProc.Combinatorics.UlamHarris _root_.BranchProc.Combinatorics.Branching
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- If a fixed-age trial has positive one-root success probability, then an
 injectively indexed sequence of independent root trials succeeds at some

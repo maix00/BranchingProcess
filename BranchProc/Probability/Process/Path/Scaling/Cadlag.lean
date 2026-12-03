@@ -35,7 +35,7 @@ The proof uses Mathlib's bounded-image theorem for càdlàg paths on compact set
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology NNReal
+open scoped _root_.Topology _root_.NNReal
 
 namespace ProbabilityTheory.Process.Path.Cadlag
 

@@ -32,7 +32,7 @@ input for the process-level limit route recorded in
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 @[expose] public section
 

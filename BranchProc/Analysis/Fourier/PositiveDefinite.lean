@@ -55,7 +55,7 @@ every finite sequence of points `x₁, …, xₙ` and complex weights
 @[expose] public section
 
 open _root_.Complex _root_.ComplexConjugate _root_.Finset _root_.Filter _root_.Topology _root_.Matrix
-open scoped NNReal ENNReal ComplexOrder
+open scoped _root_.NNReal _root_.ENNReal _root_.ComplexOrder
 
 /-- A function `φ : G → ℂ` is **positive definite** if for every `n`, points `x : Fin n → G`,
 and weights `c : Fin n → ℂ`, the Hermitian form `∑ᵢ ∑ⱼ conj(cᵢ) cⱼ φ(xᵢ − xⱼ)` is

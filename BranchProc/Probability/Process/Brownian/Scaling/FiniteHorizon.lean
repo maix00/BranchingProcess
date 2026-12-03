@@ -37,7 +37,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The rescaled unit-time path agrees pointwise with inverse-time
 Brownian scaling of the whole path. -/

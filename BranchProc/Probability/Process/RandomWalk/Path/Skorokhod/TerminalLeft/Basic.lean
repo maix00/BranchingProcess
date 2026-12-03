@@ -50,7 +50,7 @@ Applications* 19(4) (1975), 726--736, DOI 10.1137/1119081.
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 namespace ProbabilityTheory.RandomWalk
 open _root_.ProbabilityTheory

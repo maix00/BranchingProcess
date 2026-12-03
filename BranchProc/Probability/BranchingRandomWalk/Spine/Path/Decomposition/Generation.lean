@@ -44,7 +44,7 @@ endpoint observables. Empty generations contribute zero.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal Classical
+open scoped _root_.ENNReal _root_.Classical
 
 namespace ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.ProbabilityTheory

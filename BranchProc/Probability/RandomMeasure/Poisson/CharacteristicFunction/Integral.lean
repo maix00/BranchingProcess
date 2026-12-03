@@ -51,7 +51,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.Complex _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 private lemma hasSum_integral_prmPiece
     {E : Type} [MeasurableSpace E]

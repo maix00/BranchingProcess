@@ -38,7 +38,7 @@ DOI 10.1214/aop/1176996098.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Set
-open scoped NNReal ENNReal
+open scoped _root_.NNReal _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

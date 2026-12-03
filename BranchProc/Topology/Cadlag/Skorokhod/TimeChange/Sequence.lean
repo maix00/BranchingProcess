@@ -39,7 +39,7 @@ distortion bounds.
 @[expose] public section
 
 open _root_.Finset
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace Skorokhod
 

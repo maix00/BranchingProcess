@@ -38,7 +38,7 @@ No stationarity, moments, strong Markov property or tightness is assumed.
 set_option backward.isDefEq.respectTransparency false
 
 open _root_.MeasureTheory _root_.Set
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.HasIndepIncrements
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.HasIndepIncrements

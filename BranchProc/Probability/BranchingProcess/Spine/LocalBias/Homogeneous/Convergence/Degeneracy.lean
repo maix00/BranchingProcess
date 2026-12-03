@@ -43,7 +43,7 @@ No full source iff or exclusion of every zero-increment exception is asserted.
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 set_option backward.isDefEq.respectTransparency false
 
 private lemma limsup_top_of_positive_log_slope {R : ℕ → ℝ≥0∞} {a : ℝ}

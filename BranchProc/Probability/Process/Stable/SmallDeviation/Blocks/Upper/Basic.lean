@@ -43,7 +43,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The original stable-process block upper inequality follows directly from
 independent increments and equality of translated-block laws. -/

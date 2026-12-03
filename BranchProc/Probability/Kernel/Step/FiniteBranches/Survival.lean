@@ -54,7 +54,7 @@ W_n(a)&=\sum_{h:\operatorname{Fin}(n)\to\xi}
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Set
-open scoped BigOperators ENNReal ProbabilityTheory
+open scoped _root_.BigOperators _root_.ENNReal _root_.ProbabilityTheory
 
 namespace ProbabilityTheory.Kernel
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.Kernel

@@ -14,7 +14,7 @@ open BranchProc
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Filter _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
-open scoped Topology ENNReal
+open scoped _root_.Topology _root_.ENNReal
 
 -- Full-capacity contract: the polynomial bound takes no leftmost-child
 -- moment, supercriticality, finite cross weight or logarithmic square moment.

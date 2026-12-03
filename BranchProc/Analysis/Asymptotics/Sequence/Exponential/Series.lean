@@ -25,7 +25,7 @@ no probability, independence or positivity of `y_n` is required.
 namespace Asymptotics
 open _root_.Asymptotics
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 /-- Negative combined exponential rate gives summability, without requiring
 ratios of successive terms or a uniform bound on the finite initial segment. -/

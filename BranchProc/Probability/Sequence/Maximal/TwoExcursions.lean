@@ -41,7 +41,7 @@ Theorem 14.4, p. 119, https://ru.djvu.online/file/vaaIHv9IWlVeK.
 set_option backward.isDefEq.respectTransparency false
 
 open _root_.MeasureTheory _root_.Set
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

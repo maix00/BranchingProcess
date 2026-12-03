@@ -34,7 +34,7 @@ Drift/oscillation hypotheses which imply the address-growth premise are separate
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.Filter _root_.BranchProc.Combinatorics.Branching
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 variable {S α : Type*} [MeasurableSpace S] [MeasurableSpace α]
   [Countable α] [MeasurableSingletonClass α]
 set_option backward.isDefEq.respectTransparency false

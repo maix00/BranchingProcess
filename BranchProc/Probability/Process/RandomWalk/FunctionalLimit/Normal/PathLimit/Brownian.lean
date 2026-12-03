@@ -38,7 +38,7 @@ map on `unitInterval`.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped Topology NNReal
+open scoped _root_.Topology _root_.NNReal
 
 @[expose] public section
 

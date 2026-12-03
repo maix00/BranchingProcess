@@ -35,7 +35,7 @@ as the integral of a squared modulus.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Complex _root_.ComplexConjugate
-open scoped InnerProductSpace
+open scoped _root_.InnerProductSpace
 
 namespace MeasureTheory.ProbabilityMeasure
 open _root_.MeasureTheory _root_.MeasureTheory.ProbabilityMeasure

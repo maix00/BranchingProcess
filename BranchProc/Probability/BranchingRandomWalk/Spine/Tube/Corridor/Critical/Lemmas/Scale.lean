@@ -24,7 +24,7 @@ namespace BranchProc
 -/
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace ProbabilityTheory.BranchingRandomWalk.Spine.CriticalCorridor
 

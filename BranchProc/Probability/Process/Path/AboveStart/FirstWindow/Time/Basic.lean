@@ -35,7 +35,7 @@ proof is kept in the internal `Time/Lemmas/Approximation` module.
 @[expose] public section
 
 open _root_.Filter
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 namespace ProbabilityTheory
 

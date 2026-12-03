@@ -7,7 +7,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 -- Neither finiteness nor a standard Borel space is needed to transport
 -- an observation's density to the information it generates.

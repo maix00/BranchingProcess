@@ -46,7 +46,7 @@ for disjoint sets, including finite families of pairwise disjoint sets.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory
@@ -66,7 +66,7 @@ for Campbell's formula, this time with a bounded integrand. Feeding in the indic
 section Thinning
 
 open _root_.Complex
-open scoped NNReal
+open scoped _root_.NNReal
 
 variable {Ω E : Type} [MeasurableSpace E] [MeasurableSpace Ω] {K : ℕ → Ω → ℕ} {X : ℕ → ℕ → Ω → E}
   {m : Measure E} [SigmaFinite m] [Nonempty E] {μ : Measure Ω} {k : ℕ} {A B : Set E}

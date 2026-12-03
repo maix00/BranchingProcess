@@ -35,7 +35,7 @@ Appendix A.3, Theorem 1.2′, under Mallein's weak reproductive condition
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Filter _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped Topology ENNReal
+open scoped _root_.Topology _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
 open _root_.ProbabilityTheory

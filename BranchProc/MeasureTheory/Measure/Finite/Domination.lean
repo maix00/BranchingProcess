@@ -48,7 +48,7 @@ set in the family:
 -/
 
 open _root_.MeasureTheory _root_.Filter
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace MeasureTheory
 open _root_.MeasureTheory

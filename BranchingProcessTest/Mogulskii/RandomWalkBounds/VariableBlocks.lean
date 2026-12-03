@@ -8,7 +8,7 @@ open BranchProc
 @[expose] public section
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.BranchProc.ProbabilityTheory.RandomWalk
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 /-- A source-style finite partition may have unequal segment lengths and a
 different oscillation event on each segment. The IID probability is the

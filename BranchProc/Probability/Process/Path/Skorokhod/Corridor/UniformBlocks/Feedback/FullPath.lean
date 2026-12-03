@@ -35,7 +35,7 @@ regularity then transfers a closed bound to the complete unit interval.
 
 namespace ProbabilityTheory
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- A successful finite feedback path stays uniformly close to its target
 line on the entire unit interval. The factor two leaves room for a direct

@@ -34,7 +34,7 @@ If nonnegative masses are multiplied by weights in a fixed interval, the
 weighted sum bounds the unweighted total after scaling by the interval ends.
 -/
 
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

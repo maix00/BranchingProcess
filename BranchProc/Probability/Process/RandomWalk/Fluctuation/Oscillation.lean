@@ -35,7 +35,7 @@ assume integrability of the all-time maximum.
 namespace ProbabilityTheory.RandomWalk
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 set_option backward.isDefEq.respectTransparency false
 
 private lemma bddAbove_displacement_tail_iff (ξ : ℕ → ℝ) (k : ℕ) :

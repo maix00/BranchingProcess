@@ -47,7 +47,7 @@ The declaration is:
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
 open _root_.ProbabilityTheory

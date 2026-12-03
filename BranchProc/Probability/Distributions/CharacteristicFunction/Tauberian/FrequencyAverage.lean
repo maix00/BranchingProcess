@@ -53,7 +53,7 @@ difference of two independent copies), not the original increment law.
 -/
 
 open _root_.MeasureTheory _root_.Set
-open scoped Interval
+open scoped _root_.Interval
 open _root_.BranchProc.Analysis.Fourier.CosineTauberian
 
 @[expose] public section

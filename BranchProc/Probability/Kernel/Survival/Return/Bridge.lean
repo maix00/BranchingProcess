@@ -46,7 +46,7 @@ the unrestricted transition mass over the total number of steps.
 public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.Kernel
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.Kernel

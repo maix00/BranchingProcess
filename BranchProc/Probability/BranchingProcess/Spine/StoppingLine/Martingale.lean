@@ -40,7 +40,7 @@ namespace ProbabilityTheory.BranchingProcess.Spine.StoppingLine
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
 open _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine (mass truncatedMass)
-open scoped ENNReal
+open scoped _root_.ENNReal
 variable {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]
   [Countable ι] [MeasurableSingletonClass ι]
 set_option backward.isDefEq.respectTransparency false

@@ -40,7 +40,7 @@ file only supplies the stable-process increment-law specialization.
 -/
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

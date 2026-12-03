@@ -37,7 +37,7 @@ of Billingsley's logarithmic path metric:
 @[expose] public section
 
 open _root_.Filter
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace Skorokhod
 

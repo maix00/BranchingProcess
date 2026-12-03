@@ -42,7 +42,7 @@ space to the function type.
 @[expose] public section
 
 open _root_.Filter _root_.Set
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 /-- Precomposition by a continuous monotone time change preserves càdlàg
 paths. -/

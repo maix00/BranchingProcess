@@ -42,7 +42,7 @@ retains a family of fixed-parameter eventual conditions.
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

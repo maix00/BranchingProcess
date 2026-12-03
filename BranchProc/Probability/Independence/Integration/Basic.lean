@@ -33,7 +33,7 @@ of measurable events.
 -/
 
 open _root_.MeasureTheory
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

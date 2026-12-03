@@ -41,7 +41,7 @@ càdlàg path.
 @[expose] public section
 
 open _root_.Filter
-open scoped NNReal UniformConvergence
+open scoped _root_.NNReal _root_.UniformConvergence
 
 namespace Skorokhod
 

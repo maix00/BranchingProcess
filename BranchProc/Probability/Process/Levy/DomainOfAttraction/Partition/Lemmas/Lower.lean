@@ -33,7 +33,7 @@ contraction are shared with the stable proof, not reimplemented here.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.Skorokhod.PathClass.StepCorridor
-open scoped Topology NNReal ENNReal
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 namespace ProbabilityTheory.IsLevyProcess
 open _root_.ProbabilityTheory

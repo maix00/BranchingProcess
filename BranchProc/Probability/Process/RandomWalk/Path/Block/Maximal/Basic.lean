@@ -31,7 +31,7 @@ for every deterministic block start.
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

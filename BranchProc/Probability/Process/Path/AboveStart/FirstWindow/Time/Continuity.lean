@@ -60,7 +60,7 @@ Erwin Bolthausen, *On a Functional Central Limit Theorem for Random Walks Condit
 namespace ProbabilityTheory
 
 open _root_.Filter
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 /-- Eligibility of a unit window is closed jointly in its path and
 starting time. -/

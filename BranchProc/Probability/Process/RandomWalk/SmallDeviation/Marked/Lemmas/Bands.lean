@@ -23,7 +23,7 @@ namespace BranchProc
   `D/2+4s ≤ R` and `0 ≤ drift · length ≤ s`.
 -/
 
-open scoped BigOperators
+open scoped _root_.BigOperators
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Marked
 open _root_.ProbabilityTheory
 

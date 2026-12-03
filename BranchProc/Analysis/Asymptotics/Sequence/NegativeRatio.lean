@@ -39,7 +39,7 @@ namespace Asymptotics
 open _root_.Asymptotics
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 theorem eventually_one_sub_le_ratio_of_additive_bound
     {I : Type*} {l : Filter I} {f g : I → ℝ} (C : ℝ)

@@ -7,7 +7,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 -- The static decomposition is sigma-finite, not restricted to finite or
 -- normalized measures. The dominating measure is arbitrary.

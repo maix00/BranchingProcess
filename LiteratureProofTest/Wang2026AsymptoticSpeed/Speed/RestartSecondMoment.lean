@@ -36,7 +36,7 @@ is local to this regression.
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Filter
-open scoped Topology ENNReal
+open scoped _root_.Topology _root_.ENNReal
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.FourthMoment
 

@@ -55,7 +55,7 @@ DOI 10.1017/CBO9780511721434.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.Set _root_.Topology
-open scoped Interval
+open scoped _root_.Interval
 
 @[expose] public section
 

@@ -48,7 +48,7 @@ this finiteness from the mapped-step lower level sets
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk
 open _root_.ProbabilityTheory

@@ -29,7 +29,7 @@ construction is the proof support for the public separability theorem in
 -/
 
 open _root_.Filter _root_.Set _root_.Topology
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace Skorokhod
 

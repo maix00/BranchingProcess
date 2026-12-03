@@ -45,7 +45,7 @@ Lemma A.7, in the proof of Chapter 3, Lemma 3.5.
 section
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Entrance.FiniteVariance.Lemmas
 open _root_.ProbabilityTheory
@@ -273,7 +273,7 @@ lemma iidSequenceLaw_measure_mul_of_finiteMovingEntranceEvent_bridge
 section StableEndpointCore
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete
 

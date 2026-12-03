@@ -42,7 +42,7 @@ Theorem 4.3, (4.11)–(4.13), DOI 10.1007/978-3-319-25372-5.
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.Finset _root_.Preorder
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- Forgetting the distinguished address sums its local product densities. -/
 theorem treeKernel_finiteHistory {S ι : Type*} [MeasurableSpace S]

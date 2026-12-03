@@ -74,7 +74,7 @@ open _root_.ProbabilityTheory
 
 open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Filter
-open scoped ENNReal
+open scoped _root_.ENNReal
 open _root_.BranchProc.Combinatorics.Selection.NSelection
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling
 

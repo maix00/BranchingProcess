@@ -66,7 +66,7 @@ endpoint modules. This is the final moment argument of Wang Yiyang,
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 

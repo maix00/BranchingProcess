@@ -38,7 +38,7 @@ used; no additional product-measure definition is introduced.
 @[expose] public section
 namespace MeasureTheory.Measure
 open _root_.MeasureTheory _root_.MeasureTheory.Measure
-open scoped ENNReal
+open scoped _root_.ENNReal
 open _root_.ProbabilityTheory
 
 set_option backward.isDefEq.respectTransparency false

@@ -53,7 +53,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 theorem measure_fullSegmentCorridorReturn_pos_of_oneJumpDecomposition
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

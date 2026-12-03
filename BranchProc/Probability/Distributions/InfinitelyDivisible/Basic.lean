@@ -42,7 +42,7 @@ root:
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.MeasureTheory.Measure _root_.BranchProc.MeasureTheory.Measure
-open scoped NNReal ENNReal
+open scoped _root_.NNReal _root_.ENNReal
 
 namespace ProbabilityTheory
 

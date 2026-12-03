@@ -27,7 +27,7 @@ The proof specializes Mathlib's `ProbabilityTheory.charFun_map_fun_finsetSum_eq_
 -/
 
 open _root_.MeasureTheory
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

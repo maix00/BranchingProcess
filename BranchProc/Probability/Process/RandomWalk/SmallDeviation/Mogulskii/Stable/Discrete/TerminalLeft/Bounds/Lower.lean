@@ -51,7 +51,7 @@ Applications* 19(4) (1975), 726--736, DOI 10.1137/1119081.
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 @[expose] public section
 

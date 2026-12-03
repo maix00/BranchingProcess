@@ -61,7 +61,7 @@ Mathematics 113, Springer (1991), DOI 10.1007/978-1-4612-0949-2.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped Topology ENNReal
+open scoped _root_.Topology _root_.ENNReal
 
 
 @[expose] public section

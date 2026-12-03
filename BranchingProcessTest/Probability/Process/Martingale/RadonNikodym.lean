@@ -8,7 +8,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 -- The density martingale accepts arbitrary preordered times, a finite
 -- changed measure, and only a sigma-finite base filtration.

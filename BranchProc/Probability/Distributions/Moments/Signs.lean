@@ -56,7 +56,7 @@ Chapter 3, Lemma 3.5.
 -/
 
 open _root_.MeasureTheory _root_.Set
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

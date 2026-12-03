@@ -47,7 +47,7 @@ internal `Lemmas/CapacityHit/` proof family.
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.Filter
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 section
 

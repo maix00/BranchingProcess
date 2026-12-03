@@ -32,7 +32,7 @@ Portmanteau lower bound for every open horizontal corridor.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

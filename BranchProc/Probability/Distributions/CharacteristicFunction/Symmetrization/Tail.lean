@@ -47,7 +47,7 @@ from a symmetrized law back to the original law.
 -/
 
 open _root_.MeasureTheory _root_.Set _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

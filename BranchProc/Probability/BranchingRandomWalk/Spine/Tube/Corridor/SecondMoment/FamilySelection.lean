@@ -40,7 +40,7 @@ N-Branching Random Walk with Infinite Offspring*, Chapter 3, Lemma 3.6.
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 @[expose] public section
 namespace ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.ProbabilityTheory

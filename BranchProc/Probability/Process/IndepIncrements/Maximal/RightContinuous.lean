@@ -42,7 +42,7 @@ included in the dense observation set, so a jump at that endpoint is retained.
 set_option backward.isDefEq.respectTransparency false
 
 open _root_.MeasureTheory _root_.Set
-open scoped ENNReal NNReal
+open scoped _root_.ENNReal _root_.NNReal
 
 namespace ProbabilityTheory.HasIndepIncrements
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.HasIndepIncrements

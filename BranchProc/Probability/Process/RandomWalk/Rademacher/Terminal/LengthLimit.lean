@@ -35,7 +35,7 @@ on page 484 of Erwin Bolthausen, *On a Functional Central Limit Theorem for Rand
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.RandomWalk
 open _root_.ProbabilityTheory

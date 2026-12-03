@@ -41,7 +41,7 @@ identically distributed sequence.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

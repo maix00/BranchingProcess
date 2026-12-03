@@ -61,7 +61,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal ENNReal BigOperators
+open scoped _root_.NNReal _root_.ENNReal _root_.BigOperators
 
 /-- Independence of the entrance segment from its translated continuation,
 used internally by the event-factorization results below. -/

@@ -67,7 +67,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.MeasureTheory.Measure _root_.BranchProc.MeasureTheory.Measure
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- At integer scale the Lévy–Khintchine exponent of a strictly stable law
 is homogeneous with exponent `α`. -/

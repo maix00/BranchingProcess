@@ -7,7 +7,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 /-- The compact-uniform ratio API is available for monotone power functions. -/
 example {ρ : ℝ} (hρ : 0 ≤ ρ) :

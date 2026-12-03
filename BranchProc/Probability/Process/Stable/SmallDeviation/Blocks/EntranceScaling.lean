@@ -67,7 +67,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The short entrance time corresponding to spatial scale `a`. -/
 noncomputable def stableEntranceHorizon (α a : ℝ) : ℝ≥0 :=

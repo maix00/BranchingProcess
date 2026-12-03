@@ -42,7 +42,7 @@ separate domain-of-attraction or Lévy-process convergence theorem.
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.BranchProc.MeasureTheory.CadlagPath
 open Skorokhod
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 @[expose] public section
 

@@ -36,7 +36,7 @@ Both statements are specific to the root-indexed $N$-selection capacity proof.
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.Filter
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 section
 

@@ -84,7 +84,7 @@ countability of its truncation-ball basis gives equality.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 set_option linter.style.haveILetI false
 

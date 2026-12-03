@@ -42,7 +42,7 @@ OscillationTube(b-a+\varepsilon)\)` for `\(\varepsilon>0\)`.
 
 namespace ProbabilityTheory
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- A uniform rational block partition covers every rational unit time. -/
 theorem exists_rationalUniformBlockTime

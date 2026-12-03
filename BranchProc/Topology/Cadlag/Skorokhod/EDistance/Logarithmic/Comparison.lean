@@ -44,9 +44,9 @@ in Patrick Billingsley, *Convergence of Probability Measures*, 1st ed., Wiley,
 
 @[expose] public section
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 open _root_.Filter _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Skorokhod
 

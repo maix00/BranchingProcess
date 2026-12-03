@@ -46,7 +46,7 @@ u^{\alpha-2}V_\mu(u)&\longrightarrow\frac{\alpha B}{2-\alpha},\\
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

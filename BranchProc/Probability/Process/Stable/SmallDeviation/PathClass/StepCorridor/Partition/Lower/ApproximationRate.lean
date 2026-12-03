@@ -26,7 +26,7 @@ namespace BranchProc
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
 

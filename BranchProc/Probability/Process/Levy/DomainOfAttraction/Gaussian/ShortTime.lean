@@ -37,7 +37,7 @@ A. A. Mogul'skii, “Small deviations in the sample function space”, Theorem 4
 set_option backward.isDefEq.respectTransparency false
 
 open _root_.Filter _root_.MeasureTheory _root_.Set
-open scoped NNReal ENNReal Topology
+open scoped _root_.NNReal _root_.ENNReal _root_.Topology
 
 namespace ProbabilityTheory.IsLevyProcess
 open _root_.ProbabilityTheory

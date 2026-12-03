@@ -51,7 +51,7 @@ q\in P_n(\omega),\ 0<k\le n
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk
 open _root_.ProbabilityTheory

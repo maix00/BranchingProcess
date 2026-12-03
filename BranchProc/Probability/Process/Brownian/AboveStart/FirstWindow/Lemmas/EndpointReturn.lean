@@ -52,7 +52,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 private noncomputable def excursionGap (q : ℝ≥0)
     (f : C(ℝ≥0, ℝ)) : ℝ≥0 :=

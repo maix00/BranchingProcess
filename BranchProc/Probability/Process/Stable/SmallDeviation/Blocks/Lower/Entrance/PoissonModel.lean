@@ -51,7 +51,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 private lemma monotone_rationalUnitCoe :
     Monotone (RationalCoordinate.toUnitInterval : RationalCoordinate.UnitInterval → unitInterval) := by

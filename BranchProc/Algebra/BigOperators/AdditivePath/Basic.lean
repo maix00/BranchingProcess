@@ -45,7 +45,7 @@ monoid, write $D_n(ξ)=∑_{k<n}ξ_k$ and $X_n=x+D_n(ξ)$.
   the restriction of `BranchProc.AdditivePath.fromIncrements` to indices $0,…,n$.
 -/
 
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

@@ -58,7 +58,7 @@ which appears in the Lévy-Khintchine representation of infinitely divisible dis
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Complex _root_.ENNReal _root_.Set
 open _root_.Filter _root_.Topology
-open scoped NNReal ENNReal ComplexConjugate
+open scoped _root_.NNReal _root_.ENNReal _root_.ComplexConjugate
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

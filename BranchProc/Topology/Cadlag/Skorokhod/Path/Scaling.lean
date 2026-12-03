@@ -32,7 +32,7 @@ for the Skorokhod J1 topology is useful independently of probability laws.
 @[expose] public section
 
 open _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace Skorokhod
 

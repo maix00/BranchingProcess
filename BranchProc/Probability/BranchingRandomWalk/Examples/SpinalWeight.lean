@@ -37,7 +37,7 @@ the spinal mean is zero, and the relative reproductive mark is `log 2`.
 namespace ProbabilityTheory.BranchingRandomWalk.Examples
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine _root_.Filter
-open scoped ENNReal Topology Classical
+open scoped _root_.ENNReal _root_.Topology _root_.Classical
 
 set_option backward.isDefEq.respectTransparency false
 

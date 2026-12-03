@@ -52,7 +52,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.Filter _root_.MeasureTheory _root_.Set _root_.Topology
-open scoped ProbabilityTheory
+open scoped _root_.ProbabilityTheory
 
 /-- A nondegenerate strictly `α`-stable probability law with `α < 2` cannot be
 concentrated on a bounded interval. The proof uses only its two-copy scaling

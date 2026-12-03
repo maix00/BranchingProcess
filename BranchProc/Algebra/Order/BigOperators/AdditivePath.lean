@@ -37,7 +37,7 @@ IID cylinder probabilities and killed-kernel applications belong to the
 probability layer.
 -/
 
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

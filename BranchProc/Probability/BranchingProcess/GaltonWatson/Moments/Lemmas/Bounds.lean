@@ -44,7 +44,7 @@ are finite, with the pointwise population bound
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingProcess.GaltonWatson
 open _root_.ProbabilityTheory

@@ -48,7 +48,7 @@ lower-finite child sets at every generation.
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

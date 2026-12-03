@@ -38,7 +38,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The future path and stopped past are independent at a finite-valued
 stopping time whose fibers depend only on the relevant past. -/

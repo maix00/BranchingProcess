@@ -28,7 +28,7 @@ approximating a path at a first-passage time.
 
 @[expose] public section
 
-open scoped NNReal Classical
+open scoped _root_.NNReal _root_.Classical
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

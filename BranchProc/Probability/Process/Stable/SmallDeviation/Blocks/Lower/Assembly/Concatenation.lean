@@ -48,7 +48,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 theorem IsStableLevyProcess.measure_prefixCorridor_succ_ge_mul
     {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]

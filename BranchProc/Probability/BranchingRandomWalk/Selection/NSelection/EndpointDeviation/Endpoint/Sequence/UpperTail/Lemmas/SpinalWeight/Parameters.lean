@@ -36,7 +36,7 @@ and errors of order `ε²`, leaving strictly positive root and capacity margins.
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 set_option backward.isDefEq.respectTransparency false
 

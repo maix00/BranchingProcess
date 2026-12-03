@@ -45,7 +45,7 @@ open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.Branching.Population
 open _root_.BranchProc.Combinatorics.Selection.NSelection
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 private theorem measurable_parentUpdate (N : ℕ) (p : Fin N) :
     Measurable (fun y : (Fin N → Option ℝ) × ℝ => (y.1 p).map (fun r => r + y.2)) := by

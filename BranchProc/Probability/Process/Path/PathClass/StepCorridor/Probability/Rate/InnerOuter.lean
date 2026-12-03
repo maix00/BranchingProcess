@@ -40,7 +40,7 @@ with `\(0<H\le E(A.inner(0))\)`.
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
 open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 open _root_.BranchProc.ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
 

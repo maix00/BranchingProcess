@@ -35,7 +35,7 @@ particular mixture `(P+Q)/2`. Native RN derivatives and singular parts are reuse
 namespace MeasureTheory.Measure
 open _root_.MeasureTheory _root_.MeasureTheory.Measure
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ ν ρ : Measure Ω}
   [SigmaFinite μ] [SigmaFinite ν] [SigmaFinite ρ]

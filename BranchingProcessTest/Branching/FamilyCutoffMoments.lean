@@ -12,7 +12,7 @@ open BranchProc
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching _root_.Filter
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.BranchProc.ProbabilityTheory.RandomWalk
-open scoped ENNReal Topology Classical
+open scoped _root_.ENNReal _root_.Topology _root_.Classical
 
 -- The rejected family at the child is inspected only when the child
 -- reproduces. It contributes one particle at time one and none at time two.

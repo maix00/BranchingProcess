@@ -8,7 +8,7 @@ open BranchProc
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable
-open scoped Topology
+open scoped _root_.Topology
 
 example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {normalization center : ℕ → ℝ}

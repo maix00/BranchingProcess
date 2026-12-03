@@ -8,7 +8,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.Complex _root_.ComplexConjugate
-open scoped InnerProductSpace
+open scoped _root_.InnerProductSpace
 
 example (μ : ProbabilityMeasure ℝ) {n : ℕ} (ξ : Fin n → ℝ) (c : Fin n → ℂ) :
     ∑ i : Fin n, ∑ j : Fin n,

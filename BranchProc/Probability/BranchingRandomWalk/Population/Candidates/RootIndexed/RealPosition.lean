@@ -45,7 +45,7 @@ open _root_.ProbabilityTheory
 
 open _root_.BranchProc.Combinatorics.UlamHarris
 open _root_.BranchProc.Combinatorics.Selection.NSelection
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 theorem childrenAtGeneration_isLowerFiniteBy_of_leftLocallyFinite
     {Root α : Type*} [DecidableEq (RootIndexed.TreeNode Root α)]

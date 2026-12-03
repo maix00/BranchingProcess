@@ -33,7 +33,7 @@ Offspring* (Fudan University, 2026), Chapter 4, Theorem 1.1, case $0<a<1$.
 -/
 
 open _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 

@@ -40,7 +40,7 @@ Erwin Bolthausen, *On a Functional Central Limit Theorem for Random Walks Condit
 namespace ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The centered first-window map with the actual finite path domain. -/
 noncomputable def centeredFirstWindowShiftFiniteHorizon (s : ℝ≥0)

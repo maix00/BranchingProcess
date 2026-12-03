@@ -40,7 +40,7 @@ declarations are:
 -/
 
 open _root_.MeasureTheory _root_.Set
-open scoped BigOperators ENNReal Matrix
+open scoped _root_.BigOperators _root_.ENNReal _root_.Matrix
 
 @[expose] public section
 

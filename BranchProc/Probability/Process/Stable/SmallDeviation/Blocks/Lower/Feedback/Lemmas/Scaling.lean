@@ -59,7 +59,7 @@ open _root_.ProbabilityTheory
 
 open _root_.Filter
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped Topology NNReal
+open scoped _root_.Topology _root_.NNReal
 
 lemma tendsto_drift_over_stableScale_zero
     (α : ℝ) (hα : 1 < α) (v : ℝ) :

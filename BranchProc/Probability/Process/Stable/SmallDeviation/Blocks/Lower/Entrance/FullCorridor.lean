@@ -50,7 +50,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 theorem IsStableLevyProcess.measure_fullSegmentCorridor_pos
     {Ω : Type*} [MeasurableSpace Ω]

@@ -19,7 +19,7 @@ namespace BranchProc
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.Set
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 section
 

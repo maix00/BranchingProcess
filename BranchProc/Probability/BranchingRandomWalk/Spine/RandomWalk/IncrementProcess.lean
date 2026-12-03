@@ -47,7 +47,7 @@ recursion.
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

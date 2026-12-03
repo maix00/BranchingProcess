@@ -10,516 +10,516 @@ import tempfile
 
 LEAN_ROOT = Path(__file__).resolve().parents[1]
 ENTRY_MODULES = (
-    "Probability.Process.Stable.Corridor.Law",
-    "Probability.Process.Stable.SmallDeviation.ShiftedCorridor",
-    "Probability.Process.Stable.SmallDeviation.RangeComparison",
-    "Probability.Process.IndepIncrements.Corridor.Blocks",
-    "Probability.Process.IndepIncrements.Corridor.Concatenation",
-    "Probability.Process.IndepIncrements.Corridor.EndpointBlocks",
-    "Probability.Process.Stable.SmallDeviation.Blocks.Upper.ArbitraryHorizon",
-    "Probability.Process.Stable.SmallDeviation.EndpointComparison",
-    "Probability.Process.Stable.SmallDeviation.EscapeRate.Basic",
-    "Probability.Process.Stable.SmallDeviation.EscapeRate.Corridor",
-    "Probability.Process.Stable.SmallDeviation.EscapeRate.Endpoint",
-    "Probability.Process.Stable.SmallDeviation.EscapeRate.Law",
+    'BranchProc.Probability.Process.Stable.Corridor.Law',
+    'BranchProc.Probability.Process.Stable.SmallDeviation.ShiftedCorridor',
+    'BranchProc.Probability.Process.Stable.SmallDeviation.RangeComparison',
+    'BranchProc.Probability.Process.IndepIncrements.Corridor.Blocks',
+    'BranchProc.Probability.Process.IndepIncrements.Corridor.Concatenation',
+    'BranchProc.Probability.Process.IndepIncrements.Corridor.EndpointBlocks',
+    'BranchProc.Probability.Process.Stable.SmallDeviation.Blocks.Upper.ArbitraryHorizon',
+    'BranchProc.Probability.Process.Stable.SmallDeviation.EndpointComparison',
+    'BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.Basic',
+    'BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.Corridor',
+    'BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.Endpoint',
+    'BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.Law',
 )
 FORBIDDEN_PREFIXES = (
-    "Probability.Process.Stable.JumpModel",
-    "Probability.Process.Stable.SmallDeviation.Blocks.ShiftComparison",
-    "Probability.Process.Stable.SmallDeviation.Blocks.Lower.Feedback",
-    "Probability.Process.Stable.SmallDeviation.Blocks.Lower.Entrance.PathSupport",
-    "Probability.Process.Path.Skorokhod.Corridor.Support",
+    'BranchProc.Probability.Process.Stable.JumpModel',
+    'BranchProc.Probability.Process.Stable.SmallDeviation.Blocks.ShiftComparison',
+    'BranchProc.Probability.Process.Stable.SmallDeviation.Blocks.Lower.Feedback',
+    'BranchProc.Probability.Process.Stable.SmallDeviation.Blocks.Lower.Entrance.PathSupport',
+    'BranchProc.Probability.Process.Path.Skorokhod.Corridor.Support',
 )
 FEEDBACK_MODULE_STEM = (
-    "Probability.Process.Stable.SmallDeviation.Blocks.Lower.Feedback"
+    'BranchProc.Probability.Process.Stable.SmallDeviation.Blocks.Lower.Feedback'
 )
 GENERAL_LAYER_BOUNDARIES = {
-    "Probability.Process.IndepIncrements.Corridor.Blocks": (
-        "Probability.Process.Stable", "Probability.Process.Levy",
-        "Probability.Process.RandomWalk", "Probability.BranchingRandomWalk",
+    'BranchProc.Probability.Process.IndepIncrements.Corridor.Blocks': (
+        'BranchProc.Probability.Process.Stable', 'BranchProc.Probability.Process.Levy',
+        'BranchProc.Probability.Process.RandomWalk', 'BranchProc.Probability.BranchingRandomWalk',
     ),
-    "Probability.Process.IndepIncrements.Corridor.Concatenation": (
-        "Probability.Process.Stable", "Probability.Process.Levy",
-        "Probability.Process.RandomWalk", "Probability.BranchingRandomWalk",
+    'BranchProc.Probability.Process.IndepIncrements.Corridor.Concatenation': (
+        'BranchProc.Probability.Process.Stable', 'BranchProc.Probability.Process.Levy',
+        'BranchProc.Probability.Process.RandomWalk', 'BranchProc.Probability.BranchingRandomWalk',
     ),
-    "Probability.Process.IndepIncrements.Corridor.EndpointBlocks": (
-        "Probability.Process.Stable", "Probability.Process.Levy",
-        "Probability.Process.RandomWalk", "Probability.BranchingRandomWalk",
+    'BranchProc.Probability.Process.IndepIncrements.Corridor.EndpointBlocks': (
+        'BranchProc.Probability.Process.Stable', 'BranchProc.Probability.Process.Levy',
+        'BranchProc.Probability.Process.RandomWalk', 'BranchProc.Probability.BranchingRandomWalk',
     ),
-    "Probability.BranchingRandomWalk.Population.Processes.Causal.Path.Survival": (
-        "Probability.Process.RandomWalk.SmallDeviation",
-        "Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation",
+    'BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Path.Survival': (
+        'BranchProc.Probability.Process.RandomWalk.SmallDeviation',
+        'BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation',
     ),
-    "Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.FamilySelection": (
-        "Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation",
-        "Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed",
+    'BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.FamilySelection': (
+        'BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation',
+        'BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed',
     ),
-    "Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.UpperTail.SpinalWeight": (
-        "Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.SecondStage",
-        "Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.UpperTail.PositiveInitialExponent",
-        "Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.UpperTail.SingleRoot",
-        "Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed",
+    'BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.UpperTail.SpinalWeight': (
+        'BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.SecondStage',
+        'BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.UpperTail.PositiveInitialExponent',
+        'BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.UpperTail.SingleRoot',
+        'BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed',
     ),
-    "Analysis.Asymptotics.Scale.Power.Basic": (
-        "Probability", "MeasureTheory", "Combinatorics",
+    'BranchProc.Analysis.Asymptotics.Scale.Power.Basic': (
+        'BranchProc.Probability', 'BranchProc.MeasureTheory', 'BranchProc.Combinatorics',
     ),
-    "Probability.BranchingRandomWalk.Spine.Path.ManyToOne.FamilySelection": (
-        "Probability.Process.RandomWalk.SmallDeviation",
-        "Probability.BranchingRandomWalk.Selection.NSelection",
+    'BranchProc.Probability.BranchingRandomWalk.Spine.Path.ManyToOne.FamilySelection': (
+        'BranchProc.Probability.Process.RandomWalk.SmallDeviation',
+        'BranchProc.Probability.BranchingRandomWalk.Selection.NSelection',
     ),
-    "Probability.BranchingRandomWalk.Spine.Tube.Corridor.FamilySelection": (
-        "Probability.BranchingRandomWalk.Selection.NSelection",
+    'BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.FamilySelection': (
+        'BranchProc.Probability.BranchingRandomWalk.Selection.NSelection',
     ),
-    "Probability.Kernel.Step.Noise.QuadraticTail": (
-        "Probability.BranchingProcess", "Probability.BranchingRandomWalk",
-        "Probability.Process.RandomWalk",
+    'BranchProc.Probability.Kernel.Step.Noise.QuadraticTail': (
+        'BranchProc.Probability.BranchingProcess', 'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.Process.RandomWalk',
     ),
-    "Combinatorics.BranchingWalk.Selection.Family.Path": (
-        "Probability",
+    'BranchProc.Combinatorics.BranchingWalk.Selection.Family.Path': (
+        'BranchProc.Probability',
     ),
-    "Probability.Kernel.Step.Noise.Map": (
-        "Probability.BranchingProcess", "Probability.BranchingRandomWalk",
-        "Probability.Process.RandomWalk",
+    'BranchProc.Probability.Kernel.Step.Noise.Map': (
+        'BranchProc.Probability.BranchingProcess', 'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.Process.RandomWalk',
     ),
-    "Probability.Kernel.Step.Noise.Restriction": (
-        "Probability.BranchingProcess", "Probability.BranchingRandomWalk",
-        "Probability.Process.RandomWalk",
+    'BranchProc.Probability.Kernel.Step.Noise.Restriction': (
+        'BranchProc.Probability.BranchingProcess', 'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.Process.RandomWalk',
     ),
-    "Probability.Kernel.Survival.Return.NoiseRestriction": (
-        "Probability.BranchingProcess", "Probability.BranchingRandomWalk",
-        "Probability.Process.RandomWalk",
+    'BranchProc.Probability.Kernel.Survival.Return.NoiseRestriction': (
+        'BranchProc.Probability.BranchingProcess', 'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.Process.RandomWalk',
     ),
-    "Combinatorics.UlamHarris.Mark.Path": (
-        "Probability", "MeasureTheory",
+    'BranchProc.Combinatorics.UlamHarris.Mark.Path': (
+        'BranchProc.Probability', 'BranchProc.MeasureTheory',
     ),
-    "MeasureTheory.Measure.Pi.WeightedPairs": (
-        "Probability", "Combinatorics",
+    'BranchProc.MeasureTheory.Measure.Pi.WeightedPairs': (
+        'BranchProc.Probability', 'BranchProc.Combinatorics',
     ),
-    "Probability.Process.Tree.Path.WeightedRecords": (
-        "Probability.BranchingProcess", "Probability.BranchingRandomWalk",
+    'BranchProc.Probability.Process.Tree.Path.WeightedRecords': (
+        'BranchProc.Probability.BranchingProcess', 'BranchProc.Probability.BranchingRandomWalk',
     ),
-    "Probability.BranchingProcess.Spine.Tree.Density.AdaptedPayoff": (
-        "Probability.BranchingRandomWalk", "Probability.Process.Tree.Line",
+    'BranchProc.Probability.BranchingProcess.Spine.Tree.Density.AdaptedPayoff': (
+        'BranchProc.Probability.BranchingRandomWalk', 'BranchProc.Probability.Process.Tree.Line',
     ),
-    "Probability.BranchingProcess.Spine.StoppingLine.ManyToOne": (
-        "Probability.BranchingRandomWalk",
+    'BranchProc.Probability.BranchingProcess.Spine.StoppingLine.ManyToOne': (
+        'BranchProc.Probability.BranchingRandomWalk',
     ),
-    "Probability.BranchingProcess.Spine.StoppingLine.Martingale": (
-        "Probability.BranchingRandomWalk",
+    'BranchProc.Probability.BranchingProcess.Spine.StoppingLine.Martingale': (
+        'BranchProc.Probability.BranchingRandomWalk',
     ),
-    "Probability.BranchingProcess.State.Observation.History": (
-        "Probability.BranchingProcess.Spine", "Probability.BranchingRandomWalk",
+    'BranchProc.Probability.BranchingProcess.State.Observation.History': (
+        'BranchProc.Probability.BranchingProcess.Spine', 'BranchProc.Probability.BranchingRandomWalk',
     ),
-    "Probability.BranchingProcess.State.StrongBranching": (
-        "Probability.BranchingProcess.Spine", "Probability.BranchingRandomWalk",
+    'BranchProc.Probability.BranchingProcess.State.StrongBranching': (
+        'BranchProc.Probability.BranchingProcess.Spine', 'BranchProc.Probability.BranchingRandomWalk',
     ),
-    "Probability.Process.Tree.Line.ConditionalExpectation": (
-        "Probability.BranchingProcess", "Probability.BranchingRandomWalk",
+    'BranchProc.Probability.Process.Tree.Line.ConditionalExpectation': (
+        'BranchProc.Probability.BranchingProcess', 'BranchProc.Probability.BranchingRandomWalk',
     ),
-    "Probability.Process.Tree.Line.Information.Boundary": (
-        "Probability.BranchingProcess", "Probability.BranchingRandomWalk",
+    'BranchProc.Probability.Process.Tree.Line.Information.Boundary': (
+        'BranchProc.Probability.BranchingProcess', 'BranchProc.Probability.BranchingRandomWalk',
     ),
-    "Probability.Process.Tree.Line.Information.Localization": (
-        "Probability.BranchingProcess", "Probability.BranchingRandomWalk",
+    'BranchProc.Probability.Process.Tree.Line.Information.Localization': (
+        'BranchProc.Probability.BranchingProcess', 'BranchProc.Probability.BranchingRandomWalk',
     ),
-    "Probability.Kernel.ConditionalExpectation": (
-        "Probability.BranchingProcess", "Probability.BranchingRandomWalk",
-        "Probability.Process.Tree",
+    'BranchProc.Probability.Kernel.ConditionalExpectation': (
+        'BranchProc.Probability.BranchingProcess', 'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.Process.Tree',
     ),
-    "MeasureTheory.Function.ConditionalExpectation.FiniteProduct": (
-        "Probability.BranchingProcess", "Probability.BranchingRandomWalk",
-        "Probability.Process.Tree",
+    'BranchProc.MeasureTheory.Function.ConditionalExpectation.FiniteProduct': (
+        'BranchProc.Probability.BranchingProcess', 'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.Process.Tree',
     ),
-    "Probability.BranchingProcess.Spine.Tree.Density.Conditional": (
-        "Probability.BranchingRandomWalk",
+    'BranchProc.Probability.BranchingProcess.Spine.Tree.Density.Conditional': (
+        'BranchProc.Probability.BranchingRandomWalk',
     ),
-    "Probability.Process.Tree.Line.Information.Pasting": (
-        "Probability.BranchingProcess", "Probability.BranchingRandomWalk",
-    ),
-    "Combinatorics.UlamHarris.Line.Supremum": (
-        "MeasureTheory", "Probability",
-    ),
-    "Probability.Process.Tree.Line.Supremum": (
-        "Probability.BranchingProcess", "Probability.BranchingRandomWalk",
-    ),
-    "Probability.BranchingProcess.State.Descendants.Disintegration": (
-        "Probability.BranchingProcess.Spine", "Probability.BranchingRandomWalk",
-    ),
-    "Probability.BranchingProcess.Spine.Tree.BranchingProperty": (
-        "Probability.BranchingRandomWalk",
-    ),
-    "Probability.Kernel.IonescuTulcea.Map": (
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-    ),
-    "Probability.BranchingProcess.State.Map": (
-        "Probability.BranchingProcess.Spine",
-        "Probability.BranchingRandomWalk",
-    ),
-    "Probability.BranchingProcess.Spine.Tree.Normal": (
-        "Probability.BranchingRandomWalk",
-    ),
-    "Probability.BranchingProcess.State.Support": (
-        "Probability.BranchingProcess.Spine",
-        "Probability.BranchingRandomWalk",
-    ),
-    "Probability.BranchingProcess.Spine.Tree.Ray": (
-        "Probability.BranchingRandomWalk",
-    ),
-    "Probability.BranchingProcess.Spine.Tree.FirstGeneration": (
-        "Probability.BranchingRandomWalk",
-    ),
-    "Probability.Kernel.DoobTransform.Basic": (
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-        "Combinatorics.BranchingWalk",
-    ),
-    "Probability.Kernel.Sum": (
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-        "Combinatorics.BranchingWalk",
-    ),
-    "Probability.BranchingProcess.Spine.Tree.Construction": (
-        "Probability.BranchingRandomWalk",
-    ),
-    "Probability.Process.Tree.Line.FirstEntrance": (
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-        "Combinatorics.BranchingWalk",
-    ),
-    "Probability.Process.Tree.Line.Truncation": (
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-        "Combinatorics.BranchingWalk",
-    ),
-    "Probability.Process.Tree.Line.PathHitting": (
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-        "Combinatorics.BranchingWalk",
-    ),
-    "Probability.Process.Tree.Line.Pasting": (
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-        "Combinatorics.BranchingWalk",
-    ),
-    "Probability.Process.Tree.Line.Information.Observations": (
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-        "Combinatorics.BranchingWalk",
-    ),
-    "Probability.Process.Tree.Line.Ancestral": (
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-        "Combinatorics.BranchingWalk",
-    ),
-    "Probability.Process.Tree.Line.Information.Stopped": (
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-        "Combinatorics.BranchingWalk",
-    ),
-    "Combinatorics.UlamHarris.Line.Order": (
-        "Combinatorics.BranchingWalk",
-        "MeasureTheory",
-        "Probability",
-    ),
-    "Combinatorics.UlamHarris.Ray": (
-        "Combinatorics.BranchingWalk",
-        "MeasureTheory",
-        "Probability",
-    ),
-    "Order.Filter.SlowDiagonal": (
-        "Analysis",
-        "MeasureTheory",
-        "Probability",
-    ),
-    "Combinatorics.Sequence.Block": (
-        "Probability",
-        "Algebra.BigOperators.AdditivePath",
-    ),
-    "Probability.Sequence.Block": (
-        "Probability.Process.RandomWalk",
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-    ),
-    "Probability.Sequence.Filtration": (
-        "Probability.Process.RandomWalk",
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-    ),
-    "Probability.Sequence.IID.Blocks.StoppingTime": (
-        "Algebra.BigOperators.AdditivePath",
-        "Probability.Process.RandomWalk",
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-    ),
-    "Probability.Sequence.IndependentPrefix": (
-        "Probability.Process.RandomWalk",
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-    ),
-    "Probability.Sequence.IID.Blocks.Prefix": (
-        "Algebra.BigOperators.AdditivePath",
-        "Algebra.Order.BigOperators.AdditivePath",
-        "Probability.Process.RandomWalk",
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-    ),
-    "Probability.Sequence.IID.Blocks.Consecutive": (
-        "Algebra.BigOperators.AdditivePath",
-        "Algebra.Order.BigOperators.AdditivePath",
-        "Probability.Process.RandomWalk",
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
+    'BranchProc.Probability.Process.Tree.Line.Information.Pasting': (
+        'BranchProc.Probability.BranchingProcess', 'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Combinatorics.UlamHarris.Line.Supremum': (
+        'BranchProc.MeasureTheory', 'BranchProc.Probability',
+    ),
+    'BranchProc.Probability.Process.Tree.Line.Supremum': (
+        'BranchProc.Probability.BranchingProcess', 'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.BranchingProcess.State.Descendants.Disintegration': (
+        'BranchProc.Probability.BranchingProcess.Spine', 'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.BranchingProcess.Spine.Tree.BranchingProperty': (
+        'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.Kernel.IonescuTulcea.Map': (
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.BranchingProcess.State.Map': (
+        'BranchProc.Probability.BranchingProcess.Spine',
+        'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.BranchingProcess.Spine.Tree.Normal': (
+        'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.BranchingProcess.State.Support': (
+        'BranchProc.Probability.BranchingProcess.Spine',
+        'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.BranchingProcess.Spine.Tree.Ray': (
+        'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.BranchingProcess.Spine.Tree.FirstGeneration': (
+        'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.Kernel.DoobTransform.Basic': (
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Combinatorics.BranchingWalk',
+    ),
+    'BranchProc.Probability.Kernel.Sum': (
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Combinatorics.BranchingWalk',
+    ),
+    'BranchProc.Probability.BranchingProcess.Spine.Tree.Construction': (
+        'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.Process.Tree.Line.FirstEntrance': (
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Combinatorics.BranchingWalk',
+    ),
+    'BranchProc.Probability.Process.Tree.Line.Truncation': (
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Combinatorics.BranchingWalk',
+    ),
+    'BranchProc.Probability.Process.Tree.Line.PathHitting': (
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Combinatorics.BranchingWalk',
+    ),
+    'BranchProc.Probability.Process.Tree.Line.Pasting': (
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Combinatorics.BranchingWalk',
+    ),
+    'BranchProc.Probability.Process.Tree.Line.Information.Observations': (
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Combinatorics.BranchingWalk',
+    ),
+    'BranchProc.Probability.Process.Tree.Line.Ancestral': (
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Combinatorics.BranchingWalk',
+    ),
+    'BranchProc.Probability.Process.Tree.Line.Information.Stopped': (
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Combinatorics.BranchingWalk',
+    ),
+    'BranchProc.Combinatorics.UlamHarris.Line.Order': (
+        'BranchProc.Combinatorics.BranchingWalk',
+        'BranchProc.MeasureTheory',
+        'BranchProc.Probability',
+    ),
+    'BranchProc.Combinatorics.UlamHarris.Ray': (
+        'BranchProc.Combinatorics.BranchingWalk',
+        'BranchProc.MeasureTheory',
+        'BranchProc.Probability',
+    ),
+    'BranchProc.Order.Filter.SlowDiagonal': (
+        'BranchProc.Analysis',
+        'BranchProc.MeasureTheory',
+        'BranchProc.Probability',
+    ),
+    'BranchProc.Combinatorics.Sequence.Block': (
+        'BranchProc.Probability',
+        'BranchProc.Algebra.BigOperators.AdditivePath',
+    ),
+    'BranchProc.Probability.Sequence.Block': (
+        'BranchProc.Probability.Process.RandomWalk',
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.Sequence.Filtration': (
+        'BranchProc.Probability.Process.RandomWalk',
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.Sequence.IID.Blocks.StoppingTime': (
+        'BranchProc.Algebra.BigOperators.AdditivePath',
+        'BranchProc.Probability.Process.RandomWalk',
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.Sequence.IndependentPrefix': (
+        'BranchProc.Probability.Process.RandomWalk',
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.Sequence.IID.Blocks.Prefix': (
+        'BranchProc.Algebra.BigOperators.AdditivePath',
+        'BranchProc.Algebra.Order.BigOperators.AdditivePath',
+        'BranchProc.Probability.Process.RandomWalk',
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.Sequence.IID.Blocks.Consecutive': (
+        'BranchProc.Algebra.BigOperators.AdditivePath',
+        'BranchProc.Algebra.Order.BigOperators.AdditivePath',
+        'BranchProc.Probability.Process.RandomWalk',
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
     ),
-    "Analysis.Asymptotics.Scale.Basic": (
-        "Probability",
+    'BranchProc.Analysis.Asymptotics.Scale.Basic': (
+        'BranchProc.Probability',
     ),
-    "Analysis.Asymptotics.Scale.Inverse.Basic": (
-        "Probability",
+    'BranchProc.Analysis.Asymptotics.Scale.Inverse.Basic': (
+        'BranchProc.Probability',
     ),
-    "Analysis.Asymptotics.Scale.Inverse.LevelMultiplicity": (
-        "Probability",
+    'BranchProc.Analysis.Asymptotics.Scale.Inverse.LevelMultiplicity': (
+        'BranchProc.Probability',
     ),
-    "Analysis.Asymptotics.Scale.Inverse.Superquadratic": (
-        "Probability",
+    'BranchProc.Analysis.Asymptotics.Scale.Inverse.Superquadratic': (
+        'BranchProc.Probability',
     ),
-    "Analysis.Asymptotics.Scale.Block.Length": (
-        "Probability",
+    'BranchProc.Analysis.Asymptotics.Scale.Block.Length': (
+        'BranchProc.Probability',
     ),
-    "Analysis.Asymptotics.Scale.Block.Partition": (
-        "Probability",
+    'BranchProc.Analysis.Asymptotics.Scale.Block.Partition': (
+        'BranchProc.Probability',
     ),
-    "Analysis.Asymptotics.Scale.Block.Count": (
-        "Probability",
+    'BranchProc.Analysis.Asymptotics.Scale.Block.Count': (
+        'BranchProc.Probability',
     ),
-    "MeasureTheory.Measure.Levy.Basic": (
-        "Probability",
+    'BranchProc.MeasureTheory.Measure.Levy.Basic': (
+        'BranchProc.Probability',
     ),
-    "MeasureTheory.Measure.CharacteristicFunction.Convolution": (
-        "Probability",
+    'BranchProc.MeasureTheory.Measure.CharacteristicFunction.Convolution': (
+        'BranchProc.Probability',
     ),
-    "MeasureTheory.Measure.CharacteristicFunction.PositiveDefinite": (
-        "Probability",
+    'BranchProc.MeasureTheory.Measure.CharacteristicFunction.PositiveDefinite': (
+        'BranchProc.Probability',
     ),
-    "Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Boundary.Basic": (
-        "Probability.Process.RandomWalk",
-        "Probability.BranchingRandomWalk",
-        "Probability.Process.Stable",
+    'BranchProc.Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Boundary.Basic': (
+        'BranchProc.Probability.Process.RandomWalk',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.Process.Stable',
     ),
-    "Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Basic": (
-        "Probability.Process.RandomWalk",
-        "Probability.BranchingRandomWalk",
-        "Probability.Process.Stable",
+    'BranchProc.Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Basic': (
+        'BranchProc.Probability.Process.RandomWalk',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.Process.Stable',
     ),
-    "MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Energy": (
-        "Probability",
-        "Probability.Process.RandomWalk",
-        "Probability.BranchingRandomWalk",
-        "Probability.Process.Stable",
+    'BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Energy': (
+        'BranchProc.Probability',
+        'BranchProc.Probability.Process.RandomWalk',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.Process.Stable',
     ),
-    "MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Approximation": (
-        "Probability",
-        "Probability.Process.RandomWalk",
-        "Probability.BranchingRandomWalk",
-        "Probability.Process.Stable",
+    'BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Approximation': (
+        'BranchProc.Probability',
+        'BranchProc.Probability.Process.RandomWalk',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.Process.Stable',
     ),
-    "Probability.Process.Path.PathClass.StepCorridor.Probability.Rate.FiniteUnion": (
-        "Probability.Process.RandomWalk",
-        "Probability.BranchingRandomWalk",
-        "Probability.Process.Stable",
+    'BranchProc.Probability.Process.Path.PathClass.StepCorridor.Probability.Rate.FiniteUnion': (
+        'BranchProc.Probability.Process.RandomWalk',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.Process.Stable',
     ),
-    "Probability.Process.Path.PathClass.StepCorridor.Probability.Rate.Approximation": (
-        "Probability.Process.RandomWalk",
-        "Probability.BranchingRandomWalk",
-        "Probability.Process.Stable",
+    'BranchProc.Probability.Process.Path.PathClass.StepCorridor.Probability.Rate.Approximation': (
+        'BranchProc.Probability.Process.RandomWalk',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.Process.Stable',
     ),
-    "Topology.Order.UnitInterval.Time": (
-        "Probability",
+    'BranchProc.Topology.Order.UnitInterval.Time': (
+        'BranchProc.Probability',
     ),
-    "Topology.Order.UnitInterval.Rational": (
-        "Probability",
+    'BranchProc.Topology.Order.UnitInterval.Rational': (
+        'BranchProc.Probability',
     ),
-    "Topology.Cadlag.Skorokhod.Path.TerminalLeft": (
-        "Probability",
+    'BranchProc.Topology.Cadlag.Skorokhod.Path.TerminalLeft': (
+        'BranchProc.Probability',
     ),
-    "MeasureTheory.MeasurableSpace.CadlagPath.TerminalLeft": (
-        "Probability.Process",
+    'BranchProc.MeasureTheory.MeasurableSpace.CadlagPath.TerminalLeft': (
+        'BranchProc.Probability.Process',
     ),
-    "MeasureTheory.MeasurableSpace.CadlagPath.PathClass.StepCorridor.Boundary": (
-        "Probability",
+    'BranchProc.MeasureTheory.MeasurableSpace.CadlagPath.PathClass.StepCorridor.Boundary': (
+        'BranchProc.Probability',
     ),
-    "MeasureTheory.Measure.CadlagPath.ContinuityTimes": (
-        "Probability",
+    'BranchProc.MeasureTheory.Measure.CadlagPath.ContinuityTimes': (
+        'BranchProc.Probability',
     ),
-    "MeasureTheory.Measure.CadlagPath.Support.Corridor": (
-        "Probability",
+    'BranchProc.MeasureTheory.Measure.CadlagPath.Support.Corridor': (
+        'BranchProc.Probability',
     ),
-    "MeasureTheory.Measure.CadlagPath.FiniteDimensional.Dense": (
-        "Probability",
+    'BranchProc.MeasureTheory.Measure.CadlagPath.FiniteDimensional.Dense': (
+        'BranchProc.Probability',
     ),
-    "MeasureTheory.Measure.CadlagPath.Tightness": (
-        "Probability",
-    ),
-    "MeasureTheory.Measure.CadlagPath.RangeCover": (
-        "Probability",
+    'BranchProc.MeasureTheory.Measure.CadlagPath.Tightness': (
+        'BranchProc.Probability',
+    ),
+    'BranchProc.MeasureTheory.Measure.CadlagPath.RangeCover': (
+        'BranchProc.Probability',
     ),
-    "MeasureTheory.Measure.CadlagPath.Corridor.Weight": (
-        "Probability",
-    ),
-    "MeasureTheory.MeasurableSpace.ContinuousMap.Oscillation": (
-        "Probability",
-    ),
-    "MeasureTheory.Measure.ContinuousMap.RangeOscillation": (
-        "Probability",
-    ),
-    "Probability.ConvergenceInDistribution.ContinuousMap.Corridor": (
-        "Probability.Process",
-    ),
-    "Probability.ConvergenceInDistribution.ContinuousMap.Oscillation": (
-        "Probability.Process",
-    ),
-    "MeasureTheory.Measure.ContinuousMap.Tightness.Oscillation": (
-        "Probability",
-    ),
-    "MeasureTheory.Measure.ContinuousMap.Tightness.Criteria": (
-        "Probability",
-    ),
-    "Algebra.Order.Monoid.Recurrence": (
-        "Probability",
-    ),
-    "Probability.ConvergenceInDistribution.ContinuousMap.FiniteDimensional": (
-        "Probability.Process",
-    ),
-    "Probability.ConvergenceInDistribution.CadlagPath.FiniteDimensional": (
-        "Probability.Process",
-    ),
-    "Analysis.Fourier.PositiveDefinite": (
-        "MeasureTheory.Measure.CharacteristicFunction",
-        "Probability",
-    ),
-    "Analysis.Fourier.CosineTauberian.Kernel": (
-        "Probability",
-    ),
-    "Analysis.Fourier.CosineTauberian.Inversion": (
-        "Probability",
-    ),
-    "Analysis.Fourier.CosineTauberian.Mellin": (
-        "Probability",
-    ),
-    "Analysis.Fourier.CosineTauberian.RegularVariation": (
-        "Probability",
-    ),
-    "Probability.Distributions.CharacteristicFunction.Symmetrization.RegularVariation": (
-        "Probability.Distributions.CharacteristicFunction.Tauberian",
-        "Probability.Distributions.Stable.Attraction",
-        "Analysis.Fourier.CosineTauberian.Inversion",
-        "Analysis.Fourier.CosineTauberian.Mellin",
-    ),
-    "Probability.Distributions.CharacteristicFunction.CosineDefect": (
-        "Probability.Distributions.CharacteristicFunction.Tauberian",
-        "Analysis.Fourier.CosineTauberian",
-    ),
-    "Probability.Distributions.CharacteristicFunction.Symmetrization.Tail": (
-        "Probability.Distributions.CharacteristicFunction.Tauberian",
-        "Analysis.Fourier.CosineTauberian.Inversion",
-        "Analysis.Fourier.CosineTauberian.Mellin",
-    ),
-    "Probability.Distributions.CharacteristicFunction.Tauberian.SecondTail": (
-        "Probability.Distributions.Stable.Attraction",
-        "Probability.BranchingRandomWalk",
-        "Combinatorics.BranchingWalk",
-    ),
-    "MeasureTheory.Measure.CharacteristicFunction.Nondegenerate": (
-        "Probability.Distributions.Stable",
-        "Probability.BranchingRandomWalk",
-        "Combinatorics.BranchingWalk",
-    ),
-    "Probability.Distributions.DomainOfAttraction.Basic": (
-        "Probability.Distributions.Stable",
-        "Probability.BranchingRandomWalk",
-        "Combinatorics.BranchingWalk",
-    ),
-    "Probability.Distributions.DomainOfAttraction.CharacteristicFunction": (
-        "Probability.Distributions.Stable",
-        "Probability.BranchingRandomWalk",
-        "Combinatorics.BranchingWalk",
-    ),
-    "Probability.Distributions.DomainOfAttraction.Block": (
-        "Probability.Distributions.Stable",
-        "Probability.BranchingRandomWalk",
-        "Combinatorics.BranchingWalk",
-    ),
-    "Probability.Distributions.Poisson.Moments": (
-        "Probability.RandomMeasure",
-        "Probability.Process",
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-        "Combinatorics.BranchingWalk",
-    ),
-    "Probability.RandomMeasure.Poisson.PointFamily.Basic": (
-        "Probability.Process.Levy",
-        "Probability.Process.Stable",
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-    ),
-    "Probability.RandomMeasure.Poisson.RandomMeasure.Basic": (
-        "Probability.Process.Levy",
-        "Probability.Process.Stable",
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-    ),
-    "Probability.RandomMeasure.Poisson.Integration.Integral": (
-        "Probability.Process.Levy",
-        "Probability.Process.Stable",
-        "Probability.BranchingProcess",
-        "Probability.BranchingRandomWalk",
-    ),
-    "Probability.Distributions.Moments.Truncated.TailIntegral": (
-        "Probability.Distributions.Stable",
-        "Probability.BranchingRandomWalk",
-        "Combinatorics.BranchingWalk",
-    ),
-    "Probability.BranchingProcess.Offspring.Law": (
-        "Probability.BranchingRandomWalk",
-        "Probability.BranchingProcess.GaltonWatson",
-    ),
-    "Probability.BranchingProcess.Offspring.Map": (
-        "Probability.BranchingRandomWalk",
-        "Probability.BranchingProcess.GaltonWatson",
-    ),
-    "Probability.BranchingProcess.Offspring.Count": (
-        "Probability.BranchingRandomWalk",
-        "Probability.BranchingProcess.GaltonWatson",
-    ),
-    "Probability.BranchingProcess.Offspring.PointMeasure": (
-        "Probability.BranchingRandomWalk",
-        "Probability.BranchingProcess.GaltonWatson",
-    ),
-    "Probability.BranchingProcess.Offspring.FieldLaw": (
-        "Probability.BranchingRandomWalk",
-        "Probability.BranchingProcess.GaltonWatson",
+    'BranchProc.MeasureTheory.Measure.CadlagPath.Corridor.Weight': (
+        'BranchProc.Probability',
+    ),
+    'BranchProc.MeasureTheory.MeasurableSpace.ContinuousMap.Oscillation': (
+        'BranchProc.Probability',
+    ),
+    'BranchProc.MeasureTheory.Measure.ContinuousMap.RangeOscillation': (
+        'BranchProc.Probability',
+    ),
+    'BranchProc.Probability.ConvergenceInDistribution.ContinuousMap.Corridor': (
+        'BranchProc.Probability.Process',
+    ),
+    'BranchProc.Probability.ConvergenceInDistribution.ContinuousMap.Oscillation': (
+        'BranchProc.Probability.Process',
+    ),
+    'BranchProc.MeasureTheory.Measure.ContinuousMap.Tightness.Oscillation': (
+        'BranchProc.Probability',
+    ),
+    'BranchProc.MeasureTheory.Measure.ContinuousMap.Tightness.Criteria': (
+        'BranchProc.Probability',
+    ),
+    'BranchProc.Algebra.Order.Monoid.Recurrence': (
+        'BranchProc.Probability',
+    ),
+    'BranchProc.Probability.ConvergenceInDistribution.ContinuousMap.FiniteDimensional': (
+        'BranchProc.Probability.Process',
+    ),
+    'BranchProc.Probability.ConvergenceInDistribution.CadlagPath.FiniteDimensional': (
+        'BranchProc.Probability.Process',
+    ),
+    'BranchProc.Analysis.Fourier.PositiveDefinite': (
+        'BranchProc.MeasureTheory.Measure.CharacteristicFunction',
+        'BranchProc.Probability',
+    ),
+    'BranchProc.Analysis.Fourier.CosineTauberian.Kernel': (
+        'BranchProc.Probability',
+    ),
+    'BranchProc.Analysis.Fourier.CosineTauberian.Inversion': (
+        'BranchProc.Probability',
+    ),
+    'BranchProc.Analysis.Fourier.CosineTauberian.Mellin': (
+        'BranchProc.Probability',
+    ),
+    'BranchProc.Analysis.Fourier.CosineTauberian.RegularVariation': (
+        'BranchProc.Probability',
+    ),
+    'BranchProc.Probability.Distributions.CharacteristicFunction.Symmetrization.RegularVariation': (
+        'BranchProc.Probability.Distributions.CharacteristicFunction.Tauberian',
+        'BranchProc.Probability.Distributions.Stable.Attraction',
+        'BranchProc.Analysis.Fourier.CosineTauberian.Inversion',
+        'BranchProc.Analysis.Fourier.CosineTauberian.Mellin',
+    ),
+    'BranchProc.Probability.Distributions.CharacteristicFunction.CosineDefect': (
+        'BranchProc.Probability.Distributions.CharacteristicFunction.Tauberian',
+        'BranchProc.Analysis.Fourier.CosineTauberian',
+    ),
+    'BranchProc.Probability.Distributions.CharacteristicFunction.Symmetrization.Tail': (
+        'BranchProc.Probability.Distributions.CharacteristicFunction.Tauberian',
+        'BranchProc.Analysis.Fourier.CosineTauberian.Inversion',
+        'BranchProc.Analysis.Fourier.CosineTauberian.Mellin',
+    ),
+    'BranchProc.Probability.Distributions.CharacteristicFunction.Tauberian.SecondTail': (
+        'BranchProc.Probability.Distributions.Stable.Attraction',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Combinatorics.BranchingWalk',
+    ),
+    'BranchProc.MeasureTheory.Measure.CharacteristicFunction.Nondegenerate': (
+        'BranchProc.Probability.Distributions.Stable',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Combinatorics.BranchingWalk',
+    ),
+    'BranchProc.Probability.Distributions.DomainOfAttraction.Basic': (
+        'BranchProc.Probability.Distributions.Stable',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Combinatorics.BranchingWalk',
+    ),
+    'BranchProc.Probability.Distributions.DomainOfAttraction.CharacteristicFunction': (
+        'BranchProc.Probability.Distributions.Stable',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Combinatorics.BranchingWalk',
+    ),
+    'BranchProc.Probability.Distributions.DomainOfAttraction.Block': (
+        'BranchProc.Probability.Distributions.Stable',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Combinatorics.BranchingWalk',
+    ),
+    'BranchProc.Probability.Distributions.Poisson.Moments': (
+        'BranchProc.Probability.RandomMeasure',
+        'BranchProc.Probability.Process',
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Combinatorics.BranchingWalk',
+    ),
+    'BranchProc.Probability.RandomMeasure.Poisson.PointFamily.Basic': (
+        'BranchProc.Probability.Process.Levy',
+        'BranchProc.Probability.Process.Stable',
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.RandomMeasure.Poisson.RandomMeasure.Basic': (
+        'BranchProc.Probability.Process.Levy',
+        'BranchProc.Probability.Process.Stable',
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.RandomMeasure.Poisson.Integration.Integral': (
+        'BranchProc.Probability.Process.Levy',
+        'BranchProc.Probability.Process.Stable',
+        'BranchProc.Probability.BranchingProcess',
+        'BranchProc.Probability.BranchingRandomWalk',
+    ),
+    'BranchProc.Probability.Distributions.Moments.Truncated.TailIntegral': (
+        'BranchProc.Probability.Distributions.Stable',
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Combinatorics.BranchingWalk',
+    ),
+    'BranchProc.Probability.BranchingProcess.Offspring.Law': (
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.BranchingProcess.GaltonWatson',
+    ),
+    'BranchProc.Probability.BranchingProcess.Offspring.Map': (
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.BranchingProcess.GaltonWatson',
+    ),
+    'BranchProc.Probability.BranchingProcess.Offspring.Count': (
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.BranchingProcess.GaltonWatson',
+    ),
+    'BranchProc.Probability.BranchingProcess.Offspring.PointMeasure': (
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.BranchingProcess.GaltonWatson',
+    ),
+    'BranchProc.Probability.BranchingProcess.Offspring.FieldLaw': (
+        'BranchProc.Probability.BranchingRandomWalk',
+        'BranchProc.Probability.BranchingProcess.GaltonWatson',
     ),
 }
-RANDOM_WALK_LAYER_PREFIX = "Probability.Process.RandomWalk"
+RANDOM_WALK_LAYER_PREFIX = 'BranchProc.Probability.Process.RandomWalk'
 RANDOM_WALK_FORBIDDEN_PREFIXES = (
-    "Combinatorics.Branching",
-    "Combinatorics.BranchingWalk",
-    "Probability.BranchingProcess",
-    "Probability.BranchingRandomWalk",
+    'BranchProc.Combinatorics.Branching',
+    'BranchProc.Combinatorics.BranchingWalk',
+    'BranchProc.Probability.BranchingProcess',
+    'BranchProc.Probability.BranchingRandomWalk',
 )
 ADDITIVE_PATH_LAYER_PREFIXES = (
-    "Algebra.BigOperators.AdditivePath",
-    "Algebra.Order.BigOperators.AdditivePath",
+    'BranchProc.Algebra.BigOperators.AdditivePath',
+    'BranchProc.Algebra.Order.BigOperators.AdditivePath',
 )
 ADDITIVE_PATH_FORBIDDEN_PREFIXES = (
-    "Probability",
-    "Combinatorics.BranchingWalk",
+    'BranchProc.Probability',
+    'BranchProc.Combinatorics.BranchingWalk',
 )
 LEAN_IMPORT_PARSER = Path(__file__).resolve().with_name("parse_lean_imports.lean")
 MODULE_SYSTEM_REQUIRED_MODULES = (
-    "Probability.Process.Stable.SmallDeviation.EscapeRate.Basic",
-    "Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Basic",
-    "Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Transfer",
+    'BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.Basic',
+    'BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Basic',
+    'BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Transfer',
 )
 
 
@@ -758,8 +758,7 @@ def inspect_general_layer_boundaries(
 
 def inspect_literature_test_boundaries(import_graph: dict[str, list[str]]) -> list[str]:
     """Required production and regression modules cannot depend on advisory proofs."""
-    required_roots = {"Algebra", "Analysis", "Combinatorics", "LinearAlgebra",
-                      "MeasureTheory", "Order", "Probability", "Topology", "BranchingProcessTest"}
+    required_roots = {"BranchProc", "BranchingProcessTest"}
     return [
         f"Required module imports advisory literature proof: {module} -> {imported}"
         for module, dependencies in import_graph.items()

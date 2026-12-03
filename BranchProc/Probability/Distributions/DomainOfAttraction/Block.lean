@@ -33,7 +33,7 @@ that its contribution vanishes at the spatial scale being used.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped Topology BigOperators
+open scoped _root_.Topology _root_.BigOperators
 
 @[expose] public section
 

@@ -51,7 +51,7 @@ increment vectors of `X` and `Y` have the same law:
 -/
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

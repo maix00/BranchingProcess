@@ -39,7 +39,7 @@ argument does not invoke a compactness theorem already assuming càdlàg paths.
 set_option backward.isDefEq.respectTransparency false
 
 open _root_.Filter _root_.MeasureTheory _root_.Set
-open scoped Topology ENNReal NNReal
+open scoped _root_.Topology _root_.ENNReal _root_.NNReal
 
 namespace ProbabilityTheory.HasIndepIncrements
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.HasIndepIncrements

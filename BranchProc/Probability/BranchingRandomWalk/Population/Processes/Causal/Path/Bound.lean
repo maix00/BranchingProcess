@@ -47,7 +47,7 @@ Writing `P^{(r)}` for the restarted selected population from root `r`, and
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal BigOperators
+open scoped _root_.ENNReal _root_.BigOperators
 
 namespace ProbabilityTheory.BranchingRandomWalk
 open _root_.ProbabilityTheory

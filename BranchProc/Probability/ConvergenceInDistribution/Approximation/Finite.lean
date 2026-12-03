@@ -31,7 +31,7 @@ namespace MeasureTheory
 open _root_.MeasureTheory
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- A converging-together principle for random variables coupled to

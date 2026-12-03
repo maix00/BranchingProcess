@@ -35,7 +35,7 @@ proof of Lemma 2.5, arXiv:1510.00602v2.
 namespace ProbabilityTheory.Kernel
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.Kernel
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Filter
-open scoped ENNReal Topology Classical
+open scoped _root_.ENNReal _root_.Topology _root_.Classical
 
 set_option backward.isDefEq.respectTransparency false
 

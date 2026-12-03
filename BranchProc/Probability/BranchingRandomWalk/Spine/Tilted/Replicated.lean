@@ -35,7 +35,7 @@ or biased-law construction is introduced.
 namespace ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 /-- Identical finite offspring turn the sum of slot weights into the
 multiplicity times the scalar exponential weight. -/

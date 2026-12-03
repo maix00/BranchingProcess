@@ -32,7 +32,7 @@ Theorem 4, §5 (1974), DOI:10.1137/1119081.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Set
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory.IsLevyProcess
 open _root_.ProbabilityTheory

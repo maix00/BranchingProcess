@@ -30,7 +30,7 @@ Ann. Probab. 4(3) (1976), 480--485, DOI 10.1214/aop/1176996098.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

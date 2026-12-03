@@ -33,7 +33,7 @@ Let $b$ bound the probability of one finite-block prefix excursion.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

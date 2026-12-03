@@ -70,7 +70,7 @@ open _root_.BranchProc.Combinatorics.UlamHarris
 
 namespace Combinatorics.Branching
 
-open _root_.Combinatorics.Branching.Selection
+open _root_.BranchProc.Combinatorics.Branching.Selection
 
 set_option linter.style.haveILetI false
 

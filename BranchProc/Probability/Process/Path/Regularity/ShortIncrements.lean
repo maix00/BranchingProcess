@@ -30,7 +30,7 @@ sequence selection reduces the assertion to native a.e.-to-in-measure convergenc
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology NNReal ENNReal
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

@@ -47,7 +47,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Centering the rational restriction of a stable process commutes with
 stable scaling in distribution. -/

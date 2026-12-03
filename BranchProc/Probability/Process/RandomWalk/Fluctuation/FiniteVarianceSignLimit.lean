@@ -48,7 +48,7 @@ Lemma 2.1 (Ann. Inst. H. Poincaré Probab. Statist. 44(1) (2008),
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal NNReal BigOperators
+open scoped _root_.ENNReal _root_.NNReal _root_.BigOperators
 
 namespace ProbabilityTheory.RandomWalk
 open _root_.ProbabilityTheory

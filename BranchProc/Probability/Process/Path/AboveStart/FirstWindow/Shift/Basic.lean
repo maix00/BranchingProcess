@@ -44,7 +44,7 @@ Ann. Probab. 4(3) (1976), 480--485, DOI 10.1214/aop/1176996098.
 namespace ProbabilityTheory
 
 open _root_.Filter
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 /-- Shift to the first unrestricted eligible unit window; use the
 constant path $-1$ when the first-window time is infinite. -/

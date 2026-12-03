@@ -39,7 +39,7 @@ Appendix A, equation (A.3) and the paragraph following it
 (arXiv:cond-mat/9905252).
 -/
 
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

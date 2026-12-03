@@ -32,7 +32,7 @@ $\lambda_N=\cos(\pi/(N+1))$.  The public declarations are:
 -/
 
 open _root_.Filter _root_.Topology
-open scoped BigOperators Matrix
+open scoped _root_.BigOperators _root_.Matrix
 
 
 @[expose] public section

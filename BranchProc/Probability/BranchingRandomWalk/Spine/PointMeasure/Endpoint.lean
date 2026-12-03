@@ -75,7 +75,7 @@ is `endpointIterate` under the `θ`-tilted law, while the unweighted iterate is
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 open _root_.BranchProc.ProbabilityTheory.RandomWalk
 
 @[expose] public section

@@ -29,7 +29,7 @@ this proof and the path-space metric instance is kept under `Logarithmic/Lemmas/
 @[expose] public section
 
 open _root_.Filter _root_.Set
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace Skorokhod
 

@@ -12,7 +12,7 @@ open BranchProc
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Filter _root_.BranchProc.Combinatorics.Branching
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
-open scoped Topology
+open scoped _root_.Topology
 
 -- Public contract regression: the speed formula accepts the original weak
 -- reproductive tail and leftmost first moment. No finite cross weight or

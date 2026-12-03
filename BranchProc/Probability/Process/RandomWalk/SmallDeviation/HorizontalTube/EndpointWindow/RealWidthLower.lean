@@ -54,7 +54,7 @@ Trajectories,” *Theory of Probability and Its Applications* 19(4) (1975),
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

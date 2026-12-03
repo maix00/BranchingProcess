@@ -35,7 +35,7 @@ geometric limit and is intentionally not hidden in this theorem.
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 @[expose] public section
 

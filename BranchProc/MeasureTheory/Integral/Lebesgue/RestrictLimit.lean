@@ -42,7 +42,7 @@ namespace MeasureTheory
 open _root_.MeasureTheory
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 /-- The integral of an integrable nonnegative weight over a measurable set
 tends to zero when almost every point eventually leaves the set. -/

@@ -27,7 +27,7 @@ used by the Mogul'skii formalization. The configured test runner checks the
 transitive axioms printed below.
 -/
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 #check Skorokhod.terminalLeftPath
 #check MeasureTheory.CadlagPath.measurable_terminalLeftValue

@@ -22,7 +22,7 @@ variation assumptions.
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.BranchProc.ProbabilityTheory.RandomWalk
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
-open scoped Topology
+open scoped _root_.Topology
 
 example {α : ℝ} {ν : Measure ℝ} {τ K : ℝ} {a : ℕ → ℝ}
     (hα : 0 < α) (hτ : 0 < τ) (hK : 0 < K)

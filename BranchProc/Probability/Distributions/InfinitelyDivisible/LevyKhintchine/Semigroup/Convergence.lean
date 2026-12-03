@@ -28,7 +28,7 @@ namespace BranchProc
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Complex _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

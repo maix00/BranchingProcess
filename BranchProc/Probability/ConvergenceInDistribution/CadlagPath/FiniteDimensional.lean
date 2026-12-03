@@ -37,7 +37,7 @@ results are in `MeasureTheory.Measure.CadlagPath.FiniteDimensional.Dense`.
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory
 open _root_.BranchProc.MeasureTheory.CadlagPath
 open _root_.BranchProc.Skorokhod
-open scoped Topology
+open scoped _root_.Topology
 
 namespace ProbabilityTheory.CadlagPath
 open _root_.ProbabilityTheory

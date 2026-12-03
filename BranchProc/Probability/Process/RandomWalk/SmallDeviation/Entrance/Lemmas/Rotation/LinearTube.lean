@@ -58,7 +58,7 @@ the proof of Chapter 3, Lemma 3.5. General cyclic-sum identities remain at
 
 section
 
-open scoped BigOperators
+open scoped _root_.BigOperators
 open _root_.MeasureTheory _root_.Fin _root_.BranchProc.Fin
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Entrance

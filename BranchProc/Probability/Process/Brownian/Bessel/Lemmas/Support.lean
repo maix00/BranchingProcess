@@ -35,7 +35,7 @@ Together these declarations form the single-client proof chain for
 section
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 namespace ProbabilityTheory.BrownianBessel3
 open _root_.ProbabilityTheory

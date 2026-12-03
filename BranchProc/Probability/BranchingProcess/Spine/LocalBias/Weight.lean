@@ -40,7 +40,7 @@ namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.Finset _root_.Preorder
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 noncomputable def stepWeight {S ι : Type*} (B : LocalBias S ι)
     (o : Option S) (ξ : Step ι S) (i : ι) : ℝ≥0∞ := by

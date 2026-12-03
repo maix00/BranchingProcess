@@ -29,7 +29,7 @@ They use Mathlib's `iIndepFun.indepFun_finset`, `IndepFun.integral_fun_mul_eq_mu
 -/
 
 open _root_.MeasureTheory
-open scoped BigOperators ENNReal
+open scoped _root_.BigOperators _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

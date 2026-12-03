@@ -33,7 +33,7 @@ namespace ProbabilityTheory.Kernel
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.Kernel
 
 open _root_.MeasureTheory
-open scoped ENNReal ProbabilityTheory
+open scoped _root_.ENNReal _root_.ProbabilityTheory
 
 variable {S : Type*} [MeasurableSpace S]
 

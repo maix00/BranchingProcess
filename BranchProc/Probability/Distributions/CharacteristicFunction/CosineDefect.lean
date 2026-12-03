@@ -30,7 +30,7 @@ function formulas. It is independent of the Tauberian inversion kernel.
 -/
 
 open _root_.MeasureTheory
-open scoped Complex
+open scoped _root_.Complex
 
 @[expose] public section
 

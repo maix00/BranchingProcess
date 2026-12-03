@@ -8,7 +8,7 @@ open BranchProc
 
 open _root_.MeasureTheory
 open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace Skorokhod.PathClass.StepCorridorTest
 

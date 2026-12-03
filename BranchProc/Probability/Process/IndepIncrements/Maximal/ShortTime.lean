@@ -36,7 +36,7 @@ moment-free Ottaviani inequality; R. M. Dudley, *Uniform Central Limit Theorems*
 set_option backward.isDefEq.respectTransparency false
 
 open _root_.Filter _root_.MeasureTheory _root_.Set
-open scoped NNReal ENNReal Topology
+open scoped _root_.NNReal _root_.ENNReal _root_.Topology
 
 namespace ProbabilityTheory.HasIndepIncrements
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.HasIndepIncrements

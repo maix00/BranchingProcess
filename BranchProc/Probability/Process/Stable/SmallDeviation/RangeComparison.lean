@@ -51,7 +51,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.Filter
-open scoped NNReal ENNReal Topology
+open scoped _root_.NNReal _root_.ENNReal _root_.Topology
 
 /-- The centered corridor of half-width `a` is contained in the range event
 of total width `2a`. -/

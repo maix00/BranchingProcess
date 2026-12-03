@@ -56,7 +56,7 @@ DOI 10.1007/978-3-030-61871-1).
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingProcess.State
 open _root_.ProbabilityTheory

@@ -25,7 +25,7 @@ observable and its measurability theorem are owned by
 `Combinatorics/BranchingWalk/Step/Measure/ExponentialWeight.lean`.
 -/
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

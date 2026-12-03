@@ -26,7 +26,7 @@ open _root_.BranchProc.ProbabilityTheory.RandomWalk
 open ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete
 open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 noncomputable section
 

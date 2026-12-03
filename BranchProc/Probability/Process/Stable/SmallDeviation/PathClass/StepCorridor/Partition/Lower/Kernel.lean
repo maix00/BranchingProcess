@@ -32,7 +32,7 @@ The resulting kernel has the same escape rate as a centered range tube.
 
 open _root_.Filter _root_.MeasureTheory
 open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 @[expose] public section
 

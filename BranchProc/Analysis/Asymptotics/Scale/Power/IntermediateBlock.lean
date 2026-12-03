@@ -37,7 +37,7 @@ power regimes and bound a finite entrance-plus-block allocation.
 @[expose] public section
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Asymptotics
 open _root_.Asymptotics

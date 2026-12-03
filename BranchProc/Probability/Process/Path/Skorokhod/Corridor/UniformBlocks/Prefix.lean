@@ -44,7 +44,7 @@ its translated increment on block `k` is
 namespace ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The rational boundary after `k` uniform blocks, clamped at the final
 boundary so it is defined for every natural index. -/

@@ -68,7 +68,7 @@ probability bounded split:
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 section
 

@@ -53,7 +53,7 @@ and integral formulas follow from these sums and Mathlib's Poisson integration A
 
 @[expose] public section
 
-open scoped ENNReal NNReal Nat
+open scoped _root_.ENNReal _root_.NNReal _root_.Nat
 open _root_.MeasureTheory _root_.Real _root_.Complex _root_.Finset
 
 namespace ProbabilityTheory

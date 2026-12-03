@@ -34,7 +34,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The exact entrance event in Mogulskii's comparison is a nonempty open
 Skorokhod set. Its positivity follows if the straight path to `c-b` belongs

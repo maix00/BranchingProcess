@@ -45,7 +45,7 @@ namespace Combinatorics.Branching
 
 open _root_.BranchProc.Combinatorics.UlamHarris
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- A measurable eligibility predicate gives a measurable distinguished-child assignment. -/
 theorem Step.distinguishChild_measurable {ι S : Type*}
     [MeasurableSpace S] [MeasurableSpace ι] [MeasurableSingletonClass ι]

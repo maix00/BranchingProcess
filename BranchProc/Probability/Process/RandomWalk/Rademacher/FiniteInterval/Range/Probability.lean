@@ -45,7 +45,7 @@ declarations are:
 -/
 
 open _root_.MeasureTheory _root_.Set
-open scoped BigOperators ENNReal
+open scoped _root_.BigOperators _root_.ENNReal
 
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.Rademacher.FiniteInterval
 

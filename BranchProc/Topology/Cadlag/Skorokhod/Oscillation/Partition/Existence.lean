@@ -38,7 +38,7 @@ interval cover at the finitely selected centers.
 @[expose] public section
 
 open _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Skorokhod
 

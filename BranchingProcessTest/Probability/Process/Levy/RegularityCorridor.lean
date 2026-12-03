@@ -14,7 +14,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Skorokhod _root_.Set
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 /-!
 Right-continuous coordinatewise modifications are compared under an arbitrary

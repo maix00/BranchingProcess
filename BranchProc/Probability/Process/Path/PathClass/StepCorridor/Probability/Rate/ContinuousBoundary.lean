@@ -44,7 +44,7 @@ outer measures.
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.MeasureTheory.Measure _root_.BranchProc.MeasureTheory.Measure
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 @[expose] public section
 

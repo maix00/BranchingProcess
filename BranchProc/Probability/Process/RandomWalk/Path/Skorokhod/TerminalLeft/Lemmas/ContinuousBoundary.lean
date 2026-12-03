@@ -34,7 +34,7 @@ This module contains the non-reusable construction and measurability steps for
 
 open _root_.MeasureTheory
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace ProbabilityTheory.RandomWalk
 open _root_.ProbabilityTheory

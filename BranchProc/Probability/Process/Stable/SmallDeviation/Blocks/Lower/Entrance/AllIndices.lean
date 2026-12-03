@@ -43,7 +43,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- If `0 < F_μ(0) < 1`, the unit-time corridor event with terminal window
 `(c-b-ε,c-b+ε)` has positive probability for every strictly stable index

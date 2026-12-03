@@ -62,7 +62,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 private def returnBin (coreLower coreUpper : ℝ) : Bool → Set ℝ
   | false => Set.Ioo coreLower 0

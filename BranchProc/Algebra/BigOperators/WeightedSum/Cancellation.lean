@@ -45,7 +45,7 @@ For `Z = ∑ i ∈ s, w i ≠ 0`, `normalized_weight_sum_eq_one` states
 
 @[expose] public section
 
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 namespace Finset
 open _root_.Finset

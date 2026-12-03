@@ -39,7 +39,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- A finite-valued stopping time has a Brownian future increment path
 with the original Brownian path law. The stopping-time hypothesis is

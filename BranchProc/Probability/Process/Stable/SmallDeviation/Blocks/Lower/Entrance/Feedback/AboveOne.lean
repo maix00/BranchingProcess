@@ -46,7 +46,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The complete-path feedback tube supplies the exact positive entrance
 factor needed in the interval comparison, with an open endpoint window. -/

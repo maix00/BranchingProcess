@@ -47,7 +47,7 @@ namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.As
 
 open _root_.BranchProc.Combinatorics.Branching
 open _root_.BranchProc.Combinatorics.Selection.NSelection
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- The ranked state after one generation of an admissible countable-offspring
 batch. -/

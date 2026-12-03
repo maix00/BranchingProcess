@@ -60,6 +60,7 @@ private lemma sqrt_div_sq_of_pos {x q : ℝ} (hx : 0 ≤ x) (hq : 0 < q) :
     Real.sqrt (x / q ^ 2) = Real.sqrt x / q := by
   rw [Real.sqrt_div hx, Real.sqrt_sq_eq_abs, abs_of_pos hq]
 
+set_option maxHeartbeats 400000 in
 /-- The `α = 2` spectral-window construction admits parameters whose lower
 rate approaches the sharp Brownian constant. The choice is explicit:
 `p = 1/C`, `q = 1 - 10/C`, and `δ = p/(100√C)`. -/

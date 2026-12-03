@@ -31,7 +31,7 @@ Appendix A.3. The generic convergence criterion is owned by
 -/
 
 open _root_.MeasureTheory _root_.Filter _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
 open _root_.ProbabilityTheory
 open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris

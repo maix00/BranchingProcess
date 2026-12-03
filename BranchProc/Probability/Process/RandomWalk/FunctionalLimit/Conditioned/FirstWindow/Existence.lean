@@ -34,7 +34,7 @@ Section 3.1, equation (17), DOI 10.1214/12-AIHP487.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.RandomWalk.FunctionalLimit.Conditioned
 open _root_.ProbabilityTheory

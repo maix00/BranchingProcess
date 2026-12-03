@@ -45,7 +45,7 @@ so the stable and general Lévy interfaces use the same path realization.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

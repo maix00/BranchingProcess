@@ -38,7 +38,7 @@ large-drawdown estimate.
 attribute [local instance] Classical.propDecidable Classical.decEq
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 section
 

@@ -67,7 +67,7 @@ the sign of `\(f(t_{k-1})-v t_{k-1}\)`.
 namespace ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The sign of the endpoint error is read from the stopped past path. -/
 def feedbackPrefixNonnegative (target : ℝ) :

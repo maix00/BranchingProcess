@@ -42,7 +42,7 @@ sufficiently late indices implies tightness of the full sequence range:
 @[expose] public section
 
 open _root_.Set
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace MeasureTheory
 open _root_.MeasureTheory

@@ -26,7 +26,7 @@ kept as an internal proof lemma.
 -/
 
 open _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace Skorokhod
 

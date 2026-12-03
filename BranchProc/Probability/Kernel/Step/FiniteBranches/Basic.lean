@@ -37,7 +37,7 @@ finiteness is required only of the branch index type.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Set
-open scoped BigOperators ENNReal
+open scoped _root_.BigOperators _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

@@ -33,7 +33,7 @@ open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
 open _root_.BranchProc.Combinatorics.Branching.Population _root_.BranchProc.Combinatorics.Selection.NSelection
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- The actual next population and the full offspring-batch selection have
 identical position counting measures on each current-population cell. -/

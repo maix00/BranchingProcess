@@ -42,7 +42,7 @@ The underlying additive path arithmetic is in
 -/
 
 open _root_.MeasureTheory
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

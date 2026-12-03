@@ -34,7 +34,7 @@ stochastic process.
 
 @[expose] public section
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory
 

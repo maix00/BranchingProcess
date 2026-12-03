@@ -14,7 +14,7 @@ open BranchProc
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching Combinatorics.UlamHarris
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.BranchProc.ProbabilityTheory.Process.Path
-open scoped ENNReal Classical
+open scoped _root_.ENNReal _root_.Classical
 
 -- At horizon zero the initial root is the successful terminal particle.
 -- This uses only finite family weight, and admits laws with empty offspring;

@@ -50,7 +50,7 @@ For \(s<t\), let \(q_\tau(s,t)=(\tau(t)-\tau(s))/(t-s)\). Then
 
 @[expose] public section
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace Skorokhod
 

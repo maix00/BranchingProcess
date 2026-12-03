@@ -47,7 +47,7 @@ prove convergence in distribution on the Skorokhod $J_1$ path space:
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 namespace ProbabilityTheory.RandomWalk.FunctionalLimit.Stable
 open _root_.ProbabilityTheory

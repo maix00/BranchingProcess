@@ -33,7 +33,7 @@ retained child mark, not merely the number or positions of retained children.
 @[expose] public section
 namespace Combinatorics.Branching
 open _root_.BranchProc.Combinatorics.UlamHarris
-open scoped Classical
+open scoped _root_.Classical
 
 set_option backward.isDefEq.respectTransparency false
 

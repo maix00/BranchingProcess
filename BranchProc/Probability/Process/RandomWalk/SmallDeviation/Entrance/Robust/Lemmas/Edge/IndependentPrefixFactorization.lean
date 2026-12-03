@@ -40,7 +40,7 @@ Appendix A.2, Lemma A.7, used in the proof of Chapter 3, Lemma 3.5.
 section
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Entrance
 open _root_.ProbabilityTheory

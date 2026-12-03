@@ -34,7 +34,7 @@ test functions, then uses their measure-determining property.
 @[expose] public section
 
 open _root_.Filter
-open scoped ENNReal NNReal
+open scoped _root_.ENNReal _root_.NNReal
 
 namespace MeasureTheory
 open _root_.MeasureTheory

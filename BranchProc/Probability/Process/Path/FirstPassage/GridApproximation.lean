@@ -57,7 +57,7 @@ reflection at the selected times is stated separately in
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped NNReal Classical
+open scoped _root_.NNReal _root_.Classical
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

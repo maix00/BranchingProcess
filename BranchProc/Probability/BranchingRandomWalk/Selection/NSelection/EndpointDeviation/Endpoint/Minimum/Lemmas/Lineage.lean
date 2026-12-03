@@ -64,7 +64,7 @@ $\mu$. The fourth-moment bound assumes $L$ has a finite leftmost fourth moment.
 
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 set_option maxHeartbeats 1000000
 

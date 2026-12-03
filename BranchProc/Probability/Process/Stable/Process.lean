@@ -39,7 +39,7 @@ P\{\omega:t\mapsto X(t,\omega)\text{ is càdlàg}\}=1.
 -/
 
 open _root_.MeasureTheory _root_.Set
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

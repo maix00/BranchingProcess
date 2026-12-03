@@ -41,7 +41,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 theorem IsStableLevyProcess.measure_fullEntrance_pos_indexOne
     {Ω : Type*} [MeasurableSpace Ω]

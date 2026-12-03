@@ -38,7 +38,7 @@ For real paths, positive scaling by \(c\) pulls width \(b\) back to
 \(b/c\) when \(c>0\).
 -/
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

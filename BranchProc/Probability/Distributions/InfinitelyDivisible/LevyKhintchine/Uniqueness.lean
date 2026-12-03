@@ -74,7 +74,7 @@ d\rho_T(x)&=\frac{\sigma^2}{6}\,d\delta_0(x)
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ENNReal _root_.Set
-open scoped NNReal ENNReal Real
+open scoped _root_.NNReal _root_.ENNReal _root_.Real
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

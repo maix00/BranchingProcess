@@ -36,7 +36,7 @@ dense-coordinate theorem is applied.
 namespace ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 theorem measure_rationalCorridorReturn_le_fullSegmentCorridorReturn_enlarged
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

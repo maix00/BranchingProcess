@@ -44,7 +44,7 @@ the N-Branching Random Walk with Infinite Offspring* (Fudan University,
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped BigOperators ENNReal
+open scoped _root_.BigOperators _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.Lemmas
 open _root_.ProbabilityTheory

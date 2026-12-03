@@ -40,7 +40,7 @@ on the complete graph*, arXiv:2512.23266 (2025). The exponent condition
 @[expose] public section
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 

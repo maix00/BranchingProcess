@@ -38,7 +38,7 @@ identifies the normalized-step laws with horizontal-tube events.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

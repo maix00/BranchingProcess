@@ -64,7 +64,7 @@ At index one the original sine-centering condition remains explicit.
 set_option backward.isDefEq.respectTransparency false
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.ProbabilityTheory.RandomWalk _root_.Set
-open scoped Topology NNReal ENNReal
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 namespace LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions
 

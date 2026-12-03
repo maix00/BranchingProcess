@@ -15,7 +15,7 @@ open BranchProc
 
 @[expose] public section
 open _root_.Preorder _root_.Finset _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.UlamHarris _root_.BranchProc.Combinatorics.Branching
-open scoped ENNReal
+open scoped _root_.ENNReal
 namespace OptionalSpinalCompensationExamples
 open _root_.Classical
 abbrev Path := Π n : ℕ, (Unit × (Fin n → Bool)) → Option Unit

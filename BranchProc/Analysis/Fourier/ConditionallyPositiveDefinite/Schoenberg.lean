@@ -45,7 +45,7 @@ matrices.
 @[expose] public section
 
 open _root_.Complex _root_.ComplexConjugate _root_.Finset _root_.Filter _root_.Topology _root_.Matrix
-open scoped NNReal ENNReal ComplexOrder
+open scoped _root_.NNReal _root_.ENNReal _root_.ComplexOrder
 
 /-! ## Schoenberg's theorem -/
 

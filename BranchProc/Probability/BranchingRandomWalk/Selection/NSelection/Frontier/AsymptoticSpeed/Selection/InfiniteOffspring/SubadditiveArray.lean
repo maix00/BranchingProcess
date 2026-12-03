@@ -32,7 +32,7 @@ namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.As
 
 open _root_.BranchProc.Combinatorics.Branching
 open _root_.BranchProc.Combinatorics.Selection.NSelection
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- Under an increasing slot enumeration with one leftmost child for every
 parent, the absolute displacement of the left endpoint is controlled by the

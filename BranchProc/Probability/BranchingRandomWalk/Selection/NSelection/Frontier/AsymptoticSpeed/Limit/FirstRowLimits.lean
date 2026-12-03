@@ -30,7 +30,7 @@ subadditive ergodic theorem or another source.
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 @[expose] public section
 

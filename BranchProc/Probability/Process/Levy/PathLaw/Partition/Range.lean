@@ -29,7 +29,7 @@ namespace BranchProc
 
 open _root_.MeasureTheory _root_.BranchProc.Skorokhod.PathClass.StepCorridor
 open _root_.BranchProc.ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory.IsLevyProcess
 open _root_.ProbabilityTheory

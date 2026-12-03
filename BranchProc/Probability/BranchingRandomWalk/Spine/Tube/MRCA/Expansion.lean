@@ -35,7 +35,7 @@ conditional continuation contribution at a fixed ancestor.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 open _root_.Classical
 
 namespace ProbabilityTheory.BranchingRandomWalk.Spine

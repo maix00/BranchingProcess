@@ -37,7 +37,7 @@ pointwise strict and positive uniform clearance are therefore kept distinct.
 @[expose] public section
 
 open _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Skorokhod.PathClass.StepCorridor
 

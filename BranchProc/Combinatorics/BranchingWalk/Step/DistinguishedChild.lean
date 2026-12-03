@@ -35,7 +35,7 @@ The eligibility predicate and index/state types are arbitrary.
 
 namespace Combinatorics.Branching.Step
 
-open scoped Classical
+open scoped _root_.Classical
 
 /-- Distinguish the chosen child when eligible; all other children remain ordinary. -/
 noncomputable def distinguishChild {ι S : Type*} (P : S → Prop) (ξ : Step ι S) (i : ι) :

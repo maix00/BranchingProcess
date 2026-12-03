@@ -41,7 +41,7 @@ file makes no equality assertion beyond the finite case.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped Topology ENNReal
+open scoped _root_.Topology _root_.ENNReal
 
 set_option linter.style.haveILetI false
 

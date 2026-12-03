@@ -11,7 +11,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 -- The complete IID trajectory law requires neither measurable singletons
 -- nor a standard-Borel state space.

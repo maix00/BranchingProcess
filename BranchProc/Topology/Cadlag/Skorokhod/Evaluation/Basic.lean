@@ -34,7 +34,7 @@ convergence holds coordinatewise for \((g(t_i))_{i\in I}\).
 
 @[expose] public section
 
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace Skorokhod
 

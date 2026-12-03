@@ -40,7 +40,7 @@ private to this module.
 
 open _root_.Filter _root_.MeasureTheory
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

@@ -45,7 +45,7 @@ open _root_.ProbabilityTheory
 
 open _root_.BranchProc.Combinatorics.Branching
 open _root_.BranchProc.Combinatorics.Selection.NSelection
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- The offspring marks assigned to the `N` ranked parents in one generation. -/
 abbrev GenerationBatch (N : ℕ) := Fin N → Step ℕ ℝ

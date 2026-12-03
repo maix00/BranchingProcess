@@ -32,7 +32,7 @@ Their Sample Paths*, Springer, 1965, for its jump lengths.
 
 @[expose] public section
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

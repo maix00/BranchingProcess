@@ -9,7 +9,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped Topology
+open scoped _root_.Topology
 
 /-- Distributional attraction alone gives the Gaussian characteristic-defect
 data, with no moment assumption. -/

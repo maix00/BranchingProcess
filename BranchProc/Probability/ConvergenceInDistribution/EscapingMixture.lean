@@ -31,7 +31,7 @@ namespace MeasureTheory.ProbabilityMeasure
 open _root_.MeasureTheory _root_.MeasureTheory.ProbabilityMeasure
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 /-- A finite convex mixture converges to a common limit when its
 weights escape every fixed finite set of indices. This is the

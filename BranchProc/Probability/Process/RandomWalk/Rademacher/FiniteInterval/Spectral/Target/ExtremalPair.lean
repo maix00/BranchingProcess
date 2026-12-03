@@ -65,7 +65,7 @@ terminal-target estimates must keep this pair together and bound only the
 remaining modes as an error.
 -/
 
-open scoped BigOperators Matrix
+open scoped _root_.BigOperators _root_.Matrix
 
 @[expose] public section
 

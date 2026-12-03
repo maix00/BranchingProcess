@@ -52,7 +52,7 @@ Erwin Bolthausen, *On a Functional Central Limit Theorem for Random Walks Condit
 
 namespace ProbabilityTheory
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Rescale a time in $[0,s]$ to a time in the unit interval. -/
 noncomputable def unitTimeOfFiniteTime (s : ℝ≥0) (hs : 0 < s)

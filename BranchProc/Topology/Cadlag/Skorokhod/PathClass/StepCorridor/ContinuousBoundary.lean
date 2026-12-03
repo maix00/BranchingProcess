@@ -51,7 +51,7 @@ uniform-grid sandwich for a nonempty continuous corridor.
 @[expose] public section
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Skorokhod.PathClass.StepCorridor
 /-- The paths starting at zero and lying strictly between two continuous

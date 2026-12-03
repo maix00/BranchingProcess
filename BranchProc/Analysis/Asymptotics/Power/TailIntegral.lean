@@ -47,7 +47,7 @@ DOI 10.1017/CBO9780511721434.
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.Set
-open scoped Interval
+open scoped _root_.Interval
 
 namespace Asymptotics
 open _root_.Asymptotics

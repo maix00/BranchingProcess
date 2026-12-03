@@ -28,7 +28,7 @@ large-amplitude indices with an exponentially increasing deterministic sequence.
 namespace Asymptotics
 open _root_.Asymptotics
 open _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 set_option backward.isDefEq.respectTransparency false
 
 /-- A positive combined exponential rate on infinitely many indices makes

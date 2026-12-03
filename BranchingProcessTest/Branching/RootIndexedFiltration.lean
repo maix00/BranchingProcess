@@ -11,7 +11,7 @@ open BranchProc
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.BranchProc.Combinatorics.UlamHarris _root_.BranchProc.Combinatorics.Branching
 
-namespace ProbabilityTheory.BranchingRandomWalk
+namespace BranchProc.ProbabilityTheory.BranchingRandomWalk
 open _root_.ProbabilityTheory
 
 open _root_.BranchProc.ProbabilityTheory.BranchingProcess (offspringFieldLaw offspringFieldLaw_coordinate offspringFieldLaw_independent offspringFieldLaw_mapMarks)
@@ -90,4 +90,4 @@ example {α X : Type*} [MeasurableSpace X]
     iIndepFun (fun i (ω : StepField α X) => ω (σ i)) (offspringFieldLaw μ) :=
   (offspringFieldLaw_independent μ).precomp hσ
 
-end ProbabilityTheory.BranchingRandomWalk
+end BranchProc.ProbabilityTheory.BranchingRandomWalk

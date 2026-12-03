@@ -31,7 +31,7 @@ namespace BranchProc
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.Filter
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed

@@ -35,7 +35,7 @@ Here $r_m=r_0+cm/\Delta^2$, where $c\ge0$ and $r_0\le0\le r_0+\Delta$.
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

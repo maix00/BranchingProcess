@@ -67,7 +67,7 @@ function space,” *Teoriya Veroyatnostei i ee Primeneniya* 19(4) (1974),
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 open _root_.BranchProc.ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
 

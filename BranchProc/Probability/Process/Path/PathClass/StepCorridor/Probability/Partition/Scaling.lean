@@ -38,7 +38,7 @@ normalized paths on its disjoint cells remain mutually independent:
 
 open _root_.MeasureTheory
 open _root_.BranchProc.ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

@@ -40,7 +40,7 @@ The finite-cover term vanishes at small width according to
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal Topology ENNReal
+open scoped _root_.NNReal _root_.Topology _root_.ENNReal
 
 namespace ProbabilityTheory.Process.Brownian.SmallDeviation.Range
 open _root_.ProbabilityTheory

@@ -31,7 +31,7 @@ It changes the realization of a law, not the probabilistic model.
 @[expose] public section
 namespace MeasureTheory
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 variable {Ω Y E : Type*} {mΩ : MeasurableSpace Ω} {mY : MeasurableSpace Y}
   {μ : Measure Ω} [IsFiniteMeasure μ]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]

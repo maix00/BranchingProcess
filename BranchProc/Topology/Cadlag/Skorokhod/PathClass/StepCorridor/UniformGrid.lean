@@ -46,7 +46,7 @@ and control the sampling error by the grid mesh.
 @[expose] public section
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Skorokhod.PathClass.StepCorridor
 

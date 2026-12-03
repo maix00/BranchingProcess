@@ -57,7 +57,7 @@ no BRW-specific copies of the partial-sum inductions are retained.
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped BigOperators ENNReal
+open scoped _root_.BigOperators _root_.ENNReal
 
 @[expose] public section
 

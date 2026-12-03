@@ -23,7 +23,7 @@ source artifact as owner; regenerated auxiliary declarations can also occur in
 other artifacts and require review of their semantic parent before renaming.
 -/
 
-open Lean
+open _root_.Lean
 
 private def branchProcPrefix : Name := `BranchProc
 
@@ -47,6 +47,29 @@ private partial def parameters (type : Expr) : Array Json :=
       ("type_head", toJson (domain.getAppFn.constName?.map Name.toString))]] ++ parameters body
   | _ => #[]
 
+private partial def levelShape : Level → Json
+  | .zero => toJson ("zero" : String)
+  | .succ u => Json.arr #[toJson "succ", levelShape u]
+  | .max u v => Json.arr #[toJson "max", levelShape u, levelShape v]
+  | .imax u v => Json.arr #[toJson "imax", levelShape u, levelShape v]
+  | .param n => Json.arr #[toJson "param", toJson n.toString]
+  | .mvar n => Json.arr #[toJson "mvar", toJson n.name.toString]
+
+private partial def typeShape : Expr → Json
+  | .bvar n => Json.arr #[toJson "bvar", toJson n]
+  | .fvar n => Json.arr #[toJson "fvar", toJson n.name.toString]
+  | .mvar n => Json.arr #[toJson "mvar", toJson n.name.toString]
+  | .sort u => Json.arr #[toJson "sort", levelShape u]
+  | .const n us => Json.arr #[toJson "const", toJson n.toString, toJson (us.map levelShape)]
+  | .app f a => Json.arr #[toJson "app", typeShape f, typeShape a]
+  | .lam _ t b bi => Json.arr #[toJson "lam", toJson (reprStr bi), typeShape t, typeShape b]
+  | .forallE _ t b bi => Json.arr #[toJson "forall", toJson (reprStr bi), typeShape t, typeShape b]
+  | .letE _ t v b nd => Json.arr #[toJson "let", toJson nd, typeShape t, typeShape v, typeShape b]
+  | .lit (.natVal n) => Json.arr #[toJson "nat", toJson n]
+  | .lit (.strVal s) => Json.arr #[toJson "string", toJson s]
+  | .mdata _ e => typeShape e
+  | .proj n i e => Json.arr #[toJson "proj", toJson n.toString, toJson i, typeShape e]
+
 private def emit (output : IO.FS.Stream) (owner name : Name) (info : ConstantInfo) : IO Unit := do
   let userName := privateToUserName name
   let proposedModule := branchProcPrefix ++ owner
@@ -63,6 +86,8 @@ private def emit (output : IO.FS.Stream) (owner name : Name) (info : ConstantInf
     ("internal_detail", toJson name.isInternalDetail),
     ("representation", toJson (representation info)),
     ("parameters", toJson (parameters info.type)),
+    ("level_parameters", toJson (info.levelParams.map Name.toString)),
+    ("type_shape", typeShape info.type),
     ("review_status", toJson "unreviewed; no source edits")]).compress
 
 /-- Elaborated owned-declaration proposals; performs no source edits. -/

@@ -51,7 +51,7 @@ Coordinate random variables only need to be almost-everywhere measurable.
 namespace ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Filter
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 private theorem exists_initial_interval_subset_Ioo
     {f : ℝ≥0 → ℝ} (hf : IsCadlag f) {lower upper : ℝ}

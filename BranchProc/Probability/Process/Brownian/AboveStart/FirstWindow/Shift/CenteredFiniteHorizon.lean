@@ -34,7 +34,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The centered first-window map is almost surely continuous under
 the Brownian law projected to a finite time interval. -/

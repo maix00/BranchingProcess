@@ -70,7 +70,7 @@ The public API is:
 -/
 
 open _root_.Classical _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

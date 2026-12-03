@@ -26,7 +26,7 @@ Walks* (2015), §4.5, (4.12)–(4.13), DOI 10.1007/978-3-319-25372-5.
 -/
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching _root_.Finset _root_.Preorder
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 set_option backward.isDefEq.respectTransparency false
 

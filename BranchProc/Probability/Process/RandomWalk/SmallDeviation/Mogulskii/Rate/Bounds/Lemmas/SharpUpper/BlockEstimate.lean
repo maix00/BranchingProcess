@@ -37,7 +37,7 @@ Applications* 19(4) (1975), 726--736, DOI 10.1137/1119081.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 section
 

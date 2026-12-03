@@ -50,7 +50,7 @@ measure-valued map measurable:
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

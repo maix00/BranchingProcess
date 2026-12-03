@@ -40,7 +40,7 @@ N-Branching Random Walk with Infinite Offspring*, Chapter 3, Lemma 3.1(i).
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 @[expose] public section
 

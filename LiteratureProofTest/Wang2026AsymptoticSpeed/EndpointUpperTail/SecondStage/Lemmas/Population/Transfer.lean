@@ -38,7 +38,7 @@ Random Walk with Infinite Offspring*.
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 

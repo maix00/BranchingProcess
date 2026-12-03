@@ -46,7 +46,7 @@ mass `1/2`.  A branch whose endpoint lies outside the finite interval is
 -/
 
 open _root_.MeasureTheory _root_.Set
-open scoped BigOperators ENNReal
+open scoped _root_.BigOperators _root_.ENNReal
 
 @[expose] public section
 

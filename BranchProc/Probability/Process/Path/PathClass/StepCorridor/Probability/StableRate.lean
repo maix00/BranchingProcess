@@ -40,7 +40,7 @@ the pointwise event.
 
 open _root_.Filter _root_.MeasureTheory
 open _root_.BranchProc.Skorokhod.PathClass.StepCorridor _root_.Set
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 @[expose] public section
 

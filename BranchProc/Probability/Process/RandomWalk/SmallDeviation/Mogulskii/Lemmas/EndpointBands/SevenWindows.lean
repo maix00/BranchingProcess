@@ -33,7 +33,7 @@ of Probability and Its Applications* 19(4) (1975), 726--736, DOI
 -/
 
 open _root_.MeasureTheory
-open scoped BigOperators ENNReal
+open scoped _root_.BigOperators _root_.ENNReal
 open _root_.Filter _root_.Topology
 
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.Rademacher.FiniteInterval

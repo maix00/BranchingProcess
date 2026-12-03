@@ -32,7 +32,7 @@ DOI:10.1137/1119081, before any rate or path-class comparison.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Skorokhod
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory.IsLevyProcess
 open _root_.ProbabilityTheory

@@ -55,7 +55,7 @@ target spatial corridor.
 
 namespace ProbabilityTheory
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- A spatial corridor imposed on the first `m` uniform blocks of a rational
 coordinate path. The path is already normalized relative to its initial

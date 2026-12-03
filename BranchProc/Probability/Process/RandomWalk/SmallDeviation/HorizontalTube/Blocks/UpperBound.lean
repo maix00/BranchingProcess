@@ -50,7 +50,7 @@ only an IID increment law and finite-time block geometry.
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.BranchProc.ProbabilityTheory.RandomWalk
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

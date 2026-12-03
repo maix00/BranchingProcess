@@ -49,7 +49,7 @@ f\longmapsto(f(t_i))_{i\in I},
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 namespace MeasureTheory.CadlagPath
 open _root_.MeasureTheory

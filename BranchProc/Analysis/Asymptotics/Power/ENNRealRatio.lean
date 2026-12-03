@@ -37,7 +37,7 @@ or branching model.
 
 @[expose] public section
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace Asymptotics
 open _root_.Asymptotics

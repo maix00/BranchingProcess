@@ -30,7 +30,7 @@ Chapter 4, Theorem 1.1 for $a=0$.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed.SingleRoot
 

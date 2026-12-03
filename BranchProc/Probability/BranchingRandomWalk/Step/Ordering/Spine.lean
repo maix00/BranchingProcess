@@ -38,7 +38,7 @@ spine*, §2.1 and Theorem 1.1, condition (1.9), arXiv:1503.03762v2.
 namespace ProbabilityTheory.BranchingRandomWalk
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
-open scoped ENNReal Classical
+open scoped _root_.ENNReal _root_.Classical
 
 set_option backward.isDefEq.respectTransparency false
 

@@ -33,7 +33,7 @@ No new public budget definition is introduced.
 
 namespace ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 set_option backward.isDefEq.respectTransparency false
 

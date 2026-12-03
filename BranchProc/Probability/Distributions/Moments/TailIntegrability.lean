@@ -45,7 +45,7 @@ The layer-cake identity and the regularly varying tail criterion are
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.Set
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 @[expose] public section
 

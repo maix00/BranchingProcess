@@ -9,7 +9,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace BranchingProcessTest.FiniteWeightDomain
 

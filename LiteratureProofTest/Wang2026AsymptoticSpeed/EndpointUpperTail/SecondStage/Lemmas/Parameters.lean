@@ -40,7 +40,7 @@ Chapter 4, Theorem 1.1, case $0<a<1$.
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped ENNReal BigOperators Topology
+open scoped _root_.ENNReal _root_.BigOperators _root_.Topology
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 

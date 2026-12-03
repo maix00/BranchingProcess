@@ -44,7 +44,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Bolthausen's Lemma 2.4 for the unrestricted first eligible
 unit window: Brownian paths are almost surely continuity points of

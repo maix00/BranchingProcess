@@ -7,7 +7,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped Topology
+open scoped _root_.Topology
 
 example (ν : Measure ℝ) [IsProbabilityMeasure ν] (n : ℕ) :
     charFun ((iidSequenceLaw ν).map

@@ -36,7 +36,7 @@ DOI 10.1007/978-3-030-61871-1.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Finset _root_.Preorder
-open scoped ENNReal ProbabilityTheory
+open scoped _root_.ENNReal _root_.ProbabilityTheory
 
 namespace ProbabilityTheory.Kernel
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.Kernel

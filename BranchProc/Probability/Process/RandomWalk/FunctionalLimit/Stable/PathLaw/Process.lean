@@ -44,7 +44,7 @@ grids, which are the input to the generic stable clock-process constructor.
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

@@ -36,7 +36,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The complete centered-corridor estimates place the zero path in the
 support of a measurable càdlàg representative of the unit segment. -/

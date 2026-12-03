@@ -42,7 +42,7 @@ Stable increment laws are specialized in `Probability.Process.Stable`.
 -/
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

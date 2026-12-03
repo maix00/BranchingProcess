@@ -37,7 +37,7 @@ section
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube
 
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Parameter of the `k`-th fixed corridor in an equal partition. -/
 noncomputable def partitionTubeParameter (m : ℕ) (k : Fin m) : ℝ :=

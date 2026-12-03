@@ -32,7 +32,7 @@ $\mu.withDensity(w)$ is measurable. This is the parameter-dual of Mathlib's
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace MeasureTheory.Measure
 open _root_.MeasureTheory _root_.MeasureTheory.Measure

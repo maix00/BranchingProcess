@@ -31,7 +31,7 @@ point $x$, the public declarations are:
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Set
-open scoped ENNReal ProbabilityTheory
+open scoped _root_.ENNReal _root_.ProbabilityTheory
 
 namespace ProbabilityTheory.RandomWalk
 open _root_.ProbabilityTheory

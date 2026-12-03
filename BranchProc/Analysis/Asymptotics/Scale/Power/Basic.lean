@@ -27,7 +27,7 @@ It has no probability, integer-horizon or cubic-scale hypothesis.
 namespace Asymptotics
 open _root_.Asymptotics
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 set_option backward.isDefEq.respectTransparency false
 

@@ -39,7 +39,7 @@ no jump of this length comes from the Lévy decomposition cited there.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

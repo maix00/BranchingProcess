@@ -32,7 +32,7 @@ If \(\tau_n\to\tau\) uniformly and
 @[expose] public section
 
 open _root_.Filter
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace Skorokhod
 

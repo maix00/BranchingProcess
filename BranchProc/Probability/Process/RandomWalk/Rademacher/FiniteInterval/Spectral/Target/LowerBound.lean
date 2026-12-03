@@ -39,7 +39,7 @@ target contains a positive proportion of parity-reachable sites in the
 interior, where the ground state is bounded below.
 -/
 
-open scoped BigOperators Matrix
+open scoped _root_.BigOperators _root_.Matrix
 
 @[expose] public section
 

@@ -30,7 +30,7 @@ $p^m q$, where $m$ is the number of return blocks.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.RandomWalk
 open _root_.ProbabilityTheory

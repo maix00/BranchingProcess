@@ -33,7 +33,7 @@ extra hypothesis on the realization. Only native Borel–Cantelli is used.
 namespace ProbabilityTheory.HasLaw
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.HasLaw
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Filter
-open scoped ENNReal
+open scoped _root_.ENNReal
 set_option backward.isDefEq.respectTransparency false
 
 /-- Infinite positive first moment forces infinitely many exceedances of any

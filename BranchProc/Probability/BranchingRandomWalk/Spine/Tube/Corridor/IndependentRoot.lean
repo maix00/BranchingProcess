@@ -51,7 +51,7 @@ initial position and \(E\) is the corresponding tilted-spine corridor event.
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

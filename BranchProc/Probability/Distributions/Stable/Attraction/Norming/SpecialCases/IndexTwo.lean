@@ -50,7 +50,7 @@ index-two route to the finite-variance form of Donsker's theorem.
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

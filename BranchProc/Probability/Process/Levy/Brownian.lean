@@ -26,7 +26,7 @@ Lévy-process interface; stable-process specializations are developed in
 -/
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

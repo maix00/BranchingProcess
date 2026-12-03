@@ -42,7 +42,7 @@ path $q\mapsto X_{\min(q,j/N)}-X_0$ is independent of $B_j$.
 -/
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

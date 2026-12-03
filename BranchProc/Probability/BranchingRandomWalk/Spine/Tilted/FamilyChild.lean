@@ -49,7 +49,7 @@ truncation or renormalization is made here.
 namespace ProbabilityTheory.BranchingRandomWalk.Spine
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching
-open scoped ENNReal Classical
+open scoped _root_.ENNReal _root_.Classical
 
 /-- The unnormalized exponential bias retains both the family and the selected slot. -/
 noncomputable def tiltedFamilyChildLaw {ι X : Type*}

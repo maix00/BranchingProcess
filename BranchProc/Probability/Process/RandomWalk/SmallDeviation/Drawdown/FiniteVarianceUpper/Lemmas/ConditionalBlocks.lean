@@ -65,7 +65,7 @@ in a Space of Trajectories,” *Theory of Probability and Its Applications*
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.Topology
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 section
 

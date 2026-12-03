@@ -32,7 +32,7 @@ times the clock distortion.
 
 @[expose] public section
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace Skorokhod
 

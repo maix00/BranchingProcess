@@ -12,7 +12,7 @@ open BranchProc
 
 @[expose] public section
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 #print axioms BranchProc.Skorokhod.IsCadlag.exists_oscillation_partition
 #print axioms BranchProc.Skorokhod.CadlagPath.exists_admits_oscillation_partition

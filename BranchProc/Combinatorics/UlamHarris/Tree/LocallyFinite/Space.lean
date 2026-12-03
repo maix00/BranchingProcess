@@ -48,7 +48,7 @@ as proved in `LocallyFinite/Borel.lean`.
 -/
 
 open _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

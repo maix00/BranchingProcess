@@ -36,7 +36,7 @@ energy APIs are currently defined.
 open _root_.MeasureTheory
 open _root_.Filter
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

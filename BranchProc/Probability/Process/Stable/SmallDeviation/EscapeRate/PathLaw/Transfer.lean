@@ -90,7 +90,7 @@ namespace BranchProc
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 @[expose] public section
 

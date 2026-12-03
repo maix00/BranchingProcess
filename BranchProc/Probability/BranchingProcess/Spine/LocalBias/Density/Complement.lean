@@ -44,7 +44,7 @@ DOI 10.1239/aap/1086957585. The same original and biased trees are used.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching Combinatorics.UlamHarris _root_.Finset _root_.Preorder
-open scoped ENNReal
+open scoped _root_.ENNReal
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
 open _root_.ProbabilityTheory
 set_option backward.isDefEq.respectTransparency false

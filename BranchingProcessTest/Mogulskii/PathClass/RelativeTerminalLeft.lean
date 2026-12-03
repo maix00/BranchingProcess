@@ -23,7 +23,7 @@ open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
 open _root_.BranchProc.Skorokhod
 open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
 open ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
-open scoped NNReal
+open scoped _root_.NNReal
 
 private noncomputable def unitOpenCorridor : ContinuousAdmissibleStepCorridor := by
   let upper := StepBoundary.constant (1 : EReal)

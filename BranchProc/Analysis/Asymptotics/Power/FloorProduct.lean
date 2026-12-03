@@ -33,7 +33,7 @@ eventually. The proof combines Mathlib's `tendsto_nat_floor_div_atTop` from
 @[expose] public section
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Asymptotics
 open _root_.Asymptotics

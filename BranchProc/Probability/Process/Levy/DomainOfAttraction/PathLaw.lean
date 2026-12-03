@@ -47,7 +47,7 @@ limit is presented as a substitute for J₁ tightness.
 set_option backward.isDefEq.respectTransparency false
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped Topology NNReal
+open scoped _root_.Topology _root_.NNReal
 
 namespace ProbabilityTheory.IsLevyProcess
 open _root_.ProbabilityTheory

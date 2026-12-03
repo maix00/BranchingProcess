@@ -73,7 +73,7 @@ DOI 10.1137/1119081. The open-corridor lower-liminf step uses the shared
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 section
 

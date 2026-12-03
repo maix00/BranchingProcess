@@ -15,7 +15,7 @@ open BranchProc
 @[expose] public section
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal ENNReal
+open scoped _root_.NNReal _root_.ENNReal
 
 -- No zero-start, stable-law, path-regularity, or initial-measurability input.
 example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]

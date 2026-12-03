@@ -40,7 +40,7 @@ The terminal variable need not itself belong to the finite observation family.
 set_option backward.isDefEq.respectTransparency false
 
 open _root_.MeasureTheory _root_.Set
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory

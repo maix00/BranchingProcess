@@ -50,7 +50,7 @@ S\text{ equicontinuous and uniformly bounded},\quad
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 namespace MeasureTheory
 open _root_.MeasureTheory

@@ -34,7 +34,7 @@ Lemma 3.5.
 -/
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

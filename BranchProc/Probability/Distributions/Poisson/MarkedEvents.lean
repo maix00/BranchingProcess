@@ -39,7 +39,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 theorem measure_oneMarkedJump_and_smallValue_pos
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

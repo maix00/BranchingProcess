@@ -50,7 +50,7 @@ inputs for the exponent-two Gaussian domain-of-attraction endpoint.
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

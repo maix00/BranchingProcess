@@ -47,7 +47,7 @@ consequence are
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace ProbabilityTheory.RandomWalk
 open _root_.ProbabilityTheory

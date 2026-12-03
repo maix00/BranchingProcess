@@ -60,7 +60,7 @@ matches the existing bounded interpolation in `Interpolation.Basic`.
 namespace ProbabilityTheory.RandomWalk
 
 open _root_.Filter
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 /-- Normalized polygonal interpolation of an infinite sequence of
 increments. The finite sum contains every potentially nonzero weight

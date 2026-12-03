@@ -37,7 +37,7 @@ The evaluation map \(e:D([0,1],E)\times[0,1]\to E\),
 @[expose] public section
 
 open _root_.MeasureTheory _root_.Filter _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 namespace Skorokhod
 

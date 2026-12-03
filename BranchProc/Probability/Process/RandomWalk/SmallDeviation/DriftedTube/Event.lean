@@ -30,7 +30,7 @@ This is the tilted-tube event used in Wang Yiyang,
 (Fudan University, 2026), Chapter 3, Lemma 3.4.
 -/
 
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

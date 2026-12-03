@@ -36,7 +36,7 @@ coordinate-tube probabilities.
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 
 @[expose] public section
 

@@ -38,7 +38,7 @@ namespace MeasureTheory
 open _root_.MeasureTheory
 
 open _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 
 theorem tendsto_measure_of_ae_tendsto_indicator_of_nullMeasurableSet
     {Ω ι : Type*} [MeasurableSpace Ω] [Countable ι] (P : Measure Ω)

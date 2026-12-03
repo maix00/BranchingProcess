@@ -60,7 +60,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.Filter _root_.MeasureTheory
-open scoped NNReal ENNReal Topology
+open scoped _root_.NNReal _root_.ENNReal _root_.Topology
 
 /-- Probability of the centered full-segment corridor with half-width `a`.
 This path-event probability does not require any stable-process structure. -/

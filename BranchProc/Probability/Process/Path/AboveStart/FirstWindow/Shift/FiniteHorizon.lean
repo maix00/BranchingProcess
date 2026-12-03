@@ -48,7 +48,7 @@ This realizes the domain and codomain of $\Phi_s$ in Erwin Bolthausen,
 namespace ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The displayed finite-horizon first-window shift of Bolthausen,
 with domain $C^s$ and codomain $C^1$. -/

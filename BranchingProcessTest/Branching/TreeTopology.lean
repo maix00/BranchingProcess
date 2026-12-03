@@ -8,7 +8,7 @@ open BranchProc
 
 @[expose] public section
 
-namespace Combinatorics.UlamHarris
+namespace BranchProc.Combinatorics.UlamHarris
 open _root_.BranchProc.Combinatorics.UlamHarris.Tree
 
 -- The chapter's exponential metric has the same Borel sets as reciprocal depth distance.
@@ -38,4 +38,4 @@ example : @CompleteSpace (LocallyFiniteTree â„•) (LocallyFinite.expMetricSpace â
 #print axioms BranchProc.Combinatorics.UlamHarris.Tree.LocallyFinite.borel_expMetricTopology_eq_measurableSpace
 #print axioms BranchProc.Combinatorics.UlamHarris.Tree.cylinder_lt_borel_expTreeMetricTopology
 
-end Combinatorics.UlamHarris
+end BranchProc.Combinatorics.UlamHarris

@@ -57,7 +57,7 @@ complete continuous-time functional limit theorem.
 set_option backward.isDefEq.respectTransparency false
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped Topology ENNReal
+open scoped _root_.Topology _root_.ENNReal
 
 namespace ProbabilityTheory.RandomWalk.FunctionalLimit.Stable
 open _root_.ProbabilityTheory

@@ -32,7 +32,7 @@ namespace BranchProc
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace Combinatorics.Branching
 

@@ -39,7 +39,7 @@ that domain.
 -/
 
 open _root_.MeasureTheory _root_.Set
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
 

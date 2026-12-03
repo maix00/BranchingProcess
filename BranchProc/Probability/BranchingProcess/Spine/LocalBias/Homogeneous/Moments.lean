@@ -55,7 +55,7 @@ namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching
 set_option backward.isDefEq.respectTransparency false
-open scoped ENNReal
+open scoped _root_.ENNReal
 variable {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι] [Countable ι]
 
 /-- Family observables are biased by total weight, using the existing joint law. -/

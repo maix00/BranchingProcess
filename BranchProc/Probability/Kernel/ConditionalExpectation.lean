@@ -247,7 +247,7 @@ end ProbabilityTheory.Kernel
 namespace ProbabilityTheory.HasCondDistrib
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.HasCondDistrib
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- Nonnegative conditional integration of a supplied native conditional law.
 The observation is measurable; the pair need only be almost surely measurable,

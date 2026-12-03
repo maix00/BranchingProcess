@@ -35,7 +35,7 @@ Lemma 14.1, pp. 577–578, DOI 10.1239/aap/1086957585.
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine
 open _root_.ProbabilityTheory
 open _root_.Classical _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.UlamHarris Combinatorics.Branching
-open scoped ENNReal
+open scoped _root_.ENNReal
 variable {S ι : Type*} [MeasurableSpace S]
 
 /-- Entrance of the realized distinguished ray into the line on its untyped tree. -/

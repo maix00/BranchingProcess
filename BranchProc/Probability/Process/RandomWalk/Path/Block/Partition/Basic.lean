@@ -48,7 +48,7 @@ is at most `\(r\)`, positions at times at most one block apart differ by
 at most `\(3r\)`.
 -/
 
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

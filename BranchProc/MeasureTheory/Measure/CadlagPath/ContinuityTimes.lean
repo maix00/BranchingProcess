@@ -57,7 +57,7 @@ is a continuity time for almost every path, and these times are dense:
 
 open _root_.Filter _root_.MeasureTheory _root_.Set _root_.Topology
 open _root_.BranchProc.Skorokhod
-open scoped Topology
+open scoped _root_.Topology
 
 namespace MeasureTheory.CadlagPath
 open _root_.MeasureTheory

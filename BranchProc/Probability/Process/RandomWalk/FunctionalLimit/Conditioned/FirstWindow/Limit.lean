@@ -61,7 +61,7 @@ namespace ProbabilityTheory.RandomWalk.FunctionalLimit.Conditioned
 open _root_.ProbabilityTheory
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal ENNReal
+open scoped _root_.NNReal _root_.ENNReal
 
 /-- The centered version of Bolthausen's first-window path convergence. -/
 theorem tendstoInDistribution_centeredFirstWindowShift

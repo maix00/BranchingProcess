@@ -59,7 +59,7 @@ The log identity for the native normalized tilt is in
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.RandomMeasure
 open _root_.ProbabilityTheory

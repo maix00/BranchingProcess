@@ -31,7 +31,7 @@ that law's expected child count to the probability that the selection splits.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise
 open _root_.ProbabilityTheory

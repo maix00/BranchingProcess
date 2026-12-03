@@ -36,7 +36,7 @@ No moment or additional distributional premise is used here.
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
-open scoped ENNReal
+open scoped _root_.ENNReal
 set_option backward.isDefEq.respectTransparency false
 variable {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]
   [Countable ι] [MeasurableSingletonClass ι]

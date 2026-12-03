@@ -32,7 +32,7 @@ namespace MeasureTheory
 open _root_.MeasureTheory
 
 open _root_.MeasureTheory.Measure
-open scoped MeasureTheory
+open scoped _root_.MeasureTheory
 
 /-- If a probability measure has characteristic function of norm one at every
 frequency, then it is a Dirac measure. -/

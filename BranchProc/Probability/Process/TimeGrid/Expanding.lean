@@ -42,7 +42,7 @@ Probab. 4(3) (1976), 480--485, DOI 10.1214/aop/1176996098.
 namespace ProbabilityTheory
 
 open _root_.Filter
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Number of intervals in the expanding grid of mesh `1/(n+1)`. -/
 def expandingGridCount (n : ℕ) : ℕ := (n + 1) ^ 2

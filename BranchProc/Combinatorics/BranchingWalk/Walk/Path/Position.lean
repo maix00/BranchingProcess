@@ -53,7 +53,7 @@ These results connect the singleton branching representation to the general
 additive-path API without identifying the two underlying objects.
 -/
 
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 @[expose] public section
 

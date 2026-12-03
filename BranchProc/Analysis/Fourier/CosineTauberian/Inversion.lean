@@ -34,7 +34,7 @@ Fourier inversion then gives the kernel identity needed for the twice-integrated
 -/
 
 open _root_.MeasureTheory _root_.Set
-open scoped Interval FourierTransform RealInnerProductSpace Complex Pointwise
+open scoped _root_.Interval _root_.FourierTransform _root_.RealInnerProductSpace _root_.Complex _root_.Pointwise
 
 @[expose] public section
 

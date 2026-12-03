@@ -63,7 +63,7 @@ For `\(N=blocks\)`, the block time and process increment are
 -/
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

@@ -48,7 +48,7 @@ outside the set of càdlàg coordinate vectors by a fixed path.
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory.Process.Path.Cadlag
 open _root_.ProbabilityTheory

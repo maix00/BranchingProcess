@@ -47,7 +47,7 @@ open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTub
 open _root_.Asymptotics _root_.BranchProc.Asymptotics
 open ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
 open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 @[expose] public section
 

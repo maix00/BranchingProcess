@@ -27,7 +27,7 @@ namespace BranchProc
 namespace ProbabilityTheory.RandomWalk
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Restricting the whole-time polygonal path to `[0,m]` gives the unit-time
 path built from the first `m * n` increments, with the corresponding time and

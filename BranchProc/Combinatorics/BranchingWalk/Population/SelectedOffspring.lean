@@ -52,7 +52,7 @@ branching-process recursion. Its ordered-law invariance belongs to
 @[expose] public section
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Selection.NSelection
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace Combinatorics.Branching.Population
 

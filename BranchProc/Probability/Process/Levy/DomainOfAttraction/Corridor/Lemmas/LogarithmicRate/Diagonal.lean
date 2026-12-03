@@ -34,7 +34,7 @@ are deterministic and slow; no random-time increment property is used.
 -/
 
 open _root_.Filter _root_.BranchProc.Filter _root_.MeasureTheory Skorokhod
-open scoped Topology NNReal ENNReal
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 set_option backward.isDefEq.respectTransparency false
 

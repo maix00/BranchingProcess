@@ -26,7 +26,7 @@ The proof uses closure under composition and the deterministic identity kernel.
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
-open scoped ProbabilityTheory
+open scoped _root_.ProbabilityTheory
 
 instance IsSFiniteKernel.pow {S : Type*} [MeasurableSpace S]
     (K : Kernel S S) [IsSFiniteKernel K] (n : ℕ) : IsSFiniteKernel (K ^ n) := by

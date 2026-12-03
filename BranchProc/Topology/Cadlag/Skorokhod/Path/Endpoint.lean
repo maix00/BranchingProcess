@@ -29,7 +29,7 @@ fixes that endpoint.
 @[expose] public section
 
 open _root_.Set
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace Skorokhod
 

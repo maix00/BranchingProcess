@@ -41,7 +41,7 @@ from `Algebra.BigOperators.CyclicReindex`.
 section
 
 open _root_.MeasureTheory _root_.BranchProc.ProbabilityTheory _root_.Fin _root_.BranchProc.Fin
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Entrance
 

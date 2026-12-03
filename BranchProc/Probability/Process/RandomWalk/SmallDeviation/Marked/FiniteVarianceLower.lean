@@ -59,7 +59,7 @@ A. A. Mogul'skii, DOI 10.1137/1119081.
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Marked
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 set_option backward.isDefEq.respectTransparency false
 

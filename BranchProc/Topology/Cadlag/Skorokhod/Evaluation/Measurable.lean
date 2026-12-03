@@ -46,7 +46,7 @@ For every fixed \(t\in[0,1]\), the coordinate map
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.Set
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace Skorokhod
 

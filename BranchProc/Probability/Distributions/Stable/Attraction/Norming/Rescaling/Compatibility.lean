@@ -47,7 +47,7 @@ The rescaled normalization `B_n=q(α,c)a_n` then has unit stable time scale:
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 open _root_.BranchProc.Analysis.Fourier.CosineTauberian
 
 @[expose] public section

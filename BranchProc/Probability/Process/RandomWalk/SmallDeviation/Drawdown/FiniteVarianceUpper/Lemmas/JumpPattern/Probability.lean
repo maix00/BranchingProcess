@@ -35,7 +35,7 @@ Lemma 3.3, using its Lemma 3.2.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.Topology
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 section
 

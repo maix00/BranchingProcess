@@ -58,7 +58,7 @@ approximation supplies `\(H=\lim E(A.inner(n))=\lim E(A.outer(n))\)`.
 
 open _root_.Filter _root_.MeasureTheory
 open _root_.BranchProc.Skorokhod.PathClass.StepCorridor _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 open _root_.BranchProc.ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
 

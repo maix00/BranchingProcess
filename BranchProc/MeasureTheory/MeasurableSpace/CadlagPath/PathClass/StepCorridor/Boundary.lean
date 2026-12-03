@@ -32,7 +32,7 @@ measurable, keeping measure-theoretic facts out of the topological definition.
 -/
 
 open _root_.MeasureTheory _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

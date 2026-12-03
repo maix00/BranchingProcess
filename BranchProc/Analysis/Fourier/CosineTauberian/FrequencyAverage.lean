@@ -34,7 +34,7 @@ defect.
 
 open _root_.MeasureTheory _root_.Set
 open _root_.Filter
-open scoped Interval
+open scoped _root_.Interval
 
 @[expose] public section
 

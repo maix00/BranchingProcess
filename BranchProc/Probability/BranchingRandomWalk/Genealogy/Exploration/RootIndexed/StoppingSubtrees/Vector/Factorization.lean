@@ -42,7 +42,7 @@ when each fresh-field test $B_i$ has probability at most $p$ for $i\le T$.
 -/
 
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal BigOperators
+open scoped _root_.ENNReal _root_.BigOperators
 
 @[expose] public section
 

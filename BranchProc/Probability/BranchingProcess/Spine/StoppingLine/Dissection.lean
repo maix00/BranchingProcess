@@ -37,7 +37,7 @@ namespace ProbabilityTheory.BranchingProcess.Spine.StoppingLine
 open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris _root_.Filter
 open _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine (mass IsL1Dissecting spineHit)
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 variable {S α : Type*} [MeasurableSpace S] [MeasurableSpace α]
   [Countable α] [MeasurableSingletonClass α]
 local notation "initialInformation" => MeasurableSpace.comap

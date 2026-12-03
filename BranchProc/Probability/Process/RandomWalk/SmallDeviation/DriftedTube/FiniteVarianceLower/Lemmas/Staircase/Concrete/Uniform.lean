@@ -45,7 +45,7 @@ used in Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infin
 section
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal Topology
+open scoped _root_.NNReal _root_.Topology
 open ProbabilityTheory.RandomWalk.SmallDeviation.Entrance
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.DriftedTube

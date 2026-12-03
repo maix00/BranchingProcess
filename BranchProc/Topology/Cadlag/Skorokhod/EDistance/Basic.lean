@@ -43,7 +43,7 @@ by Patrick Billingsley, *Convergence of Probability Measures*, 1st ed., Wiley,
 
 @[expose] public section
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace Skorokhod
 

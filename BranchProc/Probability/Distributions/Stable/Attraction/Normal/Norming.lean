@@ -69,7 +69,7 @@ criterion and the local characteristic-function estimates.
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

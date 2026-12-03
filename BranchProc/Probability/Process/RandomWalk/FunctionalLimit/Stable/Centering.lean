@@ -54,7 +54,7 @@ convention is intentionally left as a separate input.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

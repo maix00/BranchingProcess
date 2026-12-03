@@ -40,7 +40,7 @@ These steps follow Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.Topology
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 section
 

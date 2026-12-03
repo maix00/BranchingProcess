@@ -42,7 +42,7 @@ namespace Filter
 open _root_.Filter
 
 open _root_.Filter _root_.BranchProc.Filter
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 /-- Choose a nondecreasing natural parameter tending to infinity while
 retaining any property that holds eventually for each fixed parameter. -/

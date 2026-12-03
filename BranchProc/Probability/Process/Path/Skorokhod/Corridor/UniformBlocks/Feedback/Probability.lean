@@ -61,7 +61,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 private theorem HasIndepIncrements.measure_feedbackNextBlock_ge_mul
     {Ω : Type*} [MeasurableSpace Ω]

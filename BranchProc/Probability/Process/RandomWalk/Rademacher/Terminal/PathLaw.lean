@@ -56,7 +56,7 @@ namespace ProbabilityTheory.RandomWalk
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- The absolute normalized polygonal path of a finite fair-Boolean
 increment block. -/

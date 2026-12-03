@@ -44,7 +44,7 @@ measure is its symmetrization.
 -/
 
 open _root_.MeasureTheory _root_.Set
-open scoped Interval FourierTransform RealInnerProductSpace Complex
+open scoped _root_.Interval _root_.FourierTransform _root_.RealInnerProductSpace _root_.Complex
 open _root_.BranchProc.Analysis.Fourier.CosineTauberian
 
 @[expose] public section

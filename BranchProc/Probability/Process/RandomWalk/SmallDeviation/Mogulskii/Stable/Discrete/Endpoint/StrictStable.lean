@@ -45,7 +45,7 @@ function space,” *Teoriya Veroyatnostei i ee Primeneniya* 19(4) (1974),
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.Set
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 @[expose] public section
 

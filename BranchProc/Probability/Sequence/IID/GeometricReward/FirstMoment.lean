@@ -51,7 +51,7 @@ Mathlib's `iIndepFun.indepFun_finset`,
 -/
 
 open _root_.MeasureTheory
-open scoped BigOperators ENNReal
+open scoped _root_.BigOperators _root_.ENNReal
 
 @[expose] public section
 

@@ -31,7 +31,7 @@ be infinite. It is independent of random walks and stationarity constructions.
 namespace ProbabilityTheory.IdentDistrib
 open _root_.ProbabilityTheory _root_.ProbabilityTheory.IdentDistrib
 open _root_.MeasureTheory _root_.Filter
-open scoped Topology
+open scoped _root_.Topology
 set_option backward.isDefEq.respectTransparency false
 
 /-- Equal marginal laws force an integrable difference to have mean zero,

@@ -45,7 +45,7 @@ bound.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.Set
-open scoped Topology Interval
+open scoped _root_.Topology _root_.Interval
 open _root_.BranchProc.Analysis.Fourier.CosineTauberian
 
 @[expose] public section

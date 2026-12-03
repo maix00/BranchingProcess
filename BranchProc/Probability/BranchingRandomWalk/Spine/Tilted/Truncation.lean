@@ -35,7 +35,7 @@ truncations increasing to the full potential weight.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped ENNReal BigOperators
+open scoped _root_.ENNReal _root_.BigOperators
 
 namespace ProbabilityTheory.BranchingRandomWalk.Spine
 

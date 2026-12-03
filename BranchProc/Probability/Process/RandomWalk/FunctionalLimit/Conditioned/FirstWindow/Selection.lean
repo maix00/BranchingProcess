@@ -71,7 +71,7 @@ namespace ProbabilityTheory.RandomWalk.FunctionalLimit.Conditioned
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The first index whose next `n` increments keep the walk above its
 starting level; the value is zero on paths without such a window. -/

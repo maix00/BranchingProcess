@@ -56,7 +56,7 @@ open _root_.ProbabilityTheory
 
 open Combinatorics.Branching.Walk
 open ProbabilityTheory.RandomWalk
-open scoped ENNReal
+open scoped _root_.ENNReal
 open _root_.BranchProc.ProbabilityTheory.Process.Path
 namespace RootIndexed.CausalPopulation
 open _root_.ProbabilityTheory

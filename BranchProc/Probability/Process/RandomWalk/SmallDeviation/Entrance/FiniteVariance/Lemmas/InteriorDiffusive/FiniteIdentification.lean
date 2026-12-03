@@ -36,7 +36,7 @@ interval in Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with I
 section
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Entrance.FiniteVariance
 open _root_.ProbabilityTheory

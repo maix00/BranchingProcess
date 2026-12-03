@@ -28,7 +28,7 @@ which transfers every left limit. Integer horizons form a countable cover.
 @[expose] public section
 
 open _root_.Filter _root_.Set
-open scoped Topology NNReal
+open scoped _root_.Topology _root_.NNReal
 
 /-- Integer bounded horizons suffice to check all finite left limits. -/
 theorem IsCadlag.of_unitInterval_restrictions

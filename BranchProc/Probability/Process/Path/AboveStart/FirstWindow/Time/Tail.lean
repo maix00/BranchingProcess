@@ -33,7 +33,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.Filter _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- The finite-horizon first-window events increase to the unrestricted
 first-window event. Hence their probabilities tend to one under almost-sure

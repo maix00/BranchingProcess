@@ -37,7 +37,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- For stable index greater than one, two-sided one-step mass and the
 short-block scale give positive probability to every complete-path tube

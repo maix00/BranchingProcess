@@ -35,7 +35,7 @@ rational-coordinate realization for càdlàg processes.
 -/
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 @[expose] public section
 

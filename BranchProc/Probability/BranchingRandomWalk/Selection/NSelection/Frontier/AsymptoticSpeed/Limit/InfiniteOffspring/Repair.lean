@@ -84,7 +84,7 @@ For an environment \(\omega\in\Omega_N\), write
 
 open _root_.MeasureTheory _root_.Filter
 open _root_.BranchProc.Combinatorics.Selection.NSelection
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 @[expose] public section
 

@@ -33,7 +33,7 @@ Skorokhod `J₁` path space.
 
 @[expose] public section
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace Skorokhod
 

@@ -51,7 +51,7 @@ rank-zero trajectory used by the exact-capacity speed theorem.
 -/
 
 open _root_.Asymptotics _root_.BranchProc.Asymptotics _root_.MeasureTheory _root_.Filter
-open scoped ENNReal Topology
+open scoped _root_.ENNReal _root_.Topology
 
 @[expose] public section
 

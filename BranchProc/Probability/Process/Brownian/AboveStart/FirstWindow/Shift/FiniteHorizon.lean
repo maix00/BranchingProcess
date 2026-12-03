@@ -35,7 +35,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Bolthausen's finite-horizon map is almost surely continuous under
 the projected Brownian law $P^s$. -/

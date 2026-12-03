@@ -40,7 +40,7 @@ conclusion without moment or centering assumptions:
 -/
 
 open _root_.Filter _root_.MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

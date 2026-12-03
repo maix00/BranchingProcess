@@ -25,7 +25,7 @@ namespace BranchProc
 
 @[expose] public section
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ENNReal
 open _root_.ENNReal

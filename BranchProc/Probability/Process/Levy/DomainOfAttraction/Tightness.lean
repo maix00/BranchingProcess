@@ -43,7 +43,7 @@ The Gaussian adapter in `Gaussian/Tightness` invokes this same assembly.
 set_option backward.isDefEq.respectTransparency false
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Set
-open scoped NNReal ENNReal Topology
+open scoped _root_.NNReal _root_.ENNReal _root_.Topology
 
 namespace ProbabilityTheory.IsLevyProcess
 open _root_.ProbabilityTheory

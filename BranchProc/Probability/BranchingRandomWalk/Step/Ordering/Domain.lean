@@ -32,7 +32,7 @@ its logarithm after `ENNReal.toReal`, avoids losing an infinite value.
 
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.Selection.NSelection
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk
 

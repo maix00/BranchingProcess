@@ -44,7 +44,7 @@ open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
 open _root_.BranchProc.ProbabilityTheory.BranchingProcess (offspringFieldLaw)
 open _root_.BranchProc.ProbabilityTheory.RandomWalk
-open scoped ENNReal Classical
+open scoped _root_.ENNReal _root_.Classical
 
 set_option backward.isDefEq.respectTransparency false
 

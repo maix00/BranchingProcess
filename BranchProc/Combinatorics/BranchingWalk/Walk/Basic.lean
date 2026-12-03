@@ -72,7 +72,7 @@ sequence records the edge value, including absence, at each generation:
 namespace Combinatorics.Branching
 
 open _root_.BranchProc.Combinatorics.UlamHarris
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 /-- A walk is a branching walk whose child-slot type is a singleton. -/
 abbrev Walk (Mark Position : Type*) := BranchingWalk PUnit Mark Position

@@ -32,7 +32,7 @@ martingale/quasimartingale regularization requiring integrable coordinates is us
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 namespace ProbabilityTheory.IsLevyProcess
 open _root_.ProbabilityTheory

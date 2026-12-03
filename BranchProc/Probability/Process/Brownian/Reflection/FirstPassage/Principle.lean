@@ -50,7 +50,7 @@ Ann. Probab. 4(3) (1976), 480--485, DOI 10.1214/aop/1176996098.
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped NNReal ENNReal
+open scoped _root_.NNReal _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory
@@ -134,7 +134,7 @@ theorem IsBrownianReal.measure_firstPassageBelow_le_one
     (ContinuousMap.measurable_eval 1) measurableSet_Iio
   have hAorig : ∀ᵐ ω ∂P, BranchProc.ProbabilityTheory.IsBrownianReal.continuousPathMap (hB := hB) hBmeasurable ω 1 ≠ a := by
     filter_upwards [BranchProc.ProbabilityTheory.IsBrownianReal.continuousPathMap_ae_eq (hB := hB) hBmeasurable,
-      BranchProc.ProbabilityTheory.IsPreBrownianReal.ae_eval_ne (hB := hB) (by norm_num : (0 : ℝ≥0) < 1) a] with ω hpath hne
+      BranchProc.ProbabilityTheory.IsPreBrownianReal.ae_eval_ne (hB := hB.toIsPreBrownianReal) (by norm_num : (0 : ℝ≥0) < 1) a] with ω hpath hne
     rw [hpath 1]
     exact hne
   have hAmeas : MeasurableSet {f : C(ℝ≥0, ℝ) | f 1 ≠ a} :=

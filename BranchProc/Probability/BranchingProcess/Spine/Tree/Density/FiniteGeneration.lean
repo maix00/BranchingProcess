@@ -47,7 +47,7 @@ namespace ProbabilityTheory.BranchingProcess.Spine
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.Finset _root_.Preorder
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 /-- Shi (4.12)–(4.13): the fixed-address identity at arbitrary depth,
 for arbitrary nonnegative measurable observations through that generation. -/

@@ -31,7 +31,7 @@ If `Bₙ` is an `α`-stable norming and the two-sided tail has index `-α`, then
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.Set
-open scoped Topology
+open scoped _root_.Topology
 
 @[expose] public section
 

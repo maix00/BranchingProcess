@@ -28,7 +28,7 @@ parallel implementation and using Mathlib's product/continuous-mapping API.
 @[expose] public section
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Skorokhod
-open scoped Topology
+open scoped _root_.Topology
 
 namespace MeasureTheory.ProbabilityMeasure
 open _root_.MeasureTheory _root_.MeasureTheory.ProbabilityMeasure

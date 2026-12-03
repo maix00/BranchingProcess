@@ -35,7 +35,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.Filter _root_.MeasureTheory
-open scoped ENNReal NNReal Topology
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 /-- Probability of a translated corridor with a left-open, right-closed
 terminal window. The terminal interval is translated by the

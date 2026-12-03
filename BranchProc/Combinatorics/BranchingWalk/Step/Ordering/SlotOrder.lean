@@ -48,7 +48,7 @@ The public declarations in `Combinatorics.Branching` are:
 
 namespace Combinatorics.Branching
 
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 /-- The mathlib-derived order isomorphism from an abstract slot order to
 `ℕ`, used as the canonical rank map for child slots. -/

@@ -55,7 +55,7 @@ namespace ProbabilityTheory
 open _root_.ProbabilityTheory
 
 open _root_.MeasureTheory
-open scoped NNReal
+open scoped _root_.NNReal
 
 /-- Probability of one prescribed endpoint window on the first block of a
 uniform partition. Keeping this abbreviation separate avoids unfolding the

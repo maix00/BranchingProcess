@@ -36,7 +36,7 @@ These declarations support only
 -/
 
 open _root_.MeasureTheory
-open scoped BigOperators MeasureTheory ProbabilityTheory
+open scoped _root_.BigOperators _root_.MeasureTheory _root_.ProbabilityTheory
 
 section
 

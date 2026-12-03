@@ -54,7 +54,7 @@ occupied, the field expansion and its pair integral are
 -/
 
 open _root_.MeasureTheory
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory.BranchingProcess.GaltonWatson
 open _root_.ProbabilityTheory

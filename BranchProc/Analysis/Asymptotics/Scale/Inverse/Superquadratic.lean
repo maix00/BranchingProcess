@@ -55,7 +55,7 @@ where `x = inverseScale L` and `y = upperInverseScale L`, assuming also
 public section
 
 open _root_.Filter
-open scoped BigOperators
+open scoped _root_.BigOperators
 
 namespace Asymptotics
 
