@@ -2571,7 +2571,14 @@
         "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_eventually_truncationBias_bound_of_stable_attraction",
         "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.isTightMeasureSet_range_normalizedStepPathLaw_of_boundedTruncationBias",
         "BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_pos_tendsto_stableScaleTime_div_of_zeroCenter",
-        "BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_stableScaleTime_div_of_gaussian"
+        "BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_stableScaleTime_div_of_gaussian",
+        "BranchProc.ProbabilityTheory.measurableSet_sequencePrefixFiltration_of_invariant",
+        "BranchProc.ProbabilityTheory.RandomWalk.terminalLeftNormalizedStepCadlagPathIcc_congr_prefix",
+        "BranchProc.ProbabilityTheory.RandomWalk.measurableSet_terminalLeftNormalizedStepCadlagPathIcc_preimage_prefix",
+        "BranchProc.ProbabilityTheory.RandomWalk.measure_terminalLeftNormalizedStepCadlagPathIcc_preimage_inter_last",
+        "BranchProc.ProbabilityTheory.RandomWalk.InClosedCorridorOnGrid.of_terminalLeft_and_last",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measure_closedGrid_ge_terminalLeft_mul_last",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.tendsto_measure_abs_fst_le_and_snd_le"
       ]
     }
   }

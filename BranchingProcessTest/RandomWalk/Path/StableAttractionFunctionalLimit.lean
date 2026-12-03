@@ -1,5 +1,7 @@
 module
 
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.TerminalStep
+
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Rescaling.Compatibility
 
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.Centering.Attraction
@@ -164,3 +166,19 @@ example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
 #print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_pos_tendsto_stableScaleTime_div_of_zeroCenter
 
 #print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_stableScaleTime_div_of_gaussian
+
+-- At n=1, the terminal-left path uses no increment, including when its
+-- first actual step is arbitrary. This guards the endpoint offset.
+example (scale : ℕ → ℝ) (ξ η : ℕ → ℝ) :
+    RandomWalk.terminalLeftNormalizedStepCadlagPathIcc scale 1 ξ =
+      RandomWalk.terminalLeftNormalizedStepCadlagPathIcc scale 1 η :=
+  RandomWalk.terminalLeftNormalizedStepCadlagPathIcc_congr_prefix scale (by omega)
+    (fun j hj => by omega)
+
+#print axioms BranchProc.ProbabilityTheory.measurableSet_sequencePrefixFiltration_of_invariant
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.terminalLeftNormalizedStepCadlagPathIcc_congr_prefix
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measurableSet_terminalLeftNormalizedStepCadlagPathIcc_preimage_prefix
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_terminalLeftNormalizedStepCadlagPathIcc_preimage_inter_last
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.InClosedCorridorOnGrid.of_terminalLeft_and_last
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measure_closedGrid_ge_terminalLeft_mul_last
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.tendsto_measure_abs_fst_le_and_snd_le

@@ -1356,6 +1356,8 @@ public import BranchProc.Probability.Process.RandomWalk.Path.Skorokhod.Oscillati
 public import BranchProc.Probability.Process.RandomWalk.Path.Skorokhod.Oscillation.Partition
 public import BranchProc.Probability.Process.RandomWalk.Path.Skorokhod.Range
 public import BranchProc.Probability.Process.RandomWalk.Path.Skorokhod.TerminalLeft.Basic
+public import BranchProc.Probability.Process.RandomWalk.Path.Skorokhod.TerminalLeft.Prefix
+public import BranchProc.Probability.Process.RandomWalk.Path.Skorokhod.TerminalLeft.Grid
 public import BranchProc.Probability.Process.RandomWalk.Path.Skorokhod.TerminalLeft.ContinuousBoundary
 public import BranchProc.Probability.Process.RandomWalk.Path.Skorokhod.TerminalLeft.Partition.Basic
 public import BranchProc.Probability.Process.RandomWalk.Path.Skorokhod.TerminalLeft.Partition.CellBounds
@@ -1452,6 +1454,7 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Horizonta
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Scaling
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.StableUpper
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Basic
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.TerminalStep
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.FiniteVarianceLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.PathLawLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableBlocks
