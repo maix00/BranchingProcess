@@ -1,5 +1,8 @@
 module
 
+public import BranchProc.Analysis.Asymptotics.Sequence.Exponential.LogRate
+public import BranchProc.Probability.Kernel.Survival.Return.VariableBlocks
+
 public import BranchProc.Probability.Distributions.Stable.Attraction.Strictness
 
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.FromIncrementLaw
@@ -110,3 +113,9 @@ example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
 
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_transitionBlockProbability_ge_of_pathLawLimit
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_transitionBlockLowerBound_of_stableDomain
+
+#print axioms BranchProc.Asymptotics.tendsto_mul_log_of_eventually_exp_bounds
+#print axioms BranchProc.ProbabilityTheory.Kernel.mul_mul_le_pow_add_add_apply_of_mem
+#print axioms BranchProc.ProbabilityTheory.Kernel.mul_pow_mul_le_pow_of_returnKernelSequence
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_endpointLowerRate_of_stableDomain
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_endpointLogRate_of_stableDomain

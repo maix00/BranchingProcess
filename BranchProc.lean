@@ -42,6 +42,7 @@ public import BranchProc.Analysis.Asymptotics.Scale.Power.SmallDeviation
 public import BranchProc.Analysis.Asymptotics.Scale.Sampling
 public import BranchProc.Analysis.Asymptotics.Sequence.CubicScale
 public import BranchProc.Analysis.Asymptotics.Sequence.Exponential.Growth
+public import BranchProc.Analysis.Asymptotics.Sequence.Exponential.LogRate
 public import BranchProc.Analysis.Asymptotics.Sequence.Exponential.Series
 public import BranchProc.Analysis.Asymptotics.Sequence.Exponential.Sum
 public import BranchProc.Analysis.Asymptotics.Sequence.LogSum
@@ -1452,6 +1453,7 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Ba
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.FiniteVarianceLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.PathLawLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableBlocks
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableEndpointLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableRate
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.FiniteVariance

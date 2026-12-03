@@ -203,15 +203,9 @@ theorem mul_pow_mul_le_pow_of_returnKernel
         (returnKernel K core hcore block ^ blocks) x Set.univ := by
       simpa only [remainingMass, Nat.one_mul, Nat.mul_one] using h
     exact h'.trans hh
-  have htail (x : S) (hx : x ∈ core) :
-      terminalMass * returnMass ^ blocks ≤ (K ^ (blocks * block + last)) x target :=
-    (mul_le_mul' le_rfl (hrepeat ⟨x, hx⟩)).trans
-      (mul_pow_apply_le_pow_add_apply_of_mem K (blocks * block) last x
-        core target hcore htarget terminalMass hend)
-  have h := (mul_le_mul' (le_refl (terminalMass * returnMass ^ blocks)) henter).trans
-    (mul_pow_apply_le_pow_add_apply_of_mem K first (blocks * block + last)
-      start core target hcore htarget _ htail)
-  simpa only [Nat.add_assoc, mul_comm, mul_left_comm, mul_assoc] using h
+  exact mul_mul_le_pow_add_add_apply_of_mem K first (blocks * block) last start
+    core target hcore htarget entrance (returnMass ^ blocks) terminalMass henter
+    (fun x hx => hrepeat ⟨x, hx⟩) hend
 
 /-- Requiring a return after every block can only decrease the probability
 of surviving the ambient kernel for the same total elapsed time. -/

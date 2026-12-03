@@ -21,6 +21,8 @@ For a kernel $K$, write $M_n(x)=(K^n)(x,S)$.
 - `remainingMass` defines $M_n(x)=(K^n)(x,S)$; `remainingMass_zero` and
   `remainingMass_add` give $M_0(x)=1$ and
   $M_{m+n}(x)=\int M_n(y)\,(K^m)(x,dy)$.
+- `mul_mul_le_pow_add_add_apply_of_mem` combines three block masses, without a
+  normalization hypothesis on the kernel.
 - `mul_pow_apply_le_pow_add_apply_of_mem` and
   `mul_pow_apply_le_remainingMass_add_of_mem` give the two-block lower bound
   $c(K^m)(x,E)\le(K^{m+n})(x,B)$ when the second-block mass is at least $c$
@@ -87,6 +89,28 @@ theorem mul_pow_apply_le_pow_add_apply_of_mem
   by_cases hstate : state ∈ entrance
   · simpa [hstate] using hlower state hstate
   · simp [hstate]
+
+/-- Entrance, a uniform middle transition within a measurable set, and a
+uniform final transition multiply to a three-block lower bound. No Markov
+normalization is needed for this kernel inequality. -/
+theorem mul_mul_le_pow_add_add_apply_of_mem
+    (K : Kernel S S) (first middle last : ℕ) (start : S)
+    (core target : Set S) (hcore : MeasurableSet core) (htarget : MeasurableSet target)
+    (entrance middleMass terminalMass : ENNReal)
+    (henter : entrance ≤ (K ^ first) start core)
+    (hmid : ∀ x ∈ core, middleMass ≤ (K ^ middle) x core)
+    (hend : ∀ x ∈ core, terminalMass ≤ (K ^ last) x target) :
+    entrance * middleMass * terminalMass ≤
+      (K ^ (first + middle + last)) start target := by
+  have htail (x : S) (hx : x ∈ core) :
+      terminalMass * middleMass ≤ (K ^ (middle + last)) x target :=
+    (mul_le_mul' le_rfl (hmid x hx)).trans
+      (mul_pow_apply_le_pow_add_apply_of_mem K middle last x
+        core target hcore htarget terminalMass hend)
+  have h := (mul_le_mul' (le_refl (terminalMass * middleMass)) henter).trans
+    (mul_pow_apply_le_pow_add_apply_of_mem K first (middle + last)
+      start core target hcore htarget _ htail)
+  simpa only [Nat.add_assoc, mul_comm, mul_left_comm, mul_assoc] using h
 
 /-- A uniform lower bound for the second block multiplies the mass surviving
 the first block. -/
