@@ -215,3 +215,37 @@ on a measurable event, retaining its probability and selected-child lower
 position. Neither independence of that event nor a finite cross moment is
 assumed. This is a one-family contribution bound, not the still-open complete
 finite-generation MRCA aggregate or entrance lower bound.
+
+
+## Actual finite-generation spinal MRCA second moments
+
+`Combinatorics/UlamHarris/Line/RayBoundary.lean` now groups any nonnegative
+payoff supported at generation n into its ray endpoint and the finite sum
+k=0,...,n−1 of sibling descendant sums. It derives this from the existing
+line partition and list/finite-tuple equivalence; it defines no new count,
+line or branching process and needs neither countability nor finite families.
+
+`Spine/LocalBias/SecondMoment.lean` applies the existing fixed-generation
+many-to-one theorem to g(u,T)C(T), C=Σ_u g(u,T). For measurable 0≤g≤1
+supported at generation n and the explicit a.e. per-path density budget
+1≤D R_u on g>0, it proves the actual second-moment upper bound
+E C²≤D(E_hat A+Σ_(k<n)E_hat[A Σ_siblings Λ(u)]), with A=g(w_n,T) and
+Λ(u)=Σ_v g(uv,T) on the same tree. Infinite moments are allowed. This is
+not a supplied bound on Λ and assumes no subtree independence for A.
+The direct LocalBias entry is a principal peer of its existing many-to-one
+and density entries; no new one-theorem directory or parallel count interface
+is added. The proof reuses the single generic line-partition route.
+
+`Spine/Path/SecondMoment/Spinal.lean` specializes to the existing additive
+raw-law state-tree realization. Counted endpoints≤U yield D=exp U directly
+from the endpoint/root ratio telescope and full raw-field tree law. This
+specialization needs only a raw offspring probability law and exponential
+normalization, without reproductive moments, finite offspring, centering,
+variance or tail conditions. Single-module density-budget support stays private.
+The second-moment directory has eight direct public peer modules after this
+addition, including both unmarked pair decomposition and marked spinal bounds.
+Research independently reconstructs the spinal integration and identifies
+its address summands with the existing markedPathCount, retaining whole-family
+observations. Its probability ratio uses native nonnegative Cauchy–Schwarz.
+The numerical ordinary-subtree/tube evaluation and marked entrance required
+for the full Mallein Lemma 3.4 are not certified by this integral bound alone.

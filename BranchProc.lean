@@ -388,6 +388,7 @@ public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Homogeneou
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Homogeneous.PathLaw
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Survival
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.ManyToOne
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.SecondMoment
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Normalization
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Observation
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Path
@@ -744,6 +745,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.FamilySelection
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.MRCAExpansion
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Prefix
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Spinal
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.SubtreeLaws
 public import BranchProc.Probability.BranchingRandomWalk.Spine.PointMeasure.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Spine.PointMeasure.Endpoint

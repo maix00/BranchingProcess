@@ -1,5 +1,8 @@
 module
 
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.SecondMoment
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Spinal
+
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Tree.Immigration.Observation
 public import BranchProc.Probability.BranchingProcess.Spine.Tree.Observation.Immigration
 
@@ -206,3 +209,6 @@ end SpineDensityExamples
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurableSet_spinalAncestralEvent
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurableSet_exists_spinalAncestralEvent
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.tsum_present_eq_normalSubtrees_add_spine
+
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_generationPayoff_sq_le_spinal_mrca
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_generationPayoff_sq_le_spinal_mrca

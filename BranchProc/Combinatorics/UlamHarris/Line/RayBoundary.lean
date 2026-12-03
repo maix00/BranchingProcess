@@ -7,6 +7,7 @@ module
 
 public import BranchProc.Combinatorics.UlamHarris.Line.FirstEntrance
 public import BranchProc.Combinatorics.UlamHarris.Ray
+public import BranchProc.Combinatorics.UlamHarris.Line.Sum
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
 namespace BranchProc
@@ -15,6 +16,12 @@ namespace BranchProc
 # The first-exit boundary of a family of rays
 
 ## Public declarations
+
+* `BranchProc.Combinatorics.UlamHarris.tsum_generation_eq_ray_add_siblings`
+  groups any nonnegative generation-n payoff as its ray endpoint plus the
+  finite sum over k<n of all sibling descendant contributions. No countability,
+  finite total mass, or finite family is assumed.
+
 
 In `Combinatorics.UlamHarris.RootIndexed.Line`:
 
@@ -173,3 +180,82 @@ theorem tsum_generation_rayBoundary (f : Root → ℕ → α) (r : Root) (n : �
   simp only [hm]
 
 end Combinatorics.UlamHarris.RootIndexed.Line
+
+namespace Combinatorics.UlamHarris
+open scoped _root_.ENNReal _root_.Classical
+/-- Group a nonnegative generation-n payoff by its first departure from a ray.
+The departure at k chooses a sibling of f(k), followed by an arbitrary suffix.
+Only support in generation n is needed. This is the deterministic MRCA sum in
+B. Mallein, *N-branching random walk with α-stable spine*,
+arXiv:1503.03762v2, proof of Lemma 3.4, p.11. -/
+theorem tsum_generation_eq_ray_add_siblings {α : Type*} (f : ℕ → α) (n : ℕ) (g : List α → ℝ≥0∞)
+    (hg : ∀ u, g u ≠ 0 → u.length = n) :
+    (∑' u, g u) = g (lineagePrefix f n) +
+      ∑ k ∈ Finset.range n, ∑' i : α, if i ≠ f k then
+        ∑' v : List α, g ((lineagePrefix f k ++ [i]) ++ v) else 0 := by
+  let C := RootIndexed.Line.rayBoundary (fun _ : Unit => f)
+  have h := (RootIndexed.Line.isLine_rayBoundary (fun _ : Unit => f)).tsum_eq_descendants_add_avoiding
+    (fun w => g w.2)
+  change (∑' w : Unit × List α, g w.2) = _ at h
+  rw [tsum_prod (f := fun (_ : Unit) (u : List α) => g u)] at h
+  simp only [tsum_fintype, Finset.univ_unique, Finset.sum_singleton] at h
+  have hav : (∑' w : Unit × List α,
+      if w ∉ RootIndexed.Line.descendantClosure C then g w.2 else 0) =
+      g (lineagePrefix f n) := by
+    simp only [C, RootIndexed.Line.descendantClosure_rayBoundary, Set.mem_ofPred_eq,
+      not_not]
+    rw [tsum_prod (f := fun (_ : Unit) (u : List α) =>
+      if u ∈ Set.range (lineagePrefix f) then g u else 0)]
+    simp only [tsum_fintype, Finset.univ_unique, Finset.sum_singleton]
+    rw [tsum_eq_single (lineagePrefix f n)]
+    · exact ite_eq_left ⟨n,rfl⟩
+    · intro u hne
+      by_cases hz : g u = 0
+      · simp [hz]
+      apply ite_eq_right
+      rintro ⟨k,rfl⟩
+      have hk := hg _ hz
+      simp only [length_lineagePrefix] at hk
+      exact hne (hk ▸ rfl)
+  rw [hav] at h
+  rw [h, add_comm]
+  congr 1
+  change (∑' u : C, (fun w : Unit × List α => ∑' v : List α, g (w.2 ++ v)) u) = _
+  rw [tsum_subtype C (fun w : Unit × List α => ∑' v : List α, g (w.2 ++ v))]
+  rw [tsum_prod (f := fun (_ : Unit) (u : List α) => C.indicator
+    (fun w : Unit × List α => ∑' v : List α, g (w.2 ++ v)) ((),u))]
+  simp only [tsum_fintype, Finset.univ_unique, Finset.sum_singleton]
+  rw [← List.equivSigmaTuple.symm.tsum_eq]
+  change (∑' p : Σ k, Fin k → α,
+    if ((),List.ofFn p.2) ∈ C then ∑' v, g (List.ofFn p.2 ++ v) else 0) = _
+  rw [tsum_sigma', tsum_eq_sum (s := Finset.range (n+1))]
+  · rw [Finset.sum_range_succ']
+    have hz : (∑' z : Fin 0 → α, if ((),List.ofFn z) ∈ C then
+        ∑' v, g (List.ofFn z ++ v) else 0) = 0 := by
+      simp [C,RootIndexed.Line.mem_rayBoundary_iff]
+    rw [hz,add_zero]
+    apply Finset.sum_congr rfl
+    intro k hk
+    change (∑' z : Fin (k+1) → α, if ((),List.ofFn z) ∈
+      RootIndexed.Line.rayBoundary (fun _ : Unit => f) then ∑' v, g (List.ofFn z ++ v) else 0) = _
+    rw [RootIndexed.Line.tsum_generation_rayBoundary]
+    apply tsum_congr
+    intro i
+    rw [List.ofFn_succ']
+    simp only [Fin.snoc_castSucc, Fin.snoc_last, List.concat_eq_append,
+      ← lineagePrefix_eq_ofFn]
+  · intro k hk
+    apply _root_.tsum_eq_zero_iff.mpr
+    intro z
+    split_ifs
+    · apply _root_.tsum_eq_zero_iff.mpr
+      intro v
+      by_contra hz
+      have hh := hg _ hz
+      have hkn : n < k := by
+        have hh : ¬ k < n + 1 := by simpa only [Finset.mem_range] using hk
+        omega
+      simp only [List.length_append,List.length_ofFn] at hh
+      omega
+    · rfl
+end Combinatorics.UlamHarris

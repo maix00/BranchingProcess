@@ -762,7 +762,9 @@
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_truncatedMass_eq",
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurableSet_spinalAncestralEvent",
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurableSet_exists_spinalAncestralEvent",
-        "BranchProc.ProbabilityTheory.BranchingProcess.Spine.tsum_present_eq_normalSubtrees_add_spine"
+        "BranchProc.ProbabilityTheory.BranchingProcess.Spine.tsum_present_eq_normalSubtrees_add_spine",
+        "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_generationPayoff_sq_le_spinal_mrca",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_generationPayoff_sq_le_spinal_mrca"
       ]
     },
     "BranchingProcessTest/Branching/SpinalImmigration.lean": {
@@ -869,7 +871,8 @@
       "category": "required",
       "declarations": [
         "BranchProc.Combinatorics.UlamHarris.RootIndexed.IsLine.tsum_descendants",
-        "BranchProc.Combinatorics.UlamHarris.RootIndexed.IsLine.tsum_eq_descendants_add_avoiding"
+        "BranchProc.Combinatorics.UlamHarris.RootIndexed.IsLine.tsum_eq_descendants_add_avoiding",
+        "BranchProc.Combinatorics.UlamHarris.tsum_generation_eq_ray_add_siblings"
       ]
     },
     "BranchingProcessTest/Branching/TreeTopology.lean": {

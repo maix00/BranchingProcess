@@ -1,6 +1,7 @@
 module
 
 public import BranchProc.Combinatorics.UlamHarris.Line.Sum
+public import BranchProc.Combinatorics.UlamHarris.Line.RayBoundary
 
 public import BranchProc.Combinatorics.UlamHarris.Relation
 public import BranchProc.Combinatorics.UlamHarris.Tree.Graph.IsTree
@@ -46,3 +47,12 @@ example {Root α : Type*} {C : Set (RootIndexed.TreeNode Root α)}
 
 #print axioms BranchProc.Combinatorics.UlamHarris.RootIndexed.IsLine.tsum_descendants
 #print axioms BranchProc.Combinatorics.UlamHarris.RootIndexed.IsLine.tsum_eq_descendants_add_avoiding
+
+-- There are no sibling generations at depth zero. The finite MRCA split
+-- must retain exactly the root payoff, without adding an extra generation.
+example {α : Type*} (f : ℕ → α) (g : List α → ℝ≥0∞)
+    (hg : ∀ u, g u ≠ 0 → u.length = 0) : (∑' u, g u) = g [] := by
+  simpa only [Finset.range_zero,Finset.sum_empty,add_zero,lineagePrefix_zero] using
+    tsum_generation_eq_ray_add_siblings f 0 g hg
+
+#print axioms BranchProc.Combinatorics.UlamHarris.tsum_generation_eq_ray_add_siblings
