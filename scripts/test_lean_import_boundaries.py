@@ -517,6 +517,8 @@ class LeanAxiomCheckTests(unittest.TestCase):
             test.write_text('#print axioms True.intro\n')
 
             def run(command, **kwargs):
+                if command[:2] == ['lake', 'build']:
+                    return subprocess.CompletedProcess(command, 0)
                 if command[:3] == ['lake', 'env', 'lean']:
                     return subprocess.CompletedProcess(command, 0,
                         "'True.intro' does not depend on any axioms\n")

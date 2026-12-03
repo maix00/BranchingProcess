@@ -332,7 +332,10 @@
     ".lake/branchproc-accepted-literature.log": "0d9971e017ea2cf96f93519ad93029fd454399a8b3a8a797ac67c9ccf5b18390",
     ".lake/branchproc-actionlint-before.log": "c3f73cd8e3902273ac92ccea329975eff8ca2e59f31080cb606f929680ff196f",
     ".lake/branchproc-actionlint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    ".lake/branchproc-final-tooling.log": "45c14af009c6c1023bddb680a047f718f948c2976238c7087adc12b0a07ba617"
+    ".lake/branchproc-final-tooling.log": "45c14af009c6c1023bddb680a047f718f948c2976238c7087adc12b0a07ba617",
+    ".lake/pr19-cold-test-dependency.log": "64b83874ace57de85dba87836fa4b6923ab73e26f90bf572c304067bdee21042",
+    ".lake/pr19-dependency-tooling.log": "4ec49bec04439350ea16e82b6e056ae2a7b0114f71ab1dcc2c8606b6ee50324d",
+    ".lake/pr19-dependency-complete-regressions.log": "79e91f220694be6cdbfd9f96e9f029ffda6bc87c078d3cde75ea775f68051038"
   },
   "post_publication_workflow_fix": {
     "reason": "GitHub rejected the advisory YAML before creating jobs: empty checkout with block after submodule removal.",
@@ -346,5 +349,18 @@
     "mathematical_sources_changed": false,
     "remote_pr": "https://github.com/maix00/BranchingProcess/pull/19",
     "remote_ci": "pending for corrected workflow"
+  },
+  "cold_test_dependency_fix": {
+    "reason": "Remote production build passed, but a direct test-only deprecated Mathlib import had no olean. Build selected test module closures with Lake before fresh Lean/axiom checks.",
+    "cold_dependency_probe": 0,
+    "all_required_regressions": 193,
+    "regressions_returncode": 0,
+    "tooling_tests": 83,
+    "tooling_returncode": 0,
+    "theorem_signatures_changed": false,
+    "source_files": [
+      "scripts/run-all-lean-tests.py",
+      "scripts/test_lean_import_boundaries.py"
+    ]
   }
 }
