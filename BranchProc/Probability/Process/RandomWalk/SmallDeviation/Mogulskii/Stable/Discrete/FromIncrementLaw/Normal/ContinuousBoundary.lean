@@ -173,7 +173,7 @@ noncomputable def rawNormalContinuousBoundaryRateData_of_rawSource
     {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {normalization scale : ℕ → ℝ}
     (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
-    (hStable : IsStrictlyAlphaStable 2 μ)
+    (hStable : IsAlphaStable 2 μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (lower upper : C(unitInterval, ℝ))
     (hwidth : ∀ t, lower t < upper t)
@@ -277,7 +277,7 @@ theorem rawNormalContinuousBoundaryProbabilityRate_of_rawSource
     {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {normalization scale : ℕ → ℝ}
     (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
-    (hStable : IsStrictlyAlphaStable 2 μ)
+    (hStable : IsAlphaStable 2 μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (lower upper : C(unitInterval, ℝ))
     (hwidth : ∀ t, lower t < upper t)
@@ -369,7 +369,7 @@ theorem centeredFiniteVariance_sourceRelativeContinuousBoundaryProbabilityRate
     hsmall.of_tendsto_normalization_ratio hrootPos hnormalizationRatio hsigma
   have hstable : IsStrictlyAlphaStable 2 (gaussianReal 0 1) :=
     isStrictlyAlphaStable_gaussianReal_zero (v := 1) (by norm_num)
-  let source := rawNormalSourceRateData_of_rawSource hsmall' hstable hDOA
+  let source := rawNormalSourceRateData_of_rawSource hsmall' hstable.isAlphaStable hDOA
   let rates := source.continuousBoundaryRates lower upper hwidth hstartLower hstartUpper
   have hrawProbability := rates.probabilityRate
   have hcoefficient : smallDeviationEnergyCoefficient 2
@@ -480,7 +480,7 @@ theorem centeredFiniteVariance_sourceFiniteCorridorUnionProbabilityRate
     hsmall.of_tendsto_normalization_ratio hrootPos hnormalizationRatio hsigma
   have hstable : IsStrictlyAlphaStable 2 (gaussianReal 0 1) :=
     isStrictlyAlphaStable_gaussianReal_zero (v := 1) (by norm_num)
-  let source := rawNormalSourceRateData_of_rawSource hsmall' hstable hDOA
+  let source := rawNormalSourceRateData_of_rawSource hsmall' hstable.isAlphaStable hDOA
   have hraw := source.finiteCorridorUnionRate C₃
   have htruncated := tendsto_truncatedSecondMoment ν hsquare
   have hvarianceLimit : Tendsto

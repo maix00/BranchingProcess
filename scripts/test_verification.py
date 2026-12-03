@@ -27,7 +27,6 @@ class VerificationTests(unittest.TestCase):
 
     def test_full_literature_and_prose_plans_do_not_load_import_graph(self):
         for args, changed in [(self.args(scope='full'), []),
-                              (self.args(scope='literature'), []),
                               (self.args(), ['README.md'])]:
             with self.subTest(scope=args.scope):
                 loader = unittest.mock.Mock(side_effect=AssertionError('unnecessary graph scan'))
@@ -162,23 +161,20 @@ class VerificationTests(unittest.TestCase):
         scope, _, steps = checks.make_plan(self.args(public_api=True), [], {}, {}, {})
         self.assertEqual(scope, 'full')
         self.assertNotIn('literature', [n for n, _ in steps])
-        scope, _, steps = checks.make_plan(self.args(scope='literature'), [], {}, {}, {})
-        self.assertEqual(scope, 'literature')
-        self.assertEqual(len(steps), 1)
 
     def test_ci_has_one_front_door_and_no_expected_declaration_lists(self):
         required = (checks.ROOT / '.github/workflows/build.yml').read_text()
-        advisory = (checks.ROOT / '.github/workflows/literature-proofs.yml').read_text()
         self.assertEqual(required.count('python3 scripts/check.py'), 1)
         self.assertNotIn('--expected', required)
         self.assertNotIn('run-all-lean-tests.py', required)
-        self.assertIn('scripts/check.py --scope literature', advisory)
-        self.assertIn('continue-on-error: true', advisory)
+        self.assertFalse((checks.ROOT / 'LiteratureProofTest').exists())
 
-    def test_full_build_precedes_visualizer_validation(self):
+    def test_core_full_build_precedes_regressions(self):
         _, _, steps = checks.make_plan(self.args(scope='full'), [], {}, {}, {})
         names = [name for name, _ in steps]
-        self.assertLess(names.index('build'), names.index('visualizers'))
+        self.assertLess(names.index('build'), names.index('regressions'))
+        self.assertNotIn('static-pages', names)
+        self.assertNotIn('visualizers', names)
 
     def test_main_target_requires_full_checks(self):
         with patch.dict('os.environ', {'GITHUB_BASE_REF': 'main'}):

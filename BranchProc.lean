@@ -151,6 +151,7 @@ public import BranchProc.Combinatorics.BranchingWalk.Step.Ordering.Sibling.Close
 public import BranchProc.Combinatorics.BranchingWalk.Step.Ordering.Sibling.Rank
 public import BranchProc.Combinatorics.BranchingWalk.Step.Ordering.SlotOrder
 public import BranchProc.Combinatorics.BranchingWalk.Step.Potential
+public import BranchProc.Combinatorics.BranchingWalk.Step.Potential.Affine
 public import BranchProc.Combinatorics.BranchingWalk.Step.Relation
 public import BranchProc.Combinatorics.BranchingWalk.Step.Selection.Family
 public import BranchProc.Combinatorics.BranchingWalk.Step.Selection.Finite
@@ -459,7 +460,9 @@ public import BranchProc.Probability.BranchingProcess.State.StrongBranching
 public import BranchProc.Probability.BranchingProcess.State.Support
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.CrossWeight
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.Moments
+public import BranchProc.Probability.BranchingRandomWalk.Assumptions.Normalization
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.SpinalWeightTail
+public import BranchProc.Probability.BranchingRandomWalk.Assumptions.SpinalWeightTail.Affine
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.Structural
 public import BranchProc.Probability.BranchingRandomWalk.BranchingProperty
 public import BranchProc.Probability.BranchingRandomWalk.Coupling.Field.Adaptive
@@ -611,6 +614,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.En
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FiniteVariance
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FirstMoment.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FirstMoment.HorizonWindow
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FirstMoment.Noncentered
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FirstMoment.SingleRoot
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.HorizonWindow
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.L2Limit
@@ -643,6 +647,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Fr
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.Rightmost
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.Speed
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.SubadditiveArray
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Noncentered
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Speed
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.SpeedLowerBound
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.SpeedUpperBound
@@ -731,6 +736,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.PointMeasure.Endp
 public import BranchProc.Probability.BranchingRandomWalk.Spine.RandomWalk.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Spine.RandomWalk.IncrementProcess
 public import BranchProc.Probability.BranchingRandomWalk.Spine.StoppingLine.FirstEntrance
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.Affine
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.FamilyChild
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.FamilyCutoff
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.Law
@@ -768,6 +774,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Step.Field.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Step.Field.FiniteWeight
 public import BranchProc.Probability.BranchingRandomWalk.Step.Field.Update
 public import BranchProc.Probability.BranchingRandomWalk.Step.Law.MultiRoot
+public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Affine
 public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Domain
 public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Field
 public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Law
@@ -860,6 +867,7 @@ public import BranchProc.Probability.Distributions.Poisson.Moments
 public import BranchProc.Probability.Distributions.Rademacher
 public import BranchProc.Probability.Distributions.Scaling
 public import BranchProc.Probability.Distributions.Stable.Attraction.CharacteristicFunction
+public import BranchProc.Probability.Distributions.Stable.Attraction.Strictness
 public import BranchProc.Probability.Distributions.Stable.Attraction.Normal.Basic
 public import BranchProc.Probability.Distributions.Stable.Attraction.Normal.Centering
 public import BranchProc.Probability.Distributions.Stable.Attraction.Normal.CharacteristicTail
@@ -945,6 +953,7 @@ public import BranchProc.Probability.Kernel.Step.Iteration
 public import BranchProc.Probability.Kernel.Step.Noise.Map
 public import BranchProc.Probability.Kernel.Step.Noise.QuadraticTail
 public import BranchProc.Probability.Kernel.Step.Noise.Restriction
+public import BranchProc.Probability.Kernel.Step.Noise.Retention
 public import BranchProc.Probability.Kernel.Step.Path
 public import BranchProc.Probability.Kernel.SubMarkov
 public import BranchProc.Probability.Kernel.Sum
@@ -1228,6 +1237,7 @@ public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Normal.P
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Normal.Tightness.Basic
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.Basic
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.Block
+public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.BlockLimit
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.Endpoint
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.Weighted
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.OscillationPartitions
@@ -1236,6 +1246,7 @@ public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.F
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.Convergence
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.EndpointGrid
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.EscapeRate
+public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.FromIncrementLaw
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.Process
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.Subsequence
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.WalkGrid
@@ -1438,6 +1449,8 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Horizonta
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Scaling
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Basic
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.FiniteVarianceLower
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.PathLawLower
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableBlocks
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.FiniteVariance
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.ExplicitRate
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.TerminalLeft.Basic
@@ -1655,6 +1668,7 @@ public import BranchProc.Probability.Sequence.IID.TailGrowth
 public import BranchProc.Probability.Sequence.IndependentPrefix
 public import BranchProc.Probability.Sequence.Maximal.Ottaviani
 public import BranchProc.Probability.Sequence.Maximal.QuadraticTail
+public import BranchProc.Probability.Sequence.Maximal.RareEvents
 public import BranchProc.Probability.Sequence.Maximal.TwoExcursions
 public import BranchProc.Topology.Algebra.BigOperators.PartialSum
 public import BranchProc.Topology.Algebra.InfiniteSum.ENNReal.PairPartition

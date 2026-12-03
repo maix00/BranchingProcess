@@ -11,6 +11,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Se
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.ParameterizedRootIndexed
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Nonempty
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Ordering
 
 namespace BranchProc
 
@@ -29,6 +30,9 @@ namespace BranchProc
   for every initial vector and positive affine map, on one probability-one event.
 - `RootIndexed.endpointTrajectoryLaw_affine_of_nonempty`: the same full
   trajectory-law covariance has no extinction indicator under these hypotheses.
+- `BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_affine_sorted`:
+  after any valid local ordering, positive affine normalization of the actual
+  endpoint path has law `a * M_n + n * b` under the original raw law.
 - `RootIndexed.endpointTrajectoryLaw_affine`: the full endpoint trajectory law
   under the mapped offspring law is the corresponding pushforward of the
   original actual trajectory, including its empty-population indicator.
@@ -172,5 +176,37 @@ theorem endpointTrajectoryLaw_affine_of_nonempty
   funext n
   have hn : (selectedPopulationWithParameter m N n (initial, field)).Nonempty := hf initial n
   exact ite_eq_left hn
+
+/-- Complete raw-model endpoint law after local ordering and positive affine
+normalization. This composes the two existing actual-process law transfers. -/
+theorem endpointTrajectoryLaw_affine_sorted
+    (m N : ℕ) (hm : 0 < m) (hcapacity : m ≤ N)
+    [DecidableEq (RootIndexed.TreeNode (Fin m) ℕ)]
+    [LinearOrder (RootIndexed.TreeNode (Fin m) ℕ)]
+    (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
+    (hfinite : ∀ᵐ ξ ∂L.raw, ξ.IsLeftLocallyFinite)
+    (hnonempty : L.raw nonemptySupport = 1)
+    (initial : Fin m → ℝ) (a b : ℝ) (ha : 0 < a) :
+    (finiteRootStepFieldLaw (L.sorted.map (Step.map (fun x => a * x + b))) m).map
+        (fun field n => selectedPopulationEndpointWithParameter m N n
+          ((fun r => a * initial r), field)) =
+      (finiteRootStepFieldLaw L.raw m).map
+        (fun field n => a * selectedPopulationEndpointWithParameter m N n
+          (initial, field) + (n : ℝ) * b) := by
+  let _ : LinearOrder (Fin N × ℕ) :=
+    LinearOrder.lift' Encodable.encode Encodable.encode_injective
+  rw [endpointTrajectoryLaw_affine_of_nonempty m N hm (lt_of_lt_of_le hm hcapacity)
+    L.sorted (L.sorted_ae_isLeftLocallyFinite hfinite)
+    (by rw [L.sorted_nonemptySupport, hnonempty]) initial a b ha]
+  let transform : (ℕ → ℝ) → ℕ → ℝ := fun v n => a * v n + (n : ℝ) * b
+  have ht : Measurable transform := Measurable.of_eval fun n =>
+    (measurable_const.mul (measurable_pi_apply n)).add measurable_const
+  have he : Measurable (fun (field : StepField (Fin m) ℕ ℝ) n =>
+      selectedPopulationEndpointWithParameter m N n (initial, field)) :=
+    Measurable.of_eval fun n => (measurable_selectedPopulationEndpointWithParameter m N n).comp
+      (measurable_const.prodMk measurable_id)
+  have h := congrArg (fun η : Measure (ℕ → ℝ) => η.map transform)
+    (endpointTrajectoryLaw_sorted m N L hfinite hcapacity initial)
+  simpa only [Measure.map_map ht he, Function.comp_def, transform] using h
 
 end ProbabilityTheory.BranchingRandomWalk.RootIndexed

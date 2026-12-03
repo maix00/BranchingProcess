@@ -21,6 +21,8 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.EscapeRate
 public import BranchProc.Probability.MeasureTheory.Asymptotics.SmallDeviation
 
+public import BranchProc.Probability.Distributions.Stable.Attraction.Strictness
+
 namespace BranchProc
 
 /-!
@@ -115,8 +117,9 @@ structure RawNormalSourceRateData
           probabilityRateDenominator 2 ν scale n)
       atTop (𝓝 (smallDeviationEnergyCoefficient 2 (timeFactor * sourceEscapeConstant) * C₃.realEnergy))
 
-/-- Raw source inputs with a strictly two-stable limit yield all finite
-corridor-union rates, packaged with named normalization fields. If the
+/-- Uncentered raw source inputs with a two-stable limit yield all finite
+corridor-union rates, packaged with named normalization fields. Strict
+stability is derived from the attraction. If the
 limiting Gaussian has variance `v`, then the
 spatial standardization is `q = 1 / √v` and the raw norming time constant is
 `d = q² = 1 / v`. The escape rate after spatial standardization is
@@ -125,10 +128,10 @@ noncomputable def rawNormalSourceRateData_of_rawSource
     {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {normalization scale : ℕ → ℝ}
     (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
-    (hStable : IsStrictlyAlphaStable 2 μ)
+    (hStable : IsAlphaStable 2 μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0)) :
     RawNormalSourceRateData ν μ scale := by
-  let hgaussian := hStable.exists_gaussianReal_zero
+  let hgaussian := (hDOA.isStrictlyAlphaStable_of_zeroCenter hStable).exists_gaussianReal_zero
   let v : ℝ≥0 := Classical.choose hgaussian
   have hvne : v ≠ 0 := (Classical.choose_spec hgaussian).1
   have hμ : μ = gaussianReal 0 v := (Classical.choose_spec hgaussian).2
@@ -376,7 +379,7 @@ noncomputable def rawNormalSourceRateData_of_centered_unitVariance
     simpa [hvariance, mul_one] using hDOA0
   have hStable : IsStrictlyAlphaStable 2 (gaussianReal 0 1) :=
     isStrictlyAlphaStable_gaussianReal_zero (v := 1) (by norm_num)
-  exact rawNormalSourceRateData_of_rawSource hsmall hStable hDOA
+  exact rawNormalSourceRateData_of_rawSource hsmall hStable.isAlphaStable hDOA
 
 end ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete
 

@@ -104,7 +104,6 @@ theorem ofStep_apply_eq_map (ν : Measure ξ) [SFinite ν]
 
 /-- Evaluation of a realized partial step. -/
 theorem ofPartialStep_apply (ν : Measure ξ) [SFinite ν]
-    [MeasurableSingletonClass α]
     (step : α → ξ → Option β)
     (hstep : Measurable (Function.uncurry step))
     (a : α) (s : Set β) (hs : MeasurableSet s) :
@@ -115,7 +114,6 @@ theorem ofPartialStep_apply (ν : Measure ξ) [SFinite ν]
 /-- Integrating against a partial-step kernel integrates over the noise and
 assigns value zero to killed outcomes. -/
 theorem lintegral_ofPartialStep (ν : Measure ξ) [SFinite ν]
-    [MeasurableSingletonClass α]
     (step : α → ξ → Option β)
     (hstep : Measurable (Function.uncurry step))
     (a : α) (f : β → ENNReal) (hf : Measurable f) :

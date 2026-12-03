@@ -24,7 +24,7 @@ public import BranchProc.Probability.MeasureTheory.Asymptotics.SmallDeviation
 
 import BranchProc.Probability.Distributions.Scaling
 import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.Subsequence
-import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.Tightness.Result
+import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.FromIncrementLaw
 import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Stable.Normalization
 import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.TerminalLeft.PathClass.Relative
 import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.EscapeRate
@@ -103,9 +103,9 @@ private lemma exists_rawSource_reindexed_tightInputs
     {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {normalization scale : ℕ → ℝ}
     (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
-    (hStable : IsStrictlyAlphaStable α μ)
+    (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
-    (hα₀ : 0 < α) (hα₂ : α < 2)
+    (hα₂ : α < 2)
     (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization) :
     ∃ d q : ℝ, 0 < d ∧ q = d ^ (1 / α) ∧ 0 < q ∧
       ∃ m : ℕ → ℕ,
@@ -124,33 +124,11 @@ private lemma exists_rawSource_reindexed_tightInputs
       heq, hmap, hStable', hDOA'⟩ :=
     exists_source_reindexed_mogulskii_data hsmall hStable hDOA hα₂
   let : IsProbabilityMeasure (μ.map fun x => q * x) := hmap
-  have hlimit : IsAlphaStable α (μ.map fun x => q * x) := hStable'.isAlphaStable
-  have htail := hDOA'.isRegularlyVarying_twoSidedTail hlimit hα₀ hα₂
-  have htight : IsTightMeasureSet (Set.range
-      (fun n => RandomWalk.normalizedStepPathLaw ν normalization' n)) := by
-    by_cases hαone : α = 1
-    · have hcenterRaw : IsMogulskiiIndexOneCentered ν normalization := by
-        rcases hcenter with hne | hc
-        · exact (hne hαone).elim
-        · exact hc
-      have hcenter' := IsMogulskiiIndexOneCentered.of_reindexedNorming
-        hd m hmratio hmPos heq hcenterRaw
-      have hnormOne : IsStableNorming 1 ν normalization' := by
-        simpa [hαone] using hscale'.stableNorming
-      have htailOne : Asymptotics.IsRegularlyVaryingAtTop
-          (fun u : ℝ => ν.real {x : ℝ | u < |x|}) (-1) := by
-        simpa [hαone] using htail
-      exact FunctionalLimit.Stable.isTightMeasureSet_range_normalizedStepPathLaw_of_index_one
-        hnormOne htailOne hcenter'
-    · rcases lt_or_gt_of_ne hαone with hlt | hgt
-      · exact FunctionalLimit.Stable.isTightMeasureSet_range_normalizedStepPathLaw_of_index_lt_one
-          hscale'.stableNorming hα₀ hlt htail
-      · have hint : Integrable (fun x : ℝ => x) ν :=
-          integrable_id_of_twoSidedTail_regularlyVarying hgt htail
-        have hmean := hDOA'.integral_eq_zero_of_index_gt_one
-          hlimit hscale'.stableNorming hgt hα₂
-        exact FunctionalLimit.Stable.isTightMeasureSet_range_normalizedStepPathLaw_of_index_gt_one
-          hscale'.stableNorming hα₀ hgt hα₂ htail hint hmean
+  have hcenter' : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization' :=
+    hcenter.imp_right fun hc => hc.of_reindexedNorming hd m hmratio hmPos heq
+  have htight :=
+    FunctionalLimit.Stable.isTightMeasureSet_range_normalizedStepPathLaw_of_stableDomain
+      hscale'.stableNorming hDOA' hStable'.isAlphaStable hα₂ hcenter'
   exact ⟨d, q, hd, hqEq, hq, m, hmPos, hmratio, normalization', hscale', heq,
     hmap, hStable', hDOA', htight⟩
 
@@ -162,7 +140,7 @@ private lemma exists_source_relative_pathClass_rates_with_generated_witness
     {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {normalization scale : ℕ → ℝ}
     (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
-    (hStable : IsStrictlyAlphaStable α μ)
+    (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     (hα₀ : 0 < α) (hα₂ : α < 2)
@@ -196,7 +174,7 @@ private lemma exists_source_relative_pathClass_rates_with_generated_witness
         := by
   obtain ⟨d, q, hd, hqEq, hq, m, hmPos, hmratio, normalization', hscale',
       heq, hmap, hStable', hDOA', htight⟩ :=
-    exists_rawSource_reindexed_tightInputs hsmall hStable hDOA hα₀ hα₂ hcenter
+    exists_rawSource_reindexed_tightInputs hsmall hStable hDOA hα₂ hcenter
   let : IsProbabilityMeasure (μ.map fun x => q * x) := hmap
   have hcdf' : 0 < cdf (μ.map fun x => q * x) 0 ∧
       cdf (μ.map fun x => q * x) 0 < 1 := by
@@ -282,7 +260,7 @@ theorem exists_source_finiteCorridorUnion_rates_of_rawSource
     {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {normalization scale : ℕ → ℝ}
     (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
-    (hStable : IsStrictlyAlphaStable α μ)
+    (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     (hα₀ : 0 < α) (hα₂ : α < 2)
@@ -354,7 +332,7 @@ theorem exists_source_relative_pathClass_rates_of_rawSource
     {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {normalization scale : ℕ → ℝ}
     (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
-    (hStable : IsStrictlyAlphaStable α μ)
+    (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     (hα₀ : 0 < α) (hα₂ : α < 2)

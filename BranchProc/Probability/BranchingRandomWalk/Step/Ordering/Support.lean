@@ -8,6 +8,7 @@ module
 
 public import BranchProc.Combinatorics.BranchingWalk.Step.Ordering.ByPotential
 public import BranchProc.Combinatorics.BranchingWalk.Step.Measurability
+public import BranchProc.Combinatorics.BranchingWalk.Step.Measure.LeftLocalFiniteness
 public import BranchProc.Probability.BranchingProcess.Offspring.FieldLaw
 public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Law
 
@@ -28,6 +29,9 @@ field has the least slot present at every address:
 
 ## Public declarations
 
+* `BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.sorted_ae_isLeftLocallyFinite`
+  preserves almost-sure finite physical left sublevels under point-measure-preserving
+  sorting; no moment or normalization assumption is needed.
 * `offspringFieldLaw_all_orderedBy` states that under the ordered offspring law,
   almost every field has every node's children ordered by the law's
   potential. `offspringFieldLaw_all_nonempty` lifts full nonempty support of the
@@ -45,6 +49,18 @@ open _root_.ProbabilityTheory
 
 open _root_.BranchProc.ProbabilityTheory.BranchingProcess (offspringFieldLaw offspringFieldLaw_coordinate offspringFieldLaw_independent offspringFieldLaw_mapMarks)
 open _root_.BranchProc.Combinatorics.UlamHarris _root_.BranchProc.Combinatorics.Branching _root_.MeasureTheory
+
+/-- Sorting preserves finite physical left sublevels almost surely. -/
+theorem StepLaw.sorted_ae_isLeftLocallyFinite {ι κ : Type*} [Countable ι] [Countable κ] [LT κ]
+    (L : StepLaw ι κ ℝ) (hfinite : ∀ᵐ ξ ∂L.raw, ξ.IsLeftLocallyFinite) :
+    ∀ᵐ ξ ∂L.sorted, ξ.IsLeftLocallyFinite := by
+  rw [StepLaw.sorted, ae_map_iff L.ordering.measurable_ordered.aemeasurable
+    (Step.measurableSet_isLeftLocallyFinite (ι := κ))]
+  filter_upwards [L.ae_domain, hfinite] with ξ hdom hξ
+  apply (Step.isLeftLocallyFinite_iff_pointMeasure_Iic_lt_top _).mpr
+  intro a
+  rw [L.sorted_pointMeasure ξ hdom]
+  exact (Step.isLeftLocallyFinite_iff_pointMeasure_Iic_lt_top _).mp hξ a
 
 section Generic
 variable {α X : Type*}
