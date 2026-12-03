@@ -27,13 +27,13 @@ open scoped _root_.Topology
 example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong ν μ B (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hα₂ : α < 2) :
+    (hStable : IsAlphaStable α μ) :
     ∃ P : ProbabilityMeasure (CadlagPath unitInterval ℝ),
       IsStableClockProcessLaw α μ unitInterval.clock (P : Measure _) ∧
       TendstoInDistribution (RandomWalk.normalizedStepCadlagPathIcc B)
         atTop (id : CadlagPath unitInterval ℝ → CadlagPath unitInterval ℝ)
         (fun _ => iidSequenceLaw ν) (P : Measure _) :=
-  exists_stableClockProcessLaw_of_stableDomain hDOA hStable hα₂
+  exists_stableClockProcessLaw_of_stableDomain hDOA hStable
 
 -- The actual index-one path limit accepts the original stable law and no
 -- sine-centering or zero-drift input.
@@ -45,7 +45,18 @@ example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ
       TendstoInDistribution (RandomWalk.normalizedStepCadlagPathIcc B)
         atTop (id : CadlagPath unitInterval ℝ → CadlagPath unitInterval ℝ)
         (fun _ => iidSequenceLaw ν) (P : Measure _) :=
-  exists_stableClockProcessLaw_of_stableDomain hDOA hStable (by norm_num)
+  exists_stableClockProcessLaw_of_stableDomain hDOA hStable
+
+-- Index two uses normal attraction, not finite variance of the increment law.
+example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
+    {B : ℕ → ℝ} (hDOA : IsInDomainOfAttractionAlong ν μ B (fun _ => 0))
+    (hStable : IsAlphaStable 2 μ) :
+    ∃ P : ProbabilityMeasure (CadlagPath unitInterval ℝ),
+      IsStableClockProcessLaw 2 μ unitInterval.clock (P : Measure _) ∧
+      TendstoInDistribution (RandomWalk.normalizedStepCadlagPathIcc B)
+        atTop (id : CadlagPath unitInterval ℝ → CadlagPath unitInterval ℝ)
+        (fun _ => iidSequenceLaw ν) (P : Measure _) :=
+  exists_stableClockProcessLaw_of_stableDomain hDOA hStable
 
 -- Index one needs no sine-centering condition for this algebraic law bridge.
 example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]

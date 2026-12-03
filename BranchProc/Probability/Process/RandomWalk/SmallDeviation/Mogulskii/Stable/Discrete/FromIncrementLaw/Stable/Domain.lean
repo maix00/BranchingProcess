@@ -124,7 +124,7 @@ private lemma exists_rawSource_reindexed_tightInputs
   let : IsProbabilityMeasure (μ.map fun x => q * x) := hmap
   have htight :=
     FunctionalLimit.Stable.isTightMeasureSet_range_normalizedStepPathLaw_of_stableDomain
-      hscale'.stableNorming hDOA' hStable'.isAlphaStable hα₂
+      hscale'.stableNorming hDOA' hStable'.isAlphaStable
   exact ⟨d, q, hd, hqEq, hq, m, hmPos, hmratio, normalization', hscale', heq,
     hmap, hStable', hDOA', htight⟩
 

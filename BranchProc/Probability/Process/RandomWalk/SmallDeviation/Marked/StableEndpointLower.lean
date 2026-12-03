@@ -83,7 +83,7 @@ theorem exists_endpointLowerRate_of_stableDomain
     (Analysis.Fourier.CosineTauberian.cosineTauberianCosineMoment_pos
       hStable.alpha_pos hα₂)) hc
   obtain ⟨P, hP, C, hEscape, htransition⟩ :=
-    exists_transitionBlockLowerBound_of_stableDomain ν hDOA hStable hα₂ hcdf
+    exists_transitionBlockLowerBound_of_stableDomain ν hDOA hStable hcdf
   refine ⟨d, hd, htime, P, hP, C, hEscape, ?_⟩
   intro lower upper left right target radius D hl hlr hu htl htu hradius hD
     scale threshold hscale hsmall htail

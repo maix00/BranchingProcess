@@ -127,7 +127,7 @@ theorem eventually_closedIntervalProbability_le_exp_of_stableDomain
       (hDOA.tendsto_scale_atTop hStable) hclock hd hStable.alpha_pos
       hStable.alpha_le_two hslow hscale hA
   obtain ⟨P', hP', hconv⟩ := exists_stableClockProcessLaw_of_stableDomain
-    hDOA hStable hα₂
+    hDOA hStable
   have hPeq : (P' : Measure (CadlagPath unitInterval ℝ)) = P :=
     hP'.unitInterval_measure_eq hEscape.isStableClockProcessLaw
   have hconvP : TendstoInDistribution (normalizedStepCadlagPathIcc B) atTop

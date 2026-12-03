@@ -38,7 +38,7 @@ namespace BranchProc
 
 - `BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_corridorBlockLowerBound_of_stableDomain`:
   scalar attraction of the displacement marginal to stable μ,
-  `α<2` and two-sided stable mass produce
+  any stable index `0<α≤2` and two-sided stable mass produce
   the original stable path law P and its negative escape constant C.
   For every δ>0 and sufficiently large fixed amplitude r, blocks with
   `B_(bₙ)/aₙ→r` and vanishing mark loss have full-horizon marked survival
@@ -58,7 +58,8 @@ This implements the horizontal return-block lower-bound chain in Mallein,
 Lemma 2.6, pp. 6–7, after (2.8). C is the library's negative half-width-one
 range escape constant, not silently identified with the positive width-one
 constant in source (1.8). The sharp full-horizon rate is in `StableRate.lean`;
-the Gaussian functional endpoint is not asserted here.
+the arbitrary-block entries include the Gaussian functional endpoint, while
+the source-clock entry still requires `α<2`.
 -/
 
 @[expose] public section
@@ -78,7 +79,7 @@ theorem exists_transitionBlockLowerBound_of_stableDomain
     (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
+    (hStable : IsAlphaStable α μ)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
     ∃ P : ProbabilityMeasure (CadlagPath unitInterval ℝ),
       IsStableClockProcessLaw α μ unitInterval.clock (P : Measure _) ∧
@@ -108,7 +109,7 @@ theorem exists_transitionBlockLowerBound_of_stableDomain
                     (Set.Icc ((targetCenter - 3 * ε) * scale n)
                       ((targetCenter + 3 * ε) * scale n))) := by
   obtain ⟨P, hP, hconv⟩ := exists_stableClockProcessLaw_of_stableDomain
-    hDOA hStable hα₂
+    hDOA hStable
   let hX := iidUnitPathBlockProcess_isStableLevyProcess hP
   obtain ⟨C, hEscape⟩ := hP.hasStableProcessEscapeRate_of_isStableLevyProcess hX hcdf
   refine ⟨P, hP, C, hEscape, ?_⟩
@@ -136,7 +137,7 @@ theorem exists_corridorBlockLowerBound_of_stableDomain
     (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
+    (hStable : IsAlphaStable α μ)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     {lower upper ε : ℝ} (hε : 0 < ε)
     (hlower : lower + 4 * ε < 0) (hupper : 0 < upper - 4 * ε)
@@ -161,7 +162,7 @@ theorem exists_corridorBlockLowerBound_of_stableDomain
               (corridorEvent (lower * scale n) (upper * scale n) 0
                 (threshold n) total x) := by
   obtain ⟨P, hP, hconv⟩ := exists_stableClockProcessLaw_of_stableDomain
-    hDOA hStable hα₂
+    hDOA hStable
   let hX := iidUnitPathBlockProcess_isStableLevyProcess hP
   obtain ⟨C, hEscape⟩ := hP.hasStableProcessEscapeRate_of_isStableLevyProcess hX hcdf
   refine ⟨P, hP, C, hEscape, ?_⟩
@@ -228,7 +229,7 @@ theorem exists_corridorClockBlockLowerBound_of_stableDomain
   have hslow := hDOA.isSlowlyVarying_stableSlowVariation
     hStable hStable.alpha_pos hα₂
   obtain ⟨P, hP, C, hEscape, hblocks⟩ := exists_corridorBlockLowerBound_of_stableDomain
-    ν hDOA hStable hα₂ hcdf hε hlower hupper hwindows
+    ν hDOA hStable hcdf hε hlower hupper hwindows
   refine ⟨d, hd, htime', P, hP, C, hEscape, ?_⟩
   intro δ hδ
   obtain ⟨r₀, hr₀, hreturn⟩ := hblocks δ hδ
