@@ -138,6 +138,15 @@ these are reusable mathematical interfaces, not result-specific `Lemmas/`.
 functional open-window transfer and scalar/joint-noise kernel identity with
 these cores; its central-core marked endpoint return and all-horizon bounds
 do not introduce a second process or path law.
+`FunctionalLimit/NormalizedStep/BlockLimit.lean` owns arbitrary path-limit
+transfer to variable normalized blocks. `Stable/PathLimit/Block.lean` derives
+its stable input and calls it. `Stable/PathLaw/FromIncrementLaw.lean` owns
+raw scalar attraction to the original-law path limit, with its index range
+and centering explicit; the private Mogul'skii raw-input adapter reuses its
+tightness core. `SmallDeviation/Marked/StableBlocks.lean` derives the stable
+open-window masses and marked block product from these entries. There is
+one normalized-block proof, and the old direct argument is preserved in the
+independent literature tree.
 The state-kernel spine construction belongs to
 `BranchProc/Probability/BranchingProcess/Spine/`. `Family/Joint.lean` owns the single
 joint family/selected-child bias; `Family/Marginals.lean` derives both

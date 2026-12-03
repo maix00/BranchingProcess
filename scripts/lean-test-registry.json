@@ -2676,7 +2676,7 @@
     "LiteratureProofTest/Mallein2018Stable/FunctionalBlocks.lean": {
       "category": "literature",
       "declarations": [
-        "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.globalCutoff_returnBlocks_of_pathLawLimit"
+        "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.globalCutoff_returnBlocks_of_stableDomain"
       ]
     },
     "BranchingProcessTest/RandomWalk/Blocks/MarkedPathLimit.lean": {
@@ -2684,6 +2684,28 @@
       "declarations": [
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_returnBlockProbability_ge_of_pathLawLimit",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_corridorProbability_ge_pow_of_pathLawLimit"
+      ]
+    },
+    "BranchingProcessTest/RandomWalk/Path/StableAttractionFunctionalLimit.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.tendstoInDistribution_normalizedStepBlockPathLaw_of_baseLimit",
+        "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.isTightMeasureSet_range_normalizedStepPathLaw_of_stableDomain",
+        "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_stableClockProcessLaw_of_stableDomain",
+        "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendstoInDistribution_normalizedStepBlockPathLaw_of_baseTightness",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_corridorBlockLowerBound_of_stableDomain"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BlockPathLimit.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BlockPathLimit.tendstoInDistribution_normalizedStepBlockPathLaw_of_baseTightness"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/FunctionalAttraction.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.FunctionalAttraction.exists_stablePathLimit_of_index_ne_one"
       ]
     }
   }

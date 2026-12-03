@@ -1236,6 +1236,7 @@ public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Normal.P
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Normal.Tightness.Basic
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.Basic
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.Block
+public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.BlockLimit
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.Endpoint
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.Weighted
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.OscillationPartitions
@@ -1244,6 +1245,7 @@ public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.F
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.Convergence
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.EndpointGrid
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.EscapeRate
+public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.FromIncrementLaw
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.Process
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.Subsequence
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.WalkGrid
@@ -1447,6 +1449,7 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Horizonta
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Basic
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.FiniteVarianceLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.PathLawLower
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableBlocks
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.FiniteVariance
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.ExplicitRate
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.TerminalLeft.Basic

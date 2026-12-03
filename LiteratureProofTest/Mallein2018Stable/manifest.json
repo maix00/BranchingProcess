@@ -6,7 +6,8 @@
     "title": "N-branching random walk with α-stable spine",
     "year": 2018,
     "results": [
-      "arXiv:1503.03762v2 Lemma 2.6, local block exclusion and return iteration only"
+      "arXiv:1503.03762v2 Lemma 2.6, local block exclusion and return iteration only",
+      "arXiv:1503.03762v2 Theorem 2.4, 0<alpha<2 and alpha!=1 subrange only"
     ],
     "identifier": "arXiv:1503.03762v2; DOI:10.1137/S0040585X97T988611",
     "recovery_revision": "158f67cade0a5f92723c7d5ad772e964f5f5b811",
@@ -25,8 +26,20 @@
     {
       "module": "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks",
       "recovery_revision": "57102dd77e4fdeb8a8aa7076448344ad8ce6dad2",
-      "source_correspondence": "Source-parameter regression for Lemma 2.6 (2.5), (2.7)–(2.8): fixed global n cutoff and floor(A kappa_n) return blocks from an explicit functional block limit and strict open limiting masses. Calls the library path-limit retention interface; does not independently prove Prokhorov convergence or the full marked stable logarithmic rate. Exact v2 and publication caveats are unchanged.",
+      "source_correspondence": "Actual scalar stable attraction now derives the functional limit and seven strict limiting window masses. Checks v2 Lemma 2.6 global n cutoff, floor(A kappa_n) clock and tail (2.5), keeping the deterministic norming ratio explicit. The negative escape constant belongs to the original stable law. Uses production theorems; not an independent Prokhorov proof or a full sharp-rate proof. Alpha<2 and the stated index-one sine-centering restriction remain explicit.",
       "source_review_status": "partial_source_parameter_regression"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.BlockPathLimit",
+      "recovery_revision": "56ef749eef3b249400da8c35768dc1316e224f99",
+      "source_correspondence": "Recovered original direct variable-block proof from stable scalar attraction and supplied base tightness. Retains the native Dirac-product continuous mapping argument and does not call the new general BlockLimit theorem. Implements the block-limit operation after (2.8), not a proof of functional convergence itself.",
+      "source_review_status": "recovered_formalization_route_preserved"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.FunctionalAttraction",
+      "recovery_revision": "56ef749eef3b249400da8c35768dc1316e224f99",
+      "source_correspondence": "Source-assumption regression for v2 Theorem 2.4 in 0<alpha<2, alpha!=1. The actual scalar attraction produces the full path limit without supplied tightness, moments, process or time-normalization constant. Calls the production theorem; not an independent Prokhorov proof. Index-one general drift and alpha=2 remain open.",
+      "source_review_status": "partial_source_assumption_regression"
     }
   ]
 }

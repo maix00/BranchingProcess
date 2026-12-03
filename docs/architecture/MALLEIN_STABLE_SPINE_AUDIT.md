@@ -44,9 +44,9 @@ mathematical bridge is completed.
 | --- | --- | --- |
 | Proposition 2.1 | Biased tree and spine | General `BranchingProcess/Spine/LocalBias` and homogeneous specializations exist. Exact source notation/assumption regression pending. |
 | Lemma 2.2 | Many-to-one | General observed-generation/path formulas exist; reflect positions and identify source tilt in the article regression. |
-| Theorems 2.3–2.4 | Stable small deviations and functional limit | Mogul'skii stable discrete/continuous-path tools exist; source endpoint and index-one conventions below must be resolved before claiming these exact source versions. |
+| Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction now constructs the full discrete path limit at its original norming for α<2, with the explicit index-one sine condition. The α≠1 subrange has a source-assumption regression. Gaussian and unrestricted index-one coverage, and the sharp small-deviation statement, remain open. |
 | Corollary 2.5 | Upper bound uniform over initial positions | Existing stable corridor estimates are dependencies. Exact source supremum statement and normalization need a source regression. |
-| Lemma 2.6 | Small deviations with correlated rare marks | Scale-free local loss and arbitrary-horizon returns are proved. Functional block convergence now gives marked true-endpoint return mass, uniformly on the central core; the source floor-clock/global-cutoff specialization is checked. Full sharp stable rate and arbitrary terminal windows/moving boundaries remain open. |
+| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction now supplies the functional limit, stable escape constant and strict limiting window masses for marked returns (α<2, explicit index-one condition). The source floor-clock/global-cutoff specialization is checked with its deterministic norming ratio explicit. Full sharp stable rate and general entry/terminal windows/moving boundaries remain open. |
 | Theorem 3.1, Remark 3.2 | Near-critical branching survival bounds and regular-variation scaling | Stable branching-barrier assembly open; finite-variance specializations are not the full result. |
 | Lemma 3.3 | Upper branching-barrier estimate | Many-to-one and uniform small-deviation dependencies exist; source formula not yet assembled. |
 | Lemma 3.4 | Lower branching-barrier estimate | Marked first moment, MRCA second moment and their probability ratio must be assembled with the stable scale. |
@@ -132,7 +132,7 @@ retention and return-product results supply the two marked conclusions.
 The unmarked-row adapter is private, used only by these two statements.
 
 These reusable probability statements belong outside `Lemmas/`. There are
-three direct files in `SmallDeviation/Marked/`, all peer interfaces. The
+four direct files in `SmallDeviation/Marked/`, all peer interfaces. The
 existing finite-variance theorem is not replaced by a weaker coarse bound:
 it additionally handles drift, different entry/terminal centers, all block
 lengths in a fixed multiple interval, and the sharp long-horizon exponent.
@@ -140,22 +140,75 @@ Its proof and these results already share the native return/noise machinery;
 forcing it through the new fixed-core functional interface would lose that
 information or require a new derivation of its input, not remove a duplicate.
 
-`LiteratureProofTest/Mallein2018Stable/FunctionalBlocks.lean` checks the
-actual source clock `bₙ=⌊Aκₙ⌋`, κₙ→∞, and condition (2.5) at global n. It
-calls the general block theorem after proving block positivity and the
-fixed-cutoff error limit; it is explicitly a **source-parameter regression**,
-not an independent proof of functional convergence or of the sharp rate.
-The older independently recovered direct arguments remain in MarkedBlocks.
-The required regression is `RandomWalk/Blocks/MarkedPathLimit.lean`.
+The generic `PathLawLower` entry deliberately retains its functional-limit
+and limiting-mass inputs. The new original-law specialization below derives
+those inputs, rather than assuming the target analytic conclusions. The
+required regression of the generic operation remains
+`RandomWalk/Blocks/MarkedPathLimit.lean`.
 
-The functional convergence and strict limiting masses remain explicit
-analytic inputs. They have **not** been inferred from arbitrary raw stable
-attraction in this entry, and no tightness/centering target is silently
-assumed to have been solved. Stable fixed-clock instantiation, arbitrary
-interior entry/terminal windows and the sharp logarithmic cost remain the
-next mathematical steps. Terminal-left transfer is not needed for this
-local block adapter because the existing functional block path already
-contains the true endpoint.
+## Scalar attraction to stable marked blocks
+
+`FunctionalLimit/NormalizedStep/BlockLimit.lean` owns the general variable-block
+operation: if the normalized full path laws converge to P, `bₙ→∞` and
+`B_(bₙ)/aₙ→r` with eventual positive normalizers, then the actual normalized
+block paths converge to `(scalePath r)_*P`. Stable laws, moments and a separate
+tightness premise are not part of this operation. Its single proof is the
+previous native product-with-Dirac/continuous-mapping argument.
+`Stable/PathLimit/Block.lean` now only derives its stable base-limit input and
+calls this operation; there are no parallel Slutsky proofs in production.
+The old direct implementation from root `56ef749e` is preserved independently
+in `LiteratureProofTest/Mallein2018Stable/BlockPathLimit.lean`.
+
+`FunctionalLimit/Stable/PathLaw/FromIncrementLaw.lean` owns two further entries:
+
+- `isTightMeasureSet_range_normalizedStepPathLaw_of_stableDomain` derives
+  regular varying tails and, above index one, integrability and zero mean
+  from scalar attraction. The applicable existing tightness regime then
+  applies. The source-specific private Mogul'skii raw-input proof in
+  `FromIncrementLaw/Stable/Domain.lean` now calls this same core instead of
+  repeating its three-regime dispatch.
+- `exists_stableClockProcessLaw_of_stableDomain` constructs P and the full
+  functional limit at the **original** normalization B and stable law μ.
+  Inputs are uncentered scalar attraction to strictly stable μ, α<2, and
+  `α≠1 ∨ IsMogulskiiIndexOneCentered ν B`. No path law, full-time process,
+  tightness, canonical time constant or extra source moment is supplied.
+  Reindexing yields B' and the limit `(q·)_*μ`; the proof scales its path
+  law by q⁻¹, explicitly proves that the increment law returns to μ, and
+  uses `B'ₙ/Bₙ→q⁻¹`. It never assumes that q=1.
+
+`SmallDeviation/Marked/StableBlocks.lean` closes the corresponding analytic
+inputs of the horizontal marked-block argument. From the actual joint IID
+observation law and the scalar attraction of its displacement marginal,
+with two-sided stable mass, it constructs the original μ path law P and
+its native negative escape constant C. For every δ>0 there is r₀>0 such
+that every fixed r>r₀ and every block family with `B_(bₙ)/aₙ→r` satisfy
+
+`(exp((C/R^α−δ)r^α)/2)^(⌊H/bₙ⌋+1) ≤ Pν(marked corridor through H)`
+
+eventually, uniformly over H and every initial point of the central return
+core. Here `R=(upper−lower−8ε)/2`, `bₙ→∞`, scales are eventually positive,
+and `bₙν{mark>thresholdₙ}→0`. The functional limit, the stable process and
+the seven strict open-window masses are **derived**, not extra inputs.
+There is no independence assumption within the displacement/mark pair.
+The fixed amplitude r precedes n→∞; it is not an unproved growing diagonal.
+This does not yet identify the sharp all-horizon logarithmic rate.
+
+The source regression `FunctionalBlocks.lean` now uses this actual-law
+entry. It derives `bₙ→∞` and the local error from `bₙ=⌊Aκₙ⌋`, κₙ→∞ and
+source (2.5), retaining the same global n-cutoff. It no longer assumes a
+functional limit or limiting window masses. The deterministic ratio
+`B_(⌊Aκₙ⌋)/aₙ→r` remains explicit and must be proved for the chosen clock.
+`FunctionalAttraction.lean` checks v2 Theorem 2.4's α<2, α≠1 subrange
+without supplied tightness or process data; these are source-assumption
+regressions, not separate independent proofs of Prokhorov's theorem.
+The recovered older direct arguments remain separately manifested.
+
+The index-one sine condition is not asserted to follow from Mallein's
+uncentered attraction convention. The unrestricted α=1 drift and discrete
+Gaussian-domain endpoint remain open source-coverage obligations. Continuous
+Lévy functional-limit results at α=2 are not silently substituted for the
+discrete IID path limit. All these probability operations are reusable
+interfaces outside `Lemmas/`; only the single-file row adapter is private.
 
 ## Remaining local-to-stable bridges and source issues
 
@@ -183,10 +236,31 @@ contains the true endpoint.
    sine-centering condition. V2 states uncentered attraction to a stable Y.
    Analyze whether a deterministic Cauchy drift is part of Y and transport
    it correctly; do not append sine centering to the paper without proof.
-5. After fixed blocks: prove the source's start-uniform interior endpoint
-   lower bound, handle the terminal remainder, identify the logarithmic
-   cost, then assemble moving boundaries by finite partitions. Only then
-   transfer the marked rate to the barrier first/second-moment estimates.
+   For a shifted Cauchy law with characteristic function
+   `exp(−|t|+i b t)` and Bₙ=n, uncentered sums Sₙ/n already have that
+   same strictly 1-stable law, whereas
+   `n∫sin(x/n)ν(dx)=n exp(−1/n)sin(b/n)→b`. Thus zero sine centering is
+   genuinely extra when b≠0; raw attraction cannot supply it. This is a
+   mathematical diagnosis, not a claimed new Lean counterexample.
+   A prospective proof route (not yet implemented) is to combine tightness
+   of normalized scalar sums with a rare-large-increment union bound and
+   Chebyshev for centered truncated sums. Their positive-probability
+   intersection would force bounded normalized truncated means. That bound,
+   instead of convergence to zero, is sufficient in principle for the
+   existing short-block estimates and would also address normal-domain
+   increments without finite variance. It must be derived, not added to the
+   final source theorem as a new hypothesis.
+5. The fixed-amplitude horizontal block bound is now obtained from raw
+   attraction in the stated index range. Next prove its deterministic clock
+   ratio for the actual increment-based κ, identify the normalized logarithmic
+   cost as the amplitude grows, handle general entry/terminal windows and
+   moving boundaries by finite partitions, then apply the result to branching
+   barriers. Retain the raw/canonical time factor; the norming issue above
+   makes setting it equal to one unjustified.
+6. C in `StableBlocks` uses the native **negative half-width-one range**
+   convention. Its relation to source (1.8)'s **positive width-one centered**
+   constant needs the matching radius/sign/strict-versus-closed comparison.
+   Do not identify C with −C* without that calculation.
 
 ## Restart scope
 
@@ -239,3 +313,17 @@ and proofs were frozen throughout both runs. Reports are retained under
 `.lake/mallein-pathlimit-required` and `.lake/mallein-pathlimit-literature`;
 they identify root baseline `57102dd7` with dirty sources. No remote CI or
 new cache-hit claim is made. No thesis/PDF, dependency pin or main change.
+
+### Raw functional-attraction checkpoint: executed checks
+
+Full required checks exited 0: 12,473 production build jobs (69.16 s),
+197 required regressions and exact axiom inventories (207.37 s), 83 tooling
+tests, static pages/components, visualizers, import boundaries, and style on
+2,011 production modules. The separate literature scope exited 0 with all
+21 entries. The additional entries distinguish recovered direct arguments
+from partial source-assumption regressions; passing checks do not certify
+uncovered parts of the article. Production statements/proofs stayed frozen
+throughout these runs. Reports are in `.lake/mallein-raw-attraction-required`
+and `.lake/mallein-raw-attraction-literature`, based on dirty root `56ef749e`.
+These are warm-workspace local measurements, not remote CI/cache-hit claims.
+Dependency pins, thesis/PDF, main and split-repository paths are unchanged.
