@@ -25,7 +25,8 @@ their implication from finite oscillation partitions directly.
 
 - `HasDoubleExcursionBound f δ ε` asserts that for `s < t < u < 1` with
   `u - s < δ`, and `s ≤ x ≤ y ≤ t ≤ z ≤ w ≤ u`,
-  `min (dist (f x) (f y)) (dist (f z) (f w)) ≤ ε`.
+  `min (dist (f x) (f y)) (dist (f z) (f w)) ≤ ε`. This definition accepts
+  an arbitrary function; no càdlàg or right-continuity premise is built into it.
 - `HasEndpointOscillationBound f δ ε` asserts that pairs of path values
   within distance `δ` of 0, and pairs within distance `δ` of 1 (excluding 1),
   have distance at most `ε`.
@@ -57,7 +58,7 @@ shorter than `delta` has one side of size at most `epsilon`. The two
 excursions are measured by arbitrary pairs of points in their respective
 closed subintervals. -/
 def HasDoubleExcursionBound {E : Type*} [PseudoMetricSpace E]
-    (path : CadlagPath unitInterval E) (delta epsilon : ℝ) : Prop :=
+    (path : unitInterval → E) (delta epsilon : ℝ) : Prop :=
   ∀ s t u : unitInterval, s < t → t < u → u ≠ ⊤ → dist s u < delta →
     ∀ x y z w : unitInterval,
       s ≤ x → x ≤ y → y ≤ t →

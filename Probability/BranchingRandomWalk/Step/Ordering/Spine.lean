@@ -88,12 +88,12 @@ theorem StepLaw.tiltedMarkedPotentialLaw_totalWeight_sortedPotentialImage
       (hf.comp ((Step.potentialValue'_measurable L.potential i).prodMk
         (totalPotentialWeight_measurable L.potential (-1))))
   rw [StepLaw.sorted, lintegral_map hm' L.ordering.measurable_ordered]
-  apply lintegral_congr
-  intro ξ
-  rw [L.totalPotentialWeight_ordering ξ,
+  apply lintegral_congr_ae
+  filter_upwards [L.ae_domain] with ξ hξ
+  rw [L.totalPotentialWeight_ordering ξ hξ,
     ← lintegral_stepPointMeasure_potential (f := fun z => f (z, totalPotentialWeight L.potential (-1) ξ))
       L.potential θ (L.ordering ξ) (hf.comp (measurable_id.prodMk measurable_const)),
-    L.sorted_pointMeasure ξ,
+    L.sorted_pointMeasure ξ hξ,
     lintegral_stepPointMeasure_potential (f := fun z => f (z, totalPotentialWeight L.potential (-1) ξ))
       L.potential θ ξ (hf.comp (measurable_id.prodMk measurable_const))]
 

@@ -22,6 +22,8 @@ public import Probability.Kernel.Composition.Map
 * `ProbabilityTheory.Kernel.independentPathLaw_oneStep` proves the prescribed
   past/next joint-law identity for a product of component path laws, whenever
   it holds for each component.
+* `ProbabilityTheory.Kernel.trajMeasure_const` identifies history-independent
+  transitions with the native product measure, for arbitrary coordinate laws.
 * `ProbabilityTheory.Kernel.trajMeasure_infinitePi` identifies the resulting
   path law with the product of the component Ionescu--Tulcea laws:
   $\mathcal L((X_{i,n})_{n,i})=\bigotimes_i\mathcal L((X_{i,n})_n)$.
@@ -116,5 +118,18 @@ theorem trajMeasure_infinitePi
     simp_rw [trajMeasure_initial]
   · exact independentPathLaw_oneStep κ _
       (fun i n ↦ map_frestrictLe_trajMeasure_compProd_eq_map_trajMeasure)
+
+/-- A trajectory with prescribed history-independent transitions is the native
+product law. No countability or standard Borel hypothesis on the states is needed. -/
+theorem trajMeasure_const {X : ℕ → Type*} [∀ n, MeasurableSpace (X n)]
+    (μ : (n : ℕ) → Measure (X n)) [∀ n, IsProbabilityMeasure (μ n)] :
+    trajMeasure (μ 0) (fun n => const (Π k : Iic n, X k) (μ (n+1))) =
+      Measure.infinitePi μ := by
+  have hi : (μ 0).map (MeasurableEquiv.piUnique (fun k : Iic 0 => X k)).symm =
+      Measure.pi (fun k : Iic 0 => μ k) := by
+    exact (measurePreserving_piUnique (fun k : Iic 0 => μ k) |>.symm _).map_eq
+  rw [trajMeasure, hi]
+  exact (Measure.isProjectiveLimit_infinitePiNat μ).unique
+    (Measure.isProjectiveLimit_infinitePi μ)
 
 end ProbabilityTheory.Kernel

@@ -23,7 +23,10 @@ import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
   variance `σ²>0`, and `x² μ̂{log W+X>x}→0`, while
   `Y⁺∉L¹(μ)` for the leftmost displacement `Y`.
 
-Both sibling displacements agree, so their relative spinal mark is `log 2`.
+Both sibling displacements agree and are bounded below by `−1`, so their
+relative spinal mark is `log 2`. The lower bound additionally makes the raw
+first-step obstruction explicit: at any positive finite horizon, no later
+path can reduce that common first displacement by more than its age.
 The positive displacement component is `8+2^G`, with `G` geometric of
 parameter `1/2`. Atoms at `-1` and `0` normalize the boundary and spinal mean.
 
@@ -161,6 +164,11 @@ private instance displacementLaw_probability : IsProbabilityMeasure displacement
     rw [← ENNReal.ofReal_add hp.le hq.le, ← ENNReal.ofReal_add (by linarith) hr, hsum]
     norm_num
 
+private lemma displacement_bounded_below : ∀ᵐ x ∂displacementLaw, -1 ≤ x := by
+  rw [displacementLaw, ae_add_measure_iff, ae_add_measure_iff]
+  refine ⟨⟨Measure.ae_smul_measure (heavy_support.mono fun x hx => by linarith) _,
+    Measure.ae_smul_measure ?_ _⟩, Measure.ae_smul_measure ?_ _⟩ <;> simp
+
 private lemma law_weighted_moment (k : ℕ) :
     Integrable (fun x : ℝ => x ^ k * Real.exp (-x)) displacementLaw := by
   apply integrable_add_measure.mpr
@@ -265,7 +273,8 @@ variance. Both children are present and occupy the same position. -/
 theorem exists_boundaryLaw_spinalWeightTail_not_integrable_leftmost :
     ∃ μ : Measure (Step (Fin 2) ℝ), IsProbabilityMeasure μ ∧
       HasBoundaryNormalization realPotential μ ∧ μ nonemptySupport = 1 ∧
-      (∀ᵐ ξ ∂μ, (∀ i : Fin 2, survive ξ i) ∧ ∀ i, value' ξ i = value' ξ 0) ∧
+      (∀ᵐ ξ ∂μ, (∀ i : Fin 2, survive ξ i) ∧
+        (∀ i, value' ξ i = value' ξ 0) ∧ ∀ i, -1 ≤ value' ξ i) ∧
       HasSpinalWeightTail realPotential μ ∧
       (∃ σ : ℝ, 0 < σ ∧ IsCenteredSecondMoment
         (tiltedPotentialLaw realPotential (-1) μ) (σ ^ 2) ∧
@@ -293,10 +302,12 @@ theorem exists_boundaryLaw_spinalWeightTail_not_integrable_leftmost :
       exact ⟨0, x, rfl⟩
     rw [he, measure_univ]
   · apply (ae_map_iff hF.aemeasurable _).mpr
-    · exact ae_of_all _ (fun x => ⟨fun _ => ⟨x, rfl⟩, fun _ => rfl⟩)
+    · exact displacement_bounded_below.mono (fun x hx =>
+        ⟨fun _ => ⟨x, rfl⟩, (fun _ => rfl), fun _ => hx⟩)
     · convert (MeasurableSet.iInter fun i : Fin 2 => survive_measurableSet (X := ℝ) i).inter
-        (MeasurableSet.iInter fun i : Fin 2 => measurableSet_eq_fun
-          (value'_measurable (X := ℝ) i) (value'_measurable (0 : Fin 2))) using 1
+        ((MeasurableSet.iInter fun i : Fin 2 => measurableSet_eq_fun
+          (value'_measurable (X := ℝ) i) (value'_measurable (0 : Fin 2))).inter
+          (MeasurableSet.iInter fun i : Fin 2 => (value'_measurable (X := ℝ) i) (measurableSet_Ici (a := (-1 : ℝ))))) using 1
       ext ξ
       simp
   · let v := ∫ x, x ^ 2 ∂spinalLaw

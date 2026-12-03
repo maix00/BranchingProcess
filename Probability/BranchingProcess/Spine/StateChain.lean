@@ -11,6 +11,7 @@ public import Probability.BranchingProcess.Spine.Observation
 public import Probability.BranchingProcess.Spine.Tree.Construction
 public import Probability.Kernel.DoobTransform.Trajectory
 public import Probability.Kernel.DoobTransform.Restriction
+public import Probability.BranchingProcess.Spine.LocalBias.StateChain.Basic
 
 /-!
 # The state chain associated with the spine transition
@@ -23,6 +24,8 @@ In `ProbabilityTheory.BranchingProcess.Spine`:
   offspring kernel, restricted to `E = {s | 0 < h(s) < ∞}`.
 * `eligibleStateKernel_isMarkovKernel`: the offspring harmonicity
   `E_s[∑ᵢ h(ξᵢ)] = h(s)` on `E` makes this kernel Markov.
+* `eligibleStateKernel_eq_stateKernel` identifies this Doob kernel with the
+  general local-bias selected-state projection, assuming only s-finite `Q`.
 * `eligibleStateKernel_map`: forgetting the eligible-state subtype gives
   exactly the selected-child marginal `spineChildKernel Q h`.
 * `reproductionKernel_distinguished_state` identifies the observed actual
@@ -87,67 +90,64 @@ theorem partialTraj_spineChildKernel [MeasurableSingletonClass ι]
   rw [spineChildKernel_eq_doobTransform Q hh]
   exact Kernel.partialTraj_doobTransform _ hh hzero htop hab x
 
-/-- The actual distinguished offspring observation has the generic Doob transition. -/
+set_option backward.isDefEq.respectTransparency false in
+/-- In the harmonic case, the general selected-state transition is the
+existing restricted Doob kernel, not an additional state-chain law. -/
+theorem eligibleStateKernel_eq_stateKernel [MeasurableSingletonClass ι]
+    (Q : Kernel S (Step ι S)) [IsSFiniteKernel Q]
+    {h : S → ℝ≥0∞} (hh : Measurable h)
+    (harmonic : ∀ s, h s ≠ 0 → h s ≠ ∞ →
+      (∫⁻ ξ, ∑' i, (ξ i).elim 0 h ∂Q s) = h s) :
+    eligibleStateKernel Q hh = LocalBias.stateKernel Q (LocalBias.ofWeight h)
+      (LocalBias.ofWeight_isAdmissible Q hh harmonic).measurableSet_domain := by
+  let hB := LocalBias.ofWeight_isAdmissible Q hh harmonic
+  have hP : MeasurableSet {s | h s ≠ 0 ∧ h s ≠ ∞} :=
+    (hh (MeasurableSet.singleton 0).compl).inter
+      (hh (MeasurableSet.singleton ∞).compl)
+  have he : MeasurableEmbedding
+      (some ∘ (Subtype.val : {s // h s ≠ 0 ∧ h s ≠ ∞} → S)) :=
+    measurableEmbedding_option_some.comp (MeasurableEmbedding.subtype_coe hP)
+  have hpoint (s : {s // h s ≠ 0 ∧ h s ≠ ∞}) :
+      eligibleStateKernel Q hh s = LocalBias.stateKernel Q (LocalBias.ofWeight h)
+        hB.measurableSet_domain s := by
+    apply he.map_injective
+    have hg : (LocalBias.stateKernel Q (LocalBias.ofWeight h) hB.measurableSet_domain s).map
+        (some ∘ (Subtype.val : {s // h s ≠ 0 ∧ h s ≠ ∞} → S)) =
+        (biasedFamilyChild Q h s.1).map (fun p => p.1 p.2) :=
+      LocalBias.stateKernel_map Q (LocalBias.ofWeight h) hB.measurableSet_domain
+        hB.measurable_density s (hB.supported s.1 s.2)
+    rw [hg]
+    have ho := congrArg (Measure.map (some : S → Option S))
+      (eligibleStateKernel_map Q hh harmonic s)
+    rw [Measure.map_map measurable_option_some measurable_subtype_coe] at ho
+    rw [ho]
+    have hm : Measurable (fun p : Step ι S × ι => p.1 p.2) :=
+      measurable_from_prod_countable_left (fun i => measurable_pi_apply i)
+    rw [spineChildKernel, Kernel.comapRight_apply,
+      measurableEmbedding_option_some.map_comap, Kernel.map_apply _ hm]
+    apply Measure.restrict_eq_self_of_ae_mem
+    apply (ae_map_iff hm.aemeasurable
+      measurableEmbedding_option_some.measurableSet_range).mpr
+    filter_upwards [LocalBias.ae_familyChildKernel_eligible Q (LocalBias.ofWeight h)
+      hB.measurableSet_domain hB.measurable_density s.1 (hB.supported s.1 s.2)] with p hp
+    obtain ⟨v, hv, _⟩ := hp
+    exact ⟨v, hv.symm⟩
+  exact Kernel.ext hpoint
+
+/-- The harmonic offspring observation specializes the general local-bias law. -/
 theorem reproductionKernel_distinguished_state {S ι : Type*} [MeasurableSpace S]
     [MeasurableSpace ι] [Countable ι] [MeasurableSingletonClass ι]
-    (Q : Kernel S (Step ι S)) [IsMarkovKernel Q]
+    (Q : Kernel S (Step ι S)) [IsSFiniteKernel Q]
     {h : S → ℝ≥0∞} (hh : Measurable h)
     (harmonic : ∀ s, h s ≠ 0 → h s ≠ ∞ →
       (∫⁻ ξ, ∑' i, (ξ i).elim 0 h ∂Q s) = h s)
     (d s : {s // h s ≠ 0 ∧ h s ≠ ∞}) :
     (reproductionKernel Q h (Sum.inr s)).map (distinguishedState d) =
       eligibleStateKernel Q hh s := by
-  classical
-  let E := {s // h s ≠ 0 ∧ h s ≠ ∞}
-  have hP : MeasurableSet {s | h s ≠ 0 ∧ h s ≠ ∞} :=
-    (hh (MeasurableSet.singleton 0).compl).inter
-      (hh (MeasurableSet.singleton ∞).compl)
-  have he : MeasurableEmbedding (fun a : E => some a.1) :=
-    measurableEmbedding_option_some.comp (MeasurableEmbedding.subtype_coe hP)
-  apply he.map_injective
-  rw [reproductionKernel_distinguished Q hh,
-    Measure.map_map (measurable_distinguishedState d)
-      (Step.distinguishChild_measurable hP),
-    Measure.map_map he.measurable ((measurable_distinguishedState d).comp
-      (Step.distinguishChild_measurable hP))]
-  have hsel := ae_biasedFamilyChild_eligible Q hh s.1 s.2.1 s.2.2
-    (harmonic s.1 s.2.1 s.2.2)
-  have hobs : (fun p : Step ι S × ι =>
-      some ((distinguishedState d
-        (Step.distinguishChild
-          (fun s => h s ≠ 0 ∧ h s ≠ ∞) p.1 p.2)).1)) =ᵐ[biasedFamilyChild Q h s]
-      fun p => p.1 p.2 := by
-    filter_upwards [hsel] with p hp
-    obtain ⟨v, hv, hz, ht⟩ := hp
-    have hd : distinguishedState d (Step.distinguishChild
-        (fun s => h s ≠ 0 ∧ h s ≠ ∞) p.1 p.2) = (⟨v, hz, ht⟩ : E) := by
-      apply distinguishedState_eq d _ p.2 _
-        (Step.distinguishChild_selected _ _ _ hv ⟨hz, ht⟩)
-      intro j hji
-      rw [Step.distinguishChild_other _ _ _ _ hji]
-      cases p.1 j <;> simp
-    simp [hd, hv]
-  change (biasedFamilyChild Q h s).map (fun p => some ((distinguishedState d
-    (Step.distinguishChild
-      (fun s => h s ≠ 0 ∧ h s ≠ ∞) p.1 p.2)).1)) = _
-  rw [Measure.map_congr hobs]
-  have hr := eligibleStateKernel_map Q hh harmonic s
-  have hr' := congrArg (Measure.map (some : S → Option S)) hr
-  rw [Measure.map_map measurable_option_some measurable_subtype_coe] at hr'
-  rw [show (eligibleStateKernel Q hh s).map (fun a => some a.1) =
-    (spineChildKernel Q h s).map some from hr']
-  rw [spineChildKernel, Kernel.comapRight_apply,
-    measurableEmbedding_option_some.map_comap,
-    Kernel.map_apply _ (measurable_from_prod_countable_left
-      (fun i => measurable_pi_apply i))]
-  symm
-  apply Measure.restrict_eq_self_of_ae_mem
-  apply (ae_map_iff (measurable_from_prod_countable_left
-    (fun i => measurable_pi_apply i)).aemeasurable
-    measurableEmbedding_option_some.measurableSet_range).mpr
-  filter_upwards [hsel] with p hp
-  obtain ⟨v, hv, _, _⟩ := hp
-  exact ⟨v, hv.symm⟩
+  rw [eligibleStateKernel_eq_stateKernel Q hh harmonic]
+  let hB := LocalBias.ofWeight_isAdmissible Q hh harmonic
+  exact LocalBias.reproductionKernel_distinguished_state Q (LocalBias.ofWeight h)
+    hB.measurableSet_domain hB.measurable_density d s (hB.supported s.1 s.2)
 
 end ProbabilityTheory.BranchingProcess.Spine
 

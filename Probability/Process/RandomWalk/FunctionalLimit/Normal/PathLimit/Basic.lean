@@ -47,7 +47,6 @@ theorem tendsto_normalizedStepPathLaw_of_gaussian
     {normalization : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong ν (gaussianReal 0 1)
       normalization (fun _ => 0))
-    (hnormalization : ∀ n, 0 < n → 0 < normalization n)
     {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
     (hP : IsStableClockProcessLaw 2 (gaussianReal 0 1)
       unitInterval.clock P) :
@@ -62,7 +61,7 @@ theorem tendsto_normalizedStepPathLaw_of_gaussian
   exact RandomWalk.FunctionalLimit.Stable.tendsto_normalizedStepPathLaw_of_zeroCenter_stableDomain_of_tight
     hDOA hP
     (isTightMeasureSet_range_normalizedStepPathLaw_of_gaussian
-      hDOA hnormalization)
+      hDOA)
 
 /-- Source-level exponent-two functional limit for Mathlib's Brownian
 process. The source increments may have infinite variance. The path law is
@@ -73,7 +72,6 @@ theorem tendsto_normalizedStepPathLaw_of_gaussian_of_brownian
     {normalization : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong ν (gaussianReal 0 1)
       normalization (fun _ => 0))
-    (hnormalization : ∀ n, 0 < n → 0 < normalization n)
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {B : ℝ≥0 → Ω → ℝ}
     (hB : IsBrownianReal B P) :
@@ -102,7 +100,7 @@ theorem tendsto_normalizedStepPathLaw_of_gaussian_of_brownian
     simpa [IsStableLevyProcess.unitIntervalPathLaw,
       IsLevyProcess.unitIntervalPathLaw, Process.Path.Cadlag.pathLaw] using
       hB.isStableClockProcessLaw_cadlagunitIntervalProcessPathLaw
-  exact tendsto_normalizedStepPathLaw_of_gaussian hDOA hnormalization hStableLaw
+  exact tendsto_normalizedStepPathLaw_of_gaussian hDOA hStableLaw
 
 end ProbabilityTheory.RandomWalk.FunctionalLimit.Normal
 

@@ -89,7 +89,7 @@ theorem measurable_addressWeight {S ι : Type*} [MeasurableSpace S]
 /-- Total fixed-address density at a generation. -/
 noncomputable def totalWeight {S ι : Type*} (h : S → ℝ≥0∞) (n : ℕ)
     (x : Π k : Iic n, (Unit × (Fin k.1 → ι)) → Option S) : ℝ≥0∞ :=
-  ∑' z : Fin n → ι, addressWeight h n z x
+  LocalBias.totalWeight (LocalBias.ofWeight h) n x
 
 @[fun_prop]
 theorem measurable_totalWeight {S ι : Type*} [MeasurableSpace S] [Countable ι]

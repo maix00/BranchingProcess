@@ -14,6 +14,9 @@ public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
 ## Public declarations
 
+- `ProbabilityTheory.IsInDomainOfAttractionAlong.congr_normalization`: eventually equal
+  norming sequences have the same attraction limit.
+
 * `ProbabilityTheory.IsInDomainOfAttractionAlong.changeNormalization` states that if
   $a_n/a'_n\to r$ and both normalizations are eventually positive, attraction
   along $a_n$ to $\mu$ implies attraction along $a'_n$ to the pushforward of
@@ -105,6 +108,22 @@ theorem IsInDomainOfAttractionAlong.rescale
       field_simp [hr.ne', hn.ne']
     exact tendsto_const_nhds.congr' heq.symm
   exact h.changeNormalization hscale' hratio
+
+/-- Changing finitely many, or more generally eventually no, normalization
+values leaves the attraction statement unchanged. No positivity of the
+exceptional normalization values is required. -/
+theorem IsInDomainOfAttractionAlong.congr_normalization
+    {ν limit : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure limit]
+    {scale center scale' : ℕ → ℝ}
+    (h : IsInDomainOfAttractionAlong ν limit scale center)
+    (heq : scale =ᶠ[atTop] scale') :
+    IsInDomainOfAttractionAlong ν limit scale' center := by
+  refine ⟨?_, h.tendstoInDistribution.congr_eventually ?_
+    (fun n => (normalizedIidSum_measurable scale' center n).aemeasurable)⟩
+  · filter_upwards [h.eventually_scale_pos, heq] with n hn hne
+    rwa [← hne]
+  · filter_upwards [heq] with n hn
+    exact Filter.Eventually.of_forall fun ω => by simp only [normalizedIidSum, hn]
 
 end ProbabilityTheory
 

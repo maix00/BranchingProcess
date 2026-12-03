@@ -16,8 +16,9 @@ import Probability.Process.IndepIncrements.FiniteObservations.BlockVectors
 ## Public declarations
 
 - `ProbabilityTheory.HasIndepIncrements.indepFun_finiteObservationQueries`:
-  for a real-valued process `X` with independent increments and a.e.-measurable
-  coordinates, finite nonempty time set `s`, and endpoints `a ≤ b ≤ c` in `s`,
+  for a process `X` in an additive commutative group with measurable subtraction,
+  independent increments, a.e.-measurable coordinates, finite nonempty time set
+  `s`, and endpoints `a ≤ b ≤ c` in `s`,
   any query families `left : J → s` and `right : K → s` with
   `a ≤ left j ≤ b` and `b ≤ right k ≤ c` satisfy
   `(j ↦ X (left j)-X a) ⟂ᵢ[P] (k ↦ X (right k)-X b)`.
@@ -84,17 +85,17 @@ private lemma finiteTimeGridNat_eq (s : Finset Time) (hs : s.Nonempty)
   have hi : i.val ≤ s.card - 1 := Nat.le_of_lt_succ i.isLt
   simp [Nat.min_eq_left hi]
 
-/-- Reading selected coordinates of a real-valued vector, with `none`
+/-- Reading selected coordinates of a vector, with `none`
 representing the zero coordinate at a block's initial time, is measurable. -/
-private lemma measurable_optionalCoordinateProjection {I J : Type*}
-    (query : J → Option I) :
-    Measurable (fun v : I → ℝ => fun j => (query j).elim 0 v) := by
+private lemma measurable_optionalCoordinateProjection {I J E : Type*}
+    [Zero E] [MeasurableSpace E] (query : J → Option I) :
+    Measurable (fun v : I → E => fun j => (query j).elim 0 v) := by
   rw [measurable_pi_iff]
   intro j
   cases hq : query j with
   | none => simp
   | some i => simpa [hq] using (measurable_pi_apply i :
-      Measurable (fun v : I → ℝ => v i))
+      Measurable (fun v : I → E => v i))
 
 /-- A queried observation time in a block either is the initial time, or
 corresponds to an elementary grid interval ending at that time. -/
@@ -114,9 +115,10 @@ private noncomputable def finiteBlockQueryIndex (s : Finset Time) (hs : s.Nonemp
 omit [MeasurableSpace Ω] in
 /-- Reading the coordinate selected by `finiteBlockQueryIndex` gives exactly
 the observed process displacement. -/
-private lemma finiteBlockQueryIndex_eval (s : Finset Time) (hs : s.Nonempty)
+private lemma finiteBlockQueryIndex_eval {E : Type*} [AddGroup E]
+    (s : Finset Time) (hs : s.Nonempty)
     (a b x : s) (hax : a ≤ x) (hxb : x ≤ b)
-    (X : Time → Ω → ℝ) (ω : Ω) :
+    (X : Time → Ω → E) (ω : Ω) :
     (finiteBlockQueryIndex s hs a b x hax hxb).elim 0 (fun i =>
       X (finiteTimeGridNat s hs (i.val + 1)) ω - X a ω) =
       X x ω - X a ω := by
@@ -137,7 +139,8 @@ private lemma finiteBlockQueryIndex_eval (s : Finset Time) (hs : s.Nonempty)
 positions in two consecutive blocks form independent vectors. The positions
 are measured relative to the left endpoint of their own block. -/
 private theorem HasIndepIncrements.indepFun_finiteGridBlockPositions
-    {X : Time → Ω → ℝ} {P : Measure Ω}
+    {E : Type*} [AddCommGroup E] [MeasurableSpace E]
+    [MeasurableSub₂ E] {X : Time → Ω → E} {P : Measure Ω}
     (hX : HasIndepIncrements X P)
     (hXmeas : ∀ t, AEMeasurable (X t) P)
     (s : Finset Time) (hs : s.Nonempty)
@@ -158,7 +161,8 @@ private theorem HasIndepIncrements.indepFun_finiteGridBlockPositions
 /-- The same finite-dimensional independence statement with block endpoints
 specified as observation times rather than grid indices. -/
 private theorem HasIndepIncrements.indepFun_finiteObservationBlockPositions
-    {X : Time → Ω → ℝ} {P : Measure Ω}
+    {E : Type*} [AddCommGroup E] [MeasurableSpace E]
+    [MeasurableSub₂ E] {X : Time → Ω → E} {P : Measure Ω}
     (hX : HasIndepIncrements X P)
     (hXmeas : ∀ t, AEMeasurable (X t) P)
     (s : Finset Time) (hs : s.Nonempty) (a b c : s) :
@@ -176,7 +180,8 @@ private theorem HasIndepIncrements.indepFun_finiteObservationBlockPositions
 /-- Arbitrary coordinate projections of two finite block position vectors
 remain independent. This includes each block's zero-valued initial point. -/
 private theorem HasIndepIncrements.indepFun_projectedFiniteObservationBlocks
-    {X : Time → Ω → ℝ} {P : Measure Ω}
+    {E : Type*} [AddCommGroup E] [MeasurableSpace E]
+    [MeasurableSub₂ E] {X : Time → Ω → E} {P : Measure Ω}
     (hX : HasIndepIncrements X P)
     (hXmeas : ∀ t, AEMeasurable (X t) P)
     (s : Finset Time) (hs : s.Nonempty) (a b c : s)
@@ -197,7 +202,8 @@ private theorem HasIndepIncrements.indepFun_projectedFiniteObservationBlocks
 independent displacement vectors. The query index types may be arbitrary;
 finite-dimensional applications take them to be finite subsets of time. -/
 lemma HasIndepIncrements.indepFun_finiteObservationQueries
-    {X : Time → Ω → ℝ} {P : Measure Ω}
+    {E : Type*} [AddCommGroup E] [MeasurableSpace E]
+    [MeasurableSub₂ E] {X : Time → Ω → E} {P : Measure Ω}
     (hX : HasIndepIncrements X P)
     (hXmeas : ∀ t, AEMeasurable (X t) P)
     (s : Finset Time) (hs : s.Nonempty) (a b c : s)

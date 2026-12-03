@@ -18,6 +18,8 @@ In `ProbabilityTheory.Tree`:
 
 * `ancestralStateInformation initial state u` is
   `initial ⊔ ⨆ v ≼ u, σ(state v)`. It includes the state at `u`.
+* `ancestralStateInformation_eq_ancestralPast_sup` separates strict-ancestor
+  life observations from the node’s own life observation.
 * `ancestralStateInformation_le_ancestralPast` proves this state information
   is contained in the strict-ancestor reproduction information when every
   `state v` is measurable at the birth of `v`.
@@ -67,6 +69,28 @@ variable {Ω Root α : Type*}
     (u : RootIndexed.TreeNode Root α) : MeasurableSpace Ω :=
   initial ⊔ ⨆ v, ⨆ (_ : RootIndexed.IsAncestor v u),
     MeasurableSpace.comap (state v) inferInstance
+
+/-- Inclusive life information is birth information joined with the individual's
+own life observation. In particular own reproduction cannot silently be read
+from birth information. Kyprianou (2000), §2, p. 408, DOI 10.1007/s004409900036. -/
+theorem ancestralStateInformation_eq_ancestralPast_sup
+    {E : RootIndexed.TreeNode Root α → Type*} [∀ v, MeasurableSpace (E v)]
+    (initial : MeasurableSpace Ω) (record : ∀ v, Ω → E v)
+    (u : RootIndexed.TreeNode Root α) :
+    ancestralStateInformation initial record u =
+      ancestralPast initial (fun v => MeasurableSpace.comap (record v) inferInstance) u ⊔
+        MeasurableSpace.comap (record u) inferInstance := by
+  classical
+  apply le_antisymm
+  · refine sup_le (le_sup_of_le_left le_sup_left) (iSup_le fun v => iSup_le fun hv => ?_)
+    by_cases he : v = u
+    · subst v; exact le_sup_right
+    · exact le_sup_of_le_left (coordinate_le_ancestralPast initial
+        (fun v => MeasurableSpace.comap (record v) inferInstance) hv he)
+  · refine sup_le (sup_le le_sup_left (iSup_le fun v => iSup_le fun hv => ?_)) ?_
+    · exact le_sup_of_le_right (le_iSup_of_le v (le_iSup_of_le hv.1 le_rfl))
+    · exact le_sup_of_le_right (le_iSup_of_le u
+        (le_iSup_of_le (RootIndexed.IsAncestor.refl u) le_rfl))
 
 /-- Birth-state observations, including the current state, use only earlier reproduction. -/
 theorem ancestralStateInformation_le_ancestralPast

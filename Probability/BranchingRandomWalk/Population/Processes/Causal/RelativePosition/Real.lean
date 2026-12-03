@@ -80,7 +80,7 @@ noncomputable def ofRestartedRealPositionSetsOfFiniteWeight
   intro field p a
   let ξ := field p.1 p.2
   have hfinite := finite_realized_children_potential_below
-    (φ := (⟨d, hd⟩ : Potential Mark)) ξ (hweight field p) a
+    (φ := (⟨d, hd⟩ : Potential Mark)) ξ (by norm_num) (hweight field p) a
   have heq :
       {i | survive (ξ.map d) i ∧ value' (ξ.map d) i ≤ a} =
         {i | survive ξ i ∧ ξ.potentialValue' (⟨d, hd⟩ : Potential Mark) i ≤ a} := by
@@ -136,7 +136,7 @@ noncomputable def ofRestartedRealPositionSets
       let parentRelative := RootIndexed.relativePositionAtGeneration
         initialPosition d (restartAnchor cutoff (n + 1)) n p field
       have hstep := finite_realized_children_potential_below
-        (φ := potential) (field p.1 p.2) hpweight (a - parentRelative)
+        (φ := potential) (field p.1 p.2) (by norm_num) hpweight (a - parentRelative)
       apply hstep.subset
       intro i hi
       refine ⟨hi.1, ?_⟩

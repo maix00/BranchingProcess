@@ -1,3 +1,5 @@
+import Probability.Process.Tree.Line.Examples.LifeInformation
+import Probability.BranchingProcess.State.Observation.Line
 import Probability.Process.Tree.Line.Ancestral
 import Probability.Process.Tree.Line.Pasting
 import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.State
@@ -253,3 +255,26 @@ example (u : Node) : ancestralStateInformation ⊥ stateObservation u ≤
 #print axioms RandomLineExamples.ancestral_rightLine
 
 end RandomLineExamples
+
+#print axioms ProbabilityTheory.Tree.ancestralStateInformation_eq_ancestralPast_sup
+#print axioms ProbabilityTheory.Tree.IsRandomLine.isOptionalLine_of_ancestralState_mem
+#print axioms ProbabilityTheory.Tree.exists_ancestral_life_line_not_optional
+#print axioms ProbabilityTheory.BranchingProcess.State.offspringStates_measurable_piLE
+#print axioms ProbabilityTheory.BranchingProcess.State.ancestralOffspringInformation_le_piLE
+
+-- The same optional predicate is obtained from inclusive ancestral birth states;
+-- own reproduction is not substituted for these state observations.
+example {S : Type*} [MeasurableSpace S]
+    {L : (Π n : ℕ, (Unit × (Fin n → ℕ)) → Option S) → Set (Unit × List ℕ)}
+    (h : IsRandomLine L)
+    (hm : ∀ u, MeasurableSet[ancestralStateInformation
+      (MeasurableSpace.comap
+        (ProbabilityTheory.BranchingProcess.State.rootStates (Root := Unit) (α := ℕ) (S := S)) inferInstance)
+      (fun v => ProbabilityTheory.BranchingProcess.State.stateAt (S := S) v) u] {x | u ∈ L x}) :
+    IsOptionalLine (linePast
+      (MeasurableSpace.comap
+        (ProbabilityTheory.BranchingProcess.State.rootStates (Root := Unit) (α := ℕ) (S := S)) inferInstance)
+      (fun v => MeasurableSpace.comap
+        (ProbabilityTheory.BranchingProcess.State.offspringStates (S := S) v) inferInstance)) L :=
+  h.isOptionalLine_of_ancestralState_mem _ _ _
+    ProbabilityTheory.BranchingProcess.State.stateAt_measurable_ancestralPast hm

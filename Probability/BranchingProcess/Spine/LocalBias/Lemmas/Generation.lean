@@ -175,7 +175,8 @@ private lemma lintegral_reproduction_fixedChild {S ι : Type*} [MeasurableSpace 
       exact lintegral_map hG hm
     _ = ∫⁻ p, (if p.2 = i then g p.1 else 0) ∂familyChildKernel Q B s := by
       apply lintegral_congr_ae
-      filter_upwards [ae_familyChildKernel_eligible Q B hB s.1 s.2] with p hp
+      filter_upwards [ae_familyChildKernel_eligible Q B hB.measurableSet_domain
+          hB.measurable_density s.1 (hB.supported s.1 s.2)] with p hp
       obtain ⟨t, ht, htD⟩ := hp
       dsimp only [G]
       have he : Step.map (Sum.elim id Subtype.val)

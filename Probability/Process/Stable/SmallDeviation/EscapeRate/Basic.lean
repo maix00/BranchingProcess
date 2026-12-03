@@ -10,7 +10,8 @@ public import Probability.Process.Corridor.Range
 public import Probability.Process.Stable.Levy
 public import Mathlib.Probability.CDF
 
-import Probability.Process.Stable.SmallDeviation.BlockBounds
+import Probability.Process.IndepIncrements.Corridor.EndpointBlocks
+import Probability.Process.Stable.SmallDeviation.Blocks.Upper.ArbitraryHorizon
 import Probability.Process.Stable.SmallDeviation.Blocks.Upper.Strict
 import Probability.Process.Stable.SmallDeviation.EndpointComparison
 import Probability.Process.Stable.SmallDeviation.RangeComparison
@@ -177,8 +178,8 @@ private noncomputable def referenceEndpointProbability
     {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) (X : ℝ≥0 → Ω → ℝ) (β : ℝ) (i : Fin 7) : ℝ≥0∞ :=
   P (fullSegmentCorridorIocReturnEvent X 0 1 (-β) β
-    (β * ((blockEndpointShift i - 1) * (1 / 16)))
-    (β * ((blockEndpointShift i + 1) * (1 / 16))))
+    (β * ((Corridor.EndpointBlocks.shift i - 1) * (1 / 16)))
+    (β * ((Corridor.EndpointBlocks.shift i + 1) * (1 / 16))))
 
 /-- The seven endpoint windows in relation (24) have a common positive
 reference probability. -/
@@ -342,13 +343,13 @@ private lemma exists_stableEndpointBase_pos
     (h : IsStableLevyProcess α μ X P)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
     ∃ β : ℝ, 0 < β ∧ β < 1 / 2 ∧ 0 < stableEndpointBase P X β := by
-  have hshift : ∀ i : Fin 7, |blockEndpointShift i| ≤ 3 := by
+  have hshift : ∀ i : Fin 7, |Corridor.EndpointBlocks.shift i| ≤ 3 := by
     intro i
-    fin_cases i <;> norm_num [blockEndpointShift]
+    fin_cases i <;> norm_num [Corridor.EndpointBlocks.shift]
   let lower (i : Fin 7) : ℝ :=
-    (blockEndpointShift i - 1) * (1 / 16)
+    (Corridor.EndpointBlocks.shift i - 1) * (1 / 16)
   let upper (i : Fin 7) : ℝ :=
-    (blockEndpointShift i + 1) * (1 / 16)
+    (Corridor.EndpointBlocks.shift i + 1) * (1 / 16)
   have hlower : ∀ i : Fin 7, -1 ≤ (1 + 1 / 16 : ℝ) * lower i := by
     intro i
     have hi := abs_le.mp (hshift i)
@@ -454,14 +455,14 @@ theorem IsStableLevyProcess.exists_centeredCorridor_exponential_lower_bound
       exact hscale
     let shortProbability : Fin 7 → ℝ≥0∞ := fun i =>
       P (fullSegmentCorridorIocReturnEvent X 0 cNN (-u) u
-        ((blockEndpointShift i - 1) * ε * u)
-        ((blockEndpointShift i + 1) * ε * u))
+        ((Corridor.EndpointBlocks.shift i - 1) * ε * u)
+        ((Corridor.EndpointBlocks.shift i + 1) * ε * u))
     have hshortEq : ∀ i : Fin 7,
         shortProbability i = referenceEndpointProbability P X β i := by
       intro i
       have hs := h.measure_fullSegmentCorridorIocReturn_scale cNN hcNN
-        (-u) u ((blockEndpointShift i - 1) * ε * u)
-        ((blockEndpointShift i + 1) * ε * u)
+        (-u) u ((Corridor.EndpointBlocks.shift i - 1) * ε * u)
+        ((Corridor.EndpointBlocks.shift i + 1) * ε * u)
       rw [hscaleNN] at hs
       have hcancel (x : ℝ) : x * u * (β / u) = x * β := by
         field_simp [hu.ne']
@@ -469,12 +470,12 @@ theorem IsStableLevyProcess.exists_centeredCorridor_exponential_lower_bound
         rw [neg_mul]
         field_simp [hu.ne']
       have hupper : u * (β / u) = β := by field_simp [hu.ne']
-      have hcoreLower : ((blockEndpointShift i - 1) * ε * u) * (β / u) =
-          β * ((blockEndpointShift i - 1) * ε) := by
+      have hcoreLower : ((Corridor.EndpointBlocks.shift i - 1) * ε * u) * (β / u) =
+          β * ((Corridor.EndpointBlocks.shift i - 1) * ε) := by
         rw [hcancel]
         ring
-      have hcoreUpper : ((blockEndpointShift i + 1) * ε * u) * (β / u) =
-          β * ((blockEndpointShift i + 1) * ε) := by
+      have hcoreUpper : ((Corridor.EndpointBlocks.shift i + 1) * ε * u) * (β / u) =
+          β * ((Corridor.EndpointBlocks.shift i + 1) * ε) := by
         rw [hcancel]
         ring
       rw [hlower, hupper, hcoreLower, hcoreUpper] at hs
@@ -520,8 +521,10 @@ theorem IsStableLevyProcess.exists_centeredCorridor_exponential_lower_bound
           mul_le_mul_of_nonneg_left hfloor haPow.le
         _ = (A * β) ^ α + a ^ α := by rw [mul_add, hac]; ring
         _ ≤ (A * β) ^ α + 1 := by nlinarith [haPowLe]
-    have hmain := h.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon
-      u ε c hu hε hcpos hc1
+    have hmain := h.increments.indepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon
+      h.toIsLevyProcess.stationaryIncrements
+      (fun t => h.increments.aemeasurable_eval t) h.ae_cadlag
+      u ε c hu hε hcpos
     have hmainShort : (⨅ i : Fin 7, shortProbability i) ^ blocks ≤
         P (fullSegmentCorridorEvent X 0 1
           (-(u * (1 + 4 * ε))) (u * (1 + 4 * ε))) := by

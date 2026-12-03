@@ -25,8 +25,9 @@ The public declarations are:
   if $t\leq 1/m$, then $P(T_1(w))\leq P(T_t(w))^m$.
 - `ProbabilityTheory.IsStableLevyProcess.measure_rationalTube_le_pow_floor_inv_horizon`:
   for $0<c\leq1$, $P(T_1(2a))\leq P(T_c(2a))^{\lfloor1/c\rfloor}$.
-- `ProbabilityTheory.IsStableLevyProcess.measure_fullCorridor_le_pow_floor_inv_horizon`:
-  the same power bound holds for a complete-path corridor event at unit time.
+The complete-path floor bound is now the general stationary-increment entry
+`ProbabilityTheory.HasIndepIncrements.measure_fullCorridor_le_pow_floor_div`
+in `Probability.Process.IndepIncrements.Corridor.Blocks`.
 
 The rational-coordinate power bound is Lemma 2(c), equation (23), of A. A. Mogul'skii,
 “Small deviations in the sample function space,” *Teoriya Veroyatnostei i ee
@@ -142,26 +143,6 @@ theorem IsStableLevyProcess.measure_rationalTube_le_pow_floor_inv_horizon
   simpa [blocks] using h.measure_rationalTube_le_pow_shorterHorizon
     blocks hblocks ⟨c, hc.le⟩ hc hshorter (2 * a) (by positivity)
 
-/-- The complete-path left corridor is bounded by the short-horizon
-rational-coordinate event. This follows from Lemma 2(c), equation (23), of
-A. A. Mogul'skii, “Small deviations in the sample function space,” *Teoriya
-Veroyatnostei i ee Primeneniya* 19(4) (1974), 755--765; English translation,
-“Small Deviations in a Space of Trajectories,” *Theory of Probability and Its
-Applications* 19(4) (1975), 726--736, DOI 10.1137/1119081. -/
-theorem IsStableLevyProcess.measure_fullCorridor_le_pow_floor_inv_horizon
-    {Ω : Type*} [MeasurableSpace Ω]
-    {α : ℝ} {μ : Measure ℝ} {X : ℝ≥0 → Ω → ℝ}
-    {P : Measure Ω} [IsProbabilityMeasure P]
-    (h : IsStableLevyProcess α μ X P)
-    (a c : ℝ) (ha : 0 < a) (hc : 0 < c) (hc1 : c ≤ 1) :
-    P (fullSegmentCorridorEvent X 0 1 (-a) a) ≤
-      (P (rationalHorizonTubeEvent X ⟨c, hc.le⟩ (2 * a))) ^ ⌊c⁻¹⌋₊ := by
-  have hbridge : fullSegmentCorridorEvent X 0 1 (-a) a ⊆
-      rationalHorizonTubeEvent X 1 (2 * a) := by
-    simpa [two_mul] using
-      (fullSegmentCorridorEvent_subset_rationalHorizonTubeEvent_exact X (-a) a)
-  exact (measure_mono hbridge).trans
-    (h.measure_rationalTube_le_pow_floor_inv_horizon a c ha hc hc1)
 
 end ProbabilityTheory
 

@@ -233,7 +233,7 @@ theorem mem_rationalCoordinateCorridorWithMargin_iff
   · rintro ⟨margin, hmargin, hbound⟩
     refine ⟨margin, hmargin, fun t => ?_⟩
     have hrange : Set.range f ⊆ Set.Icc (lower + margin) (upper - margin) :=
-      IsCadlag.range_subset_of_dense hD htop f.isCadlag_toFun isClosed_Icc
+      IsRightContinuous.range_subset_of_dense hD htop f.isCadlag_toFun.isRightContinuous isClosed_Icc
         (fun t ht => by
           obtain ⟨q, rfl⟩ := ht
           exact hbound q)

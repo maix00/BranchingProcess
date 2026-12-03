@@ -15,6 +15,8 @@ public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Dis
 public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.PathClass.Rate
 public import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Rate
 
+public import Probability.Process.Levy.DomainOfAttraction.PathClass.Rate
+
 /-!
 # Main theorem entry points for Mogul'skii small deviations
 
@@ -28,11 +30,12 @@ a Space of Trajectories,” *Theory of Probability and Its Applications* 19(4)
 ## Public declarations
 
 **Formalization status.** This is the Lean import entry for A. A. Mogul'skii's
-four theorems. Its imports make the formalized interfaces for Theorems 1–3
-available to clients, and the entries below give their source formulas, Lean
-declarations, and hypotheses. Theorem 4 is not a proved Lean declaration yet;
-its source statement and missing proof interfaces are recorded in
-`docs/MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md`.
+four theorems. The entries below identify each source formula, declaration
+and explicit hypotheses. Theorem 4 now includes the actual-source finite
+partition, finite-union and general relative-M inner/outer rates. The
+original right-continuous model is regularized without extra moments; the
+terminal-left source convention is identified almost surely, including
+nonmeasurable targets through their inner/outer probabilities.
 
 * **Theorem 1, equation (15):** the discrete random-walk small-deviation rate
   in the stable domain of attraction. For $0<\alpha\le2$,
@@ -77,21 +80,32 @@ its source statement and missing proof interfaces are recorded in
   the continuous-boundary specialization is imported from its semantic module.
 * **Theorem 4, Section 5:** for a homogeneous process with stationary
   independent increments and right-continuous paths, whose one-time law is in
-  the strictly stable domain of attraction with $0 < \alpha<2$ and
+  the strictly stable domain of attraction with $0 < \alpha\le2$ and
   $0<F_\alpha(0)<1$, subject to the source centering conditions
   $\mathbb E[\xi(t)]=0$ whenever the expectation exists and, for $\alpha=1$,
-  $\int_{\mathbb R}\sin(z/B(n))\,\operatorname{Law}(\xi(1))(dz)\to0$,
+  $n\int_{\mathbb R}\sin(z/B(n))\,\operatorname{Law}(\xi(1))(dz)\to0$ (p. 755),
   with $B^*(B(n))/n\to1$ and $B^*(u)=u^\alpha/L^*(u)$, the rescaled path
   $t\mapsto\xi(nt)/x(n)$ has the rate for $G\in\mathfrak M$
   $\log\mathbb P(\xi(n\cdot)/x(n)\in G)\sim
   C H_\alpha(G)n x(n)^{-\alpha}L^*(x(n))$
   with the same $C<0$ as Theorem 1,
-  when $x(n)\to\infty$ and $x(n)/B(n)\to0$. This theorem does not yet have a Lean
-  declaration in the repository. The stable-process results imported above
-  concern the limiting stable process, while the random-walk results concern
-  the discrete skeleton; neither formalizes this full source-process
-  statement. Its missing interfaces are audited in
-  `docs/MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md`.
+  when $x(n)\to\infty$ and $x(n)/B(n)\to0$.
+  `ProbabilityTheory.HasIndepIncrements.approximableSet_innerOuterRate_of_stable_attraction`
+  in `Probability.Process.Levy.DomainOfAttraction.PathClass.Rate` proves the
+  source statement for `HasRelativeVanishingEnergyGapApproximation α
+  terminalLeftPathSpace G`, with a unique positive common approximation
+  energy and matching inner/outer rates; target measurability is not assumed.
+  `ProbabilityTheory.IsLevyProcess.finiteCorridorUnion_rate` gives the
+  finite-union rate from the minimum component energy, and
+  `ProbabilityTheory.IsLevyProcess.tendsto_corridorLog_eq_energyRate` gives
+  the finite-partition step rate. All are derived from the same source
+  centered/endpoint estimates and generic finite-union/relative approximation
+  arguments. The native range-escape constant uses half-width one, so the
+  full-width energy coefficient is `2^α*C` (the C in the source formula).
+  Raw right continuity is converted by `IsLevyProcess.of_rightContinuous`,
+  and existing terminal-left path identities transfer both inner and outer
+  probabilities to the actual source path representation. No source moment,
+  target tightness, boundary-nullity or assumed energy-limit premise is added.
 
 The other directories below `Mogulskii/` organize supporting mathematical
 interfaces rather than additional main theorems of the 1974 article:

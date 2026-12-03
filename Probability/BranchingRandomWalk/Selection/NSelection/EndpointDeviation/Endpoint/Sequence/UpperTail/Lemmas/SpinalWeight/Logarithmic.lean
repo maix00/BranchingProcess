@@ -9,7 +9,7 @@ module
 import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.UpperTail.SpinalWeight
 import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Minimum.CountableRoots
 import Analysis.Asymptotics.Power.FloorProduct
-import Analysis.Asymptotics.Sequence.ExponentialSum
+import Analysis.Asymptotics.Sequence.Exponential.Sum
 import Analysis.Asymptotics.Sequence.LogarithmicScale
 import Analysis.Asymptotics.Scale.Power.Basic
 

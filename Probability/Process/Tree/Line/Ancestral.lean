@@ -7,7 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import Probability.Process.Tree.Line.Optional
-public import Probability.Process.Tree.Line.Information.Coordinates
+public import Probability.Process.Tree.Line.Information.Observations
 
 /-!
 # Optionality from observable ancestral membership decisions
@@ -23,6 +23,8 @@ In `ProbabilityTheory.Tree`:
 * `IsRandomLine.isOptionalLine_of_mem` applies this criterion to every
   deterministic line, assuming the address space itself is countable and
   the corresponding information-containment hypothesis.
+* `IsRandomLine.isOptionalLine_of_ancestralState_mem` transfers inclusive
+  birth-observable state decisions to the same optional-line predicate.
 * `IsRandomLine.isOptionalLine_of_ancestral_mem` specializes it to membership
   observable from strict ancestors' reproduction information and the initial
   information: `∀ u, {u ∈ L} ∈ ancestralPast initial coordinate u` implies
@@ -97,6 +99,22 @@ theorem IsRandomLine.isOptionalLine_of_ancestral_mem
   apply IsRandomLine.isOptionalLine_of_mem (mΩ := mΩ) h hmem
   intro ℓ hℓ u v hv huv
   exact ancestralPast_le_linePast initial coordinate hℓ hv huv
+
+/-- Inclusive ancestral *state* decisions are optional when each state is
+birth observable. This imposes no condition on a node's own reproduction and
+must not be applied to a full life observation that reveals that reproduction. -/
+theorem IsRandomLine.isOptionalLine_of_ancestralState_mem
+    [Countable (RootIndexed.TreeNode Root α)]
+    {E : RootIndexed.TreeNode Root α → Type*} [∀ v, MeasurableSpace (E v)]
+    (initial : MeasurableSpace Ω)
+    (coordinate : RootIndexed.TreeNode Root α → MeasurableSpace Ω)
+    (state : ∀ v, Ω → E v)
+    (hstate : ∀ v, Measurable[ancestralPast initial coordinate v] (state v))
+    {L : Ω → Set (RootIndexed.TreeNode Root α)} (h : @IsRandomLine Ω Root α mΩ L)
+    (hmem : ∀ u, MeasurableSet[ancestralStateInformation initial state u] {ω | u ∈ L ω}) :
+    @IsOptionalLine Ω Root α mΩ (linePast initial coordinate) L :=
+  h.isOptionalLine_of_ancestral_mem (mΩ := mΩ) initial coordinate (fun u =>
+    ancestralStateInformation_le_ancestralPast initial coordinate state hstate u _ (hmem u))
 
 end ProbabilityTheory.Tree
 

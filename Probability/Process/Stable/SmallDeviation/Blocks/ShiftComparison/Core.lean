@@ -6,7 +6,7 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.Stable.SmallDeviation.Blocks.EntranceFactorization
+public import Probability.Process.IndepIncrements.Corridor.Concatenation
 public import Probability.Process.Stable.SmallDeviation.Blocks.EntranceScaling
 public import Probability.Process.Stable.SmallDeviation.Blocks.Lower.Entrance.FullCorridor
 public import Probability.Process.Stable.SmallDeviation.Blocks.Upper.Shrinking
@@ -69,7 +69,8 @@ theorem IsStableLevyProcess.measure_shiftedFullCorridor_ge_entrance_mul
   have hremaining : 0 < remaining := tsub_pos_iff_lt.mpr hcut
   have hsum : cut + remaining = 1 := by
     exact add_tsub_cancel_of_le hcut.le
-  have hbound := h.measure_fullCorridor_ge_entrance_mul_fullCorridor
+  have hbound := h.toIsLevyProcess.indepIncrements.measure_fullCorridor_ge_entrance_mul_fullCorridor
+    (fun t => h.increments.aemeasurable_eval t) h.ae_cadlag h.toIsLevyProcess.stationaryIncrements
     cut remaining hcutPos hremaining
     (a * (c - (1 + ε))) (a * (c + 1 + ε))
     (a * (c - b - ε)) (a * (c - b + ε))

@@ -7,6 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import Probability.Distributions.DomainOfAttraction.Basic
+public import Probability.Distributions.DomainOfAttraction.Normalization
 public import Probability.Distributions.Stable.Gaussian.Basic
 public import Probability.Process.RandomWalk.Path.Truncation.Normalized
 
@@ -19,7 +20,9 @@ import Probability.Distributions.Stable.Attraction.Normal.Norming
 # Truncated local block bounds in the normal domain of attraction
 
 The Gaussian-domain tail and variance profiles feed the generic random-walk
-hard-truncation estimate. The deterministic bias is kept as a separate input
+hard-truncation estimate. Only eventual norming positivity from scalar attraction is needed;
+values on an arbitrary finite prefix may have either sign or be zero.
+The deterministic bias is kept as a separate input
 until it is derived from the source centering assumptions.
 ## Public declarations
 
@@ -49,7 +52,7 @@ namespace ProbabilityTheory.RandomWalk.FunctionalLimit.Normal
 fixed multiple of the norming scale has negligible accumulated mean on the
 norming scale. This derives the centering error from the first absolute tail
 moment, without assuming a finite second moment. -/
-theorem tendsto_nat_mul_abs_truncatedIncrementMean_div_scale_zero_of_gaussian
+private lemma normalized_bias_of_positive_norming
     {ν : Measure ℝ} [IsProbabilityMeasure ν]
     {normalization : ℕ → ℝ} (h : IsInDomainOfAttractionAlong ν
       (gaussianReal 0 1) normalization (fun _ => 0))
@@ -148,13 +151,37 @@ theorem tendsto_nat_mul_abs_truncatedIncrementMean_div_scale_zero_of_gaussian
     (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (nhds 0))
     htailMomentNorm (Filter.Eventually.of_forall hmeanNonneg) hmeanLe
 
+private lemma exists_positive_norming {normalization : ℕ → ℝ}
+    (hpos : ∀ᶠ n : ℕ in atTop, 0 < normalization n) :
+    ∃ scale : ℕ → ℝ, (∀ n, 0 < n → 0 < scale n) ∧ normalization =ᶠ[atTop] scale := by
+  let scale (n : ℕ) := if 0 < normalization n then normalization n else 1
+  refine ⟨scale, ?_, ?_⟩
+  · intro n _
+    dsimp [scale]
+    split_ifs <;> positivity
+  · filter_upwards [hpos] with n hn
+    simp only [scale, ite_eq_left hn]
+
+/-- The Gaussian-domain truncation bias vanishes using only the eventual
+positivity already contained in the attraction hypothesis. -/
+theorem tendsto_nat_mul_abs_truncatedIncrementMean_div_scale_zero_of_gaussian
+    {ν : Measure ℝ} [IsProbabilityMeasure ν]
+    {normalization : ℕ → ℝ} (h : IsInDomainOfAttractionAlong ν
+      (gaussianReal 0 1) normalization (fun _ => 0))
+    {radiusMultiplier : ℝ} (hradius : 0 < radiusMultiplier) :
+    Tendsto (fun n : ℕ => (n : ℝ) *
+      |truncatedIncrementMean ν (radiusMultiplier * normalization n)| /
+        normalization n) atTop (nhds 0) := by
+  obtain ⟨scale, hs, heq⟩ := exists_positive_norming h.eventually_scale_pos
+  have hb := normalized_bias_of_positive_norming (h.congr_normalization heq) hs hradius
+  exact hb.congr' (heq.mono fun n hn => by simp only [hn])
+
 /-- The accumulated truncation bias is eventually small on any block whose
 length is at most a fixed fraction of the full time horizon. -/
 theorem eventually_truncatedIncrementBias_le_of_gaussian
     {ν : Measure ℝ} [IsProbabilityMeasure ν]
     {normalization : ℕ → ℝ} (h : IsInDomainOfAttractionAlong ν
       (gaussianReal 0 1) normalization (fun _ => 0))
-    (hnormalization : ∀ n, 0 < n → 0 < normalization n)
     {radiusMultiplier thresholdMultiplier δ : ℝ}
     (hradius : 0 < radiusMultiplier) (hthreshold : 0 < thresholdMultiplier)
     (hδ : 0 ≤ δ) {length : ℕ → ℕ}
@@ -164,7 +191,7 @@ theorem eventually_truncatedIncrementBias_le_of_gaussian
         |truncatedIncrementMean ν (radiusMultiplier * normalization n)| /
           normalization n ≤ thresholdMultiplier / 2 := by
   have hnormBias := tendsto_nat_mul_abs_truncatedIncrementMean_div_scale_zero_of_gaussian
-    h hnormalization hradius
+    h hradius
   let η : ℝ := thresholdMultiplier / (2 * (δ + 1))
   have hη : 0 < η := by
     dsimp [η]
@@ -174,9 +201,8 @@ theorem eventually_truncatedIncrementBias_le_of_gaussian
         |truncatedIncrementMean ν (radiusMultiplier * normalization n)| /
           normalization n < η :=
     hnormBias.eventually (Iio_mem_nhds hη)
-  filter_upwards [hlengthRatio, hsmall, eventually_gt_atTop (0 : ℕ)]
-    with n hratio hnsmall hn
-  have hscale := hnormalization n hn
+  filter_upwards [hlengthRatio, hsmall, eventually_gt_atTop (0 : ℕ), h.eventually_scale_pos]
+    with n hratio hnsmall hn hscale
   have hratioNonneg : 0 ≤ (length n : ℝ) / n :=
     div_nonneg (Nat.cast_nonneg _) (by positivity)
   have hbiasNonneg : 0 ≤ (n : ℝ) *
@@ -205,7 +231,7 @@ theorem eventually_truncatedIncrementBias_le_of_gaussian
 excursion estimate once its hard-truncation bias is controlled. The profile
 error `ε` can be chosen arbitrarily small; the result applies without a
 finite-variance assumption. -/
-theorem eventually_measure_blockPrefixExceedance_le_of_gaussian
+private lemma block_bound_of_positive_norming
     {ν : Measure ℝ} [IsProbabilityMeasure ν]
     {normalization : ℕ → ℝ} (h : IsInDomainOfAttractionAlong ν
       (gaussianReal 0 1) normalization (fun _ => 0))
@@ -225,13 +251,34 @@ theorem eventually_measure_blockPrefixExceedance_le_of_gaussian
     filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
     exact hnormalization n hn
   have hbias := eventually_truncatedIncrementBias_le_of_gaussian h
-    hnormalization hradius hthreshold hδ hlengthRatio
+    hradius hthreshold hδ hlengthRatio
   exact eventually_measure_blockPrefixExceedance_le_of_normalizedTruncationProfiles
     ν hthreshold hδ hε hscale hlength hlengthRatio
     (h.tendsto_nat_mul_twoSidedTail_mul_of_gaussian hnormalization radiusMultiplier hradius)
     (h.tendsto_nat_mul_truncatedSecondMoment_mul_div_sq_of_gaussian
       hnormalization radiusMultiplier hradius)
     hbias
+
+/-- The normal-domain block estimate requires no finite variance and no
+positivity assumption on any finite prefix of the norming sequence. -/
+theorem eventually_measure_blockPrefixExceedance_le_of_gaussian
+    {ν : Measure ℝ} [IsProbabilityMeasure ν]
+    {normalization : ℕ → ℝ} (h : IsInDomainOfAttractionAlong ν
+      (gaussianReal 0 1) normalization (fun _ => 0))
+    {radiusMultiplier thresholdMultiplier δ ε : ℝ}
+    (hradius : 0 < radiusMultiplier) (hthreshold : 0 < thresholdMultiplier)
+    (hδ : 0 ≤ δ) (hε : 0 < ε) {length : ℕ → ℕ}
+    (hlength : ∀ᶠ n : ℕ in atTop, 0 < length n)
+    (hlengthRatio : ∀ᶠ n : ℕ in atTop, (length n : ℝ) / n ≤ δ) :
+    ∀ᶠ n : ℕ in atTop,
+      (iidSequenceLaw ν) (blockPrefixExceedance 0 (length n)
+        (thresholdMultiplier * normalization n)) ≤
+        ENNReal.ofReal (δ * (ε + 4 * (1 + ε) / thresholdMultiplier ^ 2)) := by
+  obtain ⟨scale, hs, heq⟩ := exists_positive_norming h.eventually_scale_pos
+  have hb := block_bound_of_positive_norming (h.congr_normalization heq) hs
+    hradius hthreshold hδ hε hlength hlengthRatio
+  filter_upwards [hb, heq] with n hb hn
+  simpa only [hn] using hb
 
 end ProbabilityTheory.RandomWalk.FunctionalLimit.Normal
 

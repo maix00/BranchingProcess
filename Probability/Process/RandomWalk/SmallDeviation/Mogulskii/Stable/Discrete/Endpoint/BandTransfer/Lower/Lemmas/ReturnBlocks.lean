@@ -291,7 +291,7 @@ lemma exists_eventually_endpointCoreCellBridgeLowerBound_of_stableEscapeRate
     IsStableMogulskiiScale.scale_tendsto_atTop hscale
   have hrateZero : Tendsto (stableSmallDeviationRate α ν scale) atTop (nhds 0) :=
     tendsto_stableSmallDeviationRate_zero_of_slowVariation
-      hscale.stableNorming hscaleTop hscale.scale_div_normalization_tendsto_zero
+      hscale.stableNorming.2.1 hscale.stableNorming.2.2 hscaleTop hscale.scale_div_normalization_tendsto_zero
       hα hα₂ hslow
   have hreferenceTop : Tendsto reference atTop atTop := by
     simpa [reference] using tendsto_stableBlockLength_atTop_of_slowVariation
@@ -623,7 +623,7 @@ lemma exists_eventually_endpointBandReturnBlockProbability_ge_exp_of_stableEscap
     change ⌊stableBlockArgument α ν (amplitude ^ α) scale n⌋₊ =
       ⌊amplitude ^ α * stableScaleTime α ν (scale n)⌋₊
     rw [stableBlockArgument_eq_constant_mul_stableScaleTime]
-  have hnormRatioBase := hscale.stableNorming.tendsto_floorBlock_normalization_div_scale
+  have hnormRatioBase := tendsto_floorBlock_normalization_div_scale hscale.stableNorming.2.1 hscale.stableNorming.2.2
     hα hα₂ hslow hscaleTop (Real.rpow_pos_of_pos hamplitude α)
   have hnormRatio : Tendsto
       (fun n => normalization (blockLength n) / scale n)

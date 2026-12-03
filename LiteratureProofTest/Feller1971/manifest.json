@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "reference": {
+    "key": "Feller1971",
+    "author": "William Feller",
+    "title": "An Introduction to Probability Theory and Its Applications, Volume II, 2nd edition",
+    "year": 1971,
+    "results": [
+      "Section XVII.5, Theorem 2"
+    ],
+    "identifier": "ISBN:978-0-471-25709-7",
+    "recovery_revision": "b5eb386ae1940c7ba97fe9e72b29ddee076705c3",
+    "replacement_production_entries": [
+      "Probability.Process.RandomWalk.FunctionalLimit.Normal.BlockTail"
+    ]
+  },
+  "entries": [
+    {
+      "module": "LiteratureProofTest.Feller1971.NormalBlocks",
+      "recovery_revision": "b5eb386ae1940c7ba97fe9e72b29ddee076705c3",
+      "source_correspondence": "Recovered positive-full-prefix Gaussian-domain truncated-bias and block estimate. Tail and normalized truncated variance profiles follow the normal-domain characterization in Feller. The new production wrapper uses eventual normalization equality to remove only the extraneous finite-prefix positivity premise. The recovered file retains the old direct proof and its original hypothesis.",
+      "source_review_status": "recovered_formalization_route_preserved"
+    }
+  ]
+}

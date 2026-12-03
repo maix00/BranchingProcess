@@ -219,17 +219,18 @@ an abstract mark space observed through `φ`. -/
 theorem finite_realized_children_potential_below
     {ι X : Type*} [MeasurableSpace X]
     (φ : Potential X) (ξ : Step ι X)
-    (hsum : totalPotentialWeight φ (-1) ξ ≠ ∞) (R : ℝ) :
+    {θ : ℝ} (hθ : θ < 0)
+    (hsum : totalPotentialWeight φ θ ξ ≠ ∞) (R : ℝ) :
     {i : ι | survive ξ i ∧ ξ.potentialValue' φ i ≤ R}.Finite := by
   classical
   have hlarge :
-      {i | ENNReal.ofReal (Real.exp (-R)) ≤
-        realizedPotentialWeight φ (-1) ξ i}.Finite :=
+      {i | ENNReal.ofReal (Real.exp (θ * R)) ≤
+        realizedPotentialWeight φ θ ξ i}.Finite :=
     ENNReal.finite_const_le_of_tsum_ne_top hsum
       (ne_of_gt (ENNReal.ofReal_pos.mpr (Real.exp_pos _)))
   exact hlarge.subset fun i hi => by
     have hle := ENNReal.ofReal_le_ofReal
-      (Real.exp_le_exp.mpr (neg_le_neg hi.2))
+      (Real.exp_le_exp.mpr (mul_le_mul_of_nonpos_left hi.2 hθ.le))
     simpa [realizedPotentialWeight, hi.1] using hle
 
 /-- A finite positive exponential weight implies that every upper potential

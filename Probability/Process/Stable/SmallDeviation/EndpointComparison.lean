@@ -6,7 +6,7 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.Stable.SmallDeviation.Blocks.EntranceFactorization
+public import Probability.Process.IndepIncrements.Corridor.Concatenation
 public import Probability.Process.Stable.SmallDeviation.Blocks.EntranceScaling
 import Probability.Process.Stable.SmallDeviation.Blocks.ReturnScale
 public import Probability.Process.Stable.SmallDeviation.Blocks.Lower.Entrance.FiniteTime
@@ -407,7 +407,8 @@ private lemma eventually_fixed_endpoint_bin_le_target
     rw [hevent]
     exact htailLE
   have hsum : prefixH + tail = 1 := tsub_add_cancel_of_le htailLt.le
-  have hglue := h.measure_fullReturn_ge_return_mul_return
+  have hglue := h.toIsLevyProcess.indepIncrements.measure_fullReturn_ge_return_mul_return
+    (fun t => h.increments.aemeasurable_eval t) h.ae_cadlag
     prefixH tail hprefix htail (a' * outerLower) (a' * outerUpper)
     firstLower firstUpper secondLower secondUpper
   rw [hsum] at hglue

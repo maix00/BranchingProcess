@@ -96,7 +96,7 @@ lemma tendsto_stableSmallDeviationRate_mul_balancedCoreBridgeCount
   have hscaleTop : Tendsto scale atTop atTop := hscale.scale_tendsto_atTop
   have hrate : Tendsto (stableSmallDeviationRate α ν scale) atTop (nhds 0) :=
     tendsto_stableSmallDeviationRate_zero_of_slowVariation
-      hscale.stableNorming hscaleTop hscale.scale_div_normalization_tendsto_zero
+      hscale.stableNorming.2.1 hscale.stableNorming.2.2 hscaleTop hscale.scale_div_normalization_tendsto_zero
       hα hα₂ hslow
   have hblockPos : ∀ᶠ n : ℕ in atTop, 0 < blockLength n := by
     simpa [blockLength] using eventually_stableBlockLength_pos_of_slowVariation

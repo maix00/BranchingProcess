@@ -344,11 +344,9 @@ theorem tendsto_log_probability_ratio_of_hasVanishingEnergyGapApproximation_of_s
               stableRateNormalization 2 ν scale n)
           atTop (𝓝 (C * 2 ^ (2 : ℝ) * H)) := by
   have hslow := hDOA.stableSlowVariation_two_isSlowlyVarying_of_gaussian
-  have hnormalization : ∀ n, 0 < n → 0 < normalization n :=
-    hscale.stableNorming.1
   have htightBase :=
     FunctionalLimit.Normal.isTightMeasureSet_range_normalizedStepPathLaw_of_gaussian
-      hDOA hnormalization
+      hDOA
   have hcdf : 0 < cdf (gaussianReal 0 1) 0 ∧
       cdf (gaussianReal 0 1) 0 < 1 :=
     cdf_gaussianReal_zero_lt_one (v := 1) (by norm_num)

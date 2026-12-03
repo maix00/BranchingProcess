@@ -16,6 +16,10 @@ import Topology.Order.UnitInterval.Time
 
 ## Public declarations
 
+- `fullReturn_inter_small_terminalIncrement_subset_prefixReturn`: a longer
+  corridor with endpoint in `(l+η,u−η)` gives endpoint in `(l,u)` at a prefix
+  if the final increment has magnitude less than `η`.
+
 - segmentIncrement defines the centered segment path
   \(t\mapsto X_{s+\ell t}-X_s\).
 - fullSegmentCorridorEvent records a positive uniform margin inside
@@ -24,6 +28,10 @@ import Topology.Order.UnitInterval.Time
     \exists\eta>0,\ \forall t\in[0,1],\quad
       a+\eta\le X_{s+\ell t}-X_s\le b-\eta.
   \]
+- `mem_fullSegmentCorridorEvent_iff_forall_le` identifies the event with its
+  physical-time interval, even at zero length;
+  `mem_fullSegmentCorridorEvent_prefix_iff` identifies it with the fractional
+  prefix of any longer normalized path, without regularity assumptions.
 - fullSegmentCorridorEvent_subset_endpoint_Icc places the terminal
   increment of this event in \([a,b]\).
 - segmentCorridorEndpointEvent adds an arbitrary endpoint condition;
@@ -77,6 +85,66 @@ def fullSegmentCorridorEvent {Ω : Type*} (X : ℝ≥0 → Ω → ℝ)
   {ω | ∃ margin > 0, ∀ t : unitInterval,
     lower + margin ≤ segmentIncrement X start length ω t ∧
       segmentIncrement X start length ω t ≤ upper - margin}
+
+/-- The normalized segment clock covers its entire physical time interval,
+including the zero-length case. No path regularity is required. -/
+theorem mem_fullSegmentCorridorEvent_iff_forall_le
+    {Ω : Type*} (X : ℝ≥0 → Ω → ℝ) (start length : ℝ≥0)
+    (lower upper : ℝ) (ω : Ω) :
+    ω ∈ fullSegmentCorridorEvent X start length lower upper ↔
+      ∃ margin > 0, ∀ t : ℝ≥0, t ≤ length →
+        lower + margin ≤ X (start + t) ω - X start ω ∧
+          X (start + t) ω - X start ω ≤ upper - margin := by
+  constructor
+  · rintro ⟨margin, hm, hpath⟩
+    refine ⟨margin, hm, fun t ht => ?_⟩
+    by_cases hl : length = 0
+    · have ht0 : t = 0 := le_antisymm (by simpa [hl] using ht) bot_le
+      simpa [segmentIncrement, hl, ht0] using hpath ⊥
+    · obtain ⟨u, hu⟩ := unitInterval.exists_mul_eq length t
+        (pos_iff_ne_zero.2 hl) ht
+      simpa only [segmentIncrement, hu] using hpath u
+  · rintro ⟨margin, hm, hpath⟩
+    refine ⟨margin, hm, fun u => ?_⟩
+    exact hpath (length * unitInterval.toNNReal u)
+      (by
+        have hu : unitInterval.toNNReal u ≤ 1 := by exact_mod_cast u.property.2
+        simpa using mul_le_mul_of_nonneg_left hu length.property)
+
+/-- A physical initial segment is the restriction of the full-horizon path
+to the same fractional prefix. This is an identity of events, not merely an
+asymptotic replacement of time horizons. -/
+theorem mem_fullSegmentCorridorEvent_prefix_iff
+    {Ω : Type*} (X : ℝ≥0 → Ω → ℝ) (start total : ℝ≥0)
+    (fraction : unitInterval) (lower upper : ℝ) (ω : Ω) :
+    ω ∈ fullSegmentCorridorEvent X start
+      (total * unitInterval.toNNReal fraction) lower upper ↔
+      ∃ margin > 0, ∀ t : unitInterval, t ≤ fraction →
+        lower + margin ≤ segmentIncrement X start total ω t ∧
+          segmentIncrement X start total ω t ≤ upper - margin := by
+  rw [mem_fullSegmentCorridorEvent_iff_forall_le]
+  constructor
+  · rintro ⟨margin, hm, hpath⟩
+    refine ⟨margin, hm, fun t ht => ?_⟩
+    exact hpath (total * unitInterval.toNNReal t)
+      (mul_le_mul_of_nonneg_left (by exact ht) total.property)
+  · rintro ⟨margin, hm, hpath⟩
+    refine ⟨margin, hm, fun t ht => ?_⟩
+    by_cases htotal : total = 0
+    · have ht0 : t = 0 := le_antisymm (by simpa [htotal] using ht) bot_le
+      simpa [segmentIncrement, htotal, ht0] using hpath ⊥ bot_le
+    · have htotpos : 0 < total := pos_iff_ne_zero.2 htotal
+      have htTot : t ≤ total := ht.trans (by
+        simpa using mul_le_mul_of_nonneg_left
+          (show unitInterval.toNNReal fraction ≤ 1 from by exact_mod_cast fraction.property.2)
+          total.property)
+      obtain ⟨u, hu⟩ := unitInterval.exists_mul_eq total t htotpos htTot
+      have huf : u ≤ fraction := by
+        change (u : ℝ) ≤ fraction
+        have ht' : total * unitInterval.toNNReal u ≤
+            total * unitInterval.toNNReal fraction := by simpa only [hu] using ht
+        exact_mod_cast (mul_le_mul_iff_right₀ htotpos).1 ht'
+      simpa only [segmentIncrement, hu] using hpath u huf
 
 /-- A complete-segment corridor constrains its terminal increment to the
 corresponding closed interval. -/
@@ -315,6 +383,28 @@ theorem fullSegmentCorridorEvent_mono_length
   dsimp [segmentIncrement] at hb ⊢
   rw [hu] at hb
   exact hb
+
+/-- A longer segment with an inner terminal window gives the original
+terminal window at a prefix whenever the final increment is smaller than the
+window margin. No path regularity or positive-time assumption is required. -/
+theorem fullReturn_inter_small_terminalIncrement_subset_prefixReturn
+    {Ω : Type*} (X : ℝ≥0 → Ω → ℝ)
+    (start short long : ℝ≥0) (hshort : short ≤ long)
+    (lower upper l u η : ℝ) :
+    fullSegmentCorridorReturnEvent X start long lower upper (l + η) (u - η) ∩
+        {ω | dist (X (start + long) ω) (X (start + short) ω) < η} ⊆
+      fullSegmentCorridorReturnEvent X start short lower upper l u := by
+  rintro ω ⟨hω, hinc⟩
+  have hpast := (mem_fullSegmentCorridorEvent_iff_forall_le X start long lower upper ω).1 hω.1
+  refine ⟨?_, ?_⟩
+  · apply (mem_fullSegmentCorridorEvent_iff_forall_le X start short lower upper ω).2
+    obtain ⟨margin, hm, hp⟩ := hpast
+    exact ⟨margin, hm, fun t ht => hp t (ht.trans hshort)⟩
+  · have hend := hω.2
+    simp only [Set.mem_ofPred_eq, Set.mem_Ioo, segmentIncrement,
+      show unitInterval.toNNReal (⊤ : unitInterval) = 1 from rfl, mul_one] at hend ⊢
+    simp only [Set.mem_ofPred_eq, Real.dist_eq, abs_lt] at hinc
+    constructor <;> linarith [hend.1, hend.2, hinc.1, hinc.2]
 
 end ProbabilityTheory
 

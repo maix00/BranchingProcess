@@ -51,14 +51,16 @@ example {α : ℝ} {ν : Measure ℝ} [IsProbabilityMeasure ν]
           (fun n => constant * ProbabilityTheory.stableScaleTime α ν (scale n)) n) /
         scale n)
       atTop (nhds (constant ^ (1 / α))) :=
-  ProbabilityTheory.IsStableNorming.tendsto_floorBlock_normalization_div_scale
-    hα₀ (le_of_lt hα₂) hslow hnorm hscale hconstant
+  ProbabilityTheory.tendsto_floorBlock_normalization_div_scale
+    hnorm.2.1 hnorm.2.2 hα₀ (le_of_lt hα₂) hslow hscale hconstant
 
 example {ν : Measure ℝ} [IsProbabilityMeasure ν]
     {normalization scale : ℕ → ℝ} {constant : ℝ}
     (hslow : Asymptotics.IsSlowlyVaryingAtTop
       (ProbabilityTheory.truncatedSecondMoment ν))
-    (hnorm : ProbabilityTheory.IsStableNorming 2 ν normalization)
+    (hnormTop : Tendsto normalization atTop atTop)
+    (hnormRatio : Tendsto (fun n => ProbabilityTheory.stableScaleTime 2 ν (normalization n) /
+      (n : ℝ)) atTop (nhds 1))
     (hscale : Tendsto scale atTop atTop) (hconstant : 0 < constant) :
     Tendsto
       (fun n => normalization
@@ -75,13 +77,15 @@ example {ν : Measure ℝ} [IsProbabilityMeasure ν]
     rw [hEq]
     exact hslow
   simpa using
-    ProbabilityTheory.IsStableNorming.tendsto_floorBlock_normalization_div_scale
-      (by norm_num : (0 : ℝ) < 2) (by norm_num : (2 : ℝ) ≤ 2)
-      hslow' hnorm hscale hconstant
+    ProbabilityTheory.tendsto_floorBlock_normalization_div_scale
+      hnormTop hnormRatio (by norm_num : (0 : ℝ) < 2) (by norm_num : (2 : ℝ) ≤ 2)
+      hslow' hscale hconstant
 
 #print axioms Asymptotics.IsRegularlyVaryingAtTop.tendstoUniformlyOn_ratio_of_eventuallyMonotone
 #print axioms Asymptotics.IsRegularlyVaryingAtTop.tendsto_div_of_tendsto_value_ratio
 #print axioms Asymptotics.IsRegularlyVaryingAtTop.tendsto_div_of_tendsto_powerQuotient_ratio
 #print axioms ProbabilityTheory.truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation
 #print axioms ProbabilityTheory.stableScaleTime_tendsto_atTop_of_stableSlowVariation
-#print axioms ProbabilityTheory.IsStableNorming.tendsto_floorBlock_normalization_div_scale
+#print axioms ProbabilityTheory.tendsto_floorBlock_normalization_div_scale
+
+#print axioms ProbabilityTheory.tendsto_normalization_div_scale_of_blockLengthRatio

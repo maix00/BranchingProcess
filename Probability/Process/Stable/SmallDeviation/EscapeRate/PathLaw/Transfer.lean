@@ -27,6 +27,9 @@ import Topology.Order.UnitInterval.Rational
 
 ## Public declarations
 
+- `ProbabilityTheory.IsStableLevyProcess.exists_jointCorridorEscapeRate`:
+  under two-sided stable mass, centered and range rates share one negative constant.
+
 - `ProbabilityTheory.IsStableClockProcessLaw.measure_stableProcessTube_eq_rationalRangeProbability`:
   \(P(\operatorname{stableProcessTube}(a))=
   \operatorname{rationalRangeProbability}(Q,X,a)\), for path and process
@@ -445,6 +448,37 @@ theorem IsStableClockProcessLaw.hasStableProcessEscapeRate_of_isStableLevyProces
     simp [stableRangeLogRate, hprob]
   rw [hrate]
   exact hlim
+
+/-- The centered-corridor and range escape constants in Mogul'skii (1974),
+Lemma 1(I), agree under the same stable path law. -/
+theorem IsStableLevyProcess.exists_jointCorridorEscapeRate
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {α : ℝ} {μ : Measure ℝ} {Y : ℝ≥0 → Ω → ℝ}
+    (hY : IsStableLevyProcess α μ Y P)
+    (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
+    ∃ C : ℝ, C < 0 ∧
+      HasStableCenteredCorridorEscapeRate α μ
+        (hY.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ)) C ∧
+      HasStableProcessEscapeRate α μ
+        (hY.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ)) C := by
+  have hQ := hY.isStableClockProcessLaw_unitIntervalPathLaw
+  obtain ⟨C, hC, hEscape⟩ := hQ.exists_centeredCorridorEscapeRate_of_isStableLevyProcess hY hcdf
+  obtain ⟨D, hRange⟩ := hQ.hasStableProcessEscapeRate_of_isStableLevyProcess hY hcdf
+  obtain ⟨E, _, hbaseE, hcenterE⟩ := hY.exists_centeredCorridor_escape_rate hcdf
+  have hcenterC : Tendsto (stableCenteredLogRate P Y α) (𝓝[>] (0 : ℝ)) (nhds C) := by
+    have heq : (fun a : ℝ => a ^ α * Real.log
+        ((hY.unitIntervalPathLaw : Measure (CadlagPath unitInterval ℝ))
+          (stableProcessCenteredCorridor a)).toReal) = stableCenteredLogRate P Y α := by
+      funext a
+      rw [hQ.measure_stableProcessCenteredCorridor_eq hY a]
+      rfl
+    rw [← heq]
+    exact hEscape.tendsto
+  have hEC : E = C := tendsto_nhds_unique hcenterE hcenterC
+  have hDC : D = C := tendsto_nhds_unique
+    (hRange.tendsto_stableRangeLogRate_of_isStableLevyProcess hY) (hEC ▸ hbaseE)
+  subst D
+  exact ⟨C, hC, hEscape, hRange⟩
 
 end ProbabilityTheory
 

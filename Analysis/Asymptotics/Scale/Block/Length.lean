@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Instances.Nat
+public import Mathlib.Topology.Instances.NNReal.Lemmas
 
 /-!
 # Rounded block lengths and horizon ratios
@@ -30,7 +31,9 @@ Public declarations: `floorBlockLength`, `tendsto_floorBlockLength_atTop`,
 `tendsto_nat_div_atTop_of_cast_ratio`,
 `tendsto_nat_div_floorBlockLength_atTop_of_horizonRatio`,
 `tendsto_nat_div_atTop_of_positive_horizonRatio_of_zero_blockRatio`,
-`eventually_block_le_horizon_of_positive_density`, and
+`eventually_block_le_horizon_of_positive_density`,
+`eventually_nnreal_block_lt_horizon_of_positive_density`,
+`tendsto_nnreal_sub_div_nat_of_horizon_and_vanishingBlock`, and
 `tendsto_nat_sub_div_nat_of_horizon_and_vanishingBlock`.
 
 Writing `r_n=\lfloor a_n\rfloor`, the rounding and horizon consequences are
@@ -49,6 +52,7 @@ and, when `H_n/n → d > 0` and `r_n/n → 0`,
 public section
 
 open Filter Topology
+open scoped NNReal
 
 namespace Asymptotics
 
@@ -345,33 +349,50 @@ theorem tendsto_nat_div_atTop_of_positive_horizonRatio_of_zero_blockRatio
     field_simp [hnNe, hlengthNe]
   exact tendsto_nat_div_atTop_of_cast_ratio hreferencePos hratio'
 
-/-- A vanishing-density block is eventually no longer than a horizon with
-positive limiting density. -/
+/-- A nonnegative real block of vanishing relative length is eventually
+strictly shorter than a real horizon with positive limiting density. -/
+theorem eventually_nnreal_block_lt_horizon_of_positive_density
+    {total block : ℕ → ℝ≥0} {duration : ℝ}
+    (htotal : Tendsto (fun n => (total n : ℝ) / (n : ℝ)) atTop (nhds duration))
+    (hblock : Tendsto (fun n => (block n : ℝ) / (n : ℝ)) atTop (nhds 0))
+    (hduration : 0 < duration) : ∀ᶠ n : ℕ in atTop, block n < total n := by
+  have hd : Tendsto (fun n => ((total n : ℝ) - (block n : ℝ)) / (n : ℝ))
+      atTop (nhds duration) := by simpa only [sub_div, sub_zero] using htotal.sub hblock
+  filter_upwards [hd.eventually (Ioi_mem_nhds hduration), eventually_gt_atTop (0 : ℕ)]
+    with n hn hnpos
+  have hh := (lt_div_iff₀ (show (0 : ℝ) < n by exact_mod_cast hnpos)).1 hn
+  exact_mod_cast (show (block n : ℝ) < (total n : ℝ) by linarith)
+
+/-- Removing a vanishing real block preserves positive limiting horizon
+density, including for noninteger physical times. -/
+theorem tendsto_nnreal_sub_div_nat_of_horizon_and_vanishingBlock
+    {total block : ℕ → ℝ≥0} {duration : ℝ}
+    (htotal : Tendsto (fun n => (total n : ℝ) / (n : ℝ)) atTop (nhds duration))
+    (hblock : Tendsto (fun n => (block n : ℝ) / (n : ℝ)) atTop (nhds 0))
+    (hduration : 0 < duration) :
+    Tendsto (fun n => ((total n - block n : ℝ≥0) : ℝ) / (n : ℝ))
+      atTop (nhds duration) := by
+  have hsub := htotal.sub hblock
+  simp only [sub_zero] at hsub
+  apply hsub.congr'
+  filter_upwards [eventually_nnreal_block_lt_horizon_of_positive_density htotal hblock hduration]
+    with n hn
+  rw [NNReal.coe_sub hn.le, sub_div]
+
+/-- A vanishing-density natural block is eventually no longer than a horizon
+with positive limiting density. This specializes the real-time comparison. -/
 theorem eventually_block_le_horizon_of_positive_density
     {total block : ℕ → ℕ} {duration : ℝ}
     (htotal : Tendsto (fun n => (total n : ℝ) / (n : ℝ)) atTop (nhds duration))
     (hblock : Tendsto (fun n => (block n : ℝ) / (n : ℝ)) atTop (nhds 0))
-    (hduration : 0 < duration) :
-    ∀ᶠ n : ℕ in atTop, block n ≤ total n := by
-  have htotalLower : ∀ᶠ n : ℕ in atTop,
-      duration / 2 < (total n : ℝ) / (n : ℝ) :=
-    htotal.eventually (Ioi_mem_nhds (by linarith))
-  have hblockUpper : ∀ᶠ n : ℕ in atTop,
-      (block n : ℝ) / (n : ℝ) < duration / 2 :=
-    hblock.eventually (Iio_mem_nhds (by linarith))
-  filter_upwards [htotalLower, hblockUpper, eventually_gt_atTop (0 : ℕ)]
-    with n htotalN hblockN hn
-  by_contra hnot
-  have hnat : total n < block n := Nat.lt_of_not_ge hnot
-  have hreal : (total n : ℝ) < (block n : ℝ) := by exact_mod_cast hnat
-  have hnReal : 0 < (n : ℝ) := Nat.cast_pos.mpr hn
-  have hratio : (total n : ℝ) / (n : ℝ) <
-      (block n : ℝ) / (n : ℝ) :=
-    (div_lt_div_iff_of_pos_right hnReal).2 hreal
-  linarith
+    (hduration : 0 < duration) : ∀ᶠ n : ℕ in atTop, block n ≤ total n := by
+  have hh := eventually_nnreal_block_lt_horizon_of_positive_density
+    (total := fun n => (total n : ℝ≥0)) (block := fun n => (block n : ℝ≥0))
+    htotal hblock hduration
+  filter_upwards [hh] with n hn
+  exact (show block n < total n by exact_mod_cast hn).le
 
-/-- Removing a block of vanishing relative length does not change the
-positive limiting density of a natural-number horizon. -/
+/-- The natural-number residual horizon specializes the real-duration limit. -/
 theorem tendsto_nat_sub_div_nat_of_horizon_and_vanishingBlock
     {total block : ℕ → ℕ} {duration : ℝ}
     (htotal : Tendsto (fun n => (total n : ℝ) / (n : ℝ)) atTop (nhds duration))
@@ -379,18 +400,12 @@ theorem tendsto_nat_sub_div_nat_of_horizon_and_vanishingBlock
     (hduration : 0 < duration) :
     Tendsto (fun n => ((total n - block n : ℕ) : ℝ) / (n : ℝ))
       atTop (nhds duration) := by
-  have hblockLe := eventually_block_le_horizon_of_positive_density
+  have hh := tendsto_nnreal_sub_div_nat_of_horizon_and_vanishingBlock
+    (total := fun n => (total n : ℝ≥0)) (block := fun n => (block n : ℝ≥0))
     htotal hblock hduration
-  have hcongr :
-      (fun n => ((total n - block n : ℕ) : ℝ) / (n : ℝ)) =ᶠ[atTop]
-        fun n => (total n : ℝ) / (n : ℝ) - (block n : ℝ) / (n : ℝ) := by
-    filter_upwards [hblockLe, eventually_gt_atTop (0 : ℕ)] with n hle hn
-    rw [Nat.cast_sub hle]
-    have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
-    field_simp [hn']
-  have hsub := htotal.sub hblock
-  have hsub' : Tendsto
-      (fun n => (total n : ℝ) / (n : ℝ) - (block n : ℝ) / (n : ℝ))
-      atTop (nhds duration) := by simpa using hsub
-  exact hsub'.congr' hcongr.symm
+  apply hh.congr'
+  filter_upwards [eventually_block_le_horizon_of_positive_density htotal hblock hduration] with n hn
+  rw [NNReal.coe_sub (by exact_mod_cast hn), Nat.cast_sub hn]
+  rfl
+
 end Asymptotics

@@ -8,11 +8,16 @@ module
 
 import Analysis.Asymptotics.Sequence.NegativeRatio
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
 /-!
-# Logarithms of finite sums at a diverging negative scale
+# Logarithmic rates of finite sums and minima
 
 ## Public declarations
+
+- `Asymptotics.tendsto_mul_log_iInf`: a nonempty finite family with one
+  common normalized log limit has the same limit after taking its minimum;
+  no positivity or sign restriction on the normalizer is needed.
 
 - `eventually_one_sub_eta_sub_delta_le_log_sum_ratio`: if $F$ is finite,
   $g\to-\infty$, $q>0$ eventually,
@@ -35,7 +40,24 @@ This estimate is independent of probability and path-space structure.
 namespace Asymptotics
 
 open Filter
-open scoped Topology
+open scoped Topology ENNReal
+
+/-- A finite minimum selects an attained term. Uniform eventual control of
+all terms transfers their common logarithmic limit, even when the normalizer
+changes sign or vanishes. -/
+theorem tendsto_mul_log_iInf
+    {I A : Type*} [Finite I] [Nonempty I] {L : Filter A}
+    {p : I → A → ℝ≥0∞} {r : A → ℝ} {C : ℝ}
+    (hp : ∀ i, Tendsto (fun n => r n * Real.log (p i n).toReal) L (nhds C)) :
+    Tendsto (fun n => r n * Real.log (⨅ i : I, p i n).toReal) L (nhds C) := by
+  rw [Metric.tendsto_nhds]
+  intro δ hδ
+  filter_upwards [eventually_all.2 (fun i => (hp i).eventually (Metric.ball_mem_nhds C hδ))]
+    with n hn
+  obtain ⟨i, hi⟩ := Finite.exists_min (fun i : I => p i n)
+  have he : (⨅ j : I, p j n) = p i n := le_antisymm (iInf_le _ i) (le_iInf hi)
+  rw [he]
+  exact hn i
 
 /-- If each summand has logarithmic ratio at least `1 - η`, then a finite
 sum has ratio at least `1 - η - δ` eventually. The only extra cost is the

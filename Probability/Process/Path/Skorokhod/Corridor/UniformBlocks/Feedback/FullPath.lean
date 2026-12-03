@@ -94,7 +94,9 @@ theorem rationalFeedback_fullPath_bound
       (Z (RationalCoordinate.toUnitInterval qt))
     simp only [sub_zero, zero_sub, abs_neg] at htri
     linarith
-  have hall := Skorokhod.oscillationBounded_on_dense hD htop Z hZ hpair
+  have hall := hZ.isRightContinuous.dist_le_of_dense hD htop
+    (by simpa only [Real.dist_eq] using hpair)
+  simp only [Real.dist_eq] at hall
   have hZ0 : Z ⊥ = 0 := by
     change X 0 ω - X 0 ω - v * 0 = 0
     ring

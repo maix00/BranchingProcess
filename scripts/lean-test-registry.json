@@ -26,7 +26,8 @@
         "Asymptotics.IsRegularlyVaryingAtTop.tendsto_div_of_tendsto_powerQuotient_ratio",
         "ProbabilityTheory.truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation",
         "ProbabilityTheory.stableScaleTime_tendsto_atTop_of_stableSlowVariation",
-        "ProbabilityTheory.IsStableNorming.tendsto_floorBlock_normalization_div_scale"
+        "ProbabilityTheory.tendsto_floorBlock_normalization_div_scale",
+        "ProbabilityTheory.tendsto_normalization_div_scale_of_blockLengthRatio"
       ]
     },
     "BranchingProcessTest/Analysis/Asymptotics/RegularVariationSlowScale.lean": {
@@ -76,6 +77,22 @@
         "IsPositiveDefinite.exp_ofReal_mul"
       ]
     },
+    "BranchingProcessTest/Branching/ExponentialTilt.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.cgf_tilted",
+        "ProbabilityTheory.RandomMeasure.tiltedLaw_eq_weightedImage_bind",
+        "ProbabilityTheory.RandomMeasure.lintegral_tiltedLaw_exp_mul",
+        "ProbabilityTheory.RandomMeasure.withDensity_tiltedLaw",
+        "ProbabilityTheory.RandomMeasure.tilted_tiltedLaw_zero",
+        "ProbabilityTheory.RandomMeasure.lintegral_tiltedLaw_cancel",
+        "ProbabilityTheory.BranchingRandomWalk.Spine.tiltedFamilyChildLaw_isProbability",
+        "ProbabilityTheory.BranchingRandomWalk.Spine.tiltedPotentialLaw_isProbability",
+        "ProbabilityTheory.BranchingRandomWalk.Spine.tiltedMarkedPotentialLaw_isProbability",
+        "ProbabilityTheory.BranchingRandomWalk.Spine.pointMeasure_hasNormalization",
+        "ProbabilityTheory.BranchingRandomWalk.Spine.pointMeasure_tiltedLaw_isProbability"
+      ]
+    },
     "BranchingProcessTest/Branching/FamilyCutoffMoments.lean": {
       "category": "required",
       "declarations": [
@@ -113,6 +130,66 @@
       "declarations": [
         "generationSize_one_law",
         "generationSecondMoment_succ_eq_offspringMoments"
+      ]
+    },
+    "BranchingProcessTest/Branching/HomogeneousSpine.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.BranchingProcess.Spine.distinguishedIndex",
+        "ProbabilityTheory.BranchingProcess.Spine.distinguishedIndex_eq",
+        "ProbabilityTheory.BranchingProcess.Spine.measurable_distinguishedIndex",
+        "ProbabilityTheory.BranchingProcess.Spine.familyChild",
+        "ProbabilityTheory.BranchingProcess.Spine.measurable_familyChild",
+        "ProbabilityTheory.BranchingProcess.Spine.familyChild_distinguishChild",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.reproductionKernel_familyChild",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_familyChild",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ofFamilyDensity",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ofFamilyDensity_isAdmissible",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.familyChildKernel_const",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_familyChild_const",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_familyChildKernel_family",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.integrable_familyChildKernel_iff",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.integrable_familyChildKernel_family_iff",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_familyDensity_lt_top",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.integral_familyChildKernel",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.integral_familyChildKernel_normalized",
+        "ProbabilityTheory.BranchingProcess.Spine.generationFamilyChild",
+        "ProbabilityTheory.BranchingProcess.Spine.measurable_generationFamilyChild",
+        "ProbabilityTheory.BranchingProcess.Spine.generationFamilyChild_eq",
+        "ProbabilityTheory.BranchingProcess.Spine.generationFamilyChild_eq_of_isRay",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_generationKernel_distinguishedChild",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_generationFamilyChild",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_spineFamilyPath",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_homogeneous_spineScores",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_spineWeightPath",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_spineLogIncrementPath",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_spineLogIncrement",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_homogeneous_spineLog_slope",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_of_homogeneous_moments",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_positive_homogeneous_logMean",
+        "ProbabilityTheory.Kernel.trajMeasure_const",
+        "ProbabilityTheory.HasLaw.ae_tendsto_average",
+        "HomogeneousSpineExamples.mean_one_terminal_density",
+        "ProbabilityTheory.IdentDistrib.integral_sub_eq_zero_of_integrable_sub",
+        "ProbabilityTheory.RandomWalk.ae_eq_zero_of_stationary_reflection",
+        "ProbabilityTheory.HasLaw.ae_not_bddAbove_displacement_of_zeroMean",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_zero_homogeneous_logMean",
+        "HomogeneousSpineExamples.unary_unitWeight_conservation",
+        "MeasureTheory.lintegral_ofReal_le_mul_tsum_tail",
+        "MeasureTheory.tsum_tail_eq_top_of_lintegral_eq_top",
+        "ProbabilityTheory.HasLaw.ae_frequently_mul_nat_lt_of_infinite_positiveMoment",
+        "ProbabilityTheory.HasLaw.ae_eventually_sum_ge_mul_nat_of_integrable_negativePart",
+        "Asymptotics.limsup_mul_eq_top_of_log_rate_gap",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_infinite_homogeneous_logMoment",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.weighted_logMoment_lt_top_of_negativePart_and_family",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.logMoment_ne_zero_of_supercritical_positiveWeightCount",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.not_ae_limsup_totalWeight_eq_zero_iff_homogeneous_moments",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_iff_homogeneous_moments",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_limsup_totalWeight_eq_one_iff_homogeneous_moments",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_ne_zero_of_density",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.not_ae_no_weightedRay_of_supercritical_positiveWeightCount",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.exists_supercritical_normalized_no_weightedRay",
+        "HomogeneousSpineExamples.weightedRay_of_physical_supercriticality"
       ]
     },
     "BranchingProcessTest/Branching/Line.lean": {
@@ -162,7 +239,58 @@
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_adaptedPayoff_eq",
         "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_pathPayoff_eq",
         "ProbabilityTheory.BranchingProcess.Spine.lintegral_adaptedPayoff_eq",
-        "ProbabilityTheory.BranchingProcess.Spine.lintegral_pathPayoff_eq"
+        "ProbabilityTheory.BranchingProcess.Spine.lintegral_pathPayoff_eq",
+        "ProbabilityTheory.BranchingProcess.State.iSup_treeFiltration",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.totalWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_totalWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_finiteHistory",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_marginal_trim",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.rnDeriv_treeKernel_marginal_trim",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.martingale_totalWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_tendsto_totalWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_iff",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.withDensity_limsup_totalWeight_add_restrict",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.absolutelyContinuous_iff_lintegral_limsup_totalWeight_eq_one",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.mutuallySingular_iff_limsup_totalWeight_eq_zero",
+        "ProbabilityTheory.BranchingProcess.Spine.untypedHistory",
+        "ProbabilityTheory.BranchingProcess.Spine.measurable_untypedHistory",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_spineRay",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_spinePrefix",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_fixedAddress_measure",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_totalWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_treeKernel_fixedAddress",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_treeKernel_spinePrefix",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_totalWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.stateKernel",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.stateKernel_map",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.stateKernel_isMarkovKernel",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.reproductionKernel_distinguished_state",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_distinguished_state",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_statePath",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.statePath_isMarkovChain",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_pathKernel_unique_distinguished",
+        "ProbabilityTheory.BranchingProcess.Spine.eligibleStateKernel_eq_stateKernel",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_generationHistoryPayoff_eq",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_mass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_eq_tsum_generation",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_truncate",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass_zero",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass_empty",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.spineHit",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurableSet_spineHit",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_linePayoff_eq",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_eq",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_le_one",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_eq_one_iff",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.martingale_truncatedMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_truncatedMass_eq",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.integral_truncatedMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncatedMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.mutuallySingular_iff_limsup_totalWeight_eq_top",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_addressWeight_limsup_top",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_mul_tsum_stepWeight_le_totalWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_familyWeight_limsup_top"
       ]
     },
     "BranchingProcessTest/Branching/ManyToOneLawTransport.lean": {
@@ -292,7 +420,12 @@
         "ProbabilityTheory.Tree.isOptionalLine_ite_of_precedes",
         "RandomLineExamples.optional_globalLine",
         "RandomLineExamples.not_ancestral_globalLine",
-        "RandomLineExamples.ancestral_rightLine"
+        "RandomLineExamples.ancestral_rightLine",
+        "ProbabilityTheory.Tree.ancestralStateInformation_eq_ancestralPast_sup",
+        "ProbabilityTheory.Tree.IsRandomLine.isOptionalLine_of_ancestralState_mem",
+        "ProbabilityTheory.Tree.exists_ancestral_life_line_not_optional",
+        "ProbabilityTheory.BranchingProcess.State.offspringStates_measurable_piLE",
+        "ProbabilityTheory.BranchingProcess.State.ancestralOffspringInformation_le_piLE"
       ]
     },
     "BranchingProcessTest/Branching/RootIndexedFiltration.lean": {
@@ -583,7 +716,7 @@
         "ProbabilityTheory.BranchingProcess.Spine.condLExp_treeKernel_spinePrefix",
         "ProbabilityTheory.BranchingProcess.Spine.lintegral_generationPayoff_eq",
         "ProbabilityTheory.BranchingProcess.Spine.lintegral_adaptedPayoff_eq",
-        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.mass_truncate",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_truncate",
         "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.lintegral_mass_eq",
         "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.lintegral_mass_le_one",
         "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.martingale_truncatedMass",
@@ -591,6 +724,50 @@
         "ProbabilityTheory.BranchingProcess.Spine.martingale_totalWeight",
         "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_tendsto_truncatedMass",
         "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_truncatedMass_eq"
+      ]
+    },
+    "BranchingProcessTest/Branching/SpinalImmigration.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.BranchingProcess.State.mem_firstEntranceLine_state",
+        "ProbabilityTheory.BranchingProcess.State.isOptionalLine_firstEntranceLine",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurableSet_domain_comap",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_density_comap",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.stepWeight_comap",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_comap",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.totalWeight_comap",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_totalWeight_le_one",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.isOptionalLine_normalEntranceLine",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_normalSubtree",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_immigrationSubtree",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_immigrationContinuation_le",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_immigrationAddressContinuation_le",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_totalWeight_le_immigrationMass",
+        "Combinatorics.UlamHarris.lineagePrefix_eq_ofFn",
+        "Combinatorics.UlamHarris.RootIndexed.Line.isLine_rayBoundary",
+        "Combinatorics.UlamHarris.RootIndexed.Line.mem_rayBoundary_iff",
+        "Combinatorics.UlamHarris.RootIndexed.Line.descendantClosure_rayBoundary",
+        "Combinatorics.UlamHarris.RootIndexed.Line.tsum_generation_rayBoundary",
+        "MeasureTheory.ae_ne_top_of_condLExp_ne_top",
+        "MeasureTheory.ae_liminf_ne_top_of_condLExp_le",
+        "MeasureTheory.condLExp_map_comp",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_biasedTree_addressWeight_supported",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_tree_snoc",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_tree_prefix_ne_zero",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.sum_spineLogIncrement",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_spineWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_spineFamilyWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.mass_truncate_rayBoundary",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.mass_truncate_normal_eq_rayBoundary",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_immigrationMass_eq_spineSiblingSum",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_immigrationMass_le_spineFamilySum",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_spineWeights_finite",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_spineWeight_ne_zero",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_spineFamilyWeight_ne_top",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_of_spineSeries",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_of_negative_spineSlope",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_of_negative_spineMean",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_spineLogIncrement_eq_log_stepWeight"
       ]
     },
     "BranchingProcessTest/Branching/SpineDisintegration.lean": {
@@ -751,6 +928,13 @@
         "ProbabilityTheory.secondTailIntegral_twoSidedTail_eq_half_intervalIntegral_truncatedSquareTailIntegral",
         "ProbabilityTheory.IsRegularlyVaryingAtTop.twoSidedTail_iff_integratedTruncatedSquareTail",
         "ProbabilityTheory.truncatedSecondMomentFactor_isSlowlyVarying_of_integratedTruncatedSquareTail"
+      ]
+    },
+    "BranchingProcessTest/MeasureTheory/Decomposition/DensityRatio.lean": {
+      "category": "required",
+      "declarations": [
+        "MeasureTheory.Measure.singularPart_eq_restrict_densityRatio",
+        "MeasureTheory.Measure.withDensity_add_restrict_densityRatio"
       ]
     },
     "BranchingProcessTest/MeasureTheory/SequenceTightness.lean": {
@@ -923,7 +1107,7 @@
     "BranchingProcessTest/Mogulskii/Stable/Discrete/Bridge/TerminalLeftDecay.lean": {
       "category": "required",
       "declarations": [
-        "ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.tendsto_stableSmallDeviationRate_zero_of_slowVariation",
+        "ProbabilityTheory.tendsto_stableSmallDeviationRate_zero_of_slowVariation",
         "ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.tendsto_sourceEndpointCorridor_toReal_zero_of_strictStableDomain_slowVariation",
         "ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_source_equation34_log_ratio_lower_of_stableDomain_slowVariation"
       ]
@@ -1071,7 +1255,13 @@
         "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_eLpNorm_one_countableRootEndpointMinimum_div_sub_of_spinalWeightTail",
         "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_integral_countableRootEndpointMinimum_div_of_spinalWeightTail",
         "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_eLpNorm_two_countableRootEndpointMinimum_div_sub_of_fullCapacity",
-        "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.exists_speed_with_logSq_limit"
+        "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.exists_speed_with_logSq_limit",
+        "ProbabilityTheory.one_lt_lintegral_exp_of_centered_not_ae_zero",
+        "ProbabilityTheory.BranchingRandomWalk.Spine.isSupercritical_of_centered_nonzero_spine",
+        "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.eventually_countableRootEndpointMean_sub_horizon_le_of_spinalWeightTail",
+        "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_eLpNorm_one_singleRootEndpointMinimum_div_sub_of_spinalWeightTail",
+        "ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_integral_singleRootEndpointMinimum_div_of_spinalWeightTail",
+        "ProbabilityTheory.BranchingRandomWalk.Spine.isSupercritical_of_centered_positive_spineSecondMoment"
       ]
     },
     "BranchingProcessTest/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/LargeDrawdown.lean": {
@@ -1254,6 +1444,45 @@
         "ProbabilityTheory.RandomWalk.SmallDeviation.Drawdown.iidSequenceLaw_measure_noLargeDropEndpointBelowEvent_eq_map_div"
       ]
     },
+    "BranchingProcessTest/Probability/Process/Levy/StableAttraction.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.Process.Path.Cadlag.ae_tendsto_smul_eval_of_bounded_times",
+        "ProbabilityTheory.HasStationaryIncrements.tendstoInMeasure_smul_increment_of_bounded_duration",
+        "ProbabilityTheory.HasStationaryIncrements.tendstoInDistribution_smul_eval_add_of_bounded_duration",
+        "ProbabilityTheory.IsLevyProcess.tendstoInDistribution_normalized_eval_mul_nat_of_stable_attraction",
+        "ProbabilityTheory.IsLevyProcess.tendsto_normalizedPathLaw_of_stable_attraction_of_tight",
+        "ProbabilityTheory.HasStationaryIncrements.eventually_uniform_measure_smul_increment_le",
+        "ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_eventually_shortBlock_bound_of_attraction",
+        "ProbabilityTheory.IsLevyProcess.exists_eventually_uniform_shortIncrement_bound_of_attraction",
+        "ProbabilityTheory.IsLevyProcess.exists_eventually_uniform_shortMaximum_bound_of_attraction",
+        "ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_shortBlock_constants_of_attraction",
+        "ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_localOscillation_constants_of_attraction",
+        "ProbabilityTheory.IsLevyProcess.exists_shortIncrement_constants_of_attraction",
+        "ProbabilityTheory.IsLevyProcess.exists_shortMaximum_constants_of_attraction"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Martingale/RadonNikodym.lean": {
+      "category": "required",
+      "declarations": [
+        "MeasureTheory.martingale_rnDeriv_trim",
+        "MeasureTheory.eLpNorm_rnDeriv_trim",
+        "MeasureTheory.uniformIntegrable_rnDeriv_trim",
+        "MeasureTheory.ae_tendsto_rnDeriv_trim",
+        "MeasureTheory.tendsto_rnDeriv_trim_of_absolutelyContinuous",
+        "MeasureTheory.withDensity_limitProcess_rnDeriv_trim",
+        "MeasureTheory.uniformIntegrable_rnDeriv_trim_iff",
+        "MeasureTheory.ae_tendsto_rnDeriv_trim_of_iSup_eq",
+        "MeasureTheory.ae_tendsto_rnDeriv_trim_add",
+        "MeasureTheory.withDensity_limsup_rnDeriv_trim_add_restrict",
+        "MeasureTheory.singularPart_eq_restrict_limsup_rnDeriv_trim",
+        "MeasureTheory.absolutelyContinuous_iff_limsup_rnDeriv_trim_ne_top",
+        "MeasureTheory.mutuallySingular_iff_limsup_rnDeriv_trim_eq_zero",
+        "MeasureTheory.lintegral_limsup_rnDeriv_trim_add_measure_top",
+        "MeasureTheory.absolutelyContinuous_iff_lintegral_limsup_rnDeriv_trim_eq",
+        "MeasureTheory.mutuallySingular_iff_limsup_rnDeriv_trim_eq_top"
+      ]
+    },
     "BranchingProcessTest/Probability/RandomWalk/ConvolutionPower.lean": {
       "category": "required",
       "declarations": []
@@ -1430,6 +1659,18 @@
         "MeasureTheory.isTightMeasureSet_range_of_eventually_compactRange_and_oscillationPartitions"
       ]
     },
+    "BranchingProcessTest/Skorokhod/Convergence/Corridor.lean": {
+      "category": "required",
+      "declarations": [
+        "Skorokhod.mem_rangeInOpenInterval_scalePath_iff",
+        "Skorokhod.mem_rangeInClosedInterval_scalePath_iff",
+        "MeasureTheory.ProbabilityMeasure.corridor_probability_bounds_of_tendsto_scale",
+        "MeasureTheory.ProbabilityMeasure.tendsto_measure_corridor_of_tendsto_scale",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_rangeInOpenInterval",
+        "ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_tendsto_pathLaw",
+        "ProbabilityTheory.IsLevyProcess.tendsto_measure_corridor_of_tendsto_pathLaw"
+      ]
+    },
     "BranchingProcessTest/Skorokhod/Evaluation/ContinuityTimes.lean": {
       "category": "required",
       "declarations": [
@@ -1598,7 +1839,7 @@
       "declarations": [
         "ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.tendsto_stableBlockLength_div_stableScaleTime",
         "ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.tendsto_stableScaleTime_div_nat_mul_stableBlockCount",
-        "ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.tendsto_stableSmallDeviationRate_zero_of_slowVariation",
+        "ProbabilityTheory.tendsto_stableSmallDeviationRate_zero_of_slowVariation",
         "Asymptotics.IsRegularlyVaryingAtTop.mul",
         "Asymptotics.IsRegularlyVaryingAtTop.inv",
         "Asymptotics.IsRegularlyVaryingAtTop.exists_potter_upper_bound",
@@ -1712,8 +1953,8 @@
       "category": "required",
       "declarations": [
         "ProbabilityTheory.IsStableLevyProcess.measure_rationalTube_le_pow_floor_inv_horizon",
-        "ProbabilityTheory.IsStableLevyProcess.measure_fullCorridor_le_pow_floor_inv_horizon",
-        "ProbabilityTheory.IsStableLevyProcess.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon"
+        "ProbabilityTheory.HasIndepIncrements.measure_fullCorridor_le_pow_floor_div",
+        "ProbabilityTheory.HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon"
       ]
     },
     "BranchingProcessTest/Stable/SmallDeviation/EndpointComparison.lean": {
@@ -1788,6 +2029,538 @@
       "category": "required",
       "declarations": [
         "True.intro"
+      ]
+    },
+    "BranchingProcessTest/MeasureTheory/WithDensity.lean": {
+      "category": "required",
+      "declarations": [
+        "MeasureTheory.Measure.trim_comap_eq_withDensity_of_map_eq"
+      ]
+    },
+    "LiteratureProofTest/Shi2015/ConditionalSpine.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Shi2015.condLExp_treeKernel_fixedAddress",
+        "LiteratureProofTest.Shi2015.ae_treeKernel_totalWeight",
+        "LiteratureProofTest.Shi2015.condLExp_treeKernel_spinePrefix"
+      ]
+    },
+    "LiteratureProofTest/Shi2015/FamilySelection.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Shi2015.ae_biasedFamilyChild_eligible"
+      ]
+    },
+    "LiteratureProofTest/Shi2015/StatePath.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Shi2015.ae_treeKernel_statePath",
+        "LiteratureProofTest.Shi2015.treeKernel_statePath",
+        "LiteratureProofTest.Shi2015.statePath_isMarkovChain"
+      ]
+    },
+    "LiteratureProofTest/BigginsKyprianou2004/LineMass.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.BigginsKyprianou2004.lintegral_mass_eq",
+        "LiteratureProofTest.BigginsKyprianou2004.martingale_truncatedMass",
+        "LiteratureProofTest.BigginsKyprianou2004.ae_truncatedMass_eq",
+        "LiteratureProofTest.BigginsKyprianou2004.integral_truncatedMass",
+        "LiteratureProofTest.BigginsKyprianou2004.ae_tendsto_truncatedMass"
+      ]
+    },
+    "BranchingProcessTest/Branching/OptionalLineCompensation.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_addressWeight_ancestralPast",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_addressWeight_supported",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_continuationWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_tsum_continuationWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_boundaryWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_addressContinuation",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_lineContinuation",
+        "OptionalSpinalCompensationExamples.cut_optional",
+        "OptionalSpinalCompensationExamples.cut_not_simple",
+        "ProbabilityTheory.Tree.IsOptionalLine.measurable_censored_subset",
+        "ProbabilityTheory.Tree.IsOptionalLine.measurable_censored_no_strict_ancestor",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_normal",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_normal_map",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.traj_normalDescendantTrees",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_tree_append",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_fixedAddress_outside",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.pathKernel_complement_fixedAddress",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tsum_spineHit_indicator",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalLinePayoff_eq",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalMass_eq",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalMass_le_one",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalMass_eq_one_iff",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_unexitedMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_totalWeight",
+        "MeasureTheory.tendsto_eLpNorm_one_of_lower_approximation",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.sum_generation_toReal_le_mass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_sum_generation_toReal",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_truncateMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_totalWeight",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_optionalMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_eLpNorm_one_truncateMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_optionalMass_mono",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_optionalMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.martingale_optionalMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_mass_le_limitProcess",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_eLpNorm_one_truncatedMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_limitProcess_eq_mass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncatedMass_of_mean_one",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass_eq_condExp",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.tendsto_eLpNorm_one_truncatedMass",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_tendsto_truncatedMass_of_mean_one",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.truncatedMass_eq_condExp",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.tendsto_eLpNorm_one_truncateMass",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.condExp_optionalMass",
+        "OptionalSpinalCompensationExamples.empty_line_sampling_fails",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_totalWeight_eq_generation_condExp",
+        "Combinatorics.UlamHarris.RootIndexed.Line.supremum_eq_of_forall_precedes",
+        "Combinatorics.UlamHarris.RootIndexed.Line.truncate_precedes_iff",
+        "ProbabilityTheory.Tree.measurableSet_truncate_mem",
+        "ProbabilityTheory.BranchingProcess.State.isOptionalLine_truncate_of_isSimple",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_generationMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.unexitedMass_eq_generationMass_add_avoiding",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.IsL1Dissecting",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_unexitedMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_avoidingMass_eq_unexited_succ",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_lintegral_unexitedMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.isL1Dissecting_iff_lintegral_mass_eq_one",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.isL1Dissecting_iff_spineHit",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.martingale_mass_of_isL1Dissecting",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_of_isL1Dissecting",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.isL1Dissecting_iff_lintegral_mass_eq_one",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.isL1Dissecting_iff_spineHit",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.martingale_mass_of_isL1Dissecting",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_tendsto_mass_of_isL1Dissecting",
+        "Combinatorics.UlamHarris.RootIndexed.Line.truncate_generation",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_generation",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condLExp_optionalMass_le",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_optionalMass_le",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.supermartingale_optionalMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_optionalMass",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.condExp_optionalMass_le",
+        "ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_tendsto_optionalMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_eq_limits_of_truncateMass_tendsto"
+      ]
+    },
+    "LiteratureProofTest/Shi2015/NormalTrees.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Shi2015.NormalTrees.treeKernel_normal",
+        "LiteratureProofTest.Shi2015.NormalTrees.treeKernel_normal_map",
+        "LiteratureProofTest.Shi2015.NormalTrees.traj_normalDescendantTrees"
+      ]
+    },
+    "LiteratureProofTest/Wang2026AsymptoticSpeed/Speed/RestartMean.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.eventually_singleRootEndpointMean_div_log_le_of_remainingMean"
+      ]
+    },
+    "BranchingProcessTest/MeasureTheory/ConditionalLimits.lean": {
+      "category": "required",
+      "declarations": [
+        "MeasureTheory.condLExp_iSup_of_monotone",
+        "MeasureTheory.condLExp_liminf_le",
+        "MeasureTheory.condExp_le_of_nonneg_tendsto",
+        "MeasureTheory.ae_tendsto_condExp_of_vanishing_upper_error",
+        "MeasureTheory.ae_eq_limits_of_condExp_exchange",
+        "MeasureTheory.condExp_map_comp",
+        "MeasureTheory.ae_tendsto_condExp_of_iSup_eq"
+      ]
+    },
+    "BranchingProcessTest/Branching/WeightedEscape.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_generationMass_of_weighted_escape",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncateMass_of_weighted_escape",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_eq_limits_of_weighted_escape",
+        "WeightedEscapeExamples.empty_line_cut_approximates",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_mass_le_truncatedMass",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_zero_of_truncateMass_tendsto",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_zero_of_weighted_escape",
+        "WeightedEscapeExamples.root_line_mass",
+        "WeightedEscapeExamples.empty_line_mass_zero",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_eq_one_of_uniformIntegrable_of_meetsEveryRay",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_and_tendsto_eLpNorm_one_mass_of_uniformIntegrable",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_ne_zero_of_meets_weightedRay",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.homogeneous_moments_of_line_martingale_convergence",
+        "ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.exists_line_martingale_limit_iff_homogeneous_moments"
+      ]
+    },
+    "BranchingProcessTest/Probability/Sequence/ExponentialSeries.lean": {
+      "category": "required",
+      "declarations": [
+        "Asymptotics.summable_exp_mul_of_slope_gap",
+        "ProbabilityTheory.ae_eventually_abs_le_mul_nat_of_identDistrib",
+        "ProbabilityTheory.ae_eventually_abs_le_exp_mul_nat_of_integrable_logPlus",
+        "ProbabilityTheory.ae_summable_exp_mul_of_negative_slope_of_integrable_logPlus",
+        "ProbabilityTheory.ae_summable_exp_sum_mul_of_negative_mean",
+        "ExponentialSeriesExamples.repeated_amplitude_summable",
+        "ExponentialSeriesExamples.zero_drift_series_not_summable",
+        "ExponentialSeriesExamples.conserved_density_ui_zero_log"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/Maximal.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.measure_finiteMaximum_mul_le_of_indep_past",
+        "ProbabilityTheory.HasIndepIncrements.measure_finiteMaximum_mul_le",
+        "ProbabilityTheory.HasIndepIncrements.measure_countableMaximum_mul_le",
+        "ProbabilityTheory.HasIndepIncrements.measure_rightContinuousMaximum_mul_le",
+        "ProbabilityTheory.HasIndepIncrements.measure_intervalMaximum_mul_le",
+        "ProbabilityTheory.Process.Path.Cadlag.ae_tendsto_smul_eval_of_bounded_random_times"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/TwoExcursions.lean": {
+      "category": "required",
+      "declarations": [
+        "IsRightContinuous.exists_monotone_dense_approximation",
+        "ProbabilityTheory.measure_twoExcursions_le_mul_of_indep_paths",
+        "ProbabilityTheory.HasIndepIncrements.measure_finiteTwoExcursions_le_mul",
+        "ProbabilityTheory.HasIndepIncrements.measure_countableTwoExcursions_le_mul",
+        "ProbabilityTheory.HasIndepIncrements.measure_rightContinuousTwoExcursions_le_mul",
+        "ProbabilityTheory.HasIndepIncrements.measure_intervalTwoExcursions_le_mul",
+        "ProbabilityTheory.HasIndepIncrements.measure_not_hasDoubleExcursionBound_le_of_windowCover",
+        "ProbabilityTheory.HasIndepIncrements.measure_noOscillationPartition_le_of_windowCover",
+        "ProbabilityTheory.IsLevyProcess.exists_shortTwoExcursions_constants_of_attraction"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/PathTightness.lean": {
+      "category": "required",
+      "declarations": [
+        "Skorokhod.OscillationBoundedOnPartition.norm_le_of_uniformGrid",
+        "MeasureTheory.exists_uniform_oscillationPartitions_of_eventual_levelBounds",
+        "MeasureTheory.isTightMeasureSet_range_of_evalTight_of_eventual_partitionBounds",
+        "ProbabilityTheory.HasIndepIncrements.measure_partitionFailure_le_of_shortMaximum",
+        "ProbabilityTheory.HasIndepIncrements.pathLaw_partitionFailure_le_of_shortMaximum",
+        "ProbabilityTheory.IsLevyProcess.exists_eventually_partitionBound_of_attraction",
+        "ProbabilityTheory.IsLevyProcess.exists_uniform_partitionSequence_of_attraction",
+        "ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_attraction",
+        "ProbabilityTheory.IsLevyProcess.tendsto_normalizedPathLaw_of_stable_attraction"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/ContinuousShortExcursions.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions.exists_shortIncrement_constants_of_attraction",
+        "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions.exists_shortMaximum_constants_of_attraction",
+        "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions.exists_eventually_uniform_shortIncrement_bound_of_attraction",
+        "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions.exists_eventually_uniform_shortMaximum_bound_of_attraction"
+      ]
+    },
+    "LiteratureProofTest/Feller1971/NormalBlocks.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Feller1971.NormalBlocks.tendsto_nat_mul_abs_truncatedIncrementMean_div_scale_zero_of_gaussian",
+        "LiteratureProofTest.Feller1971.NormalBlocks.eventually_truncatedIncrementBias_le_of_gaussian",
+        "LiteratureProofTest.Feller1971.NormalBlocks.eventually_measure_blockPrefixExceedance_le_of_gaussian"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/GaussianAttraction.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.IsInDomainOfAttractionAlong.congr_normalization",
+        "ProbabilityTheory.IsInDomainOfAttractionAlong.standardize_gaussian_limit",
+        "ProbabilityTheory.IsLevyProcess.eventually_shortIncrement_bound_of_discreteMaximum",
+        "ProbabilityTheory.HasIndepIncrements.eventually_shortMaximum_bound_of_incrementBound",
+        "ProbabilityTheory.IsLevyProcess.exists_shortMaximum_constants_of_gaussian_attraction",
+        "ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_gaussian_attraction",
+        "ProbabilityTheory.IsLevyProcess.exists_eventually_partitionBound_of_shortMaximum",
+        "ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_shortMaximum"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/InverseNorming.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.stableScaleTime_isRegularlyVaryingAtTop",
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation",
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.stableScaleTime_eq_square_div_truncatedSecondMoment",
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.stableScaleTime_tendsto_atTop_of_stableSlowVariation",
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.tendsto_floorBlock_normalization_div_scale",
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.tendsto_normalization_div_scale_of_blockLengthRatio"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/RegularityCorridor.lean": {
+      "category": "required",
+      "declarations": [
+        "IsRightContinuous.comp_monotone_continuous",
+        "IsRightContinuous.range_subset_of_dense",
+        "IsRightContinuous.eq_of_eqOn_dense",
+        "Skorokhod.rangeInClosedInterval_subset_rangeInOpenInterval",
+        "ProbabilityTheory.indist_of_ae_eq_of_rightContinuous",
+        "ProbabilityTheory.ae_isCadlag_of_rightContinuous_modification",
+        "MeasureTheory.Measure.countable_centeredCorridorBoundary",
+        "MeasureTheory.ProbabilityMeasure.centeredCorridor_probability_bounds_of_tendsto_scale_of_lt",
+        "MeasureTheory.ProbabilityMeasure.dense_tendsto_measure_centeredCorridor",
+        "ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_stable_attraction",
+        "ProbabilityTheory.IsLevyProcess.exists_countable_exceptionalWidths_corridor_of_stable_attraction",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_scaled_rangeInOpenInterval",
+        "ProbabilityTheory.IsInDomainOfAttractionAlong.isSlowlyVarying_stableSlowVariation_of_strictStable",
+        "ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_on_inverseScale"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/CenteredCorridorRate.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.CenteredCorridorRate.centered_corridor_scaling",
+        "LiteratureProofTest.Mogulskii1974.CenteredCorridorRate.stable_reference_block_rate"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/InverseTimeCorridor.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.InverseTimeCorridor.inverse_time_corridor_bounds"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/LogarithmicRate.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.eventually_log_bounds_of_liminf_limsup",
+        "ProbabilityTheory.HasPowerLawSmallDeviationRate.tendsto_mul_log_of_radius_ratio",
+        "ProbabilityTheory.HasPowerLawSmallDeviationRate.spatialScale",
+        "ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_timeRatio",
+        "ProbabilityTheory.IsLevyProcess.exists_slow_inverseTime_corridor_logRate",
+        "ProbabilityTheory.HasIndepIncrements.corridor_logRate_of_stable_attraction",
+        "Asymptotics.tendsto_floorBlockCount_mul_length_div_nat"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/IndepIncrements/Corridor.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.mem_fullSegmentCorridorEvent_iff_forall_le",
+        "ProbabilityTheory.mem_fullSegmentCorridorEvent_prefix_iff",
+        "ProbabilityTheory.HasIndepIncrements.rationalSegment_identDistrib",
+        "ProbabilityTheory.HasIndepIncrements.measure_fullCorridor_le_pow_rangeBlocks",
+        "ProbabilityTheory.HasIndepIncrements.measure_fullCorridor_le_pow_floor_div",
+        "ProbabilityTheory.HasIndepIncrements.measure_fullEntrance_inter_continuation",
+        "ProbabilityTheory.HasIndepIncrements.measure_fullReturn_inter_return",
+        "ProbabilityTheory.HasIndepIncrements.measure_fullCorridor_ge_entrance_mul_fullCorridor",
+        "ProbabilityTheory.HasIndepIncrements.pow_le_measure_prefixCorridorReturn_of_bins",
+        "ProbabilityTheory.HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_cover",
+        "ProbabilityTheory.HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon",
+        "ProbabilityTheory.HasIndepIncrements.measure_corridor_mul_le_card_mul_return",
+        "ProbabilityTheory.HasIndepIncrements.exists_card_mul_return_bound_of_uniform_continuation"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/FixedCutCorridors.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullEntrance_inter_continuation",
+        "LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullReturn_inter_return",
+        "LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullCorridor_ge_entrance_mul_fullCorridor",
+        "LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullCorridor_le_pow_floor_inv_horizon"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/EndpointBlocks.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.EndpointBlocks.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/BlockEvents.lean": {
+      "category": "required",
+      "declarations": [
+        "MeasureTheory.ProbabilityMeasure.tendsto_map_scalePath",
+        "ProbabilityTheory.IsLevyProcess.tendsto_scaledPathLaw_of_timeRatio",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_oscillationInOpenTube",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_scaled_oscillationInOpenTube",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_rangeInOpenIntervalEndsIn",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_scaled_rangeInOpenIntervalEndsIn",
+        "ProbabilityTheory.IsLevyProcess.endpoint_probability_liminf_of_timeRatio",
+        "ProbabilityTheory.IsLevyProcess.range_probability_limsup_of_timeRatio",
+        "ProbabilityTheory.IsStableClockProcessLaw.tendsto_inv_rpow_mul_log_openEndpoint",
+        "ProbabilityTheory.fullReturn_inter_small_terminalIncrement_subset_prefixReturn",
+        "ProbabilityTheory.mem_rationalHorizonTubeEvent_mono_horizon",
+        "IsRightContinuous.dist_le_of_dense"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/Regularity.lean": {
+      "category": "required",
+      "declarations": [
+        "Skorokhod.exists_leftLimit_of_doubleExcursionBounds",
+        "Skorokhod.isCadlag_of_rightContinuous_of_doubleExcursionBounds",
+        "IsCadlag.of_unitInterval_restrictions",
+        "ProbabilityTheory.ae_isCadlag_of_doubleExcursionFailure_tendsto_zero",
+        "ProbabilityTheory.exists_shortIncrement_probability_bound_of_rightContinuous",
+        "ProbabilityTheory.HasIndepIncrements.measure_boundedMaximum_le_incrementBound_pow",
+        "ProbabilityTheory.HasIndepIncrements.measure_intervalMaximum_le_of_incrementBound",
+        "ProbabilityTheory.HasIndepIncrements.exists_linear_shortIncrement_bound",
+        "ProbabilityTheory.HasIndepIncrements.exists_linear_shortMaximum_bound",
+        "ProbabilityTheory.HasIndepIncrements.measure_doubleExcursionFailure_le_of_shortMaximum",
+        "ProbabilityTheory.HasIndepIncrements.ae_isCadlag_of_linear_shortMaximum",
+        "ProbabilityTheory.HasIndepIncrements.ae_isCadlag_of_rightContinuous",
+        "ProbabilityTheory.IsLevyProcess.of_rightContinuous"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/PathPrefixes.lean": {
+      "category": "required",
+      "declarations": [
+        "Skorokhod.prefixPath",
+        "Skorokhod.prefixPath_prefixPath",
+        "Skorokhod.prefixPath_scalePath",
+        "MeasureTheory.CadlagPath.measurable_prefixPath",
+        "MeasureTheory.CadlagPath.measurableSet_terminalLeftPathSpace",
+        "Skorokhod.terminalLeftPath_eq_self_of_continuousAt_top",
+        "ProbabilityTheory.IsLevyProcess.ae_continuousAt",
+        "ProbabilityTheory.IsLevyProcess.ae_unitIntervalPath_eq",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_ae_start_eq_zero",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_prefix",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_scaled_prefix",
+        "ProbabilityTheory.IsLevyProcess.ae_unitIntervalPath_continuousAt_top",
+        "ProbabilityTheory.IsLevyProcess.ae_terminalLeft_scaled_unitIntervalPath_eq",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_map_terminalLeft",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_ae_mem_terminalLeftPathSpace",
+        "MeasureTheory.Measure.innerMeasure_mono_ae",
+        "MeasureTheory.Measure.innerMeasure_congr",
+        "ProbabilityTheory.IsLevyProcess.measure_terminalLeft_scaled_preimage_eq",
+        "ProbabilityTheory.IsLevyProcess.innerMeasure_terminalLeft_scaled_preimage_eq",
+        "ProbabilityTheory.HasLaw.iIndepFun_iff",
+        "ProbabilityTheory.HasIndepIncrements.of_hasLaw_observation",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_indepIncrements"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/UniformReturn.lean": {
+      "category": "required",
+      "declarations": [
+        "Asymptotics.tendsto_mul_log_iInf",
+        "ProbabilityTheory.IsStableLevyProcess.exists_jointCorridorEscapeRate",
+        "ProbabilityTheory.IsLevyProcess.exists_slow_uniformReturn_log_lower",
+        "ProbabilityTheory.IsLevyProcess.exists_slow_endpoint_comparison"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/EndpointLogarithmicRate.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.HasIndepIncrements.endpoint_logRate_of_stable_attraction",
+        "Asymptotics.eventually_nnreal_block_lt_horizon_of_positive_density",
+        "Asymptotics.tendsto_nnreal_sub_div_nat_of_horizon_and_vanishingBlock"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/PartitionEnergy.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.eventually_mul_log_measure_ge_sum_of_product_le",
+        "ProbabilityTheory.HasIndepIncrements.iIndepFun_scaledNormalizedCommonPartitionCellPaths",
+        "ProbabilityTheory.HasIndepIncrements.measure_scalePath_preimage_corridorSet_ge_coreReturnProduct",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_cellIocReturn",
+        "ProbabilityTheory.IsLevyProcess.cellIocReturn_logRate_of_stable_attraction",
+        "ProbabilityTheory.IsLevyProcess.eventually_corridorLog_ge_energyRate",
+        "ProbabilityTheory.HasIndepIncrements.measure_set_le_pow_rangeBlocks",
+        "ProbabilityTheory.IsLevyProcess.measure_range_le_pow_rangeBlocks",
+        "ProbabilityTheory.IsLevyProcess.identDistrib_cellIncrements",
+        "ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_cellRange_le",
+        "ProbabilityTheory.IsLevyProcess.eventually_corridorLog_le_energyRate",
+        "ProbabilityTheory.IsLevyProcess.tendsto_corridorLog_eq_energyRate"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/Levy/MogulskiiM.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.IsLevyProcess.finiteCorridorUnion_rate",
+        "ProbabilityTheory.HasIndepIncrements.approximableSet_innerOuterRate_of_stable_attraction"
+      ]
+    },
+    "BranchingProcessTest/Probability/RandomWalk/SurvivalGeneratingFunction.lean": {
+      "category": "required",
+      "declarations": [
+        "PowerSeries.eq_of_derivative_eq_mul",
+        "PowerSeries.eq_exp_subst_of_derivative_eq_mul",
+        "PowerSeries.mk_eq_exp_subst_of_convolution",
+        "ProbabilityTheory.RandomWalk.nonnegativeSurvival_generatingFunction"
+      ]
+    },
+    "BranchingProcessTest/Branching/StepOrderingDomain.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchingProcessTest.StepOrderingDomain.no_global_ordering_of_unbounded_potential",
+        "BranchingProcessTest.StepOrderingDomain.no_real_ordering",
+        "BranchingProcessTest.StepOrderingDomain.no_affine_ordering"
+      ]
+    },
+    "BranchingProcessTest/Branching/RankedStepOrdering.lean": {
+      "category": "required",
+      "declarations": [
+        "Combinatorics.Selection.NSelection.IsFirstNBy.rankBy_eq_ncard",
+        "Combinatorics.Selection.NSelection.enumerateBy",
+        "Combinatorics.Selection.NSelection.enumerateBy_eq_some_iff",
+        "Combinatorics.Selection.NSelection.enumerateBy_eq_none_of_not_lowerFinite",
+        "Combinatorics.Selection.NSelection.mem_prefix_iff_enumerateBy",
+        "Combinatorics.Selection.NSelection.enumerateBy_covers",
+        "Combinatorics.Selection.NSelection.enumerateBy_index_unique",
+        "Combinatorics.Selection.NSelection.enumerateBy_key_lt",
+        "Combinatorics.Selection.NSelection.enumerateBy_eq_none_iff_of_finite",
+        "Combinatorics.Selection.NSelection.enumerateBy_ne_none_of_infinite",
+        "Combinatorics.Selection.NSelection.enumerateBy_ne_none_of_le",
+        "Combinatorics.Selection.NSelection.enumerateBy_tsum",
+        "Combinatorics.Selection.NSelection.measurable_enumerateBy",
+        "Combinatorics.Branching.Step.ranked",
+        "Combinatorics.Branching.Step.ranked_eq_some_iff",
+        "Combinatorics.Branching.Step.ranked_eq_none_of_not_lowerFinite",
+        "Combinatorics.Branching.Step.ranked_covers",
+        "Combinatorics.Branching.Step.ranked_siblingClosed",
+        "Combinatorics.Branching.Step.ranked_isOrderedBy",
+        "Combinatorics.Branching.Step.ranked_measurable",
+        "Combinatorics.Branching.Step.ranked_eq_none_iff",
+        "Combinatorics.Branching.Step.ranked_eq_none_iff_of_finite",
+        "Combinatorics.Branching.Step.ranked_pointMeasure",
+        "ProbabilityTheory.BranchingRandomWalk.MeasurableStepOrdering.ranked",
+        "ProbabilityTheory.BranchingRandomWalk.StepLaw.ranked"
+      ]
+    },
+    "BranchingProcessTest/Branching/FiniteWeightDomain.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.BranchingRandomWalk.ae_totalPotentialWeight_ne_top",
+        "ProbabilityTheory.BranchingRandomWalk.ae_lowerFinite_of_finite_exponentialWeight",
+        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.stepFieldLaw_all_finitePotentialWeight",
+        "Combinatorics.Branching.finite_realized_children_potential_below",
+        "ProbabilityTheory.BranchingRandomWalk.StepLaw.field_ae_domain",
+        "ProbabilityTheory.BranchingRandomWalk.StepLaw.field_map_ordering"
+      ]
+    },
+    "BranchingProcessTest/Branching/AffineSelectedProcess.lean": {
+      "category": "required",
+      "declarations": [
+        "Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_congr_key",
+        "Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_congr_value",
+        "Combinatorics.Branching.displaceWith_affine",
+        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.position_affine",
+        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_affine",
+        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_map",
+        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationEndpointWithParameter_affine",
+        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_affine"
+      ]
+    },
+    "BranchingProcessTest/Branching/SelectionCountingMeasure.lean": {
+      "category": "required",
+      "declarations": [
+        "Combinatorics.Selection.NSelection.IsFirstNBy.encard_filter_eq_min",
+        "Combinatorics.Selection.NSelection.IsFirstNBy.filter_card_eq_of_cappedThresholdCounts",
+        "Combinatorics.Selection.NSelection.IsFirstNBy.countingMeasure_eq_of_cappedThresholdCounts",
+        "Combinatorics.Selection.NSelection.selectedCountingMeasure",
+        "Combinatorics.Selection.NSelection.measurable_selectedCountingMeasure",
+        "Combinatorics.Selection.NSelection.selectedCountingMeasure_eq_of_cappedThresholdCounts",
+        "Combinatorics.Selection.NSelection.selectedCountingMeasure_map_eq",
+        "Combinatorics.Selection.NSelection.firstNBy_orderKey_thresholdCounts_eq_of_bijectivePartnerSets"
+      ]
+    },
+    "BranchingProcessTest/Branching/OffspringTransition.lean": {
+      "category": "required",
+      "declarations": [
+        "MeasureTheory.Measure.iOptionDiracSum_apply_eq_encard",
+        "Combinatorics.Selection.NSelection.isLowerFiniteBy_of_optionalPointMeasure",
+        "Combinatorics.Selection.NSelection.selectedCountingMeasure_eq_of_optionalPointMeasure",
+        "Combinatorics.Branching.Population.selectedOffspringCountingMeasure",
+        "Combinatorics.Branching.Population.measurable_selectedOffspringCountingMeasure_with_update",
+        "Combinatorics.Branching.Population.measurable_selectedOffspringCountingMeasure",
+        "ProbabilityTheory.BranchingRandomWalk.StepLaw.selectedOffspringCountingMeasure_law",
+        "ProbabilityTheory.BranchingRandomWalk.StepLaw.selectedOffspringCountingMeasure_jointLaw",
+        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_batchLaw_on_cell"
       ]
     }
   }

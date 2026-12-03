@@ -92,7 +92,7 @@ lemma balancedStableCellBlock_asymptotics
     IsStableMogulskiiScale.scale_tendsto_atTop hscale
   have hrate : Tendsto (stableSmallDeviationRate α ν scale) atTop (nhds 0) :=
     tendsto_stableSmallDeviationRate_zero_of_slowVariation
-      hscale.stableNorming hscaleTop hscale.scale_div_normalization_tendsto_zero
+      hscale.stableNorming.2.1 hscale.stableNorming.2.2 hscaleTop hscale.scale_div_normalization_tendsto_zero
       hα hα₂ hslow
   have hrefTop : Tendsto reference atTop atTop := by
     simpa [reference] using tendsto_stableBlockLength_atTop_of_slowVariation

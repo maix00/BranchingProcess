@@ -316,7 +316,8 @@ private lemma eventually_shiftedEndpoint_probability_ge_endpointComparison
       _ ≤ tailAtUnit := htailLowerBound
       _ = tailAtZero := htailScaled.symm
       _ = tailAtCut := htailShift
-  have hglue := h.measure_fullReturn_ge_return_mul_return
+  have hglue := h.toIsLevyProcess.indepIncrements.measure_fullReturn_ge_return_mul_return
+    (fun t => h.increments.aemeasurable_eval t) h.ae_cadlag
     cut remaining hcutpos hremaining
     (a * (d - 1)) (a * (d + 1))
     (a * (d - ρ)) (a * (d + ρ))

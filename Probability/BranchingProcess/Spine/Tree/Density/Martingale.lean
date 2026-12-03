@@ -6,7 +6,9 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.BranchingProcess.Spine.StoppingLine.Martingale
+public import Probability.BranchingProcess.Spine.LocalBias.Density.Limit
+public import Probability.BranchingProcess.Spine.Tree.Density.Weight
+import Probability.BranchingProcess.Spine.LocalBias.Normalization
 
 /-!
 # The ancestral density martingale
@@ -23,15 +25,15 @@ The weight is measurable and mean harmonic at finite positive-weight states.
 Child slots are countable with measurable singletons; state spaces are arbitrary.
 No second moment, uniform integrability or global density at infinity is assumed.
 This packages Zhan Shi, *Branching Random Walks* (2015), §4.3, Lemma 4.1,
-DOI 10.1007/978-3-319-25372-5. The theorem is the empty-line specialization of the stopped-line mass
-martingale, so it has no parallel conditional-expectation proof.
+DOI 10.1007/978-3-319-25372-5. The theorem specializes the arbitrary local-bias
+density martingale; no second conditional-expectation proof is maintained.
 -/
 
 @[expose] public section
 
 namespace ProbabilityTheory.BranchingProcess.Spine
 
-open MeasureTheory Combinatorics.Branching StoppingLine
+open MeasureTheory Combinatorics.Branching
 open scoped ENNReal
 
 variable {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]
@@ -47,16 +49,7 @@ theorem martingale_totalWeight
     (s : {s // h s ≠ 0 ∧ h s ≠ ∞}) :
     Martingale (fun n t => (totalWeight h n (State.treeHistory n t)).toReal)
       (State.treeFiltration (ι := ι)) (State.treeKernel Q (some s.1)) := by
-  let L := fun _t : List ι → Option S => (∅ : Set (Unit × List ι))
-  have hL : Tree.IsRandomLine L := Tree.IsRandomLine.const IsAntichain.empty
-  have hs : ∀ u : Unit × List ι,
-      MeasurableSet[State.treeFiltration u.2.length] {t | u ∈ L t} :=
-    fun _ => MeasurableSet.const _
-  have hm := martingale_truncatedMass Q hh harmonic s hL hs
-  have heq : truncatedMass h L =
-      (fun n t => (totalWeight h n (State.treeHistory n t)).toReal) := by
-    funext n t
-    exact truncatedMass_empty h n t
-  rwa [heq] at hm
+  exact LocalBias.martingale_totalWeight Q (LocalBias.ofWeight h)
+    (LocalBias.ofWeight_isAdmissible Q hh harmonic) s
 
 end ProbabilityTheory.BranchingProcess.Spine

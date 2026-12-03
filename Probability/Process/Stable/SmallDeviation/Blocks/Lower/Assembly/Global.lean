@@ -6,8 +6,11 @@ Authors: WANG Yiyang
 
 module
 
+public import Probability.Process.Stable.Levy
+import Probability.Process.Levy.FiniteDimensional
+
 public import Order.Interval.RationalCoordinate.UnitInterval
-public import Probability.Process.Stable.SmallDeviation.Blocks.Lower.Return.Basic
+public import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Probability.Return
 public import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Cover
 public import Probability.Process.Path.Skorokhod.Corridor.RationalCoordinate
 import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Probability.Stationarity
@@ -102,7 +105,8 @@ theorem IsStableLevyProcess.pow_le_measure_rationalHorizonTube_of_return_bins
   calc
     c ^ blocks ≤ P (rationalUniformPrefixCorridorReturnEvent X
         lower upper coreLower coreUpper hblocks blocks) :=
-      h.pow_le_measure_prefixCorridorReturn_of_bins blocks hblocks
+      h.increments.indepIncrements.pow_le_measure_prefixCorridorReturn_of_bins
+        (fun t => h.toIsLevyProcess.aemeasurable_eval t) blocks hblocks
         lower upper coreLower coreUpper hcore I binLower binUpper c
         hI hdisj hbin hcover hc
     _ ≤ P (rationalHorizonTubeEvent X 1 (upper - lower + extra)) :=

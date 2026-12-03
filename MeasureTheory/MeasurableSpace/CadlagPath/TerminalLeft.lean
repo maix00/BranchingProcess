@@ -20,6 +20,8 @@ terminal value by that left limit are Borel measurable for the Skorokhod
 
 ## Public declarations
 
+- `MeasureTheory.CadlagPath.measurableSet_terminalLeftPathSpace`: the
+  terminal-left domain `D₀` is Borel.
 - The functional $f\mapsto f(1-)$ and the terminal modification that takes
   value $f(t)$ at each $t<1$ and $f(1-)$ at $t=1$ are Borel measurable.
 -/
@@ -100,6 +102,11 @@ theorem measurable_terminalLeftPath :
       rw [heq]
       exact Skorokhod.measurable_apply (RationalCoordinate.toUnitInterval q)
   exact hevaluation.measurable_comp_iff.mp hcoordinates
+
+/-- The terminal-left endpoint convention defines a Borel subset of path space. -/
+theorem measurableSet_terminalLeftPathSpace :
+    MeasurableSet (terminalLeftPathSpace (E := ℝ)) := by
+  exact measurableSet_eq_fun (Skorokhod.measurable_apply ⊤) measurable_terminalLeftValue
 
 end MeasureTheory.CadlagPath
 

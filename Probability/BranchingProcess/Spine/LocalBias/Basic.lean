@@ -24,7 +24,10 @@ In `ProbabilityTheory.BranchingProcess.Spine`:
 * `LocalBias.IsAdmissible` requires measurable data, unit expected total bias
   on eligible parents, and an almost-sure existing eligible selected child.
 * `LocalBias.familyChildKernel_isProbabilityMeasure` and
-  `LocalBias.ae_familyChildKernel_eligible` give normalization and support.
+  `LocalBias.ae_familyChildKernel_eligible` give normalization and support,
+  respectively. The support theorem needs only measurable densities/domain
+  and zero weight outside that domain at the current parent; no normalization
+  or eligible-parent assumption is imposed on that theorem.
 * `LocalBias.weighted` uses `r=h(child)/normalizer(s)`, and
   `LocalBias.normalizedWeight` takes `normalizer=Mh`.
 * `LocalBias.ofWeight` specializes to `D={0<h<∞}`, `r=h(child)/h(parent)`;
@@ -98,14 +101,17 @@ theorem familyChildKernel_isProbabilityMeasure
 /-- Absence and states outside the eligible domain have zero selected mass. -/
 theorem ae_familyChildKernel_eligible [MeasurableSingletonClass ι]
     (Q : Kernel S (Step ι S)) [IsSFiniteKernel Q]
-    (B : LocalBias S ι) (hB : B.IsAdmissible Q) (s : S) (hs : s ∈ B.domain) :
+    (B : LocalBias S ι) (hD : MeasurableSet B.domain)
+    (hr : ∀ i, Measurable (Function.uncurry (fun s ξ => B.density s ξ i))) (s : S)
+    (hsupport : ∀ᵐ ξ ∂Q s, ∀ i, B.density s ξ i ≠ 0 →
+      ∃ t, ξ i = some t ∧ t ∈ B.domain) :
     ∀ᵐ p ∂familyChildKernel Q B s,
       ∃ t, p.1 p.2 = some t ∧ t ∈ B.domain := by
   have heval : Measurable (fun p : Step ι S × ι => p.1 p.2) :=
     measurable_from_prod_countable_left (fun i => measurable_pi_apply i)
   have hgood : MeasurableSet {p : Step ι S × ι |
       ∃ t, p.1 p.2 = some t ∧ t ∈ B.domain} := by
-    convert (measurableSet_option_some_image hB.measurableSet_domain).preimage heval using 1
+    convert (measurableSet_option_some_image hD).preimage heval using 1
     ext p
     simp only [Set.mem_preimage, Set.mem_image, Set.mem_ofPred_eq]
     aesop
@@ -113,10 +119,10 @@ theorem ae_familyChildKernel_eligible [MeasurableSingletonClass ι]
   intro i
   rw [Kernel.map_apply _ (by fun_prop)]
   apply (ae_map_iff (by fun_prop) hgood).mpr
-  rw [Kernel.withDensity_apply Q (hB.measurable_density i)]
+  rw [Kernel.withDensity_apply Q (hr i)]
   apply (ae_withDensity_iff
-    ((hB.measurable_density i).comp (measurable_const.prodMk measurable_id))).mpr
-  filter_upwards [hB.supported s hs] with ξ hξ
+    ((hr i).comp (measurable_const.prodMk measurable_id))).mpr
+  filter_upwards [hsupport] with ξ hξ
   exact hξ i
 
 /-- Child weight divided by a measurable state-dependent normalizer. -/

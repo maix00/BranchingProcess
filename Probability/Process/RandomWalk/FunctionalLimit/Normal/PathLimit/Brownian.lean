@@ -65,16 +65,13 @@ theorem tendsto_normalizedStepCadlagPathIcc_of_centeredUnitSecondMoment_of_brown
     simpa [normalization] using
       _root_.ProbabilityTheory.isInDomainOfAttractionAlong_gaussianReal_zero_one_of_centered_unitSecondMoment
         ν ⟨hcentered, hsecondMoment⟩
-  have hnormalization : ∀ n, 0 < n → 0 < normalization n := by
-    intro n hn
-    exact Real.sqrt_pos.2 (by exact_mod_cast hn)
   let X : unitInterval → Ω → ℝ :=
     fun t ω => B (unitInterval.toNNReal t) ω
   have hcoordinates : ∀ t, AEMeasurable (X t) P := by
     intro t
     exact hB.toIsPreBrownianReal.aemeasurable (unitInterval.toNNReal t)
   have hpathLimit := tendsto_normalizedStepPathLaw_of_gaussian_of_brownian
-    hDOA hnormalization hB
+    hDOA hB
   refine ⟨?_, ?_, ?_⟩
   · intro n
     exact (RandomWalk.measurable_normalizedStepCadlagPathIcc normalization n).aemeasurable

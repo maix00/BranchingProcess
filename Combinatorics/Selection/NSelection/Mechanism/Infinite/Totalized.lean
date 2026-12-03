@@ -34,6 +34,8 @@ q\in\operatorname{selectFirstNFromSetTotalized}(N,v,A,\omega)
   `IsFirstNBy N`.
 - `Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_empty_of_not_lowerFinite`:
   outside the lower-finite domain, the selector equals `∅`.
+- `Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_congr_key`:
+  preserving candidate key order preserves the selector and its fallback.
 - `Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_congr_value`:
   values agreeing on the candidate set produce the same selected set.
 - `Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_congr`:
@@ -83,63 +85,53 @@ theorem selectFirstNFromSetTotalized_empty_of_not_lowerFinite
     selectFirstNFromSetTotalized N value candidates ω = ∅ := by
   simp [selectFirstNFromSetTotalized, hbad]
 
-/-- Totalized first-`N` selection depends only on the observed values of
-candidates. In particular, changing an observation away from the candidate
-set does not change either the admissibility test or the selected segment. -/
+/-- Totalized selection depends only on the order of candidate keys, including
+the lower-finite test. Observations outside the candidate set are irrelevant. -/
+theorem selectFirstNFromSetTotalized_congr_key
+    {OtherValue : Type*} [LinearOrder ι] [LinearOrder Value] [LinearOrder OtherValue]
+    (N : ℕ) (value : Ω → ι → Value) (other : Ω → ι → OtherValue)
+    (candidates : Ω → Set ι) (ω : Ω)
+    (hkey : ∀ p ∈ candidates ω, ∀ q ∈ candidates ω,
+      valueKey (value ω) p ≤ valueKey (value ω) q ↔
+        valueKey (other ω) p ≤ valueKey (other ω) q) :
+    selectFirstNFromSetTotalized N value candidates ω =
+      selectFirstNFromSetTotalized N other candidates ω := by
+  classical
+  have hlower : IsLowerFiniteBy (value ω) (candidates ω) ↔
+      IsLowerFiniteBy (other ω) (candidates ω) := by
+    have hset (p) (hp : p ∈ candidates ω) :
+        {q | q ∈ candidates ω ∧ valueKey (value ω) q ≤ valueKey (value ω) p} =
+          {q | q ∈ candidates ω ∧ valueKey (other ω) q ≤ valueKey (other ω) p} := by
+      ext q
+      by_cases hq : q ∈ candidates ω
+      · simp only [Set.mem_ofPred_eq, hq, true_and, hkey q hq p hp]
+      · simp [hq]
+    constructor <;> intro h p hp
+    · rw [← hset p hp]; exact h p hp
+    · rw [hset p hp]; exact h p hp
+  by_cases h : IsLowerFiniteBy (value ω) (candidates ω)
+  · have h' := hlower.mp h
+    have hs := selectFirstNFromSetTotalized_spec N value candidates ω h
+    have ht := selectFirstNFromSetTotalized_spec N other candidates ω h'
+    apply hs.unique
+    refine ⟨ht.subset, ht.card_finite, ht.card_infinite, ?_⟩
+    intro p hp q hq hqp
+    apply ht.lower p hp q hq
+    exact lt_iff_le_not_ge.mpr ⟨(hkey q hq p (ht.subset hp)).mp hqp.le,
+      fun hpq => hqp.not_ge ((hkey p (ht.subset hp) q hq).mpr hpq)⟩
+  · have h' : ¬IsLowerFiniteBy (other ω) (candidates ω) := fun h' => h (hlower.mpr h')
+    simp [selectFirstNFromSetTotalized, h, h']
+
+/-- Equal candidate observations are a special case of key-order invariance. -/
 theorem selectFirstNFromSetTotalized_congr_value
     [LinearOrder ι] [LinearOrder Value]
     (N : ℕ) (value other : Ω → ι → Value) (candidates : Ω → Set ι)
     (ω : Ω) (hvalue : Set.EqOn (value ω) (other ω) (candidates ω)) :
     selectFirstNFromSetTotalized N value candidates ω =
       selectFirstNFromSetTotalized N other candidates ω := by
-  classical
-  have hkeyEq (p : ι) (hp : p ∈ candidates ω)
-      (q : ι) (hq : q ∈ candidates ω) :
-      valueKey (value ω) q = valueKey (other ω) q := by
-    simp [valueKey, hvalue hq]
-  have hlower :
-      IsLowerFiniteBy (value ω) (candidates ω) ↔
-        IsLowerFiniteBy (other ω) (candidates ω) := by
-    constructor <;> intro h p hp
-    · have hset :
-          {q | q ∈ candidates ω ∧
-            valueKey (value ω) q ≤ valueKey (value ω) p} =
-          {q | q ∈ candidates ω ∧
-            valueKey (other ω) q ≤ valueKey (other ω) p} := by
-        ext q
-        by_cases hq : q ∈ candidates ω
-        · simp [hq, hkeyEq p hp q hq, hkeyEq p hp p hp]
-        · simp [hq]
-      simpa [hset] using h p hp
-    · have hset :
-          {q | q ∈ candidates ω ∧
-            valueKey (other ω) q ≤ valueKey (other ω) p} =
-          {q | q ∈ candidates ω ∧
-            valueKey (value ω) q ≤ valueKey (value ω) p} := by
-        ext q
-        by_cases hq : q ∈ candidates ω
-        · simp [hq, hkeyEq p hp q hq, hkeyEq p hp p hp]
-        · simp [hq]
-      simpa [hset] using h p hp
-  by_cases h : IsLowerFiniteBy (value ω) (candidates ω)
-  · have h' : IsLowerFiniteBy (other ω) (candidates ω) := hlower.mp h
-    rw [show selectFirstNFromSetTotalized N value candidates ω =
-        selectFirstNFromSet N (value ω) (candidates ω)
-          (admitsFirstNBy_of_lowerFinite N (value ω) h) by
-      simp [selectFirstNFromSetTotalized, h]]
-    rw [show selectFirstNFromSetTotalized N other candidates ω =
-        selectFirstNFromSet N (other ω) (candidates ω)
-          (admitsFirstNBy_of_lowerFinite N (other ω) h') by
-      simp [selectFirstNFromSetTotalized, h']]
-    apply (selectFirstNFromSet_spec N (value ω) (candidates ω)
-      (admitsFirstNBy_of_lowerFinite N (value ω) h)).unique
-    apply (selectFirstNFromSet_spec N (other ω) (candidates ω)
-      (admitsFirstNBy_of_lowerFinite N (other ω) h')).congr_value
-    intro p hp
-    exact (hvalue hp).symm
-  · have h' : ¬ IsLowerFiniteBy (other ω) (candidates ω) :=
-      fun h' => h (hlower.mpr h')
-    simp [selectFirstNFromSetTotalized, h, h']
+  apply selectFirstNFromSetTotalized_congr_key
+  intro p hp q hq
+  simp only [valueKey, hvalue hp, hvalue hq]
 
 /-- Totalized selection is invariant when both the candidate set and all
 candidate observations agree, even if the two inputs use different sample

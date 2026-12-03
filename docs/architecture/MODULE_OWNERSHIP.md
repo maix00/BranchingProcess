@@ -42,7 +42,7 @@ identify misplaced application-specific assumptions.
 | Finite affine grids and rational interval coordinates | `Order/Interval` | `UniformGrid` defines finite affine subdivisions in ordered fields; `DyadicGrid` specializes them to nested powers of two; `RationalGrid` represents finite rational families on such grids; `RationalCoordinate/UnitInterval` owns the rational subtype of $[0,1]$ |
 | Lower-set restriction of set-valued families | `Order/SetDissipate` | `Set.dissipate_congr` extends Mathlib's `Set.dissipate`: if two families agree for every $y\leq x$, their dissipations at $x$ agree; the result requires only `[LE α]`, so it also applies beyond natural-indexed sequences |
 | Dense rational and dyadic coordinates on the real unit interval | `Topology/Order` | `UnitInterval/Rational` embeds rational coordinates into the real unit interval and proves dense range; `DyadicUnitInterval` gives the countable dense union of finite dyadic grids |
-| Càdlàg paths, oscillation, jumps, range constraints, and uniform limits | `Topology/Cadlag` | `Basic` owns the path structure and `CadlagPath.mapContinuous`, which postcomposes a path with any continuous state-space map; `forgetRange` reuses it. `Oscillation` gives local one-sided variation bounds; `Jump` proves finiteness of jumps above a threshold and countability of discontinuities; `Range` defines path-range constraints and `IsCadlag.range_subset_of_dense` extends closed range bounds from a dense time set containing $\top$; `UniformLimit` proves closure under uniform limits into complete pseudo-metric state spaces. These are path-space interfaces, not proof-chain lemmas. |
+| Càdlàg paths, oscillation, jumps, range constraints, and uniform limits | `Topology/Cadlag` | `Basic` owns the path structure and `CadlagPath.mapContinuous`, which postcomposes a path with any continuous state-space map; `forgetRange` reuses it. `Oscillation` gives local one-sided variation bounds; `Jump` proves finiteness of jumps above a threshold and countability of discontinuities; `Range` defines path-range constraints; `Topology/Order/RightContinuous` owns the weaker `IsRightContinuous.range_subset_of_dense`, which extends closed range bounds from a dense time set containing $\top$ without left limits; `UniformLimit` proves closure under uniform limits into complete pseudo-metric state spaces. These are path-space interfaces, not proof-chain lemmas. |
 | Continuous-path compactness, closed range constraints, interval corridors, and last-zero/sign-change maps | `Topology/ContinuousMap` | `Compactness` gives Arzelà–Ascoli compact-closure criteria for common moduli and oscillation bounds; `Range` proves that pointwise constraints into any closed subset of a metric state space form a closed set of paths; `Corridor` owns open/closed interval range constraints; `Oscillation` gives the finite corridor cover for zero-starting bounded-oscillation paths; `LastZero` and `LastSignChange` own deterministic measurable path functionals and terminal-excursion transforms. Their Brownian laws and probability consequences remain in `Probability/Process/Brownian`; the generic metric oscillation predicate remains in `Topology/MetricSpace`. |
 | Skorokhod topology, corridors, path maps, and deterministic small-deviation sets | `Topology/Cadlag/Skorokhod` | `Topology.lean` installs the J₁ metric/Borel instances; `Corridor/{Basic,Dense,Endpoint,Upper,Weight}` owns uniform-margin open and closed corridors, their countable rational-coordinate descriptions, terminal constraints, one-sided upper events, and continuous cutoff weights; `Maps/Continuous` embeds continuous paths and `Maps/Range` forgets a state subtype isometrically; `SmallDeviation/PathSets` owns law-independent range tubes, endpoint windows, and segment extensions; `RangeCover` specializes the generic finite range cover to path sets. These are full deterministic path-space interfaces; measure and probability consequences stay in their owning layers.
 | Skorokhod compactness and separability | `Topology/Cadlag/Skorokhod/Compactness` and `Topology/Cadlag/Skorokhod/Path/Separable` | `Compactness/MovingPartition` owns the reusable compact finite-parameter family of step paths with moving knots and its approximation-membership interface; `Path/Separable` owns the public countable-dense-set theorem and separability instance. The explicit countable parameter-family construction remains in `Path/Lemmas/Separable`. The finite family supports multiple compactness and separability clients, so it is not proof-only. Mathlib supplies compactness and separability primitives, but not these J₁ path-space interfaces. |
@@ -64,7 +64,7 @@ identify misplaced application-specific assumptions.
 | Finite-sequence leaders and Riesz's combinatorial lemma | `Combinatorics/Sequence/Leader` | Defines the leader indices of partial sums and proves that the sum of their increments is nonpositive in a linearly ordered additive commutative group. The general combinatorial theorem is consumed by the Kingman subadditive-ergodic proof. |
 | Asymptotic limits for balanced block lengths | `Analysis/Asymptotics/Scale/Block/Partition` | If the reference length and quotient block count diverge, the short and long block lengths preserve the reference scale; the complete partition theorem also transfers a positive-density horizon and a reference-to-clock limit. The finite combinatorial construction is imported from `Combinatorics/Sequence/BalancedPartition`. |
 | Deterministic asymptotic scales and limits | `Analysis/Asymptotics` | `Scale/Basic` owns `IsSmallDeviationScale`; `Scale/Inverse`, `Scale/Block`, and `Scale/Power` own the discrete inverse, rounded block, and power-scale APIs. `Sequence/` owns general real-sequence limit tools, including `SqrtRatio` ($a_n^2/b_n\to0$ implies $a_n/\sqrt{b_n}\to0$ under its sign hypotheses) and the error-constrained slow diagonal; regular-variation results remain under `RegularVariation/`. |
-| Finite exponential sums under a diverging scale | `Analysis/Asymptotics/Sequence/ExponentialSum` | For any finite $F$, $g\to+\infty$, and a common gap $\delta>0$, the bound $e_i/g<c-\delta$ eventually for every $i\in F$ implies $\sum_{i\in F}\exp(e_i)\leq\exp(cg)$ eventually, including $F=\varnothing$; the proof absorbs $|F|$ using $|F|\leq |F|+1$. This is related to, but has a different interface from, pinned Mathlib `ExpGrowth.expGrowthSup_sum`: Mathlib states a finite-sum identity for limsup exponential growth of natural-indexed `ℝ≥0∞` sequences, while this theorem handles arbitrary filters, real exponent families, and a separate diverging scale.
+| Finite exponential sums under a diverging scale | `Analysis/Asymptotics/Sequence/Exponential/Sum` | For any finite $F$, $g\to+\infty$, and a common gap $\delta>0$, the bound $e_i/g<c-\delta$ eventually for every $i\in F$ implies $\sum_{i\in F}\exp(e_i)\leq\exp(cg)$ eventually, including $F=\varnothing$; the proof absorbs $|F|$ using $|F|\leq |F|+1$. This is related to, but has a different interface from, pinned Mathlib `ExpGrowth.expGrowthSup_sum`: Mathlib states a finite-sum identity for limsup exponential growth of natural-indexed `ℝ≥0∞` sequences, while this theorem handles arbitrary filters, real exponent families, and a separate diverging scale.
 | Logarithms of power-bounded quantities | `Analysis/Asymptotics/Sequence/LogarithmicScale` | If $L\to+\infty$, $u\geq0$ eventually, $C\geq0$, $p>0$, and $u\leq C L^p$ eventually, then $\log(u+1)/L\to0$. This combines the pinned Mathlib logarithmic little-$o$ and power-limit interfaces into a reusable scale estimate.
 | Finite logarithmic sums at a negative scale | `Analysis/Asymptotics/Sequence/LogSum` | Converts lower bounds on finitely many positive summands into a lower bound on the logarithmic rate of their sum; the asymptotic finite-sum limit also accepts one component attaining the minimal rate and a lower comparison for the target quantity. Empty-set and target-positivity assumptions are handled by the actual hypotheses rather than extra nonemptiness assumptions. |
 | Comparisons of negative logarithmic ratios | `Analysis/Asymptotics/Sequence/NegativeRatio` | An additive error is negligible relative to a denominator tending to $-\infty$; a fixed multiplicative comparison of positive quantities gives the corresponding one-sided logarithmic-ratio bound as the smaller quantity tends to zero. |
@@ -75,7 +75,7 @@ identify misplaced application-specific assumptions.
 | Positive-definite Fourier representation on `ℝ` | `Analysis/Fourier/Bochner` | `Theorem` states that continuous `φ : ℝ → ℂ` with `IsPositiveDefinite φ` and `φ 0 = 1` is the characteristic function of a probability measure; its one-use Fejér, inverse-density, and Gaussian-smoothing derivations are package-private under `Lemmas/` |
 | Generic compact-system constructions | `Topology/Compactness/CompactSystem/Operations` | Extends Mathlib's `IsCompactSystem` with products, countable intersections, finite unions, finite intersections, sum and sigma systems, equivalence transport, finite-subset systems, and compact-interval systems; these results do not depend on analytic sets or capacities |
 | Analytic pavings, capacities, and measurable projections | `BrownianMotion.Choquet.AnalyticSet` and `BrownianMotion.Choquet.Capacity`; local client `MeasureTheory/MeasurableSpace/CadlagPath/PathClass/StepCorridor/NullMeasurable` | Reuse the BrownianMotion fork's generic paving, capacity, Choquet, and projection results. The corridor module keeps only its path-specific measurable relation and application theorem; the local duplicate paving/capacity hierarchy has been removed. |
-| Measure operations, product estimates, and invariance under limits | `MeasureTheory/Measure`, `MeasureTheory/Integral`, and `MeasureTheory/OuterMeasure` | `Measure/Convolution/Power`, `Measure/Algebra/{DiracSum,IntegerValued}`, `Measure/InnerMeasure`, `Measure/EventLimits`, `Measure/Convergence/MapInvariance`, `Measure/Pi/FiniteReindexCover`, `Integral/MeasurePreserving`, `Integral/Lebesgue/RestrictLimit`, and `OuterMeasure/Finite/Cover`. Finite multiplicative recurrences are stated at the ordered-commutative-monoid level in `Algebra/Order/Monoid/Recurrence`; measure-process clients instantiate that generic result. |
+| Measure operations, product estimates, and invariance under limits | `MeasureTheory/Measure`, `MeasureTheory/Integral`, and `MeasureTheory/OuterMeasure` | `Measure/Convolution/Power`, `Measure/Algebra/{DiracSum,IntegerValued}`, `Measure/InnerMeasure`, `Measure/EventLimits`, `Measure/Convergence/MapInvariance`, `Measure/Pi/FiniteReindexCover`, `Integral/MeasurePreserving`, `Integral/Moments/{FiniteSum,TailSum}`, `Integral/Lebesgue/RestrictLimit`, and `OuterMeasure/Finite/Cover`. Finite multiplicative recurrences are stated at the ordered-commutative-monoid level in `Algebra/Order/Monoid/Recurrence`; measure-process clients instantiate that generic result. |
 | Finite-family and continuous-path tightness | `MeasureTheory/Measure/Tight` and `MeasureTheory/Measure/ContinuousMap/Tightness` | `Tight/FiniteFamily` states that the image of any finite index set under individually tight measures is tight; `Tight/Sequence` derives finite-prefix and eventual-uniform compact-mass criteria from it. `ContinuousMap/Tightness` gives Arzelà–Ascoli criteria from equicontinuity, moduli, and oscillation bounds. `ContinuousMap/RangeOscillation` bounds the measure of a continuous-path range event by its finite corridor cover. The path-specific finite-family proof now consumes the generic finite-image theorem. |
 | Measurable finite partial sums | `MeasureTheory/Function` | `FinPartialSum` proves measurability of every finite partial-sum coordinate for a measurable additive monoid, without a topology assumption |
 | Real Gaussian interval and sign facts | `Probability/Distributions/Gaussian` | `Interval` gives positivity of nonempty open intervals and strict centered CDF bounds; `Sign` gives half-line probabilities and their variance scaling. The one-client fourth-moment formulas are private under `Brownian/Construction/Lemmas/`, and the unused finite-product wrappers were removed in favor of Mathlib's `Finset` product APIs. |
@@ -174,17 +174,17 @@ identify misplaced application-specific assumptions.
 | Stable-process entrance positivity | `Probability/Process/Stable/SmallDeviation/Blocks/Lower/Entrance` | `FullCorridor` gives centered complete-corridor positivity, `PoissonModel` handles finite-variation stable indices, `AllIndices` combines the index regimes into one entrance theorem, `Lower/Entrance/Feedback/{AboveOne,IndexOne}` gives the linear-tube entrance cases, and `PathSupport` transfers corridor positivity to path-law support. `Lower/Feedback/` owns the linear-tube estimates; `ShiftComparison/` consumes entrance positivity in shifted-corridor inequalities. |
 | Stable Poisson jump-model endpoint and increment laws | `Probability/Process/Stable/JumpModel` | `EndpointLaw` gives unit-time endpoint and stable time-window laws; `FiniteWindows` gives the joint product law for finite disjoint windows; `IncrementLaw` transfers that law to increments of the selected cutoff path; `IndependentIncrements` proves independent increments and the resulting stable clock-process specification. These are complete interfaces for the canonical finite-variation stable jump construction, not one-use proof stages. |
 | Stable-domain norming, characteristic-defect, and tail consequences | `Probability/Distributions/Stable/Attraction/NormingRatios` | `Index` proves norming ratios and divergence; `UniformDefect` and `RegularVariation` transfer attraction to small-frequency defects; `Tauberian` gives tail and truncated-moment consequences. The normalized-sum, first-crossing, and compact-uniform comparison derivations stay local to these result modules; generic regular-variation and Tauberian criteria remain in `Analysis/` |
-| Stable-domain norming factors, time scales, and block rescaling | `Probability/Distributions/Stable/Attraction/Norming` | `Basic` defines the truncated-moment factor, stable norming predicate, small-deviation rate, and inverse time scale; `Asymptotics/` owns the consequences for regular variation, centering, norming-scale tails, and block inversion; `Rescaling/` connects domain-of-attraction normalizations to Mogulskii's convention, with the rounded-index construction in `Rescaling/Lemmas/Index`; `SpecialCases/IndexTwo` owns the finite-positive-second-moment norming constructor and index-two normalization results, while `SpecialCases/Gaussian` records the Gaussian truncated-moment limit |
+| Stable-domain norming factors, time scales, and block rescaling | `Probability/Distributions/Stable/Attraction/Norming` | `Basic` defines the truncated-moment factor, stable norming predicate, small-deviation rate, and inverse time scale; `Asymptotics/` owns the consequences for regular variation, centering, norming-scale tails, and block inversion; `Asymptotics/SmallScale` owns the single Potter proof of `κ(xₙ)/n→0` for locally finite measures, with divergence and inverse-ratio assumptions and no finite-prefix positivity; `Rescaling/` connects domain-of-attraction normalizations to Mogulskii's convention, with the rounded-index construction in `Rescaling/Lemmas/Index`; `SpecialCases/IndexTwo` owns the finite-positive-second-moment norming constructor and index-two normalization results, while `SpecialCases/Gaussian` records the Gaussian truncated-moment limit |
 | Gaussian domain of attraction and its truncated-moment consequences | `Probability/Distributions/Stable/Attraction/Normal` | `Basic` owns the finite-variance Gaussian attraction criterion and defect data; `CharacteristicTail` transfers the squared-modulus defect to increment tails; `QuadraticTail` proves Feller's quadratic-tail condition and slow variation for infinite-variance laws; `Centering` proves first-moment integrability and zero mean; `Norming` derives the characteristic-defect comparison, quadratic norming, and tail profiles. Generic discarded-first-moment estimates belong to `Probability/Distributions/Moments/Truncated/TailIntegral`. |
 | Real moments, truncated second moments, and tail integrability | `Probability/Distributions/Moments` | `Real.lean` defines the measure-level centered second-moment condition and its scaling, reflection, positivity, and $L^2$ consequences; `Signs.lean` derives half-line mass and bounded increment windows under finite-measure assumptions; `Truncated/Basic` defines and controls the truncated second moment; `Truncated/Layercake`, `TailIntegral`, `TailAsymptotics`, and `RegularVariation` own its tail representations and asymptotic criteria; `TailIntegrability.lean` relates absolute moments and two-sided tails. General regular-variation theorems remain in `Analysis/Asymptotics`. |
 | Subadditive ergodic cocycles and their limits | `Probability/Ergodic/Kingman` | `Basic` owns the subadditive-cocycle interface and normalization; `Theorem` is the Kingman convergence entry; `EnvelopeInvariant` exposes the a.e.-invariant liminf envelope; `Derriennic` states the maximal integral inequalities; and `Fekete` gives the normalized-integral limit. Their one-use stopping-time, companion-cocycle, and envelope estimates remain in the module-private `Lemmas/` proof chain. |
 | Lévy-process laws, coordinate measurability, and path laws | `Probability/Process/Levy` | `Basic` defines the project predicate using a.s. zero start, Mathlib independent increments, stationary increments, and a.s. càdlàg paths; it proves closure under continuous measurable additive state homomorphisms and continuous additive time changes on $\mathbb R_{\ge0}$; `FiniteDimensional` derives coordinate a.e. measurability from stationary increment laws and zero start; `MarginalLaws` proves every real-valued fixed-time law $\operatorname{Law}(X_t)$ is infinitely divisible, using equal-length stationary increments and the generic finite IID-sum convolution-power identity; `Shift` proves the recentered process $Y_t=X_{s+t}-X_s$ is again a Lévy process for commutative additive state spaces; `Brownian` adapts Mathlib Brownian motion to this predicate; `PathLaw/UnitInterval` constructs the complete path law on $[0,T]$, reparameterized on $[0,1]$, identifies every finite evaluation law and the identity between the unit-interval law of the time-rescaled process and the horizon-$T$ law, and proves that continuous spatial scaling $X\mapsto qX$ pushes the path law forward by $f\mapsto qf$. `PathLaw/Corridor` transfers zero-start corridors and endpoint-window return events between the path law and the original process; `PathLaw/Convergence` identifies path-law limits from tightness and increment convergence, and reduces increment convergence to time-marginal convergence under stationary increments and zero start. Mathlib owns the generic [`HasIndepIncrements`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Process/HasIndepIncrements/Basic.html) predicate and its monotone-time-change and additive-state-map operations, [`IdentDistrib`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/IdentDistrib.html), and Brownian Gaussian characterization; the project closure theorems combine these with stationary increments and càdlàg path regularity. The unit-interval path law assumes the project càdlàg-path condition and does not by itself establish a functional limit theorem. |
 | Stable Lévy path laws and the Gaussian exponent-two adapter | `Probability/Process/Stable/PathLaw` and `Probability/Process/Stable/Brownian` | `PathLaw/Basic` defines the reusable stable clock-process law on càdlàg paths; `UnitInterval` specializes `IsLevyProcess.unitIntervalPathLaw` at horizon $1$ and proves the stable clock-law characterization; `Concatenation` and `FullProcess` construct the full process from iid unit-interval path blocks; `MonotoneGrid` transfers strict-grid laws to monotone grids, with one-use coordinate calculations under `PathLaw/Lemmas/`; `LinearTube` gives positive mass to Gaussian linear path tubes. `Brownian/Basic` adapts Mathlib Brownian processes to the exponent-two stable Lévy interface; `Brownian/PathLaw` identifies the process path law with the canonical stable unit-interval law. Mathlib supplies `HasIndepIncrements`, the Brownian/Gaussian characterization, `Fin.insertNth`, and finite product-measure reindexing; the stable clock-law predicate remains in the stable-process layer and its canonical càdlàg path realization is shared with `IsLevyProcess`. |
-| Independence of stable paths on partition cells | `Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor/Partition` | `Independence` exposes mutual independence of the spatially normalized cell paths under the stable clock law; the one-use event-product calculation stays private inside `Partition/Lower/Assembly` |
+| Independence and return products on partition cells | `Probability/Process/Path/PathClass/StepCorridor/Probability/Partition/{Scaling,Lower}` | Power-normalized cell paths require only independent coordinate increments; the strict-corridor product also assumes a.s. zero start. Deterministic normalization and return/core geometry belong to `Topology/Cadlag/Skorokhod/PathClass/StepCorridor/Partition/{Scaling,Return,LowerGeometry}`, with one cross-file `Lemmas/` group. Stable and source rate kernels reuse these results. |
 | Stable-process path-class rates on finite step-corridor partitions | `Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor` | `Partition/Core` normalizes each cell under stable time-space scaling and bounds scaled corridor probabilities by products of stable tube probabilities; `Partition/Lower/Kernel` owns complete endpoint-return rate interfaces; `Partition/Lower/Rate` assembles fixed inner-partition lower bounds, with one-use core-shrink and geometry calculations under `Lower/Lemmas/`; `Partition/Upper/EnergyRate` gives the matching energy upper bound and exact `M₂` limit; `Rate` exposes the stable-process `M₂` and `M₃` entries |
-| Stable-domain small-deviation blocks and complete-block counts | `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Scale` | `BlockLength` owns the stable block length and its scale limits; `BlockCount` exposes the complete-horizon and segment-count limits, specializing the generic quotient/remainder API in `Analysis/Asymptotics/Scale/Block/`; the rounded regular-variation constructions live in `SlowMultiplier`. The Theorem 4 equation (44) probability combination is proof support under `Mogulskii/Lemmas/Theorem4/Scale/EscapeRate`, while the original-process comparison in equation (42) remains separate. The endpoint-core bridge count and index-one centering transfer stay in `Stable/Discrete/Lemmas/` |
+| Stable-domain small-deviation blocks and complete-block counts | `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Scale` | `BlockLength` owns the stable block length and its scale limits; `BlockCount` exposes the complete-horizon and segment-count limits, specializing the generic quotient/remainder API in `Analysis/Asymptotics/Scale/Block/`; the rounded regular-variation constructions live in `SlowMultiplier`. The source-process block logarithmic rate at the exact (44) horizon is public under `Probability/Process/Levy/DomainOfAttraction/Corridor/LogarithmicRate`, with one-purpose slow selection and width comparison in its `Lemmas/LogarithmicRate` grouping. The obsolete stable-reference-only combination was removed and its direct proof preserved in `LiteratureProofTest/Mogulskii1974/CenteredCorridorRate`. The endpoint-core bridge count and index-one centering transfer stay in `Stable/Discrete/Lemmas/` |
 | Stable Mogulskii block corridors and one-block bounds | `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Corridor` | owns the stable-length tube events and the source IID block-to-horizon estimates; its closed-range estimate applies the general theorem in `Probability/ConvergenceInDistribution/CadlagPath/RangeOscillation` |
-| Power-law small-deviation asymptotics at zero | `Probability/MeasureTheory/Asymptotics` | `HasPowerLawSmallDeviationRate` records eventual positivity and the limit $\varepsilon^\alpha\log p(\varepsilon)\to C$ for any scalar function; `HasStableProcessEscapeRate` specializes it to stable range-tube probabilities, while `HasStableCenteredCorridorEscapeRate` records the centered-corridor rate in `Stable/SmallDeviation/EscapeRate/PathLaw/Basic`; `PathLaw/Transfer` transfers corridor and escape-rate probabilities between a stable clock path law and a realizing stable Lévy process, using stable path-law uniqueness and the generic Lévy path-law event bridge |
+| Power-law small-deviation asymptotics at zero | `Probability/MeasureTheory/Asymptotics` | `HasPowerLawSmallDeviationRate.tendsto_mul_log_of_radius_ratio` transports rates under asymptotic radius ratios; the spatial-scaling and stable-path specializations reuse it. `LogarithmicRate` also gives scalar eventual logarithmic bounds from positive finite ENNReal liminf/limsup bounds, without a probability-value restriction. `HasPowerLawSmallDeviationRate` records eventual positivity and the limit $\varepsilon^\alpha\log p(\varepsilon)\to C$ for any scalar function; `HasStableProcessEscapeRate` specializes it to stable range-tube probabilities, while `HasStableCenteredCorridorEscapeRate` records the centered-corridor rate in `Stable/SmallDeviation/EscapeRate/PathLaw/Basic`; `PathLaw/Transfer` transfers corridor and escape-rate probabilities between a stable clock path law and a realizing stable Lévy process, using stable path-law uniqueness and the generic Lévy path-law event bridge |
 | Injective matching with pointwise order domination | `Order/DominatingMap` | `Order.DominatingMap objectsToMatch availablePartners objectOrderKey partnerOrderKey` bundles an injection from the objects to match into their available partners and the inequality `partnerOrderKey (f object) ≤ objectOrderKey object`. Mathlib provides the set-map and injectivity predicates separately, and `RelEmbedding` preserves and reflects a relation on one carrier; neither bundles this cross-carrier, two-observation inequality. Cloud slice matching specializes this generic structure. |
 | Fixed-density transformations of measures | `MeasureTheory/Measure/WithDensity.lean` | `Measure.measurable_withDensity_fixed` proves measurability of the map from a variable base measure to its measure with a fixed measurable density. It complements Mathlib’s `measurable_withDensity`, which fixes the base measure and varies the density; the exponential random-measure tilt uses this parameter-dual result. |
 | Lower-tail comparison of measures | `MeasureTheory/Measure/LowerTail` | `Measure.LowerTailDominates μ ν` means $\mu(\operatorname{Iic}(a))\le\nu(\operatorname{Iic}(a))$ at every threshold in any preorder, with no finite-mass or probability assumption. Mathlib’s pointwise measure order and Borel-order uniqueness statements are different interfaces; `Combinatorics/BranchingWalk/Cloud/Order/Slice` specializes this relation to particle Dirac sums and rankwise order. |
@@ -1638,3 +1638,241 @@ of real powers. They supply the power limits, while the retained lemmas
 combine them with a natural-valued horizon difference and an arbitrary
 divergent real scale. The result has no branching or logarithm assumptions;
 no power-limit API is reimplemented.
+
+
+### Independent-increment corridor assembly (2026-12-02)
+
+| Object | Owner | Current role |
+| --- | --- | --- |
+| Physical segments and normalized prefixes | `Probability/Process/Corridor/Segment` | Exact event identities, also at zero horizon; no path regularity. |
+| Translated rational segment laws | `Probability/Process/Path/Skorokhod/Corridor/SegmentStationarity` | `HasIndepIncrements.rationalSegment_identDistrib` supplies the common translated-block law without zero-start or càdlàg assumptions. |
+| Fixed-cut factorization | `Probability/Process/IndepIncrements/Corridor/Concatenation` | Independent increments factor adjacent rational events; a.s. càdlàg paths transfer to full corridors; stationarity is used only for the final longer-horizon comparison. |
+| Full-horizon upper blocks | `Probability/Process/IndepIncrements/Corridor/Blocks` | `Nℓ≤T` gives a range-probability power bound. The floor specialization includes `T<ℓ`, with no regularity or measurable-initial-state premise. |
+| Seven endpoint windows | `Probability/Process/Path/Skorokhod/Corridor/EndpointBlocks` | Deterministic window centres and rational path events; independent of process laws. |
+| Return recurrence and full-horizon lower blocks | `Probability/Process/Path/Skorokhod/Corridor/UniformBlocks/Probability/Return` and `Probability/Process/IndepIncrements/Corridor/EndpointBlocks` | One generic finite-bin recurrence; `T≤Nℓ` covers the terminal incomplete block. Five-bin partition/gluing helpers stay private. No stable scaling, zero start or moment is needed. |
+
+The replaced stable `BlockBounds`, `Blocks/EntranceFactorization` and
+`Blocks/Lower/Return/Basic` modules were removed, not retained as aliases.
+Their direct proofs and original stable time-space normalization are preserved
+in the separate advisory `LiteratureProofTest/Mogulskii1974/{FixedCutCorridors,EndpointBlocks}`
+entries. Stable escape-rate and endpoint clients import the generic owners.
+
+### Canonical range/window law transfers (2026-12-02)
+
+| Object | Owner | Boundary and reuse |
+| --- | --- | --- |
+| Moving spatial scale of convergent càdlàg path laws | `Probability/ConvergenceInDistribution/CadlagPath/Scaling` | The former private corridor calculation is moved here; no positivity, process, or moment hypothesis. Corridor transfer calls it. |
+| Original-process range and open endpoint probabilities | `Probability/Process/Levy/PathLaw/Range` | Identifies events under the existing canonical horizon law, including zero horizon; no additional law construction. |
+| Inverse-time law convergence and event bounds | `Probability/Process/Levy/DomainOfAttraction/Corridor/{InverseTime,BlockEvents}` | The common law theorem owns the norming/functional step. Centered, range and terminal-window comparisons reuse it; no boundary-nullity or additional moment. |
+| Stable open terminal-window rate | `Probability/Process/Stable/SmallDeviation/EscapeRate/PathLaw/Endpoint` | A complete rate theorem from existing half-open window rates, not source-specific binning support. |
+
+All four new modules contain independently useful results and stay outside
+`Lemmas/`. The one-module canonical-evaluation helper is private. The
+unfinished slow-selection/rate assembly remains under the existing principal
+logarithmic-rate proof chain; no new parallel selector is introduced.
+
+### Full-horizon centered rate (2026-12-02)
+
+`Levy/DomainOfAttraction/Corridor/LogarithmicRate` now also owns
+`HasIndepIncrements.corridor_logRate_of_stable_attraction`, the complete centered
+physical-horizon rate and eventual positivity under the existing raw
+attraction assumptions. Its single sibling `Lemmas/LogarithmicRate` chain
+contains the extended `Diagonal`, `BlockComparison`, `BlockRates` and
+`Horizon` assembly. These helpers encode this theorem's fixed seven windows,
+source scale and block counts; they are ordinary internal lemmas. The finite
+minimum argument is a private one-file helper, and uses Mathlib's
+`Finite.exists_min`. No second selector, probability law or generic
+asymptotic framework was added. Reusable corridor factorization, probability
+products, stable escape/endpoint rates and regular variation remain at their
+existing mathematical owners and are called by this proof chain.
+
+
+### Moment-free right-continuous regularization (2026-12-03)
+
+- `Topology/Order/DenseObservations` owns finite order-preserving dense right
+  approximations; no left limits are needed. It replaces the old càdlàg-only
+  module without a parallel implementation or old-name alias.
+- `Topology/Cadlag/Skorokhod/Oscillation/DoubleExcursion/LeftLimits` owns the
+  deterministic complete-metric-space criterion. Its separated-pair helper is
+  private. `Topology/Cadlag/Local` owns countable bounded-horizon gluing.
+- `Path/Regularity/{ShortIncrements,DoubleExcursion}` owns probabilistic
+  right-continuity and outer-measure regularity criteria, independent of the
+  Lévy model and its moments.
+- `IndepIncrements/Maximal/Stationary` owns the finite-grid product and linear
+  short-time tail/maximum results. Its scalar logarithmic estimate is private.
+  The existing `ShortTime` adapter reuses its extracted fixed-window Ottaviani
+  implication. `TwoExcursions/{RightContinuous,Windows,UniformWindows}` owns
+  the generalized all-times and cover inequalities; shared grid geometry is
+  private in `UniformWindows`.
+- `IndepIncrements/Regularity` combines those reusable results under visible
+  hypotheses, with no zero-start assumption. `Levy/Regularity` constructs the
+  existing zero-start predicate; it creates no alternative process or law.
+- These are complete independent mathematical statements and stay outside
+  `Lemmas/`. No new theorem-specific support grouping is needed. The public
+  source rate stays in `Corridor/LogarithmicRate`, with its existing sole
+  `Lemmas/LogarithmicRate` chain. Its raw hypotheses now derive left limits.
+
+
+### Source-process prefixes and canonical increments (2026-12-03)
+
+- `Topology/Cadlag/Skorokhod/Path/Prefix` owns `u ↦ f(ru)` via the existing
+  continuous monotone time-change operation. It keeps the actual endpoint.
+  `MeasureTheory/MeasurableSpace/CadlagPath/Prefix` proves Borel measurability
+  via the existing rational evaluation embedding; it does not assert J₁
+  continuity at jumps. There are eight direct mathematical peers under `Path`.
+- The deterministic constant-corridor objects and uniform/pointwise comparisons
+  have moved unchanged from `.../Probability/StableRate` to
+  `Topology/Cadlag/Skorokhod/PathClass/StepCorridor/Constant`. The source and
+  stable statements share these objects, with no old-name aliases. Probability
+  and stable asymptotics remain in the former owner and import this geometry.
+- `Levy/PathLaw/UnitInterval` owns simultaneous path realization, zero start and
+  independent increments under the canonical law. The former private realization
+  proof in `Range` and redundant zero-start calculation in `Corridor` now call
+  this owner. `Prefix` identifies its physical restrictions and `TerminalLeft`
+  proves endpoint identification and original-space inner/outer event equality.
+  There is no second path law or integer-only prefix object.
+- `Probability/Independence/Law` transports arbitrary-index independence under
+  native `HasLaw`; `IndepIncrements/Law` specializes observations to increments
+  without a path-space or stable-law assumption. The old stable-clock path-map
+  proof now invokes it, removing its independent transport calculation.
+  This replaces an internal law-realization proof, not an external reference's
+  geometric or asymptotic argument.
+- `MeasureTheory/Measure/InnerMeasure` owns a.e. monotonicity and congruence of
+  the existing inner measure, for arbitrary measures and arbitrary sets.
+- All are complete reusable mathematical statements and stay outside `Lemmas/`.
+  No new proof-only grouping or parallel generic framework is introduced.
+
+### Uniform source starting cores (2026-12-03)
+
+`Levy/DomainOfAttraction/Corridor/UniformReturn` is a reusable source-process
+result, outside `Lemmas/`: one positive lower sequence controls all starts in
+the entire inner starting interval on selected slow blocks, without a compactness
+assumption. It reuses native total-boundedness and finite approximation. The finite-family selector
+and its comparisons stay in the sole `Corridor/Lemmas/LogarithmicRate/` proof
+chain. They now accept arbitrary finite translated window families. `Horizon`
+instantiates the original seven windows; no seven-window implementation is
+retained alongside the generalized proof.
+
+The finite-minimum log-limit argument is deterministic and now belongs to
+`Analysis/Asymptotics/Sequence/LogSum`; the old private specialized copy in
+`Horizon` is removed. The shared stable centered/range constant is identified
+once by `IsStableLevyProcess.exists_jointCorridorEscapeRate` under the existing
+stable path-law owner; source rate proofs reuse it. None of these moves puts
+complete reusable mathematics inside `Lemmas/`, introduces a new law, or leaves
+a compatibility alias.
+
+
+### Real-horizon stable-attraction rates (2026-12-03)
+
+The existing `Levy/DomainOfAttraction/Corridor/BlockEvents` public comparisons
+accept real nonnegative horizons. Their integer path-law core is private;
+there are no old-path aliases or parallel real-time implementations. The lower
+comparison uses an inner terminal window at the ceiling time and the existing
+stationary bounded-duration increment limit. The upper comparison restricts the
+full range event to the floor time. Time divergence follows from the positive
+inverse-time ratio and is not an additional input.
+
+The original `Corridor/LogarithmicRate` entry and its single `Lemmas/` chain now
+handle `Tₙ/n→ℓ`, with rate `ℓ*C`, including noninteger remainders and `ℓ=0`.
+The reusable real block-count limit belongs to `Analysis/Asymptotics/Scale/Block/Count`;
+its natural-number cases derive from it. The deterministic return-window
+inclusion belongs to `Process/Corridor/Segment`. Dense pairwise distance bounds
+need only right continuity and a pseudometric state space: their owner is
+`Topology/Order/RightContinuous`, replacing the stronger Skorokhod-specific
+proof without a compatibility alias. The rational-horizon event inclusion uses
+that result. Prescribed-horizon endpoint log rates and finite-partition energy
+assembly remain open; they are not consequences of prefix restriction alone.
+
+
+### Endpoint covers and source terminal steering (2026-12-03)
+
+`IndepIncrements/Corridor/Concatenation` owns the finite-window consequence of
+its existing deterministic-cut return product inequality. Its general finite
+cover permits a narrower prefix corridor and overlapping windows; the scaled
+cover corollary chooses one finite cardinality before spatial scales, cuts and
+continuation times are supplied. This is independent-increment mathematics,
+not stable attraction or a source-specific proof helper, so it stays outside
+`Lemmas/`. Stationarity is needed only to replace the continuation's shifted law.
+
+`Levy/DomainOfAttraction/Corridor/UniformReturn` retains its sole slow-steering
+construction and now also gives its full-horizon normalized logarithmic cost
+zero, derived from its existing local rate and `mₙ/n→0`. The new source entry
+`Corridor/EndpointComparison` derives from that construction and the generic
+finite cover: the same block and constant work for every real total horizon
+`T>mₙ`, with prefix length `T−mₙ`. There is no second steering implementation,
+new Markov law or compatibility alias. The earlier stable endpoint comparison
+has bin-dependent exact-scaling cut times; it is not replaced by an interface
+requiring a common continuation time, which would strengthen its premises.
+The new source comparison does not by itself close endpoint log rates or
+finite-partition energy assembly.
+
+
+### Uniform prescribed-horizon source endpoint rate (2026-12-03)
+
+`Levy/DomainOfAttraction/Corridor/EndpointLogarithmicRate` is the principal
+source endpoint entry. It exposes the native Mathlib `TendstoUniformlyOn`
+not a second notion of uniform rate. It retains the raw right-continuous
+source interface of `Corridor/LogarithmicRate`, deriving càdlàg regularity
+through the same existing constructor. The terminal-window hypothesis is
+only `max(-1,l)<min(1,u)`, and each fixed internal closed starting interval
+has a uniform rate and uniform eventual positivity. No new moments, target
+probability bounds or boundary-nullity premises appear.
+
+Its nonreusable source-specific assembly belongs to the existing single
+`Corridor/Lemmas/` grouping, under `EndpointLogRate/{Lower,Centered,Uniform}`.
+`Lower` combines the terminal comparison with the residual centered rate;
+`Centered` removes corridor/window enlargements; `Uniform` prepends the same
+slow entrance construction and removes the central-width loss. Single-file
+helpers are private. There is one source steering implementation and one
+range-block upper proof: `Lemmas/LogarithmicRate/Horizon` now applies the same
+upper sequence to every translated corridor of the same width. The original
+centered entry calls this strengthened internal interface.
+
+The reusable real residual-horizon bookkeeping belongs to
+`Analysis/Asymptotics/Scale/Block/Length`. Its old natural-number comparisons
+and subtraction limits now derive from the nonnegative-real version, instead
+of retaining parallel proofs. Stable and discrete-walk path-class kernels are
+not forced to use a source theorem with stronger process/attraction inputs.
+
+
+### Actual-source finite partition lower energy (2026-12-03)
+
+`Levy/PathLaw/Partition/Return` identifies canonical nonuniform real-time cell
+return laws using stationary increments. `Levy/DomainOfAttraction/Partition/Return`
+proves the actual-source cell endpoint rate; `Lemmas/Lower` combines cells and removes
+incoming-core loss; `Energy` exposes the exact lower energy integral. These
+are complete results about source process laws. The one-use prescribed-width
+assembly is private inside Energy; the center/radius finite-core assembly is
+internal cross-file support in the source partition’s single `Lemmas/` group. No source-specific support is exported as
+a general geometric API, and no duplicate stable/source gluing proof remains.
+The upper energy bound and general path-class theorem remain open.
+
+
+### Source finite-partition upper and exact energy (2026-12-03)
+
+`Levy/DomainOfAttraction/Partition/Energy` now owns the matching upper bound
+and exact finite-step energy limit. `Partition/Lemmas/UpperCell` is internal
+source-sequence support. Native cell increment `IdentDistrib` belongs to
+`Levy/PathLaw/Partition/Increment`; Ioc-return and range transports derive
+from it, with no parallel canonical law. `Levy/PathLaw/Range` applies the
+canonical full-path range identity to the generic complete-block bound.
+`IndepIncrements/Corridor/Blocks` owns that single bound for arbitrary events
+with a.e. uniform oscillation control; the existing corridor theorem derives
+from it. The source Horizon helper reuses its original slow upper sequence
+for both corridor and range events. Deterministic scaled-corridor inclusion
+now belongs to generic Path partition Range, with no Stable-path alias.
+General M-class finite-union/approximation assembly remains open.
+
+
+### Actual-source general relative M rate (2026-12-03)
+
+`Levy/DomainOfAttraction/PathClass/Rate` owns finite-union and general relative
+M rates of the actual homogeneous process. The scalar sign conversion and source step/finite-union rate-data
+adapters used only in this module are private. The module reuses Mathlib
+`Measure.map_apply₀` for null-measurable source-law transport, the existing
+finite-union theorem, and the existing relative energy convergence/uniqueness
+and inner/outer squeeze. Terminal-left modification is an internal proof
+representation; the public events use the original canonical source path and
+original probability space. No second M structure, law or approximation
+implementation, public compatibility alias or extra source moment condition
+was added. The historical Mogulskii theorem entry imports this result owner.

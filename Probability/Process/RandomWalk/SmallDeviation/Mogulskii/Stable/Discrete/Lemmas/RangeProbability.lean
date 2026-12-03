@@ -98,7 +98,8 @@ lemma eventually_partialSumRangeOscillationLTProbability_pos_and_rateLog_cobound
   have hscaledRateZero : Tendsto scaledRate atTop (𝓝 0) := by
     simpa [scaledRate] using
       tendsto_stableSmallDeviationRate_zero_of_slowVariation
-        hcellScale.stableNorming hcellScale.scale_tendsto_atTop
+        hcellScale.stableNorming.2.1 hcellScale.stableNorming.2.2
+        hcellScale.scale_tendsto_atTop
         hcellScale.scale_div_normalization_tendsto_zero hα hα₂ hslow
   have hreturn := stableEscapeRate_eventually_positive_and_log_cobounded
     hcellScale hα hα₂ hslow hscaledRateZero hEscape hX hcdf hDOA htightBase
