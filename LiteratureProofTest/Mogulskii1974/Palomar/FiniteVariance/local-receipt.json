@@ -1,0 +1,31 @@
+{
+  "base": "e2aca3b72fc78ee921108011f7b0a5e609ebfee0",
+  "scope": "local workflow fixture; not a formal submission target",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "pins": {
+    "mathlib": "26573066084e6e2aa8526ea358bc43b66d96f970",
+    "BrownianMotion": "baaa2468da869e15e1654cbe416e55a5dc9d08b5"
+  },
+  "results": {
+    "production_candidate_build": 0,
+    "independent_Challenge_Solution_build": 0,
+    "local_unsandboxed_comparator": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "full_required_tooling": 1
+  },
+  "limits": [
+    "Official sandbox requires Linux; Docker daemon unavailable locally.",
+    "202 owned files need module/visibility migration.",
+    "CI cache tests still require deleted Vendor checkouts.",
+    "Noncentered research theorems are pending in the original mathematical workstream."
+  ],
+  "commands": [
+    "python3 LiteratureProofTest/Mogulskii1974/Palomar/FiniteVariance/materialize.py",
+    "lake -d .lake/palomar-candidate build Challenge Solution",
+    "cd .lake/palomar-candidate && lake comparator --config comparator.json --inadvisably-no-sandbox"
+  ]
+}

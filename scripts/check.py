@@ -237,7 +237,7 @@ def main():
     report = {'commit': git('rev-parse', 'HEAD'), 'dirty': bool(git('status', '--porcelain')),
               'scope': scope, 'reasons': reasons, 'changed': changed, 'import_graph': graph_info,
               'toolchain': (ROOT / 'lean-toolchain').read_text().strip(),
-              'mathlib': git('-C', 'Vendor/Mathlib', 'rev-parse', 'HEAD'),
+              'mathlib': git('-C', '.lake/packages/mathlib', 'rev-parse', 'HEAD'),
               'platform': platform.platform(), 'jobs': args.jobs,
               'planning_wall_seconds': time.perf_counter() - started,
               'lean_threads': os.environ.get('LEAN_NUM_THREADS', '2'),

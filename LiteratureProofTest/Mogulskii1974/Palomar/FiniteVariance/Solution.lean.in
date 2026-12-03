@@ -1,0 +1,66 @@
+/-
+Copyright (c) 2026 WANG Yiyang. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: WANG Yiyang
+-/
+module
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Normal.ContinuousBoundary
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.MeasureTheory.Constructions.UnitInterval
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+open Filter MeasureTheory
+open scoped Topology BigOperators
+namespace MogulskiiFiniteVariance
+/-- Continuous-corridor specialization of Mogul'skii (1974), Theorem 3.
+Time 1 uses the left limit, hence the sum of n-1 increments. -/
+public theorem corridor_rate
+    (ν : Measure ℝ) [IsProbabilityMeasure ν] (scale : ℕ → ℝ)
+    (hscale : Tendsto scale atTop atTop)
+    (hsmall : Tendsto (fun n => scale n / Real.sqrt n) atTop (𝓝 0))
+    (hmean : ∫ x, x ∂ν = 0) (hvariance : 0 < ∫ x, x ^ 2 ∂ν)
+    (lower upper : C(unitInterval, ℝ))
+    (hwidth : ∀ t, lower t < upper t)
+    (hlower : lower ⊥ < 0) (hupper : 0 < upper ⊥) :
+    let event := fun n : ℕ => {ξ : ℕ → ℝ | ∀ t : unitInterval,
+      let value := (scale n)⁻¹ * ∑ k ∈ Finset.range
+        (if t = ⊤ then n - 1 else ⌊(n : ℝ) * (t : ℝ)⌋₊), ξ k
+      lower t < value ∧ value < upper t}
+    Tendsto (fun n : ℕ => scale n ^ 2 / (n : ℝ) * Real.log
+      ((Measure.infinitePi (fun _ : ℕ => ν)) (event n)).toReal)
+      atTop (𝓝 (-(Real.pi ^ 2) / 2 * (∫ x, x ^ 2 ∂ν) *
+        ∫ t : unitInterval, (upper t - lower t) ^ (-(2 : ℝ)) ∂volume)) := by
+  dsimp only
+  have h := ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.centeredFiniteVariance_sourceRelativeContinuousBoundaryProbabilityRate
+    (Asymptotics.IsSmallDeviationScale.of_tendsto hscale hsmall) hmean hvariance lower upper hwidth hlower hupper
+  apply h.2.congr'
+  filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
+  congr 3
+  simp only [ProbabilityTheory.iidSequenceLaw]
+  apply congrArg (Measure.infinitePi (fun _ : ℕ => ν))
+  ext ξ
+  simp only [Skorokhod.PathClass.StepCorridor.relativeContinuousBoundaryCorridorSet,
+    Set.mem_inter_iff, Skorokhod.PathClass.StepCorridor.continuousBoundaryCorridorSet,
+    Set.mem_ofPred_eq]
+  have hpath : ProbabilityTheory.RandomWalk.terminalLeftNormalizedStepCadlagPathIcc scale n ξ ∈ Skorokhod.terminalLeftPathSpace :=
+    Skorokhod.terminalLeftPath_mem_space _
+  have hzero : ProbabilityTheory.RandomWalk.terminalLeftNormalizedStepCadlagPathIcc scale n ξ ⊥ = 0 := by
+    rw [ProbabilityTheory.RandomWalk.terminalLeftNormalizedStepCadlagPathIcc_apply_of_ne_top]
+    · simp [ProbabilityTheory.RandomWalk.normalizedStepPath]
+    · norm_num [unitInterval]
+  have hv (t : unitInterval) :
+      ProbabilityTheory.RandomWalk.terminalLeftNormalizedStepCadlagPathIcc scale n ξ t =
+        (scale n)⁻¹ * ∑ k ∈ Finset.range
+          (if t = ⊤ then n - 1 else ⌊(n : ℝ) * (t : ℝ)⌋₊), ξ k := by
+    by_cases ht : t = ⊤
+    · subst t
+      simpa [AdditivePath.displacement] using
+        ProbabilityTheory.RandomWalk.terminalLeftNormalizedStepCadlagPathIcc_apply_top scale hn ξ
+    · rw [ProbabilityTheory.RandomWalk.terminalLeftNormalizedStepCadlagPathIcc_apply_of_ne_top scale n ξ ht]
+      simp [ht, ProbabilityTheory.RandomWalk.normalizedStepPath, AdditivePath.displacement]
+  simp only [hpath, hzero, true_and, hv]
+end MogulskiiFiniteVariance

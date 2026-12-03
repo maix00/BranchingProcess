@@ -8,13 +8,13 @@ defaultTargets = ["BranchingProcess"]
 
 [[require]]
 name = "BrownianMotion"
-path = "Vendor/BrownianMotion"
-# BrownianMotion is pinned by the Git submodule at Vendor/BrownianMotion.
+git = "https://github.com/maix00/brownian-motion.git"
+rev = "baaa2468da869e15e1654cbe416e55a5dc9d08b5"
 
 [[require]]
 name = "mathlib"
-path = "Vendor/Mathlib"
-# Mathlib is pinned by the Git submodule at Vendor/Mathlib.
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "26573066084e6e2aa8526ea358bc43b66d96f970"
 
 [[lean_lib]]
 name = "BranchingProcess"

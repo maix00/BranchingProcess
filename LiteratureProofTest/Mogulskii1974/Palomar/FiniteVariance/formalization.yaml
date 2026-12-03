@@ -1,0 +1,56 @@
+version: v0.4
+project:
+  name: Mogulskii finite-variance continuous-corridor rate
+  description: >-
+    The continuous-boundary corridor specialization of Mogulskii's finite-variance
+    small-deviation theorem, for centered iid real increments of positive finite
+    variance and widths diverging more slowly than sqrt(n). The endpoint uses
+    the source's terminal-left convention. This entry does not claim the general
+    relative-M path-class theorem or the stable-process Theorem 4.
+  authors: [WANG Yiyang]
+  license: Apache-2.0
+  responsible_maintainers: [WANG Yiyang]
+classification:
+  arxiv: [math.PR]
+  msc2020: ['60F10', '60G50']
+sources:
+  - title: Small Deviations in a Space of Trajectories
+    authors: [A. A. Mogulskii]
+    id: doi:10.1137/1119081
+    type: article
+    relationship: formalizes
+    location: Theory of Probability and Its Applications 19(4) (1975), 726–736
+    note: >-
+      Translation of the 1974 Russian original, 19(4), 755–765;
+      result numbering Theorem 3, section 4, p. 764 refers to the Russian edition.
+      Only the continuous-corridor specialization is compared here.
+status:
+  scope: >-
+    Locally compiled independent statement and adapter; local unsandboxed Comparator and default kernel accepted it. Official Linux
+    sandboxed Comparator and Palomar source/dependency checks remain unverified.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: agent
+      tool_setup: Codex; Lean compiler and tactics; existing BranchingProcess proof
+  notes: >-
+    Human-directed development. Full historical automation costs and model
+    provenance have not been reconstructed. This draft does not assert external review.
+fidelity:
+  divergences: >-
+    Records the continuous-boundary specialization, not the full relative-M
+    theorem. Terminal-left endpoint is explicit; no additional increment moments.
+review:
+  status: self-assessed
+  notes: >-
+    Local statement typechecking and event-identification adapter checked.
+    Metadata is preparation only; no registry submission or independent review.
+alignment:
+  namespace: MogulskiiFiniteVariance
+  statements:
+    - source: Mogulskii (1974), Theorem 3, continuous-corridor specialization
+      lean: MogulskiiFiniteVariance.corridor_rate
+      module: Solution
+      status: proved

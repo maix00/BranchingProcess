@@ -1,0 +1,37 @@
+/-
+Copyright (c) 2026 WANG Yiyang. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: WANG Yiyang
+-/
+module
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.MeasureTheory.Constructions.UnitInterval
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+open Filter MeasureTheory
+open scoped Topology BigOperators
+namespace MogulskiiFiniteVariance
+/-- Continuous-corridor specialization of Mogul'skii (1974), Theorem 3.
+Time 1 uses the left limit, hence the sum of n-1 increments. -/
+public theorem corridor_rate
+    (ν : Measure ℝ) [IsProbabilityMeasure ν] (scale : ℕ → ℝ)
+    (hscale : Tendsto scale atTop atTop)
+    (hsmall : Tendsto (fun n => scale n / Real.sqrt n) atTop (𝓝 0))
+    (hmean : ∫ x, x ∂ν = 0) (hvariance : 0 < ∫ x, x ^ 2 ∂ν)
+    (lower upper : C(unitInterval, ℝ))
+    (hwidth : ∀ t, lower t < upper t)
+    (hlower : lower ⊥ < 0) (hupper : 0 < upper ⊥) :
+    let event := fun n : ℕ => {ξ : ℕ → ℝ | ∀ t : unitInterval,
+      let value := (scale n)⁻¹ * ∑ k ∈ Finset.range
+        (if t = ⊤ then n - 1 else ⌊(n : ℝ) * (t : ℝ)⌋₊), ξ k
+      lower t < value ∧ value < upper t}
+    Tendsto (fun n : ℕ => scale n ^ 2 / (n : ℝ) * Real.log
+      ((Measure.infinitePi (fun _ : ℕ => ν)) (event n)).toReal)
+      atTop (𝓝 (-(Real.pi ^ 2) / 2 * (∫ x, x ^ 2 ∂ν) *
+        ∫ t : unitInterval, (upper t - lower t) ^ (-(2 : ℝ)) ∂volume)) := by
+  sorry
+end MogulskiiFiniteVariance
