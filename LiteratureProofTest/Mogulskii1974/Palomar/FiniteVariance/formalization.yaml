@@ -26,7 +26,7 @@ sources:
       Only the continuous-corridor specialization is compared here.
 status:
   scope: >-
-    Locally compiled independent statement and adapter; local unsandboxed Comparator and default kernel accepted it. Official Linux
+    Locally compiled independent statement and adapter; local unsandboxed Comparator, Lean default kernel and NanoDa accepted it. Official Linux
     sandboxed Comparator and Palomar source/dependency checks remain unverified.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -45,7 +45,7 @@ fidelity:
 review:
   status: self-assessed
   notes: >-
-    Local statement typechecking and event-identification adapter checked.
+    Local statement typechecking, event-identification adapter and NanoDa checked.
     Metadata is preparation only; no registry submission or independent review.
 alignment:
   namespace: MogulskiiFiniteVariance

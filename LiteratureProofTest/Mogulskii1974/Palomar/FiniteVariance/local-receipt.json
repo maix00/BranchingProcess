@@ -72,5 +72,19 @@
       ".lake/palomar-latest-comparator.log"
     ],
     "local_unsandboxed_comparator_exit": 0
+  },
+  "nanoda_validation": {
+    "preparation_base": "a754c17c0d32aa8fea58a332ff7ccee71b099cfd",
+    "command": "cd .lake/palomar-candidate && lake env lake comparator --config comparator.json --inadvisably-no-sandbox",
+    "exit_code": 0,
+    "nanoda_accepted": true,
+    "lean_default_kernel_accepted": true,
+    "nanoda_version": "0.4.17",
+    "toolchain_binary_sha256": "85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c",
+    "log": ".lake/palomar-nanoda-comparator.log",
+    "sandboxed": false,
+    "startup_note": "A direct lake comparator invocation could not find nanoda_bin on PATH; lake env resolves the toolchain binary. The failure is retained in .lake/palomar-nanoda-startup.log.",
+    "minimum_toolchain_verified": "v4.35.0-rc2",
+    "toolchain_minimum_source": "https://raw.githubusercontent.com/PalomarRegistry/PalomarSubmission/main/toolchains.json"
   }
 }
