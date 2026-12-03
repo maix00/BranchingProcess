@@ -1217,3 +1217,129 @@ One earlier full-check invocation was deliberately stopped before final public
 entry imports were frozen; only the final successful invocations above are
 acceptance evidence. Neither remote CI nor final noncentered limits are claimed
 by these local verification results.
+
+
+## Original-coordinate endpoint and speed assembly (2026-12-03)
+
+### Exact raw assumptions and conclusions
+
+The two original-model public entries accept a raw probability measure `μ` on
+`Step ℕ ℝ`, nonempty reproduction and real `β>0`, `v`, `σ_Y>0`, with:
+
+1. `Φ(β)=∫W_real(-β)dμ=exp(-βv)`. This is finite and positive, is equivalent
+   to `v=-log Φ(β)/β`, and does **not** assert `Φ(β)=1`.
+2. `Q_β=exp(βv) • tiltedPotentialLaw realPotential (-β) μ`, a probability
+   measure derived from (1), with `Y=β(X-v)` centered and second moment
+   `σ_Y²>0`. The new canonical normalization theorem identifies this `Q_β`;
+   it is not an unrelated probability-law input. Positive real second moment
+   excludes the nonintegrable/default-zero Bochner case; the probability law
+   then also supplies integrability of the first moment. No derivatives or
+   neighborhood exponential moments are used.
+3. `x² Qhat_raw{log W_β+βX_I>x}→0` under the original unnormalized joint
+   family/child tilt. Its finite positive normalization changes this limit by
+   only a constant. The whole family and distinguished child remain dependent.
+4. The positive part of the actual physical minimum of a raw offspring family
+   is integrable, read by the canonical complete rank ordering. The null
+   off-domain fallback is harmless. No raw negative-part, fourth, positive
+   exponential leftmost moment, or cross-child weight moment is an input.
+
+The rank ordering is constructed internally from the finite Laplace quantity.
+The public actual-model entries do not ask for a `StepLaw`, ordered raw slots,
+or an assumed raw/sorted process-law equivalence. Nonempty reproduction is
+separate from centering; supercriticality is derived inside the existing
+centered theorem and is not supplied to the new wrappers.
+
+For `m_N=floor(N^a)`, zero initial positions, `0≤a≤1` and integer horizons
+`H_N/log³N→t>0`, the original-law endpoint theorem gives
+`(M_(H_N)-v H_N)/log N → (-a+π²σ_Y²t/2)/β` in `L¹`.
+This is convergence along the stated endpoint/time sequences, not convergence
+of a path supremum or a functional path-space norm.
+
+For each positive capacity and every deterministic nonempty initial vector
+of size at most capacity, the original-law speed theorem gives a common
+almost-sure and `L¹` speed `v_N`, with
+`(log N)²(v_N-v)→π²σ_Y²/(2β)`. The speed at zero capacity is irrelevant to
+both quantified initial conditions and the large-capacity limit.
+
+### Reused proof route and API boundaries
+
+- Native measure scalar multiplication and pushforward identify the exact
+  one-generation family and scalar laws under `aφ+b`, without normalization,
+  finite-family or finite-measure assumptions. The normalized original
+  intensity is a native scaled measure, not a parallel spinal definition.
+- The relative family mark is `log W_β+βX_I`: its affine shift cancels on
+  surviving finite-weight families. Almost-sure finite weight already gives this domain
+  under the original joint tilt, without finite expected weight, using its existing family
+  marginal and native absolute continuity. General measure-owner lemmas
+  transfer quadratic tails under a.e. equality and finite positive scaling;
+  no extra family-log moment is inserted.
+- The endpoint proof first uses native `IdentDistrib` for complete actual
+  endpoint paths, then restricts from countably many roots to the finite
+  initial population and reads the specified endpoint. The speed proof uses
+  the complete path law to transfer the **a.s.** convergence event; equality
+  of separate endpoint laws would not suffice for that step. Native
+  `IdentDistrib.eLpNorm_eq` and constant-scalar seminorm identities transfer
+  both `L¹` conclusions. No same-old-address tree permutation is assumed.
+- Both public entries call the existing centered main theorems. Their short
+  canonical-ordering/normalization setup uses the same constructors and law
+  identities. There is no second proof of centered restart or branching tails.
+
+### Provenance and unclaimed extensions
+
+The affine route is Jaffuel (2012), §1 p. 990; the centered finite-variance
+restart/two-stage mathematics retains WANG Yiyang's unpublished thesis route
+and human guidance, and the weak reproductive condition retains Mallein's
+arXiv:1503.03762v2 (1.9) provenance. This checkpoint's Lean proof assembly and
+interface generalization are AI-assisted; source mathematical authorship,
+formalization authorship and independent review remain distinct. This is not
+an assertion of novelty of affine normalization or the original centered
+result. Aïdékon–Hu arXiv:2512.23266 is a separate original special-case source;
+it is not evidence for the full general stable extension.
+
+A variational identity `v=-inf_(s>0) ψ(s)/s`, differentiability corollaries,
+random heavy-tailed initial clouds, uniform path `L¹` convergence and the full
+Mallein stable-spine speed theorem are **not** claimed here. The read-only
+Palomar audit `5b0946ea5` was consulted without importing external proofs or
+modifying its independent worktree. It flags the v2 (1.6)–(1.7) normalizer
+assertion for exact collation with the journal edition. No norming correction
+has been silently imposed. Completing the full Mallein article, independent
+source-faithful tests and a rigorous stable-regime restart audit remains a
+required next milestone; no external registration was submitted.
+
+
+The publication collation was retried through the official MathNet tvp5117
+record and the English DOI 10.1137/S0040585X97T988611. The MathNet record
+identifies the 2017 original edition, pp. 365–392, and the 2018 English edition,
+pp. 295–318. An initial web response advertised a PDF, but subsequent retrieval
+and page inspection failed; a direct fetch ended in an SSL EOF. Thus no
+published formula was actually verified. The arXiv v2 HTML independently retains
+`Y` in (1.6) and the `X` attraction assertion in (1.7). These observations do
+not authorize substituting an `X`-based normalizer without source collation.
+The current finite-variance raw theorems use the directly specified
+`σ_Y²` of `β(X-v)` and do not depend on that unresolved stable norming assertion.
+
+
+### Final acceptance of this assembly
+
+Focused `BranchingProcessTest.Branching.NoncenteredEndpointSpeed` compiled,
+including ten named production axiom reports, arbitrary raw laws and original
+critical-tilt hypotheses, negative affine slope for the law-only identity,
+empty laws for the reproductive-tail equivalence, an absent slot zero with a
+present slot one, and the tail equivalence with only almost-sure finite weight.
+The last condition was weakened after an earlier successful full run; the
+final source uses no finite expected family-weight premise in that general lemma.
+
+Final required command: `python3 scripts/check.py --scope full --output-dir
+.lake/noncentered-endpoint-speed-final-required`, exit 0, total wall
+231.17s. All 83 tooling tests, static components/pages,
+12,461 build tasks, visualizers, 194 Lean regressions with exact axiom audits,
+import boundaries and style over 2,005 modules passed. Final serial literature
+command: `python3 scripts/check.py --scope literature --output-dir
+.lake/noncentered-endpoint-speed-final-literature`, exit 0, all 17 entries;
+proof-step wall 72.40s / child CPU
+88.47s. Per-step timings and compiler output
+are retained in those ignored report directories. No Lean source changed during
+the final required/literature runs; subsequent changes were acceptance/status
+prose only. Pinned Lean/Mathlib/BrownianMotion revisions are unchanged.
+The original-model finite-variance main entries are locally verified; neither
+remote CI success, complete Mallein coverage nor official registration is implied.
