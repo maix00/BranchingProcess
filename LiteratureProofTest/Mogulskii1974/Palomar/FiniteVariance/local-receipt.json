@@ -86,5 +86,22 @@
     "startup_note": "A direct lake comparator invocation could not find nanoda_bin on PATH; lake env resolves the toolchain binary. The failure is retained in .lake/palomar-nanoda-startup.log.",
     "minimum_toolchain_verified": "v4.35.0-rc2",
     "toolchain_minimum_source": "https://raw.githubusercontent.com/PalomarRegistry/PalomarSubmission/main/toolchains.json"
+  },
+  "branchproc_migration": {
+    "validated_code_commit": "92cf9b4613573a0c4bea20d1f7d574c6fcdc75e3",
+    "build": 0,
+    "comparator": 0,
+    "nanoda": "accepted",
+    "lean_default_kernel": "accepted",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "metadata_schema_errors": 0,
+    "sandbox": "disabled local macOS workflow check, not official verification or registration",
+    "challenge_template": "unchanged",
+    "formal_candidates": "Noncentered N-BRW final hypothesis transport/limit assembly still pending.",
+    "receipt": "docs/development/branchproc-migration-receipt.json"
   }
 }

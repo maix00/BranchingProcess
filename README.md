@@ -5,6 +5,11 @@ selection, and random-walk small deviations. The tables below list principal
 objects and results. Every theorem retains its hypotheses in its Lean signature;
 proof-support declarations are documented in their owning modules.
 
+The Lake package is `BranchingProcess`; public modules and library-owned
+declarations use `BranchProc`. Import `BranchProc` for the public umbrella, or
+a narrow module such as `BranchProc.Combinatorics.BranchingWalk.Walk.Basic`.
+Native Mathlib declarations keep their upstream names.
+
 Project site: [overview](https://maix00.github.io/BranchingProcess/),
 [mathematical index](https://maix00.github.io/BranchingProcess/mathematics/),
 [selected Lean API](https://maix00.github.io/BranchingProcess/api/), and
@@ -126,9 +131,10 @@ independent field law to the ordered field law. This does not itself relabel
 whole-tree descendants or prove affine covariance of the selected process.
 The actual selected-process affine trajectory law under `Y=θ(X−v*)` is now
 proved directly from mark-map field pushforwards. The
-[speed audit](docs/architecture/NONCENTERED_SPEED_AUDIT.md) records the remaining
-raw-versus-sorted selected-trajectory law identity before the original-model
-speed entry can be claimed. Sorting assumptions,
+[speed audit](docs/architecture/NONCENTERED_SPEED_AUDIT.md) records the proved raw/sorted position and endpoint trajectory laws and the
+remaining transport of weak-tail and moment hypotheses into the normalized
+limit theorems. The original-model noncentered L¹/speed assembly is not yet
+claimed. Sorting assumptions,
 fixed-N speed assumptions and critical-correction assumptions remain distinct.
 
 The conditional endpoint and speed declarations follow Theorems 1.1 and 1.2

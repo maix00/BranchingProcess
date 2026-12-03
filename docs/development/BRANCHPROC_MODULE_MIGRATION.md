@@ -1,6 +1,6 @@
 # Coordinated BranchProc module-root migration
 
-Status: implementation and verification in progress, 2026-12-03. Main integration was accepted through
+Status: local migration acceptance completed, 2026-12-03; remote CI/main publication is separate. Main integration was accepted through
 [PR #18](https://github.com/maix00/BranchingProcess/pull/18), merge commit
 `8ae10892936c1ec8d12a3a76bc6c06a318cbade1`, tree
 `863d088f2ea304fe62e53ece2ac18c143da80641`. Its required build and independent
@@ -25,8 +25,7 @@ match. The proof owner stopped writing old paths. The preparation branch merged
 that checkpoint as `9d0943b3`, retained the fixed public Git dependencies and
 module-system conversions, and passed the pre-move production, test-library and
 literature-library builds. `cff5af78` saves the mechanical move, not an accepted
-release. The single migration owner is completing the checks below before
-handoff. No frozen thesis source or PDF is part of this work.
+release. The migration owner completed the local checks recorded below before handoff. No frozen thesis source or PDF is part of this work.
 
 The repository and Lake package remain `BranchingProcess`. Move the eight
 production roots Algebra, Analysis, Combinatorics, LinearAlgebra, MeasureTheory,
@@ -214,3 +213,63 @@ declaration names would create false source links and mismatched provenance.
 Likewise retain the versioned simulation/tool distribution's original SHA and
 installation instructions. These historical JSON/text records are not Lean
 compatibility modules or parallel public interfaces.
+
+## Accepted local baseline and handoff
+
+The tested code is `92cf9b4613573a0c4bea20d1f7d574c6fcdc75e3`.
+The subsequent receipt/documentation commit preserves that mathematical tree.
+The [machine-readable receipt](branchproc-migration-receipt.json) records actual
+exit statuses, commands, input/log hashes and the module census. The
+[compressed declaration map](branchproc-declaration-map.tsv.gz) gives all 9,904
+exported before/after names and defining modules. Exact native expression-type
+comparison has zero missing, additional or changed signatures. It preserves
+argument order, implicit/explicit binder kinds and every hypothesis; binder
+names, metadata, universe-parameter names and audited constants are normalized.
+This is not a claim of byte-identical proof terms. The full Lean build and named
+axiom regressions verify the relocated proofs.
+
+The thirteen [generated-name exceptions](branchproc-generated-name-exceptions.json)
+are five automatically named local instances (all remain under BranchProc) and
+eight `congr_simp` auxiliaries regenerated for unchanged upstream parents.
+There are no legacy mathematical aliases. The CLI root `main` is a separate
+external tool-interface requirement of `lean --run`.
+
+The old 1,997 source modules map bijectively to `BranchProc.M`. The public
+umbrella adds no declarations and does not directly re-export Lemmas modules.
+Full required checks passed: 83 tooling tests, production build, six visualizer
+objects, all 193 regressions and exact named axiom inventories, import boundaries
+and style on 1,998 modules including the umbrella. All 17 advisory literature
+entries passed separately. A clean narrow-speed plan selects that leaf, the
+umbrella and two related tests. Independent downstream Leaf/Umbrella builds pass
+after preserving old compiled roots outside Lean's search path; importing an old
+module fails as intended.
+
+Website generation and desktop/mobile browser QA pass. All 23 sitemap URLs and
+curated IDs are unchanged. Live Lean source links use their own exact snapshot,
+`a0182c7c46fa32930ce221b019e88eea05035d72`; every Git commit:path was checked.
+Simulation/tool and readable-proof snapshots retain their independent original
+revisions and matching installation instructions.
+
+The independent local Mogulskii workflow fixture builds with an unchanged
+Challenge, and Comparator, Lean's default kernel and NanoDa accept the adapter.
+The macOS Comparator run is explicitly unsandboxed, not official Palomar
+verification. Noncentered research candidates still await the raw-to-normalized
+hypothesis transport and final limit assembly.
+
+To reproduce the signature audit, build the frozen pre-move checkpoint and new
+tree in separate worktrees, run the native inventory CLI on each owned module
+list, and use the baseline private inventory to map hidden constants:
+
+```sh
+python3 scripts/verify-branchproc-migration.py \
+  --before BEFORE_PUBLIC.jsonl --after AFTER_PUBLIC.jsonl \
+  --private-before BEFORE_PRIVATE.jsonl \
+  --output AUDIT.json --map-output DECLARATIONS.tsv.gz
+```
+
+Resume mathematical work in a new standalone worktree from the published
+migration commit, with `import BranchProc...` and `BranchProc...` declarations.
+Keep the frozen thesis-root checkout untouched: do not switch that root to a
+standalone library commit or copy its old Vendor-based Lake configuration back.
+Main publication uses protected PR checks, without force push or changed branch
+protection.
