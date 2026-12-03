@@ -2560,7 +2560,25 @@
         "Combinatorics.Branching.Population.measurable_selectedOffspringCountingMeasure",
         "ProbabilityTheory.BranchingRandomWalk.StepLaw.selectedOffspringCountingMeasure_law",
         "ProbabilityTheory.BranchingRandomWalk.StepLaw.selectedOffspringCountingMeasure_jointLaw",
-        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_batchLaw_on_cell"
+        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_batchLaw_on_cell",
+        "Combinatorics.Branching.Step.filterMap",
+        "Combinatorics.Branching.Step.filterMap_apply",
+        "Combinatorics.Branching.Step.filterMap_measurable",
+        "Combinatorics.Branching.Step.filterMap_some",
+        "Combinatorics.Branching.stepPointMeasure_filterMap_apply",
+        "Combinatorics.Branching.stepPointMeasure_filterMap_congr",
+        "Combinatorics.Branching.Step.isLeftLocallyFinite_iff_pointMeasure_Iic_lt_top",
+        "Combinatorics.Selection.NSelection.IsFirstNBy.countingMeasure_eq_of_bijOn",
+        "Combinatorics.Branching.Population.selectedOffspring_isLowerFiniteBy",
+        "Combinatorics.Branching.Population.selectedOffspring_pointMeasure_congr",
+        "Combinatorics.Branching.Population.selectedOffspringCountingMeasure_reindex",
+        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_countingMeasure_succ_on_cell",
+        "Combinatorics.Selection.NSelection.valueAtRankBy?",
+        "Combinatorics.Selection.NSelection.valueAtRankBy?_eq_none_iff",
+        "Combinatorics.Selection.NSelection.valueAtRankBy?_eq_of_thresholdCounts",
+        "Combinatorics.Selection.NSelection.valueAtRankBy?_eq_of_countingMeasure",
+        "Combinatorics.Selection.NSelection.measurable_valueAtRankBy?",
+        "MeasureTheory.Measure.measurable_finsetDiracSum"
       ]
     }
   }

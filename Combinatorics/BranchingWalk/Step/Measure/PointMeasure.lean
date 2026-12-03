@@ -54,6 +54,9 @@ extended child count:
   values over slots. `stepAtomMeasure_univ` gives the mass of one slot.
 - `stepAtomMeasure_measurable` and `stepPointMeasure_measurable` prove
   measurability of these observations, with countable slots for the latter.
+- `stepPointMeasure_filterMap_apply` evaluates partial mark images;
+  `stepPointMeasure_filterMap_congr` preserves equality through any measurable
+  partial mark map, including the map discarding all children.
 - `stepPointMeasure_map` states
   `stepPointMeasure (ξ.map f) = (stepPointMeasure ξ).map f` for measurable
   `f`; `stepPointMeasure_univ` identifies total mass with `ξ.childCount`.
@@ -129,17 +132,42 @@ theorem stepPointMeasure_measurable {ι X : Type*} [Countable ι] [MeasurableSpa
   change Measurable (Measure.iOptionDiracSum : (Step ι X) → Measure X)
   exact Measure.iOptionDiracSum_measurable
 
+/-- A partial mark map counts precisely the raw marks whose images lie in
+`some '' s`; this includes maps which discard every child. -/
+theorem stepPointMeasure_filterMap_apply {ι X Y : Type*} [MeasurableSpace X]
+    [MeasurableSpace Y] (f : X → Option Y) (hf : Measurable f) (ξ : Step ι X)
+    (s : Set Y) (hs : MeasurableSet s) :
+    stepPointMeasure (ξ.filterMap f) s = stepPointMeasure ξ (f ⁻¹' (some '' s)) := by
+  rw [stepPointMeasure_apply _ s hs,
+    stepPointMeasure_apply _ _ (hf (measurableSet_option_some_image hs))]
+  apply tsum_congr
+  intro i
+  cases h : ξ i with
+  | none => simp [Step.filterMap, h]
+  | some x => cases hx : f x <;> simp [Step.filterMap, h, hx]
+
+/-- Equal raw mark measures stay equal after any measurable partial mark map.
+Repeated images retain their multiplicity, and discarded marks contribute zero. -/
+theorem stepPointMeasure_filterMap_congr {ι κ X Y : Type*} [MeasurableSpace X]
+    [MeasurableSpace Y] (f : X → Option Y) (hf : Measurable f)
+    {ξ : Step ι X} {ζ : Step κ X} (h : stepPointMeasure ξ = stepPointMeasure ζ) :
+    stepPointMeasure (ξ.filterMap f) = stepPointMeasure (ζ.filterMap f) := by
+  ext s hs
+  rw [stepPointMeasure_filterMap_apply f hf ξ s hs,
+    stepPointMeasure_filterMap_apply f hf ζ s hs, h]
+
 /-- Mapping each child mark pushes the step's point measure forward through
 the same map. Multiplicity and empty configurations are both preserved. -/
 theorem stepPointMeasure_map {ι X Y : Type*} [MeasurableSpace X]
     [MeasurableSpace Y] (f : X → Y) (hf : Measurable f) (ξ : Step ι X) :
     stepPointMeasure (ξ.map f) = (stepPointMeasure ξ).map f := by
-  rw [stepPointMeasure, stepPointMeasure, Measure.map_sum hf.aemeasurable]
+  ext s hs
+  have hsome : Measurable (fun x : X => some (f x)) := measurable_option_some.comp hf
+  rw [Measure.map_apply hf hs, ← Step.filterMap_some f ξ,
+    stepPointMeasure_filterMap_apply (fun x => some (f x)) hsome ξ s hs]
   congr 1
-  funext i
-  cases h : ξ i with
-  | none => simp [stepAtomMeasure, Step.map, h]
-  | some x => simp [stepAtomMeasure, Step.map, h, Measure.map_dirac' hf x]
+  ext x
+  simp
 
 /-- The total mass of the point measure is the extended number of present
 slots. This equality includes both empty configurations and infinitely many

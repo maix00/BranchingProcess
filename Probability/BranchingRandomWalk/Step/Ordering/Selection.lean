@@ -36,27 +36,6 @@ open scoped ENNReal
 
 namespace ProbabilityTheory.BranchingRandomWalk
 
-private theorem batchPointMeasure_eq_sum
-    {Parent ι Mark : Type*} [MeasurableSpace Mark]
-    (update : Parent → Mark → ℝ) (batch : Parent → Step ι Mark) :
-    Measure.iOptionDiracSum (fun p : Parent × ι => (batch p.1 p.2).map (update p.1)) =
-      Measure.sum (fun p => stepPointMeasure ((batch p).map (update p))) := by
-  unfold Measure.iOptionDiracSum stepPointMeasure stepAtomMeasure Step.map
-  exact (Measure.sum_sum (fun p i => ((batch p i).map (update p)).elim 0 Measure.dirac)).symm
-
-private theorem optional_lowerFinite_of_sum
-    {Parent ι Mark : Type*} [Fintype Parent] [MeasurableSpace Mark]
-    [LinearOrder (Parent × ι)]
-    (update : Parent → Mark → ℝ) (batch : Parent → Step ι Mark)
-    (hfinite : ∀ p a, stepPointMeasure ((batch p).map (update p)) (Set.Iic a) < ∞) :
-    IsLowerFiniteBy (fun p : Parent × ι => ((batch p.1 p.2).map (update p.1)).getD 0)
-      {p | ((batch p.1 p.2).map (update p.1)) ≠ none} := by
-  apply isLowerFiniteBy_of_optionalPointMeasure
-  intro a
-  rw [batchPointMeasure_eq_sum, Measure.sum_apply _ measurableSet_Iic,
-    tsum_fintype]
-  exact ENNReal.sum_lt_top.mpr fun p _ => hfinite p a
-
 /-- Local ordering preserves a finite-parent selection transition law.
 Only finite updated sublevel mass is required; it is independent of boundary
 normalization, nonempty offspring, and any integrability needed for speeds. -/
@@ -65,9 +44,9 @@ theorem StepLaw.selectedOffspringCountingMeasure_law
     [MeasurableSpace Mark] [LT κ]
     [LinearOrder (Parent × ι)] [LinearOrder (Parent × κ)]
     (L : StepLaw ι κ Mark) [IsProbabilityMeasure L.raw]
-    (N : ℕ) (update : Parent → Mark → ℝ) (hupdate : ∀ p, Measurable (update p))
+    (N : ℕ) (update : Parent → Mark → Option ℝ) (hupdate : ∀ p, Measurable (update p))
     (hfinite : ∀ p, ∀ᵐ ξ ∂L.raw, ∀ a,
-      stepPointMeasure (ξ.map (update p)) (Set.Iic a) < ∞) :
+      stepPointMeasure (ξ.filterMap (update p)) (Set.Iic a) < ∞) :
     (Measure.pi fun _ : Parent => L.sorted).map (selectedOffspringCountingMeasure N update) =
       (Measure.pi fun _ : Parent => L.raw).map (selectedOffspringCountingMeasure N update) := by
   let T : (Parent → Step ι Mark) → Parent → Step κ Mark :=
@@ -81,33 +60,30 @@ theorem StepLaw.selectedOffspringCountingMeasure_law
   apply Measure.map_congr
   have hgood : ∀ᵐ batch ∂Measure.pi (fun _ : Parent => L.raw),
       ∀ p, batch p ∈ L.ordering.domain ∧ ∀ a,
-        stepPointMeasure ((batch p).map (update p)) (Set.Iic a) < ∞ := by
+        stepPointMeasure ((batch p).filterMap (update p)) (Set.Iic a) < ∞ := by
     apply ae_all_iff.mpr
     intro p
     exact (measurePreserving_eval (fun _ : Parent => L.raw) p).quasiMeasurePreserving.ae
       (L.ae_domain.and (hfinite p))
   filter_upwards [hgood] with batch hb
-  have hmeasure p : stepPointMeasure ((T batch p).map (update p)) =
-      stepPointMeasure ((batch p).map (update p)) := by
-    rw [stepPointMeasure_map _ (hupdate p), stepPointMeasure_map _ (hupdate p)]
-    rw [L.sorted_pointMeasure _ (hb p).1]
+  have hmeasure p : stepPointMeasure ((T batch p).filterMap (update p)) =
+      stepPointMeasure ((batch p).filterMap (update p)) := by
+    exact stepPointMeasure_filterMap_congr _ (hupdate p)
+      (L.sorted_pointMeasure _ (hb p).1)
   have h := selectedCountingMeasure_eq_of_optionalPointMeasure N _ _
-    (optional_lowerFinite_of_sum update (T batch) (by
+    (selectedOffspring_isLowerFiniteBy update (T batch) (by
       intro p a
       rw [hmeasure p]
       exact (hb p).2 a))
-    (optional_lowerFinite_of_sum update batch (fun p => (hb p).2)) (by
-      rw [batchPointMeasure_eq_sum, batchPointMeasure_eq_sum]
-      congr 1
-      funext p
-      exact hmeasure p)
+    (selectedOffspring_isLowerFiniteBy update batch (fun p => (hb p).2)) (by
+      exact selectedOffspring_pointMeasure_congr update (T batch) batch hmeasure)
   simpa only [selectedOffspringCountingMeasure, selectedCountingMeasure,
     selectFirstNFromSetTotalized, Function.comp_apply] using h
 
 private theorem measurable_jointSelectedOffspring
     {State Parent Label Mark : Type*} [MeasurableSpace State]
     [Countable Parent] [Countable Label] [MeasurableSpace Mark]
-    [LinearOrder (Parent × Label)] (N : ℕ) (update : State → Parent → Mark → ℝ)
+    [LinearOrder (Parent × Label)] (N : ℕ) (update : State → Parent → Mark → Option ℝ)
     (hupdate : ∀ p, Measurable (fun x : State × Mark => update x.1 p x.2)) :
     Measurable (fun xb : State × (Parent → Step Label Mark) =>
       (xb.1, selectedOffspringCountingMeasure N (update xb.1) xb.2)) := by
@@ -125,10 +101,10 @@ theorem StepLaw.selectedOffspringCountingMeasure_jointLaw
     [Fintype Parent] [Countable ι] [Countable κ] [MeasurableSpace Mark] [LT κ]
     [LinearOrder (Parent × ι)] [LinearOrder (Parent × κ)]
     (L : StepLaw ι κ Mark) [IsProbabilityMeasure L.raw]
-    (ρ : Measure State) (N : ℕ) (update : State → Parent → Mark → ℝ)
+    (ρ : Measure State) (N : ℕ) (update : State → Parent → Mark → Option ℝ)
     (hupdate : ∀ p, Measurable (fun x : State × Mark => update x.1 p x.2))
     (hfinite : ∀ᵐ x ∂ρ, ∀ p, ∀ᵐ ξ ∂L.raw, ∀ a,
-      stepPointMeasure (ξ.map (update x p)) (Set.Iic a) < ∞) :
+      stepPointMeasure (ξ.filterMap (update x p)) (Set.Iic a) < ∞) :
     (ρ.prod (Measure.pi fun _ : Parent => L.sorted)).map
         (fun xb => (xb.1, selectedOffspringCountingMeasure N (update xb.1) xb.2)) =
       (ρ.prod (Measure.pi fun _ : Parent => L.raw)).map

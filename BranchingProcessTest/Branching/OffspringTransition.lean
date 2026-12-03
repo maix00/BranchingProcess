@@ -1,5 +1,7 @@
 import Probability.BranchingRandomWalk.Step.Ordering.Selection
 import Probability.BranchingRandomWalk.Population.Processes.Selected.Transition
+import Probability.BranchingRandomWalk.Population.Processes.Selected.Observation.CountingMeasure
+import MeasureTheory.Selection.NSelection.AtRank
 import Mathlib.Tactic.FunProp
 
 open MeasureTheory Combinatorics.Branching Combinatorics.Selection.NSelection
@@ -52,25 +54,26 @@ private theorem finite_updated_sublevels (f : ℝ → ℝ) :
 example (ρ : Measure ℝ) (N : ℕ) :
     (ρ.prod (Measure.pi fun _ : Fin 2 => rawLaw.sorted)).map
         (fun xb => (xb.1, selectedOffspringCountingMeasure N
-          (fun (p : Fin 2) y => xb.1 + y + p.val) xb.2)) =
+          (fun (p : Fin 2) y => some (xb.1 + y + p.val)) xb.2)) =
       (ρ.prod (Measure.pi fun _ : Fin 2 => rawLaw.raw)).map
         (fun xb => (xb.1, selectedOffspringCountingMeasure N
-          (fun (p : Fin 2) y => xb.1 + y + p.val) xb.2)) := by
+          (fun (p : Fin 2) y => some (xb.1 + y + p.val)) xb.2)) := by
   apply rawLaw.selectedOffspringCountingMeasure_jointLaw ρ N
-    (fun x (p : Fin 2) y => x + y + p.val)
+    (fun x (p : Fin 2) y => some (x + y + p.val))
   · intro p
-    fun_prop
+    exact measurable_option_some.comp (by fun_prop)
   · filter_upwards [] with x
     intro p
-    exact finite_updated_sublevels _
+    simpa only [Step.filterMap_some] using finite_updated_sublevels
+      (fun y => x + y + p.val)
 
 -- Empty active populations contribute no artificial offspring, for any batch
 -- law and any capacity. This uses the same selector as the nonempty case.
-example (N : ℕ) (update : Fin 0 → ℝ → ℝ) (batch : Fin 0 → Step ℕ ℝ) :
+example (N : ℕ) (update : Fin 0 → ℝ → Option ℝ) (batch : Fin 0 → Step ℕ ℝ) :
     selectedOffspringCountingMeasure N update batch = 0 := by
   have he : selectFirstNFromSetTotalized N
-      (fun b (p : Fin 0 × ℕ) => ((b p.1 p.2).map (update p.1)).getD 0)
-      (fun b => {p | (b p.1 p.2).map (update p.1) ≠ none}) batch = ∅ := by
+      (fun b (p : Fin 0 × ℕ) => ((b p.1 p.2).bind (update p.1)).getD 0)
+      (fun b => {p | (b p.1 p.2).bind (update p.1) ≠ none}) batch = ∅ := by
     ext p
     exact Fin.elim0 p.1
   simp only [selectedOffspringCountingMeasure, selectedCountingMeasure, he, Finset.sum_empty]
@@ -91,6 +94,36 @@ example (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ] (N n : ℕ) :
     (fun _ => (1 : ℝ)) id measurable_id n ∅ (by simp)
     (fun _ => (5 : ℝ)) measurable_const Set.univ MeasurableSet.univ
 
+-- The concrete full-candidate successor is identified with the batch
+-- observer, including ties/under-capacity cases for every capacity N.
+example (N : ℕ) :
+    (∑ q ∈ RootIndexed.selectedPopulationTotalized N ({0} : Finset ℕ)
+      (fun _ => (0 : ℝ)) id id 1 (fun _ _ => rawStep),
+      Measure.dirac (RootIndexed.observedPositionAtGeneration
+        (fun _ : ℕ => (0 : ℝ)) id id 1 (fun _ _ => rawStep) q)) =
+    selectedOffspringCountingMeasure N
+      (fun (p : RootIndexed.initialPopulation (α := ℕ) ({0} : Finset ℕ)) x =>
+        some (RootIndexed.position (fun _ : ℕ => (0 : ℝ)) id
+          (fun _ _ => rawStep) p.1.1 p.1.2 + x))
+      (fun _ => rawStep) := by
+  apply RootIndexed.selectedPopulationTotalized_countingMeasure_succ_on_cell
+    N ({0} : Finset ℕ) (fun _ => (0 : ℝ)) 0
+    (RootIndexed.initialPopulation ({0} : Finset ℕ)) (fun _ _ => rawStep) rfl
+  intro p hp a
+  exact raw_support_finite.subset fun _ hi => hi.1
+
+-- An absent update discards every child, even when the original branch is
+-- nonempty. It does not create zero-position particles.
+example : stepPointMeasure (Step.filterMap (fun _ => (none : Option ℝ)) rawStep) = 0 := by
+  ext B hB
+  rw [stepPointMeasure_filterMap_apply _ measurable_const _ B hB]
+  simp
+
+-- Optional ranks retain absence beyond the actual finite population size.
+example (k : ℕ) (hk : 2 ≤ k) :
+    valueAtRankBy? (fun _ : Fin 2 => (0 : ℝ)) Finset.univ k = none :=
+  (valueAtRankBy?_eq_none_iff _ _ _).2 (by simpa using hk)
+
 #print axioms MeasureTheory.Measure.iOptionDiracSum_apply_eq_encard
 #print axioms Combinatorics.Selection.NSelection.isLowerFiniteBy_of_optionalPointMeasure
 #print axioms Combinatorics.Selection.NSelection.selectedCountingMeasure_eq_of_optionalPointMeasure
@@ -100,5 +133,24 @@ example (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ] (N n : ℕ) :
 #print axioms ProbabilityTheory.BranchingRandomWalk.StepLaw.selectedOffspringCountingMeasure_law
 #print axioms ProbabilityTheory.BranchingRandomWalk.StepLaw.selectedOffspringCountingMeasure_jointLaw
 #print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_batchLaw_on_cell
+
+#print axioms Combinatorics.Branching.Step.filterMap
+#print axioms Combinatorics.Branching.Step.filterMap_apply
+#print axioms Combinatorics.Branching.Step.filterMap_measurable
+#print axioms Combinatorics.Branching.Step.filterMap_some
+#print axioms Combinatorics.Branching.stepPointMeasure_filterMap_apply
+#print axioms Combinatorics.Branching.stepPointMeasure_filterMap_congr
+#print axioms Combinatorics.Branching.Step.isLeftLocallyFinite_iff_pointMeasure_Iic_lt_top
+#print axioms Combinatorics.Selection.NSelection.IsFirstNBy.countingMeasure_eq_of_bijOn
+#print axioms Combinatorics.Branching.Population.selectedOffspring_isLowerFiniteBy
+#print axioms Combinatorics.Branching.Population.selectedOffspring_pointMeasure_congr
+#print axioms Combinatorics.Branching.Population.selectedOffspringCountingMeasure_reindex
+#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_countingMeasure_succ_on_cell
+#print axioms Combinatorics.Selection.NSelection.valueAtRankBy?
+#print axioms Combinatorics.Selection.NSelection.valueAtRankBy?_eq_none_iff
+#print axioms Combinatorics.Selection.NSelection.valueAtRankBy?_eq_of_thresholdCounts
+#print axioms Combinatorics.Selection.NSelection.valueAtRankBy?_eq_of_countingMeasure
+#print axioms Combinatorics.Selection.NSelection.measurable_valueAtRankBy?
+#print axioms MeasureTheory.Measure.measurable_finsetDiracSum
 
 end BranchingProcessTest.OffspringTransition

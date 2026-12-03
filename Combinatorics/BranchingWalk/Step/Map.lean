@@ -33,6 +33,11 @@ f(0)=0\quad\Longrightarrow\quad
 =f(\operatorname{value'}(\xi,i)).
 \]
 
+- `Step.filterMap f ξ` applies a partial mark map, with coordinate rule
+  `Step.filterMap_apply` and measurability `Step.filterMap_measurable`.
+  `Step.filterMap_some` identifies total mark maps as the `some`-valued case.
+  The total map retains its native `Option.map` definition; its measurability
+  is derived from the partial-map theorem.
 - `Step.map f ξ` applies `f` to each present mark and preserves absent slots;
   `Step.map_apply`, `Step.map_id`, and `Step.map_map` give its coordinate,
   identity, and composition laws.
@@ -51,24 +56,53 @@ namespace Combinatorics.Branching
 
 open MeasureTheory
 
+/-- Apply a partial mark map to every present child. A mark sent to `none`
+contributes no child; already absent slots remain absent. -/
+def Step.filterMap {ι X Y : Type*} (f : X → Option Y) (ξ : Step ι X) : Step ι Y :=
+  fun i => (ξ i).bind f
+
+@[simp] theorem Step.filterMap_apply {ι X Y : Type*} (f : X → Option Y)
+    (ξ : Step ι X) (i : ι) : ξ.filterMap f i = (ξ i).bind f := rfl
+
+/-- Partial mark mapping is measurable on arbitrary measurable mark spaces. -/
+theorem Step.filterMap_measurable {ι X Y : Type*} [MeasurableSpace X]
+    [MeasurableSpace Y] {f : X → Option Y} (hf : Measurable f) :
+    Measurable (Step.filterMap (ι := ι) f) := by
+  unfold Step.filterMap
+  apply Measurable.of_eval
+  intro i
+  have h : Measurable (fun o : Option X => o.elim (none : Option Y) f) :=
+    measurable_option_elim none hf
+  have hi : Measurable (fun ξ : Step ι X => ξ i) := measurable_pi_apply i
+  have hm : Measurable (fun ξ : Step ι X => (ξ i).elim (none : Option Y) f) := h.comp hi
+  convert hm using 1
+  funext ξ
+  cases ξ i <;> rfl
+
 /-- Map the mark of every present child, preserving absent slots. -/
 def Step.map {ι X Y : Type*} (f : X → Y) (ξ : Step ι X) : Step ι Y :=
   fun i => (ξ i).map f
 
 @[simp] theorem Step.map_apply {ι X Y : Type*} (f : X → Y)
-    (ξ : Step ι X) (i : ι) :
-    ξ.map f i = (ξ i).map f := rfl
+    (ξ : Step ι X) (i : ι) : ξ.map f i = (ξ i).map f := rfl
+
+/-- Total mark maps are the everywhere-present special case of partial maps. -/
+@[simp] theorem Step.filterMap_some {ι X Y : Type*} (f : X → Y) (ξ : Step ι X) :
+    ξ.filterMap (fun x => some (f x)) = ξ.map f := by
+  funext i
+  change (ξ i).bind (fun x => some (f x)) = (ξ i).map f
+  cases ξ i <;> rfl
 
 @[simp] theorem Step.map_id {ι X : Type*} (ξ : Step ι X) :
     ξ.map id = ξ := by
   funext i
-  simp [Step.map]
+  simp only [Step.map_apply, Option.map_id, id_eq]
 
 @[simp] theorem Step.map_map {ι X Y Z : Type*} (g : Y → Z) (f : X → Y)
     (ξ : Step ι X) :
     (ξ.map f).map g = ξ.map (g ∘ f) := by
   funext i
-  simp [Step.map]
+  simp only [Step.map_apply, Option.map_map]
 
 @[simp] theorem survive_map_iff {ι X Y : Type*} (f : X → Y)
     (ξ : Step ι X) (i : ι) :
@@ -95,9 +129,10 @@ measurable. -/
 theorem Step.map_measurable {ι X Y : Type*} [MeasurableSpace X]
     [MeasurableSpace Y] {f : X → Y} (hf : Measurable f) :
     Measurable (Step.map (ι := ι) f) := by
-  rw [measurable_pi_iff]
-  intro i
-  exact (measurable_option_map hf).comp (measurable_pi_apply i)
+  have h := Step.filterMap_measurable (ι := ι) (measurable_option_some.comp hf)
+  convert h using 1
+  funext ξ
+  exact (Step.filterMap_some f ξ).symm
 
 /-- Forget every child mark while retaining exactly the child slots. -/
 def Step.forgetMark {ι X : Type*} (ξ : Step ι X) : Step ι PUnit.{1} :=

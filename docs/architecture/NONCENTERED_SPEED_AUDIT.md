@@ -888,3 +888,84 @@ was also building shared dependencies. The serial required rerun above passed
 without changing any Lean source after that attempt. The failed/cancelled
 attempts are not counted as successful verification. The completed serial run,
 not the existence of cached products, is the required-check evidence.
+
+
+## Successor identification and optional ranked observations (2026-12-03)
+
+Work continues on `codex/noncentered-model-laws`, isolated from the Palomar and
+main-integration worktrees. Palomar alone owns the upcoming BranchProc root/import
+migration; this checkpoint retains the existing module prefixes and mathematical
+namespaces. No dissertation source/PDF or formal external submission is changed.
+
+`RootIndexed.selectedPopulationTotalized_countingMeasure_succ_on_cell` now
+identifies the **actual full-candidate successor** with the offspring batch
+observation on each current population cell. The map `(parent,slot) ↦ parent++slot`
+is injective and covers precisely the surviving child addresses. Its value is
+the parent's actual position plus the increment, by the existing position
+recursion. Value-preserving candidate bijections give identical first-N counting
+measures even when address labels and batch labels resolve ties differently.
+Only finite left sublevels of the offspring at each retained parent are assumed;
+there is no full-capacity, nonempty-offspring or exponential-moment premise.
+The slot-count condition is identified with finite point-measure mass on every
+left half-line, including coincident displacements.
+
+`selectedOffspringCountingMeasure_reindex` proves deterministic invariance under
+finite parent bijections. The shared batch domain proof and parentwise updated
+point-measure congruence now live with the deterministic observation, rather
+than as parallel probability-law support. The existing `StepLaw` law proofs
+reuse them. The actual field process has not been replaced by front-N-slot
+truncation or by a repaired ranked process.
+
+The batch observation now accepts **partial** real observations
+`update : Parent → Mark → Option ℝ`; `none` suppresses a candidate. Total real
+updates are the `some`-valued case, and all callers are migrated directly.
+`Step.filterMap` is the native optional bind on every slot. The old total
+`Step.map` retains its native Option.map definition; measurability and its
+point-measure mapping theorem are derived from the general partial-map results.
+This is useful for absent parents: an inactive parent suppresses its whole batch,
+without inventing zero-location particles or modifying the physical offspring law.
+No compatibility aliases or second branching-process recursion are added.
+
+`valueAtRankBy?` records both real ordered values and missing ranks. Finite
+position counting measures determine the complete optional ranked observation,
+including population size and multiplicity. Its measurability uses only the
+countable **actual range** of the finite candidate set, without requiring a
+countable ambient label type. Joint measurability of a finite Dirac sum has
+been moved to its general measure-theoretic owner for arbitrary measurable
+location spaces, and the selection owner derives its measurability from it.
+
+The remaining law assembly will retain absent ranks in a bounded optional
+position vector. A fixed fresh batch can then be integrated over unused parent
+coordinates, which the partial update ignores; no dummy particle or repaired
+branch is required. The current checkpoint does not yet assert that this
+conditional transition kernel or its finite-prefix induction has been assembled.
+Neither the full raw/sorted trajectory law nor the original-model speed formula
+is declared complete by these supporting results.
+
+The requested second goal stage is a separate, subsequent source audit and
+formalization of Mallein's N-BRW speed article, with independently preserved
+literature proofs and a precise restart-method applicability analysis. It is
+not claimed as covered by the current generic observation results.
+
+
+### Validation of this checkpoint
+
+The unchanged Lean sources passed serial required and advisory runs on
+Lean `v4.36.0-rc2`, Mathlib `26573066084e6e2aa8526ea358bc43b66d96f970`,
+with two jobs and two Lean threads. Commands were
+`python3 scripts/check.py --scope full --output-dir .lake/noncentered-observation-required`
+and, after it exited zero,
+`python3 scripts/check.py --scope literature --output-dir .lake/noncentered-observation-literature`.
+
+All six required steps exited zero: tooling (67 tests, 52.10 s wall,
+40.33 s child CPU), production build (12,429 jobs, 553.96 s wall,
+1,197.66 s child CPU), visualizer inventory (3.31 s wall, 3.21 s CPU),
+193 required Lean regressions and their axiom inventories (391.79 s wall,
+753.92 s CPU), import boundaries (7.44 s wall, 6.09 s CPU), and style
+(1,989 production modules, 5.46 s wall, 4.85 s CPU).
+Required total wall time was 1,014.84 s. The expanded offspring-transition
+regression checks 27 explicitly reviewed declarations; the axiom allowlist
+is unchanged. All 17 advisory literature entries passed; that independent
+step took 136.77 s wall. Local reports and compiler outputs are under the
+ignored `.lake/` directories above, not committed artifacts. No cache-hit
+claim follows from the task count.
