@@ -2681,7 +2681,15 @@
         "BranchProc.ProbabilityTheory.StableScaleTime.exists_eventually_nat_le_cube",
         "BranchProc.ProbabilityTheory.StableScaleTime.tendsto_log_nat_div",
         "BranchProc.Asymptotics.FloorPartition.exists_prefix_cut",
-        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_prefixProbability_le_exp_of_stableDomain"
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_prefixProbability_le_exp_of_stableDomain",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_continuousCorridorEndpointLowerRate_of_stableDomain"
+      ]
+    },
+    "BranchingProcessTest/DomainOfAttraction/Support.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.measure_Iio_pos_of_limit",
+        "BranchProc.MeasureTheory.Measure.exists_negativeWindow_with_bounded_mark"
       ]
     }
   }

@@ -29,7 +29,8 @@ namespace BranchProc
   initial section admit a positive ε₀. Every 0<ε<ε₀ gives, on sufficiently
   fine uniform grids, contained horizontal cells [f(j/m)+ε,g(j/m)−ε],
   an initial core equal to the given interval and later cores of radius ε
-  around the boundary midpoint. Every source core and next core center lie
+  around the boundary midpoint, except for an arbitrary interior terminal
+  center. Every source core and next core center lie
   strictly inside the relevant cell; containment holds within distance 2/m
   of its sample time, allowing floor-rounded discrete cut times.
 
@@ -48,13 +49,14 @@ open scoped _root_.Topology
 continuous corridor, with arbitrarily small margin and sufficiently fine mesh. -/
 theorem exists_uniformCorridor_partition_margin
     (lower upper : C(unitInterval, ℝ)) (hwidth : ∀ t, lower t < upper t)
-    {left right : ℝ} (hl : lower ⊥ < left) (hlr : left ≤ right) (hu : right < upper ⊥) :
+    {left right terminal : ℝ} (hl : lower ⊥ < left) (hlr : left ≤ right)
+    (hu : right < upper ⊥) (htl : lower ⊤ < terminal) (htu : terminal < upper ⊤) :
     ∃ ε₀ > 0, (∀ t, 12 * ε₀ ≤ upper t - lower t) ∧
       ∀ ε, 0 < ε → ε < ε₀ →
       ∀ᶠ m : ℕ in atTop, 0 < m ∧
         let grid := fun j : ℕ => Set.projIcc 0 1 zero_le_one ((j : ℝ) / m)
         let center := fun j : ℕ => if j = 0 then (left + right) / 2
-          else (lower (grid j) + upper (grid j)) / 2
+          else if j = m then terminal else (lower (grid j) + upper (grid j)) / 2
         let radius := fun j : ℕ => if j = 0 then (right - left) / 2 else ε
         (center 0 - radius 0 = left ∧ center 0 + radius 0 = right) ∧
         (∀ j < m, 0 ≤ radius j ∧ 0 < radius (j + 1) ∧
@@ -70,19 +72,31 @@ theorem exists_uniformCorridor_partition_margin
   let w := upper t₀ - lower t₀
   have hw : 0 < w := sub_pos.mpr (hwidth t₀)
   have hmin (t : unitInterval) : w ≤ upper t - lower t := ht₀ (mem_univ t)
-  let ε₀ := min (left - lower ⊥) (min (upper ⊥ - right) (w / 12))
-  have he₀ : 0 < ε₀ := lt_min (sub_pos.mpr hl)
+  let base := min (left - lower ⊥) (min (upper ⊥ - right) (w / 12))
+  let ε₀ := min base (min ((terminal - lower ⊤) / 2) ((upper ⊤ - terminal) / 2))
+  have hbase : 0 < base := lt_min (sub_pos.mpr hl)
     (lt_min (sub_pos.mpr hu) (by positivity))
+  have he₀ : 0 < ε₀ := lt_min hbase (lt_min (by positivity) (by positivity))
+  have hεbase : ε₀ ≤ base := min_le_left _ _
   refine ⟨ε₀, he₀, ?_, ?_⟩
   · intro t
-    have hew : ε₀ ≤ w / 12 := (min_le_right _ _).trans (min_le_right _ _)
+    have hew : ε₀ ≤ w / 12 := hεbase.trans
+      ((min_le_right _ _).trans (min_le_right _ _))
     linarith [hmin t]
   intro ε hε he
-  have hleft : ε < left - lower ⊥ := he.trans_le (min_le_left _ _)
+  have hleft : ε < left - lower ⊥ := he.trans_le (hεbase.trans (min_le_left _ _))
   have hright : ε < upper ⊥ - right :=
-    he.trans_le ((min_le_right _ _).trans (min_le_left _ _))
-  have hwidthε : 12 * ε < w := by
+    he.trans_le (hεbase.trans ((min_le_right _ _).trans (min_le_left _ _)))
+  have htleft : 2 * ε < terminal - lower ⊤ := by
+    have h := he.trans_le ((min_le_right _ _).trans (min_le_left _ _))
+    change ε < (terminal - lower ⊤) / 2 at h
+    linarith
+  have htright : 2 * ε < upper ⊤ - terminal := by
     have h := he.trans_le ((min_le_right _ _).trans (min_le_right _ _))
+    change ε < (upper ⊤ - terminal) / 2 at h
+    linarith
+  have hwidthε : 12 * ε < w := by
+    have h := he.trans_le (hεbase.trans ((min_le_right _ _).trans (min_le_right _ _)))
     change ε < w / 12 at h
     linarith
   let mid : C(unitInterval, ℝ) :=
@@ -95,8 +109,9 @@ theorem exists_uniformCorridor_partition_margin
   obtain ⟨δM, hδM, hM⟩ := (Metric.uniformContinuous_iff.mp hucM) ε hε
   have hsmall : Tendsto (fun m : ℕ => (2 : ℝ) / m) atTop (nhds 0) :=
     tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
-  filter_upwards [eventually_gt_atTop (0 : ℕ),
-    hsmall.eventually (gt_mem_nhds (lt_min hδL (lt_min hδU hδM)))] with m hm hmesh
+  filter_upwards [eventually_gt_atTop (1 : ℕ),
+    hsmall.eventually (gt_mem_nhds (lt_min hδL (lt_min hδU hδM)))] with m hm₁ hmesh
+  have hm : 0 < m := by omega
   refine ⟨hm, ?_⟩
   dsimp only
   let grid := fun j : ℕ => Set.projIcc 0 1 zero_le_one ((j : ℝ) / m)
@@ -121,7 +136,7 @@ theorem exists_uniformCorridor_partition_margin
       (lower (grid j) + upper (grid j)) / 2| < ε at hmid
     by_cases hj0 : j = 0
     · subst j
-      simp only [ite_true, Nat.zero_add, one_ne_zero, ite_false]
+      simp only [ite_true, Nat.zero_add, one_ne_zero, ne_of_lt hm₁, ite_false]
       have hgrid : grid 0 = ⊥ := by
         apply Subtype.ext
         simp [grid]
@@ -132,9 +147,27 @@ theorem exists_uniformCorridor_partition_margin
       refine ⟨by linarith, hε, ?_, ?_, ?_, ?_⟩
       all_goals linarith [hw0, (abs_lt.mp hmid).1, (abs_lt.mp hmid).2]
     · have hjn : j + 1 ≠ 0 := by omega
-      simp only [hj0, hjn, ite_false]
-      refine ⟨hε.le, hε, ?_, ?_, ?_, ?_⟩
-      all_goals linarith [hwj j, (abs_lt.mp hmid).1, (abs_lt.mp hmid).2]
+      have hjm : j ≠ m := Nat.ne_of_lt hj
+      simp only [hj0, hjn, hjm, ite_false]
+      by_cases hlast : j + 1 = m
+      · simp only [hlast, ite_true]
+        have htop : grid (j+1) = ⊤ := by
+          apply Subtype.ext
+          simp [grid, hlast, hmR.ne']
+        have hdist : dist (⊤ : unitInterval) (grid j) < min δL δU := by
+          rw [← htop]
+          exact (hnext j).trans_lt (lt_of_le_of_lt
+            (div_le_div_of_nonneg_right (by norm_num : (1 : ℝ) ≤ 2) hmR.le)
+            (hmesh.trans_le (by exact min_le_min_left _ (min_le_left _ _))))
+        have hl := hL (hdist.trans_le (min_le_left _ _))
+        have hu := hU (hdist.trans_le (min_le_right _ _))
+        rw [Real.dist_eq] at hl hu
+        refine ⟨hε.le,hε,?_,?_,?_,?_⟩
+        all_goals linarith [hwj j, (abs_lt.mp hl).1, (abs_lt.mp hl).2,
+          (abs_lt.mp hu).1, (abs_lt.mp hu).2]
+      · simp only [hlast, ite_false]
+        refine ⟨hε.le, hε, ?_, ?_, ?_, ?_⟩
+        all_goals linarith [hwj j, (abs_lt.mp hmid).1, (abs_lt.mp hmid).2]
   · intro j hj t ht x hx
     have hdist := ht.trans_lt hmesh
     have hlow := hL (hdist.trans_le (min_le_left _ _))

@@ -318,6 +318,7 @@ public import BranchProc.MeasureTheory.Measure.Tails.Quadratic
 public import BranchProc.MeasureTheory.Measure.Tails.SecondMoment
 public import BranchProc.MeasureTheory.Measure.Tight.FiniteFamily
 public import BranchProc.MeasureTheory.Measure.Tight.Sequence
+public import BranchProc.MeasureTheory.Measure.Windows.Marked
 public import BranchProc.MeasureTheory.Measure.Windows.TwoSided
 public import BranchProc.MeasureTheory.Measure.WithDensity
 public import BranchProc.MeasureTheory.OuterMeasure.Finite.Cover
@@ -855,6 +856,7 @@ public import BranchProc.Probability.Distributions.DomainOfAttraction.Block
 public import BranchProc.Probability.Distributions.DomainOfAttraction.Centering
 public import BranchProc.Probability.Distributions.DomainOfAttraction.CharacteristicFunction
 public import BranchProc.Probability.Distributions.DomainOfAttraction.Normalization
+public import BranchProc.Probability.Distributions.DomainOfAttraction.Support
 public import BranchProc.Probability.Distributions.Gaussian.Interval
 public import BranchProc.Probability.Distributions.Gaussian.Sign
 public import BranchProc.Probability.Distributions.InfinitelyDivisible.Basic
