@@ -38,7 +38,7 @@
     {
       "module": "LiteratureProofTest.Mallein2018Stable.FunctionalAttraction",
       "recovery_revision": "56ef749eef3b249400da8c35768dc1316e224f99",
-      "source_correspondence": "Source-assumption regression for v2 Theorem 2.4 in 0<alpha<2, alpha!=1. The actual scalar attraction produces the full path limit without supplied tightness, moments, process or time-normalization constant. Calls the production theorem; not an independent Prokhorov proof. Index-one general drift and alpha=2 remain open.",
+      "source_correspondence": "Source-assumption regression for v2 Theorem 2.4 in 0<alpha<2, alpha!=1. The actual scalar attraction produces the full path limit without supplied tightness, moments, process or time-normalization constant. Calls the production theorem; not an independent Prokhorov proof. Index-one general drift and alpha=2 remain open. Strict stability is supplied explicitly; its derivation from zero-centered attraction to a general stable law remains a source-coverage obligation.",
       "source_review_status": "partial_source_assumption_regression"
     }
   ]

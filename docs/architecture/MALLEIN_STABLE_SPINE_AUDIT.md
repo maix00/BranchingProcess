@@ -44,7 +44,7 @@ mathematical bridge is completed.
 | --- | --- | --- |
 | Proposition 2.1 | Biased tree and spine | General `BranchingProcess/Spine/LocalBias` and homogeneous specializations exist. Exact source notation/assumption regression pending. |
 | Lemma 2.2 | Many-to-one | General observed-generation/path formulas exist; reflect positions and identify source tilt in the article regression. |
-| Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction now constructs the full discrete path limit at its original norming for α<2, with the explicit index-one sine condition. The α≠1 subrange has a source-assumption regression. Gaussian and unrestricted index-one coverage, and the sharp small-deviation statement, remain open. |
+| Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction now constructs the full discrete path limit at its original norming for α<2, with the explicit index-one sine condition. The strictly stable α≠1 subrange has a source-assumption regression. Gaussian and unrestricted index-one coverage, and the sharp small-deviation statement, remain open. |
 | Corollary 2.5 | Upper bound uniform over initial positions | Existing stable corridor estimates are dependencies. Exact source supremum statement and normalization need a source regression. |
 | Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction now supplies the functional limit, stable escape constant and strict limiting window masses for marked returns (α<2, explicit index-one condition). The source floor-clock/global-cutoff specialization is checked with its deterministic norming ratio explicit. Full sharp stable rate and general entry/terminal windows/moving boundaries remain open. |
 | Theorem 3.1, Remark 3.2 | Near-critical branching survival bounds and regular-variation scaling | Stable branching-barrier assembly open; finite-variance specializations are not the full result. |
@@ -199,8 +199,8 @@ source (2.5), retaining the same global n-cutoff. It no longer assumes a
 functional limit or limiting window masses. The deterministic ratio
 `B_(⌊Aκₙ⌋)/aₙ→r` remains explicit and must be proved for the chosen clock.
 `FunctionalAttraction.lean` checks v2 Theorem 2.4's α<2, α≠1 subrange
-without supplied tightness or process data; these are source-assumption
-regressions, not separate independent proofs of Prokhorov's theorem.
+without supplied tightness or process data and with strict stability stated
+explicitly; these are source-assumption regressions, not separate independent proofs of Prokhorov's theorem.
 The recovered older direct arguments remain separately manifested.
 
 The index-one sine condition is not asserted to follow from Mallein's
@@ -261,6 +261,15 @@ interfaces outside `Lemmas/`; only the single-file row adapter is private.
    convention. Its relation to source (1.8)'s **positive width-one centered**
    constant needs the matching radius/sign/strict-versus-closed comparison.
    Do not identify C with −C* without that calculation.
+
+7. The raw functional entries presently take `IsStrictlyAlphaStable`, while
+   v2 Theorem 2.4 says stable. Strict stability must be derived from uncentered
+   attraction to a nondegenerate stable law, rather than left as an extra
+   source premise. The expected route splits a sum into independent blocks,
+   uses the existing norming-ratio limit for their lengths, and identifies
+   the two limiting weighted-sum laws. This derivation is not yet formalized.
+   Thus the source regression above is explicitly the strictly stable
+   subcase, not a claim of the entire α≠1 source statement.
 
 ## Restart scope
 
