@@ -27,7 +27,9 @@
         "BranchProc.ProbabilityTheory.truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation",
         "BranchProc.ProbabilityTheory.stableScaleTime_tendsto_atTop_of_stableSlowVariation",
         "BranchProc.ProbabilityTheory.tendsto_floorBlock_normalization_div_scale",
-        "BranchProc.ProbabilityTheory.tendsto_normalization_div_scale_of_blockLengthRatio"
+        "BranchProc.ProbabilityTheory.tendsto_normalization_div_scale_of_blockLengthRatio",
+        "BranchProc.ProbabilityTheory.tendsto_normalization_div_scale_of_blockLengthRatio_and_timeConstant",
+        "BranchProc.ProbabilityTheory.tendsto_floorBlock_normalization_div_scale_of_timeConstant"
       ]
     },
     "BranchingProcessTest/Analysis/Asymptotics/RegularVariationSlowScale.lean": {
@@ -2676,7 +2678,7 @@
     "LiteratureProofTest/Mallein2018Stable/FunctionalBlocks.lean": {
       "category": "literature",
       "declarations": [
-        "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.globalCutoff_returnBlocks_of_stableDomain"
+        "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.globalCutoff_clockBlocks_of_stableDomain"
       ]
     },
     "BranchingProcessTest/RandomWalk/Blocks/MarkedPathLimit.lean": {
@@ -2694,7 +2696,8 @@
         "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_stableClockProcessLaw_of_stableDomain",
         "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendstoInDistribution_normalizedStepBlockPathLaw_of_baseTightness",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_corridorBlockLowerBound_of_stableDomain",
-        "BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.isStrictlyAlphaStable_of_zeroCenter"
+        "BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.isStrictlyAlphaStable_of_zeroCenter",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_corridorClockBlockLowerBound_of_stableDomain"
       ]
     },
     "LiteratureProofTest/Mallein2018Stable/BlockPathLimit.lean": {

@@ -40,3 +40,5 @@ example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_corridorBlockLowerBound_of_stableDomain
 
 #print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.isStrictlyAlphaStable_of_zeroCenter
+
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_corridorClockBlockLowerBound_of_stableDomain

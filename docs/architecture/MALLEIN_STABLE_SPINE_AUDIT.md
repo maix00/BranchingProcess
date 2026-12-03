@@ -194,11 +194,19 @@ There is no independence assumption within the displacement/mark pair.
 The fixed amplitude r precedes n→∞; it is not an unproved growing diagonal.
 This does not yet identify the sharp all-horizon logarithmic rate.
 
-The source regression `FunctionalBlocks.lean` now uses this actual-law
-entry. It derives `bₙ→∞` and the local error from `bₙ=⌊Aκₙ⌋`, κₙ→∞ and
-source (2.5), retaining the same global n-cutoff. It no longer assumes a
-functional limit or limiting window masses. The deterministic ratio
-`B_(⌊Aκₙ⌋)/aₙ→r` remains explicit and must be proved for the chosen clock.
+The source-clock entry `exists_corridorClockBlockLowerBound_of_stableDomain`
+also derives `d=lim κν(Bₙ)/n>0`, slow variation, and
+`B_(⌊Aκν(aₙ)⌋)/aₙ→(dA)^(1/α)` from the same raw scalar attraction. Its
+return product therefore has base `exp((C/R^α−δ)dA)/2`. Neither a canonical
+clock, a normalization ratio, nor a local error estimate is supplied.
+The caller only supplies a diverging spatial scale and the original cutoff
+tail `κν(aₙ)ν{mark>thresholdₙ}→0`. The floor-length error is bounded by A
+times this tail, with no displacement/mark independence.
+
+`FunctionalBlocks.lean` now uses this source-clock entry. It checks source
+(2.5)'s non-strict tail and keeps the global n-cutoff on every shorter block.
+The actual increment-based κ is used; this does not certify the printed
+limiting-law-based norming (1.6)–(1.7), whose discrepancy remains above.
 `FunctionalAttraction.lean` checks v2 Theorem 2.4's α<2, α≠1 subrange
 without supplied strictness, tightness or process data; these are
 source-assumption regressions, not separate independent proofs of Prokhorov's theorem.
@@ -252,9 +260,9 @@ interfaces outside `Lemmas/`; only the single-file row adapter is private.
    increments without finite variance. It must be derived, not added to the
    final source theorem as a new hypothesis.
 5. The fixed-amplitude horizontal block bound is now obtained from raw
-   attraction in the stated index range. Next prove its deterministic clock
-   ratio for the actual increment-based κ, identify the normalized logarithmic
-   cost as the amplitude grows, handle general entry/terminal windows and
+   attraction in the stated index range. Its deterministic clock ratio for
+   the actual increment-based κ is now proved as well. Next identify the
+   normalized logarithmic cost as the amplitude grows, handle general entry/terminal windows and
    moving boundaries by finite partitions, then apply the result to branching
    barriers. Retain the raw/canonical time factor; the norming issue above
    makes setting it equal to one unjustified.
@@ -379,3 +387,35 @@ documentation was updated afterward. These are local warm-workspace checks,
 not a remote-CI claim. Dependency pins, frozen thesis/PDF files, main and
 split-repository paths remain unchanged. The theorem closes the strictness
 input gap; the separate remaining article obligations above remain open.
+
+## Raw clock and inverse-norming ownership
+
+`Distributions/Stable/Attraction/Norming/Asymptotics/Inverse.lean` now owns
+one inverse proof with an arbitrary positive raw clock d. Its sequential
+form covers any integer blocks `mₙ/κν(aₙ)→A>0`; its floor form specializes
+to `mₙ=⌊Aκν(aₙ)⌋`. Both give `(dA)^(1/α)`. The prior unit-clock entries
+are derived specializations of this proof, retaining their existing
+canonical-model role; no second inverse argument remains in production.
+The assumptions are divergence, slow variation, `0<α≤2` and the two clock
+limits. No attraction, finite variance, moment, global prefix positivity
+or stable reference process is needed for this deterministic theorem.
+A required regression at α=2 and d=4 checks the non-unit factor `(4A)^(1/2)`.
+
+This checkpoint closes the raw clock assumption in the marked return
+product. It does not yet convert that product to the sharp long-horizon
+logarithmic rate or solve the separate index-one/Gaussian path-limit gaps.
+
+### Raw-clock checkpoint: executed checks
+
+Full required scope exited 0 in 265.78 s: 12,475 production build jobs,
+all 197 required regression entries and exact axiom inventories (223.62 s),
+tooling, static pages/components, visualizers, import boundaries and style
+on 2,012 production modules. The separate literature scope exited 0 in
+99.56 s with all 21 entries. Focused compilation also checked the non-unit
+Gaussian-index inverse and the source-global-cutoff clock regression.
+Reports are retained under `.lake/mallein-clock-required` and
+`.lake/mallein-clock-literature`, based on dirty root `f9ca5c2f`.
+Production statements and proofs stayed frozen throughout final validation;
+only documentation was updated afterward. No remote-CI, extra cache or
+full-article completion claim is made. Frozen thesis/PDF files, dependency
+pins, main and split-repository paths remain unchanged.

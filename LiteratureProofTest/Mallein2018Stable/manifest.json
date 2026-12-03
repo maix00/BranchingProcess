@@ -26,7 +26,7 @@
     {
       "module": "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks",
       "recovery_revision": "57102dd77e4fdeb8a8aa7076448344ad8ce6dad2",
-      "source_correspondence": "Actual scalar attraction to a general stable law derives strictness, the functional limit and seven limiting window masses. Checks v2 Lemma 2.6 global n cutoff, floor(A kappa_n) clock and tail (2.5), with the deterministic norming ratio explicit. Uses production; full sharp rate, alpha=2 functional coverage and unrestricted index-one drift remain open.",
+      "source_correspondence": "Actual scalar attraction to a general stable law derives strictness, functional limits, seven window masses and the raw source time constant d. Checks v2 Lemma 2.6 global n cutoff and floor(A kappa_n) blocks directly from (2.5), with amplitude (dA)^(1/alpha); no assumed norming ratio. Uses production, not an independent Prokhorov proof. Full sharp rate, alpha=2 functional coverage and unrestricted index-one drift remain open.",
       "source_review_status": "partial_source_parameter_regression"
     },
     {
