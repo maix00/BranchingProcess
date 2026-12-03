@@ -182,3 +182,6 @@ example (scale : ℕ → ℝ) (ξ η : ℕ → ℝ) :
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.InClosedCorridorOnGrid.of_terminalLeft_and_last
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measure_closedGrid_ge_terminalLeft_mul_last
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.tendsto_measure_abs_fst_le_and_snd_le
+
+#print axioms BranchProc.ProbabilityTheory.Kernel.mul_apply_le_comp_apply_of_mem
+#print axioms BranchProc.ProbabilityTheory.Kernel.prod_le_list_prod_apply_of_mem

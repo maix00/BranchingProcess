@@ -112,8 +112,23 @@ lemma balancedStableCellBlock_asymptotics
       (stableScaleTime_tendsto_atTop_of_stableSlowVariation hα hα₂ hslow).comp
         hscaleTop
     exact hclockTop.eventually (eventually_gt_atTop 0)
+  have htotalPos : ∀ᶠ n in atTop, 0 < total n := by
+    filter_upwards [htotal.eventually (Ioi_mem_nhds hduration)] with n hn
+    by_contra hnot
+    have hz : total n = 0 := Nat.eq_zero_of_not_pos hnot
+    simp only [hz, Nat.cast_zero, zero_div] at hn
+    exact (lt_irrefl 0) hn
+  have hrelative : Tendsto (fun n => (reference n : ℝ) / (total n : ℝ))
+      atTop (nhds 0) := by
+    have h := hrefDensity.div htotal hduration.ne'
+    simp only [zero_div] at h
+    apply h.congr'
+    filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
+    have hnR : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
+    dsimp
+    field_simp [hnR]
   exact Asymptotics.tendsto_balancedBlockPartition_of_vanishingReference
-    htotal hduration hrefTop hrefDensity hclockPos (by
+    htotalPos hrefTop hrelative hclockPos (by
       simpa [reference] using hrefClock)
 
 end ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete

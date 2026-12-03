@@ -32,7 +32,7 @@ Public declarations: `floorBlockLength`, `tendsto_floorBlockLength_atTop`,
 `tendsto_floorSegmentLength_sub_one_div_nat`, `floorBlockLength_le`,
 `tendsto_nat_div_atTop_of_cast_ratio`,
 `tendsto_nat_div_floorBlockLength_atTop_of_horizonRatio`,
-`tendsto_nat_div_atTop_of_positive_horizonRatio_of_zero_blockRatio`,
+`tendsto_nat_div_atTop_of_zero_blockRatio`,
 `eventually_block_le_horizon_of_positive_density`,
 `eventually_nnreal_block_lt_horizon_of_positive_density`,
 `tendsto_nnreal_sub_div_nat_of_horizon_and_vanishingBlock`, and
@@ -313,43 +313,28 @@ theorem tendsto_nat_div_floorBlockLength_atTop_of_horizonRatio
     Filter.tendsto_atTop_mono' atTop hratioLower hratio
   exact tendsto_nat_div_atTop_of_cast_ratio hlengthPos hratioBlocks
 
-/-- If a horizon has positive asymptotic density while a positive reference
-block has vanishing density, the number of reference blocks in the horizon
-tends to infinity. -/
-theorem tendsto_nat_div_atTop_of_positive_horizonRatio_of_zero_blockRatio
-    {total referenceLength : ℕ → ℕ} {duration : ℝ}
-    (htotal : Tendsto (fun n => (total n : ℝ) / (n : ℝ)) atTop (nhds duration))
-    (hduration : 0 < duration)
+/-- A positive reference block of vanishing relative length gives a
+number of blocks tending to infinity. The horizon need not have positive
+density relative to the sequence index. -/
+theorem tendsto_nat_div_atTop_of_zero_blockRatio
+    {total referenceLength : ℕ → ℕ}
+    (htotalPos : ∀ᶠ n in atTop, 0 < total n)
     (hreference : Tendsto
-      (fun n => (referenceLength n : ℝ) / (n : ℝ)) atTop (nhds 0))
-    (hreferencePos : ∀ᶠ n : ℕ in atTop, 0 < referenceLength n) :
+      (fun n => (referenceLength n : ℝ) / (total n : ℝ)) atTop (nhds 0))
+    (hreferencePos : ∀ᶠ n in atTop, 0 < referenceLength n) :
     Tendsto (fun n => total n / referenceLength n) atTop atTop := by
-  have htotalPos : ∀ᶠ n : ℕ in atTop,
-      0 < (total n : ℝ) / (n : ℝ) :=
-    htotal.eventually (Ioi_mem_nhds hduration)
-  have hreferenceRatioPos : ∀ᶠ n : ℕ in atTop,
-      0 < (referenceLength n : ℝ) / (n : ℝ) := by
-    filter_upwards [hreferencePos, eventually_gt_atTop (0 : ℕ)] with n hlength hn
-    exact div_pos (Nat.cast_pos.mpr hlength) (Nat.cast_pos.mpr hn)
-  have hreferenceWithin : Tendsto
-      (fun n => (referenceLength n : ℝ) / (n : ℝ)) atTop (nhdsWithin 0 (Set.Ioi 0)) :=
-    tendsto_nhdsWithin_iff.mpr ⟨hreference, hreferenceRatioPos⟩
+  have hpositive : ∀ᶠ n in atTop,
+      0 < (referenceLength n : ℝ) / (total n : ℝ) := by
+    filter_upwards [hreferencePos, htotalPos] with n hr ht
+    exact div_pos (Nat.cast_pos.mpr hr) (Nat.cast_pos.mpr ht)
+  have hwithin : Tendsto
+      (fun n => (referenceLength n : ℝ) / (total n : ℝ)) atTop (nhdsWithin 0 (Set.Ioi 0)) :=
+    tendsto_nhdsWithin_iff.mpr ⟨hreference, hpositive⟩
   have hinv : Tendsto
-      (fun n => ((referenceLength n : ℝ) / (n : ℝ))⁻¹) atTop atTop :=
-    hreferenceWithin.inv_tendsto_nhdsGT_zero
-  have hratio : Tendsto
-      (fun n => ((total n : ℝ) / (n : ℝ)) *
-        ((referenceLength n : ℝ) / (n : ℝ))⁻¹) atTop atTop :=
-    htotal.pos_mul_atTop hduration hinv
-  have hratio' : Tendsto
-      (fun n => (total n : ℝ) / (referenceLength n : ℝ)) atTop atTop := by
-    apply hratio.congr'
-    filter_upwards [hreferencePos, eventually_gt_atTop (0 : ℕ)] with n hlength hn
-    have hnNe : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
-    have hlengthNe : (referenceLength n : ℝ) ≠ 0 := by
-      exact_mod_cast hlength.ne'
-    field_simp [hnNe, hlengthNe]
-  exact tendsto_nat_div_atTop_of_cast_ratio hreferencePos hratio'
+      (fun n => ((referenceLength n : ℝ) / (total n : ℝ))⁻¹) atTop atTop :=
+    hwithin.inv_tendsto_nhdsGT_zero
+  exact tendsto_nat_div_atTop_of_cast_ratio hreferencePos
+    (by simpa only [Pi.inv_apply, inv_div] using hinv)
 
 /-- A nonnegative real block of vanishing relative length is eventually
 strictly shorter than a real horizon with positive limiting density. -/

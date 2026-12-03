@@ -48,7 +48,9 @@ and the full-horizon rate `κν(aₙ) log(pₙ)/Hₙ → d C/((upper−lower)/2)
 The raw clock d and the original stable escape constant C are derived from
 scalar attraction. The entry covers every 0<α≤2, including arbitrary index-one drift and Gaussian domains;
 displacement and mark may be correlated. The same horizontal rate holds
-for terminal-window probabilities uniformly over compact initial intervals. See
+for terminal-window probabilities uniformly over compact initial intervals. Their
+actual horizon Hₙ need not have a limiting ratio to n; eventual positivity
+and κν(aₙ)/Hₙ→0 suffice, with the cutoff kept separate. See
 [StableRate](BranchProc/Probability/Process/RandomWalk/SmallDeviation/Marked/StableRate.lean)
 for all scale and tail hypotheses. The unmarked
 [upper bound](BranchProc/Probability/Process/RandomWalk/SmallDeviation/HorizontalTube/StableUpper.lean)

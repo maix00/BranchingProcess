@@ -7,7 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import BranchProc.Probability.Kernel.SubMarkov
-public import Mathlib.Probability.Kernel.Composition.Comp
+public import BranchProc.Probability.Kernel.Composition.Bounds
 
 namespace BranchProc
 
@@ -81,14 +81,9 @@ theorem mul_pow_apply_le_pow_add_apply_of_mem
     (lower : ENNReal)
     (hlower : ∀ state ∈ entrance, lower ≤ (K ^ n) state target) :
     lower * (K ^ m) start entrance ≤ (K ^ (m + n)) start target := by
-  rw [Kernel.pow_add_apply_eq_lintegral K m n start htarget,
-    ← MeasureTheory.setLIntegral_const,
-    ← MeasureTheory.lintegral_indicator hentrance]
-  apply MeasureTheory.lintegral_mono
-  intro state
-  by_cases hstate : state ∈ entrance
-  · simpa [hstate] using hlower state hstate
-  · simp [hstate]
+  rw [Nat.add_comm m n, Kernel.pow_add]
+  exact mul_apply_le_comp_apply_of_mem (K ^ m) (K ^ n) start entrance target
+    hentrance htarget lower hlower
 
 /-- Entrance, a uniform middle transition within a measurable set, and a
 uniform final transition multiply to a three-block lower bound. No Markov

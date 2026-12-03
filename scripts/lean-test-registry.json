@@ -2578,7 +2578,9 @@
         "BranchProc.ProbabilityTheory.RandomWalk.measure_terminalLeftNormalizedStepCadlagPathIcc_preimage_inter_last",
         "BranchProc.ProbabilityTheory.RandomWalk.InClosedCorridorOnGrid.of_terminalLeft_and_last",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measure_closedGrid_ge_terminalLeft_mul_last",
-        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.tendsto_measure_abs_fst_le_and_snd_le"
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.tendsto_measure_abs_fst_le_and_snd_le",
+        "BranchProc.ProbabilityTheory.Kernel.mul_apply_le_comp_apply_of_mem",
+        "BranchProc.ProbabilityTheory.Kernel.prod_le_list_prod_apply_of_mem"
       ]
     }
   }

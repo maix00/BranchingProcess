@@ -931,6 +931,7 @@ public import BranchProc.Probability.Kernel.Bridge
 public import BranchProc.Probability.Kernel.Composition.InfinitePi
 public import BranchProc.Probability.Kernel.Composition.Map
 public import BranchProc.Probability.Kernel.Composition.Pow
+public import BranchProc.Probability.Kernel.Composition.Bounds
 public import BranchProc.Probability.Kernel.ConditionalExpectation
 public import BranchProc.Probability.Kernel.DoobTransform.Basic
 public import BranchProc.Probability.Kernel.DoobTransform.Composition

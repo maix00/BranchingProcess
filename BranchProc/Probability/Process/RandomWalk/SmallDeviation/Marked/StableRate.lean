@@ -24,7 +24,7 @@ namespace BranchProc
 
 - `BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_endpointLogRate_of_stableDomain`:
   the infimum of terminal-window probabilities over a compact initial interval
-  has the same horizontal corridor rate at generation n. The lower bound
+  has the same horizontal corridor rate at any positive horizon Hₙ. The lower bound
   includes the exact remainder and the upper bound drops the terminal/mark
   constraints. Positivity precedes the logarithm.
 
@@ -132,7 +132,8 @@ theorem exists_corridorLogRate_of_stableDomain
 
 /-- The horizontal marked endpoint rate is uniform over a nonempty compact
 initial interval. The infimum ranges over normalized initial positions;
-terminal constraints are imposed at the true generation n. This is the
+terminal constraints are imposed at the true horizon Hₙ. The horizon need
+not have a positive limiting density relative to the sequence index. This is the
 horizontal general-window case of Mallein v2 Lemma 2.6, (2.6)–(2.8). -/
 theorem exists_endpointLogRate_of_stableDomain
     (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
@@ -149,31 +150,32 @@ theorem exists_endpointLogRate_of_stableDomain
           ∀ lower upper left right target radius : ℝ,
             lower < left → left ≤ right → right < upper →
             lower < target → target < upper → 0 < radius →
-            ∀ (scale threshold : ℕ → ℝ), Tendsto scale atTop atTop →
+            ∀ (scale threshold : ℕ → ℝ) (horizon : ℕ → ℕ),
+            Tendsto scale atTop atTop → (∀ᶠ n in atTop, 0 < horizon n) →
             Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) /
-              (n : ℝ)) atTop (𝓝 0) →
+              (horizon n : ℝ)) atTop (𝓝 0) →
             Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) *
               ν.real {z | threshold n < z.2}) atTop (𝓝 0) →
             let probability := fun n => ⨅ x : Set.Icc left right,
               iidSequenceLaw ν
                 (corridorEndpointEvent (lower * scale n) (upper * scale n) 0
-                  (threshold n) n ((x : ℝ) * scale n)
+                  (threshold n) (horizon n) ((x : ℝ) * scale n)
                   (Set.Icc ((target - radius) * scale n) ((target + radius) * scale n)))
             (∀ᶠ n in atTop, 0 < (probability n).toReal) ∧
               Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) /
-                (n : ℝ) * Real.log (probability n).toReal)
+                (horizon n : ℝ) * Real.log (probability n).toReal)
                 atTop (𝓝 (d * (C / (((upper - lower) / 2) ^ α)))) := by
   obtain ⟨d, hd, hclock, P, hP, C, hEscape, hlowerBound⟩ :=
     exists_endpointLowerRate_of_stableDomain ν hDOA hStable hcdf
   refine ⟨d, hd, hclock, P, hP, C, hEscape, ?_⟩
   intro lower upper left right target radius hl hlr hu htl htu hradius
-    scale threshold hscale hsmall htail
+    scale threshold horizon hscale hH hsmall htail
   dsimp only
   let κ := fun n => stableScaleTime α (ν.map Prod.fst) (scale n)
   let L := d * (C / (((upper - lower) / 2) ^ α))
   let probability := fun n => ⨅ x : Set.Icc left right,
     iidSequenceLaw ν
-      (corridorEndpointEvent (lower * scale n) (upper * scale n) 0 (threshold n) n
+      (corridorEndpointEvent (lower * scale n) (upper * scale n) 0 (threshold n) (horizon n)
         ((x : ℝ) * scale n)
         (Set.Icc ((target - radius) * scale n) ((target + radius) * scale n)))
   have hκ : Tendsto κ atTop atTop :=
@@ -182,29 +184,28 @@ theorem exists_endpointLogRate_of_stableDomain
       (hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable
       (hDOA.isStrictlyAlphaStable_of_zeroCenter hStable))).comp hscale
   have hLower (D : ℝ) (hD : D < L) : ∀ᶠ n : ℕ in atTop,
-      ENNReal.ofReal (Real.exp (D * (n : ℝ) / κ n)) ≤ probability n := by
+      ENNReal.ofReal (Real.exp (D * (horizon n : ℝ) / κ n)) ≤ probability n := by
     have h := hlowerBound lower upper left right target radius D hl hlr hu htl htu hradius
-      hD scale threshold hscale hsmall htail
+      hD scale threshold horizon hscale hH hsmall htail
     filter_upwards [h, hscale.eventually_gt_atTop 0] with n hn hs
     apply le_iInf
     intro x
     exact hn _ ⟨mul_le_mul_of_nonneg_right x.property.1 hs.le,
       mul_le_mul_of_nonneg_right x.property.2 hs.le⟩
   have hUpper (D : ℝ) (hD : L < D) : ∀ᶠ n in atTop,
-      probability n ≤ ENNReal.ofReal (Real.exp (D * (n : ℝ) / κ n)) := by
+      probability n ≤ ENNReal.ofReal (Real.exp (D * (horizon n : ℝ) / κ n)) := by
     have h := HorizontalTube.eventually_closedIntervalProbability_le_exp_of_stableDomain
       (ν.map Prod.fst) hDOA hEscape hd hclock
-      (by linarith : lower < upper) hD scale (fun n => n) hscale
-      (eventually_gt_atTop 0) hsmall
+      (by linarith : lower < upper) hD scale horizon hscale hH hsmall
     filter_upwards [h, hscale.eventually_gt_atTop 0] with n hn hs
     let x : Set.Icc left right := ⟨left, le_rfl, hlr⟩
     refine (iInf_le _ x).trans ?_
     let E : Set (ℕ → ℝ) := {increment |
-      InClosedInterval (lower * scale n) (upper * scale n) n (left * scale n) increment}
+      InClosedInterval (lower * scale n) (upper * scale n) (horizon n) (left * scale n) increment}
     have hinitial : left * scale n ∈ Set.Icc (lower * scale n) (upper * scale n) := by
       constructor <;> nlinarith
     have hsubset : corridorEndpointEvent (lower * scale n) (upper * scale n) 0
-        (threshold n) n (left * scale n)
+        (threshold n) (horizon n) (left * scale n)
         (Set.Icc ((target - radius) * scale n) ((target + radius) * scale n)) ⊆
         {ω | (fun j => (ω j).1) ∈ E} := by
       intro ω hω
@@ -219,7 +220,7 @@ theorem exists_endpointLogRate_of_stableDomain
       rfl
     exact (measure_mono hsubset).trans (hmap.le.trans (hn (left * scale n)))
   apply Asymptotics.tendsto_mul_log_of_eventually_exp_bounds
-  · filter_upwards [hκ.eventually_gt_atTop 0, eventually_gt_atTop (0 : ℕ)] with n hk hn
+  · filter_upwards [hκ.eventually_gt_atTop 0, hH] with n hk hn
     exact div_pos hk (by exact_mod_cast hn)
   · intro D hD
     simpa only [div_div_eq_mul_div] using hLower D hD

@@ -87,30 +87,13 @@ theorem pow_le_returnKernelSequence_apply_univ
         intro length' hmem y
         exact hblock length' (List.mem_cons_of_mem _ hmem) y
       have hhead := hblock length (List.mem_cons_self ..) x
-      calc
-        lowerBound ^ (lengths.length + 1) =
-            lowerBound ^ lengths.length * lowerBound := by rw [pow_succ]
-        _ ≤ lowerBound ^ lengths.length *
-            returnKernel K returnSet hreturn length x Set.univ := by
-          calc
-            lowerBound ^ lengths.length * lowerBound =
-                lowerBound * lowerBound ^ lengths.length := by ac_rfl
-            _ ≤ returnKernel K returnSet hreturn length x Set.univ *
-                lowerBound ^ lengths.length :=
-              mul_le_mul_left hhead _
-            _ = lowerBound ^ lengths.length *
-                returnKernel K returnSet hreturn length x Set.univ := by ac_rfl
-        _ = ∫⁻ _ : returnSet, lowerBound ^ lengths.length ∂
-            returnKernel K returnSet hreturn length x := by
-          rw [MeasureTheory.lintegral_const]
-        _ ≤ ∫⁻ y, returnKernelSequence K returnSet hreturn lengths y Set.univ ∂
-            returnKernel K returnSet hreturn length x := by
-          apply lintegral_mono
-          intro y
-          exact ih htail y
-        _ = (returnKernelSequence K returnSet hreturn (length :: lengths))
-            x Set.univ := by
-          rw [returnKernelSequence, Kernel.comp_apply' _ _ _ MeasurableSet.univ]
+      have hprod := mul_apply_le_comp_apply_of_mem
+        (returnKernel K returnSet hreturn length)
+        (returnKernelSequence K returnSet hreturn lengths) x
+        Set.univ Set.univ MeasurableSet.univ MeasurableSet.univ
+        (lowerBound ^ lengths.length) (fun y _ => ih htail y)
+      have hmass := (mul_le_mul' le_rfl hhead).trans hprod
+      simpa only [List.length_cons, pow_succ, returnKernelSequence] using hmass
 
 /-- Requiring returns after every block can only decrease the probability of
 surviving the ambient kernel for the sum of their lengths. -/
