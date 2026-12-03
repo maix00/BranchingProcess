@@ -27,7 +27,7 @@ and inner/outer path-rate theorems.
 
 ## Public declarations
 
-- `exists_source_reindexed_mogulskii_data`: for $0<\alpha<2$, a raw stable
+- `exists_source_reindexed_mogulskii_data`: for $0<\alpha\le2$, a raw stable
   domain-of-attraction normalization and a smaller deviation scale produce
   $d,q>0$ with $q=d^{1/\alpha}$, a time change $m_n$ with
   $m_n/n\to d^{-1}$, and a reindexed normalization $a'_n=a_{m_n}$ eventually
@@ -61,8 +61,7 @@ theorem exists_source_reindexed_mogulskii_data
     {α : ℝ} {normalization scale : ℕ → ℝ}
     (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
     (hStable : IsAlphaStable α μ)
-    (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
-    (hα₂ : α < 2) :
+    (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0)) :
     ∃ d q : ℝ, 0 < d ∧ q = d ^ (1 / α) ∧ 0 < q ∧
       ∃ m : ℕ → ℕ,
         (∀ n, 0 < m n) ∧
@@ -78,7 +77,8 @@ theorem exists_source_reindexed_mogulskii_data
   have hStrict := hDOA.isStrictlyAlphaStable_of_zeroCenter hStable
   obtain ⟨d, hd, m, hmPos, hmratio, normalization', hnorm, heq,
       hratio, hmap, _hlimit', hDOA'⟩ :=
-    hDOA.exists_source_stable_norming hlimit hα₂
+    hDOA.exists_source_stable_norming hlimit
+      (hDOA.exists_pos_tendsto_stableScaleTime_div_of_zeroCenter hlimit)
   let q : ℝ := d ^ (1 / α)
   have hq : 0 < q := Real.rpow_pos_of_pos hd _
   have hnormPos : ∀ᶠ n : ℕ in atTop, 0 < normalization' n := by
@@ -113,8 +113,7 @@ theorem exists_source_reindexed_mogulskii_inputs
     {XΩ : Type*} [MeasurableSpace XΩ]
     {X : ℝ≥0 → XΩ → ℝ} {Q : Measure XΩ} [IsProbabilityMeasure Q]
     (hX : IsStableLevyProcess α μ X Q)
-    (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
-    (hα₂ : α < 2) :
+    (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0)) :
     ∃ d q : ℝ, 0 < d ∧ q = d ^ (1 / α) ∧ 0 < q ∧
       ∃ m : ℕ → ℕ,
         (∀ n, 0 < m n) ∧
@@ -131,7 +130,7 @@ theorem exists_source_reindexed_mogulskii_inputs
   obtain ⟨d, q, hd, hqEq, hq, m, hmPos, hmratio, normalization', hscale',
       heq, hmap, hlimit', hDOA'⟩ :=
     exists_source_reindexed_mogulskii_data hsmall hX.increments.strictlyStable.isAlphaStable
-      hDOA hα₂
+      hDOA
   have hX' : IsStableLevyProcess α (μ.map fun x => q * x)
       (fun t ω => q * X t ω) Q :=
     hX.spatialScale q hq

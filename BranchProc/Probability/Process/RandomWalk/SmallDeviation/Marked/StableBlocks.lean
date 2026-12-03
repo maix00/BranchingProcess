@@ -58,8 +58,8 @@ This implements the horizontal return-block lower-bound chain in Mallein,
 Lemma 2.6, pp. 6–7, after (2.8). C is the library's negative half-width-one
 range escape constant, not silently identified with the positive width-one
 constant in source (1.8). The sharp full-horizon rate is in `StableRate.lean`;
-the arbitrary-block entries include the Gaussian functional endpoint, while
-the source-clock entry still requires `α<2`.
+all local and source-clock entries include the Gaussian endpoint without
+assuming finite increment variance.
 -/
 
 @[expose] public section
@@ -193,7 +193,7 @@ theorem exists_corridorClockBlockLowerBound_of_stableDomain
     (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
+    (hStable : IsAlphaStable α μ)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     {lower upper ε : ℝ} (hε : 0 < ε)
     (hlower : lower + 4 * ε < 0) (hupper : 0 < upper - 4 * ε)
@@ -218,16 +218,10 @@ theorem exists_corridorClockBlockLowerBound_of_stableDomain
                 iidSequenceLaw ν
                   (corridorEvent (lower * scale n) (upper * scale n) 0
                     (threshold n) total x) := by
-  obtain ⟨c, hc, htime⟩ := hDOA.exists_pos_tendsto_stableScaleTime_div hStable hα₂
-  let d := stableNormingTimeConstant α c
-  have hd : 0 < d := by
-    exact div_pos (mul_pos (sub_pos.mpr hα₂)
-      (Analysis.Fourier.CosineTauberian.cosineTauberianCosineMoment_pos
-        hStable.alpha_pos hα₂)) hc
-  have htime' : Tendsto
-      (fun n => stableScaleTime α (ν.map Prod.fst) (B n) / (n : ℝ)) atTop (𝓝 d) := htime
-  have hslow := hDOA.isSlowlyVarying_stableSlowVariation
-    hStable hStable.alpha_pos hα₂
+  obtain ⟨d, hd, htime'⟩ :=
+    hDOA.exists_pos_tendsto_stableScaleTime_div_of_zeroCenter hStable
+  have hslow := hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable
+    (hDOA.isStrictlyAlphaStable_of_zeroCenter hStable)
   obtain ⟨P, hP, C, hEscape, hblocks⟩ := exists_corridorBlockLowerBound_of_stableDomain
     ν hDOA hStable hcdf hε hlower hupper hwindows
   refine ⟨d, hd, htime', P, hP, C, hEscape, ?_⟩

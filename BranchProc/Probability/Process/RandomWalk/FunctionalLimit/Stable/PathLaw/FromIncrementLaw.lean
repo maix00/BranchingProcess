@@ -147,7 +147,8 @@ theorem exists_stableClockProcessLaw_of_stableDomain
   · have hα₂ : α < 2 := lt_of_le_of_ne hStable.alpha_le_two htwo
     have hStrict := hDOA.isStrictlyAlphaStable_of_zeroCenter hStable
     obtain ⟨d, hd, m, hm, hmratio, B, hnorm, heq, hratio, hmap, hStableB, hDOAB⟩ :=
-      hDOA.exists_source_stable_norming hStable hα₂
+      hDOA.exists_source_stable_norming hStable
+        (hDOA.exists_pos_tendsto_stableScaleTime_div_of_zeroCenter hStable)
     let q : ℝ := d ^ (1 / α)
     have hq : 0 < q := Real.rpow_pos_of_pos hd _
     let : IsProbabilityMeasure (μ.map fun x => q * x) := hmap

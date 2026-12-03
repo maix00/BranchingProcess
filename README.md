@@ -40,14 +40,13 @@ is planned.
 Scalar attraction to any stable law (0<α≤2) gives convergence of the actual
 normalized random-walk paths in the Skorokhod J₁ topology. No extra index-one
 centering, finite increment variance, or assumed path tightness is required.
-The stable law and normalization are preserved. Marked local transitions also
-cover every stable index; the source-clock full-horizon result below currently
-covers 0<α<2.
+The stable law and normalization are preserved. For a Gaussian limit N(0,v),
+the original clock satisfies κν(Bₙ)/n→1/v even for infinite increment variance.
 
 Horizontal marked stable corridors have eventually positive probability pₙ
 and the full-horizon rate `κν(aₙ) log(pₙ)/Hₙ → d C/((upper−lower)/2)^α`.
 The raw clock d and the original stable escape constant C are derived from
-scalar attraction. The current entry covers every 0<α<2, including arbitrary index-one drift;
+scalar attraction. The entry covers every 0<α≤2, including arbitrary index-one drift and Gaussian domains;
 displacement and mark may be correlated. The same horizontal rate holds
 for terminal-window probabilities uniformly over compact initial intervals. See
 [StableRate](BranchProc/Probability/Process/RandomWalk/SmallDeviation/Marked/StableRate.lean)

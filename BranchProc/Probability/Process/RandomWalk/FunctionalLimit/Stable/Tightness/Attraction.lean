@@ -83,7 +83,8 @@ theorem exists_shortBlock_constants_of_attraction
             ENNReal.ofReal (C * δ) := by
   have hα₀ := hlimit.alpha_pos
   obtain ⟨d, hd, m, hmpos, hmratio, scale, hnorm, hscaleEq, hratio, hprob, hstable, hattract⟩ :=
-    hDOA.exists_source_stable_norming hlimit hα₂
+    hDOA.exists_source_stable_norming hlimit
+      (hDOA.exists_pos_tendsto_stableScaleTime_div_of_zeroCenter hlimit)
   let := hprob
   let k : ℝ := d ^ (1 / α)
   have hk : 0 < k := Real.rpow_pos_of_pos hd _

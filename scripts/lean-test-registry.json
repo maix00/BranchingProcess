@@ -2569,7 +2569,9 @@
         "BranchProc.ProbabilityTheory.RandomWalk.abs_truncatedIncrementMean_sub_le",
         "BranchProc.ProbabilityTheory.RandomWalk.measure_abs_sum_le_of_large_truncated_mean",
         "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_eventually_truncationBias_bound_of_stable_attraction",
-        "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.isTightMeasureSet_range_normalizedStepPathLaw_of_boundedTruncationBias"
+        "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.isTightMeasureSet_range_normalizedStepPathLaw_of_boundedTruncationBias",
+        "BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_pos_tendsto_stableScaleTime_div_of_zeroCenter",
+        "BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_stableScaleTime_div_of_gaussian"
       ]
     }
   }

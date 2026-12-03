@@ -33,8 +33,8 @@ and the common global cutoff are unchanged. Entrance and terminal blocks
 have the reference length; the remaining horizon is partitioned exactly
 into two adjacent integer block lengths. This reuses the finite-window
 transitions and does not discard the final remainder. The raw clock factor
-is retained. The existing α<2 restriction remains explicit;
-this theorem does not assert their removal or moving-boundary coverage.
+is retained. Every stable index is covered, including Gaussian domains of
+infinite increment variance; moving marked boundaries are not asserted here.
 -/
 
 @[expose] public section
@@ -52,7 +52,7 @@ theorem exists_endpointLowerRate_of_stableDomain
     (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
+    (hStable : IsAlphaStable α μ)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
     ∃ d : ℝ, 0 < d ∧
       Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (B n) / (n : ℝ))
@@ -77,18 +77,16 @@ theorem exists_endpointLowerRate_of_stableDomain
                     (threshold n) n x
                     (Set.Icc ((target - radius) * scale n) ((target + radius) * scale n))) := by
   classical
-  obtain ⟨c, hc, htime⟩ := hDOA.exists_pos_tendsto_stableScaleTime_div hStable hα₂
-  let d := stableNormingTimeConstant α c
-  have hd : 0 < d := div_pos (mul_pos (sub_pos.mpr hα₂)
-    (Analysis.Fourier.CosineTauberian.cosineTauberianCosineMoment_pos
-      hStable.alpha_pos hα₂)) hc
+  obtain ⟨d, hd, htime⟩ :=
+    hDOA.exists_pos_tendsto_stableScaleTime_div_of_zeroCenter hStable
   obtain ⟨P, hP, C, hEscape, htransition⟩ :=
     exists_transitionBlockLowerBound_of_stableDomain ν hDOA hStable hcdf
   refine ⟨d, hd, htime, P, hP, C, hEscape, ?_⟩
   intro lower upper left right target radius D hl hlr hu htl htu hradius hD
     scale threshold hscale hsmall htail
   let κ := fun n => stableScaleTime α (ν.map Prod.fst) (scale n)
-  have hslow := hDOA.isSlowlyVarying_stableSlowVariation hStable hStable.alpha_pos hα₂
+  have hslow := hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable
+      (hDOA.isStrictlyAlphaStable_of_zeroCenter hStable)
   have hκ : Tendsto κ atTop atTop :=
     (stableScaleTime_tendsto_atTop_of_stableSlowVariation
       hStable.alpha_pos hStable.alpha_le_two hslow).comp hscale

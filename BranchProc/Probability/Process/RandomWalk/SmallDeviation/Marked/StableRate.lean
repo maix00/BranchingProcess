@@ -29,7 +29,7 @@ namespace BranchProc
   constraints. Positivity precedes the logarithm.
 
 - `BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_corridorLogRate_of_stableDomain`:
-  for α<2, uncentered scalar stable attraction and two-sided mass yield d>0 and the original stable escape
+  for 0<α≤2, uncentered scalar stable attraction and two-sided mass yield d>0 and the original stable escape
   constant C<0. For lower<0<upper, aₙ→∞, Hₙ>0, κν(aₙ)/Hₙ→0 and
   κν(aₙ)ν(mark>thresholdₙ)→0, the marked corridor has eventually positive
   probability pₙ and `κν(aₙ) log(pₙ)/Hₙ→dC/((upper−lower)/2)^α`.
@@ -40,9 +40,9 @@ joint law. Positivity is proved before taking logarithms; no atomlessness,
 independent displacement/mark pair, or supplied path-law limit is required.
 This closes the horizontal zero-start survival rate in Mallein,
 *N-branching random walk with α-stable spine*, arXiv:1503.03762v2,
-Lemma 2.6, pp. 6–7. General initial/terminal windows, moving boundaries,
-the discrete Gaussian functional limit and
-the printed source norming convention remain separate obligations.
+Lemma 2.6, pp. 6–7. General horizontal initial/terminal windows are included.
+Moving marked boundaries and the printed source norming convention remain
+separate obligations.
 -/
 
 @[expose] public section
@@ -60,7 +60,7 @@ theorem exists_corridorLogRate_of_stableDomain
     (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
+    (hStable : IsAlphaStable α μ)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
     ∃ d : ℝ, 0 < d ∧
       Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (B n) / (n : ℝ))
@@ -84,7 +84,7 @@ theorem exists_corridorLogRate_of_stableDomain
                     (threshold n) (horizon n) 0)).toReal))
               atTop (𝓝 (d * (C / (((upper - lower) / 2) ^ α)))) := by
   obtain ⟨d, hd, hclock, P, hP, C, hEscape, hlowerBound⟩ :=
-    exists_corridorLowerRate_of_stableDomain ν hDOA hStable hα₂ hcdf
+    exists_corridorLowerRate_of_stableDomain ν hDOA hStable hcdf
   refine ⟨d, hd, hclock, P, hP, C, hEscape, ?_⟩
   intro lower upper hlower hupper scale threshold horizon hscale hH hsmall htail
   let κ := fun n => stableScaleTime α (ν.map Prod.fst) (scale n)
@@ -93,14 +93,15 @@ theorem exists_corridorLogRate_of_stableDomain
     (corridorEvent (lower * scale n) (upper * scale n) 0 (threshold n) (horizon n) 0)
   have hκ : Tendsto κ atTop atTop := (stableScaleTime_tendsto_atTop_of_stableSlowVariation hStable.alpha_pos
     hStable.alpha_le_two
-    (hDOA.isSlowlyVarying_stableSlowVariation hStable hStable.alpha_pos hα₂)).comp hscale
+    (hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable
+      (hDOA.isStrictlyAlphaStable_of_zeroCenter hStable))).comp hscale
   have hLower (D : ℝ) (hD : D < K) : ∀ᶠ n in atTop,
       ENNReal.ofReal (Real.exp (D * (horizon n : ℝ) / κ n)) ≤ probability n :=
     hlowerBound lower upper D hlower hupper hD scale threshold horizon hscale hH hsmall htail
   have hUpper (D : ℝ) (hD : K < D) : ∀ᶠ n in atTop,
       probability n ≤ ENNReal.ofReal (Real.exp (D * (horizon n : ℝ) / κ n)) := by
     have hbound := HorizontalTube.eventually_closedIntervalProbability_le_exp_of_stableDomain
-      (ν.map Prod.fst) hDOA hα₂ hEscape hd hclock
+      (ν.map Prod.fst) hDOA hEscape hd hclock
       (by linarith : lower < upper) hD scale horizon hscale hH hsmall
     filter_upwards [hbound, hscale.eventually_gt_atTop 0] with n hn hsn
     let E : Set (ℕ → ℝ) := {increment |
@@ -137,7 +138,7 @@ theorem exists_endpointLogRate_of_stableDomain
     (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
+    (hStable : IsAlphaStable α μ)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
     ∃ d : ℝ, 0 < d ∧
       Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (B n) / (n : ℝ))
@@ -163,7 +164,7 @@ theorem exists_endpointLogRate_of_stableDomain
                 (n : ℝ) * Real.log (probability n).toReal)
                 atTop (𝓝 (d * (C / (((upper - lower) / 2) ^ α)))) := by
   obtain ⟨d, hd, hclock, P, hP, C, hEscape, hlowerBound⟩ :=
-    exists_endpointLowerRate_of_stableDomain ν hDOA hStable hα₂ hcdf
+    exists_endpointLowerRate_of_stableDomain ν hDOA hStable hcdf
   refine ⟨d, hd, hclock, P, hP, C, hEscape, ?_⟩
   intro lower upper left right target radius hl hlr hu htl htu hradius
     scale threshold hscale hsmall htail
@@ -178,7 +179,8 @@ theorem exists_endpointLogRate_of_stableDomain
   have hκ : Tendsto κ atTop atTop :=
     (stableScaleTime_tendsto_atTop_of_stableSlowVariation hStable.alpha_pos
       hStable.alpha_le_two
-      (hDOA.isSlowlyVarying_stableSlowVariation hStable hStable.alpha_pos hα₂)).comp hscale
+      (hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable
+      (hDOA.isStrictlyAlphaStable_of_zeroCenter hStable))).comp hscale
   have hLower (D : ℝ) (hD : D < L) : ∀ᶠ n : ℕ in atTop,
       ENNReal.ofReal (Real.exp (D * (n : ℝ) / κ n)) ≤ probability n := by
     have h := hlowerBound lower upper left right target radius D hl hlr hu htl htu hradius
@@ -191,7 +193,7 @@ theorem exists_endpointLogRate_of_stableDomain
   have hUpper (D : ℝ) (hD : L < D) : ∀ᶠ n in atTop,
       probability n ≤ ENNReal.ofReal (Real.exp (D * (n : ℝ) / κ n)) := by
     have h := HorizontalTube.eventually_closedIntervalProbability_le_exp_of_stableDomain
-      (ν.map Prod.fst) hDOA hα₂ hEscape hd hclock
+      (ν.map Prod.fst) hDOA hEscape hd hclock
       (by linarith : lower < upper) hD scale (fun n => n) hscale
       (eventually_gt_atTop 0) hsmall
     filter_upwards [h, hscale.eventually_gt_atTop 0] with n hn hs

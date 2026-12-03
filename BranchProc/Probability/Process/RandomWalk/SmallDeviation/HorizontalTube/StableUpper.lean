@@ -61,7 +61,6 @@ theorem eventually_closedIntervalProbability_le_exp_of_stableDomain
     (ν : Measure ℝ) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong ν μ B (fun _ => 0))
-    (hα₂ : α < 2)
     {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
     {C d : ℝ} (hEscape : HasStableProcessEscapeRate α μ P C)
     (hd : 0 < d)
@@ -116,7 +115,8 @@ theorem eventually_closedIntervalProbability_le_exp_of_stableDomain
     rw [hdA, ← Real.rpow_mul hr.le, mul_one_div_cancel hStable.alpha_pos.ne', Real.rpow_one]
   let κ := fun n => stableScaleTime α ν (scale n)
   let block := fun n => ⌊A * κ n⌋₊
-  have hslow := hDOA.isSlowlyVarying_stableSlowVariation hStable hStable.alpha_pos hα₂
+  have hslow := hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable
+      (hDOA.isStrictlyAlphaStable_of_zeroCenter hStable)
   have hκ : Tendsto κ atTop atTop :=
     (stableScaleTime_tendsto_atTop_of_stableSlowVariation
       hStable.alpha_pos hStable.alpha_le_two hslow).comp hscale

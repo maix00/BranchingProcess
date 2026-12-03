@@ -54,7 +54,7 @@ process witness or path-law witness.
 
 ## Public declarations
 
-- `exists_source_finiteCorridorUnion_rates_of_rawSource`: for $0<\alpha<2$,
+- `exists_source_finiteCorridorUnion_rates_of_rawSource`: for $0<\alpha\le2$,
   constructs $d>0$ and $C_{\rm source}<0$ such that, for every finite
   corridor union $C_3$, the event
   $A_n(C_3)=\{\xi:\operatorname{terminalLeftNormalizedStepCadlagPathIcc}
@@ -76,7 +76,7 @@ process witness or path-law witness.
   `HasSourceRelativePathClassRate` with
   $\kappa=\operatorname{smallDeviationEnergyCoefficient}(\alpha,dC_{\rm source})$.
 
-The resulting stable-domain path rate formalizes the `0 < α < 2` branch of
+The resulting stable-domain path rate formalizes the `0 < α ≤ 2` stable-domain version of
 Theorem 1 in A. A. Mogul'skii, “Small deviations in the sample function
 space,” *Teoriya Veroyatnostei i ee Primeneniya* 19(4) (1974), 755--765;
 English translation, “Small Deviations in a Space of Trajectories,” *Theory
@@ -103,8 +103,7 @@ private lemma exists_rawSource_reindexed_tightInputs
     {α : ℝ} {normalization scale : ℕ → ℝ}
     (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
     (hStable : IsAlphaStable α μ)
-    (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
-    (hα₂ : α < 2) :
+    (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0)) :
     ∃ d q : ℝ, 0 < d ∧ q = d ^ (1 / α) ∧ 0 < q ∧
       ∃ m : ℕ → ℕ,
         (∀ n, 0 < m n) ∧
@@ -120,7 +119,7 @@ private lemma exists_rawSource_reindexed_tightInputs
               (fun n => RandomWalk.normalizedStepPathLaw ν normalization' n)) := by
   obtain ⟨d, q, hd, hqEq, hq, m, hmPos, hmratio, normalization', hscale',
       heq, hmap, hStable', hDOA'⟩ :=
-    exists_source_reindexed_mogulskii_data hsmall hStable hDOA hα₂
+    exists_source_reindexed_mogulskii_data hsmall hStable hDOA
   let : IsProbabilityMeasure (μ.map fun x => q * x) := hmap
   have htight :=
     FunctionalLimit.Stable.isTightMeasureSet_range_normalizedStepPathLaw_of_stableDomain
@@ -139,7 +138,7 @@ private lemma exists_source_relative_pathClass_rates_with_generated_witness
     (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
-    (hα₀ : 0 < α) (hα₂ : α < 2) :
+    (hα₀ : 0 < α) :
     ∃ d q Csource : ℝ,
       0 < d ∧ q = d ^ (1 / α) ∧ 0 < q ∧
       ∃ P : ProbabilityMeasure (CadlagPath unitInterval ℝ),
@@ -169,7 +168,7 @@ private lemma exists_source_relative_pathClass_rates_with_generated_witness
         := by
   obtain ⟨d, q, hd, hqEq, hq, m, hmPos, hmratio, normalization', hscale',
       heq, hmap, hStable', hDOA', htight⟩ :=
-    exists_rawSource_reindexed_tightInputs hsmall hStable hDOA hα₂
+    exists_rawSource_reindexed_tightInputs hsmall hStable hDOA
   let : IsProbabilityMeasure (μ.map fun x => q * x) := hmap
   have hcdf' : 0 < cdf (μ.map fun x => q * x) 0 ∧
       cdf (μ.map fun x => q * x) 0 < 1 := by
@@ -194,10 +193,9 @@ private lemma exists_source_relative_pathClass_rates_with_generated_witness
     dsimp [Csource]
     exact div_neg_of_neg_of_pos hEscape.negative hd
   have hdCsource : d * Csource < 0 := mul_neg_of_pos_of_neg hd hCsource
-  have hslow := hDOA'.isSlowlyVarying_stableSlowVariation
-    hStable'.isAlphaStable hα₀ hα₂
+  have hslow := hDOA'.isSlowlyVarying_stableSlowVariation_of_strictStable hStable'
   have hdenom : Tendsto (probabilityRateDenominator α ν scale) atTop atBot :=
-    probabilityRateDenominator_tendsto_atBot hscale' hα₀ (le_of_lt hα₂) hslow
+    probabilityRateDenominator_tendsto_atBot hscale' hα₀ hStable'.isAlphaStable.alpha_le_two hslow
   have hκ : 0 < smallDeviationEnergyCoefficient α (d * Csource) :=
     smallDeviationEnergyCoefficient_pos hdCsource
   let paths : ℕ → (ℕ → ℝ) → CadlagPath unitInterval ℝ := fun n increment =>
@@ -219,7 +217,7 @@ private lemma exists_source_relative_pathClass_rates_with_generated_witness
     intro c
     simpa [paths, denominator, hsmallDeviationEnergyCoefficient] using
       terminalLeftNormalizedStepCorridor_admissibleStepCorridor_rate
-        hscale' hα₀ (le_of_lt hα₂) hslow hEscape hX hcdf' hDOA' htight c
+        hscale' hα₀ hStable'.isAlphaStable.alpha_le_two hslow hEscape hX hcdf' hDOA' htight c
   have hFiniteUnionRate : ∀ C₃ : FiniteCorridorUnion α,
       (∀ n : ℕ, NullMeasurableSet
         {increment : ℕ → ℝ | paths n increment ∈ C₃.toSet}
@@ -258,7 +256,7 @@ theorem exists_source_finiteCorridorUnion_rates_of_rawSource
     (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
-    (hα₀ : 0 < α) (hα₂ : α < 2) :
+    (hα₀ : 0 < α) :
     ∃ d Csource : ℝ,
       0 < d ∧ Csource < 0 ∧
       Tendsto (probabilityRateDenominator α ν scale) atTop atBot ∧
@@ -281,7 +279,7 @@ theorem exists_source_finiteCorridorUnion_rates_of_rawSource
   obtain ⟨d, _q, Csource, hd, _hq, _hqPos, _P, _hP, _hEscape,
       hCsource, hdenom, hFiniteUnionRate⟩ :=
     exists_source_relative_pathClass_rates_with_generated_witness
-      hsmall hStable hDOA hcdf hα₀ hα₂
+      hsmall hStable hDOA hcdf hα₀
   exact ⟨d, Csource, hd, hCsource, hdenom, hFiniteUnionRate⟩
 
 /-- A source path-class rate consists of a common corridor energy and the
@@ -329,7 +327,7 @@ theorem exists_source_relative_pathClass_rates_of_rawSource
     (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
-    (hα₀ : 0 < α) (hα₂ : α < 2) :
+    (hα₀ : 0 < α) :
     ∃ d Csource : ℝ, 0 < d ∧ Csource < 0 ∧
       ∀ {G : Set (CadlagPath unitInterval ℝ)},
         HasRelativeVanishingEnergyGapApproximation α
@@ -339,7 +337,7 @@ theorem exists_source_relative_pathClass_rates_of_rawSource
             (smallDeviationEnergyCoefficient α (d * Csource)) H := by
   obtain ⟨d, Csource, hd, hCsource, hdenom, hFiniteUnionRate⟩ :=
     exists_source_finiteCorridorUnion_rates_of_rawSource
-      hsmall hStable hDOA hcdf hα₀ hα₂
+      hsmall hStable hDOA hcdf hα₀
   let paths : ℕ → (ℕ → ℝ) → CadlagPath unitInterval ℝ := fun n increment =>
     RandomWalk.terminalLeftNormalizedStepCadlagPathIcc scale n increment
   let denominator : ℕ → ℝ := probabilityRateDenominator α ν scale

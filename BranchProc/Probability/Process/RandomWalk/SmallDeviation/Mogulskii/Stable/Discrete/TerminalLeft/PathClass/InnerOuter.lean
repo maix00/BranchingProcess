@@ -423,7 +423,7 @@ theorem existsUnique_inner_outer_log_probability_ratio_of_hasVanishingEnergyGapA
   have hα₂ : α < 2 := by linarith
   obtain ⟨_d, q, _hd, _hqEq, hq, _m, _hmPos, _hmratio, _normalization',
       hscale', _heq, hmap, _hlimit, hX', hDOA'⟩ :=
-    exists_source_reindexed_mogulskii_inputs hsmall hX hDOA hα₂
+    exists_source_reindexed_mogulskii_inputs hsmall hX hDOA
   letI : IsProbabilityMeasure (μ.map fun x => q * x) := hmap
   have hcdf' : 0 < cdf (μ.map fun x => q * x) 0 ∧
       cdf (μ.map fun x => q * x) 0 < 1 := by
@@ -455,7 +455,7 @@ theorem existsUnique_inner_outer_log_probability_ratio_of_hasVanishingEnergyGapA
         (hX.spatialScale q hq).unitIntervalPathLaw.property G := by
   obtain ⟨d, q, hd, _hqEq, hq, m, hmPos, hmratio, normalization', hscale', heq,
       hmap, _hlimit, hX', hDOA'⟩ :=
-    exists_source_reindexed_mogulskii_inputs hsmall hX hDOA (by norm_num)
+    exists_source_reindexed_mogulskii_inputs hsmall hX hDOA
   have hcenter' := IsMogulskiiIndexOneCentered.of_reindexedNorming
     hd m hmratio hmPos heq hcenter
   letI : IsProbabilityMeasure (μ.map fun x => q * x) := hmap
@@ -488,7 +488,7 @@ theorem existsUnique_inner_outer_log_probability_ratio_of_hasVanishingEnergyGapA
         (hX.spatialScale q hq).unitIntervalPathLaw.property G := by
   obtain ⟨_d, q, _hd, _hqEq, hq, _m, _hmPos, _hmratio, _normalization',
       hscale', _heq, hmap, _hlimit, hX', hDOA'⟩ :=
-    exists_source_reindexed_mogulskii_inputs hsmall hX hDOA hα₂
+    exists_source_reindexed_mogulskii_inputs hsmall hX hDOA
   letI : IsProbabilityMeasure (μ.map fun x => q * x) := hmap
   have hcdf' : 0 < cdf (μ.map fun x => q * x) 0 ∧
       cdf (μ.map fun x => q * x) 0 < 1 := by

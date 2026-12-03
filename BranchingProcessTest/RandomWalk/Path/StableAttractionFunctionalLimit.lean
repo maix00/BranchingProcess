@@ -1,5 +1,7 @@
 module
 
+public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Rescaling.Compatibility
+
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.Centering.Attraction
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.Tightness.Result
 
@@ -35,6 +37,16 @@ example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ
         (fun _ => iidSequenceLaw ν) (P : Measure _) :=
   exists_stableClockProcessLaw_of_stableDomain hDOA hStable
 
+-- The raw clock uses the variance of the limiting Gaussian, without a
+-- second moment of ν or positivity of every normalization in its prefix.
+example {ν : Measure ℝ} [IsProbabilityMeasure ν] {v : NNReal}
+    {B : ℕ → ℝ}
+    (h : IsInDomainOfAttractionAlong ν (gaussianReal 0 v) B (fun _ => 0))
+    (hv : v ≠ 0) :
+    Tendsto (fun n : ℕ => stableScaleTime 2 ν (B n) / (n : ℝ))
+      atTop (𝓝 (v : ℝ)⁻¹) :=
+  h.tendsto_stableScaleTime_div_of_gaussian hv
+
 -- The actual index-one path limit accepts the original stable law and no
 -- sine-centering or zero-drift input.
 example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
@@ -68,7 +80,7 @@ example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ
 example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
+    (hStable : IsAlphaStable α μ)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
     ∃ d : ℝ, 0 < d ∧ ∃ C : ℝ, C < 0 ∧
       ∀ D < d * C, ∀ (scale threshold : ℕ → ℝ) (horizon : ℕ → ℕ),
@@ -84,7 +96,7 @@ example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
             (-scale n) (scale n) 0 (threshold n) (horizon n) 0) := by
   obtain ⟨d, hd, _, P, _, C, hEscape, hbound⟩ :=
     RandomWalk.SmallDeviation.Marked.exists_corridorLowerRate_of_stableDomain
-      ν hDOA hStable hα₂ hcdf
+      ν hDOA hStable hcdf
   refine ⟨d, hd, C, hEscape.negative, ?_⟩
   intro D hD scale threshold horizon hscale hH hsmall htail
   have h := hbound (-1) 1 D (by norm_num) (by norm_num)
@@ -95,7 +107,7 @@ example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
 example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
+    (hStable : IsAlphaStable α μ)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
     ∃ d : ℝ, 0 < d ∧ ∃ C : ℝ, C < 0 ∧
       ∀ (scale threshold : ℕ → ℝ) (horizon : ℕ → ℕ),
@@ -111,7 +123,7 @@ example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
           atTop (𝓝 (d * C)) := by
   obtain ⟨d, hd, _, P, _, C, hEscape, hrate⟩ :=
     RandomWalk.SmallDeviation.Marked.exists_corridorLogRate_of_stableDomain
-      ν hDOA hStable hα₂ hcdf
+      ν hDOA hStable hcdf
   refine ⟨d, hd, C, hEscape.negative, ?_⟩
   intro scale threshold horizon hscale hH hsmall htail
   have h := hrate (-1) 1 (by norm_num) (by norm_num)
@@ -148,3 +160,7 @@ example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_abs_sum_le_of_large_truncated_mean
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_eventually_truncationBias_bound_of_stable_attraction
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.isTightMeasureSet_range_normalizedStepPathLaw_of_boundedTruncationBias
+
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_pos_tendsto_stableScaleTime_div_of_zeroCenter
+
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_stableScaleTime_div_of_gaussian

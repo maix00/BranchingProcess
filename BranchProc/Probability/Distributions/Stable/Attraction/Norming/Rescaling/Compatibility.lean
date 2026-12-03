@@ -9,10 +9,13 @@ module
 public import BranchProc.Analysis.Fourier.CosineTauberian.Mellin
 public import BranchProc.Probability.Distributions.Stable.Attraction.CharacteristicFunction
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Basic
-public import BranchProc.Probability.Distributions.Stable.Attraction.NormingRatios.Tauberian
+public import BranchProc.Probability.Distributions.Stable.Attraction.NormingRatios.SlowVariation
 public import BranchProc.Probability.Distributions.Stable.Operations.Scaling
 
 import BranchProc.Probability.Distributions.DomainOfAttraction.Normalization
+import BranchProc.Probability.Distributions.Stable.Attraction.Normal.Norming
+import BranchProc.Probability.Distributions.Stable.Attraction.Normal.Normalization
+public import BranchProc.Probability.Distributions.Stable.Attraction.Strictness
 import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Inverse
 
 namespace BranchProc
@@ -42,12 +45,17 @@ The rescaled normalization `B_n=q(α,c)a_n` then has unit stable time scale:
 ## Public declarations
 
 - The constants are `d(α,c) = (2-α) J(α)/c` and `q(α,c) = d(α,c)^(-1/α)`, where `J(α)` is the cosine Tauberian moment.
-- Stable attraction supplies `c > 0` such that `κν(aₙ)/n → d(α,c)`.
+- Stable attraction for `α<2` supplies `c > 0` such that `κν(aₙ)/n → d(α,c)`.
+- `BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_stableScaleTime_div_of_gaussian`:
+  attraction to `N(0,v)` gives `κν(Bₙ)/n → 1/v`, with no finite variance premise.
+- `BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_pos_tendsto_stableScaleTime_div_of_zeroCenter`:
+  zero-center attraction gives a positive finite raw-clock constant for every
+  `0<α≤2`, without finite increment variance or finite-prefix positivity.
 - The normalization can be rescaled to `Bₙ ∼ q(α,c)aₙ` with `κν(Bₙ)/n → 1`, while the limiting stable law is rescaled consistently.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory
-open scoped _root_.Topology
+open scoped _root_.Topology _root_.NNReal
 open _root_.BranchProc.Analysis.Fourier.CosineTauberian
 
 @[expose] public section
@@ -332,6 +340,79 @@ theorem IsInDomainOfAttractionAlong.exists_stableNorming_rescaling
       hnormalizedConvergence⟩
   exact ⟨c, hc, normalizedScale, hnorming, hnormalizedEq,
     hmap, hlimit', hdomain⟩
+
+/-- The original Gaussian attraction variance identifies the raw-clock
+constant, also for increment laws of infinite variance. -/
+theorem IsInDomainOfAttractionAlong.tendsto_stableScaleTime_div_of_gaussian
+    {ν : Measure ℝ} [IsProbabilityMeasure ν] {v : ℝ≥0}
+    {B : ℕ → ℝ}
+    (h : IsInDomainOfAttractionAlong ν (gaussianReal 0 v) B (fun _ => 0))
+    (hv : v ≠ 0) :
+    Tendsto (fun n : ℕ => stableScaleTime 2 ν (B n) / (n : ℝ))
+      atTop (nhds (v : ℝ)⁻¹) := by
+  let σ := Real.sqrt (v : ℝ)
+  have hσ : 0 < σ := Real.sqrt_pos.mpr (by exact_mod_cast pos_iff_ne_zero.mpr hv)
+  have hs := h.standardize_gaussian_limit hv
+  have hslow := hs.stableSlowVariation_two_isSlowlyVarying_of_gaussian
+  let U (n : ℕ) := if 0 < σ * B n then σ * B n else 1
+  have hU : ∀ n : ℕ, 0 < n → 0 < U n := by
+    intro n _
+    simp only [U]
+    split_ifs <;> positivity
+  have heq : (fun n => σ * B n) =ᶠ[atTop] U := by
+    filter_upwards [hs.eventually_scale_pos] with n hn
+    change 0 < σ * B n at hn
+    simp only [U, ite_eq_left hn]
+  have hnorm := (hs.congr_normalization heq).isStableNorming_two_of_gaussian hU
+  have htimeU : Tendsto (fun n : ℕ => stableScaleTime 2 ν (σ * B n) / (n : ℝ))
+      atTop (𝓝 1) := by
+    have heq' : (fun n : ℕ => stableScaleTime 2 ν (U n) / (n : ℝ)) =ᶠ[atTop]
+        (fun n => stableScaleTime 2 ν (σ * B n) / (n : ℝ)) :=
+      heq.symm.mono fun n hn => by
+        simpa only [Function.comp_apply] using
+          congrArg (fun x => stableScaleTime 2 ν x / (n : ℝ)) hn
+    exact hnorm.2.2.congr' heq'
+  have hr := ((stableScaleTime_isRegularlyVaryingAtTop hslow).ratio_tendsto hσ).comp
+    (h.tendsto_scale_atTop (isStrictlyAlphaStable_gaussianReal_zero hv).isAlphaStable)
+  have hr' : Tendsto (fun n : ℕ => stableScaleTime 2 ν (σ * B n) /
+      stableScaleTime 2 ν (B n)) atTop (𝓝 (σ ^ 2)) := by
+    simpa only [Function.comp_def, Real.rpow_two] using hr
+  have heq' : (fun n : ℕ => (stableScaleTime 2 ν (σ * B n) / (n : ℝ)) /
+      (stableScaleTime 2 ν (σ * B n) / stableScaleTime 2 ν (B n))) =ᶠ[atTop]
+      (fun n => stableScaleTime 2 ν (B n) / (n : ℝ)) := by
+    filter_upwards [htimeU.eventually (Ioi_mem_nhds (by norm_num : (0 : ℝ) < 1))]
+      with n hn
+    have hk : stableScaleTime 2 ν (σ * B n) ≠ 0 := by
+      intro hz
+      simp only [hz, zero_div] at hn
+      exact lt_irrefl _ hn
+    field_simp [hk]
+  have hσsq : σ ^ 2 = (v : ℝ) := Real.sq_sqrt v.2
+  simpa only [one_div, hσsq] using
+    (htimeU.div hr' (pow_ne_zero 2 hσ.ne')).congr' heq'
+
+/-- Zero-center scalar attraction gives a positive finite raw-clock constant
+for every stable index, including Gaussian domains of infinite variance.
+No positivity of the finitely many initial normalizers is required. -/
+theorem IsInDomainOfAttractionAlong.exists_pos_tendsto_stableScaleTime_div_of_zeroCenter
+    {α : ℝ} {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
+    {scale : ℕ → ℝ}
+    (h : IsInDomainOfAttractionAlong ν μ scale (fun _ => 0))
+    (hlimit : IsAlphaStable α μ) :
+    ∃ d : ℝ, 0 < d ∧
+      Tendsto (fun n : ℕ => stableScaleTime α ν (scale n) / (n : ℝ))
+        atTop (nhds d) := by
+  rcases lt_or_eq_of_le hlimit.alpha_le_two with hα₂ | heq
+  · obtain ⟨c, hc, ht⟩ := h.exists_pos_tendsto_stableScaleTime_div hlimit hα₂
+    refine ⟨(2 - α) * cosineTauberianCosineMoment α / c, ?_, ht⟩
+    exact div_pos (mul_pos (sub_pos.mpr hα₂)
+      (cosineTauberianCosineMoment_pos hlimit.alpha_pos hα₂)) hc
+  · subst α
+    obtain ⟨v, hv, hμ⟩ :=
+      (h.isStrictlyAlphaStable_of_zeroCenter hlimit).exists_gaussianReal_zero
+    have hg : IsInDomainOfAttractionAlong ν (gaussianReal 0 v) scale (fun _ => 0) := hμ ▸ h
+    exact ⟨(v : ℝ)⁻¹, inv_pos.mpr (by exact_mod_cast pos_iff_ne_zero.mpr hv),
+      hg.tendsto_stableScaleTime_div_of_gaussian hv⟩
 
 end ProbabilityTheory
 
