@@ -60,6 +60,14 @@ statements should remain independent of BranchProc just as they are independent
 of the current production roots. Documentation examples must use `import
 BranchProc...` and keep the package requirement named BranchingProcess.
 
+In particular, migrate `scripts/check.py`'s `PRODUCTION_ROOTS` and both its
+affected-module and explicit-module filters (`n.split('.')[0]`), the import-boundary
+script's required-root classification, and the style runner's `SOURCE_ROOTS`.
+Verify a narrow changed-leaf dry run still selects that leaf and its dependents;
+a successful full build cannot detect an affected planner that silently selects
+zero modules. Preserve the fixed-Git `.lake/packages/mathlib` revision reader,
+and regenerate the visualizer manifest and source catalogue from their owners.
+
 Before applying: save all active work, record exact source and dependency SHAs,
 and inventory literal old paths in tracked text. After applying: compare every
 mapped production file against the exact module and declaration transformations;
@@ -110,3 +118,54 @@ registry expected names, source correspondence records and catalogue declaration
 keys using this exact map. Distinguish these changes from the independent module
 map. Acceptance compares the two complete maps, not just text counts, and proves
 no old alias or duplicate mathematical implementation survives.
+
+## Reproducible pre-move inventory
+
+`scripts/branchproc_inventory.lean` uses Lean's native compiled-data APIs, not a
+namespace or source-text ownership heuristic. Its default imported exported view
+gives public-name proposals. `--private` reads each owner's `.olean`,
+`.olean.server` and `.olean.private` together with `readModuleDataParts`, without
+merging hidden dependency environments. Global internal imports can introduce
+duplicate names not present in an ordinary client's environment. Neither mode edits sources
+or checks their proofs. An `axiom_or_erased_body` record in the exported view is
+not evidence of an axiom: exported module data can erase theorem bodies. Continue
+using the existing named axiom checks for proof verification.
+
+After building the frozen pre-move checkpoint, generate the owned module input
+from Lake's production globs and Git's tracked sources:
+
+```sh
+python3 - <<'PY' > .lake/branchproc-owned-modules.txt
+import pathlib, subprocess, tomllib
+config = tomllib.loads(pathlib.Path('lakefile.toml').read_text())
+roots = {g.split('.')[0] for lib in config['lean_lib']
+         if lib['name'] == 'BranchingProcess' for g in lib['globs']}
+paths = subprocess.check_output(['git', 'ls-files', '*.lean'], text=True).splitlines()
+modules = sorted(p[:-5].replace('/', '.') for p in paths
+                 if p[:-5].replace('/', '.').split('.')[0] in roots)
+print('\n'.join(modules))
+PY
+lake env lean --run scripts/branchproc_inventory.lean \
+  < .lake/branchproc-owned-modules.txt > .lake/branchproc-public-map.in-progress
+lake env lean --run scripts/branchproc_inventory.lean --private \
+  < .lake/branchproc-owned-modules.txt > .lake/branchproc-internal-map.in-progress
+```
+
+Only consume an output after its command exits successfully. Record the source
+SHA, dependency pins, public-name injectivity and coverage alongside the completed
+files; the inventory order is not significant. Internal rows are keyed by
+`(module, name)`: compiled files can contain regenerated equations or constructor
+simplification lemmas with the same name in several files. In particular,
+serialized `Fin.cast.eq_1` does not make Mathlib's `Fin.cast` a library-owned
+definition. Such auxiliary proposals must be reviewed against their parent
+declaration and regenerated, not renamed by their compiled file location.
+For each input module `M`, the physical
+map is `M.lean` to `BranchProc/M.lean` (dots denote directory separators).
+There is no old umbrella: `BranchProc.lean` is a separately reviewed new entry.
+Private-name proposals use Lean's own `privateToUserName` and `mkPrivateNameCore`
+to account for both the module prefix and user namespace. Match them against the
+actual post-move environment rather than assuming generated names are stable.
+Map registry names only by the declaration they reference: upstream names and
+test-local fixtures do not receive the production prefix. The CLI `main` is an
+explicit external-name exception required by `lean --run`; it is not a library
+mathematical entry.
