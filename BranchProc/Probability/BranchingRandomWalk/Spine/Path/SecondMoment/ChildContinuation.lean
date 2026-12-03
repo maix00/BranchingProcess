@@ -10,6 +10,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Assumptions.CrossWeight
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.Structural
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Spine.RandomWalk.IncrementProcess
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.RelativeWeight
 
 namespace BranchProc
 
@@ -21,9 +22,15 @@ namespace BranchProc
 
 `siblingContinuationMean_le_of_weight_bound` gives the conditional bound
 `∑_(j≠i) E Z_j≤exp(U−x) q K w_i` from the actual sibling-weight budget.
+`siblingContinuationMean_le_of_relativeWeight_le` derives this budget from
+the exact siblings-only relative weight.
 `siblingContinuationMean_le_of_relative_log_le` additionally gives
 `∑_(j≠i) E Z_j≤exp(U−x) q exp(T) w_i` under the relative cutoff
-`log W+X_i≤T`, the actual sibling estimate in Mallein v2 Lemma 3.4.
+`log W+X_i≤T`, a stronger sufficient cutoff for Mallein v2 Lemma 3.4.
+`lintegral_siblingContinuationMean_le_of_cutoff` integrates the exact budget
+on a measurable family/child event, retaining its probability factor and
+using the selected child's lower position. No independence of that event
+and the family is required.
 No finite cross moment or finite-variance tail equivalence is used.
 
 This module exposes two general continuation bounds. First,
@@ -521,10 +528,80 @@ theorem siblingContinuationMean_le_of_weight_bound
   exact hsum.trans (mul_le_mul_right hK _)
 
 
-/-- The relative family/child cutoff in Mallein v2 (1.9) controls the
-conditional mean of the siblings' original-law continuations. The mark
-includes the distinguished child; this only strengthens the cutoff and
-avoids a log-zero mark in a one-child family. -/
+/-- The exact siblings-only relative weight controls their original-law
+continuations, including a family with no siblings. -/
+theorem siblingContinuationMean_le_of_relativeWeight_le
+    {X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ℕ X)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ)
+    (n : ℕ) (x U : ℝ) (corridor : Set (Fin (n + 2) → ℝ))
+    (hc : MeasurableSet corridor)
+    (ht : ∀ p ∈ corridor, p ⟨n + 1, by omega⟩ ≤ U)
+    (window : Set ℝ) (q : ℝ≥0∞)
+    (hw : ∀ p ∈ corridor, p ⟨1, by omega⟩ ∈ window)
+    (hp : ∀ y : ℝ, x + y ∈ window → tiltedIncrementFieldLaw φ μ
+      {increment | prependHistory x (history n (x + y) increment) ∈ corridor} ≤ q)
+    (ξ : Step ℕ X) (i : ℕ) (hi : survive ξ i)
+    (K : ℝ≥0∞) (hK : relativeSiblingWeight φ (ξ, i) ≤ K) :
+    (∑' j : ℕ, if j ≠ i then ∫⁻ η, pathGenerationChildObservable φ n
+      (corridor.indicator fun _ => (1 : ℝ≥0∞)) x j ξ η ∂offspringFieldLaw μ else 0) ≤
+      (ENNReal.ofReal (Real.exp (U - x)) * q) *
+        (K * realizedPotentialWeight φ (-1) ξ i) := by
+  apply siblingContinuationMean_le_of_weight_bound φ μ hboundary n x U corridor hc ht window q hw hp
+    ξ i K
+  simpa only [ne_eq, ite_not] using siblingPotentialWeight_le_of_cutoff φ (ξ, i) hi hK
+
+/-- Integrating the actual sibling continuation means on a measurable family/child
+ event requires only its sibling budget and the selected child's lower position.
+ No cross moment or independence of the event and family is assumed. -/
+theorem lintegral_siblingContinuationMean_le_of_cutoff
+    {X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ℕ X)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ)
+    (n : ℕ) (x U L : ℝ) (corridor : Set (Fin (n + 2) → ℝ))
+    (hc : MeasurableSet corridor)
+    (ht : ∀ p ∈ corridor, p ⟨n + 1, by omega⟩ ≤ U)
+    (window : Set ℝ) (q : ℝ≥0∞)
+    (hw : ∀ p ∈ corridor, p ⟨1, by omega⟩ ∈ window)
+    (hp : ∀ y : ℝ, x + y ∈ window → tiltedIncrementFieldLaw φ μ
+      {increment | prependHistory x (history n (x + y) increment) ∈ corridor} ≤ q)
+    (A : Set (Step ℕ X × ℕ)) (hA : MeasurableSet A) (K : ℝ≥0∞)
+    (ha : ∀ p ∈ A, survive p.1 p.2 ∧ relativeSiblingWeight φ p ≤ K ∧
+      L ≤ x + p.1.potentialValue' φ p.2) :
+    (∫⁻ p, A.indicator (fun p => ∑' j : ℕ, if j ≠ p.2 then
+        ∫⁻ η, pathGenerationChildObservable φ n
+          (corridor.indicator fun _ => (1 : ℝ≥0∞)) x j p.1 η ∂offspringFieldLaw μ
+        else 0) p ∂tiltedFamilyChildLaw φ (-1) μ) ≤
+      ((ENNReal.ofReal (Real.exp (U - x)) * q) *
+        (K * ENNReal.ofReal (Real.exp (x - L)))) *
+          (tiltedFamilyChildLaw φ (-1) μ) A := by
+  classical
+  calc
+    _ ≤ ∫⁻ p, A.indicator (fun _ =>
+        (ENNReal.ofReal (Real.exp (U - x)) * q) *
+          (K * ENNReal.ofReal (Real.exp (x - L)))) p
+          ∂tiltedFamilyChildLaw φ (-1) μ := by
+      apply lintegral_mono
+      intro p
+      by_cases h : p ∈ A
+      · simp only [Set.indicator_of_mem h]
+        obtain ⟨hs, hK, hL⟩ := ha p h
+        have hweight : realizedPotentialWeight φ (-1) p.1 p.2 ≤
+            ENNReal.ofReal (Real.exp (x - L)) := by
+          simp only [realizedPotentialWeight, hs, ite_true]
+          apply ENNReal.ofReal_le_ofReal
+          apply Real.exp_le_exp.mpr
+          linarith
+        exact (siblingContinuationMean_le_of_relativeWeight_le φ μ hboundary n x U
+          corridor hc ht window q hw hp p.1 p.2 hs K hK).trans
+            (mul_le_mul' le_rfl (mul_le_mul' le_rfl hweight))
+      · simp only [Set.indicator_of_notMem h, le_refl]
+    _ = _ := by
+      rw [lintegral_indicator hA, lintegral_const]
+      simp only [Measure.restrict_apply_univ, mul_comm]
+
+/-- The all-family relative-log cutoff is a stronger sufficient condition for
+ the exact sibling-weight continuation estimate. -/
 theorem siblingContinuationMean_le_of_relative_log_le
     {X : Type*} [MeasurableSpace X]
     (φ : Potential X) (μ : Measure (Step ℕ X)) [IsProbabilityMeasure μ]
@@ -543,15 +620,13 @@ theorem siblingContinuationMean_le_of_relative_log_le
       (corridor.indicator fun _ => (1 : ℝ≥0∞)) x j ξ η ∂offspringFieldLaw μ else 0) ≤
       (ENNReal.ofReal (Real.exp (U - x)) * q) *
         (ENNReal.ofReal (Real.exp T) * realizedPotentialWeight φ (-1) ξ i) := by
-  apply siblingContinuationMean_le_of_weight_bound φ μ hboundary n x U corridor hc ht window q hw hp
-    ξ i (ENNReal.ofReal (Real.exp T))
-  have hsum : (∑' j : ℕ, if j ≠ i then realizedPotentialWeight φ (-1) ξ j else 0) ≤
-      totalPotentialWeight φ (-1) ξ := by
-    apply tsum_le_tsum
-    intro j
-    dsimp only
-    split_ifs <;> simp_all
-  exact hsum.trans (totalPotentialWeight_le_of_relative_log_le φ (-1) ξ i hi hf
-    (by simpa only [neg_one_mul, sub_neg_eq_add, logTotalPotentialWeight] using hT))
+  apply siblingContinuationMean_le_of_relativeWeight_le φ μ hboundary n x U corridor hc ht window q hw hp
+    ξ i hi (ENNReal.ofReal (Real.exp T))
+  calc
+    relativeSiblingWeight φ (ξ, i) ≤ 1 + relativeSiblingWeight φ (ξ, i) := le_add_left le_rfl
+    _ = ENNReal.ofReal (Real.exp (relativeSpinalWeight φ (ξ, i))) :=
+      one_add_relativeSiblingWeight φ (ξ, i) hi hf
+    _ ≤ ENNReal.ofReal (Real.exp T) := ENNReal.ofReal_le_ofReal
+      (Real.exp_le_exp.mpr hT)
 
 end ProbabilityTheory.BranchingRandomWalk.Spine

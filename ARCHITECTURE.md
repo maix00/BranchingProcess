@@ -201,3 +201,17 @@ and instantiates the conditional count law with its concrete full-spine event.
 The finite-generation spine-density/MRCA aggregate, marked entrance with floor
 rounding and terminal window, and the full Mallein v2 Lemma 3.4 lower bound
 remain separate open obligations.
+
+
+The same `Spine/Tilted/RelativeWeight.lean` observation owner distinguishes the
+siblings-only relative sum S from the all-family log score B: on present
+finite-weight families, 1+S=exp B. The exact original cutoff is
+S≤exp R iff B≤log(1+exp R), with native extended log S=−∞ for no siblings.
+The fixed-slot observation and sibling budget do not require normalization;
+a.e. identities transfer through the existing joint biased family/child law.
+`Spine/Path/SecondMoment/ChildContinuation.lean` derives the relative-log
+specialization from the exact sibling budget and integrates actual child means
+on a measurable event, retaining its probability and selected-child lower
+position. Neither independence of that event nor a finite cross moment is
+assumed. This is a one-family contribution bound, not the still-open complete
+finite-generation MRCA aggregate or entrance lower bound.

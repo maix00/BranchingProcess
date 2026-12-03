@@ -310,3 +310,44 @@ example {ι E M : Type*} [Countable ι] [MeasurableSpace E]
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedPathCount_statePayoff
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedPathCount_le_pathGeneration
+
+-- A sole child has zero sibling weight and extended logarithm −∞, rather
+-- than Real.log 0. This tests the source cutoff even at negative thresholds.
+example : relativeSiblingWeight realPotential ((fun _ : Unit => some (0 : ℝ)), ()) = 0 := by
+  simp [relativeSiblingWeight, tsum_fintype]
+
+example : ENNReal.log (relativeSiblingWeight realPotential
+    ((fun _ : Unit => some (0 : ℝ)), ())) = ⊥ := by
+  simp [relativeSiblingWeight, tsum_fintype]
+
+-- The exact cutoff uses log(1+exp R), with no change to the source budget exp R.
+example {E : Type*} [MeasurableSpace E] (φ : Potential E)
+    (ξ : Step ℕ E) (i : ℕ) (hi : survive ξ i)
+    (hf : totalPotentialWeight φ (-1) ξ ≠ ∞) (R : ℝ) :
+    ENNReal.log (relativeSiblingWeight φ (ξ, i)) ≤ (R : EReal) ↔
+      relativeSpinalWeight φ (ξ, i) ≤ Real.log (1 + Real.exp R) :=
+  log_relativeSiblingWeight_cutoff_iff φ (ξ, i) hi hf R
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSiblingWeight
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.one_add_relativeSiblingWeight
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSiblingWeight_cutoff_iff
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.log_relativeSiblingWeight_cutoff_iff
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSiblingWeight_measurable_fixedSlot
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSiblingWeight_measurable
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.siblingPotentialWeight_le_of_cutoff
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.ae_relativeSiblingWeight_cutoff_iff
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.measure_relativeSiblingWeight_tail_le
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.ae_tiltedFamilyChildLaw_fst
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.siblingContinuationMean_le_of_relativeWeight_le
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_siblingContinuationMean_le_of_cutoff

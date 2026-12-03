@@ -720,7 +720,19 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_markedPathCount_stateTree",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.map_relativeMarkedPathCount_law",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedPathCount_statePayoff",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedPathCount_le_pathGeneration"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedPathCount_le_pathGeneration",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSiblingWeight",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.one_add_relativeSiblingWeight",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSiblingWeight_cutoff_iff",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.log_relativeSiblingWeight_cutoff_iff",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSiblingWeight_measurable_fixedSlot",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSiblingWeight_measurable",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.siblingPotentialWeight_le_of_cutoff",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.ae_relativeSiblingWeight_cutoff_iff",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.measure_relativeSiblingWeight_tail_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.ae_tiltedFamilyChildLaw_fst",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.siblingContinuationMean_le_of_relativeWeight_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_siblingContinuationMean_le_of_cutoff"
       ]
     },
     "BranchingProcessTest/Branching/SpineDensity.lean": {

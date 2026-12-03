@@ -7,6 +7,7 @@ module
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.Law
 public import BranchProc.Combinatorics.BranchingWalk.Step.Potential.Affine
 public import BranchProc.Combinatorics.BranchingWalk.Step.Measure.Map
+public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
 
 namespace BranchProc
 /-!
@@ -26,10 +27,29 @@ In `ProbabilityTheory.BranchingRandomWalk`:
 * `relativeSpinalWeight_map_add` identifies the same score in offspring-state
   positions y_j=x+φ(e_j), with no reproductive moment beyond finite realized weight.
 
+* `relativeSiblingWeight` is the nonnegative relative sum over the other
+  children, allowing zero and infinity without totalizing its logarithm.
+* `one_add_relativeSiblingWeight` proves `1+S=exp(B)` at present finite-weight
+  children, with `B=relativeSpinalWeight`.
+* `relativeSiblingWeight_cutoff_iff` and `log_relativeSiblingWeight_cutoff_iff`
+  prove the exact source cutoff `log S≤R ↔ B≤log(1+exp R)`; the former uses
+  the equivalent `S≤exp R`. The logarithm of zero is the native EReal bottom.
+* `relativeSiblingWeight_measurable_fixedSlot` and
+  `relativeSiblingWeight_measurable` give the observation's measurability.
+* `siblingPotentialWeight_le_of_cutoff` converts `S≤K` to the actual sibling
+  weight budget `∑_(j≠i)w_j≤K w_i`, without finite-total-weight assumptions.
+* `ae_relativeSiblingWeight_cutoff_iff` transfers the exact cutoff under the
+  existing joint bias from raw a.e. finite weight, without normalization.
+* `measure_relativeSiblingWeight_tail_le` bounds the original sibling-log tail
+  by the strict all-family relative-log tail, using the same threshold R.
+  The sibling tail is non-strict, as in source (3.7).
+
 This is the reproductive observation of B. Mallein, *N-branching random walk
 with α-stable spine*, arXiv:1503.03762v2, (1.9) and proof of Lemma 3.4,
 pp.10–11. It is an observation of the existing joint bias, not a tail condition
-or a second family interface. Existing declarations are moved out of the
+or a second family interface. The all-family logarithm and siblings-only
+logarithm are not equal; their exact threshold relation is retained here. Existing declarations are
+moved out of the
 quadratic-tail assumption modules without aliases or duplicate proofs.
 -/
 @[expose] public section
@@ -37,7 +57,7 @@ namespace ProbabilityTheory.BranchingRandomWalk
 open _root_.ProbabilityTheory _root_.MeasureTheory _root_.BranchProc.MeasureTheory
 open _root_.BranchProc.Combinatorics.Branching
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
-open scoped _root_.ENNReal
+open scoped _root_.ENNReal _root_.Classical
 variable {ι X : Type*} [Countable ι] [MeasurableSpace ι]
   [MeasurableSingletonClass ι] [MeasurableSpace X]
 /-- Relative exponential family weight seen from the distinguished child. -/
@@ -73,15 +93,9 @@ theorem relativeSpinalWeight_nonneg (φ : Potential X) (p : Step ι X × ι)
 theorem ae_relativeSpinalWeight_nonneg (φ : Potential X) (μ : Measure (Step ι X))
     (hboundary : HasBoundaryNormalization φ μ) :
     ∀ᵐ p ∂tiltedFamilyChildLaw φ (-1) μ, 0 ≤ relativeSpinalWeight φ p := by
-  have hraw : ∀ᵐ ξ ∂μ.withDensity (totalPotentialWeight φ (-1)),
-      totalPotentialWeight φ (-1) ξ ≠ ∞ :=
-    (hboundary.ae_totalPotentialWeight_ne_top φ μ).filter_mono
-      (Measure.ae_le_iff_absolutelyContinuous.mpr (withDensity_absolutelyContinuous μ _))
-  have hmap : ∀ᵐ ξ ∂(tiltedFamilyChildLaw φ (-1) μ).map Prod.fst,
-      totalPotentialWeight φ (-1) ξ ≠ ∞ := by
-    rw [tiltedFamilyChildLaw_fst]
-    exact hraw
-  filter_upwards [ae_of_ae_map measurable_fst.aemeasurable hmap,
+  have hfinite := ae_tiltedFamilyChildLaw_fst φ (-1) μ
+    (hboundary.ae_totalPotentialWeight_ne_top φ μ)
+  filter_upwards [hfinite,
     ae_tiltedFamilyChildLaw_survive φ (-1) μ] with p hp hs
   exact relativeSpinalWeight_nonneg φ p hp hs
 
@@ -130,6 +144,123 @@ theorem relativeSpinalWeight_map_add {ι X : Type*} [MeasurableSpace X]
     exact add_comm _ _
   rw [he, relativeSpinalWeight_affine φ 1 x (ξ,i) (by simpa using hfinite) hs]
   simp only [one_mul, relativeSpinalWeight, logTotalPotentialWeight]
+
+noncomputable def relativeSiblingWeight {ι X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (p : Step ι X × ι) : ℝ≥0∞ :=
+  ENNReal.ofReal (Real.exp (p.1.potentialValue' φ p.2)) *
+    ∑' j, if j = p.2 then 0 else realizedPotentialWeight φ (-1) p.1 j
+
+private theorem child_cancel {ι X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (ξ : Step ι X) (i : ι) (hs : survive ξ i) :
+    ENNReal.ofReal (Real.exp (ξ.potentialValue' φ i)) *
+      realizedPotentialWeight φ (-1) ξ i = 1 := by
+  simp only [realizedPotentialWeight, hs, ite_true, neg_one_mul]
+  rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
+  simp
+
+theorem one_add_relativeSiblingWeight {ι X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (p : Step ι X × ι) (hs : survive p.1 p.2)
+    (hf : totalPotentialWeight φ (-1) p.1 ≠ ∞) :
+    1 + relativeSiblingWeight φ p = ENNReal.ofReal (Real.exp (relativeSpinalWeight φ p)) := by
+  let a := ENNReal.ofReal (Real.exp (p.1.potentialValue' φ p.2))
+  have hw : a * totalPotentialWeight φ (-1) p.1 =
+      1 + relativeSiblingWeight φ p := by
+    unfold totalPotentialWeight
+    rw [tsum_eq_add_tsum_ite p.2, mul_add, child_cancel φ p.1 p.2 hs]
+    rfl
+  rw [← hw, totalPotentialWeight_eq_relative_exp_mul φ (-1) p.1 p.2 hs hf]
+  simp only [neg_one_mul, sub_neg_eq_add]
+  rw [mul_left_comm, child_cancel φ p.1 p.2 hs, mul_one]
+  rfl
+
+theorem relativeSiblingWeight_cutoff_iff {ι X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (p : Step ι X × ι) (hs : survive p.1 p.2)
+    (hf : totalPotentialWeight φ (-1) p.1 ≠ ∞) (R : ℝ) :
+    relativeSiblingWeight φ p ≤ ENNReal.ofReal (Real.exp R) ↔
+      relativeSpinalWeight φ p ≤ Real.log (1 + Real.exp R) := by
+  have hpos : 0 < 1 + Real.exp R := by positivity
+  have hexp : relativeSpinalWeight φ p ≤ Real.log (1 + Real.exp R) ↔
+      Real.exp (relativeSpinalWeight φ p) ≤ 1 + Real.exp R := by
+    rw [← Real.exp_le_exp, Real.exp_log hpos]
+  rw [hexp, ← ENNReal.ofReal_le_ofReal_iff (by positivity : 0 ≤ 1 + Real.exp R),
+    ← one_add_relativeSiblingWeight φ p hs hf, ENNReal.ofReal_add (by positivity : 0 ≤ (1:ℝ)) (Real.exp_pos R).le]
+  simp only [ENNReal.ofReal_one]
+  exact (ENNReal.add_le_add_iff_left (by norm_num : (1 : ℝ≥0∞) ≠ ∞)).symm
+
+theorem log_relativeSiblingWeight_cutoff_iff {ι X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (p : Step ι X × ι) (hs : survive p.1 p.2)
+    (hf : totalPotentialWeight φ (-1) p.1 ≠ ∞) (R : ℝ) :
+    ENNReal.log (relativeSiblingWeight φ p) ≤ (R : EReal) ↔
+      relativeSpinalWeight φ p ≤ Real.log (1 + Real.exp R) := by
+  have he : ENNReal.log (ENNReal.ofReal (Real.exp R)) = (R : EReal) := by
+    rw [ENNReal.log_ofReal_of_pos (Real.exp_pos R), Real.log_exp]
+  rw [← he, ENNReal.log_le_log_iff, relativeSiblingWeight_cutoff_iff φ p hs hf]
+
+theorem relativeSiblingWeight_measurable_fixedSlot {ι X : Type*} [Countable ι]
+    [MeasurableSpace X] (φ : Potential X) (i : ι) :
+    Measurable (fun ξ : Step ι X => relativeSiblingWeight φ (ξ, i)) := by
+  unfold relativeSiblingWeight
+  apply Measurable.mul
+  · exact ENNReal.measurable_ofReal.comp (Step.potentialValue'_measurable φ i).exp
+  · apply Measurable.tsum
+    intro j
+    by_cases h : j = i
+    · simp only [h, ite_true]
+      exact measurable_const
+    · simp only [h, ite_false]
+      exact realizedPotentialWeight_measurable φ (-1) j
+
+theorem relativeSiblingWeight_measurable {ι X : Type*} [Countable ι]
+    [MeasurableSpace ι] [MeasurableSingletonClass ι] [MeasurableSpace X]
+    (φ : Potential X) : Measurable (relativeSiblingWeight (ι := ι) φ) :=
+  measurable_from_prod_countable_left (relativeSiblingWeight_measurable_fixedSlot φ)
+
+theorem siblingPotentialWeight_le_of_cutoff {ι X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (p : Step ι X × ι) (hs : survive p.1 p.2) {K : ℝ≥0∞}
+    (hK : relativeSiblingWeight φ p ≤ K) :
+    (∑' j, if j = p.2 then 0 else realizedPotentialWeight φ (-1) p.1 j) ≤
+      K * realizedPotentialWeight φ (-1) p.1 p.2 := by
+  calc
+    _ = realizedPotentialWeight φ (-1) p.1 p.2 * relativeSiblingWeight φ p := by
+      unfold relativeSiblingWeight
+      rw [← mul_assoc, mul_comm (realizedPotentialWeight φ (-1) p.1 p.2),
+        child_cancel φ p.1 p.2 hs, one_mul]
+    _ ≤ realizedPotentialWeight φ (-1) p.1 p.2 * K :=
+      mul_le_mul_right hK _
+    _ = _ := mul_comm _ _
+
+theorem ae_relativeSiblingWeight_cutoff_iff {ι X : Type*} [Countable ι]
+    [MeasurableSpace ι] [MeasurableSingletonClass ι] [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ι X))
+    (hf : ∀ᵐ ξ ∂μ, totalPotentialWeight φ (-1) ξ ≠ ∞) (R : ℝ) :
+    ∀ᵐ p ∂tiltedFamilyChildLaw φ (-1) μ,
+      (ENNReal.log (relativeSiblingWeight φ p) ≤ (R : EReal) ↔
+        relativeSpinalWeight φ p ≤ Real.log (1 + Real.exp R)) := by
+  filter_upwards [ae_tiltedFamilyChildLaw_fst φ (-1) μ hf,
+    ae_tiltedFamilyChildLaw_survive φ (-1) μ] with p hp hs
+  exact log_relativeSiblingWeight_cutoff_iff φ p hs hp R
+
+theorem measure_relativeSiblingWeight_tail_le {ι X : Type*} [Countable ι]
+    [MeasurableSpace ι] [MeasurableSingletonClass ι] [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ι X))
+    (hf : ∀ᵐ ξ ∂μ, totalPotentialWeight φ (-1) ξ ≠ ∞) (R : ℝ) :
+    (tiltedFamilyChildLaw φ (-1) μ) {p | ENNReal.ofReal (Real.exp R) ≤ relativeSiblingWeight φ p} ≤
+      (tiltedFamilyChildLaw φ (-1) μ) {p | R < relativeSpinalWeight φ p} := by
+  apply measure_mono_ae
+  filter_upwards [ae_tiltedFamilyChildLaw_fst φ (-1) μ hf,
+    ae_tiltedFamilyChildLaw_survive φ (-1) μ] with p hp hs
+  intro h
+  have he : ENNReal.ofReal (Real.exp R) < ENNReal.ofReal (Real.exp (relativeSpinalWeight φ p)) := by
+    rw [← one_add_relativeSiblingWeight φ p hs hp]
+    have hS : relativeSiblingWeight φ p ≠ ∞ := by
+      apply ne_top_of_le_ne_top ENNReal.ofReal_ne_top
+      rw [← one_add_relativeSiblingWeight φ p hs hp]
+      exact le_add_left le_rfl
+    have hg : relativeSiblingWeight φ p < 1 + relativeSiblingWeight φ p := by
+      simpa only [add_comm] using ENNReal.lt_add_right hS
+        (by norm_num : (1 : ℝ≥0∞) ≠ 0)
+    exact lt_of_le_of_lt h hg
+  exact Real.exp_lt_exp.mp ((ENNReal.ofReal_lt_ofReal_iff (Real.exp_pos (relativeSpinalWeight φ p))).mp he)
 
 end ProbabilityTheory.BranchingRandomWalk
 end
