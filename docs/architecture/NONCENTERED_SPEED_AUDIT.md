@@ -9,9 +9,10 @@ orderedness, child coverage and point-measure preservation only there.
 an actual law instance on lower-finite keys, with no finite-weight assumption
 beyond a.e. legality. The original finite-Laplace bridge supplies that premise
 when available. All affected production callers use this same interface.
-Coordinatewise forest-law transport is proved, but whole-tree lineage
-relabeling and affine covariance of the actual selected process still remain
-before the physical noncentered speed theorem. No such theorem is claimed by
+Coordinatewise forest-law transport and affine covariance of the actual
+selected population and full endpoint trajectory law are proved. The remaining
+connection is the actual selected-trajectory law before versus after local
+offspring sorting; a full recursive tree relabeling is not presumed necessary. No such theorem is claimed by
 an inverse definition of a numerical endpoint.
 
 The following earlier sections preserve the audit chronology; references to
@@ -548,3 +549,114 @@ proofs. All four new public constructions/theorems are explicitly registered
 and audited with only `propext`, `Classical.choice` and `Quot.sound`.
 `git diff --check` passed. No thesis source, PDF, dependency pin or main branch
 was modified. No old-path or old-interface compatibility aliases were added.
+
+
+## Actual selected-process affine bridge (2026-12-03)
+
+This stage closes affine mark mapping for the existing physical process,
+without claiming the still missing raw/sorted-process identity. No new speed
+proof, initial-law extension, source-proof route or moment assumption is added.
+The transformed endpoint is the existing
+`RootIndexed.selectedPopulationEndpointWithParameter` evaluated on the
+transformed root vector and field, not an inverse-defined numerical observable.
+
+The reusable chain is:
+
+1. `selectFirstNFromSetTotalized_congr_key` preserves the totalized selector
+   under candidate-key order equivalence, including failure of lower-finiteness.
+   It permits different ordered value spaces and constrains only candidates.
+   The old equal-value theorem now derives from this single general proof;
+   its separate admissibility/finite-selection proof is removed.
+2. `displaceWith_affine` proves affine accumulation on realized paths, for
+   arbitrary marks and a commutative displacement ring. It needs no order or
+   probability. `RootIndexed.position_affine` includes scaled initial roots.
+   Survival is essential because absent edges are zero-defaulted rather than
+   mapped from zero to the affine intercept.
+3. `RootIndexed.selectedPopulationTotalized_map` proves exact covariance under
+   arbitrary mark maps with the increment interpretation composed accordingly.
+   `selectedPopulationTotalized_affine` then proves equality of actual selected
+   addresses under scaled roots and positive affine increments. Both statements
+   hold on every field, including the empty inadmissible fallback. The affine
+   argument uses candidate survival, generation depth and unchanged lexicographic
+   tie indices; it does not apply an affine displacement identity to dead paths.
+4. `selectedPopulationEndpointWithParameter_affine` identifies the actual
+   generation-n endpoints for roots `a x` and increments `a X+b`, `a>0`:
+   `M'_n = a M_n + n b` on nonempty generations, and `M'_n = 0` otherwise.
+   `endpointTrajectoryLaw_affine` gives the full joint endpoint law under
+   `μ.map (Step.map (a·+b))` as the corresponding pushforward under the original
+   actual field law. It uses the existing `stepFieldLaw_mapMarks` and Mathlib
+   `Measure.map_map`; no new product law or random address permutation is built.
+
+The trajectory-law theorem assumes only probability of the offspring law and
+positive scaling, with a deterministic arbitrary finite-root initial vector.
+It needs no normalization, integrability, finite offspring, spinal tail or
+ordering assumption. It covers zero capacity and empty initial clouds with
+exactly the existing endpoint convention. For critical normalization set
+`a=θ` and `b=-θ v*`: roots are `θ x`, with no `v*` shift at time zero, and on
+nonempty generations `M'_n=θ(M_n-nv*)`.
+
+### Precise remaining original-speed obligation
+
+The actual process law with unsorted raw offspring `μ` has not yet been
+identified with the actual process law with offspring
+`μ.map (Step.ranked realPotential)` (or its affine-potential counterpart).
+Point-measure preservation at one parent and the fixed-address product-field
+pushforward are proved. They do not alone prove the equality of selected
+trajectory laws: when a child slot moves, its future raw subtree is attached
+to its old address. The new affine mark map does not move slots and therefore
+has no such issue.
+
+The shortest next route should first identify one-step **position** transition
+laws under local sorting and then propagate finite-dimensional/full trajectory
+laws using the existing ranked-environment/causal installation machinery. If
+that cannot be completed with the current interfaces, a measurable recursive
+address relabeling is an alternative, not an assumed prerequisite. No equality
+of old-address sorted trees is silently used here.
+
+Almost-sure speed and `L¹` convergence for the physical raw model will require
+this actual raw/sorted law identity before applying the centered core. The
+exact affine trajectory law is already strong enough to transport measurable
+trajectory events and one-time norm integrals via Mathlib once that identity
+and a.e. nonempty generations are supplied. This stage does not insert those
+missing conclusions as hypotheses of a purported completed speed theorem.
+Without nonemptiness the indicator cannot be dropped: an empty population has
+both endpoints zero, whereas the unguarded expression `a M_n + n b` equals
+`n b`. The regression tests this empty endpoint, the zero-defaulted missing
+edge, and nonzero initial roots under `a=2,b=-6`.
+
+All new results are reusable subject-owned statements outside `Lemmas`.
+No source-specific proof was replaced; only the generic equal-value selector
+proof now delegates to key-order covariance. Thesis sources/PDFs, dependency
+pins and main remain unchanged.
+
+For a precise next target, write `Dμ(initial)` for the law of the actual full
+endpoint sequence `n ↦ selectedPopulationEndpointWithParameter m N n
+(initial, field)` under `finiteRootStepFieldLaw μ m`. The missing equality is
+`Dμ(initial) = D(μ.map (Step.ranked realPotential))(initial)`.
+First pursue it under a probability law with a.e. finite real potential
+sublevels (finite Laplace expectation at some positive parameter is sufficient),
+using the canonical root/address order. This formulation does not need to
+assume nonempty offspring merely to compare trajectory laws; nonemptiness and
+positive capacity are separate conditions for using a speed theorem without
+its empty-population indicator.
+
+The obstruction to a fixed-address samplewise argument is concrete. For one
+root and capacity one, give the root children increments `[1,0]`; give the old
+child at address `[0]` one increment `0`, and the old child at `[1]` one
+increment `100`. The original second-generation endpoint is `100`. Sorting
+each step but retaining its old parent address gives second-generation
+endpoint `0`. Every local counting measure is preserved. This is a deterministic
+counterexample to samplewise fixed-address equality, not to the desired
+trajectory-law equality under i.i.d. fields. It explains why one-step transition
+laws or a genuine descendant transport still have to be proved.
+
+Verification: `.lake/actual-affine-process-required/report.json` has exit 0
+for all six required stages: 67 tooling tests, the 12,417-task production build,
+visualizers, all 191 Lean regressions with their registered axiom audits,
+import boundaries and Mathlib style on 1,983 production modules. The separate
+`.lake/actual-affine-process-literature/report.json` has exit 0 and all 17
+source-proof entries passed. The new regression audits all seven new public
+results and the refactored equal-value corollary; only `propext`,
+`Classical.choice` and `Quot.sound` occur (the displacement/position algebra
+uses only `propext` and `Quot.sound`). `git diff --check` passed. No frozen
+thesis/PDF, dependency or main-branch changes were made.

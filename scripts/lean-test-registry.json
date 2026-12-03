@@ -2522,6 +2522,19 @@
         "ProbabilityTheory.BranchingRandomWalk.StepLaw.field_ae_domain",
         "ProbabilityTheory.BranchingRandomWalk.StepLaw.field_map_ordering"
       ]
+    },
+    "BranchingProcessTest/Branching/AffineSelectedProcess.lean": {
+      "category": "required",
+      "declarations": [
+        "Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_congr_key",
+        "Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_congr_value",
+        "Combinatorics.Branching.displaceWith_affine",
+        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.position_affine",
+        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_affine",
+        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_map",
+        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationEndpointWithParameter_affine",
+        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_affine"
+      ]
     }
   }
 }
