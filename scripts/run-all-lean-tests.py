@@ -4,7 +4,6 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-import re
 import subprocess
 import sys
 import tempfile
@@ -74,20 +73,14 @@ def main() -> int:
             parser.error("--test must name registered required test paths")
         tests = sorted(set(args.test))
 
-    # Some module-syntax regressions expose test-only proof assemblies to
-    # legacy-syntax regressions. Build only those imported test modules first.
-    support_modules = sorted({
-        module
-        for test in tests
-        for module in re.findall(
-            r"^(?:public )?import (?:all )?(BranchingProcessTest\.[A-Za-z0-9_.]+)",
-            test.read_text(), re.MULTILINE,
-        )
-    })
-    if support_modules:
-        support_build = subprocess.run(["lake", "build", *support_modules])
-        if support_build.returncode:
-            return support_build.returncode
+    # A fresh `lean` invocation does not ask Lake to build imported modules.
+    # Test-only Mathlib imports need their own dependency closure even when the
+    # production library was already built. One batch retains affected selection
+    # and avoids restarting Lake for every individual test.
+    test_modules = [str(test.with_suffix("")).replace("/", ".") for test in tests]
+    dependency_build = subprocess.run(["lake", "build", *test_modules])
+    if dependency_build.returncode:
+        return dependency_build.returncode
 
     def compile_test(index: int, test: Path) -> tuple[Path, subprocess.CompletedProcess[str]]:
         print(f"[{index}/{len(tests)}] lake env lean {test}", flush=True)
