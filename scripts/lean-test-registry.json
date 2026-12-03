@@ -618,6 +618,8 @@
         "BranchProc.ProbabilityTheory.BranchingProcess.State.generationKernel_childFamily",
         "BranchProc.ProbabilityTheory.BranchingProcess.State.treeKernel_children",
         "BranchProc.ProbabilityTheory.BranchingProcess.State.ae_treeKernel_reproduction",
+        "BranchProc.ProbabilityTheory.BranchingProcess.State.ae_treeKernel_survive_prefix",
+        "BranchProc.ProbabilityTheory.BranchingProcess.Spine.tsum_normalEntrance_eq_spineSiblings",
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.ae_treeKernel_unique_spine",
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.treeKernel_firstFamily",
         "BranchProc.ProbabilityTheory.Kernel.map_eq_trajMeasure",

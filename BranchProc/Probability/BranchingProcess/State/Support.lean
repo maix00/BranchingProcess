@@ -22,6 +22,9 @@ In `ProbabilityTheory.BranchingProcess.State`:
   between an optional parent state and its child family, holding almost surely
   under every optional offspring law, holds simultaneously at all generations
   and parent addresses of the canonical path process.
+* `ae_treeKernel_survive_prefix` states that every present descendant has all
+  its ancestors present, simultaneously at all addresses. No measurability of
+  equality on the state space is needed.
 * `ae_treeKernel_reproduction` gives the realized-tree form:
   `∀ u, R (t u) (j ↦ t (u ++ [j]))` almost surely.
 
@@ -36,7 +39,7 @@ for any measurable reproduction constraint, rather than only the spinal rule.
 
 @[expose] public section
 
-open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.Finset _root_.Preorder
+open _root_.BranchProc.MeasureTheory _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.Finset _root_.Preorder
 
 namespace ProbabilityTheory.BranchingProcess.State
 open _root_.ProbabilityTheory
@@ -114,6 +117,40 @@ theorem ae_treeKernel_reproduction {α S : Type*} [Countable α] [MeasurableSpac
   convert hu using 1
   funext j
   rw [he, hread]
+
+/-- A present descendant has a present ancestor in the realized state tree. -/
+theorem ae_treeKernel_survive_prefix {α S : Type*} [Countable α] [MeasurableSpace S]
+    (K : Kernel S (Step α S)) [IsMarkovKernel K] (s : Option S) :
+    ∀ᵐ t ∂State.treeKernel K s, ∀ u v : List α, survive t (u ++ v) → survive t u := by
+  let R (o : Option S) (ξ : Step α S) := o = none → ∀ i, ξ i = none
+  have hR : MeasurableSet {p : Option S × Step α S | R p.1 p.2} := by
+    convert ((measurableSet_option_none.preimage measurable_fst).compl.union
+      (MeasurableSet.iInter (fun i : α => measurableSet_option_none.preimage
+        (show Measurable (fun p : Option S × Step α S => p.2 i) from by fun_prop)))) using 1
+    ext p
+    simp only [R,Set.mem_ofPred_eq,Set.mem_union,Set.mem_compl_iff,Set.mem_preimage,
+      Set.mem_iInter,Set.mem_singleton_iff]
+    tauto
+  have hstep : ∀ o, ∀ᵐ ξ ∂(Kernel.optionElim
+      (Measure.dirac (fun _ : α => (none : Option S))) K) o, R o ξ := by
+    intro o
+    cases o with
+    | none =>
+      rw [Kernel.optionElim_none]
+      apply (ae_dirac_iff (hR.preimage (measurable_const.prodMk measurable_id))).mpr
+      intro _ i
+      rfl
+    | some a => exact Filter.Eventually.of_forall (fun _ h => by cases h)
+  filter_upwards [State.ae_treeKernel_reproduction K s R hR hstep] with t ht u v hv
+  have hnone (a b : List α) (ha : t a = none) : t (a ++ b) = none := by
+    induction b generalizing a with
+    | nil => simpa using ha
+    | cons i b ih =>
+      have hh := ih (a ++ [i]) (ht a ha i)
+      simpa only [List.append_assoc,List.singleton_append] using hh
+  rw [survive_iff_ne_none] at hv ⊢
+  intro hu
+  exact hv (hnone u v hu)
 
 end ProbabilityTheory.BranchingProcess.State
 
