@@ -1,7 +1,13 @@
-import Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Coupling
-open Combinatorics.Branching
-open _root_.Combinatorics.Selection.NSelection
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
+module
+
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Coupling
+
+open BranchProc
+
+@[expose] public section
+open _root_.BranchProc.Combinatorics.Branching
+open _root_.BranchProc.Combinatorics.Selection.NSelection
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
 
 private def descendingOffspring : Step ℕ ℝ := fun i => some (-(i : ℝ))
 
@@ -35,16 +41,16 @@ example :
   exact descendingOffspring_not_lowerFinite
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Coupling.RootIndexed.rankInstalledField_law
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling.RootIndexed.rankInstalledField_law
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.rankInstalledField_totalizedSelectedPopulation_measurable_law
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.rankInstalledField_totalizedSelectedPopulation_measurable_law
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.rankInstalledField_causalPopulation_measurable_law
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.rankInstalledField_causalPopulation_measurable_law
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.causalPopulationCoupling
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.causalPopulationCoupling
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPositionCoupling
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPositionCoupling
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPositionCoupledInjection_ae
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPositionCoupledInjection_ae
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPositionCoupledInjectionOnRoots_ae
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPositionCoupledInjectionOnRoots_ae

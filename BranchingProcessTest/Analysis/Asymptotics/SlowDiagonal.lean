@@ -1,6 +1,13 @@
-import Analysis.Asymptotics.Sequence.SlowDiagonal
+module
 
-open Filter
+public import BranchProc.Order.Filter.SlowDiagonal
+public import BranchProc.Analysis.Asymptotics.Sequence.SlowDiagonal
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.Filter _root_.BranchProc.Filter
 
 example : ∃ d : ℕ → ℕ, Monotone d ∧ Tendsto d atTop atTop ∧
     (∀ᶠ n : ℕ in atTop, d n ≤ n) ∧
@@ -22,5 +29,5 @@ example : ∃ d : ℕ → ℕ, Monotone d ∧ Tendsto d atTop atTop ∧
       hfixed hr hr_nonneg
   exact ⟨d, hmono, hd, hP, hmul⟩
 
-#print axioms Filter.exists_tendsto_slowDiagonal
-#print axioms Asymptotics.exists_tendsto_slowDiagonal_mul_tendsto_zero
+#print axioms BranchProc.Filter.exists_tendsto_slowDiagonal
+#print axioms BranchProc.Asymptotics.exists_tendsto_slowDiagonal_mul_tendsto_zero

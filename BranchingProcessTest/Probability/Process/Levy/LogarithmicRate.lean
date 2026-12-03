@@ -4,12 +4,18 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate
-import Probability.MeasureTheory.Asymptotics.LogarithmicRate
-import Probability.Distributions.Gaussian.Interval
+module
 
-open Filter MeasureTheory ProbabilityTheory
-open scoped Topology NNReal ENNReal
+public import BranchProc.Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate
+public import BranchProc.Probability.MeasureTheory.Asymptotics.LogarithmicRate
+public import BranchProc.Probability.Distributions.Gaussian.Interval
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 /-!
 The Gaussian endpoint has no additional increment-moment, target-rate,
@@ -84,7 +90,7 @@ example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
     simp only [NNReal.coe_natCast, div_self (by exact_mod_cast hn.ne' : (n : ℝ) ≠ 0)]
-  obtain ⟨C, hC, _, hp, hr⟩ := h.corridor_logRate_of_stable_attraction hs h0 hr ν μ hν hY hDOA
+  obtain ⟨C, hC, _, hp, hr⟩ := BranchProc.ProbabilityTheory.HasIndepIncrements.corridor_logRate_of_stable_attraction (h := h) hs h0 hr ν μ hν hY hDOA
     (by intro hh; norm_num at hh) hinverse hscale hsmall hH hcdf
   exact ⟨C, hC, hp, by simpa only [one_mul] using hr⟩
 
@@ -123,16 +129,16 @@ example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     have hnR : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
     field_simp [hnR]
     <;> ring
-  obtain ⟨C, hC, _, hp, hr⟩ := h.corridor_logRate_of_stable_attraction hs h0 hr ν μ hν hY hDOA
+  obtain ⟨C, hC, _, hp, hr⟩ := BranchProc.ProbabilityTheory.HasIndepIncrements.corridor_logRate_of_stable_attraction (h := h) hs h0 hr ν μ hν hY hDOA
     (by intro hh; norm_num at hh) hinverse hscale hsmall hH hcdf
   exact ⟨C, hC, hp, by simpa only [div_eq_mul_inv, mul_comm, one_mul] using hr⟩
 
-#print axioms ProbabilityTheory.eventually_log_bounds_of_liminf_limsup
-#print axioms ProbabilityTheory.HasPowerLawSmallDeviationRate.tendsto_mul_log_of_radius_ratio
-#print axioms ProbabilityTheory.HasPowerLawSmallDeviationRate.spatialScale
-#print axioms ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_timeRatio
-#print axioms ProbabilityTheory.IsLevyProcess.exists_slow_inverseTime_corridor_logRate
+#print axioms BranchProc.ProbabilityTheory.eventually_log_bounds_of_liminf_limsup
+#print axioms BranchProc.ProbabilityTheory.HasPowerLawSmallDeviationRate.tendsto_mul_log_of_radius_ratio
+#print axioms BranchProc.ProbabilityTheory.HasPowerLawSmallDeviationRate.spatialScale
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_timeRatio
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.exists_slow_inverseTime_corridor_logRate
 
-#print axioms ProbabilityTheory.HasIndepIncrements.corridor_logRate_of_stable_attraction
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.corridor_logRate_of_stable_attraction
 
-#print axioms Asymptotics.tendsto_floorBlockCount_mul_length_div_nat
+#print axioms BranchProc.Asymptotics.tendsto_floorBlockCount_mul_length_div_nat

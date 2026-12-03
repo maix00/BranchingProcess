@@ -6,19 +6,21 @@ Authors: WANG Yiyang
 
 module
 
-public import Order.Interval.RationalCoordinate.UnitInterval
-public import Probability.Process.Stable.Levy
-public import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Gluing
-public import Probability.Process.Path.Skorokhod.Corridor.RationalCoordinate
-import Algebra.Order.Monoid.Recurrence
-import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Feedback.Probability
-import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Probability.Independence
-import Probability.Process.Stable.FiniteDimensional
-public import Probability.Process.Stable.SmallDeviation.Blocks.EntranceScaling
-public import Probability.Process.Stable.SmallDeviation.Blocks.Upper.ArbitraryHorizon
-public import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Cover
-import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Probability.Stationarity
+public import BranchProc.Order.Interval.RationalCoordinate.UnitInterval
+public import BranchProc.Probability.Process.Stable.Levy
+public import BranchProc.Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Gluing
+public import BranchProc.Probability.Process.Path.Skorokhod.Corridor.RationalCoordinate
+import BranchProc.Algebra.Order.Monoid.Recurrence
+import BranchProc.Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Feedback.Probability
+import BranchProc.Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Probability.Independence
+import BranchProc.Probability.Process.Stable.FiniteDimensional
+public import BranchProc.Probability.Process.Stable.SmallDeviation.Blocks.EntranceScaling
+public import BranchProc.Probability.Process.Stable.SmallDeviation.Blocks.Upper.ArbitraryHorizon
+public import BranchProc.Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Cover
+import BranchProc.Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Probability.Stationarity
 import Mathlib.Order.CompleteLattice.Lemmas
+
+open BranchProc
 
 /-!
 # Recovered stable endpoint-block lower bounds
@@ -36,11 +38,11 @@ DOI:10.1137/1119081. It does not invoke the generalized production bounds.
 
 namespace LiteratureProofTest.Mogulskii1974.EndpointBlocks
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
 
-open MeasureTheory
-open scoped NNReal
+open _root_.MeasureTheory
+open scoped _root_.NNReal
 
 theorem measure_prefixCorridorReturn_succ_ge_mul
     {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
@@ -275,8 +277,8 @@ theorem pow_le_measure_prefixCorridorReturn_of_bins
 
 
 
-open MeasureTheory
-open scoped NNReal
+open _root_.MeasureTheory
+open scoped _root_.NNReal
 
 /-- The integer shift represented by one of seven endpoint windows. -/
 def blockEndpointShift (i : Fin 7) : ℝ := 3 - (i.val : ℝ)
@@ -446,7 +448,7 @@ theorem iInf_sevenBlockEndpointProbability_pow_le_corridor
     · intro ω hω
       exact Set.mem_iUnion.mp (blockEndpointBin_cover hd hω.2)
     · intro i
-      have hlaw := h.increments.indepIncrements.rationalUniformBlockProcess_identDistrib
+      have hlaw := BranchProc.ProbabilityTheory.HasIndepIncrements.rationalUniformBlockProcess_identDistrib (h := h.increments.indepIncrements)
         h.toIsLevyProcess.stationaryIncrements blocks hblocks j ⟨0, hblocks⟩
       have hprob := hlaw.measure_mem_eq
         (Skorokhod.measurableSet_rationalCoordinateCorridorIocReturnWithMargin

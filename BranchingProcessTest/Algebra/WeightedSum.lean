@@ -1,7 +1,13 @@
-import Mathlib.Basic.Real.Basic
-import Algebra.Order.BigOperators.WeightedSum
+module
 
-open scoped BigOperators
+public import Mathlib.Basic.Real.Basic
+public import BranchProc.Algebra.Order.BigOperators.WeightedSum
+
+open BranchProc
+
+@[expose] public section
+
+open scoped _root_.BigOperators
 
 #check Finset.weightedSum_bounds_of_sum_eq
 #check Finset.div_le_sum_of_weightedSum_eq

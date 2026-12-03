@@ -4,10 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import MeasureTheory.Measure.CadlagPath.Tightness
+module
 
-#print axioms Skorokhod.isClosed_rangeIn
-#print axioms Skorokhod.measurableSet_admitsOscillationPartitionSequence
-#print axioms MeasureTheory.isTightMeasureSet_of_compactRange_and_oscillationPartitions
+public import BranchProc.MeasureTheory.Measure.CadlagPath.Tightness
+
+open BranchProc
+
+@[expose] public section
+
+#print axioms BranchProc.Skorokhod.isClosed_rangeIn
+#print axioms BranchProc.Skorokhod.measurableSet_admitsOscillationPartitionSequence
+#print axioms BranchProc.MeasureTheory.isTightMeasureSet_of_compactRange_and_oscillationPartitions
 #print axioms
-  MeasureTheory.isTightMeasureSet_range_of_eventually_compactRange_and_oscillationPartitions
+  BranchProc.MeasureTheory.isTightMeasureSet_range_of_eventually_compactRange_and_oscillationPartitions

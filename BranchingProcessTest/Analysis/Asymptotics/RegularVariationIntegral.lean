@@ -4,12 +4,18 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Analysis.Asymptotics.RegularVariation.Integral.Basic
+module
+
+public import BranchProc.Analysis.Asymptotics.RegularVariation.Integral.Basic
+
+open BranchProc
+
+@[expose] public section
 
 /-!
 # Regular-variation integral asymptotics
 -/
 
-#print axioms Asymptotics.IsRegularlyVaryingAtTop.tendsto_intervalIntegral_div_mul_of_monotone
-#print axioms Asymptotics.IsRegularlyVaryingAtTop.tendsto_intervalIntegral_div_mul_of_antitone
-#print axioms Asymptotics.IsRegularlyVaryingAtTop.tendsto_integral_Ioi_div_mul_of_antitone
+#print axioms BranchProc.Asymptotics.IsRegularlyVaryingAtTop.tendsto_intervalIntegral_div_mul_of_monotone
+#print axioms BranchProc.Asymptotics.IsRegularlyVaryingAtTop.tendsto_intervalIntegral_div_mul_of_antitone
+#print axioms BranchProc.Asymptotics.IsRegularlyVaryingAtTop.tendsto_integral_Ioi_div_mul_of_antitone

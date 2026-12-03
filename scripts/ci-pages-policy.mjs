@@ -192,7 +192,7 @@ function verifyCheckReportCommand(filePath) {
     const expected = {
       commitSha,
       toolchain: fs.readFileSync(path.join(root, "lean-toolchain"), "utf8").trim(),
-      mathlibSha: git("rev-parse", "HEAD:Vendor/Mathlib"),
+      mathlibSha: JSON.parse(git("show", "HEAD:lake-manifest.json")).packages.find(p => p.name === "mathlib").rev,
     };
     reusable = isFullSuccessfulMainReport(report, expected);
     if (!reusable) console.warn("Check report did not confirm the exact full main Lean build");

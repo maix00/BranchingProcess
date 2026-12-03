@@ -4,11 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Sequence.IID.Basic
-import Probability.Sequence.Filtration
-import Probability.Sequence.IndependentPrefix
+module
 
-open MeasureTheory ProbabilityTheory
+public import BranchProc.Probability.Sequence.IID.Basic
+public import BranchProc.Probability.Sequence.Filtration
+public import BranchProc.Probability.Sequence.IndependentPrefix
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
 example {E : Type*} [MeasurableSpace E] (ν : Measure E)
     [IsProbabilityMeasure ν] (n k : ℕ) (hnk : n ≤ k) :
@@ -20,7 +26,7 @@ example {E : Type*} [MeasurableSpace E] (ν : Measure E)
     (⨆ j : Fin n,
       MeasurableSpace.comap (fun sequence : ℕ → E => sequence j) inferInstance)
     (iidSequenceLaw ν)
-  exact (iidSequenceLaw_independent ν).indep_coordinatePrefixFiltration_of_le
+  exact BranchProc.ProbabilityTheory.iIndepFun.indep_coordinatePrefixFiltration_of_le (hindep := (iidSequenceLaw_independent ν))
     (fun j => measurable_pi_apply j) hnk
 
 example {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
@@ -30,6 +36,6 @@ example {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
     {n k : ℕ} (hnk : n ≤ k) :
     Indep (MeasurableSpace.comap (coordinate k) inferInstance)
       (⨆ j : Fin n, MeasurableSpace.comap (coordinate j) inferInstance) μ :=
-  hindep.indep_coordinatePrefixFiltration_of_le hmeasurable hnk
+  BranchProc.ProbabilityTheory.iIndepFun.indep_coordinatePrefixFiltration_of_le (hindep := hindep) hmeasurable hnk
 
-#print axioms ProbabilityTheory.iIndepFun.indep_coordinatePrefixFiltration_of_le
+#print axioms BranchProc.ProbabilityTheory.iIndepFun.indep_coordinatePrefixFiltration_of_le

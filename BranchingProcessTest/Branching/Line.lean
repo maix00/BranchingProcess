@@ -1,8 +1,14 @@
-import Combinatorics.UlamHarris.Line.Order
-import Combinatorics.UlamHarris.Tree.Defs
-import Combinatorics.BranchingWalk.Population.Line
+module
 
-open Combinatorics.UlamHarris
+public import BranchProc.Combinatorics.UlamHarris.Line.Order
+public import BranchProc.Combinatorics.UlamHarris.Tree.Defs
+public import BranchProc.Combinatorics.BranchingWalk.Population.Line
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.BranchProc.Combinatorics.UlamHarris
 
 -- A line can mix generations, and need not contain any root.
 example : IsLine ({[0], [1, 0], [1, 1]} : Set (List ℕ)) := by
@@ -58,7 +64,7 @@ example {Root α : Type*} {L : Set (RootIndexed.TreeNode Root α)}
     Function.Injective (fun p : L × TreeNode α => (p.1.1.1, p.1.1.2 ++ p.2)) :=
   h.appendAddresses_injective
 
-#print axioms Combinatorics.UlamHarris.RootIndexed.IsLine.appendAddresses_injective
-#print axioms Combinatorics.UlamHarris.RootIndexed.Line.Precedes.antisymm
-#print axioms Combinatorics.UlamHarris.RootIndexed.Line.Precedes.meetsEveryRay
-#print axioms Combinatorics.Branching.Population.meetsEveryRay
+#print axioms BranchProc.Combinatorics.UlamHarris.RootIndexed.IsLine.appendAddresses_injective
+#print axioms BranchProc.Combinatorics.UlamHarris.RootIndexed.Line.Precedes.antisymm
+#print axioms BranchProc.Combinatorics.UlamHarris.RootIndexed.Line.Precedes.meetsEveryRay
+#print axioms BranchProc.Combinatorics.Branching.Population.meetsEveryRay

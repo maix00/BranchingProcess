@@ -4,8 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.BranchingProcess.Spine.Tree.Density.FiniteGeneration
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.RadonNikodym
+module
+
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Density.FiniteGeneration
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.RadonNikodym
+
+open BranchProc
+
+@[expose] public section
 
 /-!
 # Shi's harmonic conditional-spine argument (advisory)
@@ -37,9 +43,9 @@ or alternative strategy is claimed.
 -/
 
 namespace LiteratureProofTest.Shi2015
-open ProbabilityTheory ProbabilityTheory.BranchingProcess ProbabilityTheory.BranchingProcess.Spine
-open Classical MeasureTheory Combinatorics.Branching Finset Preorder
-open scoped ENNReal
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.ProbabilityTheory.BranchingProcess _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine
+open _root_.Classical _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.Finset _root_.Preorder
+open scoped _root_.ENNReal
 
 /-- Shi Theorem 4.4(i), (4.9), conditioned on the full untyped finite tree. -/
 theorem condLExp_treeKernel_fixedAddress {S ι : Type*} [MeasurableSpace S]

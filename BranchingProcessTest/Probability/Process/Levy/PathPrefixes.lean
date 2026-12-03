@@ -4,16 +4,24 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.Levy.PathLaw.TerminalLeft
-import Probability.Process.Levy.Regularity
-import Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate
-import Topology.Order.FloorCadlag
-import Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Range
+module
 
-open Filter MeasureTheory ProbabilityTheory Skorokhod Set
-open ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
-open ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability.HasIndepIncrements
-open scoped NNReal Topology
+public import Mathlib.Data.Real.Basic
+
+public import BranchProc.Probability.Process.Levy.PathLaw.TerminalLeft
+public import BranchProc.Probability.Process.Levy.Regularity
+public import BranchProc.Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate
+public import BranchProc.Topology.Order.FloorCadlag
+public import BranchProc.Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Range
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Skorokhod _root_.Set
+open _root_.BranchProc.ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
+open _root_.BranchProc.ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability.HasIndepIncrements
+open scoped _root_.NNReal _root_.Topology
 
 -- A noninteger physical horizon is restricted without rounding; scaling is arbitrary.
 example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
@@ -44,12 +52,12 @@ example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure
     (T : ℕ → ℝ≥0) (q rate : ℕ → ℝ) (G : Set (CadlagPath unitInterval ℝ))
     {v : ℝ}
     (hrate : Tendsto (fun n => rate n * Real.log
-      (P.innerMeasure {ω | terminalLeftPath (scalePath (q n)
+      (BranchProc.MeasureTheory.Measure.innerMeasure (μ := P) {ω | terminalLeftPath (scalePath (q n)
         (Process.Path.Cadlag.pathMap
           (fun t ω => X (T n * unitInterval.toNNReal t) ω) ω)) ∈ G}).toReal)
       atTop (𝓝 v)) :
     Tendsto (fun n => rate n * Real.log
-      (P.innerMeasure {ω | scalePath (q n) (Process.Path.Cadlag.pathMap
+      (BranchProc.MeasureTheory.Measure.innerMeasure (μ := P) {ω | scalePath (q n) (Process.Path.Cadlag.pathMap
         (fun t ω => X (T n * unitInterval.toNNReal t) ω) ω) ∈ G}).toReal)
       atTop (𝓝 v) := by
   simpa only [h.innerMeasure_terminalLeft_scaled_preimage_eq] using hrate
@@ -70,7 +78,7 @@ example : ∃ f : CadlagPath unitInterval ℝ, ∃ r : unitInterval,
     prefixPath r (terminalLeftPath f) ≠ terminalLeftPath (prefixPath r f) := by
   let r : unitInterval := ⟨1 / 2, by norm_num⟩
   have hc : IsCadlag (fun u : unitInterval => ⌊(2 : ℝ) * (u : ℝ)⌋₊) :=
-    IsCadlag.floor_nat.comp_monotone_continuous
+    BranchProc.IsCadlag.comp_monotone_continuous (hf := IsCadlag.floor_nat)
       (fun _ _ h => mul_le_mul_of_nonneg_left h (by norm_num))
       (continuous_const.mul continuous_subtype_val)
   let f : CadlagPath unitInterval ℝ :=
@@ -84,7 +92,7 @@ example : ∃ f : CadlagPath unitInterval ℝ, ∃ r : unitInterval,
     have hz : ⌊(u : ℝ)⌋₊ = 0 := Nat.floor_eq_zero.mpr hult
     change (0 : ℝ) = (⌊2 * ((1 / 2 : ℝ) * (u : ℝ))⌋₊ : ℝ)
     rw [show (2 : ℝ) * (1 / 2 * (u : ℝ)) = u by ring, hz]
-    rfl
+    norm_num
   have hb : (⊥ : unitInterval) < ⊤ := by norm_num [unitInterval]
   have hlim := leftLim_eq_of_tendsto
     (h := nhdsLT_neBot_of_exists_lt ⟨⊥, hb⟩) hleft
@@ -175,32 +183,32 @@ example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
       _ = _ := by
         rw [hL.unitIntervalPathLaw_measure_scaled_rangeInOpenInterval _ (inv_pos.2 hn)]
         simp only [div_inv_eq_mul, neg_one_mul, one_mul]
-  obtain ⟨C, hC, _, _, hrate⟩ := h.corridor_logRate_of_stable_attraction
+  obtain ⟨C, hC, _, _, hrate⟩ := BranchProc.ProbabilityTheory.HasIndepIncrements.corridor_logRate_of_stable_attraction (h := h)
     hs h0 hr ν μ hν hY hDOA hcenter hinverse hscale hsmall hH hcdf
   refine ⟨C, hC, hrate.congr' ?_⟩
   filter_upwards [hscale.eventually_gt_atTop 0] with n hn
   rw [heq n hn]
 
-#print axioms Skorokhod.prefixPath
-#print axioms Skorokhod.prefixPath_prefixPath
-#print axioms Skorokhod.prefixPath_scalePath
-#print axioms MeasureTheory.CadlagPath.measurable_prefixPath
-#print axioms MeasureTheory.CadlagPath.measurableSet_terminalLeftPathSpace
-#print axioms Skorokhod.terminalLeftPath_eq_self_of_continuousAt_top
-#print axioms ProbabilityTheory.IsLevyProcess.ae_continuousAt
-#print axioms ProbabilityTheory.IsLevyProcess.ae_unitIntervalPath_eq
-#print axioms ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_ae_start_eq_zero
-#print axioms ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_prefix
-#print axioms ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_scaled_prefix
-#print axioms ProbabilityTheory.IsLevyProcess.ae_unitIntervalPath_continuousAt_top
-#print axioms ProbabilityTheory.IsLevyProcess.ae_terminalLeft_scaled_unitIntervalPath_eq
-#print axioms ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_map_terminalLeft
-#print axioms ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_ae_mem_terminalLeftPathSpace
-#print axioms MeasureTheory.Measure.innerMeasure_mono_ae
-#print axioms MeasureTheory.Measure.innerMeasure_congr
-#print axioms ProbabilityTheory.IsLevyProcess.measure_terminalLeft_scaled_preimage_eq
-#print axioms ProbabilityTheory.IsLevyProcess.innerMeasure_terminalLeft_scaled_preimage_eq
+#print axioms BranchProc.Skorokhod.prefixPath
+#print axioms BranchProc.Skorokhod.prefixPath_prefixPath
+#print axioms BranchProc.Skorokhod.prefixPath_scalePath
+#print axioms BranchProc.MeasureTheory.CadlagPath.measurable_prefixPath
+#print axioms BranchProc.MeasureTheory.CadlagPath.measurableSet_terminalLeftPathSpace
+#print axioms BranchProc.Skorokhod.terminalLeftPath_eq_self_of_continuousAt_top
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.ae_continuousAt
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.ae_unitIntervalPath_eq
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_ae_start_eq_zero
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_prefix
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_scaled_prefix
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.ae_unitIntervalPath_continuousAt_top
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.ae_terminalLeft_scaled_unitIntervalPath_eq
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_map_terminalLeft
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_ae_mem_terminalLeftPathSpace
+#print axioms BranchProc.MeasureTheory.Measure.innerMeasure_mono_ae
+#print axioms BranchProc.MeasureTheory.Measure.innerMeasure_congr
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.measure_terminalLeft_scaled_preimage_eq
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.innerMeasure_terminalLeft_scaled_preimage_eq
 
-#print axioms ProbabilityTheory.HasLaw.iIndepFun_iff
-#print axioms ProbabilityTheory.HasIndepIncrements.of_hasLaw_observation
-#print axioms ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_indepIncrements
+#print axioms BranchProc.ProbabilityTheory.HasLaw.iIndepFun_iff
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.of_hasLaw_observation
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_indepIncrements

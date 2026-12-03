@@ -1,8 +1,14 @@
-import MeasureTheory.Selection.NSelection.CountingMeasure
-import Combinatorics.Selection.NSelection.Matching.ByRank
-import Mathlib.Tactic.FunProp
+module
 
-open MeasureTheory Combinatorics.Selection.NSelection
+public import BranchProc.MeasureTheory.Selection.NSelection.CountingMeasure
+public import BranchProc.Combinatorics.Selection.NSelection.Matching.ByRank
+public import Mathlib.Tactic.FunProp
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Selection.NSelection
 
 namespace BranchingProcessTest.SelectionCountingMeasure
 
@@ -86,13 +92,13 @@ example (μ : Measure (ℝ × ℝ)) (N : ℕ) :
         right_inv := fun b => Subtype.ext (Bool.not_not b) }
     exact congrArg (min (N : ℕ∞)) (Set.encard_congr e)
 
-#print axioms Combinatorics.Selection.NSelection.IsFirstNBy.encard_filter_eq_min
-#print axioms Combinatorics.Selection.NSelection.IsFirstNBy.filter_card_eq_of_cappedThresholdCounts
-#print axioms Combinatorics.Selection.NSelection.IsFirstNBy.countingMeasure_eq_of_cappedThresholdCounts
-#print axioms Combinatorics.Selection.NSelection.selectedCountingMeasure
-#print axioms Combinatorics.Selection.NSelection.measurable_selectedCountingMeasure
-#print axioms Combinatorics.Selection.NSelection.selectedCountingMeasure_eq_of_cappedThresholdCounts
-#print axioms Combinatorics.Selection.NSelection.selectedCountingMeasure_map_eq
-#print axioms Combinatorics.Selection.NSelection.firstNBy_orderKey_thresholdCounts_eq_of_bijectivePartnerSets
+#print axioms BranchProc.Combinatorics.Selection.NSelection.IsFirstNBy.encard_filter_eq_min
+#print axioms BranchProc.Combinatorics.Selection.NSelection.IsFirstNBy.filter_card_eq_of_cappedThresholdCounts
+#print axioms BranchProc.Combinatorics.Selection.NSelection.IsFirstNBy.countingMeasure_eq_of_cappedThresholdCounts
+#print axioms BranchProc.Combinatorics.Selection.NSelection.selectedCountingMeasure
+#print axioms BranchProc.Combinatorics.Selection.NSelection.measurable_selectedCountingMeasure
+#print axioms BranchProc.Combinatorics.Selection.NSelection.selectedCountingMeasure_eq_of_cappedThresholdCounts
+#print axioms BranchProc.Combinatorics.Selection.NSelection.selectedCountingMeasure_map_eq
+#print axioms BranchProc.Combinatorics.Selection.NSelection.firstNBy_orderKey_thresholdCounts_eq_of_bijectivePartnerSets
 
 end BranchingProcessTest.SelectionCountingMeasure

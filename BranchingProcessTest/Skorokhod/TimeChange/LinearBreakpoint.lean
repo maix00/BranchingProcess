@@ -4,10 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Topology.Cadlag.Skorokhod.TimeChange.Breakpoint
+module
 
-#print axioms Skorokhod.TimeChange.linearBreakpoint
-#print axioms Skorokhod.TimeChange.linearBreakpoint_distortion_le_abs
+public import BranchProc.Topology.Cadlag.Skorokhod.TimeChange.Breakpoint
+
+open BranchProc
+
+@[expose] public section
+
+#print axioms BranchProc.Skorokhod.TimeChange.linearBreakpoint
+#print axioms BranchProc.Skorokhod.TimeChange.linearBreakpoint_distortion_le_abs
 
 example (target source : ℝ) (htarget : 0 < target) (htarget_one : target < 1)
     (hsource : 0 < source) (hsource_one : source < 1) :

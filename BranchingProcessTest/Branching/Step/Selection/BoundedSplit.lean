@@ -1,4 +1,10 @@
-import Probability.BranchingRandomWalk.Step.Selection.BoundedSplit
+module
+
+public import BranchProc.Probability.BranchingRandomWalk.Step.Selection.BoundedSplit
+
+open BranchProc
+
+@[expose] public section
 
 /-!
 # Axiom audit for bounded edges at first-or-below-potential splits
@@ -11,10 +17,10 @@ the cutoff.
 -/
 
 #print axioms
-  Combinatorics.Branching.Step.FiniteSelection.firstOrBelowPotential_card_ge_two_iff_boundedSecond
+  BranchProc.Combinatorics.Branching.Step.FiniteSelection.firstOrBelowPotential_card_ge_two_iff_boundedSecond
 
 #print axioms
-  Combinatorics.Branching.Step.FiniteSelection.firstOrBelowPotential_edgePotentials_le_of_ordered
+  BranchProc.Combinatorics.Branching.Step.FiniteSelection.firstOrBelowPotential_edgePotentials_le_of_ordered
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Step.Selection.firstOrBelowPotential_split_edgePotentials_le_sorted_ae
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Step.Selection.firstOrBelowPotential_split_edgePotentials_le_sorted_ae

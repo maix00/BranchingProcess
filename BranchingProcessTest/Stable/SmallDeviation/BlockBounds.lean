@@ -1,9 +1,15 @@
-import Probability.Process.IndepIncrements.Corridor.EndpointBlocks
-import Probability.Process.IndepIncrements.Corridor.Blocks
-import Probability.Process.Stable.SmallDeviation.Blocks.Upper.ArbitraryHorizon
+module
 
-open MeasureTheory
-open scoped NNReal ENNReal
+public import BranchProc.Probability.Process.IndepIncrements.Corridor.EndpointBlocks
+public import BranchProc.Probability.Process.IndepIncrements.Corridor.Blocks
+public import BranchProc.Probability.Process.Stable.SmallDeviation.Blocks.Upper.ArbitraryHorizon
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory
+open scoped _root_.NNReal _root_.ENNReal
 
 #check ProbabilityTheory.IsStableLevyProcess.measure_rationalTube_le_pow_floor_inv_horizon
 #check ProbabilityTheory.HasIndepIncrements.measure_fullCorridor_le_pow_floor_div
@@ -21,7 +27,7 @@ example {Ω : Type*} [MeasurableSpace Ω]
   by
     let duration : ℝ≥0 := ⟨c, hc.le⟩
     have hduration : (duration : ℝ) = c := rfl
-    have hbound := h.increments.indepIncrements.measure_fullCorridor_le_pow_floor_div
+    have hbound := BranchProc.ProbabilityTheory.HasIndepIncrements.measure_fullCorridor_le_pow_floor_div (h := h.increments.indepIncrements)
       h.toIsLevyProcess.stationaryIncrements 1 duration (show 0 < duration from hc) (-a) a
     simpa only [NNReal.coe_one, hduration, one_div, sub_neg_eq_add, ← two_mul] using hbound
 
@@ -38,10 +44,10 @@ example {Ω : Type*} [MeasurableSpace Ω]
         (⌊c⁻¹⌋₊ + 1) ≤
       P (ProbabilityTheory.fullSegmentCorridorEvent X 0 1
         (-(a * (1 + 4 * ε))) (a * (1 + 4 * ε))) :=
-  h.increments.indepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon
+  BranchProc.ProbabilityTheory.HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon (h := h.increments.indepIncrements)
     h.toIsLevyProcess.stationaryIncrements
     (fun t => h.increments.aemeasurable_eval t) h.ae_cadlag a ε c ha hε hc
 
-#print axioms ProbabilityTheory.IsStableLevyProcess.measure_rationalTube_le_pow_floor_inv_horizon
-#print axioms ProbabilityTheory.HasIndepIncrements.measure_fullCorridor_le_pow_floor_div
-#print axioms ProbabilityTheory.HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon
+#print axioms BranchProc.ProbabilityTheory.IsStableLevyProcess.measure_rationalTube_le_pow_floor_inv_horizon
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.measure_fullCorridor_le_pow_floor_div
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon

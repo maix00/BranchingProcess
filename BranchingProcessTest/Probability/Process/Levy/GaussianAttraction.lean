@@ -4,11 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.Levy.DomainOfAttraction.PathLaw
-import Probability.Process.RandomWalk.FunctionalLimit.Normal.Tightness.Basic
+module
 
-open Filter MeasureTheory ProbabilityTheory Set
-open scoped NNReal ENNReal Topology
+public import BranchProc.Probability.Process.Levy.DomainOfAttraction.PathLaw
+public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Normal.Tightness.Basic
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Set
+open scoped _root_.NNReal _root_.ENNReal _root_.Topology
 
 /-!
 Reference variance four means standard deviation two, hence normalization
@@ -50,11 +56,11 @@ example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   exact h.tendsto_normalizedPathLaw_of_stable_attraction ν μ hν hY hDOA
     (by intro htwo; norm_num at htwo)
 
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.congr_normalization
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.standardize_gaussian_limit
-#print axioms ProbabilityTheory.IsLevyProcess.eventually_shortIncrement_bound_of_discreteMaximum
-#print axioms ProbabilityTheory.HasIndepIncrements.eventually_shortMaximum_bound_of_incrementBound
-#print axioms ProbabilityTheory.IsLevyProcess.exists_shortMaximum_constants_of_gaussian_attraction
-#print axioms ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_gaussian_attraction
-#print axioms ProbabilityTheory.IsLevyProcess.exists_eventually_partitionBound_of_shortMaximum
-#print axioms ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_shortMaximum
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.congr_normalization
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.standardize_gaussian_limit
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.eventually_shortIncrement_bound_of_discreteMaximum
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.eventually_shortMaximum_bound_of_incrementBound
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.exists_shortMaximum_constants_of_gaussian_attraction
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_gaussian_attraction
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.exists_eventually_partitionBound_of_shortMaximum
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_shortMaximum

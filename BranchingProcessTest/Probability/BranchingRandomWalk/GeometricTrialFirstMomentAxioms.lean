@@ -4,8 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Sequence.IID.GeometricReward.FirstMoment
-import Probability.Sequence.IID.GeometricReward.ExponentialTransform
+module
+
+public import BranchProc.Probability.Sequence.IID.GeometricReward.FirstMoment
+public import BranchProc.Probability.Sequence.IID.GeometricReward.ExponentialTransform
+
+open BranchProc
+
+@[expose] public section
 
 /-!
 # Axiom audit for iid geometric-trial moment identities
@@ -14,6 +20,6 @@ These checks expose the transitive axioms used by the failure-only first-moment
 formula and its ENNReal exponential-transform expansion.
 -/
 
-#print axioms ProbabilityTheory.iidGeometricFailurePositiveReward_integral
-#print axioms ProbabilityTheory.iidGeometricSplitCycle_positiveReward_le
-#print axioms ProbabilityTheory.iidGeometricFailureExponentialTransform
+#print axioms BranchProc.ProbabilityTheory.iidGeometricFailurePositiveReward_integral
+#print axioms BranchProc.ProbabilityTheory.iidGeometricSplitCycle_positiveReward_le
+#print axioms BranchProc.ProbabilityTheory.iidGeometricFailureExponentialTransform

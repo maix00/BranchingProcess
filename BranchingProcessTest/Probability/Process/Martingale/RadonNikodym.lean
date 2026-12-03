@@ -1,8 +1,14 @@
-import Probability.Process.Martingale.RadonNikodym.Limit
-import Mathlib.MeasureTheory.Measure.Dirac.Basic
+module
 
-open MeasureTheory Filter
-open scoped ENNReal Topology
+public import BranchProc.Probability.Process.Martingale.RadonNikodym.Limit
+public import Mathlib.MeasureTheory.Measure.Dirac.Basic
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Filter
+open scoped _root_.ENNReal _root_.Topology
 
 -- The density martingale accepts arbitrary preordered times, a finite
 -- changed measure, and only a sigma-finite base filtration.
@@ -98,19 +104,19 @@ example {Ω : Type*} [MeasurableSpace Ω] (μ ν : Measure Ω)
   simpa only [measure_univ] using
     absolutelyContinuous_iff_lintegral_limsup_rnDeriv_trim_eq hgenerate hac
 
-#print axioms MeasureTheory.martingale_rnDeriv_trim
-#print axioms MeasureTheory.eLpNorm_rnDeriv_trim
-#print axioms MeasureTheory.uniformIntegrable_rnDeriv_trim
-#print axioms MeasureTheory.ae_tendsto_rnDeriv_trim
-#print axioms MeasureTheory.tendsto_rnDeriv_trim_of_absolutelyContinuous
-#print axioms MeasureTheory.withDensity_limitProcess_rnDeriv_trim
-#print axioms MeasureTheory.uniformIntegrable_rnDeriv_trim_iff
-#print axioms MeasureTheory.ae_tendsto_rnDeriv_trim_of_iSup_eq
-#print axioms MeasureTheory.ae_tendsto_rnDeriv_trim_add
-#print axioms MeasureTheory.withDensity_limsup_rnDeriv_trim_add_restrict
-#print axioms MeasureTheory.singularPart_eq_restrict_limsup_rnDeriv_trim
-#print axioms MeasureTheory.absolutelyContinuous_iff_limsup_rnDeriv_trim_ne_top
-#print axioms MeasureTheory.mutuallySingular_iff_limsup_rnDeriv_trim_eq_zero
-#print axioms MeasureTheory.lintegral_limsup_rnDeriv_trim_add_measure_top
-#print axioms MeasureTheory.absolutelyContinuous_iff_lintegral_limsup_rnDeriv_trim_eq
-#print axioms MeasureTheory.mutuallySingular_iff_limsup_rnDeriv_trim_eq_top
+#print axioms BranchProc.MeasureTheory.martingale_rnDeriv_trim
+#print axioms BranchProc.MeasureTheory.eLpNorm_rnDeriv_trim
+#print axioms BranchProc.MeasureTheory.uniformIntegrable_rnDeriv_trim
+#print axioms BranchProc.MeasureTheory.ae_tendsto_rnDeriv_trim
+#print axioms BranchProc.MeasureTheory.tendsto_rnDeriv_trim_of_absolutelyContinuous
+#print axioms BranchProc.MeasureTheory.withDensity_limitProcess_rnDeriv_trim
+#print axioms BranchProc.MeasureTheory.uniformIntegrable_rnDeriv_trim_iff
+#print axioms BranchProc.MeasureTheory.ae_tendsto_rnDeriv_trim_of_iSup_eq
+#print axioms BranchProc.MeasureTheory.ae_tendsto_rnDeriv_trim_add
+#print axioms BranchProc.MeasureTheory.withDensity_limsup_rnDeriv_trim_add_restrict
+#print axioms BranchProc.MeasureTheory.singularPart_eq_restrict_limsup_rnDeriv_trim
+#print axioms BranchProc.MeasureTheory.absolutelyContinuous_iff_limsup_rnDeriv_trim_ne_top
+#print axioms BranchProc.MeasureTheory.mutuallySingular_iff_limsup_rnDeriv_trim_eq_zero
+#print axioms BranchProc.MeasureTheory.lintegral_limsup_rnDeriv_trim_add_measure_top
+#print axioms BranchProc.MeasureTheory.absolutelyContinuous_iff_lintegral_limsup_rnDeriv_trim_eq
+#print axioms BranchProc.MeasureTheory.mutuallySingular_iff_limsup_rnDeriv_trim_eq_top

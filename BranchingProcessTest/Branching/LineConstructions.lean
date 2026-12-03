@@ -1,10 +1,16 @@
-import Probability.Process.Tree.Line.FirstEntrance
-import Probability.Process.Tree.Line.Truncation
-import Probability.Process.Tree.Line.PathHitting
-import Probability.Process.Tree.Line.Pasting
-import Probability.BranchingRandomWalk.Spine.StoppingLine.FirstEntrance
+module
 
-open MeasureTheory Combinatorics.UlamHarris ProbabilityTheory.Tree
+public import BranchProc.Probability.Process.Tree.Line.FirstEntrance
+public import BranchProc.Probability.Process.Tree.Line.Truncation
+public import BranchProc.Probability.Process.Tree.Line.PathHitting
+public import BranchProc.Probability.Process.Tree.Line.Pasting
+public import BranchProc.Probability.BranchingRandomWalk.Spine.StoppingLine.FirstEntrance
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.BranchProc.Combinatorics.UlamHarris _root_.BranchProc.ProbabilityTheory.Tree
 
 namespace LineConstructionExamples
 
@@ -71,9 +77,9 @@ example (b : Bool) (f : ℕ → Bool) (n : ℕ) :
     hittingAfter (fun k b => ((), lineagePrefix f k) ∈ randomTarget b) {True} 0 b ≤ n :=
   firstEntrance_precedes_ray_iff_hittingAfter_le randomTarget () f b n
 
-open ProbabilityTheory.BranchingRandomWalk ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
   Combinatorics.Branching
-open ProbabilityTheory.BranchingProcess (offspringFieldLaw)
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess (offspringFieldLaw)
 
 -- Entry at the initial state counts as success; never entering has mass zero.
 example {ι X : Type*} [Countable ι] [MeasurableSpace X]
@@ -92,17 +98,17 @@ example {ι X : Type*} [Countable ι] [MeasurableSpace X]
 
 end LineConstructionExamples
 
-#print axioms Combinatorics.UlamHarris.RootIndexed.Line.descendantClosure_firstEntrance
-#print axioms Combinatorics.UlamHarris.RootIndexed.Line.firstEntrance_inter_of_ancestorClosed
-#print axioms Combinatorics.UlamHarris.RootIndexed.Line.truncate_mono
-#print axioms Combinatorics.UlamHarris.RootIndexed.Line.truncate_meetsEveryRay
-#print axioms ProbabilityTheory.Tree.isOptionalLine_firstEntrance
-#print axioms ProbabilityTheory.Tree.isOptionalLine_truncate_of_ancestral_mem
-#print axioms ProbabilityTheory.Tree.firstEntrance_precedes_ray_iff_hittingAfter_le
-#print axioms ProbabilityTheory.Tree.IsOptionalLine.ite_of_precedes
-#print axioms ProbabilityTheory.Tree.IsOptionalLine.measurableSpace_const
+#print axioms BranchProc.Combinatorics.UlamHarris.RootIndexed.Line.descendantClosure_firstEntrance
+#print axioms BranchProc.Combinatorics.UlamHarris.RootIndexed.Line.firstEntrance_inter_of_ancestorClosed
+#print axioms BranchProc.Combinatorics.UlamHarris.RootIndexed.Line.truncate_mono
+#print axioms BranchProc.Combinatorics.UlamHarris.RootIndexed.Line.truncate_meetsEveryRay
+#print axioms BranchProc.ProbabilityTheory.Tree.isOptionalLine_firstEntrance
+#print axioms BranchProc.ProbabilityTheory.Tree.isOptionalLine_truncate_of_ancestral_mem
+#print axioms BranchProc.ProbabilityTheory.Tree.firstEntrance_precedes_ray_iff_hittingAfter_le
+#print axioms BranchProc.ProbabilityTheory.Tree.IsOptionalLine.ite_of_precedes
+#print axioms BranchProc.ProbabilityTheory.Tree.IsOptionalLine.measurableSpace_const
 
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.firstEntranceWeight_eq_tsum
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_firstEntranceWeight_eq
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_firstEntranceWeight_le_one
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_firstEntranceWeight_eq_one_iff
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.firstEntranceWeight_eq_tsum
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_firstEntranceWeight_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_firstEntranceWeight_le_one
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_firstEntranceWeight_eq_one_iff

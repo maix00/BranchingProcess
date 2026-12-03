@@ -10,7 +10,9 @@ public import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.Seco
 public import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Tube
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Roots.Selection
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Failure.Lemmas.Decomposition
-import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.IndependentEventCount
+import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.IndependentEventCount
+
+open BranchProc
 
 /-!
 # Terminal failure after the second-stage restart
@@ -27,25 +29,25 @@ in Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite
 Offspring* (Fudan University, 2026), Chapter 4.
 -/
 
-open Filter MeasureTheory
-open scoped ENNReal Topology
+open _root_.Filter _root_.MeasureTheory
+open scoped _root_.ENNReal _root_.Topology
 
 @[expose] public section
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
 open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
-open Asymptotics
+open _root_.Asymptotics
 
-open Combinatorics.Branching Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingProcess (offspringFieldLaw)
-open ProbabilityTheory.BranchingRandomWalk.RootIndexed
-open ProbabilityTheory.BranchingRandomWalk.Spine
-open ProbabilityTheory.RandomWalk
+open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess (offspringFieldLaw)
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
 
 /-- At the first cutoff, the $K$ chosen subtrees are independent with the
 one-root law, conditional on the generation filtration. This gives the

@@ -4,11 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.IndepIncrements.TwoExcursions.Windows
-import Probability.Process.Levy.DomainOfAttraction.TwoExcursions
+module
 
-open Filter MeasureTheory ProbabilityTheory Set
-open scoped ENNReal NNReal Topology
+public import BranchProc.Probability.Process.IndepIncrements.TwoExcursions.Windows
+public import BranchProc.Probability.Process.Levy.DomainOfAttraction.TwoExcursions
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Set
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 /-!
 Ordered approximation must allow coincident middle times and the terminal
@@ -29,7 +35,7 @@ example {E : Type*} [TopologicalSpace E] {f : unitInterval → E} (hf : IsRightC
     apply Fin.monotone_iff_le_succ.2
     intro i
     fin_cases i <;> simp [times]
-  obtain ⟨u, hu, huD, hule, _, hval⟩ := hf.exists_monotone_dense_approximation hD hDt times ht
+  obtain ⟨u, hu, huD, hule, _, hval⟩ := BranchProc.IsRightContinuous.exists_monotone_dense_approximation (hpath := hf) hD hDt times ht
   refine ⟨u, hu, huD, ?_, ?_, ?_⟩
   · intro n
     apply top_unique
@@ -45,7 +51,7 @@ example {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
     P {ω | ∃ i ∈ Icc s s, ∃ j ∈ Icc s s, ∃ k ∈ Icc s s, ∃ v ∈ Icc s s,
       i ≤ j ∧ j ≤ k ∧ k ≤ v ∧
       2 * (1 : ℝ) < ‖X j ω - X i ω‖ ∧ 2 * (1 : ℝ) < ‖X v ω - X k ω‖} ≤ 0 := by
-  have hb := h.measure_intervalTwoExcursions_le_mul hm hc s s le_rfl
+  have hb := BranchProc.ProbabilityTheory.HasIndepIncrements.measure_intervalTwoExcursions_le_mul (h := h) hm hc s s le_rfl
     (a := 1) (p := 0) (q := 0) (by norm_num) (by
       intro t ht
       have heq : t = s := le_antisymm ht.2 ht.1
@@ -61,7 +67,7 @@ example : ∃ f : unitInterval → ℝ, IsCadlag f ∧
   have hcad : IsCadlag f := by
     have h0 : IsCadlag (fun t : unitInterval => 2 * (t : ℝ)) :=
       (continuous_const.mul continuous_subtype_val).isCadlag
-    simpa only [f, Function.update, eq_comm] using h0.updateTop (4 : ℝ)
+    simpa only [f, Function.update, eq_comm] using BranchProc.IsCadlag.updateTop (hf := h0) (4 : ℝ)
   let t : unitInterval := ⟨3 / 4, by norm_num⟩
   have ht : t ≠ ⊤ := by
     intro h
@@ -74,12 +80,12 @@ example : ∃ f : unitInterval → ℝ, IsCadlag f ∧
   · norm_num [f, ht, t]
   · norm_num [f, ht, t]
 
-#print axioms IsRightContinuous.exists_monotone_dense_approximation
-#print axioms ProbabilityTheory.measure_twoExcursions_le_mul_of_indep_paths
-#print axioms ProbabilityTheory.HasIndepIncrements.measure_finiteTwoExcursions_le_mul
-#print axioms ProbabilityTheory.HasIndepIncrements.measure_countableTwoExcursions_le_mul
-#print axioms ProbabilityTheory.HasIndepIncrements.measure_rightContinuousTwoExcursions_le_mul
-#print axioms ProbabilityTheory.HasIndepIncrements.measure_intervalTwoExcursions_le_mul
-#print axioms ProbabilityTheory.HasIndepIncrements.measure_not_hasDoubleExcursionBound_le_of_windowCover
-#print axioms ProbabilityTheory.HasIndepIncrements.measure_noOscillationPartition_le_of_windowCover
-#print axioms ProbabilityTheory.IsLevyProcess.exists_shortTwoExcursions_constants_of_attraction
+#print axioms BranchProc.IsRightContinuous.exists_monotone_dense_approximation
+#print axioms BranchProc.ProbabilityTheory.measure_twoExcursions_le_mul_of_indep_paths
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.measure_finiteTwoExcursions_le_mul
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.measure_countableTwoExcursions_le_mul
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.measure_rightContinuousTwoExcursions_le_mul
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.measure_intervalTwoExcursions_le_mul
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.measure_not_hasDoubleExcursionBound_le_of_windowCover
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.measure_noOscillationPartition_le_of_windowCover
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.exists_shortTwoExcursions_constants_of_attraction

@@ -24,7 +24,7 @@ class ImportBoundaryCheckTests(unittest.TestCase):
     def test_vendor_and_cache_trees_are_not_parsed_but_external_edges_remain(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            owned = root / 'Probability/Owned.lean'
+            owned = root / 'BranchProc/Probability/Owned.lean'
             owned.parent.mkdir(parents=True)
             owned.write_text('module\nimport Mathlib.Foo\n')
             for folder in ['Vendor/Dependency', '.lake/packages/Dependency', '.git/cache']:
@@ -33,19 +33,19 @@ class ImportBoundaryCheckTests(unittest.TestCase):
                 bad.write_text('module\nimport\n')
             graph, issues = imports.load_import_graph(root)
         self.assertEqual(issues, [])
-        self.assertEqual(graph, {'Probability.Owned': ['Mathlib.Foo']})
+        self.assertEqual(graph, {'BranchProc.Probability.Owned': ['Mathlib.Foo']})
 
     def test_advisory_header_failure_is_not_a_required_parse_failure(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            required = root / 'Probability/Valid.lean'
+            required = root / 'BranchProc/Probability/Valid.lean'
             advisory = root / 'LiteratureProofTest/Citation/Broken.lean'
             required.parent.mkdir(parents=True)
             advisory.parent.mkdir(parents=True)
             required.write_text('module\n')
             advisory.write_text('module\nimport\n')
             graph, issues = imports.load_import_graph(root)
-            self.assertIn('Probability.Valid', graph)
+            self.assertIn('BranchProc.Probability.Valid', graph)
             self.assertEqual(issues, [])
             self.assertNotIn('LiteratureProofTest.Citation.Broken', graph)
             _, advisory_issues = imports.load_import_graph(root, include_advisory=True)
@@ -53,9 +53,9 @@ class ImportBoundaryCheckTests(unittest.TestCase):
 
     def test_required_modules_cannot_import_advisory_proofs(self):
         graph = {
-            "Probability.Example": ["LiteratureProofTest.Citation.Result"],
+            'BranchProc.Probability.Example': ["LiteratureProofTest.Citation.Result"],
             "BranchingProcessTest.Example": ["LiteratureProofTest.Citation.Result"],
-            "LiteratureProofTest.Citation.Result": ["Probability.Generic"],
+            "LiteratureProofTest.Citation.Result": ['BranchProc.Probability.Generic'],
         }
         issues = imports.inspect_literature_test_boundaries(graph)
         self.assertEqual(len(issues), 2)
@@ -63,37 +63,37 @@ class ImportBoundaryCheckTests(unittest.TestCase):
 
     def test_feedback_module_stems_are_forbidden(self):
         for name in (
-            "Probability.Process.Stable.SmallDeviation.Blocks.Lower.FeedbackEntrance",
-            "Probability.Process.Stable.SmallDeviation.Blocks.Lower.FeedbackTube",
-            "Probability.Process.Stable.SmallDeviation.Blocks.Lower.FeedbackProbability",
+            'BranchProc.Probability.Process.Stable.SmallDeviation.Blocks.Lower.FeedbackEntrance',
+            'BranchProc.Probability.Process.Stable.SmallDeviation.Blocks.Lower.FeedbackTube',
+            'BranchProc.Probability.Process.Stable.SmallDeviation.Blocks.Lower.FeedbackProbability',
         ):
             with self.subTest(name=name):
                 self.assertIsNotNone(imports.forbidden_import_reason(name))
 
     def test_finite_time_entrance_is_allowed(self):
         self.assertIsNone(imports.forbidden_import_reason(
-            "Probability.Process.Stable.SmallDeviation.Blocks.Lower.Entrance.FiniteTime"
+            'BranchProc.Probability.Process.Stable.SmallDeviation.Blocks.Lower.Entrance.FiniteTime'
         ))
 
     def test_unit_time_all_indices_entrance_is_forbidden(self):
         self.assertIsNotNone(imports.forbidden_import_reason(
-            "Probability.Process.Stable.SmallDeviation.Blocks.ShiftComparison.AllIndices"
+            'BranchProc.Probability.Process.Stable.SmallDeviation.Blocks.ShiftComparison.AllIndices'
         ))
 
     def test_escape_rate_layers_are_public_entries(self):
         for name in (
-            "Probability.Process.Stable.Corridor.Law",
-            "Probability.Process.Stable.SmallDeviation.EscapeRate.Basic",
-            "Probability.Process.Stable.SmallDeviation.EscapeRate.Corridor",
-            "Probability.Process.Stable.SmallDeviation.EscapeRate.Endpoint",
-            "Probability.Process.Stable.SmallDeviation.EscapeRate.Law",
+            'BranchProc.Probability.Process.Stable.Corridor.Law',
+            'BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.Basic',
+            'BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.Corridor',
+            'BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.Endpoint',
+            'BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.Law',
         ):
             with self.subTest(name=name):
                 self.assertIn(name, imports.ENTRY_MODULES)
 
     def test_subtree_rule_and_import_parser(self):
         self.assertIsNotNone(imports.forbidden_import_reason(
-            "Probability.Process.Path.Skorokhod.Corridor.Support.Dense"
+            'BranchProc.Probability.Process.Path.Skorokhod.Corridor.Support.Dense'
         ))
         self.assertEqual(
             imports.imported_modules(
@@ -176,7 +176,7 @@ class ImportBoundaryCheckTests(unittest.TestCase):
             entry.parent.mkdir(parents=True)
             entry.write_text("import Public.Dep\n")
             dep.write_text(
-                "import Probability.Process.Stable.SmallDeviation.Blocks.Lower.FeedbackTube\n"
+                'import BranchProc.Probability.Process.Stable.SmallDeviation.Blocks.Lower.FeedbackTube\n'
             )
             counts, issues = imports.inspect_entries(["Public.Entry"], root)
         self.assertEqual(counts["Public.Entry"], 2)
@@ -184,12 +184,12 @@ class ImportBoundaryCheckTests(unittest.TestCase):
 
     def test_unit_interval_time_coordinates_avoid_probability_imports(self):
         for module in (
-            "Topology.Order.UnitInterval.Time",
-            "Topology.Order.UnitInterval.Rational",
+            'BranchProc.Topology.Order.UnitInterval.Time',
+            'BranchProc.Topology.Order.UnitInterval.Rational',
         ):
             with self.subTest(module=module):
                 self.assertEqual(
-                    imports.GENERAL_LAYER_BOUNDARIES[module], ("Probability",)
+                    imports.GENERAL_LAYER_BOUNDARIES[module], ('BranchProc.Probability',)
                 )
 
     def test_declared_general_layer_boundaries_pass(self):
@@ -198,29 +198,29 @@ class ImportBoundaryCheckTests(unittest.TestCase):
     def test_process_random_walk_subtree_avoids_branching_layers(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            entry = root / "Probability" / "Process" / "RandomWalk" / "Path.lean"
+            entry = root / 'BranchProc/Probability' / "Process" / "RandomWalk" / "Path.lean"
             dep = root / "Shared" / "Dep.lean"
             entry.parent.mkdir(parents=True)
             dep.parent.mkdir(parents=True)
             entry.write_text("import Shared.Dep\n")
-            dep.write_text("import Combinatorics.BranchingWalk.Walk.Basic\n")
+            dep.write_text('import BranchProc.Combinatorics.BranchingWalk.Walk.Basic\n')
             issues = imports.inspect_general_layer_boundaries(
                 root=root,
                 import_graph={
-                    "Probability.Process.RandomWalk.Path": ["Shared.Dep"],
-                    "Shared.Dep": ["Combinatorics.BranchingWalk.Walk.Basic"],
+                    'BranchProc.Probability.Process.RandomWalk.Path': ["Shared.Dep"],
+                    "Shared.Dep": ['BranchProc.Combinatorics.BranchingWalk.Walk.Basic'],
                 },
             )
-        self.assertTrue(any("Combinatorics.BranchingWalk" in issue for issue in issues))
+        self.assertTrue(any('BranchProc.Combinatorics.BranchingWalk' in issue for issue in issues))
 
     def test_additive_path_subtree_avoids_probability_and_branching_layers(self):
         forbidden = (
-            "Probability.Process.RandomWalk.Path.Basic",
-            "Combinatorics.BranchingWalk.Walk.Basic",
+            'BranchProc.Probability.Process.RandomWalk.Path.Basic',
+            'BranchProc.Combinatorics.BranchingWalk.Walk.Basic',
         )
         entries = (
-            "Algebra.BigOperators.AdditivePath.Block",
-            "Algebra.Order.BigOperators.AdditivePath",
+            'BranchProc.Algebra.BigOperators.AdditivePath.Block',
+            'BranchProc.Algebra.Order.BigOperators.AdditivePath',
         )
         for entry_module in entries:
             for dependency in forbidden:
@@ -244,14 +244,14 @@ class ImportBoundaryCheckTests(unittest.TestCase):
 
     def test_generic_mogulskii_path_classes_avoid_random_walk_layer(self):
         modules = (
-            "Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Boundary.Basic",
-            "Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Basic",
-            "MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Energy",
-            "MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Approximation",
-            "Probability.Process.Path.PathClass.StepCorridor.Probability.Rate.FiniteUnion",
-            "Probability.Process.Path.PathClass.StepCorridor.Probability.Rate.Approximation",
+            'BranchProc.Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Boundary.Basic',
+            'BranchProc.Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Basic',
+            'BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Energy',
+            'BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Approximation',
+            'BranchProc.Probability.Process.Path.PathClass.StepCorridor.Probability.Rate.FiniteUnion',
+            'BranchProc.Probability.Process.Path.PathClass.StepCorridor.Probability.Rate.Approximation',
         )
-        forbidden = "Probability.Process.RandomWalk.Path.Basic"
+        forbidden = 'BranchProc.Probability.Process.RandomWalk.Path.Basic'
         for module in modules:
             with self.subTest(module=module):
                 with tempfile.TemporaryDirectory() as directory:
@@ -273,23 +273,23 @@ class ImportBoundaryCheckTests(unittest.TestCase):
 
     def test_recently_lowered_measure_and_analysis_layers_are_protected(self):
         expected = {
-            "Analysis.Asymptotics.Scale.Basic": ("Probability",),
-            "Analysis.Asymptotics.Scale.Inverse.Basic": ("Probability",),
-            "Analysis.Asymptotics.Scale.Inverse.LevelMultiplicity": (
-                "Probability",
+            'BranchProc.Analysis.Asymptotics.Scale.Basic': ('BranchProc.Probability',),
+            'BranchProc.Analysis.Asymptotics.Scale.Inverse.Basic': ('BranchProc.Probability',),
+            'BranchProc.Analysis.Asymptotics.Scale.Inverse.LevelMultiplicity': (
+                'BranchProc.Probability',
             ),
-            "Analysis.Asymptotics.Scale.Inverse.Superquadratic": (
-                "Probability",
+            'BranchProc.Analysis.Asymptotics.Scale.Inverse.Superquadratic': (
+                'BranchProc.Probability',
             ),
-            "Analysis.Asymptotics.Scale.Block.Length": ("Probability",),
-            "Analysis.Asymptotics.Scale.Block.Partition": ("Probability",),
-            "Analysis.Asymptotics.Scale.Block.Count": ("Probability",),
-            "MeasureTheory.Measure.Levy.Basic": ("Probability",),
-            "MeasureTheory.Measure.CharacteristicFunction.Convolution": (
-                "Probability",
+            'BranchProc.Analysis.Asymptotics.Scale.Block.Length': ('BranchProc.Probability',),
+            'BranchProc.Analysis.Asymptotics.Scale.Block.Partition': ('BranchProc.Probability',),
+            'BranchProc.Analysis.Asymptotics.Scale.Block.Count': ('BranchProc.Probability',),
+            'BranchProc.MeasureTheory.Measure.Levy.Basic': ('BranchProc.Probability',),
+            'BranchProc.MeasureTheory.Measure.CharacteristicFunction.Convolution': (
+                'BranchProc.Probability',
             ),
-            "MeasureTheory.Measure.CharacteristicFunction.PositiveDefinite": (
-                "Probability",
+            'BranchProc.MeasureTheory.Measure.CharacteristicFunction.PositiveDefinite': (
+                'BranchProc.Probability',
             ),
         }
         for module, forbidden in expected.items():
@@ -298,31 +298,31 @@ class ImportBoundaryCheckTests(unittest.TestCase):
 
     def test_generic_path_measure_layers_avoid_process_imports(self):
         expected = {
-            "MeasureTheory.Measure.CadlagPath.ContinuityTimes": ("Probability",),
-            "MeasureTheory.Measure.CadlagPath.Support.Corridor": ("Probability",),
-            "MeasureTheory.Measure.CadlagPath.FiniteDimensional.Dense": (
-                "Probability",
+            'BranchProc.MeasureTheory.Measure.CadlagPath.ContinuityTimes': ('BranchProc.Probability',),
+            'BranchProc.MeasureTheory.Measure.CadlagPath.Support.Corridor': ('BranchProc.Probability',),
+            'BranchProc.MeasureTheory.Measure.CadlagPath.FiniteDimensional.Dense': (
+                'BranchProc.Probability',
             ),
-            "MeasureTheory.Measure.CadlagPath.Tightness": ("Probability",),
-            "MeasureTheory.Measure.CadlagPath.RangeCover": ("Probability",),
-            "MeasureTheory.Measure.CadlagPath.Corridor.Weight": ("Probability",),
-            "MeasureTheory.MeasurableSpace.ContinuousMap.Oscillation": (
-                "Probability",
+            'BranchProc.MeasureTheory.Measure.CadlagPath.Tightness': ('BranchProc.Probability',),
+            'BranchProc.MeasureTheory.Measure.CadlagPath.RangeCover': ('BranchProc.Probability',),
+            'BranchProc.MeasureTheory.Measure.CadlagPath.Corridor.Weight': ('BranchProc.Probability',),
+            'BranchProc.MeasureTheory.MeasurableSpace.ContinuousMap.Oscillation': (
+                'BranchProc.Probability',
             ),
-            "MeasureTheory.Measure.ContinuousMap.RangeOscillation": (
-                "Probability",
+            'BranchProc.MeasureTheory.Measure.ContinuousMap.RangeOscillation': (
+                'BranchProc.Probability',
             ),
-            "Probability.ConvergenceInDistribution.ContinuousMap.Corridor": (
-                "Probability.Process",
+            'BranchProc.Probability.ConvergenceInDistribution.ContinuousMap.Corridor': (
+                'BranchProc.Probability.Process',
             ),
-            "Probability.ConvergenceInDistribution.ContinuousMap.Oscillation": (
-                "Probability.Process",
+            'BranchProc.Probability.ConvergenceInDistribution.ContinuousMap.Oscillation': (
+                'BranchProc.Probability.Process',
             ),
-            "MeasureTheory.Measure.ContinuousMap.Tightness.Oscillation": (
-                "Probability",
+            'BranchProc.MeasureTheory.Measure.ContinuousMap.Tightness.Oscillation': (
+                'BranchProc.Probability',
             ),
-            "MeasureTheory.Measure.ContinuousMap.Tightness.Criteria": (
-                "Probability",
+            'BranchProc.MeasureTheory.Measure.ContinuousMap.Tightness.Criteria': (
+                'BranchProc.Probability',
             ),
         }
         for module, forbidden in expected.items():
@@ -334,25 +334,25 @@ class ImportBoundaryCheckTests(unittest.TestCase):
     def test_generic_recurrence_layer_avoids_probability_imports(self):
         self.assertEqual(
             imports.GENERAL_LAYER_BOUNDARIES[
-                "Algebra.Order.Monoid.Recurrence"
+                'BranchProc.Algebra.Order.Monoid.Recurrence'
             ],
-            ("Probability",),
+            ('BranchProc.Probability',),
         )
 
     def test_offspring_modules_are_covered_by_application_boundaries(self):
         for module in (
-            "Probability.BranchingProcess.Offspring.Law",
-            "Probability.BranchingProcess.Offspring.Map",
-            "Probability.BranchingProcess.Offspring.Count",
-            "Probability.BranchingProcess.Offspring.PointMeasure",
-            "Probability.BranchingProcess.Offspring.FieldLaw",
+            'BranchProc.Probability.BranchingProcess.Offspring.Law',
+            'BranchProc.Probability.BranchingProcess.Offspring.Map',
+            'BranchProc.Probability.BranchingProcess.Offspring.Count',
+            'BranchProc.Probability.BranchingProcess.Offspring.PointMeasure',
+            'BranchProc.Probability.BranchingProcess.Offspring.FieldLaw',
         ):
             with self.subTest(module=module):
                 self.assertEqual(
                     imports.GENERAL_LAYER_BOUNDARIES[module],
                     (
-                        "Probability.BranchingRandomWalk",
-                        "Probability.BranchingProcess.GaltonWatson",
+                        'BranchProc.Probability.BranchingRandomWalk',
+                        'BranchProc.Probability.BranchingProcess.GaltonWatson',
                     ),
                 )
 
@@ -363,27 +363,27 @@ class ImportBoundaryCheckTests(unittest.TestCase):
             dep = root / "Public" / "Dep.lean"
             entry.parent.mkdir(parents=True)
             entry.write_text("import Public.Dep\n")
-            dep.write_text("import Probability.BranchingRandomWalk.Law\n")
+            dep.write_text('import BranchProc.Probability.BranchingRandomWalk.Law\n')
             issues = imports.inspect_general_layer_boundaries(
-                {"Public.Entry": ("Probability.BranchingRandomWalk",)}, root
+                {"Public.Entry": ('BranchProc.Probability.BranchingRandomWalk',)}, root
             )
-        self.assertTrue(any("Public.Dep -> Probability.BranchingRandomWalk" in issue
+        self.assertTrue(any('Public.Dep -> BranchProc.Probability.BranchingRandomWalk' in issue
                             for issue in issues))
 
     def test_offspring_boundary_checks_transitive_galton_watson_imports(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            entry = root / "Probability" / "BranchingProcess" / "Offspring" / "Law.lean"
+            entry = root / 'BranchProc/Probability' / "BranchingProcess" / "Offspring" / "Law.lean"
             dep = root / "Shared" / "Dep.lean"
             entry.parent.mkdir(parents=True)
             dep.parent.mkdir(parents=True)
             entry.write_text("import Shared.Dep\n")
-            dep.write_text("import Probability.BranchingProcess.GaltonWatson.Law\n")
+            dep.write_text('import BranchProc.Probability.BranchingProcess.GaltonWatson.Law\n')
             issues = imports.inspect_general_layer_boundaries(
                 {
-                    "Probability.BranchingProcess.Offspring.Law": (
-                        "Probability.BranchingRandomWalk",
-                        "Probability.BranchingProcess.GaltonWatson",
+                    'BranchProc.Probability.BranchingProcess.Offspring.Law': (
+                        'BranchProc.Probability.BranchingRandomWalk',
+                        'BranchProc.Probability.BranchingProcess.GaltonWatson',
                     ),
                 },
                 root,
@@ -394,23 +394,23 @@ class ImportBoundaryCheckTests(unittest.TestCase):
         self,
     ):
         boundaries = {
-            "Probability.Distributions.Stable.Basic": (
-                "Probability.Distributions.Stable.Levy.Khintchine",
-                "Probability.Process.Stable.JumpModel",
-                "Probability.BranchingRandomWalk",
-                "Combinatorics.BranchingWalk",
+            'BranchProc.Probability.Distributions.Stable.Basic': (
+                'BranchProc.Probability.Distributions.Stable.Levy.Khintchine',
+                'BranchProc.Probability.Process.Stable.JumpModel',
+                'BranchProc.Probability.BranchingRandomWalk',
+                'BranchProc.Combinatorics.BranchingWalk',
             ),
-            "Probability.Distributions.Stable.CharacteristicFunction.Modulus": (
-                "Probability.Distributions.Stable.Levy.Khintchine",
-                "Probability.Process.Stable.JumpModel",
-                "Probability.BranchingRandomWalk",
-                "Combinatorics.BranchingWalk",
+            'BranchProc.Probability.Distributions.Stable.CharacteristicFunction.Modulus': (
+                'BranchProc.Probability.Distributions.Stable.Levy.Khintchine',
+                'BranchProc.Probability.Process.Stable.JumpModel',
+                'BranchProc.Probability.BranchingRandomWalk',
+                'BranchProc.Combinatorics.BranchingWalk',
             ),
-            "Probability.Distributions.Stable.Attraction.CharacteristicFunction": (
-                "Probability.Distributions.Stable.Levy.Khintchine",
-                "Probability.Process.Stable.JumpModel",
-                "Probability.BranchingRandomWalk",
-                "Combinatorics.BranchingWalk",
+            'BranchProc.Probability.Distributions.Stable.Attraction.CharacteristicFunction': (
+                'BranchProc.Probability.Distributions.Stable.Levy.Khintchine',
+                'BranchProc.Probability.Process.Stable.JumpModel',
+                'BranchProc.Probability.BranchingRandomWalk',
+                'BranchProc.Combinatorics.BranchingWalk',
             ),
         }
         self.assertEqual(imports.inspect_general_layer_boundaries(boundaries), [])
@@ -419,11 +419,11 @@ class ImportBoundaryCheckTests(unittest.TestCase):
         self.assertEqual(
             imports.inspect_general_layer_boundaries(
                 {
-                    "Probability.Distributions.CharacteristicFunction.Symmetrization.RegularVariation": (
-                        "Probability.Distributions.CharacteristicFunction.Tauberian",
-                        "Probability.Distributions.Stable.Attraction",
-                        "Analysis.Fourier.CosineTauberian.Inversion",
-                        "Analysis.Fourier.CosineTauberian.Mellin",
+                    'BranchProc.Probability.Distributions.CharacteristicFunction.Symmetrization.RegularVariation': (
+                        'BranchProc.Probability.Distributions.CharacteristicFunction.Tauberian',
+                        'BranchProc.Probability.Distributions.Stable.Attraction',
+                        'BranchProc.Analysis.Fourier.CosineTauberian.Inversion',
+                        'BranchProc.Analysis.Fourier.CosineTauberian.Mellin',
                     ),
                 }
             ),
@@ -432,39 +432,39 @@ class ImportBoundaryCheckTests(unittest.TestCase):
 
     def test_probability_tauberian_adapters_avoid_unrelated_upper_layers(self):
         boundaries = {
-            "Probability.Distributions.CharacteristicFunction.CosineDefect": (
-                "Probability.Distributions.CharacteristicFunction.Tauberian",
-                "Analysis.Fourier.CosineTauberian",
+            'BranchProc.Probability.Distributions.CharacteristicFunction.CosineDefect': (
+                'BranchProc.Probability.Distributions.CharacteristicFunction.Tauberian',
+                'BranchProc.Analysis.Fourier.CosineTauberian',
             ),
-            "Probability.Distributions.CharacteristicFunction.Symmetrization.Tail": (
-                "Probability.Distributions.CharacteristicFunction.Tauberian",
-                "Analysis.Fourier.CosineTauberian.Inversion",
-                "Analysis.Fourier.CosineTauberian.Mellin",
+            'BranchProc.Probability.Distributions.CharacteristicFunction.Symmetrization.Tail': (
+                'BranchProc.Probability.Distributions.CharacteristicFunction.Tauberian',
+                'BranchProc.Analysis.Fourier.CosineTauberian.Inversion',
+                'BranchProc.Analysis.Fourier.CosineTauberian.Mellin',
             ),
-            "Probability.Distributions.CharacteristicFunction.Tauberian.SecondTail": (
-                "Probability.Distributions.CharacteristicFunction.Tauberian.Kernel",
-                "Probability.Distributions.Stable.Attraction",
-                "Probability.BranchingRandomWalk",
-                "Combinatorics.BranchingWalk",
+            'BranchProc.Probability.Distributions.CharacteristicFunction.Tauberian.SecondTail': (
+                'BranchProc.Probability.Distributions.CharacteristicFunction.Tauberian.Kernel',
+                'BranchProc.Probability.Distributions.Stable.Attraction',
+                'BranchProc.Probability.BranchingRandomWalk',
+                'BranchProc.Combinatorics.BranchingWalk',
             ),
         }
         self.assertEqual(imports.inspect_general_layer_boundaries(boundaries), [])
 
     def test_analysis_cosine_tauberian_layers_avoid_probability(self):
         boundaries = {
-            "Analysis.Fourier.CosineTauberian.Kernel": ("Probability",),
-            "Analysis.Fourier.CosineTauberian.Inversion": ("Probability",),
-            "Analysis.Fourier.CosineTauberian.Mellin": ("Probability",),
-            "Analysis.Fourier.CosineTauberian.RegularVariation": ("Probability",),
+            'BranchProc.Analysis.Fourier.CosineTauberian.Kernel': ('BranchProc.Probability',),
+            'BranchProc.Analysis.Fourier.CosineTauberian.Inversion': ('BranchProc.Probability',),
+            'BranchProc.Analysis.Fourier.CosineTauberian.Mellin': ('BranchProc.Probability',),
+            'BranchProc.Analysis.Fourier.CosineTauberian.RegularVariation': ('BranchProc.Probability',),
         }
         self.assertEqual(imports.inspect_general_layer_boundaries(boundaries), [])
 
     def test_poisson_general_layers_are_covered(self):
         for module in (
-            "Probability.Distributions.Poisson.Moments",
-            "Probability.RandomMeasure.Poisson.PointFamily.Basic",
-            "Probability.RandomMeasure.Poisson.RandomMeasure.Basic",
-            "Probability.RandomMeasure.Poisson.Integration.Integral",
+            'BranchProc.Probability.Distributions.Poisson.Moments',
+            'BranchProc.Probability.RandomMeasure.Poisson.PointFamily.Basic',
+            'BranchProc.Probability.RandomMeasure.Poisson.RandomMeasure.Basic',
+            'BranchProc.Probability.RandomMeasure.Poisson.Integration.Integral',
         ):
             with self.subTest(module=module):
                 self.assertIn(module, imports.GENERAL_LAYER_BOUNDARIES)
@@ -472,22 +472,22 @@ class ImportBoundaryCheckTests(unittest.TestCase):
     def test_poisson_boundary_checks_transitive_process_imports(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            entry = root / "Probability" / "RandomMeasure" / "Poisson" / "Integration" / "Integral.lean"
+            entry = root / 'BranchProc/Probability' / "RandomMeasure" / "Poisson" / "Integration" / "Integral.lean"
             dep = root / "Shared" / "Dep.lean"
             entry.parent.mkdir(parents=True)
             dep.parent.mkdir(parents=True)
             entry.write_text("import Shared.Dep\n")
-            dep.write_text("import Probability.Process.Stable.JumpModel\n")
+            dep.write_text('import BranchProc.Probability.Process.Stable.JumpModel\n')
             issues = imports.inspect_general_layer_boundaries(
                 {
-                    "Probability.RandomMeasure.Poisson.Integration.Integral": (
-                        "Probability.Process.Stable",
+                    'BranchProc.Probability.RandomMeasure.Poisson.Integration.Integral': (
+                        'BranchProc.Probability.Process.Stable',
                     ),
                 },
                 root,
             )
         self.assertTrue(
-            any("Shared.Dep -> Probability.Process.Stable" in issue for issue in issues)
+            any('Shared.Dep -> BranchProc.Probability.Process.Stable' in issue for issue in issues)
         )
 
 
@@ -517,6 +517,8 @@ class LeanAxiomCheckTests(unittest.TestCase):
             test.write_text('#print axioms True.intro\n')
 
             def run(command, **kwargs):
+                if command[:2] == ['lake', 'build']:
+                    return subprocess.CompletedProcess(command, 0)
                 if command[:3] == ['lake', 'env', 'lean']:
                     return subprocess.CompletedProcess(command, 0,
                         "'True.intro' does not depend on any axioms\n")

@@ -1,7 +1,13 @@
-import Analysis.Asymptotics.Scale.Basic
+module
 
-open Filter
-open scoped Topology
+public import BranchProc.Analysis.Asymptotics.Scale.Basic
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.Filter
+open scoped _root_.Topology
 
 example {scale normalization normalization' : ℕ → ℝ}
     (h : Asymptotics.IsSmallDeviationScale scale normalization)

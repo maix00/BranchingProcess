@@ -1,7 +1,13 @@
-import Combinatorics.BranchingWalk.Selection.NSelection.Walk.Frontier
-import Mathlib.Data.EReal.Inv
+module
 
-open Combinatorics.Branching
+public import BranchProc.Combinatorics.BranchingWalk.Selection.NSelection.Walk.Frontier
+public import Mathlib.Data.EReal.Inv
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.BranchProc.Combinatorics.Branching
 
 -- An infimum frontier exists even when no particle attains it.
 private noncomputable def openRay : CloudSet Unit EReal where
@@ -31,6 +37,6 @@ example : (⟨fun _ ↦ ∅⟩ : CloudSet Unit EReal).lowerFrontier () = ⊤ := 
 example : (⟨fun _ ↦ ∅⟩ : CloudSet Unit EReal).upperFrontier () = ⊥ := by
   simp [CloudSet.upperFrontier]
 
-#print axioms Combinatorics.Branching.CloudSet.lowerFrontier_mapOrderDual
-#print axioms Combinatorics.Branching.Cloud.lowerFrontierBy_state_eq
-#print axioms Combinatorics.Branching.Selection.NSelection.Walk.lowerFrontier_eq_lowerPoint
+#print axioms BranchProc.Combinatorics.Branching.CloudSet.lowerFrontier_mapOrderDual
+#print axioms BranchProc.Combinatorics.Branching.Cloud.lowerFrontierBy_state_eq
+#print axioms BranchProc.Combinatorics.Branching.Selection.NSelection.Walk.lowerFrontier_eq_lowerPoint

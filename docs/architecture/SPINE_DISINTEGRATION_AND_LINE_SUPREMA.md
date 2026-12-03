@@ -61,7 +61,7 @@ Ordinary zero-weight children are retained and can later produce positive-
 weight descendants. This reusable recursive law is public; tactical values
 and calculations stay local to its proof.
 
-`Combinatorics/UlamHarris/Line/Supremum.lean` defines the deterministic
+`BranchProc/Combinatorics/UlamHarris/Line/Supremum.lean` defines the deterministic
 ancestral supremum by
 
 $$\sup_i L_i=\operatorname{firstEntrance}\left(\bigcap_i D_{L_i}\right),
@@ -69,7 +69,7 @@ $$\sup_i L_i=\operatorname{firstEntrance}\left(\bigcap_i D_{L_i}\right),
 
 It accepts arbitrary index families. Its universal property is
 `Precedes (supremum L) M ↔ ∀ i, Precedes (L i) M`.
-`Probability/Process/Tree/Line/Supremum.lean` proves measurable random-line
+`BranchProc/Probability/Process/Tree/Line/Supremum.lean` proves measurable random-line
 membership and optionality for **countable** families, without requiring a
 countable node space or that every line meet every infinite ray. It proves
 `⨆ i, F_(L_i) ≤ F_(sup_i L_i)`, without asserting equality for an arbitrary

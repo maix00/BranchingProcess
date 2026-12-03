@@ -1,11 +1,18 @@
-import Probability.Process.RandomWalk.Rademacher.Basic
-import Probability.Process.RandomWalk.Path.Basic
-import Probability.Process.RandomWalk.Rademacher.FiniteInterval.Range.Basic
+module
 
-open MeasureTheory ProbabilityTheory
-open ProbabilityTheory.RandomWalk.Rademacher.FiniteInterval
+public import BranchProc.Probability.Process.RandomWalk.Rademacher.Basic
+public import BranchProc.Probability.Process.RandomWalk.Path.Basic
+public import BranchProc.Probability.Process.RandomWalk.Rademacher.FiniteInterval.Range.Basic
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory.RandomWalk.Rademacher.FiniteInterval
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.MogulskiiTest
+open _root_.ProbabilityTheory
 
 /-- A fixed-width endpoint window strictly between consecutive lattice points. -/
 def latticeEndpointWindowEvent (length : ℕ) : Set (ℕ → ℝ) :=

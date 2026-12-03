@@ -1,5 +1,13 @@
-import Probability.BranchingRandomWalk.Step.PointMeasure.Basic
-import Probability.BranchingRandomWalk.Step.PointMeasure.Process
+module
+
+import all BranchProc.MeasureTheory.Measure.Finite.OnFamily
+
+public import BranchProc.Probability.BranchingRandomWalk.Step.PointMeasure.Basic
+public import BranchProc.Probability.BranchingRandomWalk.Step.PointMeasure.Process
+
+open BranchProc
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,9 +18,9 @@ These examples pin down that the mark type itself needs no `Zero` value: an
 absent optional slot contributes the zero *measure*.
 -/
 
-open MeasureTheory
-open Combinatorics.Branching
-open ProbabilityTheory.BranchingRandomWalk
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
+open _root_.BranchProc.Combinatorics.Branching
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 
 example : Measurable (Measure.iOptionDiracSum :
     (Unit → Option Empty) → Measure Empty) :=
@@ -66,4 +74,4 @@ private def noChildren : StepPresentation Unit Empty Empty where
   measurable_displace := by intro i; nomatch i
 
 example : ProbabilityTheory.PointProcess Unit Empty ∅ :=
-  noChildren.toPointProcess ∅ (by intro ω s hs; cases hs)
+  noChildren.toPointProcess ∅ (by intro ω; unfold MeasureTheory.IsFiniteOnFamily; intro s hs; cases hs)

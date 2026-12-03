@@ -1,6 +1,12 @@
-import Probability.Distributions.CharacteristicFunction.GaussianSmoothing
+module
 
-open MeasureTheory ProbabilityTheory
+public import BranchProc.Probability.Distributions.CharacteristicFunction.GaussianSmoothing
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
 example (μ : Measure ℝ) [IsProbabilityMeasure μ] (u : ℝ) :
     (∫ s : ℝ, Real.exp (-Real.pi * s ^ 2) *
@@ -9,7 +15,7 @@ example (μ : Measure ℝ) [IsProbabilityMeasure μ] (u : ℝ) :
         ∂symmetrizedMeasure μ :=
   integral_gaussian_normCharFunDefect_eq_laplaceDefect μ u
 
-#print axioms ProbabilityTheory.charFun_symmetrizedMeasure
-#print axioms ProbabilityTheory.charFun_symmetrizedMeasure_re
-#print axioms ProbabilityTheory.integral_gaussian_charFunDefect_eq_laplaceDefect
-#print axioms ProbabilityTheory.integral_gaussian_normCharFunDefect_eq_laplaceDefect
+#print axioms BranchProc.ProbabilityTheory.charFun_symmetrizedMeasure
+#print axioms BranchProc.ProbabilityTheory.charFun_symmetrizedMeasure_re
+#print axioms BranchProc.ProbabilityTheory.integral_gaussian_charFunDefect_eq_laplaceDefect
+#print axioms BranchProc.ProbabilityTheory.integral_gaussian_normCharFunDefect_eq_laplaceDefect

@@ -4,12 +4,18 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Topology.Cadlag.Skorokhod.TimeChange.FinitePartition.Homeomorph
+module
 
-#print axioms Skorokhod.TimeChange.FinitePartition.ofMatchingPartitions
-#print axioms Skorokhod.TimeChange.FinitePartition.ofMatchingPartitions_distortion_le
-#print axioms Skorokhod.TimeChange.FinitePartition.act_ofMatchingPartitions_stepPath
-#print axioms Skorokhod.TimeChange.FinitePartition.j1EDist_stepPath_le_ofMatchingPartitions
+public import BranchProc.Topology.Cadlag.Skorokhod.TimeChange.FinitePartition.Homeomorph
+
+open BranchProc
+
+@[expose] public section
+
+#print axioms BranchProc.Skorokhod.TimeChange.FinitePartition.ofMatchingPartitions
+#print axioms BranchProc.Skorokhod.TimeChange.FinitePartition.ofMatchingPartitions_distortion_le
+#print axioms BranchProc.Skorokhod.TimeChange.FinitePartition.act_ofMatchingPartitions_stepPath
+#print axioms BranchProc.Skorokhod.TimeChange.FinitePartition.j1EDist_stepPath_le_ofMatchingPartitions
 
 example {n : ℕ} (hn : 0 < n) (source target : Fin (n + 1) → unitInterval)
     (hsourceFirst : source ⟨0, by omega⟩ = ⊥)

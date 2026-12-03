@@ -1,7 +1,13 @@
-import Probability.Sequence.ExponentialSeries
+module
 
-open MeasureTheory ProbabilityTheory Filter
-open scoped Topology
+public import BranchProc.Probability.Sequence.ExponentialSeries
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Filter
+open scoped _root_.Topology
 namespace ExponentialSeriesExamples
 
 -- All amplitudes may be the very same random variable. Independence of
@@ -36,11 +42,11 @@ lemma conserved_density_ui_zero_log
 
 end ExponentialSeriesExamples
 
-#print axioms Asymptotics.summable_exp_mul_of_slope_gap
-#print axioms ProbabilityTheory.ae_eventually_abs_le_mul_nat_of_identDistrib
-#print axioms ProbabilityTheory.ae_eventually_abs_le_exp_mul_nat_of_integrable_logPlus
-#print axioms ProbabilityTheory.ae_summable_exp_mul_of_negative_slope_of_integrable_logPlus
-#print axioms ProbabilityTheory.ae_summable_exp_sum_mul_of_negative_mean
+#print axioms BranchProc.Asymptotics.summable_exp_mul_of_slope_gap
+#print axioms BranchProc.ProbabilityTheory.ae_eventually_abs_le_mul_nat_of_identDistrib
+#print axioms BranchProc.ProbabilityTheory.ae_eventually_abs_le_exp_mul_nat_of_integrable_logPlus
+#print axioms BranchProc.ProbabilityTheory.ae_summable_exp_mul_of_negative_slope_of_integrable_logPlus
+#print axioms BranchProc.ProbabilityTheory.ae_summable_exp_sum_mul_of_negative_mean
 #print axioms ExponentialSeriesExamples.repeated_amplitude_summable
 #print axioms ExponentialSeriesExamples.zero_drift_series_not_summable
 #print axioms ExponentialSeriesExamples.conserved_density_ui_zero_log

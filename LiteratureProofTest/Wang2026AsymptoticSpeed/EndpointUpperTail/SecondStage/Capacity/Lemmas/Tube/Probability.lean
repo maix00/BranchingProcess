@@ -6,15 +6,17 @@ Authors: WANG Yiyang
 
 module
 
-import Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.Spine
-import Probability.Process.RandomWalk.Path.Corridor.Horizontal.Core
-import Probability.Process.RandomWalk.Path.Restart.Basic
-import Probability.Process.Path.Restart.Basic
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
+import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.Spine
+import BranchProc.Probability.Process.RandomWalk.Path.Corridor.Horizontal.Core
+import BranchProc.Probability.Process.RandomWalk.Path.Restart.Basic
+import BranchProc.Probability.Process.Path.Restart.Basic
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.FirstStage.Cutoff
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Capacity.Lemmas.Tube.Event
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.Population.RestartedWindow
-import Probability.BranchingRandomWalk.Spine.Tube.Corridor.PairBound
+import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.PairBound
+
+open BranchProc
 
 /-!
 # Probability of a shifted second-stage prefix
@@ -31,22 +33,22 @@ Random Walk with Infinite Offspring* (Fudan University, 2026), Chapter 4,
 Theorem 1.1, case $0<a<1$.
 -/
 
-open Filter MeasureTheory
-open scoped ENNReal BigOperators Topology
+open _root_.Filter _root_.MeasureTheory
+open scoped _root_.ENNReal _root_.BigOperators _root_.Topology
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
 open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
-open Asymptotics
+open _root_.Asymptotics
 
 open Combinatorics.Branching
 open Combinatorics.UlamHarris
 open ProbabilityTheory.BranchingRandomWalk
 open ProbabilityTheory.BranchingRandomWalk.Spine
-open ProbabilityTheory.RandomWalk
-open ProbabilityTheory.Process.Path
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
+open _root_.BranchProc.ProbabilityTheory.Process.Path
 
 /-- Under an IID increment law, the restarted-window probability after the
 cutoff is bounded by the probability of the shifted second-stage prefix. -/

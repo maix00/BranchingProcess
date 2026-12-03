@@ -1,12 +1,18 @@
-import MeasureTheory.Measure.Tight.Sequence
+module
 
-open MeasureTheory
+public import BranchProc.MeasureTheory.Measure.Tight.Sequence
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
 
 private noncomputable def exceptionalSequence (n : ℕ) : Measure ℕ :=
   if n < 3 then Measure.dirac n else 0
 
-#print axioms MeasureTheory.isTightMeasureSet_image_Iio_of_singletons
-#print axioms MeasureTheory.isTightMeasureSet_range_of_eventually_uniform_compact_mass_bound
+#print axioms BranchProc.MeasureTheory.isTightMeasureSet_image_Iio_of_singletons
+#print axioms BranchProc.MeasureTheory.isTightMeasureSet_range_of_eventually_uniform_compact_mass_bound
 
 /-- The first three laws are point masses at different points; the tail is
 zero. The generic criterion combines the individually tight prefix with its

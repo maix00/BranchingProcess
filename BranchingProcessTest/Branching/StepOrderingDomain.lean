@@ -1,8 +1,14 @@
-import Probability.BranchingRandomWalk.Step.Ordering.Law
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
 
-open Combinatorics.Branching ProbabilityTheory.BranchingRandomWalk
+public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Law
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 
 namespace BranchingProcessTest.StepOrderingDomain
 

@@ -1,8 +1,14 @@
-import Probability.RandomMeasure.Poisson.Integration.Integral
-import Probability.RandomMeasure.Poisson.Integration.Campbell
+module
 
-open MeasureTheory
-open scoped ENNReal
+public import BranchProc.Probability.RandomMeasure.Poisson.Integration.Integral
+public import BranchProc.Probability.RandomMeasure.Poisson.Integration.Campbell
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory
+open scoped _root_.ENNReal
 
 -- The measure-valued map and its nonnegative integrals require no point in `E`.
 example {Ω E : Type} [MeasurableSpace Ω] [MeasurableSpace E]
@@ -73,9 +79,9 @@ example {Ω E : Type} [MeasurableSpace Ω] [MeasurableSpace E] {P : Measure Ω}
 #check ProbabilityTheory.hasSum_pieceSum_poissonRandomMeasure
 #check ProbabilityTheory.integral_poissonRandomMeasure_eq_tsum_pieceSum
 
-#print axioms ProbabilityTheory.measurable_poissonRandomMeasure
-#print axioms ProbabilityTheory.bind_poissonRandomMeasure_eq_intensity
-#print axioms ProbabilityTheory.lintegral_lintegral_poissonRandomMeasure
-#print axioms ProbabilityTheory.hasSum_pieceSum_poissonRandomMeasure
-#print axioms ProbabilityTheory.aemeasurable_integral_poissonRandomMeasure
-#print axioms ProbabilityTheory.IsPoissonPointFamily.aemeasurable_integral_poissonRandomMeasure
+#print axioms BranchProc.ProbabilityTheory.measurable_poissonRandomMeasure
+#print axioms BranchProc.ProbabilityTheory.bind_poissonRandomMeasure_eq_intensity
+#print axioms BranchProc.ProbabilityTheory.lintegral_lintegral_poissonRandomMeasure
+#print axioms BranchProc.ProbabilityTheory.hasSum_pieceSum_poissonRandomMeasure
+#print axioms BranchProc.ProbabilityTheory.aemeasurable_integral_poissonRandomMeasure
+#print axioms BranchProc.ProbabilityTheory.IsPoissonPointFamily.aemeasurable_integral_poissonRandomMeasure

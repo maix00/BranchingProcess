@@ -4,11 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.Levy.DomainOfAttraction.Corridor.EndpointLogarithmicRate
-import Probability.Distributions.Gaussian.Interval
+module
 
-open Filter MeasureTheory ProbabilityTheory Set
-open scoped Topology NNReal ENNReal
+public import BranchProc.Probability.Process.Levy.DomainOfAttraction.Corridor.EndpointLogarithmicRate
+public import BranchProc.Probability.Distributions.Gaussian.Interval
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Set
+open scoped _root_.Topology _root_.NNReal _root_.ENNReal
 
 /- A varying deterministic start is controlled by the uniform theorem, not
 by a pointwise-in-start limit. The terminal window reaches the lower boundary. -/
@@ -46,7 +52,7 @@ example
         Real.log (P (fullSegmentCorridorReturnEvent X 0 (horizon n)
           ((-1 - z n) * scale n) ((1 - z n) * scale n)
           ((-1 - z n) * scale n) ((1 / 2 - z n) * scale n))).toReal) atTop (nhds (ell * C)) := by
-  obtain ⟨C, hC, _, hp, hu⟩ := h.endpoint_logRate_of_stable_attraction
+  obtain ⟨C, hC, _, hp, hu⟩ := BranchProc.ProbabilityTheory.HasIndepIncrements.endpoint_logRate_of_stable_attraction (h := h)
     hstationary hstart hright ν μ hν hY hDOA hcenter hinverse hscale hsmall hH hcdf hell
     hs hs1 (l := -1) (u := 1 / 2) (by norm_num)
   refine ⟨C, hC, ?_, Metric.tendsto_nhds.2 ?_⟩
@@ -92,7 +98,7 @@ example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     have hnR : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
     field_simp [hnR]
     <;> ring
-  obtain ⟨C, hC, _, _, hu⟩ := h.endpoint_logRate_of_stable_attraction hs h0 hr ν μ hν hY hDOA
+  obtain ⟨C, hC, _, _, hu⟩ := BranchProc.ProbabilityTheory.HasIndepIncrements.endpoint_logRate_of_stable_attraction (h := h) hs h0 hr ν μ hν hY hDOA
     (by intro hh; norm_num at hh) hinverse hscale hsmall hH hcdf (by norm_num)
     (s := 3 / 4) (l := -2) (u := 1 / 4) (by norm_num) (by norm_num) (by norm_num)
   exact ⟨C, hC, by simpa only [div_eq_mul_inv, mul_comm, one_mul, neg_mul] using hu⟩
@@ -106,6 +112,6 @@ example {Ω : Type*} (X : ℝ≥0 → Ω → ℝ) :
   have hh := hω.2.1
   norm_num [segmentIncrement] at hh
 
-#print axioms ProbabilityTheory.HasIndepIncrements.endpoint_logRate_of_stable_attraction
-#print axioms Asymptotics.eventually_nnreal_block_lt_horizon_of_positive_density
-#print axioms Asymptotics.tendsto_nnreal_sub_div_nat_of_horizon_and_vanishingBlock
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.endpoint_logRate_of_stable_attraction
+#print axioms BranchProc.Asymptotics.eventually_nnreal_block_lt_horizon_of_positive_density
+#print axioms BranchProc.Asymptotics.tendsto_nnreal_sub_div_nat_of_horizon_and_vanishingBlock

@@ -6,11 +6,13 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.BranchingProcess.Spine.Tree.Density.AdaptedPayoff
-public import Probability.Process.Tree.Line.Basic
-public import Combinatorics.UlamHarris.Line.Truncation
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Density.AdaptedPayoff
+public import BranchProc.Probability.Process.Tree.Line.Basic
+public import BranchProc.Combinatorics.UlamHarris.Line.Truncation
 public import Mathlib.Probability.Martingale.Convergence
 import Mathlib.MeasureTheory.Function.FactorsThrough
+
+open BranchProc
 
 /-!
 # Preserved harmonic line-mass argument
@@ -45,13 +47,13 @@ with the source's conditional-reproduction calculation is not claimed.
 
 @[expose] public section
 namespace LiteratureProofTest.BigginsKyprianou2004
-open ProbabilityTheory ProbabilityTheory.BranchingProcess ProbabilityTheory.BranchingProcess.Spine
-open Classical MeasureTheory Combinatorics.Branching Combinatorics.UlamHarris Finset Preorder
-open scoped ENNReal
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.ProbabilityTheory.BranchingProcess _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine
+open _root_.Classical _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris _root_.Finset _root_.Preorder
+open scoped _root_.ENNReal
 
 
-open Classical MeasureTheory Finset
-open scoped ENNReal
+open _root_.Classical _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Finset
+open scoped _root_.ENNReal
 
 variable {S ι : Type*} [MeasurableSpace S]
 
@@ -181,8 +183,8 @@ omit [MeasurableSpace S] in
 
 
 
-open Classical MeasureTheory Combinatorics.UlamHarris Combinatorics.Branching
-open scoped ENNReal
+open _root_.Classical _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.UlamHarris _root_.BranchProc.Combinatorics.Branching
+open scoped _root_.ENNReal
 
 variable {S ι : Type*} [MeasurableSpace S]
 
@@ -375,8 +377,8 @@ private lemma lintegral_generationPayoff_eq {S ι : Type*} [MeasurableSpace S]
 
 
 
-open Classical MeasureTheory Combinatorics.Branching Combinatorics.UlamHarris Finset
-open scoped ENNReal
+open _root_.Classical _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris _root_.Finset
+open scoped _root_.ENNReal
 
 variable {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]
   [Countable ι] [MeasurableSingletonClass ι]
@@ -627,8 +629,8 @@ private lemma lintegral_generation_cut_le_one
 
 
 
-open Classical MeasureTheory Combinatorics.Branching Combinatorics.UlamHarris Finset
-open scoped ENNReal
+open _root_.Classical _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris _root_.Finset
+open scoped _root_.ENNReal
 
 variable {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]
   [Countable ι] [MeasurableSingletonClass ι]

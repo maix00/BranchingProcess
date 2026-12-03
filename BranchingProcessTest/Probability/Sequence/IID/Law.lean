@@ -1,6 +1,12 @@
-import Probability.Sequence.IID.Law
+module
 
-open MeasureTheory ProbabilityTheory
+public import BranchProc.Probability.Sequence.IID.Law
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
 example {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
     {P : Measure Ω} {ν : Measure E} {coordinate : ℕ → Ω → E}
@@ -8,7 +14,7 @@ example {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
     (hmeasurable : ∀ n, Measurable (coordinate n))
     (hlaw : ∀ n, HasLaw (coordinate n) ν P) :
     HasLaw (fun ω n => coordinate n ω) (iidSequenceLaw ν) P :=
-  hindep.hasLaw_iidSequenceLaw hmeasurable hlaw
+  BranchProc.ProbabilityTheory.iIndepFun.hasLaw_iidSequenceLaw (hindep := hindep) hmeasurable hlaw
 
 example {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
     {P : Measure Ω} {ν : Measure E} {coordinate : ℕ → Ω → E}
@@ -17,6 +23,6 @@ example {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
     (hlaw : ∀ n, HasLaw (coordinate n) ν P)
     (s : Set (ℕ → E)) (hs : MeasurableSet s) :
     P {ω | (fun n => coordinate n ω) ∈ s} = iidSequenceLaw ν s := by
-  exact (hindep.hasLaw_iidSequenceLaw hmeasurable hlaw).measure_eq hs
+  exact (BranchProc.ProbabilityTheory.iIndepFun.hasLaw_iidSequenceLaw (hindep := hindep) hmeasurable hlaw).measure_eq hs
 
-#print axioms ProbabilityTheory.iIndepFun.hasLaw_iidSequenceLaw
+#print axioms BranchProc.ProbabilityTheory.iIndepFun.hasLaw_iidSequenceLaw

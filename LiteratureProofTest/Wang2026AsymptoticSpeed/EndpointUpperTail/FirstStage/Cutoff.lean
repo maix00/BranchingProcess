@@ -6,9 +6,11 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
+open BranchProc
 
 /-!
 # First-stage cutoff for the positive-a endpoint-deviation estimate
@@ -37,17 +39,17 @@ on the complete graph*, arXiv:2512.23266 (2025). The exponent condition
 
 @[expose] public section
 
-open Filter
-open scoped Topology
+open _root_.Filter
+open scoped _root_.Topology
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 
-open ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory
 
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
-open Asymptotics
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
+open _root_.Asymptotics
 
 /-- The first-stage cutoff `floor((log N)^(5/2))` used in the positive-`a` proof. -/
 noncomputable def positiveAFirstStageCutoff

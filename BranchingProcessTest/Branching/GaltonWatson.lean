@@ -3,12 +3,18 @@ Copyright (c) 2026 WANG Yiyang.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
-import Probability.BranchingProcess.GaltonWatson.Generation
-import Probability.BranchingProcess.Offspring.FieldLaw
-import Probability.BranchingProcess.Offspring.PointMeasure
-import Probability.BranchingRandomWalk.Genealogy.GaltonWatson
-import Combinatorics.BranchingWalk.StepField
-import Mathlib.Probability.Independence.InfinitePi
+
+module
+public import BranchProc.Probability.BranchingProcess.GaltonWatson.Generation
+public import BranchProc.Probability.BranchingProcess.Offspring.FieldLaw
+public import BranchProc.Probability.BranchingProcess.Offspring.PointMeasure
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.GaltonWatson
+public import BranchProc.Combinatorics.BranchingWalk.StepField
+public import Mathlib.Probability.Independence.InfinitePi
+
+open BranchProc
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,8 +26,8 @@ allows an all-absent offspring configuration, and inherits the shared
 generation-size observation.
 -/
 
-open MeasureTheory ProbabilityTheory
-open scoped ENNReal
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open scoped _root_.ENNReal
 
 private def emptyConfiguration : Combinatorics.Branching.Step Unit PUnit.{1} :=
   fun _ => none
@@ -181,7 +187,7 @@ example {ι Mark : Type*} [MeasurableSpace Mark]
   Combinatorics.Branching.stepPointMeasure_univ ξ
 
 #print axioms
-  Combinatorics.Branching.BranchingWalk.generationSize_one_eq_childCount
+  BranchProc.Combinatorics.Branching.BranchingWalk.generationSize_one_eq_childCount
 
 #print axioms
-  ProbabilityTheory.BranchingProcess.GaltonWatson.generationSize_one_law
+  BranchProc.ProbabilityTheory.BranchingProcess.GaltonWatson.generationSize_one_law

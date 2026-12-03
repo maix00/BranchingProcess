@@ -1,8 +1,14 @@
-import Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.WalkGrid
+module
 
-open Filter MeasureTheory ProbabilityTheory
-open ProbabilityTheory.RandomWalk.FunctionalLimit.Stable
-open scoped Topology
+public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.WalkGrid
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable
+open scoped _root_.Topology
 
 example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {normalization center : ℕ → ℝ}
@@ -27,4 +33,4 @@ example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ
   exact tendstoInDistribution_normalizedStepPath_finiteGrid_increments_of_stableDomain
     hDOA hStable blocks grid hgrid hcenter
 
-#print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendstoInDistribution_normalizedStepPath_finiteGrid_increments_of_stableDomain
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendstoInDistribution_normalizedStepPath_finiteGrid_increments_of_stableDomain

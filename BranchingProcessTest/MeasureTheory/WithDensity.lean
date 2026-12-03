@@ -1,7 +1,13 @@
-import MeasureTheory.Measure.WithDensity
+module
 
-open MeasureTheory
-open scoped ENNReal
+public import BranchProc.MeasureTheory.Measure.WithDensity
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
+open scoped _root_.ENNReal
 
 -- Neither finiteness nor a standard Borel space is needed to transport
 -- an observation's density to the information it generates.
@@ -11,4 +17,4 @@ example {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
     ν.trim hf.comap_le = (μ.trim hf.comap_le).withDensity (g ∘ f) :=
   Measure.trim_comap_eq_withDensity_of_map_eq hf hg h
 
-#print axioms MeasureTheory.Measure.trim_comap_eq_withDensity_of_map_eq
+#print axioms BranchProc.MeasureTheory.Measure.trim_comap_eq_withDensity_of_map_eq

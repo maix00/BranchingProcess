@@ -15,8 +15,7 @@ import time
 
 from lean_test_registry import ROOT, registry_entries
 
-PRODUCTION_ROOTS = {'Algebra', 'Analysis', 'Combinatorics', 'LinearAlgebra',
-                    'MeasureTheory', 'Order', 'Probability', 'Topology'}
+PRODUCTION_ROOTS = {'BranchProc'}
 
 
 def git(*args):
@@ -61,7 +60,7 @@ def requires_full(changed, before, after):
         if (p.parts and p.parts[0] in {'scripts', '.github', 'Vendor'}) or p.name in {
             'lakefile.toml', 'lake-manifest.json', 'lean-toolchain', '.gitmodules'}:
             reasons.append(f'check/dependency boundary: {path}')
-        elif p.suffix == '.lean' and p.parts[0] in PRODUCTION_ROOTS:
+        elif p.suffix == '.lean' and (p.parts[0] in PRODUCTION_ROOTS or p.name == 'BranchProc.lean'):
             old, new = before.get(path, ''), after.get(path, '')
             imports = lambda s: re.findall(r'(?m)^(?:public )?import (?:all )?.+$', s)
             # Renames, module visibility, declaration signatures and imports are
@@ -237,7 +236,7 @@ def main():
     report = {'commit': git('rev-parse', 'HEAD'), 'dirty': bool(git('status', '--porcelain')),
               'scope': scope, 'reasons': reasons, 'changed': changed, 'import_graph': graph_info,
               'toolchain': (ROOT / 'lean-toolchain').read_text().strip(),
-              'mathlib': git('-C', 'Vendor/Mathlib', 'rev-parse', 'HEAD'),
+              'mathlib': git('-C', '.lake/packages/mathlib', 'rev-parse', 'HEAD'),
               'platform': platform.platform(), 'jobs': args.jobs,
               'planning_wall_seconds': time.perf_counter() - started,
               'lean_threads': os.environ.get('LEAN_NUM_THREADS', '2'),

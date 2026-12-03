@@ -6,13 +6,15 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.RandomWalk.Path.Corridor.Horizontal.Core
+public import BranchProc.Probability.Process.RandomWalk.Path.Corridor.Horizontal.Core
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Defs
 public import Mathlib.MeasureTheory.MeasurableSpace.Defs
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Tactic.SetNotationForOrder
+
+open BranchProc
 
 /-!
 # Restarted windows for the positive-a estimate
@@ -40,13 +42,13 @@ role in the first stage; the condition $a>0$ remains a parameter of the result.
 
 @[expose] public section
 
-open MeasureTheory
+open _root_.MeasureTheory
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory
 
-open Asymptotics
+open _root_.Asymptotics
 
 /-- Drift of the second-stage tube in the positive-`a` proof of (4.15),
 with `κ = π² σ² / 2`. -/

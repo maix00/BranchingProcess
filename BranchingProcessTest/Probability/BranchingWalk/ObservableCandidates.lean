@@ -1,7 +1,13 @@
-import Probability.Process.HittingTime.ObservableCandidates
-import Probability.Process.Adapted.Recursion
+module
 
-open MeasureTheory
+public import BranchProc.Probability.Process.HittingTime.ObservableCandidates
+public import BranchProc.Probability.Process.Adapted.Recursion
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory
 
 #check ProbabilityTheory.Trial.CandidateObservable
 #check ProbabilityTheory.Trial.successAtCompletion_observable

@@ -1,13 +1,19 @@
-import Probability.Process.Stable.SmallDeviation.RangeComparison
+module
+
+public import BranchProc.Probability.Process.Stable.SmallDeviation.RangeComparison
+
+open BranchProc
+
+@[expose] public section
 
 #check ProbabilityTheory.IsStableLevyProcess.eventually_one_le_log_corridor_div_log_range_of_cdf
 #check ProbabilityTheory.IsStableLevyProcess.eventually_one_le_log_corridor_div_log_range_of_measure_Iio_zero
 #check ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_range_div_log_corridor_of_cdf
 #check ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_range_div_log_corridor_of_measure_Iio_zero
 
-open MeasureTheory
-open Filter
-open scoped NNReal Topology
+open _root_.MeasureTheory
+open _root_.Filter
+open scoped _root_.NNReal _root_.Topology
 
 example {Ω : Type*} [MeasurableSpace Ω]
     {α : ℝ} {μ : Measure ℝ} {X : ℝ≥0 → Ω → ℝ}
@@ -61,7 +67,7 @@ example {Ω : Type*} [MeasurableSpace Ω]
   exact h.eventually_one_sub_le_log_range_div_log_corridor_of_measure_Iio_zero
     hleft ε hε δ hδ
 
-#print axioms ProbabilityTheory.IsStableLevyProcess.eventually_one_le_log_corridor_div_log_range_of_cdf
-#print axioms ProbabilityTheory.IsStableLevyProcess.eventually_one_le_log_corridor_div_log_range_of_measure_Iio_zero
-#print axioms ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_range_div_log_corridor_of_cdf
-#print axioms ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_range_div_log_corridor_of_measure_Iio_zero
+#print axioms BranchProc.ProbabilityTheory.IsStableLevyProcess.eventually_one_le_log_corridor_div_log_range_of_cdf
+#print axioms BranchProc.ProbabilityTheory.IsStableLevyProcess.eventually_one_le_log_corridor_div_log_range_of_measure_Iio_zero
+#print axioms BranchProc.ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_range_div_log_corridor_of_cdf
+#print axioms BranchProc.ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_range_div_log_corridor_of_measure_Iio_zero

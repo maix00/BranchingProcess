@@ -4,10 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.Levy.PathContinuity
+module
+
+public import BranchProc.Probability.Process.Levy.PathContinuity
+
+open BranchProc
+
+@[expose] public section
 
 /-!
 # Fixed-time continuity of stable Lévy paths
 -/
 
-#print axioms ProbabilityTheory.IsLevyProcess.ae_leftLim_eq_eval
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.ae_leftLim_eq_eval

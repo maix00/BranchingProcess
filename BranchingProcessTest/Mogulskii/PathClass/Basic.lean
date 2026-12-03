@@ -1,8 +1,14 @@
-import MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Energy
+module
 
-open MeasureTheory
-open Skorokhod.PathClass.StepCorridor
-open scoped ENNReal
+public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Energy
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory
+open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
+open scoped _root_.ENNReal
 
 namespace Skorokhod.PathClass.StepCorridorTest
 
@@ -365,14 +371,14 @@ example (α : ℝ) (c : ContinuousAdmissibleStepCorridor) :
           volume (c.levelPairIndex ⁻¹' {p}) :=
   ContinuousAdmissibleStepCorridor.energy_eq_finiteLevelCellSum α c
 
-#print axioms Skorokhod.PathClass.StepCorridor.hasContinuousAdmissiblePath_implies_startAdmissible
-#print axioms Skorokhod.PathClass.StepCorridor.hasContinuousAdmissiblePath_implies_traceSeparated
-#print axioms Skorokhod.PathClass.StepCorridor.hasContinuousAdmissiblePath_implies_startAndTraceSeparated
-#print axioms Skorokhod.PathClass.StepCorridor.ContinuousAdmissibleStepCorridor.energy_eq_of_boundaries_eq_off_top
-#print axioms Skorokhod.PathClass.StepCorridor.hasContinuousAdmissiblePath_iff_startAndTraceSeparated
-#print axioms Skorokhod.PathClass.StepCorridor.StepBoundary.levelIndex_measurable
-#print axioms Skorokhod.PathClass.StepCorridor.StepBoundary.leftLevelIndex_measurable
-#print axioms Skorokhod.PathClass.StepCorridor.StepBoundary.eval_singleJump_of_le
-#print axioms Skorokhod.PathClass.StepCorridor.ContinuousAdmissibleStepCorridor.energy_eq_finiteLevelCellSum
+#print axioms BranchProc.Skorokhod.PathClass.StepCorridor.hasContinuousAdmissiblePath_implies_startAdmissible
+#print axioms BranchProc.Skorokhod.PathClass.StepCorridor.hasContinuousAdmissiblePath_implies_traceSeparated
+#print axioms BranchProc.Skorokhod.PathClass.StepCorridor.hasContinuousAdmissiblePath_implies_startAndTraceSeparated
+#print axioms BranchProc.Skorokhod.PathClass.StepCorridor.ContinuousAdmissibleStepCorridor.energy_eq_of_boundaries_eq_off_top
+#print axioms BranchProc.Skorokhod.PathClass.StepCorridor.hasContinuousAdmissiblePath_iff_startAndTraceSeparated
+#print axioms BranchProc.Skorokhod.PathClass.StepCorridor.StepBoundary.levelIndex_measurable
+#print axioms BranchProc.Skorokhod.PathClass.StepCorridor.StepBoundary.leftLevelIndex_measurable
+#print axioms BranchProc.Skorokhod.PathClass.StepCorridor.StepBoundary.eval_singleJump_of_le
+#print axioms BranchProc.Skorokhod.PathClass.StepCorridor.ContinuousAdmissibleStepCorridor.energy_eq_finiteLevelCellSum
 
 end Skorokhod.PathClass.StepCorridorTest

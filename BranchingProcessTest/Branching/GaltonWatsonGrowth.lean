@@ -3,11 +3,17 @@ Copyright (c) 2026 WANG Yiyang.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
-import Probability.MeasureTheory.Moments.SecondMomentGrowth
-import Probability.MeasureTheory.Moments.PaleyZygmund
-import Probability.BranchingProcess.GaltonWatson.BoundedGrowth
-import Mathlib.Probability.Distributions.Bernoulli
-import Mathlib.Topology.UnitInterval
+
+module
+public import BranchProc.Probability.MeasureTheory.Moments.SecondMomentGrowth
+public import BranchProc.Probability.MeasureTheory.Moments.PaleyZygmund
+public import BranchProc.Probability.BranchingProcess.GaltonWatson.BoundedGrowth
+public import Mathlib.Probability.Distributions.Bernoulli
+public import Mathlib.Topology.UnitInterval
+
+open BranchProc
+
+@[expose] public section
 
 /-!
 # Finite Galton--Watson growth checks
@@ -20,12 +26,13 @@ available in the Galton--Watson API.
 
 noncomputable section
 
-open MeasureTheory ProbabilityTheory unitInterval
-open scoped ENNReal
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.unitInterval
+open scoped _root_.ENNReal
 
-namespace ProbabilityTheory.BranchingProcess.GaltonWatson
+namespace BranchProc.ProbabilityTheory.BranchingProcess.GaltonWatson
+open _root_.ProbabilityTheory
 
-private def pThreeQuarters : I := ⟨3 / 4, by constructor <;> norm_num⟩
+def pThreeQuarters : I := ⟨3 / 4, by constructor <;> norm_num⟩
 
 private lemma complement_probability_mass :
     (unitInterval.toNNReal (σ pThreeQuarters) : ℝ≥0∞) =
@@ -228,6 +235,6 @@ example (field : Combinatorics.Branching.StepField (Fin 2) PUnit) (n : ℕ) :
 #print axioms generationSize_one_law
 #print axioms generationSecondMoment_succ_eq_offspringMoments
 
-end ProbabilityTheory.BranchingProcess.GaltonWatson
+end BranchProc.ProbabilityTheory.BranchingProcess.GaltonWatson
 
 end

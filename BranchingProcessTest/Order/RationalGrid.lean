@@ -1,8 +1,17 @@
-import Order.Interval.RationalGrid.Basic
-import Order.Interval.RationalGrid.Interval
-import Order.Interval.RationalCoordinate.UnitInterval
+module
 
-open UniformGrid
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Finset.Insert
+
+public import BranchProc.Order.Interval.RationalGrid.Basic
+public import BranchProc.Order.Interval.RationalGrid.Interval
+public import BranchProc.Order.Interval.RationalCoordinate.UnitInterval
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.BranchProc.UniformGrid
 
 /-! Regression tests for finite rational grids beyond a fixed interval. -/
 

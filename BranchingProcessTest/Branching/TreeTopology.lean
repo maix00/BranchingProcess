@@ -1,9 +1,15 @@
-import Combinatorics.UlamHarris.Tree.Topology.Metric.Strictness
-import Combinatorics.UlamHarris.Tree.LocallyFinite.ExponentialMetric
-import Mathlib.Data.PNat.Basic
+module
 
-namespace Combinatorics.UlamHarris
-open Combinatorics.UlamHarris.Tree
+public import BranchProc.Combinatorics.UlamHarris.Tree.Topology.Metric.Strictness
+public import BranchProc.Combinatorics.UlamHarris.Tree.LocallyFinite.ExponentialMetric
+public import Mathlib.Data.PNat.Basic
+
+open BranchProc
+
+@[expose] public section
+
+namespace BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.Combinatorics.UlamHarris.Tree
 
 -- The chapter's exponential metric has the same Borel sets as reciprocal depth distance.
 example : @borel (Tree ℕ) (expTreeMetricTopology ℕ) =
@@ -24,12 +30,12 @@ example : @borel (LocallyFiniteTree ℕ) (LocallyFinite.expMetricTopology ℕ) =
 example : @CompleteSpace (LocallyFiniteTree ℕ) (LocallyFinite.expMetricSpace ℕ).toUniformSpace :=
   LocallyFinite.completeSpace_expMetricSpace ℕ
 
-#print axioms Combinatorics.UlamHarris.Tree.expTreeMetricTopology_eq_treeMetricTopology
-#print axioms Combinatorics.UlamHarris.Tree.completeSpace_treeMetricSpace
-#print axioms Combinatorics.UlamHarris.Tree.completeSpace_expTreeMetricSpace
-#print axioms Combinatorics.UlamHarris.Tree.LocallyFinite.completeSpace_expMetricSpace
-#print axioms Combinatorics.UlamHarris.Tree.LocallyFinite.finiteTrees_denseRange
-#print axioms Combinatorics.UlamHarris.Tree.LocallyFinite.borel_expMetricTopology_eq_measurableSpace
-#print axioms Combinatorics.UlamHarris.Tree.cylinder_lt_borel_expTreeMetricTopology
+#print axioms BranchProc.Combinatorics.UlamHarris.Tree.expTreeMetricTopology_eq_treeMetricTopology
+#print axioms BranchProc.Combinatorics.UlamHarris.Tree.completeSpace_treeMetricSpace
+#print axioms BranchProc.Combinatorics.UlamHarris.Tree.completeSpace_expTreeMetricSpace
+#print axioms BranchProc.Combinatorics.UlamHarris.Tree.LocallyFinite.completeSpace_expMetricSpace
+#print axioms BranchProc.Combinatorics.UlamHarris.Tree.LocallyFinite.finiteTrees_denseRange
+#print axioms BranchProc.Combinatorics.UlamHarris.Tree.LocallyFinite.borel_expMetricTopology_eq_measurableSpace
+#print axioms BranchProc.Combinatorics.UlamHarris.Tree.cylinder_lt_borel_expTreeMetricTopology
 
-end Combinatorics.UlamHarris
+end BranchProc.Combinatorics.UlamHarris

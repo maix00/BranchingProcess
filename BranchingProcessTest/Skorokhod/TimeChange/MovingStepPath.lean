@@ -4,28 +4,36 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Topology.Cadlag.Skorokhod.Compactness.CompactRange
-import Topology.Cadlag.Skorokhod.Maps.Range
+module
 
-#print axioms Skorokhod.IsSeparatedPartitionPoints.strictMono
-#print axioms Skorokhod.isClosed_setOf_isSeparatedPartitionPoints
-#print axioms Skorokhod.isCompact_setOf_isSeparatedPartitionPoints
-#print axioms Skorokhod.j1EDist_stepPath_le_ofMatchingPartitions_value
-#print axioms Skorokhod.isCompact_setOf_stepPathParameters
-#print axioms Skorokhod.stepPathOfParameters
-#print axioms Skorokhod.j1EDist_stepPathOfParameters_le
-#print axioms Skorokhod.continuous_stepPathOfParameters
-#print axioms Skorokhod.isCompact_stepPathOfParameters_image
-#print axioms Skorokhod.OscillationPartition.stepApproximation_eq_ofPoints_stepPath
-#print axioms Skorokhod.compactRangeMovingPartitionStepPathFamily
-#print axioms Skorokhod.isCompact_compactRangeMovingPartitionStepPathFamily
-#print axioms Skorokhod.OscillationPartition.stepApproximation_mem_compactRangeMovingPartitionStepPathFamily
-#print axioms Skorokhod.totallyBounded_of_uniform_admitsOscillationPartition
-#print axioms Skorokhod.isCompact_iff_isComplete_rangeBounded_uniformAdmitsOscillationPartition
-#print axioms Skorokhod.isCompact_closure_iff_isComplete_closure_rangeBounded_uniformAdmitsOscillationPartition
-#print axioms Skorokhod.j1EDist_forgetRange
-#print axioms Skorokhod.isometry_forgetRange
-#print axioms Skorokhod.exists_isCompact_superset_of_uniform_admitsOscillationPartition
+public import BranchProc.Topology.Cadlag.Skorokhod.Compactness.MovingPartition
+
+public import BranchProc.Topology.Cadlag.Skorokhod.Compactness.CompactRange
+public import BranchProc.Topology.Cadlag.Skorokhod.Maps.Range
+
+open BranchProc
+
+@[expose] public section
+
+#print axioms BranchProc.Skorokhod.IsSeparatedPartitionPoints.strictMono
+#print axioms BranchProc.Skorokhod.isClosed_setOf_isSeparatedPartitionPoints
+#print axioms BranchProc.Skorokhod.isCompact_setOf_isSeparatedPartitionPoints
+#print axioms BranchProc.Skorokhod.j1EDist_stepPath_le_ofMatchingPartitions_value
+#print axioms BranchProc.Skorokhod.isCompact_setOf_stepPathParameters
+#print axioms BranchProc.Skorokhod.stepPathOfParameters
+#print axioms BranchProc.Skorokhod.j1EDist_stepPathOfParameters_le
+#print axioms BranchProc.Skorokhod.continuous_stepPathOfParameters
+#print axioms BranchProc.Skorokhod.isCompact_stepPathOfParameters_image
+#print axioms BranchProc.Skorokhod.OscillationPartition.stepApproximation_eq_ofPoints_stepPath
+#print axioms BranchProc.Skorokhod.compactRangeMovingPartitionStepPathFamily
+#print axioms BranchProc.Skorokhod.isCompact_compactRangeMovingPartitionStepPathFamily
+#print axioms BranchProc.Skorokhod.OscillationPartition.stepApproximation_mem_compactRangeMovingPartitionStepPathFamily
+#print axioms BranchProc.Skorokhod.totallyBounded_of_uniform_admitsOscillationPartition
+#print axioms BranchProc.Skorokhod.isCompact_iff_isComplete_rangeBounded_uniformAdmitsOscillationPartition
+#print axioms BranchProc.Skorokhod.isCompact_closure_iff_isComplete_closure_rangeBounded_uniformAdmitsOscillationPartition
+#print axioms BranchProc.Skorokhod.j1EDist_forgetRange
+#print axioms BranchProc.Skorokhod.isometry_forgetRange
+#print axioms BranchProc.Skorokhod.exists_isCompact_superset_of_uniform_admitsOscillationPartition
 
 example {n : ℕ} (hn : 0 < n) {gap : ℝ} (hgap : 0 < gap)
     (range : Set ℝ) (hrange : IsCompact range) :

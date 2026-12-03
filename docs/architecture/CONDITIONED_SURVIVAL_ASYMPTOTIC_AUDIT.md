@@ -68,20 +68,20 @@ result, not a consequence of the CLT alone.
 ## Existing owners and their actual conclusions
 
 Paths below are relative to the library root. Unless qualified otherwise,
-random-walk modules belong to `ProbabilityTheory.RandomWalk`.
+random-walk modules belong to `BranchProc.ProbabilityTheory.RandomWalk`.
 
 | Existing owner | Available result and boundary |
 | --- | --- |
-| `Probability/Process/RandomWalk/Fluctuation/FiniteVarianceSignLimit.lean` | `tendsto_positivePartialSumProbability_half`, `tendsto_nonnegativePartialSumProbability_half` and the Cesàro strict-sign version, from centered positive finite variance. These give sign limits, not survival rates. |
+| `BranchProc/Probability/Process/RandomWalk/Fluctuation/FiniteVarianceSignLimit.lean` | `tendsto_positivePartialSumProbability_half`, `tendsto_nonnegativePartialSumProbability_half` and the Cesàro strict-sign version, from centered positive finite variance. These give sign limits, not survival rates. |
 | `Fluctuation/Ladder/Descending/LocalTime.lean` under the same random-walk path | `measure_survival_eq_firstDescendingLadderTime_gt` identifies the exact survival event and first strict descending time. |
 | `Fluctuation/Ladder/Descending/FiniteVariance.lean` | `measure_firstDescendingLadderTime_eq_top_zero_of_centeredSecondMoment` gives a.s. finite T₁. The unit-variance survival-to-zero result is also proved; neither gives a rate. |
 | `Fluctuation/Ladder/Descending/StableAttraction.lean` | `firstDescendingLadderTimeTailReal_regularVariation_of_stableAttraction` proves tail regular variation **assuming attraction of the law of T₁ itself** and a.s. finiteness. Its attraction input is not an assumption on ν. |
-| `Probability/Distributions/Stable/Attraction/NormingRatios/Tauberian.lean` | Native stable-attraction tail tools already include `IsInDomainOfAttractionAlong.tendsto_twoSidedTail_div_cosineDefect`. Reuse these for tail normalization once ladder attraction is proved; do not rebuild stable tail analysis. |
-| `Analysis/Asymptotics/RegularVariation/{AsymptoticInverse,MonotoneDensity}.lean` | Inverse-scale transfer and continuous monotone-density tools exist. They are not a discrete power-series Karamata theorem. |
+| `BranchProc/Probability/Distributions/Stable/Attraction/NormingRatios/Tauberian.lean` | Native stable-attraction tail tools already include `IsInDomainOfAttractionAlong.tendsto_twoSidedTail_div_cosineDefect`. Reuse these for tail normalization once ladder attraction is proved; do not rebuild stable tail analysis. |
+| `BranchProc/Analysis/Asymptotics/RegularVariation/{AsymptoticInverse,MonotoneDensity}.lean` | Inverse-scale transfer and continuous monotone-density tools exist. They are not a discrete power-series Karamata theorem. |
 | `Fluctuation/SparreAndersen/Survival/Recurrence.lean` | `measureReal_nonnegative_endpoint_recurrence` is a finite coefficient recurrence. Its formal generating-function consequence is now proved in the sibling `GeneratingFunction.lean`; analytic evaluation and coefficient asymptotics remain open. |
 | `Fluctuation/Ladder/Descending/RenewalFunction.lean` | V is defined as an ENNReal sum, with measurability, monotonicity and counting identities. Finiteness, renewal asymptotics and killed-walk harmonicity are not established by those definitions. |
-| `Probability/Process/RandomWalk/Kernel/Markov/Stopping.lean` and `Probability/Sequence/IID/Blocks/StoppingTime.lean` | Native strong Markov/fresh-block tools already exist, without moments. Reuse them for ladder regeneration. |
-| `Probability/Process/RandomWalk/FunctionalLimit/Conditioned/Meander/FiniteVariance.lean` | `tendstoInDistribution_survivalConditionedPath_meander_of_centeredSecondMoment` is proved. It does not provide the missing normalizer or the infinite-horizon V-transform. |
+| `BranchProc/Probability/Process/RandomWalk/Kernel/Markov/Stopping.lean` and `BranchProc/Probability/Sequence/IID/Blocks/StoppingTime.lean` | Native strong Markov/fresh-block tools already exist, without moments. Reuse them for ladder regeneration. |
+| `BranchProc/Probability/Process/RandomWalk/FunctionalLimit/Conditioned/Meander/FiniteVariance.lean` | `tendstoInDistribution_survivalConditionedPath_meander_of_centeredSecondMoment` is proved. It does not provide the missing normalizer or the infinite-horizon V-transform. |
 
 The ladder-time real-valued map sends infinity to zero. Tail transport is
 therefore used only after a.s. finiteness. Likewise, replacing an extended
@@ -119,14 +119,14 @@ prospective interface. The finite recurrence now gives the **formal** identity
  =\exp\left(\sum_{n\ge1}\frac{\mathbb P(S_n\ge0)}n X^n\right).
 \]
 
-`ProbabilityTheory.RandomWalk.nonnegativeSurvival_generatingFunction` in
-`Probability/Process/RandomWalk/Fluctuation/SparreAndersen/Survival/GeneratingFunction.lean`
+`BranchProc.ProbabilityTheory.RandomWalk.nonnegativeSurvival_generatingFunction` in
+`BranchProc/Probability/Process/RandomWalk/Fluctuation/SparreAndersen/Survival/GeneratingFunction.lean`
 proves this for every probability increment law, with nonnegative inequalities
 on both sides, no moments and no lattice restrictions. It follows the existing
 finite coefficient proof of Bauer–Godrèche–Luck (1999), (2.1)–(2.2), Appendix A
 (A.7)–(A.8), DOI 10.1023/A:1004636216365. The universal coefficient-to-exponential
-step is `PowerSeries.mk_eq_exp_subst_of_convolution` in
-`Algebra/PowerSeries/Exponential.lean`, over any characteristic-zero field.
+step is `BranchProc.PowerSeries.mk_eq_exp_subst_of_convolution` in
+`BranchProc/Algebra/PowerSeries/Exponential.lean`, over any characteristic-zero field.
 Formal differential uniqueness only requires an additively torsion-free
 commutative semiring; exponential substitution uses a commutative rational
 algebra. Both reuse native Mathlib power series and the chain rule.

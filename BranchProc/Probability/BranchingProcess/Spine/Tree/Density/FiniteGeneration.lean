@@ -1,0 +1,201 @@
+/-
+Copyright (c) 2026 WANG Yiyang. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: WANG Yiyang
+-/
+
+module
+
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Density.Weight
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Observation
+import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Density.FiniteGeneration
+import BranchProc.Probability.BranchingProcess.Spine.LocalBias.ManyToOne
+
+namespace BranchProc
+
+/-!
+# Fixed-address densities on the canonical distinguished tree
+
+## Public declarations
+
+In `ProbabilityTheory.BranchingProcess.Spine`:
+
+* `lintegral_treeKernel_fixedAddress` proves, at every depth `n` and fixed
+  address `z`, `E_spine[1_{wₙ=z} g(Hₙ)] = E[W_z(Hₙ) g(Hₙ)]` for every
+  nonnegative measurable finite-history payoff. `W_z` is `addressWeight`.
+* `lintegral_generationPayoff_eq` sums fixed-address densities for nonnegative
+  measurable tests depending jointly on the generation history and address.
+* `treeKernel_finiteHistory` identifies the untyped finite-tree law as
+  `P(Hₙ∈dx) (∑_z W_z(x))`, for all `n`.
+* `treeKernel_fixedAddress_measure` gives the joint fixed-address law
+  `P_spine(Hₙ∈dx,wₙ=z) = P(Hₙ∈dx) W_z(x)`.
+* `lintegral_totalWeight` proves `E[∑_z W_z(Hₙ)] = 1`.
+* `eq_treeKernel_marginal_of_finiteHistory` identifies the complete untyped
+  tree law with any probability law having these finite-generation densities.
+  It uses native projective-limit uniqueness, without a global density at infinity.
+
+The proof is Zhan Shi, *Branching Random Walks* (2015), §4.5,
+Theorem 4.3, (4.12)–(4.13), DOI 10.1007/978-3-319-25372-5.
+The fixed-address induction is owned by `LocalBias.Density.Basic`; this module
+specializes its local factor to `h(child)/h(parent)`.
+Both sides are observations of the existing canonical complete trees.
+-/
+
+@[expose] public section
+
+namespace ProbabilityTheory.BranchingProcess.Spine
+open _root_.ProbabilityTheory
+
+open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.Finset _root_.Preorder
+open scoped _root_.ENNReal
+
+/-- Shi (4.12)–(4.13): the fixed-address identity at arbitrary depth,
+for arbitrary nonnegative measurable observations through that generation. -/
+theorem lintegral_treeKernel_fixedAddress {S ι : Type*} [MeasurableSpace S]
+    [MeasurableSpace ι] [Countable ι] [MeasurableSingletonClass ι]
+    (Q : Kernel S (Step ι S)) [IsMarkovKernel Q]
+    {h : S → ℝ≥0∞} (hh : Measurable h)
+    (harmonic : ∀ s, h s ≠ 0 → h s ≠ ∞ →
+      (∫⁻ ξ, ∑' i, (ξ i).elim 0 h ∂Q s) = h s)
+    (s : {s // h s ≠ 0 ∧ h s ≠ ∞}) (n : ℕ) (z : Fin n → ι)
+    {g : (Π k : Iic n, (Unit × (Fin k.1 → ι)) → Option S) → ℝ≥0∞}
+    (hg : Measurable g) :
+    (∫⁻ t, if (t (List.ofFn z)).any Sum.isRight = true then
+      g (fun _k p => (t (List.ofFn p.2)).map (Sum.elim id Subtype.val)) else 0
+      ∂treeKernel Q hh harmonic (some (Sum.inr s))) =
+    ∫⁻ t, addressWeight h n z (fun _k p => t (List.ofFn p.2)) *
+      g (fun _k p => t (List.ofFn p.2)) ∂State.treeKernel Q (some s.1) := by
+  exact LocalBias.lintegral_treeKernel_fixedAddress Q (LocalBias.ofWeight h)
+    (LocalBias.ofWeight_isAdmissible Q hh harmonic) s n z hg
+
+/-- Summed fixed-address density, retaining dependence on both the selected
+address and the entire generation history (Shi, Theorem 4.3, (4.11)–(4.13)). -/
+theorem lintegral_generationPayoff_eq {S ι : Type*} [MeasurableSpace S]
+    [MeasurableSpace ι] [Countable ι] [MeasurableSingletonClass ι]
+    (Q : Kernel S (Step ι S)) [IsMarkovKernel Q]
+    {h : S → ℝ≥0∞} (hh : Measurable h)
+    (harmonic : ∀ s, h s ≠ 0 → h s ≠ ∞ →
+      (∫⁻ ξ, ∑' i, (ξ i).elim 0 h ∂Q s) = h s)
+    (s : {s // h s ≠ 0 ∧ h s ≠ ∞}) (n : ℕ)
+    (g : (Fin n → ι) → (Π k : Iic n, (Unit × (Fin k.1 → ι)) → Option S) → ℝ≥0∞)
+    (hg : ∀ z, Measurable (g z)) :
+    (∫⁻ t, ∑' z : Fin n → ι,
+      addressWeight h n z (fun _k p => t (List.ofFn p.2)) *
+        g z (fun _k p => t (List.ofFn p.2)) ∂State.treeKernel Q (some s.1)) =
+    ∫⁻ t, ∑' z : Fin n → ι, if (t (List.ofFn z)).any Sum.isRight = true then
+      g z (untypedHistory Subtype.val n t) else 0 ∂treeKernel Q hh harmonic (some (Sum.inr s)) := by
+  exact LocalBias.lintegral_generationHistoryPayoff_eq Q (LocalBias.ofWeight h)
+    (LocalBias.ofWeight_isAdmissible Q hh harmonic) s n g hg
+
+/-- Shi Theorem 4.3, (4.11): sum the fixed-address densities after their induction. -/
+theorem treeKernel_finiteHistory {S ι : Type*} [MeasurableSpace S]
+    [MeasurableSpace ι] [Countable ι] [MeasurableSingletonClass ι]
+    (Q : Kernel S (Step ι S)) [IsMarkovKernel Q]
+    {h : S → ℝ≥0∞} (hh : Measurable h)
+    (harmonic : ∀ s, h s ≠ 0 → h s ≠ ∞ →
+      (∫⁻ ξ, ∑' i, (ξ i).elim 0 h ∂Q s) = h s)
+    (s : {s // h s ≠ 0 ∧ h s ≠ ∞}) (n : ℕ) :
+    (treeKernel Q hh harmonic (some (Sum.inr s))).map
+      (fun t (k : Iic n) (p : Unit × (Fin k.1 → ι)) =>
+        (t (List.ofFn p.2)).map (Sum.elim id Subtype.val)) =
+    ((State.treeKernel Q (some s.1)).map
+      (fun t (k : Iic n) (p : Unit × (Fin k.1 → ι)) => t (List.ofFn p.2))).withDensity
+        (totalWeight h n) := by
+  exact LocalBias.treeKernel_finiteHistory Q (LocalBias.ofWeight h)
+    (LocalBias.ofWeight_isAdmissible Q hh harmonic) s n
+
+/-- The joint finite-history law on a fixed terminal-spine event (Shi (4.12)). -/
+theorem treeKernel_fixedAddress_measure {S ι : Type*} [MeasurableSpace S]
+    [MeasurableSpace ι] [Countable ι] [MeasurableSingletonClass ι]
+    (Q : Kernel S (Step ι S)) [IsMarkovKernel Q]
+    {h : S → ℝ≥0∞} (hh : Measurable h)
+    (harmonic : ∀ s, h s ≠ 0 → h s ≠ ∞ →
+      (∫⁻ ξ, ∑' i, (ξ i).elim 0 h ∂Q s) = h s)
+    (s : {s // h s ≠ 0 ∧ h s ≠ ∞}) (n : ℕ) (z : Fin n → ι) :
+    ((treeKernel Q hh harmonic (some (Sum.inr s))).restrict
+      {t | (t (List.ofFn z)).any Sum.isRight = true}).map
+      (fun t (k : Iic n) (p : Unit × (Fin k.1 → ι)) =>
+        (t (List.ofFn p.2)).map (Sum.elim id Subtype.val)) =
+    ((State.treeKernel Q (some s.1)).map
+      (fun t (k : Iic n) (p : Unit × (Fin k.1 → ι)) => t (List.ofFn p.2))).withDensity
+        (addressWeight h n z) := by
+  exact LocalBias.treeKernel_fixedAddress_measure Q (LocalBias.ofWeight h)
+    (LocalBias.ofWeight_isAdmissible Q hh harmonic) s n z
+
+/-- The finite-generation tree density has expectation one (normalization in Shi Lemma 4.1). -/
+theorem lintegral_totalWeight {S ι : Type*} [MeasurableSpace S]
+    [MeasurableSpace ι] [Countable ι] [MeasurableSingletonClass ι]
+    (Q : Kernel S (Step ι S)) [IsMarkovKernel Q]
+    {h : S → ℝ≥0∞} (hh : Measurable h)
+    (harmonic : ∀ s, h s ≠ 0 → h s ≠ ∞ →
+      (∫⁻ ξ, ∑' i, (ξ i).elim 0 h ∂Q s) = h s)
+    (s : {s // h s ≠ 0 ∧ h s ≠ ∞}) (n : ℕ) :
+    (∫⁻ t, totalWeight h n (fun _k p => t (List.ofFn p.2))
+      ∂State.treeKernel Q (some s.1)) = 1 := by
+  exact LocalBias.lintegral_totalWeight Q (LocalBias.ofWeight h)
+    (LocalBias.ofWeight_isAdmissible Q hh harmonic) s n
+
+/-- Shi Theorem 4.3: finite-generation densities identify the complete untyped tree law.
+This uses projective-limit uniqueness and does not assert a global density at infinity. -/
+theorem eq_treeKernel_marginal_of_finiteHistory {S ι : Type*} [MeasurableSpace S]
+    [MeasurableSpace ι] [Countable ι] [MeasurableSingletonClass ι]
+    (Q : Kernel S (Step ι S)) [IsMarkovKernel Q]
+    {h : S → ℝ≥0∞} (hh : Measurable h)
+    (harmonic : ∀ s, h s ≠ 0 → h s ≠ ∞ →
+      (∫⁻ ξ, ∑' i, (ξ i).elim 0 h ∂Q s) = h s)
+    (s : {s // h s ≠ 0 ∧ h s ≠ ∞}) (ν : Measure (List ι → Option S))
+    [IsProbabilityMeasure ν]
+    (hν : ∀ n, ν.map (fun t (k : Iic n) (p : Unit × (Fin k.1 → ι)) => t (List.ofFn p.2)) =
+      ((State.treeKernel Q (some s.1)).map
+        (fun t (k : Iic n) (p : Unit × (Fin k.1 → ι)) => t (List.ofFn p.2))).withDensity
+          (totalWeight h n)) :
+    ν = (treeKernel Q hh harmonic (some (Sum.inr s))).map
+      (fun t u => (t u).map (Sum.elim id Subtype.val)) := by
+  let ρ := (treeKernel Q hh harmonic (some (Sum.inr s))).map
+    (fun t u => (t u).map (Sum.elim id Subtype.val))
+  let G (t : List ι → Option S) (k : ℕ) (p : Unit × (Fin k → ι)) := t (List.ofFn p.2)
+  have hG : Measurable G := by fun_prop
+  have herase : Measurable (fun t : List ι → Option (S ⊕ {s // h s ≠ 0 ∧ h s ≠ ∞}) =>
+      fun u => (t u).map (Sum.elim id Subtype.val)) :=
+    Step.map_measurable (measurable_id.sumElim measurable_subtype_coe)
+  have hpref : ∀ n, (ν.map G).map (frestrictLe n) = (ρ.map G).map (frestrictLe n) := by
+    intro n
+    have ht : Measurable (fun t : List ι → Option S =>
+        fun k : Iic n => fun p : Unit × (Fin k.1 → ι) => t (List.ofFn p.2)) := by fun_prop
+    have hρ : ρ.map (fun t (k : Iic n) (p : Unit × (Fin k.1 → ι)) =>
+        t (List.ofFn p.2)) =
+        ((State.treeKernel Q (some s.1)).map
+          (fun t (k : Iic n) (p : Unit × (Fin k.1 → ι)) =>
+            t (List.ofFn p.2))).withDensity (totalWeight h n) := by
+      rw [Measure.map_map ht herase]
+      exact treeKernel_finiteHistory Q hh harmonic s n
+    exact (Measure.map_map (measurable_frestrictLe n) hG).trans
+      ((hν n).trans (hρ.symm.trans (Measure.map_map (measurable_frestrictLe n) hG).symm))
+  let family (I : Finset ℕ) := (ρ.map G).map I.restrict
+  have hfam : IsProjectiveMeasureFamily
+      (α := fun k : ℕ => (Unit × (Fin k → ι)) → Option S) family := by
+    intro I J hJI
+    have hI : Measurable (fun x : Π k : ℕ, (Unit × (Fin k → ι)) → Option S =>
+        fun k : I => x k) := by fun_prop
+    have hR : Measurable (fun x : Π k : I, (Unit × (Fin k.1 → ι)) → Option S =>
+        fun k : J => x ⟨k.1, hJI k.2⟩) := by fun_prop
+    exact (Measure.map_map hR hI (μ := ρ.map G)).symm
+  have hνproj : IsProjectiveLimit
+      (α := fun k : ℕ => (Unit × (Fin k → ι)) → Option S) (ν.map G) family :=
+    (isProjectiveLimit_nat_iff
+      (X := fun k => (Unit × (Fin k → ι)) → Option S) hfam _).mpr hpref
+  have hpaths : ν.map G = ρ.map G := hνproj.unique (fun _ => rfl)
+  let read (x : Π k : ℕ, (Unit × (Fin k → ι)) → Option S) (u : List ι) :=
+    x u.length ((), u.get)
+  have hread : Measurable read := by fun_prop
+  have hback : read ∘ G = id := by
+    funext t u
+    exact congrArg t (List.ofFn_get u)
+  have heq := congrArg (Measure.map read) hpaths
+  rw [Measure.map_map hread hG, Measure.map_map hread hG, hback, Measure.map_id,
+    Measure.map_id] at heq
+  exact heq
+
+end ProbabilityTheory.BranchingProcess.Spine
+
+end

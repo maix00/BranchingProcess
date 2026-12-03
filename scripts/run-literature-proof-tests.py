@@ -80,7 +80,7 @@ def main():
             print(f"{result['status']}: {entry['module']}", flush=True)
     metadata = {'commit': revision(['git', 'rev-parse', 'HEAD']),
                 'toolchain': (ROOT / 'lean-toolchain').read_text().strip(),
-                'mathlib': revision(['git', '-C', 'Vendor/Mathlib', 'rev-parse', 'HEAD'])}
+                'mathlib': revision(['git', '-C', '.lake/packages/mathlib', 'rev-parse', 'HEAD'])}
     (output / 'report.json').write_text(json.dumps({'environment': metadata, 'results': reports}, indent=2) + '\n')
     lines = ['# Literature-proof tests (advisory)', '',
              'These checks are not merge requirements. Mechanical success is evidence only',

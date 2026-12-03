@@ -24,85 +24,85 @@ and remaining-work statement is in the final section of this file.
 
 | Family | Main entry or subject | Internal organization |
 | --- | --- | --- |
-| `Probability/Kernel/Step` | Measurable transition kernels induced by noisy and killed steps | `Basic.lean` constructs total and option-valued steps; `Path.lean` defines finite histories and their measurability; `Iteration.lean` treats arbitrary noise measures and survival; and `Endpoint.lean` adds a terminal target. The finite weighted branch constructor, its survival weights, and its canonical-IID comparison are grouped in `FiniteBranches/{Basic,Survival,IID}.lean`. All seven modules expose complete interfaces; no proof-only `Lemmas/` collection is needed. The finite branch index is the only finiteness assumption in `FiniteBranches/Basic.lean`; its state space may be countable and its target need not be finite. |
-| `Probability/Kernel/FiniteState` | Kernel representations on a genuinely finite state space | `Matrix.lean` converts nonnegative substochastic matrices to kernels and relates matrix multiplication to kernel composition. The generic row-substochastic matrix condition belongs to `LinearAlgebra/Matrix/Substochastic.lean`; the finite weighted branch constructor belongs to `Kernel/Step/FiniteBranches/Basic.lean` and permits a general measurable target. |
-| `RandomWalk/SmallDeviation/DriftedTube` | `FiniteVarianceLower/EndpointBounds.lean` contains both endpoint conclusions of Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*, Chapter 3, Lemma 3.5; `FiniteVarianceUpper/Basic.lean` formalizes Chapter 3, Lemma 3.4 | `Event.lean` owns the full tilted-tube event; `BlockEvent.lean` owns the reusable pair and full-sequence events for one finite block. `FiniteVarianceUpper/Lemmas/Blocks.lean` contains the theorem-specific conditional block proof. The bin endpoints, narrowed width, and terminal fractions are internal parameters in `FiniteVarianceLower/Lemmas/Staircase/Setup/Binning.lean`; the ordinary and terminal block windows and horizontal sub-tube geometry are grouped in `Setup/EndpointWindow.lean` and `Setup/BlockTube.lean`. The finite-cover proof and parameter selection are in `FiniteVarianceLower/Lemmas/Staircase/Binning/`. `HorizontalTube/EndpointWindow/RealWidthLower.lean` owns reusable real-width endpoint-window bounds; `HorizontalTube/Blocks/` owns generic block events, conditional bounds, and product estimates. `BlockInclusion.lean` owns the reusable moving-tube inclusion. `FiniteVarianceLower/Lemmas/Staircase/` contains the Lemma 3.5 proof assembly, divided into `Setup`, `Endpoint`, `Rate`, `Concrete`, and block steps. `EndpointWindow/Basic.lean` defines the lower endpoint-window event, and `EndpointWindow/Reflection.lean` proves its reflected upper-window correspondence. These statements require no finite-variance assumptions, so they are grouped at the `DriftedTube` subject level; `FiniteVarianceLower/EndpointBounds.lean` consumes them in Lemma 3.5. The generic quotient/remainder schedule and its natural-number count, endpoint, and block-length facts are in `Combinatorics/Sequence/TailMergedBlock.lean`; the balanced finite list is constructed by `Combinatorics/Sequence/BalancedPartition.lean`, and `Analysis/Asymptotics/Scale/Block/Partition.lean` contains its asymptotic limits. The Lemma 3.5-specific tube-width and endpoint margins stay under `FiniteVarianceLower/Lemmas/Staircase/Setup/`, while the block exponential product and the entrance-rate allocation are grouped in `FiniteVarianceLower/Lemmas/Staircase/Rate/BlockExponential.lean`. `FiniteVarianceLower/Lemmas/Staircase/Concrete/` contains the theorem-specific lower and upper bound assembly. |
-| `RandomWalk/SmallDeviation/Drawdown` | `FiniteVarianceUpper/Theorems.lean` formalizes Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*, Chapter 3, Lemma 3.3 and its uniform consequence | `Path/Event/Drawdown.lean` owns the reusable finite-history drawdown predicates and their measurability. The finite-prefix path, spatial-bin definitions, jump-pattern events, factors, and admissible pattern family are specific to Lemma 3.3 and live under `FiniteVarianceUpper/Lemmas/JumpPattern/`; the running maximum uses Mathlib's general `partialSups` API directly. `FiniteVarianceUpper/Lemmas/TubeEvent.lean` defines the finite-pair and sequence-level block tube events used only by this proof's conditional-block and jump-pattern steps. `FiniteVarianceUpper/Lemmas/ConditionalBlocks.lean`, `Lemmas/JumpPattern/`, and `Lemmas/Rate/` contain the non-reusable conditional tube, rounded-maximum jump, union-bound, and rate proofs. General conditional event iteration was moved to `Probability/Process/Filtration/ConditionalBlocks.lean`; translation of finite interval events moved beside its definition in `Path/Window/Basic.lean`, and IID finite-block interval-law transfer moved to `Path/Block/Law/FiniteInterval.lean`. The generic quotient estimate for a horizon divided by a floor-rounded block length is in `Analysis/Asymptotics/Scale/Block/Length.lean`. DriftedTube now uses `Fin.partialSum` and finite sums directly instead of importing Drawdown's finite-sum aliases. `Scaling.lean` remains outside the proof tree because its scaling identities apply to general event sets. |
-| `RandomWalk/SmallDeviation/Range` | Independent bounded-range and block-oscillation small-deviation estimates | The five subject-level modules have separate interfaces: `BlockDonsker.lean` transfers finite-block oscillation probabilities to Brownian range events; `FiniteCoverUpper.lean` gives the fixed-cover block estimate; `QuadraticEnergyCover.lean` constructs the exponent-two finite corridor cover; `BlockOscillation.lean` gives the finite-variance exponential block bound; and `Rate.lean` assembles the finite-variance range rate. The general finite-horizon IID range-to-block inequality lives at `RandomWalk/Path/Block/Partition/Range.lean`, since it assumes no small-deviation or moment hypotheses. The three deterministic block-to-path inclusions used by the last two rate proofs are in the non-reusable `Lemmas/BlockCorridor.lean`, imported with `import all`. Mathlib provides the general extended diameter API through `Metric.ediam`, so no duplicate general metric oscillation theorem is introduced here ([Mathlib diameter API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/EMetricSpace/Diam.html)). The generic index-type range cover is in `Order/Bounds/RangeCover.lean`, with its path-space adapter in `Topology/Cadlag/Skorokhod/SmallDeviation/RangeCover.lean`. These estimates are separate from the Lemma 3.3 drawdown proof, which uses Lemma 3.2 directly. |
-| `RandomWalk/Fluctuation` | Random-walk records, ladder variables, and Sparre--Andersen identities | `Ladder/RecordLocalTime.lean` and `Ladder/Ascending.lean` define ascending records, local time, ladder times, and heights. `Ladder/Descending/` groups the reflected record/local-time interface, the descending renewal function, the finite-variance ladder-time finiteness result, and the stable-attraction tail theorem. `FiniteVarianceSignLimit.lean` remains at the subject root as the general Gaussian positivity-parameter and Spitzer-condition input. Under `SparreAndersen/Rotation/`, `Cover.lean` owns the finite path event cover, `Basic.lean` owns the cyclic survival event and its preimage and measurability interfaces, `FiniteProduct.lean` owns IID finite-product invariance and the finite endpoint-to-survival probability inequality, and `Probability.lean` transfers the inequality to the canonical infinite IID sequence law. `Composition/{InclusionExclusion,CyclicGapSum,EndpointProbability}.lean` expose the finite-measure inclusion--exclusion identity and the iid endpoint expansions. The probability-independent cyclic-gap construction and positive-composition reindexing now live under `Combinatorics/Sequence/CyclicGap/{Basic,Reindex}.lean` in `Combinatorics.Sequence`; `CyclicGap/Lemmas/Composition.lean` contains only the inverse proof chain. `Composition/Lemmas/BlockProbability/{Event,Measure,IIDFactorization}.lean` keeps the proof-specific adjacent-block event, measure identity, and iid gap factorization. Probability statements remain in `ProbabilityTheory.RandomWalk`, while the finite combinatorial construction uses its generic sequence namespace. `Survival/` contains the finite-variance lower bounds and recurrence interface. The source citations identify Chaumont--Doney's equation (2.2) and Lemma 5, Caravenna--Chaumont's Lemma 2.1 and equation (2.3), and Doney's Theorem 2. |
-| `Probability/BranchingRandomWalk/Population/Processes/Causal` | Causal genealogical populations and their capacity/path interfaces | The root keeps `Basic.lean`, `Predicate.lean`, and `Genealogy.lean` as the population construction, predicate selection, and samplewise genealogy interfaces. `Path/{Window,Bound}.lean` groups finite-history path representations and the reusable pathwise population bound. `Capacity/{Basic,FirstMoment,Spine}.lean` groups generic Markov capacity estimates and their first-moment/spine consequences. These are complete results for the causal-population interface, not fragments of one theorem-specific proof; `RelativePosition/` remains its own reusable path-position family. |
-| `Probability/Process/RandomWalk/Kernel` | Translation-invariant increment kernels and Markov structure of IID additive walks | `Basic.lean` defines the increment kernel $Q_\nu(x,\cdot)=\nu\circ(z\mapsto x+z)^{-1}$ and identifies its iterates with convolution powers. `Markov/Basic.lean` and `Markov/Stopping.lean` state the Markov and strong Markov properties for the position process and prefix domain flow. These are general random-walk interfaces; killed-walk and return-kernel APIs remain grouped in `Kernel/Killed/`. |
-| `Probability/Process/RandomWalk/Kernel/Killed` | Reusable kernel interfaces for random walks killed on exit | `Basic.lean` defines the restricted transition kernel; `Comparison.lean` compares its survival mass; `Partition.lean` identifies equal-block survival with the path event. `Return/` groups endpoint distributions, target entrance, terminal bridges, and the generic uniform return-kernel iteration in `Uniform.lean`; `Survival/` groups killed-walk block iteration and uniform bounds. These are complete kernel statements reused by multiple small-deviation arguments, so they remain outside `Lemmas/`. |
-| `Probability/Kernel/Bridge` | Finite-time kernel transitions between a source subtype and a target subtype | `Bridge.lean` defines the generic bridge kernel and its evaluation formulas from any kernel. |
-| `Probability/Kernel/Survival` | Generic finite-horizon kernel survival and return estimates | `Basic.lean`, `Blocking.lean`, and `SubEigenfunction.lean` are complete interfaces; `Return/{Basic,VariableBlocks,Bridge}.lean` groups one return block, finite variable-length return sequences, and a final bridge. These are reusable public constructions and estimates, not theorem-specific proof helpers, so they do not belong under `Lemmas/`. |
-| `Probability/Sequence` | Finite sequence blocks and the strict-prefix domain flow | `Block.lean` gives measurable finite-block coordinate maps; `Filtration.lean` defines the filtration generated by coordinates with index `< n`; `IndependentPrefix.lean` states the arbitrary independent-coordinate result that a coordinate at index `k ≥ n` is independent of that finite prefix. The latter lives outside `IID/` because its assumptions do not require identical distributions. |
-| `Probability/Sequence/IID` | Canonical laws and reusable interfaces for independent identically distributed sequences | `Basic.lean`, `Law.lean`, and `CharacteristicFunction.lean` remain direct peers for the canonical product law, law identification, and characteristic functions. `Blocks/` groups the complete stopping-time, deterministic-prefix, finite-cover, and conditional block APIs; these are reusable mathematical results and therefore remain outside `Lemmas/`. |
-| `Probability/Process/RandomWalk/Path/Block` | Finite increment-block operations, oscillation events, and their IID laws | `Basic.lean` owns block sums and their measurability; `Oscillation.lean` defines finite-block pairwise range events and their measurability; `Law/` owns IID block-sum, excursion, first-crossing, and oscillation laws. `Partition/Range.lean` owns variable-length cell products and the finite-horizon IID inequality bounding a whole-walk range event by a power of the one-block oscillation probability. The generic corridor and maximal interfaces live in their semantic subdirectories. |
-| `Probability/Process/RandomWalk/Path/Block/Maximal` | Maximal displacement estimates on IID random-walk blocks | `Basic.lean` adapts Mathlib’s Doob maximal inequality to deterministic IID increment blocks; `SecondMoment.lean` gives the centered unit-second-moment event bounds, their absolute-value form, and uniform asymptotic bounds for arbitrary diverging spatial scales. These are complete event interfaces reused by block partition, Donsker tightness, and corridor arguments. |
-| `Probability/Process/RandomWalk/Path/Block/Corridor` | Path events, block geometry, and corridor probability bounds for IID random walks | `Basic.lean` defines open and endpoint-constrained corridor events; `Geometry.lean` states reusable same-block and adjacent-block displacement bounds, shrunken-corridor transfer, and the endpoint-margin dichotomy. `Core.lean` gives the distribution-free measure comparison; `SecondMoment.lean` derives the variance-sensitive fixed-block error and a uniform diffusive-block estimate for every diverging scale under unit second moment; `Measure.lean` owns event measurability; `CoreReturn.lean` defines the finite-block core-return event and its geometric consequences; and `FiniteBridge.lean` derives uniform bridge mass and logarithmic-ratio bounds from open-set path-law convergence. The generic finite-cover inequality now belongs to `Probability/Sequence/IID/Blocks/FiniteCover.lean`; applications retain their source-specific corridor geometry in their semantic modules. |
-| `Probability/MeasureTheory/Convergence` | Moment convergence from tail bounds on probability measures | `IndicatorTail.lean` gives the moving-level-set integral limit; `L2FromTails.lean` proves second-moment convergence from fixed-threshold tail control and fourth moments; `L2FromVaryingTails.lean` handles varying laws; `L2FromPolynomialTails.lean` handles polynomial tails with logarithmic fourth-moment growth; `L2Norm.lean` transfers second moments to $L^2$ seminorms and variance, with its seminorm limit requiring only $L^2$ integrability; and `TailExpectation.lean` gives a separate one-sided first-moment bound from an exponential negative moment. These six files state complete theorems under distinct hypotheses and remain public peers. |
-| `Probability/MeasureTheory/Asymptotics` | Asymptotic logarithmic bounds for probability-valued sequences and small-deviation functions | `LogarithmicRate.lean` transfers finite products of exponential lower bounds and eventual power upper bounds to normalized logarithmic rates. `SmallDeviation.lean` defines `HasPowerLawSmallDeviationRate α C p` for any real function eventually positive near zero with $0 < α$, $C < 0$, and $ε ^ α * \log(p ε) \to C$ as $ε \downarrow 0$; its radius-scaling theorem is independent of a process or event. Both are independent of random-walk and stable-process structure. |
-| `Probability/MeasureTheory/SmallValue` | Positive probability of a strict sublevel event from an expectation bound | `Basic.lean` gives the general probability-space consequence $\int V\,dP < ρ \Rightarrow P(V<ρ)>0$ for measurable ENNReal-valued $V$; Poisson small-variation and entrance applications remain in `Probability/RandomMeasure/Poisson/JumpPath/`. |
-| `Probability/ConvergenceInDistribution` | Core weak-convergence interfaces | `Basic.lean`, `Portmanteau.lean`, `Mapping.lean`, `Independence.lean`, `DeterministicParameter.lean`, and `EscapingMixture.lean` remain direct peer interfaces: they define convergence compatibility, event bounds, continuous mappings, independent products, deterministic-coordinate products, and escaping finite mixtures. The càdlàg path-range result is grouped with other càdlàg path convergence interfaces under `CadlagPath/`. The related approximation principles are grouped under `Approximation/{AsymptoticEquivalence,Finite}.lean`; these are complete reusable results, so this semantic grouping does not use `Lemmas/`. The modules list their public declarations and state formulas and assumptions in their headers.
-| `Probability/Distributions/DomainOfAttraction` | General interfaces for normalized i.i.d. sums | `Basic.lean` defines attraction along explicit normalization and centering sequences; `Block.lean` transfers the limit to varying block lengths; `Centering.lean` derives zero mean when its hypotheses hold; `Normalization.lean` changes between eventually positive normalizations using `scaleₙ / scale'ₙ → r`, with limiting law pushed forward by `x ↦ r x`. This result applies to any probability limit and belongs at the general domain-of-attraction layer, not under stable norming or Mogulskii. |
+| `BranchProc/Probability/Kernel/Step` | Measurable transition kernels induced by noisy and killed steps | `Basic.lean` constructs total and option-valued steps; `Path.lean` defines finite histories and their measurability; `Iteration.lean` treats arbitrary noise measures and survival; and `Endpoint.lean` adds a terminal target. The finite weighted branch constructor, its survival weights, and its canonical-IID comparison are grouped in `FiniteBranches/{Basic,Survival,IID}.lean`. All seven modules expose complete interfaces; no proof-only `Lemmas/` collection is needed. The finite branch index is the only finiteness assumption in `FiniteBranches/Basic.lean`; its state space may be countable and its target need not be finite. |
+| `BranchProc/Probability/Kernel/FiniteState` | Kernel representations on a genuinely finite state space | `Matrix.lean` converts nonnegative substochastic matrices to kernels and relates matrix multiplication to kernel composition. The generic row-substochastic matrix condition belongs to `BranchProc/LinearAlgebra/Matrix/Substochastic.lean`; the finite weighted branch constructor belongs to `Kernel/Step/FiniteBranches/Basic.lean` and permits a general measurable target. |
+| `RandomWalk/SmallDeviation/DriftedTube` | `FiniteVarianceLower/EndpointBounds.lean` contains both endpoint conclusions of Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*, Chapter 3, Lemma 3.5; `FiniteVarianceUpper/Basic.lean` formalizes Chapter 3, Lemma 3.4 | `Event.lean` owns the full tilted-tube event; `BlockEvent.lean` owns the reusable pair and full-sequence events for one finite block. `FiniteVarianceUpper/Lemmas/Blocks.lean` contains the theorem-specific conditional block proof. The bin endpoints, narrowed width, and terminal fractions are internal parameters in `FiniteVarianceLower/Lemmas/Staircase/Setup/Binning.lean`; the ordinary and terminal block windows and horizontal sub-tube geometry are grouped in `Setup/EndpointWindow.lean` and `Setup/BlockTube.lean`. The finite-cover proof and parameter selection are in `FiniteVarianceLower/Lemmas/Staircase/Binning/`. `HorizontalTube/EndpointWindow/RealWidthLower.lean` owns reusable real-width endpoint-window bounds; `HorizontalTube/Blocks/` owns generic block events, conditional bounds, and product estimates. `BlockInclusion.lean` owns the reusable moving-tube inclusion. `FiniteVarianceLower/Lemmas/Staircase/` contains the Lemma 3.5 proof assembly, divided into `Setup`, `Endpoint`, `Rate`, `Concrete`, and block steps. `EndpointWindow/Basic.lean` defines the lower endpoint-window event, and `EndpointWindow/Reflection.lean` proves its reflected upper-window correspondence. These statements require no finite-variance assumptions, so they are grouped at the `DriftedTube` subject level; `FiniteVarianceLower/EndpointBounds.lean` consumes them in Lemma 3.5. The generic quotient/remainder schedule and its natural-number count, endpoint, and block-length facts are in `BranchProc/Combinatorics/Sequence/TailMergedBlock.lean`; the balanced finite list is constructed by `BranchProc/Combinatorics/Sequence/BalancedPartition.lean`, and `BranchProc/Analysis/Asymptotics/Scale/Block/Partition.lean` contains its asymptotic limits. The Lemma 3.5-specific tube-width and endpoint margins stay under `FiniteVarianceLower/Lemmas/Staircase/Setup/`, while the block exponential product and the entrance-rate allocation are grouped in `FiniteVarianceLower/Lemmas/Staircase/Rate/BlockExponential.lean`. `FiniteVarianceLower/Lemmas/Staircase/Concrete/` contains the theorem-specific lower and upper bound assembly. |
+| `RandomWalk/SmallDeviation/Drawdown` | `FiniteVarianceUpper/Theorems.lean` formalizes Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*, Chapter 3, Lemma 3.3 and its uniform consequence | `Path/Event/Drawdown.lean` owns the reusable finite-history drawdown predicates and their measurability. The finite-prefix path, spatial-bin definitions, jump-pattern events, factors, and admissible pattern family are specific to Lemma 3.3 and live under `FiniteVarianceUpper/Lemmas/JumpPattern/`; the running maximum uses Mathlib's general `partialSups` API directly. `FiniteVarianceUpper/Lemmas/TubeEvent.lean` defines the finite-pair and sequence-level block tube events used only by this proof's conditional-block and jump-pattern steps. `FiniteVarianceUpper/Lemmas/ConditionalBlocks.lean`, `Lemmas/JumpPattern/`, and `Lemmas/Rate/` contain the non-reusable conditional tube, rounded-maximum jump, union-bound, and rate proofs. General conditional event iteration was moved to `BranchProc/Probability/Process/Filtration/ConditionalBlocks.lean`; translation of finite interval events moved beside its definition in `Path/Window/Basic.lean`, and IID finite-block interval-law transfer moved to `Path/Block/Law/FiniteInterval.lean`. The generic quotient estimate for a horizon divided by a floor-rounded block length is in `BranchProc/Analysis/Asymptotics/Scale/Block/Length.lean`. DriftedTube now uses `BranchProc.Fin.partialSum` and finite sums directly instead of importing Drawdown's finite-sum aliases. `Scaling.lean` remains outside the proof tree because its scaling identities apply to general event sets. |
+| `RandomWalk/SmallDeviation/Range` | Independent bounded-range and block-oscillation small-deviation estimates | The five subject-level modules have separate interfaces: `BlockDonsker.lean` transfers finite-block oscillation probabilities to Brownian range events; `FiniteCoverUpper.lean` gives the fixed-cover block estimate; `QuadraticEnergyCover.lean` constructs the exponent-two finite corridor cover; `BlockOscillation.lean` gives the finite-variance exponential block bound; and `Rate.lean` assembles the finite-variance range rate. The general finite-horizon IID range-to-block inequality lives at `RandomWalk/Path/Block/Partition/Range.lean`, since it assumes no small-deviation or moment hypotheses. The three deterministic block-to-path inclusions used by the last two rate proofs are in the non-reusable `Lemmas/BlockCorridor.lean`, imported with `import all`. Mathlib provides the general extended diameter API through `Metric.ediam`, so no duplicate general metric oscillation theorem is introduced here ([Mathlib diameter API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/EMetricSpace/Diam.html)). The generic index-type range cover is in `BranchProc/Order/Bounds/RangeCover.lean`, with its path-space adapter in `BranchProc/Topology/Cadlag/Skorokhod/SmallDeviation/RangeCover.lean`. These estimates are separate from the Lemma 3.3 drawdown proof, which uses Lemma 3.2 directly. |
+| `RandomWalk/Fluctuation` | Random-walk records, ladder variables, and Sparre--Andersen identities | `Ladder/RecordLocalTime.lean` and `Ladder/Ascending.lean` define ascending records, local time, ladder times, and heights. `Ladder/Descending/` groups the reflected record/local-time interface, the descending renewal function, the finite-variance ladder-time finiteness result, and the stable-attraction tail theorem. `FiniteVarianceSignLimit.lean` remains at the subject root as the general Gaussian positivity-parameter and Spitzer-condition input. Under `SparreAndersen/Rotation/`, `Cover.lean` owns the finite path event cover, `Basic.lean` owns the cyclic survival event and its preimage and measurability interfaces, `FiniteProduct.lean` owns IID finite-product invariance and the finite endpoint-to-survival probability inequality, and `Probability.lean` transfers the inequality to the canonical infinite IID sequence law. `Composition/{InclusionExclusion,CyclicGapSum,EndpointProbability}.lean` expose the finite-measure inclusion--exclusion identity and the iid endpoint expansions. The probability-independent cyclic-gap construction and positive-composition reindexing now live under `BranchProc/Combinatorics/Sequence/CyclicGap/{Basic,Reindex}.lean` in `BranchProc.Combinatorics.Sequence`; `CyclicGap/Lemmas/Composition.lean` contains only the inverse proof chain. `Composition/Lemmas/BlockProbability/{Event,Measure,IIDFactorization}.lean` keeps the proof-specific adjacent-block event, measure identity, and iid gap factorization. Probability statements remain in `BranchProc.ProbabilityTheory.RandomWalk`, while the finite combinatorial construction uses its generic sequence namespace. `Survival/` contains the finite-variance lower bounds and recurrence interface. The source citations identify Chaumont--Doney's equation (2.2) and Lemma 5, Caravenna--Chaumont's Lemma 2.1 and equation (2.3), and Doney's Theorem 2. |
+| `BranchProc/Probability/BranchingRandomWalk/Population/Processes/Causal` | Causal genealogical populations and their capacity/path interfaces | The root keeps `Basic.lean`, `Predicate.lean`, and `Genealogy.lean` as the population construction, predicate selection, and samplewise genealogy interfaces. `Path/{Window,Bound}.lean` groups finite-history path representations and the reusable pathwise population bound. `Capacity/{Basic,FirstMoment,Spine}.lean` groups generic Markov capacity estimates and their first-moment/spine consequences. These are complete results for the causal-population interface, not fragments of one theorem-specific proof; `RelativePosition/` remains its own reusable path-position family. |
+| `BranchProc/Probability/Process/RandomWalk/Kernel` | Translation-invariant increment kernels and Markov structure of IID additive walks | `Basic.lean` defines the increment kernel $Q_\nu(x,\cdot)=\nu\circ(z\mapsto x+z)^{-1}$ and identifies its iterates with convolution powers. `Markov/Basic.lean` and `Markov/Stopping.lean` state the Markov and strong Markov properties for the position process and prefix domain flow. These are general random-walk interfaces; killed-walk and return-kernel APIs remain grouped in `Kernel/Killed/`. |
+| `BranchProc/Probability/Process/RandomWalk/Kernel/Killed` | Reusable kernel interfaces for random walks killed on exit | `Basic.lean` defines the restricted transition kernel; `Comparison.lean` compares its survival mass; `Partition.lean` identifies equal-block survival with the path event. `Return/` groups endpoint distributions, target entrance, terminal bridges, and the generic uniform return-kernel iteration in `Uniform.lean`; `Survival/` groups killed-walk block iteration and uniform bounds. These are complete kernel statements reused by multiple small-deviation arguments, so they remain outside `Lemmas/`. |
+| `BranchProc/Probability/Kernel/Bridge` | Finite-time kernel transitions between a source subtype and a target subtype | `Bridge.lean` defines the generic bridge kernel and its evaluation formulas from any kernel. |
+| `BranchProc/Probability/Kernel/Survival` | Generic finite-horizon kernel survival and return estimates | `Basic.lean`, `Blocking.lean`, and `SubEigenfunction.lean` are complete interfaces; `Return/{Basic,VariableBlocks,Bridge}.lean` groups one return block, finite variable-length return sequences, and a final bridge. These are reusable public constructions and estimates, not theorem-specific proof helpers, so they do not belong under `Lemmas/`. |
+| `BranchProc/Probability/Sequence` | Finite sequence blocks and the strict-prefix domain flow | `Block.lean` gives measurable finite-block coordinate maps; `Filtration.lean` defines the filtration generated by coordinates with index `< n`; `IndependentPrefix.lean` states the arbitrary independent-coordinate result that a coordinate at index `k ≥ n` is independent of that finite prefix. The latter lives outside `IID/` because its assumptions do not require identical distributions. |
+| `BranchProc/Probability/Sequence/IID` | Canonical laws and reusable interfaces for independent identically distributed sequences | `Basic.lean`, `Law.lean`, and `CharacteristicFunction.lean` remain direct peers for the canonical product law, law identification, and characteristic functions. `Blocks/` groups the complete stopping-time, deterministic-prefix, finite-cover, and conditional block APIs; these are reusable mathematical results and therefore remain outside `Lemmas/`. |
+| `BranchProc/Probability/Process/RandomWalk/Path/Block` | Finite increment-block operations, oscillation events, and their IID laws | `Basic.lean` owns block sums and their measurability; `Oscillation.lean` defines finite-block pairwise range events and their measurability; `Law/` owns IID block-sum, excursion, first-crossing, and oscillation laws. `Partition/Range.lean` owns variable-length cell products and the finite-horizon IID inequality bounding a whole-walk range event by a power of the one-block oscillation probability. The generic corridor and maximal interfaces live in their semantic subdirectories. |
+| `BranchProc/Probability/Process/RandomWalk/Path/Block/Maximal` | Maximal displacement estimates on IID random-walk blocks | `Basic.lean` adapts Mathlib’s Doob maximal inequality to deterministic IID increment blocks; `SecondMoment.lean` gives the centered unit-second-moment event bounds, their absolute-value form, and uniform asymptotic bounds for arbitrary diverging spatial scales. These are complete event interfaces reused by block partition, Donsker tightness, and corridor arguments. |
+| `BranchProc/Probability/Process/RandomWalk/Path/Block/Corridor` | Path events, block geometry, and corridor probability bounds for IID random walks | `Basic.lean` defines open and endpoint-constrained corridor events; `Geometry.lean` states reusable same-block and adjacent-block displacement bounds, shrunken-corridor transfer, and the endpoint-margin dichotomy. `Core.lean` gives the distribution-free measure comparison; `SecondMoment.lean` derives the variance-sensitive fixed-block error and a uniform diffusive-block estimate for every diverging scale under unit second moment; `Measure.lean` owns event measurability; `CoreReturn.lean` defines the finite-block core-return event and its geometric consequences; and `FiniteBridge.lean` derives uniform bridge mass and logarithmic-ratio bounds from open-set path-law convergence. The generic finite-cover inequality now belongs to `BranchProc/Probability/Sequence/IID/Blocks/FiniteCover.lean`; applications retain their source-specific corridor geometry in their semantic modules. |
+| `BranchProc/Probability/MeasureTheory/Convergence` | Moment convergence from tail bounds on probability measures | `IndicatorTail.lean` gives the moving-level-set integral limit; `L2FromTails.lean` proves second-moment convergence from fixed-threshold tail control and fourth moments; `L2FromVaryingTails.lean` handles varying laws; `L2FromPolynomialTails.lean` handles polynomial tails with logarithmic fourth-moment growth; `L2Norm.lean` transfers second moments to $L^2$ seminorms and variance, with its seminorm limit requiring only $L^2$ integrability; and `TailExpectation.lean` gives a separate one-sided first-moment bound from an exponential negative moment. These six files state complete theorems under distinct hypotheses and remain public peers. |
+| `BranchProc/Probability/MeasureTheory/Asymptotics` | Asymptotic logarithmic bounds for probability-valued sequences and small-deviation functions | `LogarithmicRate.lean` transfers finite products of exponential lower bounds and eventual power upper bounds to normalized logarithmic rates. `SmallDeviation.lean` defines `HasPowerLawSmallDeviationRate α C p` for any real function eventually positive near zero with $0 < α$, $C < 0$, and $ε ^ α * \log(p ε) \to C$ as $ε \downarrow 0$; its radius-scaling theorem is independent of a process or event. Both are independent of random-walk and stable-process structure. |
+| `BranchProc/Probability/MeasureTheory/SmallValue` | Positive probability of a strict sublevel event from an expectation bound | `Basic.lean` gives the general probability-space consequence $\int V\,dP < ρ \Rightarrow P(V<ρ)>0$ for measurable ENNReal-valued $V$; Poisson small-variation and entrance applications remain in `BranchProc/Probability/RandomMeasure/Poisson/JumpPath/`. |
+| `BranchProc/Probability/ConvergenceInDistribution` | Core weak-convergence interfaces | `Basic.lean`, `Portmanteau.lean`, `Mapping.lean`, `Independence.lean`, `DeterministicParameter.lean`, and `EscapingMixture.lean` remain direct peer interfaces: they define convergence compatibility, event bounds, continuous mappings, independent products, deterministic-coordinate products, and escaping finite mixtures. The càdlàg path-range result is grouped with other càdlàg path convergence interfaces under `CadlagPath/`. The related approximation principles are grouped under `Approximation/{AsymptoticEquivalence,Finite}.lean`; these are complete reusable results, so this semantic grouping does not use `Lemmas/`. The modules list their public declarations and state formulas and assumptions in their headers.
+| `BranchProc/Probability/Distributions/DomainOfAttraction` | General interfaces for normalized i.i.d. sums | `Basic.lean` defines attraction along explicit normalization and centering sequences; `Block.lean` transfers the limit to varying block lengths; `Centering.lean` derives zero mean when its hypotheses hold; `Normalization.lean` changes between eventually positive normalizations using `scaleₙ / scale'ₙ → r`, with limiting law pushed forward by `x ↦ r x`. This result applies to any probability limit and belongs at the general domain-of-attraction layer, not under stable norming or Mogulskii. |
 | `RandomWalk/FunctionalLimit/Stable/PathLaw` and `PathLimit` | Fixed-grid laws and `J₁` limits for stable-domain random walks | `PathLaw/EndpointGrid.lean` handles the stable limiting grid, while `PathLaw/WalkGrid.lean` derives the random-walk grid law directly from scalar domain-of-attraction data. `PathLimit/RandomWalk.lean` combines random-walk path-law convergence with the proved tightness criteria below, at, and above index one. The previous generic `Source` filenames were renamed to state the random-walk object explicitly. |
-| `Probability/Process/RandomWalk/Path/Block/Partition/CoreReturn` | Generic endpoint-core propagation, deterministic corridor gluing, and IID product bounds | The three modules require only a finite `StepBoundary` partition, positive spatial scale, IID increments where probability enters, and the finite-block core-return event. Mogul'skii-specific terminal-left lower-bound geometry and product assembly remain package-private under `SmallDeviation/Mogulskii/Lemmas/TerminalLeft/Partition/`; the generic source-grid and selected-cell interfaces live with the terminal-left path semantics. |
+| `BranchProc/Probability/Process/RandomWalk/Path/Block/Partition/CoreReturn` | Generic endpoint-core propagation, deterministic corridor gluing, and IID product bounds | The three modules require only a finite `StepBoundary` partition, positive spatial scale, IID increments where probability enters, and the finite-block core-return event. Mogul'skii-specific terminal-left lower-bound geometry and product assembly remain package-private under `SmallDeviation/Mogulskii/Lemmas/TerminalLeft/Partition/`; the generic source-grid and selected-cell interfaces live with the terminal-left path semantics. |
 | `RandomWalk/SmallDeviation/Mogulskii/Stable/Rate` | Exact centered horizontal-tube rate under a stable escape-rate hypothesis | `Upper.lean` gives the upper rate; `Lower/Liminf.lean` derives strict-subtube and optimized lower rates; `Lower/Limit.lean` identifies the rate limit. The endpoint-return block estimate is the public discrete transfer theorem at `Stable/Discrete/EscapeRateLowerBound.lean`; the positivity and real-log consequence remains internal at `Stable/Discrete/Lemmas/EscapeRateTubeLower.lean`, used by the rate-limit and discrete-range proof chains. |
 | `RandomWalk/Path/Skorokhod/TerminalLeft` | Terminal-left normalized random-walk paths and their Borel interfaces | `Basic.lean` defines the terminal-left path, its IID path law, endpoint and range identities, and the horizontal-tube event equivalence; `ContinuousBoundary.lean` characterizes and proves measurability of continuous-boundary corridor membership cell by cell. These source-path constructions are shared by Mogulskii and range small-deviation results, so they live with the random-walk Skorokhod path API. |
 | `RandomWalk/SmallDeviation/HorizontalTube` | `FiniteVarianceUpper/Basic.lean` formalizes Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*, Chapter 3, Lemma 3.2 | `Blocks/EndpointWindowProduct.lean` is the complete endpoint-window product interface; `Blocks/EventBridge.lean` owns finite-block event semantics and translation; the conditional-expectation steps are private in `Blocks/Lemmas/ConditionalProduct.lean`. `Blocks/UpperBound.lean` gives the finite-horizon IID upper bound. `Diffusive/`, `EndpointBand/`, `EndpointWindow/`, and `Kernel/` separate complete Donsker, endpoint, and killed-kernel interfaces. The finite-variance upper-bound derivation stays under `FiniteVarianceUpper/Lemmas/`; one-use endpoint-index and real-width floor arguments stay under `EndpointWindow/Lemmas/`. `Scaling.lean` gives the general horizontal-tube rescaling identity.
-| `RandomWalk/SmallDeviation/Entrance` | Entrance events, normal-domain estimates, and endpoint-corridor conclusions | `NormalDomainEvent.lean` exposes the finite moving-corridor event and its explicit partial-sum membership theorem; `NormalDomain.lean` owns the normal-domain first-diffusive-time entrance bounds. Finite-variance middle-corridor and endpoint results live under `FiniteVariance/`, with Donsker support under `FiniteVariance/Lemmas/InteriorDiffusive/` and the one-use finite-block composition for `EndpointCorridor.lean` under `FiniteVariance/Lemmas/EndpointBridge.lean`. The robust event and exponent-uniform entrance bound use Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring* (master's thesis, Fudan University, 2026), Appendix A.2, Lemma A.7 and Chapter 3, Lemma 3.5; their one-use proof chain remains under `Robust/Lemmas/`. The finite path, cyclic geometry, finite IID cover, and path-law transfer for the normal-domain argument are package-internal under `Lemmas/Rotation/`. Reusable cyclic-sum identities remain in `Algebra/BigOperators/CyclicReindex.lean`, finite product-measure reindexing in `MeasureTheory/Measure/Pi/FiniteReindexCover.lean`, and the finite-horizon IID survival inequality in `Fluctuation/SparreAndersen/Rotation/Probability.lean`. The reusable Donsker open-linear-ball estimates remain at `FunctionalLimit/Normal/PathLimit/LinearTube.lean`.
-| `RandomWalk/FunctionalLimit/Conditioned` | Independent public interfaces by subject: `FirstWindow/`, `Meander/`, `Survival/`, and `Transition/` | `FirstWindow/Existence.lean`, `BlockLaw.lean`, `Selection.lean`, and `Limit.lean` expose the complete existence, conditional block law, selected index/path law, and functional-limit results. The Bolthausen-specific prefix event and prefix measurability are proof inputs in `FirstWindow/Lemmas/PrefixEvent.lean`; the IID prefix/suffix factorization is under `FirstWindow/Lemmas/BlockFactorization.lean`; finite-time and finite-path convergence steps used by `Limit.lean` are grouped under `FirstWindow/Lemmas/Limit/`. The unused no-window probability corollary was removed after the final path-limit proof was confirmed to use the finite-cutoff approximations directly. The namespace remains `ProbabilityTheory.RandomWalk.FunctionalLimit.Conditioned` because these declarations belong to the shared conditioned-random-walk interface; moving proof steps changes module organization, not mathematical ownership. `Survival/` contains the conditioned law and scaling. `Transition/Event.lean` owns the sequence-level transition event, its normalized path corridor, grid-membership equivalences, and diffusive horizon. `Transition/Lemmas/Meander/CorridorProbability.lean` groups the convergence-to-corridor and corridor-to-conditional-probability steps used in Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*, Chapter 3, Lemma 3.5; its one-use open-meander Portmanteau step is private. The transition-specific finite-block encodings and prefix/suffix product calculations are used only in the robust entrance proof, so they belong in `SmallDeviation/Entrance/Robust/Lemmas/Edge/IndependentPrefixFactorization.lean`. That proof uses the general `iidSequenceLaw_measure_prefix_inter_block_eq_mul` API from `Probability/Sequence/IID/Blocks/Prefix.lean`; the transition-specific product identities stay internal. `Transition/DiffusiveLower.lean` keeps its one-use conditional-probability identity private beside the inverse-square estimate; the generic identity is Mathlib’s `ProbabilityTheory.cond_mul_eq_inter`. `Transition/` contains the remaining meander limit and diffusive lower bounds. |
-| `Probability/Process/HittingTime` | First declarations, population-overflow times, and their stopping-time properties | `Declarations.lean` builds event-indexed success times from Mathlib hitting times; `PopulationOverflow.lean` treats arbitrary set-valued processes and finite-set specializations, with no branching assumptions; `Geometric.lean` and `ObservableCandidates.lean` provide reusable event-time laws; root-indexed branching applications remain under `Probability/BranchingRandomWalk/Selection/`. |
-| `Probability/Process/Stopping/Selection` | Selection-aware stopping-time observations | `Ranked.lean` evaluates a generic finite rank selector at a stopping time; `Overflow.lean` extends population overflow to a causal finite selection process on arbitrary labels, with directly measurable size criteria and a countable-label convenience theorem. |
-| `Probability/Process/Parallel` and `Probability/Process/Stopping/Concurrent` | Generic unions of time-indexed set-valued processes and of processes started at stopping times | `Parallel/Basic.lean` defines the union of enabled candidate sets, and `Parallel/Finite.lean` gives the finite realization, its domain-flow measurability, and cardinality bounds. `Stopping/Concurrent/Basic.lean` places each age-indexed candidate at its observed start generation; `Finite.lean` gives the finite realization and its stopping-time measurability and cardinality results. These definitions have arbitrary index and state types; root-indexed populations and split schedules remain applications under `Probability/BranchingRandomWalk/`. The stopping-time layer follows Mathlib's `Filtration` and `Stopping` API owners. |
-| `Probability/Process/Subadditive` | Expected normalized limits for subadditive random arrays | `Expected.lean` reduces an integrable, mean-stationary subadditive array with a linear expected lower bound to [Mathlib's scalar Fekete lemma](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Subadditive.html). The result has no N-selection or branching-walk hypotheses, so it is owned here rather than under a particular speed application. |
-| `Probability/Process/Path`, `Probability/Process/TimeGrid`, and `Probability/Process/Brownian/AboveStart` | General path events, deterministic process-time grids, and their Brownian specializations | `TimeGrid/Ceiling.lean` gives the generic ceiling of an arbitrary extended nonnegative time functional by a finite monotone grid, with order, convergence, and measurability results; its selector uses Mathlib's `MeasureTheory.hittingBtwn`. `TimeGrid/UnitInterval.lean` and `TimeGrid/Expanding.lean` provide deterministic grids. The reusable density of the canonical inclusion $\mathbb Q_{\ge 0}\hookrightarrow\mathbb R_{\ge 0}$ is owned by `Topology/Order/NNReal/Rational.lean`, independent of process-time grids. `Path/FirstPassage/GridApproximation.lean` specializes the generic ceiling interface to continuous-path first passage and owns path-locality and reflection-continuity results. Brownian reflection at the selected time is in `Brownian/Reflection/FirstPassage/GridLaw.lean`; finite path observations use `hittingBtwn` directly in `Grid.lean`. `Path/FirstPassage/` also groups descending-hitting-time, reflection, and restart interfaces. `Path/AboveStart/FirstWindow/` owns the generic continuous-path time, running-minimum characterization, and uncentered/centered shift maps. `Brownian/AboveStart/FirstWindow/` contains Brownian-law specializations; its `Lemmas/` directory holds the finite-window boundary, existence, interior-return, and endpoint-return proof stages, while `Shift/` owns their Brownian continuity and cutoff-limit consequences. The namespaces and module paths therefore separate general path constructions from process-specific laws. Random-walk path foundations are grouped into `Path/Adapted/` (filtration and martingale), `Path/Event/` (drawdown, survival, oscillation, and last sign change), and `Path/Representation/` (càdlàg paths, interpolation, and scaling); the `Basic`, `Window`, and `Skorokhod` entry modules remain at the root. |
-| `Topology/Order/NNReal` | Order-topological facts for nonnegative real coordinates | `Rational.lean` proves density of the canonical map $\mathbb Q_{\ge 0}\to\mathbb R_{\ge 0}$ and chooses a nonnegative rational strictly between two ordered nonnegative reals. These statements are independent of probability processes and provide the countable dense evaluation coordinates used by continuous-path laws. |
-| `Topology/Cadlag/Skorokhod` | Reusable topology and geometry for càdlàg paths with the Skorokhod metric | Public interfaces are grouped under `Compactness/`, `Corridor/`, `EDistance/`, `Evaluation/`, `Maps/`, `Oscillation/`, `Path/`, and `TimeChange/`. Under `Evaluation/`, `Basic.lean` states continuity at continuity times, `Integral.lean` owns continuity of bounded-continuous integral functionals, `Measurable.lean` owns fixed-time Borel evaluation, and `Joint.lean` owns variable-time Borel evaluation. The fixed-time and joint measurability results now cover arbitrary metric Borel state spaces. `Maps/Continuous.lean` owns the continuous embedding from continuous paths into Skorokhod space; its measurability follows from continuity without a second-countability assumption on the state space. `Topology.lean` remains the subject-level topology interface. `TimeChange/FinitePartition/` owns the piecewise-affine clock matching finite partitions and the resulting step-path and logarithmic-distortion bounds; the one-use secant-slope estimate and its proof chain are grouped under `FinitePartition/Lemmas/`. `TimeChange/Limit/` groups the summable-distortion convergence chain; `EDistance/Logarithmic/Completion/` groups the aligned Cauchy construction, subsequence extraction, limit identification, and completeness theorem. These are complete reusable convergence results, so they are grouped by mathematical role rather than under `Lemmas/`. |
+| `RandomWalk/SmallDeviation/Entrance` | Entrance events, normal-domain estimates, and endpoint-corridor conclusions | `NormalDomainEvent.lean` exposes the finite moving-corridor event and its explicit partial-sum membership theorem; `NormalDomain.lean` owns the normal-domain first-diffusive-time entrance bounds. Finite-variance middle-corridor and endpoint results live under `FiniteVariance/`, with Donsker support under `FiniteVariance/Lemmas/InteriorDiffusive/` and the one-use finite-block composition for `EndpointCorridor.lean` under `FiniteVariance/Lemmas/EndpointBridge.lean`. The robust event and exponent-uniform entrance bound use Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring* (master's thesis, Fudan University, 2026), Appendix A.2, Lemma A.7 and Chapter 3, Lemma 3.5; their one-use proof chain remains under `Robust/Lemmas/`. The finite path, cyclic geometry, finite IID cover, and path-law transfer for the normal-domain argument are package-internal under `Lemmas/Rotation/`. Reusable cyclic-sum identities remain in `BranchProc/Algebra/BigOperators/CyclicReindex.lean`, finite product-measure reindexing in `BranchProc/MeasureTheory/Measure/Pi/FiniteReindexCover.lean`, and the finite-horizon IID survival inequality in `Fluctuation/SparreAndersen/Rotation/Probability.lean`. The reusable Donsker open-linear-ball estimates remain at `FunctionalLimit/Normal/PathLimit/LinearTube.lean`.
+| `RandomWalk/FunctionalLimit/Conditioned` | Independent public interfaces by subject: `FirstWindow/`, `Meander/`, `Survival/`, and `Transition/` | `FirstWindow/Existence.lean`, `BlockLaw.lean`, `Selection.lean`, and `Limit.lean` expose the complete existence, conditional block law, selected index/path law, and functional-limit results. The Bolthausen-specific prefix event and prefix measurability are proof inputs in `FirstWindow/Lemmas/PrefixEvent.lean`; the IID prefix/suffix factorization is under `FirstWindow/Lemmas/BlockFactorization.lean`; finite-time and finite-path convergence steps used by `Limit.lean` are grouped under `FirstWindow/Lemmas/Limit/`. The unused no-window probability corollary was removed after the final path-limit proof was confirmed to use the finite-cutoff approximations directly. The namespace remains `BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Conditioned` because these declarations belong to the shared conditioned-random-walk interface; moving proof steps changes module organization, not mathematical ownership. `Survival/` contains the conditioned law and scaling. `Transition/Event.lean` owns the sequence-level transition event, its normalized path corridor, grid-membership equivalences, and diffusive horizon. `Transition/Lemmas/Meander/CorridorProbability.lean` groups the convergence-to-corridor and corridor-to-conditional-probability steps used in Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*, Chapter 3, Lemma 3.5; its one-use open-meander Portmanteau step is private. The transition-specific finite-block encodings and prefix/suffix product calculations are used only in the robust entrance proof, so they belong in `SmallDeviation/Entrance/Robust/Lemmas/Edge/IndependentPrefixFactorization.lean`. That proof uses the general `iidSequenceLaw_measure_prefix_inter_block_eq_mul` API from `BranchProc/Probability/Sequence/IID/Blocks/Prefix.lean`; the transition-specific product identities stay internal. `Transition/DiffusiveLower.lean` keeps its one-use conditional-probability identity private beside the inverse-square estimate; the generic identity is Mathlib’s `ProbabilityTheory.cond_mul_eq_inter`. `Transition/` contains the remaining meander limit and diffusive lower bounds. |
+| `BranchProc/Probability/Process/HittingTime` | First declarations, population-overflow times, and their stopping-time properties | `Declarations.lean` builds event-indexed success times from Mathlib hitting times; `PopulationOverflow.lean` treats arbitrary set-valued processes and finite-set specializations, with no branching assumptions; `Geometric.lean` and `ObservableCandidates.lean` provide reusable event-time laws; root-indexed branching applications remain under `BranchProc/Probability/BranchingRandomWalk/Selection/`. |
+| `BranchProc/Probability/Process/Stopping/Selection` | Selection-aware stopping-time observations | `Ranked.lean` evaluates a generic finite rank selector at a stopping time; `Overflow.lean` extends population overflow to a causal finite selection process on arbitrary labels, with directly measurable size criteria and a countable-label convenience theorem. |
+| `BranchProc/Probability/Process/Parallel` and `BranchProc/Probability/Process/Stopping/Concurrent` | Generic unions of time-indexed set-valued processes and of processes started at stopping times | `Parallel/Basic.lean` defines the union of enabled candidate sets, and `Parallel/Finite.lean` gives the finite realization, its domain-flow measurability, and cardinality bounds. `Stopping/Concurrent/Basic.lean` places each age-indexed candidate at its observed start generation; `Finite.lean` gives the finite realization and its stopping-time measurability and cardinality results. These definitions have arbitrary index and state types; root-indexed populations and split schedules remain applications under `BranchProc/Probability/BranchingRandomWalk/`. The stopping-time layer follows Mathlib's `Filtration` and `Stopping` API owners. |
+| `BranchProc/Probability/Process/Subadditive` | Expected normalized limits for subadditive random arrays | `Expected.lean` reduces an integrable, mean-stationary subadditive array with a linear expected lower bound to [Mathlib's scalar Fekete lemma](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Subadditive.html). The result has no N-selection or branching-walk hypotheses, so it is owned here rather than under a particular speed application. |
+| `BranchProc/Probability/Process/Path`, `BranchProc/Probability/Process/TimeGrid`, and `BranchProc/Probability/Process/Brownian/AboveStart` | General path events, deterministic process-time grids, and their Brownian specializations | `TimeGrid/Ceiling.lean` gives the generic ceiling of an arbitrary extended nonnegative time functional by a finite monotone grid, with order, convergence, and measurability results; its selector uses Mathlib's `MeasureTheory.hittingBtwn`. `TimeGrid/UnitInterval.lean` and `TimeGrid/Expanding.lean` provide deterministic grids. The reusable density of the canonical inclusion $\mathbb Q_{\ge 0}\hookrightarrow\mathbb R_{\ge 0}$ is owned by `BranchProc/Topology/Order/NNReal/Rational.lean`, independent of process-time grids. `Path/FirstPassage/GridApproximation.lean` specializes the generic ceiling interface to continuous-path first passage and owns path-locality and reflection-continuity results. Brownian reflection at the selected time is in `Brownian/Reflection/FirstPassage/GridLaw.lean`; finite path observations use `hittingBtwn` directly in `Grid.lean`. `Path/FirstPassage/` also groups descending-hitting-time, reflection, and restart interfaces. `Path/AboveStart/FirstWindow/` owns the generic continuous-path time, running-minimum characterization, and uncentered/centered shift maps. `Brownian/AboveStart/FirstWindow/` contains Brownian-law specializations; its `Lemmas/` directory holds the finite-window boundary, existence, interior-return, and endpoint-return proof stages, while `Shift/` owns their Brownian continuity and cutoff-limit consequences. The namespaces and module paths therefore separate general path constructions from process-specific laws. Random-walk path foundations are grouped into `Path/Adapted/` (filtration and martingale), `Path/Event/` (drawdown, survival, oscillation, and last sign change), and `Path/Representation/` (càdlàg paths, interpolation, and scaling); the `Basic`, `Window`, and `BranchProc.Skorokhod` entry modules remain at the root. |
+| `BranchProc/Topology/Order/NNReal` | Order-topological facts for nonnegative real coordinates | `Rational.lean` proves density of the canonical map $\mathbb Q_{\ge 0}\to\mathbb R_{\ge 0}$ and chooses a nonnegative rational strictly between two ordered nonnegative reals. These statements are independent of probability processes and provide the countable dense evaluation coordinates used by continuous-path laws. |
+| `BranchProc/Topology/Cadlag/Skorokhod` | Reusable topology and geometry for càdlàg paths with the Skorokhod metric | Public interfaces are grouped under `Compactness/`, `Corridor/`, `EDistance/`, `Evaluation/`, `Maps/`, `Oscillation/`, `Path/`, and `TimeChange/`. Under `Evaluation/`, `Basic.lean` states continuity at continuity times, `Integral.lean` owns continuity of bounded-continuous integral functionals, `Measurable.lean` owns fixed-time Borel evaluation, and `Joint.lean` owns variable-time Borel evaluation. The fixed-time and joint measurability results now cover arbitrary metric Borel state spaces. `Maps/Continuous.lean` owns the continuous embedding from continuous paths into Skorokhod space; its measurability follows from continuity without a second-countability assumption on the state space. `Topology.lean` remains the subject-level topology interface. `TimeChange/FinitePartition/` owns the piecewise-affine clock matching finite partitions and the resulting step-path and logarithmic-distortion bounds; the one-use secant-slope estimate and its proof chain are grouped under `FinitePartition/Lemmas/`. `TimeChange/Limit/` groups the summable-distortion convergence chain; `EDistance/Logarithmic/Completion/` groups the aligned Cauchy construction, subsequence extraction, limit identification, and completeness theorem. These are complete reusable convergence results, so they are grouped by mathematical role rather than under `Lemmas/`. |
 | `BranchingProcessTest` | Tests for the production library | Test modules are grouped by topic. Mogul'skii tests use `Mogulskii/{Axiom,Path,PathClass,Rates,Regression}/`; stable tests use `Attraction/`, `PathLaw/`, `RandomWalk/`, and `SmallDeviation/`; selected-path endpoint tests use `Branching/Selection/NSelection/EndpointDeviation/`; first-split tests use `Branching/Population/Processes/StepSelection/SplitTime/`; the generic bounded-split test uses `Branching/Step/Selection/`. `scripts/run-all-lean-tests.py` and CI log paths follow these locations. |
-| `Combinatorics/BranchingWalk/Basic` | Shared data and basic branching-walk operations | `Genealogy/` contains ancestor, descendant, and generation-size results; `Position/` contains displacement and position maps; `Sibling/` contains parent/sibling relations and closure properties; `Survival/` contains realized-particle and path-survival predicates; `Ordering/` contains orderability. `Definitions.lean` and `Map.lean` remain directly under `Basic/` as shared foundations. |
-| `Combinatorics/BranchingWalk/Step/Selection` | Deterministic operations on finite selections of offspring slots | `Finite.lean` defines finite selections; `Potential.lean` defines first-child-preserving potential cutoffs; `Split.lean` defines the event that a selected step retains at least two children; `Slot.lean` gives slot-order interfaces; `FiniteSlot.lean` encodes capacity-two selections as binary offspring steps. |
-| `Combinatorics/BranchingWalk/Genealogy` | Infinite lineages and permanent survival of rooted branching walks | `Survival.lean` defines finite-depth survival, arbitrary-depth descendants, and an infinite surviving lineage; under finite children at every surviving prefix of the specified root it proves `HasArbitrarilyDeepDescendant root ↔ HasInfiniteLineage root`. The proof directly uses Mathlib’s `exists_seq_forall_proj_of_forall_finite` inverse-system form of Kőnig’s infinity lemma (pinned revision `380f2aafb622cb2c1c93dac545b6389083c68c51`). This is a complete subject interface, separate from the finite ancestor/descendant and generation-size operations in `Basic/Genealogy/`; its local proof is contained in the result, so a `Lemmas/` subtree is not needed. |
-| `Combinatorics/BranchingWalk/Population/Candidates` | Deterministic root-indexed candidates and admissibility for a generation | `Generation.lean` defines the surviving child-address set of a finite parent population and connects it to the generic offspring-address set. `ExponentialWeight.lean` proves that finite negative exponential offspring weight makes its real-position lower sections finite, without a probability law or measurable-space assumption. The field-observable specialization and domain-flow measurability result belong in `Probability/BranchingRandomWalk/Population/Candidates/RootIndexed/`. |
-| `Probability/BranchingRandomWalk/Population/Candidates` | Candidate populations in a root-indexed branching-random-walk field | `Prefix.lean` and `MultiRoot.lean` define finite child candidates; `Ordering.lean` and `Leftmost.lean` rank them by particle position and address; `FullChildren.lean` and `FullSelection.lean` compare finite slot truncations with the full offspring set. `RootIndexed/RealPosition.lean` connects the deterministic real-position lower-finiteness theorem to the generation-truncated field observable, while `RootIndexed/Measurability.lean` and `Adapted.lean` prove fixed-parent and adapted candidate measurability. The one-use finite-prefix comparison chain is in `Lemmas/FullSelection.lean`. |
-| `Combinatorics/Selection/NSelection` | Generic deterministic capacity-`N` selection | `Basic.lean` defines selectors on arbitrary candidate sets; `Mechanism/` gives ordered first-`N` rules, value ranking, and order transport; `Matching/` gives generic Hall and equal-rank criteria. These definitions use sets, finite sets, and order and carry no measurable-space, branching-genealogy, offspring, or generation data. |
-| ``Combinatorics/BranchingWalk/Selection/`NSelection` | Capacity-`N` selection applied to deterministic branching walks | `Walk/` defines the generation recursion from offspring sets and the resulting cloud, frontier, and speed; `Coupling/` proves cloud, offspring, and pathwise comparisons. The generic selector is imported from `Combinatorics/Selection/NSelection`; this subtree is where it acquires branching-walk semantics. |
-| `MeasureTheory/Selection` | Measurable environment-dependent and domain-flow-adapted selection | `Random.lean` defines general set-valued and capacity-$N$ mechanisms; `Finite/{Basic,Causal,ByValue}.lean` gives finite-input, domain-flow, and measurable value-ranked forms; `NSelection/` proves measurability of generic ranked capacity-$N$ selectors; `Causal.lean` handles arbitrary candidate sets; `Process.lean` forms measurable selected populations. These types use measurable candidate spaces and information domains without branching data. Root-indexed and cloud-coupling applications remain under `Probability/BranchingRandomWalk/Selection/`; the generic causal finite-selection overflow stopping time belongs under `Probability/Process/Stopping/Selection/Overflow.lean`. |
-| `MeasureTheory/BranchingWalk/Step/Selection` | Measurability of operations on finite offspring selections | `FirstN.lean`, `Potential.lean`, `Slot.lean`, and `Split.lean` prove measurability for the corresponding deterministic operations; `FiniteSlot.lean` proves measurability of the binary-slot offspring encoding. |
-| `Probability/BranchingRandomWalk/Spine` | Spine random walks, many-to-one identities, and tube moments | `ManyToOne/`, `RandomWalk/`, `PointMeasure/`, and `Tilted/` group the corresponding public constructions. `Path/` groups lineage-generation observables, many-to-one identities, and second-moment results by subject; `Path/SecondMoment/Basic.lean` owns pathwise diagonal/off-diagonal and MRCA decompositions, while `Path/SecondMoment/SubtreeLaws.lean` owns distinct-child subtree laws and integrated second-moment identities. The IID finite-history integral recursions belong to the general random-walk path interface at `Probability/Process/RandomWalk/Path/Measure.lean`; Spine modules import them for their proof chains. `Tube/` groups corridor and tube-specific second-moment estimates; within `Tube/MRCA/`, `Expansion.lean` handles path-level corridor splitting, `Prefix.lean` factors weighted ancestral-prefix observables, and `PositiveDepth.lean` defines and bounds the affine-tube contribution at every MRCA depth, including the root split at depth zero. `MRCA/Lemmas/ChildPairBound.lean` contains the technical shifted-corridor stages for the root-split term. `ActualContribution.lean` connects the path-level decomposition to the depth-indexed contribution. The declaration namespaces remain rooted at `ProbabilityTheory.BranchingRandomWalk.Spine`. |
-| `Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/SelectedPath/GrowthTrial/FiniteSlot` | Finite-slot coupling and growth estimates for the endpoint-deviation selected-path construction | `Offspring.lean` owns the cutoff offspring law and supercriticality; `Coupling.lean` identifies its population with the binary-address process and proves the iid row law; `Moments.lean` gives the first- and second-moment recursions; `Growth.lean` proves finite-horizon growth. `Lemmas/Coding.lean` contains only one-use address-coding support. |
-| `Probability/RandomMeasure` | General transformations of laws on measure-valued spaces | `ExponentialTilt.lean` is the exponential weighted-image law for an arbitrary random measure; it does not require a counting measure or a point-process finiteness condition. Poisson random measures remain grouped in `Poisson/`. |
-| `Probability/RandomMeasure/Poisson` | Poisson random measures and their public probability interfaces | `RandomMeasure/Basic.lean`, `Evaluation.lean`, and `Independence.lean` expose the realized measure, evaluation laws, and disjoint-set independence; their shared proof support is in `RandomMeasure/Lemmas.lean`. `Integration/`, `Intensity/`, `JumpPath/`, and `Realization/` group integration identities, support and time-mark facts, path bounds, and finite-jump configurations. `PointFamily/` separates the partition and canonical construction, block independence, piece sums, and thinning. The declarations retain the `ProbabilityTheory` namespace. |
-| `Probability/Process/Brownian` | Brownian-process construction, continuous path laws, and support | `Construction/Existence.lean` constructs the Gaussian pre-Brownian process from the random-walk path limit and uses BrownianMotion's general continuous-modification construction; `PathLaw/ContinuousModification.lean` provides the measurable continuous-path-valued representative used by path-law arguments. The former local fourth-moment modification modules were removed as subsumed by BrownianMotion. `PathLaw/` groups continuous versions and path-space laws; `Scaling/`, `Marginal/`, and `Support/` own the corresponding interfaces. `Reflection/` is divided into `Path/`, `FirstPassage/`, and `Descending/` families. `FirstPassage/Grid.lean` uses Mathlib's generic `hittingBtwn` for finite observations; `GridLaw.lean` contains the Brownian-law theorem for the separate path first-passage grid approximation.
-| `Probability/Process/Stable/PathLaw` | Càdlàg path laws for stable clock processes and stable Lévy processes | `Basic.lean` states the general stable-clock path-law interface; `UnitInterval.lean` constructs its canonical finite-horizon law. `Concatenation.lean` builds a full-time process from i.i.d. unit blocks, and `FullProcess.lean` proves independent increments and stable increment laws. `MonotoneGrid.lean` extends strict finite-grid laws to grids with repeated times; `LinearTube.lean` proves positive mass of Gaussian stable path balls around linear paths. These are complete reusable path-law constructions and theorems; their module-local grid and bridge computations remain private. |
-| `Probability/Process/Stable/SmallDeviation/EscapeRate` | Stable-process range, corridor, endpoint, and path-law escape rates | `Basic.lean` proves the rational-time range escape rate; `Corridor.lean` transfers its constant to centered and shifted corridors; `Endpoint.lean` treats the left-open, right-closed terminal window. `Law.lean` proves uniqueness of the rate constant from the increment law. `PathLaw/Basic.lean` defines the finite-horizon tube and rate predicate, while `PathLaw/Transfer.lean` transfers the process-level result to a stable-clock path law. The comparison and positivity calculations remain private within their theorem modules. |
-| `Probability/Process/Stable/SmallDeviation` | Stable-process small-deviation event interfaces and probability comparisons | The subject root owns the rational range tube, block endpoint-bin lower bound, corridor/range logarithmic comparison, shifted-corridor entrance comparison, and endpoint-constrained comparison. `Blocks/` owns stable time-space rescaling and adjacent-block entrance factorization; these complete stable-process event interfaces are distinct from the theorem-specific construction modules under `Blocks/Lower/` and `Blocks/Upper/`. `EscapeRate/` owns the process-level limits and finite-horizon path-law transfer. |
-| `Probability/Process/Path/Skorokhod/Corridor/UniformBlocks` | Finite uniform partitions of path corridors | `Basic.lean` owns the uniform rational block clock, translated block paths, tube events, and their structural/measurability facts; `Prefix.lean` owns stopped prefix paths and their block increments; `Events.lean` owns the corresponding measurable block and prefix events. `Gluing.lean` defines path-space corridors and proves endpoint-bin concatenation; `Cover.lean` groups rational-time block coverage with the resulting whole-path corridor and tube comparisons. `Probability/{Bounds,Independence,Stationarity}.lean` state general product bounds, block-path independence, and equality in law under independent stationary increments. Stable lower-bound clients apply the generic `IsOrderedMonoid.pow_le_of_mul_le_succ` recurrence directly to these prefix-event probabilities; no event-specific wrapper is kept. `Feedback/{Basic,FullPath,Probability}.lean` define adaptive endpoint-selected events, transfer rational bounds to càdlàg paths, and prove the corresponding probability lower bounds. |
-| `Probability/Process/RandomWalk/FunctionalLimit/Stable` | Stable-domain path-law convergence and tightness | `PathLaw/` groups endpoint-grid identification, subsequential law construction, process-law construction, and convergence. `Tightness/` groups block tails, local oscillation, partition bounds, compact-range control, and the resulting tightness theorem. The finite-dimensional endpoint theorem and centering conditions remain at the subject root. |
-| `Probability/Process/Brownian/SmallDeviation/Range` | Brownian range small-width probability bounds and their exponential rate | `EscapeConstant.lean` gives the standard Brownian path-law escape coefficient; `FiniteCover.lean` gives the fixed finite-corridor spectral estimate; `UpperRate.lean` derives the small-width logarithmic upper rate. Their theorem-specific transfer and limit calculations are grouped under the single `Lemmas/` tree: `FiniteCoverTransfer.lean` supplies the Donsker and Rademacher spectral-limit chain, and `UpperRate.lean` supplies positivity and exponential-limit steps. These are imported with `import all` as non-reusable proof support. Mathlib owns the Brownian process-law assumptions, with `IsBrownianReal` adding almost-sure path continuity to `IsPreBrownianReal`; it does not provide these project-specific small-deviation results ([Mathlib Brownian-motion API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/BrownianMotion/Basic.html)). The finite-time Rademacher range and rounded-corridor survival estimates live under `RandomWalk/Rademacher/FiniteInterval/Range/`; the general finite-block Donsker comparison lives under `RandomWalk/SmallDeviation/Range/BlockDonsker.lean`. |
-| `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Rate` | Public normal-domain small-deviation rate results | `Endpoint/` groups endpoint bands, windows, and parameter selection; `Endpoint/Selection/Basic.lean` is the public sharp-rate conclusion, while its floor choices and fixed-parameter proof step are in `Endpoint/Selection/Lemmas/FixedParameters.lean`. `Partition/{Finite,Cover}.lean` exposes complete Gaussian-partition and interval-cover lower-rate interfaces, not one-use proof steps. In `Bounds/`, `{Lower,Upper,SharpUpper,StrictInterior}.lean` contains complete rate-transfer and tube-bound results; the finite-cover block estimate, parameter choice, and logarithmic transfer used only for `SharpUpper` remain under `Bounds/Lemmas/SharpUpper/`. The declarations keep their existing Mogulskii namespace because their mathematical ownership is unchanged. |
-| `Probability/Process/RandomWalk/SmallDeviation/HorizontalTube/EndpointBand` and `Probability/Process/RandomWalk/SmallDeviation/HorizontalTube/EndpointWindow` | Generic endpoint windows, translated endpoint bridges, killed-kernel iteration, path-law transfer, and Donsker transfer | `EndpointWindow/Basic.lean` is the single owner of measurable strict block and return events with independent mesh spacing and window half-width. `EndpointWindow/Iteration.lean` gives their generic return-kernel bounds; `EndpointWindow/PathLawTransfer.lean` transfers finite families of open endpoint-window masses through a path-law limit and gives the resulting seven-window tube lower bound, without stable-process assumptions; `Donsker/AlongScale.lean` transfers them along varying block horizons and scales. The integer- and real-width finite-variance lower bounds are in `FiniteVarianceLower.lean` and `RealWidthLower.lean`. `EndpointBand/Basic.lean` owns translated corridor and bridge events, their scaling and measurability, and the inclusion into killed bridges; `Iteration.lean` composes return windows with a translated exit bridge, while `Donsker/Normalized.lean` gives the centered unit-variance specialization. The seven-shift selector and the floor-rounding event inclusion are proof support under `EndpointWindow/Lemmas/`. These event and probability interfaces have no Mogul'skii scale assumptions and belong to `HorizontalTube/`. The seven-window spectral construction and its one-use conversion to centered unit-variance block probabilities remain proof support under `Mogulskii/Lemmas/EndpointBands/`; the finite-state spectral model remains under `RandomWalk/Rademacher/FiniteInterval/`, and Brownian range estimates under `Probability/Process/Brownian/SmallDeviation/Range/`.
-| `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/Endpoint/BandTransfer` | Stable path-law and discrete endpoint-band lower bounds | `Rate.lean` owns the stable-process endpoint-rate input. `Lower/CellBridge.lean` is the public discrete core-return bound used by the entrance and partition clients. The one-use endpoint-mass and path-limit transfers, stable return-block chain, and balanced-block specialization are grouped in `Lower/Lemmas/{EndpointMass,PathLimit,StableReturnBlocks,BalancedBlocks}.lean`. The reusable partition limit stays in `Analysis/Asymptotics/Scale/Block/Partition.lean`; open-corridor mass transfer uses the shared `measure_skorokhodCorridorEndsIn_le_liminf` API, which delegates to Mathlib's open-set Portmanteau theorem.
-| `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/Endpoint` | One-block endpoint events and the stable endpoint contribution to tube probabilities | the generic block-gluing iteration is owned by `HorizontalTube/EndpointWindow/Iteration`; its stable-specific scaling and block-count adapters are lemmas under `Endpoint/Lemmas/Return.lean` because no production module uses them; `StablePathLaw.lean` packages the stable-process endpoint-corridor input with the generic path-law transfer owned under `HorizontalTube/EndpointWindow/`; `Upper.lean` and `StrictStable.lean` give the endpoint-based upper bound and its strict-stability consequences. The one-use conversion from a strict endpoint-mass bound to a geometric block base is under `Endpoint/Lemmas/StrictStableMass.lean`; `BandTransfer/` separates the sharp stable endpoint-mass estimates and discrete cell-bridge chain.
-| `Probability/Process/RandomWalk/Fluctuation/SparreAndersen` | Reusable finite IID fluctuation identities and survival estimates | `Rotation/` contains the cyclic cover and probability inequality; `Composition/` contains the probability identities and endpoint expansions; `Combinatorics/Sequence/CyclicGap/` owns the generic cyclic-gap data and weighted composition reindexing, with its inverse proof under `Lemmas/`. `Survival/` contains the coefficient recurrence and finite-variance lower bound; their one-use proof chains are under `Survival/Lemmas/`. |
-| `Probability/Process/RandomWalk/Rademacher` | Results for the simple symmetric random walk | `Basic.lean`, `ConditionedPathLaw.lean`, and `LastSignChange.lean` are peer interfaces for the walk, its conditioned path law, and its last-sign-change index; `FiniteInterval/` owns the killed finite-interval model and its lattice path/range coordinates. `FiniteInterval/Range/Probability.lean` gives the finite-time oscillation-to-interval-survival bounds, and `FiniteInterval/Range/Corridor/Survival.lean` gives the rounded-corridor path and spectral estimates. `FiniteInterval/Spectral/Survival/Asymptotics/` groups variable-width survival log limits for arbitrary interior starts and centered tubes. `Terminal/` groups the terminal-path construction and convergence steps. Generic centered-lattice rounding used by these variable-scale results is owned by `Analysis/Asymptotics/Scale/CenteredInterval.lean`. |
+| `BranchProc/Combinatorics/BranchingWalk/Basic` | Shared data and basic branching-walk operations | `Genealogy/` contains ancestor, descendant, and generation-size results; `Position/` contains displacement and position maps; `Sibling/` contains parent/sibling relations and closure properties; `Survival/` contains realized-particle and path-survival predicates; `Ordering/` contains orderability. `Definitions.lean` and `Map.lean` remain directly under `Basic/` as shared foundations. |
+| `BranchProc/Combinatorics/BranchingWalk/Step/Selection` | Deterministic operations on finite selections of offspring slots | `Finite.lean` defines finite selections; `Potential.lean` defines first-child-preserving potential cutoffs; `Split.lean` defines the event that a selected step retains at least two children; `Slot.lean` gives slot-order interfaces; `FiniteSlot.lean` encodes capacity-two selections as binary offspring steps. |
+| `BranchProc/Combinatorics/BranchingWalk/Genealogy` | Infinite lineages and permanent survival of rooted branching walks | `Survival.lean` defines finite-depth survival, arbitrary-depth descendants, and an infinite surviving lineage; under finite children at every surviving prefix of the specified root it proves `HasArbitrarilyDeepDescendant root ↔ HasInfiniteLineage root`. The proof directly uses Mathlib’s `exists_seq_forall_proj_of_forall_finite` inverse-system form of Kőnig’s infinity lemma (pinned revision `380f2aafb622cb2c1c93dac545b6389083c68c51`). This is a complete subject interface, separate from the finite ancestor/descendant and generation-size operations in `Basic/Genealogy/`; its local proof is contained in the result, so a `Lemmas/` subtree is not needed. |
+| `BranchProc/Combinatorics/BranchingWalk/Population/Candidates` | Deterministic root-indexed candidates and admissibility for a generation | `Generation.lean` defines the surviving child-address set of a finite parent population and connects it to the generic offspring-address set. `ExponentialWeight.lean` proves that finite negative exponential offspring weight makes its real-position lower sections finite, without a probability law or measurable-space assumption. The field-observable specialization and domain-flow measurability result belong in `BranchProc/Probability/BranchingRandomWalk/Population/Candidates/RootIndexed/`. |
+| `BranchProc/Probability/BranchingRandomWalk/Population/Candidates` | Candidate populations in a root-indexed branching-random-walk field | `Prefix.lean` and `MultiRoot.lean` define finite child candidates; `Ordering.lean` and `Leftmost.lean` rank them by particle position and address; `FullChildren.lean` and `FullSelection.lean` compare finite slot truncations with the full offspring set. `RootIndexed/RealPosition.lean` connects the deterministic real-position lower-finiteness theorem to the generation-truncated field observable, while `RootIndexed/Measurability.lean` and `Adapted.lean` prove fixed-parent and adapted candidate measurability. The one-use finite-prefix comparison chain is in `Lemmas/FullSelection.lean`. |
+| `BranchProc/Combinatorics/Selection/NSelection` | Generic deterministic capacity-`N` selection | `Basic.lean` defines selectors on arbitrary candidate sets; `Mechanism/` gives ordered first-`N` rules, value ranking, and order transport; `Matching/` gives generic Hall and equal-rank criteria. These definitions use sets, finite sets, and order and carry no measurable-space, branching-genealogy, offspring, or generation data. |
+| ``BranchProc/Combinatorics/BranchingWalk/Selection/`NSelection` | Capacity-`N` selection applied to deterministic branching walks | `Walk/` defines the generation recursion from offspring sets and the resulting cloud, frontier, and speed; `Coupling/` proves cloud, offspring, and pathwise comparisons. The generic selector is imported from `BranchProc/Combinatorics/Selection/NSelection`; this subtree is where it acquires branching-walk semantics. |
+| `BranchProc/MeasureTheory/Selection` | Measurable environment-dependent and domain-flow-adapted selection | `Random.lean` defines general set-valued and capacity-$N$ mechanisms; `Finite/{Basic,Causal,ByValue}.lean` gives finite-input, domain-flow, and measurable value-ranked forms; `NSelection/` proves measurability of generic ranked capacity-$N$ selectors; `Causal.lean` handles arbitrary candidate sets; `Process.lean` forms measurable selected populations. These types use measurable candidate spaces and information domains without branching data. Root-indexed and cloud-coupling applications remain under `BranchProc/Probability/BranchingRandomWalk/Selection/`; the generic causal finite-selection overflow stopping time belongs under `BranchProc/Probability/Process/Stopping/Selection/Overflow.lean`. |
+| `BranchProc/MeasureTheory/BranchingWalk/Step/Selection` | Measurability of operations on finite offspring selections | `FirstN.lean`, `Potential.lean`, `Slot.lean`, and `Split.lean` prove measurability for the corresponding deterministic operations; `FiniteSlot.lean` proves measurability of the binary-slot offspring encoding. |
+| `BranchProc/Probability/BranchingRandomWalk/Spine` | Spine random walks, many-to-one identities, and tube moments | `ManyToOne/`, `RandomWalk/`, `PointMeasure/`, and `Tilted/` group the corresponding public constructions. `Path/` groups lineage-generation observables, many-to-one identities, and second-moment results by subject; `Path/SecondMoment/Basic.lean` owns pathwise diagonal/off-diagonal and MRCA decompositions, while `Path/SecondMoment/SubtreeLaws.lean` owns distinct-child subtree laws and integrated second-moment identities. The IID finite-history integral recursions belong to the general random-walk path interface at `BranchProc/Probability/Process/RandomWalk/Path/Measure.lean`; Spine modules import them for their proof chains. `Tube/` groups corridor and tube-specific second-moment estimates; within `Tube/MRCA/`, `Expansion.lean` handles path-level corridor splitting, `Prefix.lean` factors weighted ancestral-prefix observables, and `PositiveDepth.lean` defines and bounds the affine-tube contribution at every MRCA depth, including the root split at depth zero. `MRCA/Lemmas/ChildPairBound.lean` contains the technical shifted-corridor stages for the root-split term. `ActualContribution.lean` connects the path-level decomposition to the depth-indexed contribution. The declaration namespaces remain rooted at `BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine`. |
+| `BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/SelectedPath/GrowthTrial/FiniteSlot` | Finite-slot coupling and growth estimates for the endpoint-deviation selected-path construction | `Offspring.lean` owns the cutoff offspring law and supercriticality; `Coupling.lean` identifies its population with the binary-address process and proves the iid row law; `Moments.lean` gives the first- and second-moment recursions; `Growth.lean` proves finite-horizon growth. `Lemmas/Coding.lean` contains only one-use address-coding support. |
+| `BranchProc/Probability/RandomMeasure` | General transformations of laws on measure-valued spaces | `ExponentialTilt.lean` is the exponential weighted-image law for an arbitrary random measure; it does not require a counting measure or a point-process finiteness condition. Poisson random measures remain grouped in `Poisson/`. |
+| `BranchProc/Probability/RandomMeasure/Poisson` | Poisson random measures and their public probability interfaces | `RandomMeasure/Basic.lean`, `Evaluation.lean`, and `Independence.lean` expose the realized measure, evaluation laws, and disjoint-set independence; their shared proof support is in `RandomMeasure/Lemmas.lean`. `Integration/`, `Intensity/`, `JumpPath/`, and `Realization/` group integration identities, support and time-mark facts, path bounds, and finite-jump configurations. `PointFamily/` separates the partition and canonical construction, block independence, piece sums, and thinning. The declarations retain the `ProbabilityTheory` namespace. |
+| `BranchProc/Probability/Process/Brownian` | Brownian-process construction, continuous path laws, and support | `Construction/Existence.lean` constructs the Gaussian pre-Brownian process from the random-walk path limit and uses BrownianMotion's general continuous-modification construction; `PathLaw/ContinuousModification.lean` provides the measurable continuous-path-valued representative used by path-law arguments. The former local fourth-moment modification modules were removed as subsumed by BrownianMotion. `PathLaw/` groups continuous versions and path-space laws; `Scaling/`, `Marginal/`, and `Support/` own the corresponding interfaces. `Reflection/` is divided into `Path/`, `FirstPassage/`, and `Descending/` families. `FirstPassage/Grid.lean` uses Mathlib's generic `hittingBtwn` for finite observations; `GridLaw.lean` contains the Brownian-law theorem for the separate path first-passage grid approximation.
+| `BranchProc/Probability/Process/Stable/PathLaw` | Càdlàg path laws for stable clock processes and stable Lévy processes | `Basic.lean` states the general stable-clock path-law interface; `UnitInterval.lean` constructs its canonical finite-horizon law. `Concatenation.lean` builds a full-time process from i.i.d. unit blocks, and `FullProcess.lean` proves independent increments and stable increment laws. `MonotoneGrid.lean` extends strict finite-grid laws to grids with repeated times; `LinearTube.lean` proves positive mass of Gaussian stable path balls around linear paths. These are complete reusable path-law constructions and theorems; their module-local grid and bridge computations remain private. |
+| `BranchProc/Probability/Process/Stable/SmallDeviation/EscapeRate` | Stable-process range, corridor, endpoint, and path-law escape rates | `Basic.lean` proves the rational-time range escape rate; `Corridor.lean` transfers its constant to centered and shifted corridors; `Endpoint.lean` treats the left-open, right-closed terminal window. `Law.lean` proves uniqueness of the rate constant from the increment law. `PathLaw/Basic.lean` defines the finite-horizon tube and rate predicate, while `PathLaw/Transfer.lean` transfers the process-level result to a stable-clock path law. The comparison and positivity calculations remain private within their theorem modules. |
+| `BranchProc/Probability/Process/Stable/SmallDeviation` | Stable-process small-deviation event interfaces and probability comparisons | The subject root owns the rational range tube, block endpoint-bin lower bound, corridor/range logarithmic comparison, shifted-corridor entrance comparison, and endpoint-constrained comparison. `Blocks/` owns stable time-space rescaling and adjacent-block entrance factorization; these complete stable-process event interfaces are distinct from the theorem-specific construction modules under `Blocks/Lower/` and `Blocks/Upper/`. `EscapeRate/` owns the process-level limits and finite-horizon path-law transfer. |
+| `BranchProc/Probability/Process/Path/Skorokhod/Corridor/UniformBlocks` | Finite uniform partitions of path corridors | `Basic.lean` owns the uniform rational block clock, translated block paths, tube events, and their structural/measurability facts; `Prefix.lean` owns stopped prefix paths and their block increments; `Events.lean` owns the corresponding measurable block and prefix events. `Gluing.lean` defines path-space corridors and proves endpoint-bin concatenation; `Cover.lean` groups rational-time block coverage with the resulting whole-path corridor and tube comparisons. `BranchProc/Probability/{Bounds,Independence,Stationarity}.lean` state general product bounds, block-path independence, and equality in law under independent stationary increments. Stable lower-bound clients apply the generic `BranchProc.IsOrderedMonoid.pow_le_of_mul_le_succ` recurrence directly to these prefix-event probabilities; no event-specific wrapper is kept. `Feedback/{Basic,FullPath,Probability}.lean` define adaptive endpoint-selected events, transfer rational bounds to càdlàg paths, and prove the corresponding probability lower bounds. |
+| `BranchProc/Probability/Process/RandomWalk/FunctionalLimit/Stable` | Stable-domain path-law convergence and tightness | `PathLaw/` groups endpoint-grid identification, subsequential law construction, process-law construction, and convergence. `Tightness/` groups block tails, local oscillation, partition bounds, compact-range control, and the resulting tightness theorem. The finite-dimensional endpoint theorem and centering conditions remain at the subject root. |
+| `BranchProc/Probability/Process/Brownian/SmallDeviation/Range` | Brownian range small-width probability bounds and their exponential rate | `EscapeConstant.lean` gives the standard Brownian path-law escape coefficient; `FiniteCover.lean` gives the fixed finite-corridor spectral estimate; `UpperRate.lean` derives the small-width logarithmic upper rate. Their theorem-specific transfer and limit calculations are grouped under the single `Lemmas/` tree: `FiniteCoverTransfer.lean` supplies the Donsker and Rademacher spectral-limit chain, and `UpperRate.lean` supplies positivity and exponential-limit steps. These are imported with `import all` as non-reusable proof support. Mathlib owns the Brownian process-law assumptions, with `IsBrownianReal` adding almost-sure path continuity to `IsPreBrownianReal`; it does not provide these project-specific small-deviation results ([Mathlib Brownian-motion API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/BrownianMotion/Basic.html)). The finite-time Rademacher range and rounded-corridor survival estimates live under `RandomWalk/Rademacher/FiniteInterval/Range/`; the general finite-block Donsker comparison lives under `RandomWalk/SmallDeviation/Range/BlockDonsker.lean`. |
+| `BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Rate` | Public normal-domain small-deviation rate results | `Endpoint/` groups endpoint bands, windows, and parameter selection; `Endpoint/Selection/Basic.lean` is the public sharp-rate conclusion, while its floor choices and fixed-parameter proof step are in `Endpoint/Selection/Lemmas/FixedParameters.lean`. `Partition/{Finite,Cover}.lean` exposes complete Gaussian-partition and interval-cover lower-rate interfaces, not one-use proof steps. In `Bounds/`, `{Lower,Upper,SharpUpper,StrictInterior}.lean` contains complete rate-transfer and tube-bound results; the finite-cover block estimate, parameter choice, and logarithmic transfer used only for `SharpUpper` remain under `Bounds/Lemmas/SharpUpper/`. The declarations keep their existing Mogulskii namespace because their mathematical ownership is unchanged. |
+| `BranchProc/Probability/Process/RandomWalk/SmallDeviation/HorizontalTube/EndpointBand` and `BranchProc/Probability/Process/RandomWalk/SmallDeviation/HorizontalTube/EndpointWindow` | Generic endpoint windows, translated endpoint bridges, killed-kernel iteration, path-law transfer, and Donsker transfer | `EndpointWindow/Basic.lean` is the single owner of measurable strict block and return events with independent mesh spacing and window half-width. `EndpointWindow/Iteration.lean` gives their generic return-kernel bounds; `EndpointWindow/PathLawTransfer.lean` transfers finite families of open endpoint-window masses through a path-law limit and gives the resulting seven-window tube lower bound, without stable-process assumptions; `Donsker/AlongScale.lean` transfers them along varying block horizons and scales. The integer- and real-width finite-variance lower bounds are in `FiniteVarianceLower.lean` and `RealWidthLower.lean`. `EndpointBand/Basic.lean` owns translated corridor and bridge events, their scaling and measurability, and the inclusion into killed bridges; `Iteration.lean` composes return windows with a translated exit bridge, while `Donsker/Normalized.lean` gives the centered unit-variance specialization. The seven-shift selector and the floor-rounding event inclusion are proof support under `EndpointWindow/Lemmas/`. These event and probability interfaces have no Mogul'skii scale assumptions and belong to `HorizontalTube/`. The seven-window spectral construction and its one-use conversion to centered unit-variance block probabilities remain proof support under `Mogulskii/Lemmas/EndpointBands/`; the finite-state spectral model remains under `RandomWalk/Rademacher/FiniteInterval/`, and Brownian range estimates under `BranchProc/Probability/Process/Brownian/SmallDeviation/Range/`.
+| `BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/Endpoint/BandTransfer` | Stable path-law and discrete endpoint-band lower bounds | `Rate.lean` owns the stable-process endpoint-rate input. `Lower/CellBridge.lean` is the public discrete core-return bound used by the entrance and partition clients. The one-use endpoint-mass and path-limit transfers, stable return-block chain, and balanced-block specialization are grouped in `Lower/Lemmas/{EndpointMass,PathLimit,StableReturnBlocks,BalancedBlocks}.lean`. The reusable partition limit stays in `BranchProc/Analysis/Asymptotics/Scale/Block/Partition.lean`; open-corridor mass transfer uses the shared `measure_skorokhodCorridorEndsIn_le_liminf` API, which delegates to Mathlib's open-set Portmanteau theorem.
+| `BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/Endpoint` | One-block endpoint events and the stable endpoint contribution to tube probabilities | the generic block-gluing iteration is owned by `HorizontalTube/EndpointWindow/Iteration`; its stable-specific scaling and block-count adapters are lemmas under `Endpoint/Lemmas/Return.lean` because no production module uses them; `StablePathLaw.lean` packages the stable-process endpoint-corridor input with the generic path-law transfer owned under `HorizontalTube/EndpointWindow/`; `Upper.lean` and `StrictStable.lean` give the endpoint-based upper bound and its strict-stability consequences. The one-use conversion from a strict endpoint-mass bound to a geometric block base is under `Endpoint/Lemmas/StrictStableMass.lean`; `BandTransfer/` separates the sharp stable endpoint-mass estimates and discrete cell-bridge chain.
+| `BranchProc/Probability/Process/RandomWalk/Fluctuation/SparreAndersen` | Reusable finite IID fluctuation identities and survival estimates | `Rotation/` contains the cyclic cover and probability inequality; `Composition/` contains the probability identities and endpoint expansions; `BranchProc/Combinatorics/Sequence/CyclicGap/` owns the generic cyclic-gap data and weighted composition reindexing, with its inverse proof under `Lemmas/`. `Survival/` contains the coefficient recurrence and finite-variance lower bound; their one-use proof chains are under `Survival/Lemmas/`. |
+| `BranchProc/Probability/Process/RandomWalk/Rademacher` | Results for the simple symmetric random walk | `Basic.lean`, `ConditionedPathLaw.lean`, and `LastSignChange.lean` are peer interfaces for the walk, its conditioned path law, and its last-sign-change index; `FiniteInterval/` owns the killed finite-interval model and its lattice path/range coordinates. `FiniteInterval/Range/Probability.lean` gives the finite-time oscillation-to-interval-survival bounds, and `FiniteInterval/Range/Corridor/Survival.lean` gives the rounded-corridor path and spectral estimates. `FiniteInterval/Spectral/Survival/Asymptotics/` groups variable-width survival log limits for arbitrary interior starts and centered tubes. `Terminal/` groups the terminal-path construction and convergence steps. Generic centered-lattice rounding used by these variable-scale results is owned by `BranchProc/Analysis/Asymptotics/Scale/CenteredInterval.lean`. |
 | `BranchingRandomWalk/Selection/NSelection/AsymptoticSpeed/InitialPopulation` | Initial-population inputs to selected-walk speed estimates | `Basic.lean` gives repeated split events and transfers the exact-$N$ speed to an initial position vector. `Trajectory/Population.lean` defines the selected population; `Trajectory/Hitting.lean` is the capacity-hitting entry theorem; `Trajectory/Basic.lean` identifies the re-rooted subtree population and field after the hit; `Trajectory/RunBridge.lean` compares that trajectory with the ranked-batch recursion. `Field/{Fresh,Independence}.lean` give the stopped descendant-field law and its factorization from hit positions; `Speed/Transport.lean` transfers the speed to a random initial-position law. The one-use split-mark and growth arguments remain in `Trajectory/Lemmas/CapacityHit/`. |
 | `Selection/NSelection/EndpointDeviation` | Endpoint deviations of the selected population, including estimates that admit reflection | `Endpoint/` separates minimum, positive-moment, and sequence results. `Endpoint/Minimum/Basic.lean` owns the totalized endpoint-minimum observable and its measurability; `Address.lean` owns the canonical measurable minimizing address, also consumed by the initial-population trajectory theorem; `CountableRoots.lean` exposes the countable-root observable and its pushforward-law identity. Sublevel, integral, and centered-moment equalities follow from that law identity and are obtained from the generic measure-preserving interface at their use sites. The one-use predictable-lineage and fourth-moment argument is grouped under `Endpoint/Minimum/Lemmas/Lineage.lean`. `Roots/Monotonicity.lean` is the nested-root probability entry; its one-use event-transfer argument is a private lemma in that file. `Drawdown/` and `Rate/` group population/spine drawdown bounds and rate budgets. The reusable measurable, measure-preserving prefix restriction of root-indexed product laws belongs to `Genealogy/RootIndexed/Law/FiniteRestriction.lean`. `FirstStage/Cutoff.lean` owns the logarithmic cutoff and its scale laws. `SecondStage/Lemmas/RootCount.lean` derives the root-count bound from the reusable logarithmic corridor survival theorem, independent initial root fields, and the existing Chernoff bound. The replaced coarse PZ-quotient chain has been removed. `Population/RestartedWindow.lean` defines the drift and windows for the restarted two-stage population and proves their local measurability and upper-bound facts. `Drawdown/Spine/` now contains the drawdown-dependent capacity and failure estimates with their internal reductions under `Lemmas/`. `FirstStage/` and `SecondStage/` name proof stages directly instead of encoding the positive exponent parameter in a folder name; `Population/` identifies the selected-population construction, without imposing a right-hand orientation. |
-| `Selection/NSelection/AsymptoticSpeed` | Speed-limit statements and the selected-population speed proof | `Limit/` groups the almost-sure product and subadditive limit results; `Selection/PopulationBatch.lean` owns the ranked-batch field law, while `Selection/FixedOffspring.lean` and `Selection/InfiniteOffspring/` own the model-specific ranked transitions and arrays. The generic IID block comparison is in `Probability/Sequence/IID/Blocks/SpeedComparison.lean`. `InitialPopulation/Basic.lean` is the entry module for the initial-population argument; `Field/`, `Trajectory/`, and `Speed/Transport.lean` group its field, hitting-time, and speed-transfer interfaces. Generic finite-ranking and candidate-bijection facts live with the N-selection mechanism. `Environment/` and `Selection/` hold the remaining supporting constructions. |
-| `Selection/NSelection/Law` | Product-law preservation and pathwise coupling for the ranked first-`N` population | `SelectedPopulation.lean` is the concrete product-law entry; `Causal/` gives generic causal-source, finite step-selection, nested-root, and restarted-source consequences. The restarted source and matched target are in `Causal/Restarted/Basic.lean`, its product-law coupling and almost-sure injection results are in `Coupling.lean`, and the one-use finite-stage induction is isolated in `Lemmas/Coupling.lean`. These conclusions use the branching step-field law, generation filtration, and offspring geometry, so the family remains in `Probability/BranchingRandomWalk/`. |
-| `Mogulskii/Stable/Discrete` | Discrete random-walk small-deviation and endpoint results in the stable-domain route | `Bridge/`, `Endpoint/`, `Partition/`, `PathClass/`, and `TerminalLeft/` separate the endpoint conventions and probability tasks; `FromIncrementLaw/{Normal,Path,Stable}/` expose the corresponding results from raw increment-law assumptions. `PathClass/{Rate,Regimes,InnerOuter}.lean` are peer theorem interfaces for the discrete M₂-to-M₃/M transfer, its stable-index regimes, and the common inner/outer rate; they are complete results, so they do not belong under `Lemmas/`. Their one-use discrete partition-limit dependency remains an ordinary import. `EscapeRateLowerBound.lean` exposes the complete transfer from a stable-process escape rate to a discrete horizontal-tube lower bound. Its one-use real-log positivity consequence is under `Lemmas/EscapeRateTubeLower.lean`; the reserved-terminal-bridge block-count specialization is under `Lemmas/Partition/BalancedCoreCount.lean`, while generic quotient estimates remain at `Analysis/Asymptotics/Scale/Block/Count.lean`. Within `Partition/`, `Lower/` contains the endpoint-core lower-rate proof, while `Upper.lean`, `EnergyUpper.lean`, and `Limit.lean` own the matching upper and limit statements. The generic clipped source-grid and selected-cell APIs live under `RandomWalk/Path/Skorokhod/TerminalLeft/Partition/`; theorem-specific lower assembly remains under `Mogulskii/Lemmas/TerminalLeft/Partition/`. Stable scale normalization and block counts stay under `Mogulskii/Stable/Scale/`. The terminal-left path encoding and continuous-boundary measurability API live under `RandomWalk/Path/Skorokhod/TerminalLeft/`. |
-| `Analysis/Asymptotics/Power` | General real-power comparisons for extended nonnegative quantities | `ENNRealRatio.lean` combines real-power lower and upper bounds into a quotient bound. It depends only on `ENNReal` and real powers, so the former `Probability/MeasureTheory/Moments/PowerRate.lean` was moved here from its one-use Paley–Zygmund caller. |
-| `Analysis/Asymptotics/Scale` | Reusable deterministic scale tools | `Basic.lean` defines the combined divergence and vanishing-ratio predicate; `Block/{Length,FixedOffset,Partition,Count,Proportional}.lean` owns rounded lengths, fixed offsets, balanced-partition limits, complete-block quotients, and proportional blocks; the finite balanced-list constructor belongs to `Combinatorics/Sequence/BalancedPartition.lean`; `Inverse/{Basic,LevelMultiplicity,Superquadratic}.lean` owns discrete generalized inverses and their asymptotic criteria; `Power/{IntermediateBlock,SmallDeviation}.lean` gives arbitrary-exponent intermediate blocks and the power-law constructor for small-deviation scales; `Sampling.lean` transfers limits along selected time intervals. The one-use quadratic-error choice formerly in `Tolerance.lean` is private in `Mogulskii/Rate/Bounds/StrictInterior.lean`. `CenteredInterval.lean` defines the rounded centered-lattice radius and the asymptotic effective widths $2r_n$ and $2(r_n+1)$; it uses Mathlib floor limits and is shared by random-walk, Brownian, and stable-process estimates.
-| `Analysis/Asymptotics/Sequence` | General limits for real sequences and diagonal selection | `ExponentialSum.lean`, `LogSum.lean`, `LogarithmicScale.lean`, `NegativeRatio.lean`, and `UniformThreshold.lean` provide reusable sequence-limit tools. `SqrtRatio.lean` proves the generic implication from $a_n^2/b_n\to0$ to $a_n/\sqrt{b_n}\to0$ under eventual positivity. `SlowDiagonal.lean` combines a countable diagonal selector with a real-valued error bound; its order-theoretic selector is in `Order/Filter/SlowDiagonal.lean`.
-| `Analysis/Asymptotics/RegularVariation` | Regular variation, slow variation, and Karamata-type consequences | `Basic.lean`, `Uniform.lean`, `AsymptoticInverse.lean`, `LowerPower.lean`, `MonotoneDensity.lean`, and `SlowScale.lean` remain at the subject root. `Integral/{Basic,Tail}.lean` groups the first and second integral-tail theorems with their regular-variation consequences; both modules expose reusable results and remain outside `Lemmas/`. |
-| `Analysis/SpecialFunctions` | General complex exponential, logarithmic-ceiling, and trigonometric estimates | `Complex/Exponential.lean` packages the real-parameter complex exponential slope limit; `LogarithmicCeiling.lean` converts a real log-base threshold into a natural power bound. `Trigonometric/{FiniteSum,LogAsymptotics,PowerBound,SincBounds}.lean` groups the discrete sine-mode norm, logarithmic sine/cosine limits, cosine power bound, and sinc-defect estimates. The one-use successor-width sine identity was removed in favor of the general-width statement. |
+| `Selection/NSelection/AsymptoticSpeed` | Speed-limit statements and the selected-population speed proof | `Limit/` groups the almost-sure product and subadditive limit results; `Selection/PopulationBatch.lean` owns the ranked-batch field law, while `Selection/FixedOffspring.lean` and `Selection/InfiniteOffspring/` own the model-specific ranked transitions and arrays. The generic IID block comparison is in `BranchProc/Probability/Sequence/IID/Blocks/SpeedComparison.lean`. `InitialPopulation/Basic.lean` is the entry module for the initial-population argument; `Field/`, `Trajectory/`, and `Speed/Transport.lean` group its field, hitting-time, and speed-transfer interfaces. Generic finite-ranking and candidate-bijection facts live with the N-selection mechanism. `Environment/` and `Selection/` hold the remaining supporting constructions. |
+| `Selection/NSelection/Law` | Product-law preservation and pathwise coupling for the ranked first-`N` population | `SelectedPopulation.lean` is the concrete product-law entry; `Causal/` gives generic causal-source, finite step-selection, nested-root, and restarted-source consequences. The restarted source and matched target are in `Causal/Restarted/Basic.lean`, its product-law coupling and almost-sure injection results are in `Coupling.lean`, and the one-use finite-stage induction is isolated in `Lemmas/Coupling.lean`. These conclusions use the branching step-field law, generation filtration, and offspring geometry, so the family remains in `BranchProc/Probability/BranchingRandomWalk/`. |
+| `Mogulskii/Stable/Discrete` | Discrete random-walk small-deviation and endpoint results in the stable-domain route | `Bridge/`, `Endpoint/`, `Partition/`, `PathClass/`, and `TerminalLeft/` separate the endpoint conventions and probability tasks; `FromIncrementLaw/{Normal,Path,Stable}/` expose the corresponding results from raw increment-law assumptions. `PathClass/{Rate,Regimes,InnerOuter}.lean` are peer theorem interfaces for the discrete M₂-to-M₃/M transfer, its stable-index regimes, and the common inner/outer rate; they are complete results, so they do not belong under `Lemmas/`. Their one-use discrete partition-limit dependency remains an ordinary import. `EscapeRateLowerBound.lean` exposes the complete transfer from a stable-process escape rate to a discrete horizontal-tube lower bound. Its one-use real-log positivity consequence is under `Lemmas/EscapeRateTubeLower.lean`; the reserved-terminal-bridge block-count specialization is under `Lemmas/Partition/BalancedCoreCount.lean`, while generic quotient estimates remain at `BranchProc/Analysis/Asymptotics/Scale/Block/Count.lean`. Within `Partition/`, `Lower/` contains the endpoint-core lower-rate proof, while `Upper.lean`, `EnergyUpper.lean`, and `Limit.lean` own the matching upper and limit statements. The generic clipped source-grid and selected-cell APIs live under `RandomWalk/Path/Skorokhod/TerminalLeft/Partition/`; theorem-specific lower assembly remains under `Mogulskii/Lemmas/TerminalLeft/Partition/`. Stable scale normalization and block counts stay under `Mogulskii/Stable/Scale/`. The terminal-left path encoding and continuous-boundary measurability API live under `RandomWalk/Path/Skorokhod/TerminalLeft/`. |
+| `BranchProc/Analysis/Asymptotics/Power` | General real-power comparisons for extended nonnegative quantities | `ENNRealRatio.lean` combines real-power lower and upper bounds into a quotient bound. It depends only on `ENNReal` and real powers, so the former `BranchProc/Probability/MeasureTheory/Moments/PowerRate.lean` was moved here from its one-use Paley–Zygmund caller. |
+| `BranchProc/Analysis/Asymptotics/Scale` | Reusable deterministic scale tools | `Basic.lean` defines the combined divergence and vanishing-ratio predicate; `Block/{Length,FixedOffset,Partition,Count,Proportional}.lean` owns rounded lengths, fixed offsets, balanced-partition limits, complete-block quotients, and proportional blocks; the finite balanced-list constructor belongs to `BranchProc/Combinatorics/Sequence/BalancedPartition.lean`; `Inverse/{Basic,LevelMultiplicity,Superquadratic}.lean` owns discrete generalized inverses and their asymptotic criteria; `Power/{IntermediateBlock,SmallDeviation}.lean` gives arbitrary-exponent intermediate blocks and the power-law constructor for small-deviation scales; `Sampling.lean` transfers limits along selected time intervals. The one-use quadratic-error choice formerly in `Tolerance.lean` is private in `Mogulskii/Rate/Bounds/StrictInterior.lean`. `CenteredInterval.lean` defines the rounded centered-lattice radius and the asymptotic effective widths $2r_n$ and $2(r_n+1)$; it uses Mathlib floor limits and is shared by random-walk, Brownian, and stable-process estimates.
+| `BranchProc/Analysis/Asymptotics/Sequence` | General limits for real sequences and diagonal selection | `ExponentialSum.lean`, `LogSum.lean`, `LogarithmicScale.lean`, `NegativeRatio.lean`, and `UniformThreshold.lean` provide reusable sequence-limit tools. `SqrtRatio.lean` proves the generic implication from $a_n^2/b_n\to0$ to $a_n/\sqrt{b_n}\to0$ under eventual positivity. `SlowDiagonal.lean` combines a countable diagonal selector with a real-valued error bound; its order-theoretic selector is in `BranchProc/Order/Filter/SlowDiagonal.lean`.
+| `BranchProc/Analysis/Asymptotics/RegularVariation` | Regular variation, slow variation, and Karamata-type consequences | `Basic.lean`, `Uniform.lean`, `AsymptoticInverse.lean`, `LowerPower.lean`, `MonotoneDensity.lean`, and `SlowScale.lean` remain at the subject root. `Integral/{Basic,Tail}.lean` groups the first and second integral-tail theorems with their regular-variation consequences; both modules expose reusable results and remain outside `Lemmas/`. |
+| `BranchProc/Analysis/SpecialFunctions` | General complex exponential, logarithmic-ceiling, and trigonometric estimates | `Complex/Exponential.lean` packages the real-parameter complex exponential slope limit; `LogarithmicCeiling.lean` converts a real log-base threshold into a natural power bound. `Trigonometric/{FiniteSum,LogAsymptotics,PowerBound,SincBounds}.lean` groups the discrete sine-mode norm, logarithmic sine/cosine limits, cosine power bound, and sinc-defect estimates. The one-use successor-width sine identity was removed in favor of the general-width statement. |
 | `Stable/SmallDeviation/Blocks/Lower` | Lower block estimates | `Assembly/`, `Bounds/`, `Entrance/`, `Feedback/`, and `Return/` group the distinct construction steps. `Return/TwoBins.lean` gives the concrete two-bin return-core construction and stable range-tube lower bounds. `Entrance/PoissonModel.lean` owns the stable `α < 1` positive entrance theorem; it hides the chosen Lévy--Khintchine triple and exposes only the stable-process and CDF assumptions. The first-block specialization of stable return scaling used by these proofs now lives one level above at `Blocks/ReturnScale.lean`. `Feedback/` contains the stable short-block scaling and entrance consequences; the adaptive finite-block probability and path-tube implications now live with generic uniform-block path results. Stable-law adapters are limited to block laws and estimates whose statements actually use stability. |
-| `Stable/SmallDeviation/Blocks/Upper` | Stable-process finite-block tube upper bounds | `Basic.lean` derives the product/power bound from independent, identically distributed uniform blocks; `Scale.lean` rescales the tube; `ArbitraryHorizon.lean` gives the floor-inverse exponent; `Strict.lean` derives an exponential bound from positive tail mass; `Shrinking.lean` proves vanishing for a corridor whose width tends to zero. The shrinking-corridor proof uses the more general exact-width inclusion from `Probability/Process/Corridor/Range.lean`; its duplicate extra-width helper was removed. |
+| `Stable/SmallDeviation/Blocks/Upper` | Stable-process finite-block tube upper bounds | `Basic.lean` derives the product/power bound from independent, identically distributed uniform blocks; `Scale.lean` rescales the tube; `ArbitraryHorizon.lean` gives the floor-inverse exponent; `Strict.lean` derives an exponential bound from positive tail mass; `Shrinking.lean` proves vanishing for a corridor whose width tends to zero. The shrinking-corridor proof uses the more general exact-width inclusion from `BranchProc/Probability/Process/Corridor/Range.lean`; its duplicate extra-width helper was removed. |
 | `Stable/SmallDeviation/Blocks/ShiftComparison` | Entrance probabilities and logarithmic ratios for translated stable corridors | `Core.lean` proves the finite-scale comparison assuming a positive entrance probability; `Feedback.lean` derives that input in the index-above-one and index-one regimes; `Support.lean` gives a path-support criterion; `AllIndices.lean` proves entrance positivity for every strictly stable index from the two-sided CDF condition. The complete entrance and ratio theorems remain public; their individual construction arguments stay in the lower-bound modules. |
 | `BranchingRandomWalk/Selection/NSelection/EndpointDeviation/SelectedPath` | Selected-path growth trials, completion, and endpoint coupling for the endpoint-deviation theorem | `Path.lean` defines `Frontier.AsymptoticSpeed.selectedPath`; the first selected child starts a growth trial and the second continues the path. `GrowthTrial/`, `Completion/`, and `Coupling/` define and compare the trial population and its endpoint. One-use endpoint proof steps are grouped under the sibling `EndpointDeviation/Lemmas/`. |
-| `Combinatorics/BranchingWalk/MarkedTree` | Marked-tree conversions, order compatibility, and recursive sibling-order transport | `Equivalence.lean` connects sibling-closed step fields to marked Ulam-Harris trees and proves the round trips; `OfBranchingWalk.lean` builds arbitrary node-marked and positioned trees from branching walks; `SiblingMonotonicity.lean` identifies local step monotonicity with sibling-monotone marks; `SiblingOrderTransport.lean` recursively relabels complete descendant subtrees and proves preservation of realized nodes, marks, and offspring point measures. These are complete mathematical interfaces, not proof-only steps. `orderingTransport` returns a Ulam-Harris marked tree but stays in this layer because its construction requires `StepField.IsOrderable` and the branching-walk path transport. Mathlib `BinaryTree` is a fixed binary-node datatype, while `UlamHarris.Tree` is an arbitrary-slot, prefix-closed set of finite addresses; Mathlib has no matching replacement ([pinned Mathlib source](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Data/Tree/Basic.lean)). |
-| `Combinatorics/BranchingWalk/Step` | Deterministic branching-step operations | The root keeps `Basic`, `Map`, `Measurability`, `Relation`, and the mark-level real-valued `Potential` interface. Ordering properties, ranks, and ordering induced by potentials are under `Ordering/`; slot selection and sibling closure are under `Selection/`; point-measure operations are under `Measure/`; generation-local updates are under `Generation/`. |
-| `Probability/BranchingRandomWalk/Step` | Random step presentations, fields, laws, and bounded-split estimates | Coordinate presentations and constructors/maps are under `Presentation/`; field operations under `Field/`; probability laws under `Law/`; measurable ordering under `Ordering/`; point-measure observations under `PointMeasure/`; the reusable positive-probability bounded-split estimate is in `Selection/BoundedSplit.lean`. |
+| `BranchProc/Combinatorics/BranchingWalk/MarkedTree` | Marked-tree conversions, order compatibility, and recursive sibling-order transport | `Equivalence.lean` connects sibling-closed step fields to marked Ulam-Harris trees and proves the round trips; `OfBranchingWalk.lean` builds arbitrary node-marked and positioned trees from branching walks; `SiblingMonotonicity.lean` identifies local step monotonicity with sibling-monotone marks; `SiblingOrderTransport.lean` recursively relabels complete descendant subtrees and proves preservation of realized nodes, marks, and offspring point measures. These are complete mathematical interfaces, not proof-only steps. `orderingTransport` returns a Ulam-Harris marked tree but stays in this layer because its construction requires `StepField.IsOrderable` and the branching-walk path transport. Mathlib `BinaryTree` is a fixed binary-node datatype, while `UlamHarris.Tree` is an arbitrary-slot, prefix-closed set of finite addresses; Mathlib has no matching replacement ([pinned Mathlib source](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Data/Tree/Basic.lean)). |
+| `BranchProc/Combinatorics/BranchingWalk/Step` | Deterministic branching-step operations | The root keeps `Basic`, `Map`, `Measurability`, `Relation`, and the mark-level real-valued `Potential` interface. Ordering properties, ranks, and ordering induced by potentials are under `Ordering/`; slot selection and sibling closure are under `Selection/`; point-measure operations are under `Measure/`; generation-local updates are under `Generation/`. |
+| `BranchProc/Probability/BranchingRandomWalk/Step` | Random step presentations, fields, laws, and bounded-split estimates | Coordinate presentations and constructors/maps are under `Presentation/`; field operations under `Field/`; probability laws under `Law/`; measurable ordering under `Ordering/`; point-measure observations under `PointMeasure/`; the reusable positive-probability bounded-split estimate is in `Selection/BoundedSplit.lean`. |
 
 ## Mogulskii spectral asymptotics and entry point (2026-10-21)
 
@@ -115,7 +115,7 @@ objects and methods: `Path/`, `Scale/`, `Stable/`, `Gaussian/`,
 spectral tools were owned by `RandomWalk/Rademacher/FiniteInterval/`.
 Mogulskii-specific endpoint-band applications were under
 `RandomWalkBounds/EndpointBands/`, and Brownian range small-deviation results
-were under `Probability/Process/Brownian/SmallDeviation/Range/`.
+were under `BranchProc/Probability/Process/Brownian/SmallDeviation/Range/`.
 The definitions therefore stay beside the path, scale, kernel, or target they
 describe; a catch-all `Definitions/` directory would obscure those owners.
 
@@ -130,10 +130,10 @@ The pinned Mathlib revision already provides
 `tendsto_sin_div_self` and `tendsto_tan_div_self` wrappers in
 `Spectral/Rate/Asymptotics.lean` duplicated these general limits and had no
 clients outside that file, so they were removed; the proof uses Mathlib's
-results directly. The logarithmic cosine limit `Real.tendsto_log_cos_div_sq`
-and endpoint sine-prefactor limit `Real.tendsto_log_sin_pi_div_add_log` are
+results directly. The logarithmic cosine limit `BranchProc.Real.tendsto_log_cos_div_sq`
+and endpoint sine-prefactor limit `BranchProc.Real.tendsto_log_sin_pi_div_add_log` are
 reusable real-analysis facts, so both live in
-`Analysis/SpecialFunctions/Trigonometric/LogAsymptotics.lean`. The finite-state ground-state estimates are owned by
+`BranchProc/Analysis/SpecialFunctions/Trigonometric/LogAsymptotics.lean`. The finite-state ground-state estimates are owned by
 `RandomWalk/Rademacher/FiniteInterval/Spectral/`; the endpoint-band
 specialization used by Mogulskii remains under
 `RandomWalkBounds/EndpointBands/`.
@@ -162,7 +162,7 @@ Distributions*](https://assets.cambridge.org/97811076/56499/excerpt/978110765649
 
 The resulting public path-law theorem is
 `HasIndepIncrements.process_identDistrib_of_sameDuration_timeChanges` in
-`Probability/Process/IndepIncrements/PathLaw/StationaryTimeChange.lean`. It
+`BranchProc/Probability/Process/IndepIncrements/PathLaw/StationaryTimeChange.lean`. It
 assumes independent increments, stationary increments, monotone maps
 `τ, τ' : I → T`, and
 `τ t - τ s = τ' t - τ' s` whenever `s ≤ t`; it concludes equality in law of
@@ -179,7 +179,7 @@ it adds the equal-duration path-law operation absent from Mathlib while
 retaining the standard hypotheses that make its proof work.
 
 The complete-segment corridor consequences live beside their event semantics
-in `Probability/Process/Path/Skorokhod/Corridor/SegmentStationarity.lean`.
+in `BranchProc/Probability/Process/Path/Skorokhod/Corridor/SegmentStationarity.lean`.
 They additionally require almost-surely càdlàg paths to pass from rational
 coordinates to all times, but do not require a Lévy or stable-process record.
 For finite rational uniform partitions, the named block-path interface in
@@ -221,28 +221,28 @@ by mathematical subject:
 
 | Family | Public module organization |
 | --- | --- |
-| `MeasureTheory/Measure` | `Finite/`, `Algebra/`, `Limits/`, `Tails/`, `Windows/`, and `Levy/`; `Domination.lean` remains at the subject root. |
+| `BranchProc/MeasureTheory/Measure` | `Finite/`, `BranchProc/Algebra/`, `Limits/`, `Tails/`, `Windows/`, and `Levy/`; `Domination.lean` remains at the subject root. |
 | `BranchingRandomWalk/Selection/NSelection/EndpointDeviation/SelectedPath` | Selected-path growth trials, completion, and endpoint coupling for the endpoint-deviation theorem | `Path.lean` defines `Frontier.AsymptoticSpeed.selectedPath`; the first selected child starts a growth trial and the second continues the path. `GrowthTrial/`, `Completion/`, and `Coupling/` define and compare the trial population and its endpoint. One-use endpoint proof steps are grouped under the sibling `EndpointDeviation/Lemmas/`. |
 | `BranchingRandomWalk/Population/Processes/StepSelection/SplitSchedule` | `Definition/`, `Field/`, and `Trials/`. |
-| `Stable/SmallDeviation/PathClass/StepCorridor/Partition` | `Core/`, `Lower/`, and `Upper/`. The deterministic endpoint-core plus finite inner-cell geometry now lives at its semantic owner, `Topology/Cadlag/Skorokhod/PathClass/StepCorridor/Partition/LowerGeometry.lean`; the stable `Lower/Geometry.lean` is reserved for cell events and their pathwise concatenation. The one-use radius-contraction step is under `Lower/Lemmas/CoreShrink.lean`. |
+| `Stable/SmallDeviation/PathClass/StepCorridor/Partition` | `Core/`, `Lower/`, and `Upper/`. The deterministic endpoint-core plus finite inner-cell geometry now lives at its semantic owner, `BranchProc/Topology/Cadlag/Skorokhod/PathClass/StepCorridor/Partition/LowerGeometry.lean`; the stable `Lower/Geometry.lean` is reserved for cell events and their pathwise concatenation. The one-use radius-contraction step is under `Lower/Lemmas/CoreShrink.lean`. |
 | `Stable/SmallDeviation/Blocks/Lower` | `Assembly/`, `Bounds/`, `Entrance/`, `Feedback/`, and `Return/`; `Return/TwoBins.lean` owns the concrete two-bin lower-bound construction. |
-| `RandomWalk/SmallDeviation/Mogulskii` | `Theorems.lean` is the Lean import entry for A. A. Mogul'skii's Theorems 1–4. Its public imports group the formalized interfaces for Theorem 1 (discrete random walk), Theorem 2 (strictly stable process), and Theorem 3 (Gaussian/finite variance); the module documentation records their formulas and declaration names. Theorem 4, the full continuous-time source-process rate of Section 5, is not formalized yet and is explicitly marked pending, with its missing process-level inputs in `docs/MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md`. Keep this as a Lean import module, not a Markdown index. Definitions remain with their semantic owners: `Path/` owns path encodings, corridor events, and reusable finite-partition endpoint-to-corridor bounds; `Scale/Basic.lean` owns the diffusive normalization predicate; the particular $n^{1/4}$ witness is derived locally in the Gaussian escape-coefficient proof from the general power-scale theorem; `Stable/` and `Gaussian/` contain the stable-domain and finite-variance specializations; `Probability/Process/RandomWalk/Path/Skorokhod/TerminalLeft/` records the source path representation; its clipped finite-grid partition and selected-cell probability bound live at `Probability/Process/RandomWalk/Path/Skorokhod/TerminalLeft/Partition/`; `Stable/Discrete/TerminalLeft/Partition/` owns the stable rate arguments; `Rate/` groups the normal-domain rate arguments; and the reusable endpoint-band and endpoint-window probability interfaces live under `HorizontalTube/EndpointBand/` and `HorizontalTube/EndpointWindow/`. The seven-window spectral construction remains proof support under `Lemmas/EndpointBands/`. The finite-state spectral model is owned by `RandomWalk/Rademacher/FiniteInterval/Spectral/`, and Brownian range bounds are under `Probability/Process/Brownian/SmallDeviation/Range/`. Generic centered-unit-variance Donsker tube lower bounds and their return-kernel consequences live under `RandomWalk/SmallDeviation/HorizontalTube/`; generic finite-time IID tube comparisons are in `HorizontalTube/Blocks/UpperBound.lean`, the strict range-event comparison is in `Range/IndependentBlocks.lean`, and the terminal-left source path semantics live under `Probability/Process/RandomWalk/Path/Skorokhod/TerminalLeft/`, with stable rate consequences under `Stable/Discrete/TerminalLeft/Partition/`. `Gaussian/Blocks/Lemmas/` groups the theorem-specific Gaussian endpoint-product and return-kernel proof steps used by `Rate/Partition/Finite.lean`; the finite-reference survival wrapper was removed after confirming it had no production client and did not feed the current theorem entry. The single-use endpoint CLT adapter is private in `Rate/Bounds/Upper.lean`. Generic return-block iteration is in `Kernel/Killed/Return/Uniform.lean`. General killed-kernel APIs remain under `Probability/Process/RandomWalk/Kernel/Killed/`. Mogul'skii's article-theorem entry remains `Theorems.lean`. |
+| `RandomWalk/SmallDeviation/Mogulskii` | `Theorems.lean` is the Lean import entry for A. A. Mogul'skii's Theorems 1–4. Its public imports group the formalized interfaces for Theorem 1 (discrete random walk), Theorem 2 (strictly stable process), and Theorem 3 (Gaussian/finite variance); the module documentation records their formulas and declaration names. Theorem 4, the full continuous-time source-process rate of Section 5, is not formalized yet and is explicitly marked pending, with its missing process-level inputs in `docs/MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md`. Keep this as a Lean import module, not a Markdown index. Definitions remain with their semantic owners: `Path/` owns path encodings, corridor events, and reusable finite-partition endpoint-to-corridor bounds; `Scale/Basic.lean` owns the diffusive normalization predicate; the particular $n^{1/4}$ witness is derived locally in the Gaussian escape-coefficient proof from the general power-scale theorem; `Stable/` and `Gaussian/` contain the stable-domain and finite-variance specializations; `BranchProc/Probability/Process/RandomWalk/Path/Skorokhod/TerminalLeft/` records the source path representation; its clipped finite-grid partition and selected-cell probability bound live at `BranchProc/Probability/Process/RandomWalk/Path/Skorokhod/TerminalLeft/Partition/`; `Stable/Discrete/TerminalLeft/Partition/` owns the stable rate arguments; `Rate/` groups the normal-domain rate arguments; and the reusable endpoint-band and endpoint-window probability interfaces live under `HorizontalTube/EndpointBand/` and `HorizontalTube/EndpointWindow/`. The seven-window spectral construction remains proof support under `Lemmas/EndpointBands/`. The finite-state spectral model is owned by `RandomWalk/Rademacher/FiniteInterval/Spectral/`, and Brownian range bounds are under `BranchProc/Probability/Process/Brownian/SmallDeviation/Range/`. Generic centered-unit-variance Donsker tube lower bounds and their return-kernel consequences live under `RandomWalk/SmallDeviation/HorizontalTube/`; generic finite-time IID tube comparisons are in `HorizontalTube/Blocks/UpperBound.lean`, the strict range-event comparison is in `Range/IndependentBlocks.lean`, and the terminal-left source path semantics live under `BranchProc/Probability/Process/RandomWalk/Path/Skorokhod/TerminalLeft/`, with stable rate consequences under `Stable/Discrete/TerminalLeft/Partition/`. `Gaussian/Blocks/Lemmas/` groups the theorem-specific Gaussian endpoint-product and return-kernel proof steps used by `Rate/Partition/Finite.lean`; the finite-reference survival wrapper was removed after confirming it had no production client and did not feed the current theorem entry. The single-use endpoint CLT adapter is private in `Rate/Bounds/Upper.lean`. Generic return-block iteration is in `Kernel/Killed/Return/Uniform.lean`. General killed-kernel APIs remain under `BranchProc/Probability/Process/RandomWalk/Kernel/Killed/`. Mogul'skii's article-theorem entry remains `Theorems.lean`. |
 | `BranchingRandomWalk/Selection/NSelection/AsymptoticSpeed` | `Limit/` and `Selection/` group the main speed argument; `InitialPopulation/Basic.lean` remains the initial-population entry, with `Field/`, `Trajectory/`, and `Speed/` subfamilies. |
 | `Mogulskii/Stable/Discrete/FromIncrementLaw` | `Normal/`, `Path/`, and `Stable/`; `Normal/HorizontalTube/` groups the index-two finite-variance tube rate, endpoint-window forms, and their proof lemmas with the other normal-domain results. |
 | `Mogulskii/Stable/Discrete/FromIncrementLaw/Normal/HorizontalTube` | `Basic.lean` contains the core closed-tube rate, `Scales.lean` its scale specializations, and `EndpointWindow.lean` proves the endpoint-window rate using the event defined in the semantic `SmallDeviation/HorizontalTube/EndpointWindow/Basic.lean` module. The singleton endpoint-window corridor, its unit-energy calculation, and its terminal-left path inclusion are theorem-specific proof steps in `Lemmas/EndpointWindowCorridor.lean`; keeping the concrete construction and energy identity there avoids exposing a one-client API from the topology or measure layers. The constant-corridor event and its one-client inclusions into the closed horizontal tube are package-private proof support under `Stable/Discrete/TerminalLeft/Lemmas/HorizontalTubeCorridor.lean`, where they follow the terminal-left path semantics they use; the sole client imports them with `import all`. |
-| `RandomWalk/Path/Skorokhod/TerminalLeft/Partition` | Finite-grid interfaces for the terminal-left random-walk path | `Basic.lean` owns the clipped source-knot index and terminal-cell lengths; `CellBounds.lean` turns corridor membership into selected-cell position constraints and the IID range-probability product bound. These public interfaces have no stable-law assumptions and are stated in the `ProbabilityTheory.RandomWalk` namespace. |
-| `Mogulskii/Stable/Discrete/TerminalLeft` | Stable-domain terminal-left small-deviation rates and their source-path proof support | `Bounds/`, `Partition/`, and `PathClass/` group the stable-specific rates; `Inputs.lean`, `Normalization.lean`, and `Realization.lean` remain at this source-convention root. `Lemmas/HorizontalTubeCorridor.lean` contains the one-client constant-corridor event comparison used by the finite-variance tube transfer. `Partition/{EnergyUpper,Lower,Limit}.lean` owns the upper, lower, and exact rate conclusions, consuming the generic source-grid interfaces from `Probability/Process/RandomWalk/Path/Skorokhod/TerminalLeft/Partition/`. |
+| `RandomWalk/Path/Skorokhod/TerminalLeft/Partition` | Finite-grid interfaces for the terminal-left random-walk path | `Basic.lean` owns the clipped source-knot index and terminal-cell lengths; `CellBounds.lean` turns corridor membership into selected-cell position constraints and the IID range-probability product bound. These public interfaces have no stable-law assumptions and are stated in the `BranchProc.ProbabilityTheory.RandomWalk` namespace. |
+| `Mogulskii/Stable/Discrete/TerminalLeft` | Stable-domain terminal-left small-deviation rates and their source-path proof support | `Bounds/`, `Partition/`, and `PathClass/` group the stable-specific rates; `Inputs.lean`, `Normalization.lean`, and `Realization.lean` remain at this source-convention root. `Lemmas/HorizontalTubeCorridor.lean` contains the one-client constant-corridor event comparison used by the finite-variance tube transfer. `Partition/{EnergyUpper,Lower,Limit}.lean` owns the upper, lower, and exact rate conclusions, consuming the generic source-grid interfaces from `BranchProc/Probability/Process/RandomWalk/Path/Skorokhod/TerminalLeft/Partition/`. |
 | `RandomWalk/Path/Interpolation` | `Finite/`, `Limit/`, `Oscillation/`, and `Path/`; `Basic.lean`, `Core.lean`, and `Scaling.lean` remain at the subject root. `Finite/Lemmas/Grid.lean` holds the one-use floor-index and partial-sum steps for the complete endpoint estimate in `Finite/Grid.lean`. The first-window path-to-survival transform lives at its semantic owner, `RandomWalk/Path/Survival/Interpolation.lean`, rather than under asymptotic `Limit/`. |
 | `RandomWalk/Path/Survival` | Finite and infinite nonnegative-survival events | `Basic.lean` owns the finite and infinite event semantics and measurability; it also states the arbitrary-additive-monoid measurability theorem for finite partial sums. `Interpolation.lean` owns the path-to-survival transform, and `Probability.lean` owns the corresponding IID survival probability. |
-| `RandomWalk/Path/Block/Partition` | `Basic.lean`, `Core.lean`, and `Normalized.lean` give finite path-partition identities and corridor bounds; `Range.lean` factors arbitrary selected half-open IID range constraints; `StepCorridor.lean` supplies floor-indexed cell lengths and a finite step-corridor product bound for any IID real increment law; `TailMerged.lean` defines the quotient/remainder schedule and its identities. The balanced finite list itself belongs to `Combinatorics/Sequence/BalancedPartition.lean`; its limiting scale results belong to `Analysis/Asymptotics/Scale/Block/Partition.lean`. |
+| `RandomWalk/Path/Block/Partition` | `Basic.lean`, `Core.lean`, and `Normalized.lean` give finite path-partition identities and corridor bounds; `Range.lean` factors arbitrary selected half-open IID range constraints; `StepCorridor.lean` supplies floor-indexed cell lengths and a finite step-corridor product bound for any IID real increment law; `TailMerged.lean` defines the quotient/remainder schedule and its identities. The balanced finite list itself belongs to `BranchProc/Combinatorics/Sequence/BalancedPartition.lean`; its limiting scale results belong to `BranchProc/Analysis/Asymptotics/Scale/Block/Partition.lean`. |
 | `RandomWalk/FunctionalLimit/Donsker` | `FiniteDimensional/` and `Path/`; `FiniteDimensional.lean` is the subject entry module. |
-| `Probability/Process/Path` | `Extrema/`, `Oscillation/`, `Reflection/`, `Representation/`, and `Scaling/`. |
+| `BranchProc/Probability/Process/Path` | `Extrema/`, `Oscillation/`, `Reflection/`, `Representation/`, and `Scaling/`. |
 | `Distributions/Stable/LevyMeasure` | `Cutoff/` and `Tail/`; scaling and jump-sign results remain at the subject root. |
 | `Distributions/Stable` | `Domain/`, `Exponent/`, `Gaussian/`, `Levy/`, and `Operations/`; `Basic.lean` remains at the root. |
-| `BranchingRandomWalk/Timing` | `Candidates/`, `Schedule/`, and `Splits/`; generic first-success laws and IID reward identities live under `Probability/Process/HittingTime/` and `Probability/Sequence/IID/`. |
+| `BranchingRandomWalk/Timing` | `Candidates/`, `Schedule/`, and `Splits/`; generic first-success laws and IID reward identities live under `BranchProc/Probability/Process/HittingTime/` and `BranchProc/Probability/Sequence/IID/`. |
 
 | `BranchingRandomWalk/Genealogy/RootIndexed` | `Field/`, `Law/`, and `Lineage.lean`. `Lineage.lean` defines `RootIndexed.PreSampledLineages`, the general root/trial-indexed recursive paths and their declaration times on the root-indexed generation-coordinate field. `Genealogy/Lineage/PreSampled.lean` defines the corresponding general lineage structure on one marked Ulam–Harris field. Root-indexed exploration domains and fresh-descendant independence are grouped under `Genealogy/Exploration/RootIndexed/AddressFiltration/`; `Exploration.lean` gives the arbitrary-root and arbitrary-slot interface. |
-| `Combinatorics/UlamHarris/Tree` | `Finite/` owns finite-carrier trees, `Truncation/` owns finite-depth truncations and their agreement height, `Graph/` owns projections to Mathlib graph interfaces, and `Topology/` owns topological and measurable structures; `Defs.lean` and `Singleton.lean` remain at the subject root. |
+| `BranchProc/Combinatorics/UlamHarris/Tree` | `Finite/` owns finite-carrier trees, `Truncation/` owns finite-depth truncations and their agreement height, `Graph/` owns projections to Mathlib graph interfaces, and `BranchProc/Topology/` owns topological and measurable structures; `Defs.lean` and `Singleton.lean` remain at the subject root. |
 | `Selection/NSelection/EndpointDeviation/Endpoint` | `Minimum/`, `PositiveMoment/`, and `Sequence/`. |
 | `Distributions/Stable/Attraction/Norming` | `Basic.lean`, `Inverse.lean`, `Compatibility.lean`, `Centering.lean`, `Mogulskii.lean`, `Tail.lean`, and `UniformTail.lean` remain at the subject root; Gaussian and index-two specializations are under `SpecialCases/`. `Mogulskii.lean` contains the theorem-specific passage to Mogul'skii's source time normalization and its index-one centering transfer; its rounded index sequence and asymptotic lemmas are private. The general normalization-change theorem is in `Distributions/DomainOfAttraction/Normalization.lean`. |
 
@@ -300,12 +300,12 @@ removed:
 Child filenames in the new `Spine/PointMeasure/`, `Spine/Tilted/`, and
 branching-walk families use short subject-relative names instead of repeating
 their parent directory. A repository-wide follow-up scan also normalized
-`Analysis/Asymptotics/Power/PowerTailIntegral.lean` and
-`Analysis/Asymptotics/Power/PowerSumLower.lean` to `TailIntegral.lean` and
-`SumLower.lean`; `Probability/BranchingRandomWalk/Genealogy/Lineage/Lineages.lean`
-to `PreSampled.lean`; `Probability/Distributions/Stable/LevyMeasure/Tail/Tails.lean`
+`BranchProc/Analysis/Asymptotics/Power/PowerTailIntegral.lean` and
+`BranchProc/Analysis/Asymptotics/Power/PowerSumLower.lean` to `TailIntegral.lean` and
+`SumLower.lean`; `BranchProc/Probability/BranchingRandomWalk/Genealogy/Lineage/Lineages.lean`
+to `PreSampled.lean`; `BranchProc/Probability/Distributions/Stable/LevyMeasure/Tail/Tails.lean`
 to `Homogeneous.lean`; and
-`Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Gaussian/Path/PathLawExistence.lean`
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Gaussian/Path/PathLawExistence.lean`
 to `Existence.lean`, with sibling `PathClass.lean` renamed `ExplicitRate.lean`.
 These are substantive mathematical modules; their declarations and namespaces
 are unchanged, and callers import the new paths directly.
@@ -339,7 +339,7 @@ discrete terminal-segment construction, and `ConditionedPathLaw.lean` relates
 the Boolean and real conditioned laws; `Terminal/` groups the terminal-path
 law, mixture, and limit. These are distinct subject interfaces, not files
 duplicating the `InitialPopulation` or `Rademacher` directory names. The scan
-also caught and fixed `Analysis/Asymptotics/Scale/Scale.lean`, now
+also caught and fixed `BranchProc/Analysis/Asymptotics/Scale/Scale.lean`, now
 `Scale/Basic.lean`.
 
 The 2026-11-01 scan of the current production and test trees finds 1,642
@@ -383,19 +383,19 @@ and selected-cell interfaces to `RandomWalk/Path/Skorokhod/TerminalLeft/` and
 its `Partition/` subtree. Mogulskii-specific endpoint and probability
 assembly steps remain under `Mogulskii/Lemmas/{Partition,TerminalLeft/Partition}/`. The stable finite-partition probability chain now also
 lists its rate conclusions in `Stable/RandomWalkBounds/Partition/Probability.lean`
-and `Stable/RandomWalkBounds/Partition/Lower/{EnergyLower,Positivity,WidthRate}.lean`; their proof-specific endpoint-core product construction is under `Partition/Lower/Lemmas/BridgeProduct.lean`, and the terminal-left counterpart is under `TerminalLeft/Partition/Lower/Lemmas/BridgeProduct.lean`. The finite-product logarithmic-rate transfer is at its probability-asymptotics owner, `Probability/MeasureTheory/Asymptotics/LogarithmicRate.lean`.
+and `Stable/RandomWalkBounds/Partition/Lower/{EnergyLower,Positivity,WidthRate}.lean`; their proof-specific endpoint-core product construction is under `Partition/Lower/Lemmas/BridgeProduct.lean`, and the terminal-left counterpart is under `TerminalLeft/Partition/Lower/Lemmas/BridgeProduct.lean`. The finite-product logarithmic-rate transfer is at its probability-asymptotics owner, `BranchProc/Probability/MeasureTheory/Asymptotics/LogarithmicRate.lean`.
 The source-convention rate entries now state the finite-partition and path-class
 limits in `Stable/RandomWalkBounds/TerminalLeft/Partition/Limit.lean` and
 `Stable/RandomWalkBounds/TerminalLeft/PathClass/Rate.lean`.
 This pass also documents the pointwise encoding and pushforward law in
-`Probability/Process/RandomWalk/Rademacher/Basic.lean`, the root-indexed
+`BranchProc/Probability/Process/RandomWalk/Rademacher/Basic.lean`, the root-indexed
 selected-population construction in
 `InitialPopulation/Trajectory/Population.lean`, and the offspring-split,
 capacity-hitting, and speed-transport interfaces in
-`Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/InitialPopulation/Basic.lean`.
+`BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/InitialPopulation/Basic.lean`.
 The offspring-count API now lists its child-count law, splitting event,
 measurability, and positive-splitting-probability declarations in
-`Probability/BranchingProcess/Offspring/Count.lean`; the trajectory-level
+`BranchProc/Probability/BranchingProcess/Offspring/Count.lean`; the trajectory-level
 capacity-hitting entry lists its almost-sure capacity conclusion, while the
 supporting selected-mark and cardinality-growth declarations are documented
 in `InitialPopulation/Trajectory/Lemmas/CapacityHit/{Mark,Growth}.lean`.
@@ -433,7 +433,7 @@ definitions and theorems now have named mathematical descriptions; the
 directory scan confirms that every public declaration across `Spine/Tube/`
 appears in its module header.
 The convergence-in-distribution pass grouped its two approximation theorems under
-`Probability/ConvergenceInDistribution/Approximation/` and added formula-bearing
+`BranchProc/Probability/ConvergenceInDistribution/Approximation/` and added formula-bearing
 public-declaration lists to `Basic.lean`, `DeterministicParameter.lean`, and
 `Independence.lean`. The approximation and downstream Donsker/first-window modules
 build with the pinned toolchain.
@@ -455,11 +455,11 @@ audit: the scanner does not parse Lean syntax, can count declarations inside
 `private section`s, can miss declarations introduced through attributes or
 commands, and cannot assess whether a mathematical formula and its assumptions
 are described accurately. The first manually reviewed batch adds
-formula-bearing lists to `Combinatorics/Sequence/Block.lean`,
-`Algebra/BigOperators/AdditivePath/Block.lean`,
-`Algebra/Order/BigOperators/AdditivePath.lean`,
-`Algebra/Order/BigOperators/WeightedSum.lean`, and
-`Order/SetDissipate.lean`. The rest of the candidate modules remain to be
+formula-bearing lists to `BranchProc/Combinatorics/Sequence/Block.lean`,
+`BranchProc/Algebra/BigOperators/AdditivePath/Block.lean`,
+`BranchProc/Algebra/Order/BigOperators/AdditivePath.lean`,
+`BranchProc/Algebra/Order/BigOperators/WeightedSum.lean`, and
+`BranchProc/Order/SetDissipate.lean`. The rest of the candidate modules remain to be
 reviewed by semantic family. The reviewed finite-partition batch now places
 generic endpoint-to-corridor estimates in
 `RandomWalk/Path/Block/Partition/Maximal.lean` and the Gaussian endpoint limit
@@ -468,10 +468,10 @@ block maximal inequality is under
 `RandomWalk/Path/Block/Maximal/SecondMoment.lean`, while Mogulskii-specific
 adapters are grouped in `Mogulskii/Path/Lemmas/PartitionTightness.lean`.
 The deterministic address-and-genealogy pass now lists the public definitions
-and relations in `Combinatorics/UlamHarris/{Basic,Generation,Order,Relation,Split}.lean`,
-the step-field maps in `Combinatorics/BranchingWalk/StepField.lean`, and the
+and relations in `BranchProc/Combinatorics/UlamHarris/{Basic,Generation,Order,Relation,Split}.lean`,
+the step-field maps in `BranchProc/Combinatorics/BranchingWalk/StepField.lean`, and the
 unmarked-process and genealogy projections in
-`Combinatorics/Branching/{Basic,Map,Tree/Basic}.lean`. The stale IID module paths in
+`BranchProc/Combinatorics/Branching/{Basic,Map,Tree/Basic}.lean`. The stale IID module paths in
 `ARCHITECTURE.md`, `FORMALIZATION_CHECKLIST.md`, and `MODULE_OWNERSHIP.md` were
 updated after those modules moved into `IID/Blocks/`; the stable mapping
 overview now points to the split regular-variation integral modules and the
@@ -479,11 +479,11 @@ norming module that owns `stableScaleTime_isRegularlyVaryingAtTop`.
 
 The 2026-11-01 sequence-interface follow-up refined the exact public
 declaration names and mathematical statements in
-`Combinatorics/Sequence/{BalancedPartition,Block,TailMergedBlock}.lean` and
-`Combinatorics/Sequence/CyclicGap/{Basic,Reindex}.lean`, and the internal proof
+`BranchProc/Combinatorics/Sequence/{BalancedPartition,Block,TailMergedBlock}.lean` and
+`BranchProc/Combinatorics/Sequence/CyclicGap/{Basic,Reindex}.lean`, and the internal proof
 inventory in `CyclicGap/Lemmas/Composition.lean`. It also checked the existing
 Riesz leader statement and its Karlsson citation in
-`Combinatorics/Sequence/Leader.lean`. The seven-module sequence batch builds
+`BranchProc/Combinatorics/Sequence/Leader.lean`. The seven-module sequence batch builds
 with the pinned toolchain. The statement-by-statement declaration-header
 audit still has modules open for review.
 
@@ -579,15 +579,15 @@ The stable path-law transfer declaration that specializes Mogul'skii's Lemma
 exact lemma number, and DOI 10.1137/1119081 in its theorem docstring.
 
 The IID sequence audit groups stopping-time and prefix-factorization results in
-`Probability/Sequence/IID/Blocks/`. Conditional expectation for independent
-block pairs is owned by the more general `Probability/Independence` layer; its
+`BranchProc/Probability/Sequence/IID/Blocks/`. Conditional expectation for independent
+block pairs is owned by the more general `BranchProc/Probability/Independence` layer; its
 abstraction review is recorded below. Formula-bearing public theorem lists
 were added to the characteristic-function, filtration-independence, and
 law-identification modules. Direct users now import the renamed block paths.
 
 ## Independent-pair conditional section abstraction review (2026-10-21)
 
-The former `Probability/Sequence/IID/Blocks/Conditional.lean` stated a
+The former `BranchProc/Probability/Sequence/IID/Blocks/Conditional.lean` stated a
 conditional-expectation identity for consecutive blocks of an IID sequence,
 then derived upper and lower bounds for event sections. Its three clients
 were the drawdown, drifted-tube, and horizontal-tube block estimates. That
@@ -602,7 +602,7 @@ At the pinned Mathlib revision
 with integration against the regular conditional distribution; the latter
 identifies that kernel's section probabilities with conditional expectations.
 The conditional-distribution API requires a standard Borel future value
-space. The project module `Probability/Independence/ConditionalIntegral.lean`
+space. The project module `BranchProc/Probability/Independence/ConditionalIntegral.lean`
 already derives the independent-pair identity
 \[
   \mathbb E[f(X,Y)\mid X](\omega)
@@ -628,7 +628,7 @@ wrappers were removed. The three block proofs now use the general identity
 with `indepFun_blockCoordinates_blockCoordinates`, keeping their event bounds
 local to the model-specific estimates. This places the reusable result in the
 independence layer and the sequence-specific fact in
-`Probability/Sequence/IID/Blocks/StoppingTime.lean`.
+`BranchProc/Probability/Sequence/IID/Blocks/StoppingTime.lean`.
 
 The source comparison used the pinned
 [`CondDistrib.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Probability/Kernel/CondDistrib.lean)
@@ -645,7 +645,7 @@ in an axiom-check file, corrected in the current working tree.
 ## Abstraction research: stable constant-corridor rate
 
 A cross-module reuse observation prompted a generality review of
-`Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor/ConstantCorridorRate.lean`.
+`BranchProc/Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor/ConstantCorridorRate.lean`.
 The pinned Mathlib API supplies weak convergence of probability laws and the
 continuous mapping theorem in
 [`MeasureTheory.Function.ConvergenceInDistribution`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Function/ConvergenceInDistribution.html),
@@ -691,9 +691,9 @@ The broader time statement below is derived from the ordered additive-time
 hypotheses, rather than attributed to Watkins's real-time definition.
 
 The Lean API therefore records stationary increments independently in
-`Probability/Process/StationaryIncrements/Basic.lean`, with only an additive
+`BranchProc/Probability/Process/StationaryIncrements/Basic.lean`, with only an additive
 time monoid and subtraction on the state. The finite-dimensional law API in
-`Probability/Process/IndepIncrements/FiniteDimensional.lean` takes values in a
+`BranchProc/Probability/Process/IndepIncrements/FiniteDimensional.lean` takes values in a
 measurable additive commutative group with measurable addition. Its
 finite-dimensional position-law theorem uses an explicit anchor instead of
 requiring a least time. The translated-increment law is stated for an ordered
@@ -759,11 +759,11 @@ assumptions weaker than the first proof draft's assumptions.
 
 The complete cyclic-gap expansion is a meaningful result in its own right,
 so it is exposed as
-`Probability/Process/RandomWalk/Fluctuation/SparreAndersen/Composition/CyclicGapSum.lean`.
+`BranchProc/Probability/Process/RandomWalk/Fluctuation/SparreAndersen/Composition/CyclicGapSum.lean`.
 Its statement covers iid increments valued in any linearly ordered measurable
 additive commutative group satisfying the hypotheses above. The generic
 finite cyclic-gap construction and marked-composition reindexing are in
-`Combinatorics/Sequence/CyclicGap/{Basic,Reindex}.lean`; the real-valued
+`BranchProc/Combinatorics/Sequence/CyclicGap/{Basic,Reindex}.lean`; the real-valued
 positive-composition identity remains a specialization in
 `Composition/EndpointProbability.lean`. Event descriptions and
 block-factorization steps stay under `Composition/Lemmas/`, because they encode
@@ -773,12 +773,12 @@ public theorem is not, by itself, a reason to externalize them.
 ## Abstraction research: consecutive IID blocks and finite products
 
 The coordinate-block independence declarations formerly in
-`Probability/Process/RandomWalk/Path/Block/Law/Coordinates.lean` used only the
+`BranchProc/Probability/Process/RandomWalk/Path/Block/Law/Coordinates.lean` used only the
 canonical IID sequence law, coordinate extraction, and cumulative block
 lengths. They required no random-walk path, addition, or moment hypotheses,
-so they now live in `Probability/Sequence/IID/Blocks/Consecutive.lean` under
+so they now live in `BranchProc/Probability/Sequence/IID/Blocks/Consecutive.lean` under
 `ProbabilityTheory`. Default-valued finite-block measurability likewise moved
-from the random-walk path layer to `Probability/Sequence/Block.lean`.
+from the random-walk path layer to `BranchProc/Probability/Sequence/Block.lean`.
 Random-walk block sums and path-event consequences remain with
 `RandomWalk/Path/Block/Law/`.
 
@@ -819,7 +819,7 @@ second reusable probability interface, so its two declarations are now
 `RandomWalk/Fluctuation/SparreAndersen/Composition/Lemmas/BlockProbability/IIDFactorization.lean`,
 beside the proof that consumes them. The one-use two-block prefix adapter was
 also removed: its bridge and finite-cover clients now call the more general
-`Probability/Sequence/IID/Blocks/Prefix.lean` theorem, which accepts any event
+`BranchProc/Probability/Sequence/IID/Blocks/Prefix.lean` theorem, which accepts any event
 measurable from the finite prefix.
 
 The pinned Mathlib source was also checked for a cumulative start-index API.
@@ -830,7 +830,7 @@ for a finite list, while the IID block interface is parameterized by an
 arbitrary function `length : ℕ → ℕ`. No Mathlib declaration directly gives the
 prefix sum `b_j = \sum_{i<j} length(i)` for that interface. This index-only
 construction and its recurrence/monotonicity laws therefore now belong to
-`Combinatorics.Sequence.Block` as `Combinatorics.Sequence.blockStart`; it has
+`Combinatorics.Sequence.Block` as `BranchProc.Combinatorics.Sequence.blockStart`; it has
 no state-space, algebra, or probability assumptions. There is no
 `AdditivePath.blockStart` forwarding declaration; consumers use the sequence
 module's definition and recurrence laws directly.
@@ -868,7 +868,7 @@ source at Mathlib revision `380f2aafb622cb2c1c93dac545b6389083c68c51`.
 ## Abstraction review: stable finite-variation entrance positivity (2026-10-19)
 
 The finite-variation Poisson construction had been stored as
-`Probability/Process/Stable/JumpModel/EntranceLaw.lean`, even though its
+`BranchProc/Probability/Process/Stable/JumpModel/EntranceLaw.lean`, even though its
 conclusion is positivity of the stable small-deviation event
 `fullSegmentCorridorReturnEvent`. This made the reusable jump-model directory
 depend on a small-deviation event. The result now lives at
@@ -932,7 +932,7 @@ The former `Stable/SmallDeviation/Blocks/Factorization.lean` contained two
 theorems whose proofs used only independent increments, stationary increments,
 coordinate measurability, and the rational uniform-block event interface.
 Neither conclusion used a stable law. The finite product lower bound now lives
-in `Probability/Process/Path/Skorokhod/Corridor/UniformBlocks/Probability/Bounds.lean`
+in `BranchProc/Probability/Process/Path/Skorokhod/Corridor/UniformBlocks/Probability/Bounds.lean`
 as
 `HasIndepIncrements.pow_le_measure_rationalUniformPrefixBlockEvent`:
 
@@ -1001,10 +1001,10 @@ The comparison used pinned Mathlib revision
 [`IndepFun.measure_inter_preimage_eq_mul`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Probability/Independence/Basic.lean)
 is the general factorization theorem for two independent random variables
 and measurable coordinate events. The repository's
-`MeasureTheory.measure_iUnion_inter_ge_mul_of_finite_partition` already
+`BranchProc.MeasureTheory.measure_iUnion_inter_ge_mul_of_finite_partition` already
 states the measure inequality for arbitrary finite disjoint families, without
 assuming independence. Their combination now gives the separate public
-`measure_finiteAdaptiveChoice_ge_mul` in `Probability/Independence/AdaptiveChoice.lean`:
+`measure_finiteAdaptiveChoice_ge_mul` in `BranchProc/Probability/Independence/AdaptiveChoice.lean`:
 for arbitrary measurable past and future spaces, an independent pair of random
 variables, a finite disjoint family of past events, and one future event per
 cell, the lower bound follows from a common lower bound on the selected future
@@ -1029,7 +1029,7 @@ more general finite-family product formula
 [`iIndepFun.measure_inter_preimage_eq_mul`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Probability/Independence/Basic.lean);
 the repository already derives mutual independence of the rational block
 paths and exposes the exact tube-event product in
-`Probability/Process/Path/Skorokhod/Corridor/UniformBlocks/Probability/Bounds.lean`.
+`BranchProc/Probability/Process/Path/Skorokhod/Corridor/UniformBlocks/Probability/Bounds.lean`.
 The unused stable-specific recurrence was therefore removed rather than
 promoted as another wrapper. The complete stable-process power bound and the
 rational form of Mogulskii's equation (23) remain in `Upper/Basic.lean`, where
@@ -1058,8 +1058,8 @@ The pinned Mathlib source at revision
 Paley--Zygmund inequality. Its general probability-space form had already
 been proved in `BranchingProcess/GaltonWatson/Growth.lean`; its location and
 namespace were narrower than its assumptions and conclusion. It is now exposed
-from `Probability/MeasureTheory/Moments/PaleyZygmund.lean` as
-`ProbabilityTheory.measure_ge_threshold_of_moments`: for `X ≥ 0` almost
+from `BranchProc/Probability/MeasureTheory/Moments/PaleyZygmund.lean` as
+`BranchProc.ProbabilityTheory.measure_ge_threshold_of_moments`: for `X ≥ 0` almost
 everywhere, `X ∈ L¹ ∩ L²`, `𝔼[X] = m`, `𝔼[X²] = s > 0`, and `0 ≤ t < m`,
 `(m - t)² / s ≤ ℙ(t ≤ X)`. This is the random-variable form of Paley and
 Zygmund, [*On some series of functions, (3)*, Lemma 19, p. 192
@@ -1082,7 +1082,7 @@ the module's declaration list.
 ## Galton--Watson growth declaration visibility and module header (2026-10-24)
 
 The public-header and use-site audit of
-`Probability/BranchingProcess/GaltonWatson/Growth.lean` found eight
+`BranchProc/Probability/BranchingProcess/GaltonWatson/Growth.lean` found eight
 module-local proof-support declarations exposed at the namespace level:
 `generationFieldValue`, `generationSizeReal_measurable`,
 `generationSizeReal_memLp_two`, `generationSizeReal_integrable`,
@@ -1110,7 +1110,7 @@ The same moment argument has a useful support-event form for an
 fully generic proof embedded in `Spine/Tube/SecondMoment/OneGenerationTail.lean`;
 the only model-specific use is to turn a corridor path-count moment estimate
 into the probability that one root has a corridor path. It now lives beside
-the real-valued form in `Probability/MeasureTheory/Moments/PaleyZygmund.lean`,
+the real-valued form in `BranchProc/Probability/MeasureTheory/Moments/PaleyZygmund.lean`,
 and the path-count theorem imports it as a probability-moments result. This
 reuses Mathlib's general `ENNReal` Hölder inequality
 ([official API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Integral/MeanInequalities.html));
@@ -1135,7 +1135,7 @@ positivity theorem. The unused package and its one-declaration
 
 ## Abstraction review: root-indexed Ulam--Harris families (2026-10-19)
 
-The root-indexed tree types in `Combinatorics/UlamHarris/Tree/Defs.lean` and
+The root-indexed tree types in `BranchProc/Combinatorics/UlamHarris/Tree/Defs.lean` and
 `MarkedTree/Basic.lean` are aliases for function families:
 `RootIndexed.Tree Root α = Root → Tree α` and
 `RootIndexed.MarkedTree Root α X = Root → MarkedTree α X`. The first module
@@ -1166,7 +1166,7 @@ The root-indexed mark-forgetting equation is retained in the more direct form
 `RootIndexed.MarkedTree.forgetMark_comp`. This records the naturality of the
 semantic projection without defining a tree-specific composition operation.
 
-The related `ProbabilityTheory.BranchingRandomWalk.RootIndexed.StepField`
+The related `BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.StepField`
 API was checked against the generic function interfaces in the pinned Mathlib
 revision `380f2aafb622cb2c1c93dac545b6389083c68c51` and the Lean 4.35.0-rc3
 core API, following the cross-module abstraction review rule in
@@ -1191,7 +1191,7 @@ assumptions.
 
 The subject-level
 `RootIndexed.StepField.reindexCoordinates` remains a named semantic operation
-in `Probability/BranchingRandomWalk/Genealogy/RootIndexed/Field/Basic.lean`:
+in `BranchProc/Probability/BranchingRandomWalk/Genealogy/RootIndexed/Field/Basic.lean`:
 it returns a root-indexed branching step field from an arbitrary map of its
 root/address coordinates, and the probability-law and selected-coordinate
 interfaces use that field-valued map. Its 50 references across eight modules
@@ -1208,8 +1208,8 @@ ancestors and is connected to coordinate pullback by
 ## Abstraction review: countable-range coordinate evaluation (2026-10-19)
 
 The dynamic coordinate measurability proofs in
-`Probability/BranchingRandomWalk/Tree/Filtration.lean` and
-`Probability/BranchingRandomWalk/Genealogy/RootIndexed/Field/Filtration.lean`
+`BranchProc/Probability/BranchingRandomWalk/Tree/Filtration.lean` and
+`BranchProc/Probability/BranchingRandomWalk/Genealogy/RootIndexed/Field/Filtration.lean`
 had the same measurable-union argument. The pinned Mathlib revision
 `380f2aafb622cb2c1c93dac545b6389083c68c51` provides
 [`Measurable.eval`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean#L591)
@@ -1221,7 +1221,7 @@ states these same interfaces. Neither covers evaluation at a selector whose
 actual range is countable while the ambient index type can be uncountable.
 
 The general useful statement is placed in
-`MeasureTheory/MeasurableSpace/CountableEvaluation.lean`:
+`BranchProc/MeasureTheory/MeasurableSpace/CountableEvaluation.lean`:
 
 ```text
 F : Ω → I → X,  s : Ω → I,
@@ -1282,18 +1282,18 @@ and
 interfaces.
 
 The resulting reusable API is placed at
-`Probability/Process/Filtration/GeneratedByCoordinates.lean`:
+`BranchProc/Probability/Process/Filtration/GeneratedByCoordinates.lean`:
 
-* `MeasureTheory.Filtration.generatedByCoordinates` constructs the filtration
+* `BranchProc.MeasureTheory.Filtration.generatedByCoordinates` constructs the filtration
   with the displayed formula from any measurable coordinate family with
   possibly dependent codomains and grade map `r : I → T`.
-* `MeasureTheory.Filtration.measurable_coordinate_generatedByCoordinates`
+* `BranchProc.MeasureTheory.Filtration.measurable_coordinate_generatedByCoordinates`
   proves that each coordinate is measurable once `r(i) ≤ t`.
-* `MeasureTheory.Filtration.generatedByCoordinates_le` characterizes it as
+* `BranchProc.MeasureTheory.Filtration.generatedByCoordinates_le` characterizes it as
   the least filtration with those coordinate measurability properties.
-* `MeasureTheory.Filtration.measurable_to_generatedByCoordinates` proves the
+* `BranchProc.MeasureTheory.Filtration.measurable_to_generatedByCoordinates` proves the
   sufficient direction, and
-  `MeasureTheory.Filtration.measurable_iff_coordinates_generatedByCoordinates`
+  `BranchProc.MeasureTheory.Filtration.measurable_iff_coordinates_generatedByCoordinates`
   records the full iff: coordinatewise measurability is necessary by the
   generator maps and sufficient by the universal property of the generated
   σ-algebra.
@@ -1308,7 +1308,7 @@ coordinate proofs and root restriction/reindexing maps.
 
 ## Abstraction review: conditional event iteration (2026-10-19)
 
-`Probability/Process/Filtration/ConditionalBlocks.lean` is used by the
+`BranchProc/Probability/Process/Filtration/ConditionalBlocks.lean` is used by the
 drawdown, horizontal-tube, and drifted-tube arguments. Its public iteration
 theorems concern arbitrary measurable event sequences and filtrations; the
 random-walk block events are supplied by callers. This is a complete
@@ -1340,7 +1340,7 @@ The cyclic-path argument uses Mathlib's
 `MeasurableEquiv.piCongrLeft` directly. The former local homogeneous-`Fin n`
 alias added no operation beyond that equivalence and was removed. The event
 cover estimate for reindexed product measures now lives in
-`MeasureTheory/Measure/Pi/FiniteReindexCover.lean`.
+`BranchProc/MeasureTheory/Measure/Pi/FiniteReindexCover.lean`.
 
 The pinned Mathlib revision already has the more general dependent-coordinate
 result `Measure.pi_map_piCongrLeft`: it maps a product of a σ-finite family
@@ -1354,7 +1354,7 @@ rewrapped that theorem and had no clients outside its defining module, so it
 is private. The public finite-cover result applies to a family
 `ν : ι → Measure E` whenever each coordinate reindexing preserves that
 family, with only coordinatewise sigma-finiteness. The generic finite-cover
-step itself remains in `MeasureTheory/OuterMeasure/Finite/Cover.lean`.
+step itself remains in `BranchProc/MeasureTheory/OuterMeasure/Finite/Cover.lean`.
 
 ## Abstraction review: finite-cover outer-measure bounds (2026-10-19)
 
@@ -1377,17 +1377,17 @@ These are generic finite-cover operations, rather than probability-specific
 results: neither requires measurable sets, a probability normalization, nor a
 particular finite index type. The first statement supports the product
 reindexing corollary in
-`MeasureTheory/Measure/Pi/FiniteReindexCover.lean`; the second supported the
+`BranchProc/MeasureTheory/Measure/Pi/FiniteReindexCover.lean`; the second supported the
 IID finite-prefix bridge comparison, then housed in
-`Probability/Process/RandomWalk/Path/Block/Corridor/Comparison.lean` and now
-owned by `Probability/Sequence/IID/Blocks/FiniteCover.lean` (see the
+`BranchProc/Probability/Process/RandomWalk/Path/Block/Corridor/Comparison.lean` and now
+owned by `BranchProc/Probability/Sequence/IID/Blocks/FiniteCover.lean` (see the
 2026-10-26 ownership pass below).
 The finite subadditivity step is already Mathlib's
 `measure_biUnion_finset_le`, so this module adds only the useful finite-cover
 consequences and does not duplicate the underlying outer-measure API. The
-statements live at `MeasureTheory/OuterMeasure/Finite/Cover.lean`, their
+statements live at `BranchProc/MeasureTheory/OuterMeasure/Finite/Cover.lean`, their
 semantic owner, instead of the former probability-measure-oriented
-`MeasureTheory/Measure/Finite/Cover.lean` path.
+`BranchProc/MeasureTheory/Measure/Finite/Cover.lean` path.
 
 The API comparison is documented in the official documentation above; its
 source is pinned at
@@ -1419,8 +1419,8 @@ than as the placement criterion.
 
 `Measure.map_eq_of_ae_pointwise_limit` concerns a finite Borel measure and
 measurable self-maps; it does not use probability normalization or random
-variables. Its owner is therefore `MeasureTheory/Measure/Convergence`, and the
-module now lives at `MeasureTheory/Measure/Convergence/MapInvariance.lean`.
+variables. Its owner is therefore `BranchProc/MeasureTheory/Measure/Convergence`, and the
+module now lives at `BranchProc/MeasureTheory/Measure/Convergence/MapInvariance.lean`.
 The pinned Mathlib API has no direct closure theorem for invariant measures
 under almost-everywhere pointwise limits. Its
 [`HasOuterApproxClosed` API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/HasOuterApproxClosed.html)
@@ -1433,10 +1433,10 @@ invariance conclusion. This comparison was checked against Mathlib revision
 and the official documentation above.
 
 The weak-convergence review found that
-`Probability/ConvergenceInDistribution/Independence.lean` already contains the
+`BranchProc/Probability/ConvergenceInDistribution/Independence.lean` already contains the
 forward direction: independent coordinates with convergent marginal laws give
 joint convergence to independent limits. The converse closure theorem,
-`ProbabilityTheory.indepFun_of_tendstoInDistribution_pair`, now lives beside
+`BranchProc.ProbabilityTheory.indepFun_of_tendstoInDistribution_pair`, now lives beside
 it. It allows source spaces and laws to vary with the index, assumes each pair
 has independent coordinates, and concludes independence of the limit from
 joint-law convergence. The two directions form one coherent finite-product
@@ -1479,25 +1479,25 @@ uniform integrability and convergence in measure as inputs rather than the
 explicit polynomial-tail and fourth-moment hypotheses used here. The project
 therefore keeps the checkable tail-to-`L²` criterion, with its final step
 factored through the more general local interface
-`ProbabilityTheory.tendsto_integral_sq_of_tendsto_fourthTailControl` in
+`BranchProc.ProbabilityTheory.tendsto_integral_sq_of_tendsto_fourthTailControl` in
 `L2FromTails.lean`.
 
 The real exponent is supported by Mathlib's
 `isLittleO_log_rpow_rpow_atTop`, which proves
 `(log x)^q = o(x^p)` for every real `q` and every `p > 0`. This was checked in
 the pinned Mathlib revision `380f2aafb622cb2c1c93dac545b6389083c68c51`,
-[`Analysis/SpecialFunctions/Pow/Asymptotics.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Analysis/SpecialFunctions/Pow/Asymptotics.lean#L365), and against the official
+[`BranchProc/Analysis/SpecialFunctions/Pow/Asymptotics.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Analysis/SpecialFunctions/Pow/Asymptotics.lean#L365), and against the official
 [API documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Pow/Asymptotics.html). The Vitali comparison uses the pinned
-[`MeasureTheory/Function/UniformIntegrable.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/MeasureTheory/Function/UniformIntegrable.lean#L566)
+[`BranchProc/MeasureTheory/Function/UniformIntegrable.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/MeasureTheory/Function/UniformIntegrable.lean#L566)
 and its [official documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Function/UniformIntegrable.html).
 
 ## Abstraction review: unit-second-moment Gaussian attraction (2026-10-19)
 
-`Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/CLT.lean`
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/CLT.lean`
 packaged the central limit theorem as a centered unit-second-moment Gaussian
 domain-of-attraction result. Its statement has no Mogulskii scale, corridor,
 or path-space premise, so it belongs to the distributional normal-attraction
-API. `Probability/Distributions/Stable/Attraction/Normal/Basic.lean` already
+API. `BranchProc/Probability/Distributions/Stable/Attraction/Normal/Basic.lean` already
 proves the stronger finite-positive-second-moment result with normalization
 `sqrt (n * ∫ x² dν)`. The unit-second-moment corollary now lives beside that
 general theorem; `integrable_of_integral_eq_one` derives square integrability
@@ -1539,7 +1539,7 @@ The separate `BranchingProcessTest/` tree contains 138 Lean modules and was
 checked independently: it has no directory with more than seven direct test
 modules, no same-level file/directory name collision, no `Source`-named
 directory, and no parallel `Lemmas.lean`/`Lemmas/` entry. The eight analysis
-checks are grouped under `Analysis/Fourier/` and `Analysis/Asymptotics/`.
+checks are grouped under `BranchProc/Analysis/Fourier/` and `BranchProc/Analysis/Asymptotics/`.
 
 ## Stable norming ownership and Mogulskii module headers (2026-10-19)
 
@@ -1548,10 +1548,10 @@ truncated moments, and the distributional norming factor $L^*$; its theorem
 statements had no walk, path, or small-deviation hypotheses. It therefore
 belongs with the stable norming definition rather than under the random-walk
 small-deviation development. The module now lives at
-`Probability/Distributions/Stable/Attraction/Norming/Asymptotics/TruncatedMoment.lean`,
+`BranchProc/Probability/Distributions/Stable/Attraction/Norming/Asymptotics/TruncatedMoment.lean`,
 beside the tail and norming results, and the stable-attraction test imports
 that owner. The fully general truncated-moment identities remain in
-`Probability/Distributions/Moments/Truncated/Basic.lean`; the moved results
+`BranchProc/Probability/Distributions/Moments/Truncated/Basic.lean`; the moved results
 are the stable-factor specializations $L^*(u)\to A-B$ and
 $L^*(u)\to\alpha B/(2-\alpha)$ under their respective tail limits.
 
@@ -1559,7 +1559,7 @@ The identity `IsStableLevyProcess.unitIntervalPathLaw_spatialScale` was also
 inside `TerminalLeft/Normalization.lean`. Its proof only needed an
 almost-surely càdlàg real process, so that stable-process wrapper was removed
 and the reusable theorem `pathLaw_smul` was added to
-`Probability/Process/Path/Representation/Cadlag.lean`. It states
+`BranchProc/Probability/Process/Path/Representation/Cadlag.lean`. It states
 `pathLaw(P, qX) = (pathLaw(P, X)).map (scalePath q)` for every real `q`.
 `PathLaw/UnitInterval.lean` now owns only the stable-process path-law
 construction and stable-clock results. The one-use coefficient substitution
@@ -1577,9 +1577,9 @@ provides the generic map steps used in the proof:
 [`Measure.map_congr`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/MeasureTheory/Measure/Map.lean#L130)
 and
 [`AEMeasurable.map_map_of_aemeasurable`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/MeasureTheory/Measure/AEMeasurable.lean#L160).
-Mathlib supplies these measure-map operations but has no `CadlagPath` path-law
+Mathlib supplies these measure-map operations but has no `BranchProc.CadlagPath` path-law
 API; the reusable path-law statement therefore belongs in the project's
-`Probability/Process/Path/Representation/Cadlag.lean`.
+`BranchProc/Probability/Process/Path/Representation/Cadlag.lean`.
 
 The module headers in `Stable/Scale/Rate.lean`,
 `Stable/RandomWalkBounds/Partition/{EnergyUpper,Upper}.lean`, and
@@ -1610,7 +1610,7 @@ the Gaussian escape-constant proof family below.
 The Rademacher identity
 `truncatedSecondMoment rademacherMeasure u = 1` for `1 ≤ u` depends only on
 the distribution and the generic truncated-moment definition; it now lives
-in `Probability/Distributions/Rademacher.lean` beside the Rademacher law.
+in `BranchProc/Probability/Distributions/Rademacher.lean` beside the Rademacher law.
 
 The rate-transfer lemma was also a single proof-chain dependency of the
 Gaussian escape-constant theorem. It now lives at
@@ -1634,7 +1634,7 @@ The balanced-partition limit used by stable endpoint cells had been exposed
 from `Lower/PathLimit.lean`, even though it depends only on deterministic
 integer partitions and the stable specialization was used only by the cell
 bridge proof. The general statement now lives in
-`Analysis/Asymptotics/Scale/Block/Partition.lean`:
+`BranchProc/Analysis/Asymptotics/Scale/Block/Partition.lean`:
 if $H_n/n\to d>0$, $r_n\to\infty$, $r_n/n\to0$, $c_n>0$ eventually, and
 $r_n/c_n\to a$, then the balanced block count tends to infinity, both
 possible block lengths diverge, and each possible length divided by $c_n$
@@ -1665,7 +1665,7 @@ from the escape-constant development.
 ## Abstraction review: Mogul'skii equation (34) terminal-left chain (2026-10-19)
 
 The equation-(34) proof has a small set of reader-facing modules under
-`Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/Bridge/`:
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/Bridge/`:
 `Events.lean` defines the base and endpoint corridor events, and
 `TerminalLeftAsymptotics.lean` gives the logarithmic ratio from explicit
 entrance and path-limit hypotheses. `TerminalLeftDecay.lean` discharges the
@@ -1673,7 +1673,7 @@ entrance input from the source CDF condition and proves the same
 equation-(34) conclusion under slow variation.
 
 The auxiliary estimates specific to this chain are grouped under
-`Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/Bridge/Lemmas/`.
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/Bridge/Lemmas/`.
 The stable-domain base-corridor positivity estimate and the finite-bridge
 logarithmic-ratio deduction live in `TerminalLeftAsymptotics.lean`; its
 endpoint-corridor decay step lives in `EndpointCorridorDecay.lean`. The latter
@@ -1684,7 +1684,7 @@ the helper module. `Bridge/Lemmas/Comparison.lean` imports
 `Bridge/Lemmas/TerminalLeftGeometry.lean` ordinarily for proof assembly and
 directly imports the block-path, IID-law, event, and convergence modules used
 by its public theorem signatures. The logarithmic-ratio proof imports
-`Analysis/Asymptotics/Sequence/NegativeRatio.lean` directly where it uses that
+`BranchProc/Analysis/Asymptotics/Sequence/NegativeRatio.lean` directly where it uses that
 general estimate.
 
 The old root asymptotics module had four proof-chain declarations beside its
@@ -1758,7 +1758,7 @@ cell lengths. Each is used by the corresponding lower-probability proof.
 Their shared proof pattern does not yet give a standalone reusable interface;
 unifying it would require abstracting over the path evaluator, grid, and cell
 indexing conventions. The existing general theorem
-`Skorokhod.PathClass.StepCorridor.exists_commonPartitionLowerGeometry` selects
+`BranchProc.Skorokhod.PathClass.StepCorridor.exists_commonPartitionLowerGeometry` selects
 the endpoint cores and strict cell levels; it does not convert the two
 random-walk block-event systems into global path membership, so it does not
 replace either helper. They remain separate proof helpers under their
@@ -1780,8 +1780,8 @@ the implementation choices rather than a separate reusable probability
 statement.
 
 The reusable rounding operation is already
-`Asymptotics.floorBlockLength`, with general convergence and quotient results
-in `Analysis/Asymptotics/Scale/Block/Length.lean`. The scale hypothesis is
+`BranchProc.Asymptotics.floorBlockLength`, with general convergence and quotient results
+in `BranchProc/Analysis/Asymptotics/Scale/Block/Length.lean`. The scale hypothesis is
 `IsMogulskiiScale`, whose meaning is `x_n → ∞` and `x_n / √n → 0`. The
 fixed-parameter module therefore remains under the nested `Lemmas/` directory;
 the semantic scale and floor APIs remain with their broader owners. Its module
@@ -1865,7 +1865,7 @@ the first-stage estimate modules are grouped under `EndpointDeviation/FirstStage
 and the former parameter-named directory is removed. Their theorem
 identifiers still name the positive-`a` parameter regime; the directory now
 names the first-stage role. The generic extended-real power-ratio inequality
-used by the PZ estimate is exposed from `Analysis/Asymptotics/Power/`, while
+used by the PZ estimate is exposed from `BranchProc/Analysis/Asymptotics/Power/`, while
 the non-reusable cutoff and PZ assembly steps remain under `FirstStage/Lemmas/`.
 The affected first-stage dependency chain built successfully with 4,710 Lake
 jobs. These commits are on the GitHub `preflight` subtree branch; its remote
@@ -1930,7 +1930,7 @@ owners because they expose reusable rank and selection interfaces. All four
 built together with the pinned toolchain (2,042 Lake jobs).
 
 The Mogul'skii theorem entry is now a Lean module,
-`Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Theorems.lean`.
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Theorems.lean`.
 It reexports the formalized statements corresponding to Theorems 1–3 and
 records the source formula and formalization status for Theorem 4. Theorem 4
 still has no Lean proof, so the entry marks its proof route as pending instead
@@ -1984,7 +1984,7 @@ The public theorem in
 `Stable/RandomWalkBounds/PathClass/Rate.lean` concludes that the logarithm of
 the path probability divided by `probabilityRateDenominator` tends to
 `rateCoefficient α C * H`. The pinned definition in
-`Probability/Process/Stable/SmallDeviation/EscapeRate/Normalization.lean`
+`BranchProc/Probability/Process/Stable/SmallDeviation/EscapeRate/Normalization.lean`
 is `rateCoefficient α C = -(C * 2 ^ α)`, and
 `HasStableProcessEscapeRate.negative` gives $C<0$. The module header now
 states the corresponding limit $-C2^\alpha H$ for its negative denominator.
@@ -2176,18 +2176,18 @@ vendored Mathlib and BrownianMotion source trees.
 
 ## Branching-walk core module name (2026-10-20)
 
-`Combinatorics/BranchingWalk/Basic/Definitions.lean` defined the root-indexed
+`BranchProc/Combinatorics/BranchingWalk/Basic/Definitions.lean` defined the root-indexed
 `BranchingWalk` record, its single-root specialization, and the parent-closure
 property. The file is now `Basic/BranchingWalk.lean`, so the import path names
 the mathematical interface instead of the generic word `Definitions`. Its
-declarations remain in `Combinatorics.Branching`: that namespace already
+declarations remain in `BranchProc.Combinatorics.Branching`: that namespace already
 expresses their mathematical owner, and the file move does not change it.
 All ten direct importers now use the semantic module path. The renamed module
 and those importers built with the pinned toolchain (3,141 Lake jobs).
 
 ## Conditioned transition corridor probability ownership (2026-10-20)
 
-`Probability/Process/RandomWalk/FunctionalLimit/Conditioned/Transition/Lemmas/CorridorProbability.lean`
+`BranchProc/Probability/Process/RandomWalk/FunctionalLimit/Conditioned/Transition/Lemmas/CorridorProbability.lean`
 contained two complete transition-probability estimates used by
 `FromMeander.lean`, `DiffusiveFromMeander.lean`, and `FromFirstWindow.lean`.
 The first turns a Brownian-meander support point and a nonnegative path limit
@@ -2220,16 +2220,16 @@ modules now import the semantic transition owner directly.
 ## Power-law small-deviation scale interface (2026-10-20)
 
 `EndpointDeviation/Rate/LogScales.lean` specialized the predicate
-`Asymptotics.IsSmallDeviationScale` to $k^{2/5}$ relative to $\sqrt{k}$ and
+`BranchProc.Asymptotics.IsSmallDeviationScale` to $k^{2/5}$ relative to $\sqrt{k}$ and
 proved that instance by repeating the positive- and negative-power limit
 arguments. The scale predicate itself is independent of branching processes,
 and the natural general statement is $0<p<q$ implying
 $(n^p)\to\infty$ and $n^p/n^q\to0$. This is a reusable relation between
-power scales, so it belongs in `Analysis/Asymptotics/Scale/`, outside the
+power scales, so it belongs in `BranchProc/Analysis/Asymptotics/Scale/`, outside the
 branching-random-walk endpoint-deviation subtree.
 
-The new `Analysis/Asymptotics/Scale/Power/SmallDeviation.lean` exposes
-`Asymptotics.isSmallDeviationScale_natCast_rpow_of_lt`; the endpoint-deviation
+The new `BranchProc/Analysis/Asymptotics/Scale/Power/SmallDeviation.lean` exposes
+`BranchProc.Asymptotics.isSmallDeviationScale_natCast_rpow_of_lt`; the endpoint-deviation
 result now specializes it at $p=2/5$ and $q=1/2$. The abstraction uses only
 Mathlib's `tendsto_rpow_atTop` and `tendsto_rpow_neg_atTop` in
 `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics.lean` (pinned revision
@@ -2245,7 +2245,7 @@ The two public power-scale interfaces are grouped in `Scale/Power/`:
 `SmallDeviation.lean` owns the general power-law small-deviation relation and
 `IntermediateBlock.lean` owns rounded intermediate power block lengths.
 These are peer interfaces within the power-scale subtopic. This brings
-`Analysis/Asymptotics/Scale/` down from nine to seven direct Lean modules.
+`BranchProc/Analysis/Asymptotics/Scale/` down from nine to seven direct Lean modules.
 
 ## Regular-variation API header audit (2026-10-21)
 
@@ -2283,7 +2283,7 @@ rate lower-bound modules. The definition moved from
 `Mogulskii/Stable/Scale/BlockLength.lean`; `Lemmas/Partition` now contains only the
 stable-scale limits for complete, segment, and endpoint-core block counts.
 The generic quotient-count asymptotic remains in
-`Analysis/Asymptotics/Scale/Block/Count.lean`, so this move introduces no new
+`BranchProc/Analysis/Asymptotics/Scale/Block/Count.lean`, so this move introduces no new
 generic quotient API.
 
 ## Cosine Tauberian public API headers (2026-10-21)
@@ -2302,18 +2302,18 @@ All five modules built with the pinned toolchain (2,888 Lake jobs).
 
 ## Finite-sum and sampled-scale API headers (2026-10-21)
 
-The `Analysis/Asymptotics/Sequence/LogSum.lean` and `NegativeRatio.lean`
+The `BranchProc/Analysis/Asymptotics/Sequence/LogSum.lean` and `NegativeRatio.lean`
 headers now state the eventual finite-sum logarithmic bound, its finite-union
 limit, and the additive- and multiplicative-error ratio estimates with their
 negative-scale assumptions. The general deterministic
-`Analysis/Asymptotics/Scale/Sampling.lean` header now names the interval-index
+`BranchProc/Analysis/Asymptotics/Scale/Sampling.lean` header now names the interval-index
 definition itself and states its least-index property explicitly; its width
 sampling and rate-transfer interfaces remain at this reusable scale layer.
 All three modules built with the pinned toolchain (3,142 Lake jobs).
 
 ## Branching-walk genealogy API headers (2026-10-21)
 
-The three peer interfaces in `Combinatorics/BranchingWalk/Basic/Genealogy/`
+The three peer interfaces in `BranchProc/Combinatorics/BranchingWalk/Basic/Genealogy/`
 now state the mathematical content of their public declarations:
 `Descendant.lean` records the append-and-survival relation, its generation
 identity, and the partition of descendants into distance slices;
@@ -2359,17 +2359,17 @@ successfully with the pinned toolchain (3,375 Lake jobs).
 ## Public API header and spectral helper review (2026-10-21)
 
 The follow-up exact-name pass found that
-`Combinatorics/BranchingWalk/Basic/Map.lean` described its map operations and
+`BranchProc/Combinatorics/BranchingWalk/Basic/Map.lean` described its map operations and
 projection formulas but did not name every public declaration. Its header now
 lists `surviveAlong_map_iff`, the three root-indexed map constructions, all
 four projection lemmas, and both measurability results with their formulas and
 hypotheses.
 
-The two modules under `LinearAlgebra/Spectrum/` were checked as one subject
+The two modules under `BranchProc/LinearAlgebra/Spectrum/` were checked as one subject
 family. `DiagonalBasis.lean` now identifies
-`Module.End.pow_apply_eq_sum_repr_smul` and its finite eigenbasis expansion.
+`BranchProc.Module.End.pow_apply_eq_sum_repr_smul` and its finite eigenbasis expansion.
 `FiniteState/Eigenfunction.lean` now lists its weighted matrix-power identity
-and `Matrix.pow_rowSum_bounds_of_bounded_eigenfunction`, the two-sided
+and `BranchProc.Matrix.pow_rowSum_bounds_of_bounded_eigenfunction`, the two-sided
 row-sum bound with its eigenfunction and nonnegativity hypotheses. The former
 name said `positive_eigenfunction`, although the statement only assumes
 pointwise lower and upper bounds and does not require a positive lower bound;
@@ -2393,14 +2393,14 @@ in the pinned Mathlib source.
 The initial finite-interval spectral implementation and its Mogulskii clients
 built successfully with the pinned toolchain. The concrete finite-interval
 model and generic spectral estimates have since moved to
-`Probability/Process/RandomWalk/Rademacher/FiniteInterval/`; their current
+`BranchProc/Probability/Process/RandomWalk/Rademacher/FiniteInterval/`; their current
 ownership and validation are recorded in the later finite-interval audit
 below.
 
 ## Singleton-walk and trajectory API audit (2026-10-21)
 
-The module headers in `Combinatorics/BranchingWalk/Walk/` and
-`Combinatorics/BranchingWalk/Trajectory/` now enumerate their exact public
+The module headers in `BranchProc/Combinatorics/BranchingWalk/Walk/` and
+`BranchProc/Combinatorics/BranchingWalk/Trajectory/` now enumerate their exact public
 Lean names and state the coordinate, increment, displacement, position,
 space-time image, and measurability formulas. Their paths and namespaces stay
 with the branching-walk representation: `Walk/Path/Position.lean` specializes
@@ -2479,13 +2479,13 @@ this boundary change.
 
 ## Public declaration headers: elementary analysis and path displacement (2026-10-21)
 
-The module headers in `Analysis/` were checked for exact names of their
+The module headers in `BranchProc/Analysis/` were checked for exact names of their
 module-visible named declarations. A source scan matched 187 declarations
 (`def`, `abbrev`, `theorem`, `lemma`, and related named forms); every matched
 name occurs in its module header after this pass. The scan checks name coverage,
 while the formulas below were also compared directly with their Lean types.
 
-`Analysis/Fourier/PositiveDefinite.lean` now lists its predicate, finite
+`BranchProc/Analysis/Fourier/PositiveDefinite.lean` now lists its predicate, finite
 quadratic-form conditions, Hermitian symmetry, positive-semidefinite matrix
 interface, Schur product, pointwise closure, normalized norm bound, and the two
 exponential characters. The initial inventory also recorded two local
@@ -2493,20 +2493,20 @@ geometric-sum wrappers and a successor-index sine-square wrapper. A later
 semantic review removed the geometric wrappers in favor of Mathlib's ordered
 field geometric-sum bound and removed the sine-square wrapper, leaving the
 general-width identity as the public trigonometric result. The cosine power
-bound remains in `Analysis/SpecialFunctions/Trigonometric/PowerBound.lean`.
-`Analysis/FunctionalEquation/NNReal.lean` records the
+bound remains in `BranchProc/Analysis/SpecialFunctions/Trigonometric/PowerBound.lean`.
+`BranchProc/Analysis/FunctionalEquation/NNReal.lean` records the
 continuous additive extension formula. The path-displacement header in
-`Combinatorics/BranchingWalk/Basic/Position/Displace.lean` now also states its
+`BranchProc/Combinatorics/BranchingWalk/Basic/Position/Displace.lean` now also states its
 recursive cons equation alongside the prefix-sum interfaces.
 
-`Combinatorics/BranchingWalk/Genealogy/Survival.lean` now lists all eleven
+`BranchProc/Combinatorics/BranchingWalk/Genealogy/Survival.lean` now lists all eleven
 public definitions and results. Its finite-branching equivalence uses
 Mathlib's König-lemma API, while the unbounded-height predicate stays distinct
 from infinite-lineage survival when the slot type is not finite.
 
 ## Root-indexed branching-walk marked trees (2026-10-21)
 
-`Combinatorics/BranchingWalk/MarkedTree/OfBranchingWalk.lean` groups the
+`BranchProc/Combinatorics/BranchingWalk/MarkedTree/OfBranchingWalk.lean` groups the
 complete constructions that turn a root-indexed branching walk into one
 marked tree per root: arbitrary node marks, accumulated positions, and the
 sibling-closable and ordered specializations. Its carrier, mark, transported
@@ -2541,11 +2541,11 @@ toolchain.
 A production-source scan found thirteen modules publicly re-exporting
 Mathlib tactic modules through fifteen `public import` lines. These are proof
 syntax dependencies rather than mathematical interfaces, so the imports are
-now ordinary imports in `Algebra/BigOperators/{CyclicReindex,PartialSum}.lean`,
-`Analysis/FunctionalEquation/NNReal.lean`,
-`Probability/BranchingRandomWalk/{Selection/NSelection/AsymptoticSpeed/Limit/Asymptotics,Spine/FiniteKernel}.lean`,
-`Probability/MeasureTheory/{Convergence/{L2FromTails,L2FromVaryingTails,TailExpectation},Moments/ExponentialMoment}.lean`,
-`Probability/Process/{Levy/Jump/Entrance,Path/Skorokhod/Corridor/OneJumpEntrance,RandomWalk/SmallDeviation/DriftedTube/FiniteVarianceLower/Lemmas/Staircase/{Endpoint/Windows,Setup/FirstWindow}}.lean`.
+now ordinary imports in `BranchProc/Algebra/BigOperators/{CyclicReindex,PartialSum}.lean`,
+`BranchProc/Analysis/FunctionalEquation/NNReal.lean`,
+`BranchProc/Probability/BranchingRandomWalk/{Selection/NSelection/AsymptoticSpeed/Limit/Asymptotics,Spine/FiniteKernel}.lean`,
+`BranchProc/Probability/MeasureTheory/{Convergence/{L2FromTails,L2FromVaryingTails,TailExpectation},Moments/ExponentialMoment}.lean`,
+`BranchProc/Probability/Process/{Levy/Jump/Entrance,Path/Skorokhod/Corridor/OneJumpEntrance,RandomWalk/SmallDeviation/DriftedTube/FiniteVarianceLower/Lemmas/Staircase/{Endpoint/Windows,Setup/FirstWindow}}.lean`.
 No production module now has a `public import Mathlib.Tactic...` line. The full
 `BranchingProcess` target compiled successfully with the pinned toolchain
 (5,593 jobs), confirming downstream modules do not depend on these tactic
@@ -2560,8 +2560,8 @@ from the first-level `Partition/` and `Return/` directories into
 Their conclusions use the Mogulskii diffusive scale, Gaussian target products,
 and the finite-partition/return argument. The general killed and return-kernel
 operations they consume remain owned by
-`Probability/Process/RandomWalk/Kernel/Killed/`. These four modules retain
-`ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii`; this organization
+`BranchProc/Probability/Process/RandomWalk/Kernel/Killed/`. These four modules retain
+`BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii`; this organization
 change only adjusts import paths. Proof-only dependencies between `Lemmas/`
 modules and their clients use ordinary imports; the Gaussian and killed-kernel,
 moment, scale, path-corridor, and IID-law modules that occur in theorem
@@ -2576,7 +2576,7 @@ transfer and finite-reference scale selection live in
 `Gaussian/Blocks/Lemmas/FiniteReferenceSurvival.lean`. Two unused wrappers
 that only paired a finite Gaussian-product minimum with that transfer were
 removed. The module keeps namespace
-`ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Blocks`.
+`BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Blocks`.
 
 `Theorems.lean` remains the only article-theorem entry at the Mogulskii root
 and does not re-export the Gaussian block estimate or proof-support modules.
@@ -2700,7 +2700,7 @@ Mathlib provides `tendsto_nat_floor_div_atTop`, which says
 `(⌊x⌋₊ : ℝ) / x → 1` as `x → ∞`. These are the exact general arithmetic and
 rounding inputs used here. The pinned Mathlib source has no `blockCount` or
 `blockLength` declaration. The repository's general
-`Analysis/Asymptotics/Scale/Block/Count.lean` therefore owns the reusable API:
+`BranchProc/Analysis/Asymptotics/Scale/Block/Count.lean` therefore owns the reusable API:
 for any `blockLength : ℕ → ℕ` it defines
 `blockCount blockLength n = n / blockLength n`, proves
 `blockCount * blockLength ≤ n < (blockCount + 1) * blockLength` for positive
@@ -2728,7 +2728,7 @@ limits belong in `Stable/Scale/BlockCount.lean`; the block argument, integer
 block length, and their limits belong in `Stable/Scale/BlockLength.lean`. The
 extra endpoint-core bridge count remains in the `Lemmas/` subtree as a
 proof-chain result. The unused stable-specific slow-diagonal wrapper was removed:
-the general selector is in `Analysis/Asymptotics/Scale/SlowDiagonal.lean`, and
+the general selector is in `BranchProc/Analysis/Asymptotics/Scale/SlowDiagonal.lean`, and
 the stable-scale choice actually used by the proof is in `Stable/Scale/Basic.lean`.
 
 Sources checked: Lean core's
@@ -2741,7 +2741,7 @@ but no block-count composition theorem;
 and [`Mathlib.Analysis.Asymptotics.SpecificAsymptotics`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Asymptotics/SpecificAsymptotics.html)
 were checked for existing APIs before adding the scale-free composition;
 the exact pinned implementation in
-[`Analysis/Asymptotics/Scale/Block/Count.lean`](../../Analysis/Asymptotics/Scale/Block/Count.lean)
+[`BranchProc/Analysis/Asymptotics/Scale/Block/Count.lean`](../../Analysis/Asymptotics/Scale/Block/Count.lean)
 and the current stable-scale API in
 [`Stable/Scale/BlockCount.lean`](../../Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Scale/BlockCount.lean).
 
@@ -2824,7 +2824,7 @@ of their `valueKey`s, then
 abstract finite-or-infinite first-$N$ selection specification, not a
 branching-walk construction, so it now lives as
 `IsFirstNBy.image` beside that specification in
-``Combinatorics/BranchingWalk/Selection/`NSelection/Mechanism/Infinite.lean`.
+``BranchProc/Combinatorics/BranchingWalk/Selection/`NSelection/Mechanism/Infinite.lean`.
 The trajectory uses this theorem and no longer carries its local copy. Both
 modules now list their public declarations and formulas in their module
 headers. The theorem module, trajectory module, and direct clients built with
@@ -2833,7 +2833,7 @@ edited modules.
 
 ## Capacity selection module header (2026-10-21)
 
-``Combinatorics/BranchingWalk/Selection/`NSelection/Basic.lean` defined the
+``BranchProc/Combinatorics/BranchingWalk/Selection/`NSelection/Basic.lean` defined the
 abstract and finite-input capacity selectors but its module header only gave
 a general overview. The header now names its public structures and theorem
 declarations, records the finite and infinite cardinality laws, and states the
@@ -2871,7 +2871,7 @@ all syntactically detected top-level declaration names in those eight
 headers; it does not replace review of their assumptions and formulas.
 
 The matching-layer declaration `preimageByRank_maps_finite` was used only by
-`Probability/BranchingRandomWalk/Coupling/Rank/Preimage.lean` to prove
+`BranchProc/Probability/BranchingRandomWalk/Coupling/Rank/Preimage.lean` to prove
 countability of the actual range of the random inverse map. Its statement is
 independent of ranks, while its implementation is a finite-product argument:
 restrict a map to the finite target subtype and record its values in the
@@ -2887,7 +2887,7 @@ and `lint-style` passes on them.
 ## Branching-walk foundational API header follow-up (2026-10-21)
 
 The public module headers for
-`Combinatorics/BranchingWalk/Basic/Ordering/Orderable.lean`,
+`BranchProc/Combinatorics/BranchingWalk/Basic/Ordering/Orderable.lean`,
 `Basic/Position/DisplacementMap.lean`, and `Basic/Sibling/Closable.lean`
 described their concepts but omitted exact names for several exported
 declarations. Their headers now list the finite-support and orderability
@@ -2937,7 +2937,7 @@ survival estimates at this entry and moved the first two transfer steps to
 `Gaussian/Blocks/Lemmas/FiniteReferenceSurvival.lean`; the two intervening
 wrappers had no callers and were removed. The entry remains beside the Gaussian
 block-limit interfaces and uses the
-`ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Blocks`
+`BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Blocks`
 namespace. No module imported the original path.
 
 The Gaussian block modules cite Mogul'skii's Theorem 3, Section 4,
@@ -3051,8 +3051,8 @@ The analytic one-step average
 $Af(x)=\frac{f(x-1)+f(x+1)}2$, its Rademacher expectation identity, and its
 sine eigenfunction formulas do not depend on Mogulskii's small-deviation
 theorem. They now live in
-`Probability/Process/RandomWalk/Rademacher/Transition/Basic.lean`, under the
-`ProbabilityTheory.RandomWalk.Rademacher` namespace. The public statements
+`BranchProc/Probability/Process/RandomWalk/Rademacher/Transition/Basic.lean`, under the
+`BranchProc.ProbabilityTheory.RandomWalk.Rademacher` namespace. The public statements
 in `Transition/Basic.lean` are `symmetricStep_sine`, `dirichletSine_pos`,
 `symmetricStep_dirichletSine`, and
 `iterate_symmetricStep_dirichletSine`, together with the named operator and
@@ -3092,7 +3092,7 @@ for these proofs.
 transition statement, so this event remains in the direct semantic module
 and is re-exported by that theorem's entry. Its openness is part of this
 event's public topological interface and follows from the general
-`Skorokhod.isOpen_rangeBelowEndsIn` theorem. The specific straight-path
+`BranchProc.Skorokhod.isOpen_rangeBelowEndsIn` theorem. The specific straight-path
 inclusion is private to the one meander corridor-probability proof that uses
 it. The implication from support membership to positive mass uses Mathlib's
 generic `Measure.mem_support_iff_forall`; the corridor-specific wrapper was
@@ -3143,8 +3143,8 @@ The former `Mogulskii/Spectral/Kernel/Interval.lean`,
 `Mogulskii/Spectral/Kernel/Killed.lean`, and
 `Mogulskii/Spectral/Survival/Path.lean` defined the concrete finite-interval
 walk, not Mogulskii-specific estimates. They now live in
-`Probability/Process/RandomWalk/Rademacher/FiniteInterval/{Matrix,KilledKernel,Path}.lean`
-under `ProbabilityTheory.RandomWalk.Rademacher.FiniteInterval`. The related
+`BranchProc/Probability/Process/RandomWalk/Rademacher/FiniteInterval/{Matrix,KilledKernel,Path}.lean`
+under `BranchProc.ProbabilityTheory.RandomWalk.Rademacher.FiniteInterval`. The related
 sine-mode decomposition, finite-interval path survival, target expansion,
 extremal-pair estimate, and target-mass lower bounds also moved under that
 owner, in its `Spectral/` subtree. The former mixed target lower-bound module
@@ -3173,7 +3173,7 @@ Mathlib revision `380f2aafb622cb2c1c93dac545b6389083c68c51`. Mathlib's
 requires each row sum to equal one, whereas killing at the boundary makes the
 edge rows substochastic. Mathlib's `ProbabilityTheory.Kernel` supplies the
 measure-valued kernel interface but not this finite-interval Rademacher
-construction. The repository's reusable `Matrix.IsRowSubstochastic`,
+construction. The repository's reusable `BranchProc.Matrix.IsRowSubstochastic`,
 `Kernel.ofRealMatrix`, and bounded-eigenfunction row-sum estimates already
 provide the abstract layer; these moved modules supply its concrete
 Rademacher specialization without duplicating or promoting that abstraction.
@@ -3201,7 +3201,7 @@ The pinned source has no symmetric exponential-average identity for `Real.sinc`
 and no two-sided comparison of `1 - Real.sinc x` with `min 1 (x ^ 2)`.
 
 The four sinc statements now live at
-`Analysis/SpecialFunctions/Trigonometric/SincBounds.lean`: for real `x`,
+`BranchProc/Analysis/SpecialFunctions/Trigonometric/SincBounds.lean`: for real `x`,
 `(2 / (3π²)) · min(1,x²) ≤ 1 - Real.sinc x ≤ 2 · min(1,x²)`;
 the module also records
 `(1/2) ∫_{-1}^1 exp(iux) du = Real.sinc x` and strict positivity away from
@@ -3248,22 +3248,22 @@ already exist?” and “Is it formalizing something from the literature?”).
 The pinned Mathlib revision `380f2aafb622cb2c1c93dac545b6389083c68c51` contains
 `Matrix.PosSemidef.hadamard` in `Mathlib.Analysis.Matrix.Order`, the positive
 semidefinite Schur product theorem, but no function-level conditionally-positive-definite
-API. The repository's `Analysis/Fourier/PositiveDefinite.lean` already supplies the
+API. The repository's `BranchProc/Analysis/Fourier/PositiveDefinite.lean` already supplies the
 function-level positive-definite interface on `AddGroup`; that is the matching owner
-for the new `Analysis/Fourier/ConditionallyPositiveDefinite/Basic.lean` interface.
+for the new `BranchProc/Analysis/Fourier/ConditionallyPositiveDefinite/Basic.lean` interface.
 Its condition is the full ordered-complex statement
 `0 ≤ ∑ i j, conj (c i) * c j * ψ (x i - x j)` for all finite weights with `∑ i, c i = 0`.
 Under `ComplexOrder`, this requires the quadratic form to be real and nonnegative,
 matching the literature's positivity condition; Hermitian symmetry remains a separate
 hypothesis as in Holevo's statement.
 
-`IsConditionallyPositiveDefinite.schoenberg_exp` now applies to every additive group,
+`BranchProc.IsConditionallyPositiveDefinite.schoenberg_exp` now applies to every additive group,
 with assumptions only conditional positive definiteness and Hermitian symmetry, and
 concludes `IsPositiveDefinite (fun x => exp (t * ψ x))` for all `t ≥ 0`. The earlier
 normalization hypothesis `ψ 0 = 0` was unnecessary for Schoenberg's group theorem:
 subtracting the constant `ψ 0` preserves conditional positive definiteness, Hermitian
 symmetry makes `ψ 0` real, and the removed factor `exp(t ψ 0)` is a nonnegative real
-scalar. The general closure theorem `IsPositiveDefinite.smul_nonneg` records the scalar
+scalar. The general closure theorem `BranchProc.IsPositiveDefinite.smul_nonneg` records the scalar
 operation at the existing positive-definite function layer. The anchored-kernel
 calculation and exponential-kernel argument remain private in `Schoenberg.lean`; the
 matrix Schur step reuses `Matrix.PosSemidef.hadamard` instead of duplicating that result.
@@ -3292,7 +3292,7 @@ Mathlib revision
 `measurePreserving_piCongrLeft` and `Measure.pi_map_piCongrLeft` for
 reindexing dependent product measures, under coordinatewise sigma-finiteness
 ([pinned source](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/MeasureTheory/Constructions/Pi.lean#L3194-L3224)).
-The repository's `MeasureTheory.measure_le_card_smul_of_finite_cover_invariant`
+The repository's `BranchProc.MeasureTheory.measure_le_card_smul_of_finite_cover_invariant`
 already supplies the outer-measure inequality for any finite family of
 measure-invariant preimages. These existing results cover the two lower-level
 operations, so neither was duplicated or moved into a new public module.
@@ -3304,7 +3304,7 @@ measures. The finite-cover estimate now assumes only that each coordinate
 equivalence preserves that family, `ν (rotate k i) = ν i`, and concludes
 `Measure.pi ν event ≤ Fintype.card κ • Measure.pi ν safe` whenever the
 reindexed preimages of `safe` cover `event`. It now lives at
-`MeasureTheory/Measure/Pi/FiniteReindexCover.lean`; the entrance argument
+`BranchProc/MeasureTheory/Measure/Pi/FiniteReindexCover.lean`; the entrance argument
 uses the identical-marginal IID instance.
 
 The review checked the pinned
@@ -3314,7 +3314,7 @@ official Mathlib review guide's questions about existing general results,
 semantic location, and the value of the proposed API
 ([review guide](https://leanprover-community.github.io/contribute/pr-review.html#location-location)).
 The generic invariant-preimage cover inequality remains in
-`MeasureTheory/OuterMeasure/Finite/Cover.lean`; the Pi-measure result provides
+`BranchProc/MeasureTheory/OuterMeasure/Finite/Cover.lean`; the Pi-measure result provides
 its coordinate-reindexing specialization without probability normalization.
 
 ## Finite-block oscillation and partition-range API review (2026-10-21)
@@ -3334,7 +3334,7 @@ condition and obscure the event's current meaning. The existing
 so the finite-block event uses that representation.
 
 The finite-block events now live in
-`Probability/Process/RandomWalk/Path/Block/Oscillation.lean`; IID identities
+`BranchProc/Probability/Process/RandomWalk/Path/Block/Oscillation.lean`; IID identities
 between those events and partial-sum range probabilities live in
 `Path/Block/Law/Oscillation.lean`; and the interval-partition product bounds
 live in `Path/Block/Partition/Range.lean`. Their statements require only IID
@@ -3346,15 +3346,15 @@ lives beside the variable-length normalized block path law in
 `FunctionalLimit/NormalizedStep/Block.lean`.
 
 Mathlib's pinned sources provide finite sums and measurable finite sums, but
-no dedicated measurability theorem for `Fin.partialSum` on a finite increment
-block. The new `Fin.measurable_partialSum` in
-`MeasureTheory/Function/FinPartialSum.lean` states that missing interface for
+no dedicated measurability theorem for `BranchProc.Fin.partialSum` on a finite increment
+block. The new `BranchProc.Fin.measurable_partialSum` in
+`BranchProc/MeasureTheory/Function/FinPartialSum.lean` states that missing interface for
 any measurable additive monoid with measurable addition. It replaces the
 duplicated recursive measurability proof in the independent-increments
 finite-dimensional law and the private drawdown block-event helper, and it
 serves the random-walk block-event proofs from the general measurable-function
 layer. The Mathlib review used its pinned
-`Fin.continuous_partialSum` result as the stronger topological counterpart.
+`BranchProc.Fin.continuous_partialSum` result as the stronger topological counterpart.
 This placement follows the repository's API rule and Mathlib's guidance to
 look for an existing general result and choose the semantic owner before
 adding declarations
@@ -3367,7 +3367,7 @@ geometry. They now live in `Path/Event/Oscillation.lean`; the horizontal module
 retains only the implication from tube confinement to range control and the
 tube-specific probability results.
 
-A citation scan of the Lean `Probability/` source tree found the thesis
+A citation scan of the Lean `BranchProc/Probability/` source tree found the thesis
 references identify Wang Yiyang's *Asymptotic Speed of the N-Branching Random
 Walk with Infinite Offspring* by author, title, institution, year, and cited
 chapter/lemma or equation. Article references identify Aïdékon and Hu's
@@ -3386,9 +3386,9 @@ modules for manual review; this is a triage count, not a verified defect count,
 because a name-only scan cannot assess namespace context or whether the header
 describes the statement and assumptions accurately. Manual checks confirmed
 missing declaration inventories in
-`Combinatorics/SimpleGraph/Acyclic/Height.lean`,
-``Combinatorics/BranchingWalk/Selection/`{Contain,WalkTransform}.lean`, and
-``Combinatorics/BranchingWalk/Selection/`Coupling/Offspring/{Address,Cloud,Finite}.lean`.
+`BranchProc/Combinatorics/SimpleGraph/Acyclic/Height.lean`,
+``BranchProc/Combinatorics/BranchingWalk/Selection/`{Contain,WalkTransform}.lean`, and
+``BranchProc/Combinatorics/BranchingWalk/Selection/`Coupling/Offspring/{Address,Cloud,Finite}.lean`.
 Their module docstrings now give the exact Lean names and concise mathematical
 statements, including formulas for the acyclicity condition and finite
 offspring-address cardinality identity. All six modules build with the pinned
@@ -3418,7 +3418,7 @@ count. The repository-wide header audit remains in progress.
 
 ## Selection-mechanism abstraction review (2026-10-21)
 
-The `Combinatorics.Selection.Mechanism` interface has the exact
+The `BranchProc.Combinatorics.Selection.Mechanism` interface has the exact
 interface `select : Set ι → Set ι` with `∀ s, select s ⊆ s`; its finite
 counterpart has `select : Finset ι → Finset ι` with the analogous subset
 property. The finite interface is used by `FiniteNSelection`, while the
@@ -3457,26 +3457,26 @@ The word *selection* names two different layers in this repository. In the
 branching-selection literature, an N-branching random walk first branches and
 then retains a prescribed number of particles at each generation; the
 particle-system transition belongs under
-`Combinatorics/BranchingWalk/Selection/`
+`BranchProc/Combinatorics/BranchingWalk/Selection/`
 ([Bérard–Maillard](https://arxiv.org/abs/1311.1488)). The deterministic
 `NSelection.Walk` and finite child-slot selection are kept in that layer.
 
-By contrast, `Combinatorics.Selection.Mechanism` and
-`Combinatorics.Selection.NSelection` have only an arbitrary candidate type,
+By contrast, `BranchProc.Combinatorics.Selection.Mechanism` and
+`BranchProc.Combinatorics.Selection.NSelection` have only an arbitrary candidate type,
 sets or finite sets, cardinality, and order. They do not mention offspring,
-generation, or genealogy. `MeasureTheory/Selection/` uses the same interface
+generation, or genealogy. `BranchProc/MeasureTheory/Selection/` uses the same interface
 to describe measurable and domain-flow selection rules, and
-`Probability/Process/Stopping/Selection/Ranked.lean` specializes it to finite
+`BranchProc/Probability/Process/Stopping/Selection/Ranked.lean` specializes it to finite
 ranked data at a stopping time. Those declarations are complete general
 selection interfaces, so their deterministic base remains under
-`Combinatorics/Selection/`; the branching-walk dynamics remain under
-`Combinatorics/BranchingWalk/Selection/`.
+`BranchProc/Combinatorics/Selection/`; the branching-walk dynamics remain under
+`BranchProc/Combinatorics/BranchingWalk/Selection/`.
 
 The pinned Mathlib source provides generic finite-set filtering and sorting,
 but no bundled `Set ι → Set ι` or `Finset ι → Finset ι` selection-mechanism
 structure ([`Finset.filter`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Filter.html),
 [`Finset.sort`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Sort.html)).
-Mathlib's `Combinatorics/Compactness` also formalizes Rado's selection
+Mathlib's `BranchProc/Combinatorics/Compactness` also formalizes Rado's selection
 principle as a combinatorial theorem; it is a compactness result rather than
 an analogue of the repository's capacity-bounded selector interface
 ([module documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Compactness.html)).
@@ -3490,10 +3490,10 @@ depend only on arbitrary index, state, and probability-space types. Their
 adaptation statements use a `Filtration`; concurrent starts use Mathlib's
 `IsStoppingTime`. Neither construction refers to branching, roots, offspring,
 or genealogy, so their generic definitions and finite realizations now live
-under `Probability/Process/Parallel/` and
-`Probability/Process/Stopping/Concurrent/`. The root-indexed step-selection
+under `BranchProc/Probability/Process/Parallel/` and
+`BranchProc/Probability/Process/Stopping/Concurrent/`. The root-indexed step-selection
 and rooted-trial modules retain their adapters in
-`Probability/BranchingRandomWalk/`. This ownership follows Mathlib's separate
+`BranchProc/Probability/BranchingRandomWalk/`. This ownership follows Mathlib's separate
 process filtration and stopping-time APIs
 ([Filtration](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Process/Filtration.html),
 [Stopping](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Process/Stopping.html)).
@@ -3543,9 +3543,9 @@ more general `CloudSet` layer.
 
 The candidates were the normalized sequence predicate
 `HasAsymptoticSpeed p c := Tendsto (fun n => (n : 𝕜)⁻¹ • p n) atTop (𝓝 c)` in
-``Combinatorics/BranchingWalk/Selection/`NSelection/Walk/Speed.lean`, and the
+``BranchProc/Combinatorics/BranchingWalk/Selection/`NSelection/Walk/Speed.lean`, and the
 finite threshold-count results in
-``Combinatorics/BranchingWalk/Selection/`NSelection/Coupling/Finite.lean`:
+``BranchProc/Combinatorics/BranchingWalk/Selection/`NSelection/Coupling/Finite.lean`:
 `(retained.filter (fun p => position p ≤ a)).card ≤
 ((selectFirstN N rightCandidates).filter (fun q => candidatePosition q ≤ a)).card`,
 under subset, capacity, threshold-count, and candidate-monotonicity hypotheses;
@@ -3557,7 +3557,7 @@ generic convergence interface, but no bundled asymptotic-speed predicate in
 the pinned tree. `HasAsymptoticSpeed` has actual clients across the deterministic
 N-selection and branching-random-walk limit modules, so it remains a named
 semantic predicate at the deterministic trajectory layer; moving it under
-`Probability/` would make its owner less general. Its public inventory now
+`BranchProc/Probability/` would make its owner less general. Its public inventory now
 records the normalized limit, uniqueness, fixed-index-shift equivalence,
 frontier paths, and order-dual speed statement. Removed the unused reflexive
 `hasAsymptoticSpeed_def`, the redundant one-step public wrapper
@@ -3795,7 +3795,7 @@ steps of the single Appendix A.2, Lemma A.7 proof chain. Their current clients
 are confined to that chain, so they now live under the one
 `Transition/Lemmas/` subtree, split into `Meander/` and `Diffusive/`. The
 interfaces they use at broader levels remain with their mathematical owners:
-open-set probability transfer is in `Probability/ConvergenceInDistribution/Portmanteau.lean`,
+open-set probability transfer is in `BranchProc/Probability/ConvergenceInDistribution/Portmanteau.lean`,
 the IID cyclic-rotation inequality is in
 `RandomWalk/Fluctuation/SparreAndersen/Rotation/Probability.lean`, and the
 finite-variance endpoint-sign limit is in
@@ -3866,7 +3866,7 @@ Stay Positive*, Section 3, theorem (3.4), p. 616.
 ## IID stopping-time block API review (2026-10-22)
 
 The stopping-time block results in
-`Probability/Sequence/IID/Blocks/StoppingTime.lean` were checked against the
+`BranchProc/Probability/Sequence/IID/Blocks/StoppingTime.lean` were checked against the
 pinned Mathlib stopping-time and independence interfaces. Mathlib provides
 `IsStoppingTime` for discrete filtrations and general independence results
 for finite families and processes, including `iIndepFun.indepFun_finset`; the
@@ -3879,7 +3879,7 @@ unbounded-event inequality follows by summing the disjoint finite cells.
 These are complete IID-sequence probability statements used by the
 random-walk first-crossing interfaces, rather than derivations belonging to
 one small-deviation proof. They therefore remain in the public
-`Probability/Sequence/IID/Blocks/` family. No additional abstract
+`BranchProc/Probability/Sequence/IID/Blocks/` family. No additional abstract
 independent-but-not-identically-distributed stopping-time interface was
 introduced: the inspected repository has no client for it, and Mathlib's
 finite-set independence API already supplies the lower-level mechanism.
@@ -3913,8 +3913,8 @@ $r_nm_n\to c$, and $p_n>0$ eventually, then
 \]
 provided the real-valued logarithmic sequence is lower-cobounded. That
 shared statement is now
-`ProbabilityTheory.limsup_probabilityRate_le_of_eventually_le_pow` in
-`Probability/MeasureTheory/Asymptotics/LogarithmicRate.lean`, alongside
+`BranchProc.ProbabilityTheory.limsup_probabilityRate_le_of_eventually_le_pow` in
+`BranchProc/Probability/MeasureTheory/Asymptotics/LogarithmicRate.lean`, alongside
 the existing finite-product lower-rate statement. The two random-walk files
 retain the event-specific block estimates and prove their respective limits
 for $r_nm_n$.
@@ -3949,8 +3949,8 @@ and the pinned source at revision
 is for a deterministic sequence `u : ℕ → ℝ` satisfying
 `u (m + n) ≤ u m + u n`; its Fekete theorem gives convergence of `u n / n`.
 It does not state Kingman's subadditive ergodic theorem for random arrays.
-The repository's `ProbabilityTheory.tendsto_kingman` in
-`Probability/Ergodic/Kingman/Core.lean` supplies that more general probability
+The repository's `BranchProc.ProbabilityTheory.tendsto_kingman` in
+`BranchProc/Probability/Ergodic/Kingman/Core.lean` supplies that more general probability
 interface. The repaired generation array, its measurable selection, and the
 cocycle verification depend on the infinite-offspring branching model, so
 they remain in `InfiniteOffspring/Kingman/Lemmas/`; the limit theorem remains
@@ -3980,7 +3980,7 @@ the owning API rather than the number of clients.
 ## Repeated proof-module stems (2026-10-22)
 
 The pinned Mathlib tree has concept-named `Lemmas.lean` modules such as
-`Analysis/Asymptotics/Lemmas.lean`, but no `Lemmas/` directories or exact
+`BranchProc/Analysis/Asymptotics/Lemmas.lean`, but no `Lemmas/` directories or exact
 parent/helper filename pairs. This repository uses nested `Lemmas/` directories
 to mark proof-chain-only modules, so helper filenames should identify their
 step rather than repeat the adjacent result module's basename. The Mogulskii
@@ -4003,8 +4003,8 @@ same-level sibling-name collisions or over-flat production directories.
 ## Public declaration header review: sequence blocks and ordered slots (2026-10-22)
 
 The statement-level continuation checked
-`Combinatorics/Sequence/Block.lean` and
-`Combinatorics/BranchingWalk/Step/Ordering/SlotOrder.lean`. The sequence-block
+`BranchProc/Combinatorics/Sequence/Block.lean` and
+`BranchProc/Combinatorics/BranchingWalk/Step/Ordering/SlotOrder.lean`. The sequence-block
 header described the zero, successor, constant-length, and monotonicity laws
 but omitted the exact names `blockStart_zero`, `blockStart_succ`,
 `blockStart_const`, and `blockStart_mono`; it now pairs these names with
@@ -4031,7 +4031,7 @@ membership and cardinality theorems verify that this interval contains
 exactly the slots of rank below `N` and has cardinality `N`.
 
 The Mathlib source module
-[`Order/SuccPred/LinearLocallyFinite.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Order/SuccPred/LinearLocallyFinite.lean)
+[`BranchProc/Order/SuccPred/LinearLocallyFinite.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Order/SuccPred/LinearLocallyFinite.lean)
 provides `orderIsoNatOfLinearSuccPredArch` under successor, predecessor, and
 successor-Archimedean structures, as well as the derivation of those
 structures from a linear locally finite order. `slotOrderIsoNat` packages
@@ -4051,7 +4051,7 @@ the targeted style check is recorded with this review.
 
 ## Branching-step ordering declaration inventory (2026-10-22)
 
-The neighboring `Combinatorics/BranchingWalk/Step/Ordering/` interfaces were
+The neighboring `BranchProc/Combinatorics/BranchingWalk/Step/Ordering/` interfaces were
 also checked against the exact public names in each module. The module headers
 now inventory all declarations in `Monotone.lean` (ordered and antitone
 steps, their membership and monotonicity laws, and generic and real-valued
@@ -4072,7 +4072,7 @@ found stale references left by directory moves. The references now point to
 `UlamHarris/Tree/Defs.lean`, `UlamHarris/Tree/Topology/Borel.lean`,
 `CadlagPath/PathClass/StepCorridor/NullMeasurable.lean`,
 `BranchingRandomWalk/Step/Presentation/Basic.lean`, and the full
-`Probability/Process/RandomWalk/Path/Block/Partition/` paths. The remaining
+`BranchProc/Probability/Process/RandomWalk/Path/Block/Partition/` paths. The remaining
 `Mathlib/...` path mentions in the scan resolve inside the pinned vendored
 Mathlib source.
 
@@ -4086,7 +4086,7 @@ targeted search also found no private declaration names containing `paper`,
 
 ## Branching-step API and module-header review (2026-10-22)
 
-The direct `Combinatorics/BranchingWalk/Step/` modules and their
+The direct `BranchProc/Combinatorics/BranchingWalk/Step/` modules and their
 `Generation/`, `Measure/`, `Ordering/`, and `Selection/` children were checked
 against the public declarations in source. The headers now give exact names
 and mathematical descriptions for the step representation and support,
@@ -4138,7 +4138,7 @@ build; no LaTeX source is changed in this pass.
 
 ## Stable clock-process abstraction review (2026-10-22)
 
-This review inspected `Probability/Process/Stable/{Basic,Process,Levy,
+This review inspected `BranchProc/Probability/Process/Stable/{Basic,Process,Levy,
 FiniteDimensional}.lean` and `Stable/PathLaw/Basic.lean`, together with their
 call sites in stable small-deviation, path-law, Brownian, and Poisson-model
 modules. The network comparison used Mathlib's official
@@ -4175,11 +4175,11 @@ repository's general Lévy-process definition.
 An additional public `HasIncrementLaw` wrapper, or a generic process bundle
 for arbitrary indexed increment distributions, would only repackage a family
 of `HasLaw` assumptions at present. The generic finite-dimensional results in
-`Probability/Process/IndepIncrements/FiniteDimensional.lean` already accept
+`BranchProc/Probability/Process/IndepIncrements/FiniteDimensional.lean` already accept
 matching one-step increment laws directly, while the stable clock operations
 need the stable scaling formula itself. No additional generic wrapper or
 outward move is justified by the inspected uses. The stable-clock definitions
-remain under `Probability/Process/Stable`, their path-law form remains beside
+remain under `BranchProc/Probability/Process/Stable`, their path-law form remains beside
 the path-space representation, and no theorem-specific proof helper is
 promoted.
 
@@ -4246,12 +4246,12 @@ theorem retains a specific measurable continuous path representative in its
 hypotheses because its conclusion names that representative's path map.
 
 The quantitative corridor probability belongs in
-`Probability/Process/Brownian/SmallDeviation/`. Its discrete principal-mode
+`BranchProc/Probability/Process/Brownian/SmallDeviation/`. Its discrete principal-mode
 estimate is owned by
-`Probability/Process/RandomWalk/Rademacher/FiniteInterval/Spectral/Survival/`,
+`BranchProc/Probability/Process/RandomWalk/Rademacher/FiniteInterval/Spectral/Survival/`,
 and the deterministic rounded radius and Dirichlet-width asymptotics are
 beside that finite-interval model. The cosine logarithm limit was moved to
-`Analysis/SpecialFunctions/Trigonometric/LogAsymptotics.lean`. This keeps the
+`BranchProc/Analysis/SpecialFunctions/Trigonometric/LogAsymptotics.lean`. This keeps the
 Mogulskii tree for theorem-specific scale and block assembly while the
 underlying walk, Brownian, and real-analysis statements live with their
 respective semantic owners. The review sources and pinned revisions are
@@ -4271,7 +4271,7 @@ diffusive tube ownership review.”
 
 ## Finite-horizon kernel survival interfaces (2026-10-22)
 
-`Probability/Kernel/Survival/` has six direct modules, each exposing a complete
+`BranchProc/Probability/Kernel/Survival/` has six direct modules, each exposing a complete
 kernel operation or a result for arbitrary kernels: `Basic.lean` gives
 remaining mass and Chapman--Kolmogorov bounds; `Return.lean` restricts block
 endpoints to a measurable return set; `VariableBlocks.lean` composes a finite
@@ -4327,7 +4327,7 @@ and [order intervals](https://leanprover-community.github.io/mathlib4_docs/Mathl
 then verified the pinned Mathlib source at revision
 `380f2aafb622cb2c1c93dac545b6389083c68c51`. Mathlib supplies the finite
 minimum and interval infrastructure but no finite-family translation
-theorem, so the new declaration belongs at `Order/Bounds` and introduces no
+theorem, so the new declaration belongs at `BranchProc/Order/Bounds` and introduces no
 Rademacher or probability assumptions.
 
 ## Cosine-power asymptotic abstraction review (2026-10-22)
@@ -4337,7 +4337,7 @@ APIs with pinned revision `380f2aafb622cb2c1c93dac545b6389083c68c51`.
 Mathlib supplies general power-limit and continuity-composition rules but no
 theorem for $(\cos(\pi/L_n))^{t_n}$ under $L_n\to\infty$ and
 $L_n^2/t_n\to0$. That model-independent analytic conclusion is stated in
-`Analysis/SpecialFunctions/Trigonometric/LogAsymptotics.lean`. The former
+`BranchProc/Analysis/SpecialFunctions/Trigonometric/LogAsymptotics.lean`. The former
 `Mogulskii/Spectral/Scaling/Power.lean` contained only finite-interval-width
 specializations and a correction limit used by the upper-rate proof chain.
 Since both clients can use the generic cosine-power theorem and derive the
@@ -4383,7 +4383,7 @@ Reusable parts already have lower-level semantic owners: the stable-process
 escape-rate interface and its corridor-approximation theorem live with stable
 processes; the discrete path-class rate and its normal-domain and
 finite-variance specializations live with random walks; and the variable-rate
-logarithmic estimates live in `Probability/MeasureTheory/Asymptotics/`.
+logarithmic estimates live in `BranchProc/Probability/MeasureTheory/Asymptotics/`.
 The exact theorem statements remain in those modules, while
 `Mogulskii/Theorems.lean` remains the discoverable import entry for the
 article's principal results. No additional universal LDP wrapper or
@@ -4402,8 +4402,8 @@ and with its pinned source at revision
 expectations and the integral identity on measurable past events. The
 candidate `MeasureTheory.condExp` with `MeasureTheory.setIntegral_condExp`
 provides the measure-theoretic primitives. The local general theorem
-`ProbabilityTheory.measureReal_initialInterConditionalBlockIntersection_ge_mul_prod_prefix`
-in `Probability/Process/Filtration/ConditionalBlocks.lean` states that if
+`BranchProc.ProbabilityTheory.measureReal_initialInterConditionalBlockIntersection_ge_mul_prod_prefix`
+in `BranchProc/Probability/Process/Filtration/ConditionalBlocks.lean` states that if
 $A\in\mathcal F_0$, each $E_j\in\mathcal F_{j+1}$, $p_j\ge0$, and
 $p_j\le\mathbb E[\mathbf 1_{E_j}\mid\mathcal F_j]$ almost everywhere on
 $A\cap\bigcap_{i<j}E_i$, then
@@ -4438,7 +4438,7 @@ horizontal-tube event semantics and geometry supplied by the local modules.
 
 The candidate generic representation is the running-minimum characterization
 already proved in
-`Probability/Process/Path/AboveStart/FirstWindow/Time/RunningMinimum.lean`:
+`BranchProc/Probability/Process/Path/AboveStart/FirstWindow/Time/RunningMinimum.lean`:
 `firstNonnegativeWindowStartUpTo_eq_coe_iff_runningMinimum` states, for a
 continuous path $f$, horizon $s$, and finite time $t$, that $T^s(f)=t$ iff
 $t+1\le s$, the running minimum is constant from $t$ to $t+1$, and no earlier
@@ -4505,9 +4505,9 @@ and to place declarations in files matching their scope; see the official
 The fixed sequence $n^{1/4}$ in
 `Mogulskii/Gaussian/EscapeConstant.lean` was compared with the general
 scale representation and with the cited theorem. The repository already has
-the abstract predicate `Asymptotics.IsSmallDeviationScale`, together with
-`Asymptotics.isSmallDeviationScale_natCast_rpow_of_lt` in
-`Analysis/Asymptotics/Scale/Power/SmallDeviation.lean`: for every
+the abstract predicate `BranchProc.Asymptotics.IsSmallDeviationScale`, together with
+`BranchProc.Asymptotics.isSmallDeviationScale_natCast_rpow_of_lt` in
+`BranchProc/Analysis/Asymptotics/Scale/Power/SmallDeviation.lean`: for every
 $0<p<q$, $n^p\to\infty$ and $n^p/n^q\to0$. Since
 `IsMogulskiiScale` is the specialization $q=1/2$, the proof now derives its
 $n^{1/4}$ witness by applying this power-scale theorem at
@@ -4547,7 +4547,7 @@ spectral estimate.
 `AdditivePath.blockStart` and its four forwarding theorems duplicated the
 definition and recurrence laws owned by `Combinatorics.Sequence.Block`.
 They were removed without retaining old-name compatibility declarations, and
-all clients now refer directly to `Combinatorics.Sequence.blockStart` and its
+all clients now refer directly to `BranchProc.Combinatorics.Sequence.blockStart` and its
 theorems. The additive-path module continues to own block sums and the
 displacement decomposition that uses those sequence-level indices. The
 affected production modules and three direct test clients compile.
@@ -4559,7 +4559,7 @@ or directories with more than eight direct Lean files.
 
 ## Public declaration inventory: finite-state matrix kernels (2026-10-23)
 
-`Probability/Kernel/FiniteState/Matrix.lean` already had a cohesive finite-state
+`BranchProc/Probability/Kernel/FiniteState/Matrix.lean` already had a cohesive finite-state
 matrix-to-kernel interface, but its module docstring described only the
 subject and omitted the exported declaration inventory. The header now lists
 the row-substochastic predicate and projections, the Dirac-sum kernel, its
@@ -4596,7 +4596,7 @@ re-export the witness module. The witness was then placed at
 `Gaussian/Scale.lean`; a later ownership check moved it again to
 `Mogulskii/Scale/Canonical.lean`, because the statement is a standard example
 of the scale predicate defined at that parent semantic layer. The namespace
-is now `ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii`, and the old
+is now `BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii`, and the old
 Gaussian namespace path has no compatibility alias. The four path-rate
 clients and the normal-domain constructor now import the scale example from
 its owning directory. Those modules build with the pinned toolchain.
@@ -4622,9 +4622,9 @@ mathematical abstractions remains open.
 ## Public declaration inventory: root-indexed singleton and bounded branching (2026-10-23)
 
 Manual review of three declaration-scan candidates added formula-bearing
-inventories to ``Combinatorics/BranchingWalk/Selection/`NSelection/Walk/BranchingWalk.lean`,
-`Combinatorics/UlamHarris/Tree/Singleton.lean`, and
-`Combinatorics/UlamHarris/MarkedTree/Singleton.lean`. The descriptions state
+inventories to ``BranchProc/Combinatorics/BranchingWalk/Selection/`NSelection/Walk/BranchingWalk.lean`,
+`BranchProc/Combinatorics/UlamHarris/Tree/Singleton.lean`, and
+`BranchProc/Combinatorics/UlamHarris/MarkedTree/Singleton.lean`. The descriptions state
 the child-count bound defining `N`-branching walks, the induced subtype and
 selection construction, and the unique-root equivalences together with their
 metric, topology, and measurable-space identities. The three modules built
@@ -4632,7 +4632,7 @@ successfully with the pinned toolchain; this is one reviewed batch, not a
 completion claim for the repository-wide declaration-header audit.
 
 The same family review added declaration inventories for
-`Combinatorics/UlamHarris/MarkedTree/Measurability.lean` and
+`BranchProc/Combinatorics/UlamHarris/MarkedTree/Measurability.lean` and
 `MarkedTree/SiblingOrder.lean`, plus the tree topology modules
 `Tree/Topology/{MeasurableSpace,Basic,Borel}.lean`. These headers now state
 the carrier and mark coordinate measurability, truncation-ball identities,
@@ -4657,7 +4657,7 @@ file per declaration. A local estimate used only to prove either endpoint
 belongs in its defining module or its Lemmas/ subtree.
 
 This boundary follows Mathlib's subject-oriented module pattern: for example,
-Analysis/SpecificLimits/Basic.lean groups several power and geometric-limit
+BranchProc/Analysis/SpecificLimits/Basic.lean groups several power and geometric-limit
 results, while the contributor guide describes single-lemma additions to
 existing theories as routine. Thus a standalone file is justified by a
 coherent mathematical interface, not by a declaration being called a lemma.
@@ -4710,7 +4710,7 @@ inequality with a distinct finite-variance assumption and import boundary;
 folding it into `Core.lean` would make the distribution-free layer depend on
 the maximal-moment API. Mathlib does not prescribe one file per theorem: its
 style guide asks module docstrings to state the file's content and main
-results, and `Probability/Martingale/OptionalStopping.lean` groups several
+results, and `BranchProc/Probability/Martingale/OptionalStopping.lean` groups several
 related theorems. Here the result is kept outside `Lemmas/` because its
 variance-sensitive bound is a reusable interface for any IID block corridor,
 not merely a proof step for the Mogulskii application. See the
@@ -4799,13 +4799,13 @@ The existing module split is cohesive: graph objects and their connectivity
 results remain adjacent, while the height module owns agreement of finite tree
 truncations and the induced height.
 
-`MeasureTheory/MeasurableSpace/Option.lean` now documents its complete optional-
+`BranchProc/MeasureTheory/MeasurableSpace/Option.lean` now documents its complete optional-
 value API and owns those declarations in the `MeasureTheory` namespace. The
 pinned Mathlib source provides the measurable-space instance and injection
-lemmas for `Sum` in `MeasureTheory/MeasurableSpace/Constructions.lean`, but no
+lemmas for `Sum` in `BranchProc/MeasureTheory/MeasurableSpace/Constructions.lean`, but no
 corresponding `Option` instance; the local instance is induced by `some`.
 Existing clients already use the `MeasureTheory` namespace except for
-`Combinatorics.Branching.Step.map_measurable`, which now opens that namespace.
+`BranchProc.Combinatorics.Branching.Step.map_measurable`, which now opens that namespace.
 The module split and namespace are thus tied to the general measurable-space
 interface rather than a branching model.
 
@@ -4928,7 +4928,7 @@ The finite-time oscillation-to-interval-survival estimate and the rounded
 open-corridor survival estimate depend on the simple symmetric walk and its
 finite killed interval, but use no Mogulskii scale. They now live beside that
 model under `RandomWalk/Rademacher/FiniteInterval/Range/`; their namespace is
-`ProbabilityTheory.RandomWalk.Rademacher.FiniteInterval`. The Rademacher
+`BranchProc.ProbabilityTheory.RandomWalk.Rademacher.FiniteInterval`. The Rademacher
 integer-translation bridge remains private to the probability module. The
 The fixed-finite-cover Brownian range rate is owned by
 `Brownian/SmallDeviation/Range/`; its public statement concerns Brownian range
@@ -4939,7 +4939,7 @@ kernel and Markov-kernel APIs: [kernel basics](https://leanprover-community.gith
 and [kernel composition](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/Comp.html).
 Those APIs provide general transition-kernel and composition operations; they
 do not state the finite Rademacher range-cover or rounded-corridor spectral
-inequalities. The repository's `Probability/Kernel/Survival/` supplies the
+inequalities. The repository's `BranchProc/Probability/Kernel/Survival/` supplies the
 generic survival and bridge interface, while the moved modules give complete
 Rademacher-specific consequences. The affected probability modules and the
 Mogulskii small-width rate target build successfully after the namespace and
@@ -4949,7 +4949,7 @@ import updates.
 ## Brownian range small-width ownership (2026-10-23)
 
 The finite-corridor spectral estimate and its small-width logarithmic rate now
-live under `Probability/Process/Brownian/SmallDeviation/Range/`. Their public
+live under `BranchProc/Probability/Process/Brownian/SmallDeviation/Range/`. Their public
 statements concern only a Brownian process and the range-oscillation event; the
 Mogulskii scale is used by downstream random-walk arguments, not by these
 Brownian conclusions. The fixed-corridor transfer is a short one-use proof step, so it is a private
@@ -5124,7 +5124,7 @@ semantic modules plus that proof chain, within its direct-file limit.
 checklist, and the current ownership rows now describe the actual owners:
 finite-state spectral tools under `RandomWalk/Rademacher/FiniteInterval/`,
 Mogulskii endpoint-band applications under `RandomWalkBounds/EndpointBands/`,
-and Brownian range estimates under `Probability/Process/Brownian/SmallDeviation/Range/`.
+and Brownian range estimates under `BranchProc/Probability/Process/Brownian/SmallDeviation/Range/`.
 The affected endpoint-band modules build successfully with the pinned Lean
 toolchain (3,527 Lake jobs).
 
@@ -5139,7 +5139,7 @@ increment law and arbitrary diffusive horizons, so the specialization added no
 independent mathematical interface or live proof step. I removed this unused
 adapter and its now-empty `Horizontal/Lemmas/` directory. The generic
 return-kernel theorem remains in
-`Probability/Process/RandomWalk/SmallDeviation/HorizontalTube/Kernel/DiffusiveReturnLower.lean`.
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/HorizontalTube/Kernel/DiffusiveReturnLower.lean`.
 
 The pinned Mathlib API provides the one-dimensional central limit theorem for
 normalized IID sums, while the functional-limit and killed-return-kernel
@@ -5205,7 +5205,7 @@ inputs. They do not assume a Lévy measure, a Lévy cutoff band, or a Lévy
 process.
 
 The generic declarations now live under
-`Probability/RandomMeasure/Poisson/JumpPath/`: `Basic.lean` owns the
+`BranchProc/Probability/RandomMeasure/Poisson/JumpPath/`: `Basic.lean` owns the
 time-truncated mark integral and its unique-point representation, while
 `Entrance/Basic.lean` and `Entrance/FixedCutoff.lean` own the positive
 small-plus-large corridor entrance model and its first-moment specialization.
@@ -5233,7 +5233,7 @@ the entrance-path module.
 limit for the complex exponential with a third-order bound specialized to the
 imaginary axis. The first-order limit is consumed by both the convolution-
 semigroup interface and the small-jump moment proof; it now lives at its
-mathematical owner in `Analysis/SpecialFunctions/Complex/Exponential.lean`.
+mathematical owner in `BranchProc/Analysis/SpecialFunctions/Complex/Exponential.lean`.
 Mathlib provides the general derivative slope limit and `Complex.exp_bound`,
 but no direct theorem for this real-parameter formula; the new theorem is the
 smallest reusable specialization of those APIs. The cubic constant is used
@@ -5265,16 +5265,16 @@ complete property of every `IsLevyMeasure`; the sequence form is useful for
 choosing any shrinking truncation radii with null boundary spheres. The results
 therefore belong beside the Lévy-measure definition, not in a representation-
 specific `Lemmas/` subtree. I moved the module to
-`MeasureTheory/Measure/Levy/AtomFreeRadii.lean`, updated its clients, and
+`BranchProc/MeasureTheory/Measure/Levy/AtomFreeRadii.lean`, updated its clients, and
 removed an unused import from canonical-measure extraction. The generic
-null-fiber selection remains in `MeasureTheory/Measure/LevelSet.lean`; this
+null-fiber selection remains in `BranchProc/MeasureTheory/Measure/LevelSet.lean`; this
 move adds only the Lévy-specific interface. The moved API and affected
 Lévy–Khintchine representation modules build successfully against the pinned
 Mathlib revision (3,424 Lake jobs).
 
 The 2026-10-30 module-ownership audit supersedes this public-placement
 decision: the two radial selectors have only proof-chain clients, while the
-reusable abstraction is already `MeasureTheory.exists_measure_zero_fiber_of_not_countable`.
+reusable abstraction is already `BranchProc.MeasureTheory.exists_measure_zero_fiber_of_not_countable`.
 The selectors now live under
 `LevyKhintchine/Lemmas/Representation/Lemmas/AtomFreeRadii.lean`.
 
@@ -5327,12 +5327,12 @@ review remains in progress.
 ## Stable block-count helper abstraction review (2026-10-24)
 
 Reviewed the five declarations in
-`Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Lemmas/Partition.lean`.
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Lemmas/Partition.lean`.
 Their statements are specialized to the stable small-deviation scale, its
 stable block length, and Mogul'skii's segment or endpoint-core block counts.
 The quotient/remainder estimate itself is already stated at the reusable
 scale-arithmetic level in
-`Analysis/Asymptotics/Scale/Block/Count.lean`; these five consequences remain
+`BranchProc/Analysis/Asymptotics/Scale/Block/Count.lean`; these five consequences remain
 beside the Mogul'skii stable-rate proof rather than being promoted solely
 because multiple files in that proof chain use them. This placement follows
 Mathlib's review guidance to check both the natural declaration location and
@@ -5487,7 +5487,7 @@ declaration-level ownership audit remains incomplete.
 ## Drifted-tube finite-variance lower-bound proof tree (2026-10-24)
 
 Reviewed the 36 modules under
-`Probability/Process/RandomWalk/SmallDeviation/DriftedTube/FiniteVarianceLower/Lemmas/Staircase/`.
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/DriftedTube/FiniteVarianceLower/Lemmas/Staircase/`.
 The user-facing theorem remains the single semantic entry
 `FiniteVarianceLower/EndpointBounds.lean`, whose module documentation states
 the full two-endpoint estimate. The helper tree follows the proof stages:
@@ -5499,7 +5499,7 @@ one-file wrappers around isolated statements. The two related exponential-cost
 identities stay grouped in `Rate/BlockExponential.lean`. The rounded-width
 ratio uses Mathlib's `tendsto_nat_floor_mul_div_atTop`, while the quotient and
 remainder estimates for block counts are in
-`Analysis/Asymptotics/Scale/Block/Count.lean`. This review found no declaration
+`BranchProc/Analysis/Asymptotics/Scale/Block/Count.lean`. This review found no declaration
 to promote to a broader API and no one-lemma module to merge without folding a
 substantial proof phase into its client.
 
@@ -5536,7 +5536,7 @@ and general independence through
 [`Probability.Independence.Basic`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Basic.html);
 the files use those directly. Conditional block iteration is already
 abstracted in this repository at
-`Probability/Process/Filtration/ConditionalBlocks.lean`. The spatial-bin
+`BranchProc/Probability/Process/Filtration/ConditionalBlocks.lean`. The spatial-bin
 events and their decomposition depend on the drawdown tube and have no
 independent client, so I kept them under `Lemmas/` instead of promoting a
 path-specific wrapper into a shared folder. No additional single-declaration
@@ -5553,7 +5553,7 @@ parameters are the hard-truncation map and its mean, so generalizing it to an
 arbitrary map and an arbitrary “good-coordinate” predicate would expose an
 additional abstraction without a separate mathematical application. The
 finite-sum algebra is already handled by
-`AdditivePath.blockSum_sub_const`; Mathlib supplies the general finite-sum
+`BranchProc.AdditivePath.blockSum_sub_const`; Mathlib supplies the general finite-sum
 operations but no matching truncation-event inclusion
 ([Mathlib finite-set API](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Data/Finset/Basic.lean)).
 The file is therefore retained as one coherent helper, with the more
@@ -5601,7 +5601,7 @@ Reviewed the four modules under
 `Selection/NSelection/EndpointDeviation/SecondStage/Lemmas/`. `Bridge.lean`
 proves the event splice from the moving entrance block and downward bridge;
 it obtains probability multiplication from the general IID prefix/next-block
-factorization in `Probability/Sequence/IID/Blocks/Prefix.lean`. The scalar
+factorization in `BranchProc/Probability/Sequence/IID/Blocks/Prefix.lean`. The scalar
 splice itself is specific to the affine corridor. `Embedding.lean` applies
 the general subtree-potential identity to the restarted selected population's
 second-stage event. `Parameterization.lean` chooses the entrance and bridge
@@ -5662,8 +5662,8 @@ were checked against their Lean conclusions.
 ## Bolthausen first-window proof-support ownership (2026-10-24)
 
 Reviewed the four modules under
-`Probability/Process/Brownian/AboveStart/FirstWindow/Lemmas/` together with
-`Probability/Process/Path/AboveStart/FirstWindow/EndpointReturn/Lemmas/RationalCover.lean`.
+`BranchProc/Probability/Process/Brownian/AboveStart/FirstWindow/Lemmas/` together with
+`BranchProc/Probability/Process/Path/AboveStart/FirstWindow/EndpointReturn/Lemmas/RationalCover.lean`.
 The Brownian modules implement distinct steps of Bolthausen's Lemma 2.3:
 `Existence.lean` derives a positive interval from independent Gaussian
 increments, `CutoffBoundary.lean` removes the last admissible start time,
@@ -5752,7 +5752,7 @@ modules remains open.
 ## Conditioned first-window and diffusive-transition proof-chain review (2026-10-24)
 
 Reviewed the theorem-specific chain under
-`Probability/Process/RandomWalk/FunctionalLimit/Conditioned/{FirstWindow,Transition}/Lemmas/`.
+`BranchProc/Probability/Process/RandomWalk/FunctionalLimit/Conditioned/{FirstWindow,Transition}/Lemmas/`.
 The finite first-window limit stages support `FirstWindow/Limit.lean`; the
 meander corridor, conditional transition, and finite-variance survival stages
 support `Transition/DiffusiveLower.lean`. Their imports show these declarations
@@ -5781,7 +5781,7 @@ submartingale, as documented in the pinned
 It does not state the finite IID block-sum estimate needed here. The latter
 uses only centered unit second moment and now lives in
 `RandomWalk/Path/Block/Maximal/SecondMoment.lean`; rounded block-length
-asymptotics are owned by `Analysis/Asymptotics/Scale/Block/Length.lean`.
+asymptotics are owned by `BranchProc/Analysis/Asymptotics/Scale/Block/Length.lean`.
 
 The reusable finite-partition comparisons now live in
 `RandomWalk/Path/Block/Partition/Maximal.lean`. The remaining
@@ -5795,7 +5795,7 @@ callers build successfully with the pinned toolchain (3,426 Lake jobs).
 The five declarations in `Stable/Lemmas/Partition.lean` are stable-scale
 consequences used by the adjacent rate and finite-partition proofs. Their
 generic quotient/remainder arithmetic is already owned by
-`Analysis/Asymptotics/Scale/Block/Count.lean`; the Mogulskii-specific
+`BranchProc/Analysis/Asymptotics/Scale/Block/Count.lean`; the Mogulskii-specific
 consequences remain in the local proof chain and now use `lemma` declarations.
 The affected path-approximation, finite-partition, stable-rate, and theorem
 entry modules build with the pinned toolchain (4,103 Lake jobs).
@@ -5990,7 +5990,7 @@ or retaining an extra module solely for one intermediate step.
 `Gaussian/FiniteVariance.lean` stated the finite-variance random-walk rate with
 an additional Brownian-process witness as an input. The conclusion depends only
 on the increment law and the path-class approximation; the repository already
-constructs a Brownian process in `Probability/Process/Brownian/Construction/Existence.lean`.
+constructs a Brownian process in `BranchProc/Probability/Process/Brownian/Construction/Existence.lean`.
 The theorem now obtains that witness inside its proof, keeping the underlying
 normal-domain theorem witness-parametric while simplifying the public
 finite-variance statement. The finite-variance module and `Mogulskii/Theorems.lean`
@@ -6047,7 +6047,7 @@ file-by-file reviews remain unfinished.
 
 ## Independence null-section module consolidation (2026-10-24)
 
-`Probability/Independence/AtomlessEquality.lean` contained the one theorem
+`BranchProc/Probability/Independence/AtomlessEquality.lean` contained the one theorem
 `IndepFun.measure_eq_zero_of_right_atomless`. Its diagonal event is an instance
 of `IndepFun.measure_preimage_eq_zero_of_null_sections` in the adjacent
 `NullSections.lean`: the section at $x$ is the singleton $\{x\}$, which is
@@ -6068,18 +6068,18 @@ product-law interface `iIndepFun.map_fun_eq_pi_map` (line 839); the official
 [Mathlib independence API docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Basic.html)
 describe this finite-family interface. The repository theorem combines those
 APIs with the section interpretation of an event under independent random
-variables; it is therefore kept in `Probability/Independence`, rather than
+variables; it is therefore kept in `BranchProc/Probability/Independence`, rather than
 promoted into the generic measure-product layer. The standalone successor
 theorem in `Independence/FiniteFamily.lean` was also reviewed against the pinned
 Mathlib finite-family APIs and retained as a useful construction step; its
-module header now names `ProbabilityTheory.iIndepFun.finSucc` and states its
+module header now names `BranchProc.ProbabilityTheory.iIndepFun.finSucc` and states its
 finite-family hypothesis and conclusion. The affected independence and
 Brownian reflection modules build successfully with the pinned toolchain
 (`lake -Kjobs=2 build`, 3,316 Lake jobs).
 
 ## Cosine Tauberian analysis API audit (2026-10-24)
 
-Reviewed the five modules under `Analysis/Fourier/CosineTauberian/`:
+Reviewed the five modules under `BranchProc/Analysis/Fourier/CosineTauberian/`:
 `Kernel.lean` owns the continuous real kernel and its bounds and decay;
 `Inversion.lean` owns the compact Fourier profile and its transform identities;
 `Mellin.lean` owns the real power weights and moment identities;
@@ -6120,9 +6120,9 @@ open.
 
 ## Adaptive-choice independence theorem consolidation (2026-10-24)
 
-`Probability/Independence/Feedback.lean` described its subject as finite choices
+`BranchProc/Probability/Independence/Feedback.lean` described its subject as finite choices
 selected from past information, but the filename did not identify that
-mathematical operation. It is now `Probability/Independence/AdaptiveChoice.lean`;
+mathematical operation. It is now `BranchProc/Probability/Independence/AdaptiveChoice.lean`;
 the declaration names and namespaces are unchanged, and no old-path alias is
 kept. The binary theorem now represents the two past cells `U ∩ S` and
 `U ∩ Sᶜ` as a `Bool`-indexed finite family and invokes
@@ -6132,7 +6132,7 @@ preserving the theorem statement. The three theorem declarations and their
 formulas are listed in the module header.
 
 The generic event-selection bound is a complete independence result, so it
-remains public in `Probability/Independence/AdaptiveChoice`. The finite
+remains public in `BranchProc/Probability/Independence/AdaptiveChoice`. The finite
 partition estimate is used only in its proof and is now an ordinary import;
 Mathlib's `IndepFun.measure_inter_preimage_eq_mul` supplies the per-cell
 factorization, while the pinned Mathlib source has no theorem combining that
@@ -6161,7 +6161,7 @@ which formed one finite-observation proof family: sorting an arbitrary finite
 time set, building increment and position vectors on that grid, and passing
 from finite-dimensional independence to independence of path-valued random
 variables. Those modules now live under
-`Probability/Process/IndepIncrements/FiniteObservations/`, leaving the root
+`BranchProc/Probability/Process/IndepIncrements/FiniteObservations/`, leaving the root
 directory for the time-change, separated-increment, and finite-dimensional-law
 interfaces. This groups related results while keeping the finite-observation
 theorems discoverable by their mathematical objects.
@@ -6305,12 +6305,12 @@ rate they support.
 
 The power estimate formerly placed in the N-selection `Rate/PowerBudget`
 module now has the real-sequence statement
-`Asymptotics.eventually_floor_rpow_mul_ge`: given $x_n\to\infty$,
+`BranchProc.Asymptotics.eventually_floor_rpow_mul_ge`: given $x_n\to\infty$,
 $a>0$, $\delta<a+r$, and eventually $x_n^r\le y_n$, it proves
 $Cx_n^\delta\le\lfloor x_n^a\rfloor y_n$ eventually, for any real $C$.
 The first- and second-stage clients instantiate $y_n=(p_n).toReal$ and
 $C=4$. The theorem itself has no probability or branching assumptions and
-lives in `Analysis/Asymptotics/Power/FloorProduct.lean`.
+lives in `BranchProc/Analysis/Asymptotics/Power/FloorProduct.lean`.
 
 The abstraction review checked Mathlib at pinned revision
 `380f2aafb622cb2c1c93dac545b6389083c68c51`. Its
@@ -6323,8 +6323,8 @@ or an exponent budget ([pinned floor source](https://github.com/leanprover-commu
 [official floor documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecificLimits/Basic.html),
 [official power documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Pow/Asymptotics.html)).
 The closest existing repository result is
-`Asymptotics.eventually_nat_floor_rpow_intermediate_bounds` in
-`Analysis/Asymptotics/Scale/Power/IntermediateBlock.lean`: for $0<p<q$ it
+`BranchProc.Asymptotics.eventually_nat_floor_rpow_intermediate_bounds` in
+`BranchProc/Analysis/Asymptotics/Scale/Power/IntermediateBlock.lean`: for $0<p<q$ it
 gives $x^p\le\lfloor x^q\rfloor\le x^q$ eventually (and the sharper
 $x^q-x^p\le\lfloor x^q\rfloor$ bound). That statement controls one rounded
 block scale; it does not combine an independent sequence lower bound with a
@@ -6396,7 +6396,7 @@ Bauer--Godrèche--Luck, Appendix A, equations (A.3)--(A.6) (DOI
 The abstraction check compared the pinned Mathlib API at revision
 `380f2aafb622cb2c1c93dac545b6389083c68c51` and the repository's
 `iidSequenceLaw_measure_forall_variableConsecutiveBlockEvent` in
-`Probability/Sequence/IID/Blocks/Consecutive.lean`. Mathlib's
+`BranchProc/Probability/Sequence/IID/Blocks/Consecutive.lean`. Mathlib's
 `Measure.pi_map_piCongrLeft` reindexes a finite product measure along an
 equivalence, under sigma-finiteness; the repository theorem factors arbitrary
 variable consecutive blocks under an IID sequence law. Both are more general
@@ -6519,7 +6519,7 @@ semantic and reference checks remain open.
 
 ## Split deterministic block-scale interfaces (2026-10-24)
 
-`Analysis/Asymptotics/Scale/BlockScale.lean` had grown to 888 lines and
+`BranchProc/Analysis/Asymptotics/Scale/BlockScale.lean` had grown to 888 lines and
 combined three public constructions with distinct roles: floor-rounded block
 lengths and horizon ratios, balanced integer partitions, and complete-block
 quotient estimates. They are all deterministic and reusable, but the shared
@@ -6547,7 +6547,7 @@ production tree remains open.
 
 ## Split discrete inverse-scale interfaces (2026-10-24)
 
-`Analysis/Asymptotics/Scale/InverseScale.lean` combined the generalized
+`BranchProc/Analysis/Asymptotics/Scale/InverseScale.lean` combined the generalized
 inverse and its elementary order properties, a level-multiplicity criterion
 for asymptotic equivalence, and the superquadratic inverse-width estimates.
 These are distinct reusable interfaces and now live in
@@ -6799,10 +6799,10 @@ jobs).
 
 The module-header spot check found three foundational modules whose
 docstrings described their subject but omitted a formula-bearing inventory
-of every public declaration: `Combinatorics/BranchingWalk/Basic/Genealogy/Ancestor.lean`,
-`Topology/Cadlag/Measurability.lean` (moved from
-`MeasureTheory/Function/Cadlag.lean`), and
-`MeasureTheory/Integral/Lebesgue/RestrictLimit.lean`. Their headers now list
+of every public declaration: `BranchProc/Combinatorics/BranchingWalk/Basic/Genealogy/Ancestor.lean`,
+`BranchProc/Topology/Cadlag/Measurability.lean` (moved from
+`BranchProc/MeasureTheory/Function/Cadlag.lean`), and
+`BranchProc/MeasureTheory/Integral/Lebesgue/RestrictLimit.lean`. Their headers now list
 the exact declarations and conclusions. All three compile with the pinned
 toolchain (1,855 Lake jobs). This corrects those modules only; the full
 declaration-to-header comparison remains open.
@@ -6875,7 +6875,7 @@ appear only on its two measurability results. The two finite monotone-count
 arguments used only by the fixed-offspring transition are private lemmas.
 
 The order-isomorphism covariance of the first-N selector now belongs to
-`Combinatorics/BranchingWalk/Selection/`NSelection/Mechanism/Leftmost.lean:
+`BranchProc/Combinatorics/BranchingWalk/Selection/`NSelection/Mechanism/Leftmost.lean:
 for linear orders α and β, an order isomorphism e, a finite set s, and n,
 the image of selectFirstN n s under e equals selectFirstN n (s.image e).
 This property applies to every use of the repository's selector, so the
@@ -6925,7 +6925,7 @@ large module groups reusable results by mathematical subject.
 
 ## Paving-analytic sets and capacity modules (2026-10-24)
 
-The former 1,064-line `MeasureTheory/Analytic/PavingAnalytic.lean` mixed four
+The former 1,064-line `BranchProc/MeasureTheory/Analytic/PavingAnalytic.lean` mixed four
 semantic interfaces. It is now organized as `PavingAnalytic/Basic.lean` for
 definitions and basic measurability, `Operations.lean` for closure under set
 operations, `Projection.lean` for products and projections, and
@@ -6953,7 +6953,7 @@ coverage, and citations remains open.
 
 ## Poisson point-family interfaces (2026-10-24)
 
-The 1,504-line `Probability/RandomMeasure/Poisson/PointFamily.lean` combined
+The 1,504-line `BranchProc/Probability/RandomMeasure/Poisson/PointFamily.lean` combined
 the finite-mass partition and canonical family construction, independence of
 coordinate blocks, piece-sum moment identities, and thinning. The old module
 path is removed without a forwarding alias. The code now lives in
@@ -6992,7 +6992,7 @@ coverage passes for all 44 declarations across the four point-family files.
 
 ## Poisson random-measure interfaces (2026-10-24)
 
-The 1,012-line `Probability/RandomMeasure/Poisson/Basic.lean` mixed measure
+The 1,012-line `BranchProc/Probability/RandomMeasure/Poisson/Basic.lean` mixed measure
 construction and measurability, evaluation laws and moments, pairwise and
 finite-family independence, pathwise integration, and Campbell's formula. It
 has been removed without a forwarding alias. These interfaces now live under
@@ -7018,7 +7018,7 @@ one completed segment of the whole-tree audit, not its completion.
 
 ## Step-boundary partition API headers and helper visibility (2026-10-24)
 
-`Topology/Cadlag/Skorokhod/PathClass/StepCorridor/Boundary/Partition.lean`
+`BranchProc/Topology/Cadlag/Skorokhod/PathClass/StepCorridor/Boundary/Partition.lean`
 defines the common finite-knot partition for two step boundaries. Its header
 now enumerates the 34 module-visible declarations and describes the knot set,
 sorted grid, affine cell parametrization, trace identities, successor cells,
@@ -7060,9 +7060,9 @@ and [MathNet record](https://www.mathnet.ru/eng/tvp3978).
 
 ## Bochner theorem proof-support organization (2026-10-24)
 
-The former `Analysis/Fourier/Bochner.lean` had 1,571 lines for one public
+The former `BranchProc/Analysis/Fourier/Bochner.lean` had 1,571 lines for one public
 theorem and its one-use derivation. The public result now lives in
-`Analysis/Fourier/Bochner/Theorem.lean` with the exact statement
+`BranchProc/Analysis/Fourier/Bochner/Theorem.lean` with the exact statement
 `∀ φ : ℝ → ℂ, Continuous φ → IsPositiveDefinite φ → φ 0 = 1 →
 ∃ μ : ProbabilityMeasure ℝ, ∀ ξ, charFun (μ : Measure ℝ) ξ = φ ξ`.
 Its Fejér approximation, inverse-Fourier-density probability construction,
@@ -7087,10 +7087,10 @@ abstraction, header, and citation audit.
 ## Extended-real sequence limits used by Kingman (2026-10-24)
 
 The real-sequence-to-`EReal` translation and perturbation facts were previously
-declared publicly inside `Probability/Ergodic/Kingman/Companion.lean` and
+declared publicly inside `BranchProc/Probability/Ergodic/Kingman/Companion.lean` and
 `Derriennic.lean`, although their statements require no probability or
 ergodicity. They now form one reusable family in
-`Order/EReal/LiminfLimsup.lean`, with arbitrary index type and nontrivial
+`BranchProc/Order/EReal/LiminfLimsup.lean`, with arbitrary index type and nontrivial
 filter: translation by a finite real constant commutes with limsup and liminf;
 a difference tending to zero preserves either extended-real limit; and a
 convergent additive real term contributes its finite limit. The EReal
@@ -7136,7 +7136,7 @@ review.
 
 ## Birkhoff module declaration visibility (2026-10-24)
 
-`Probability/Ergodic/Birkhoff.lean` exposed two same-file proof steps as
+`BranchProc/Probability/Ergodic/Birkhoff.lean` exposed two same-file proof steps as
 module-visible theorems: invariance of the conditional expectation under `T`
 and the lower-boundedness corollary obtained by applying the upper bound to
 `-g`. No other module used either declaration, and their statements are
@@ -7155,7 +7155,7 @@ smaller subject modules. In the pinned Mathlib tree, the relevant generic
 order-limsup tools are in `Mathlib/Order/LiminfLimsup.lean`, while the
 real-sequence perturbation identity is not supplied there as a named theorem.
 The project's more general EReal perturbation theorem is available in
-`Order/EReal/LiminfLimsup.lean`; this Birkhoff module still needs the direct
+`BranchProc/Order/EReal/LiminfLimsup.lean`; this Birkhoff module still needs the direct
 bounded-real form for its real-valued ergodic estimates.
 
 The Birkhoff module and the direct Kingman clients `Fekete`, `Derriennic`, and
@@ -7165,7 +7165,7 @@ visibility, citation, and directory audit remains open.
 
 ## Maximal ergodic proof support and Mathlib reuse (2026-10-24)
 
-`Probability/Ergodic/MaximalErgodic.lean` now exposes the finite-orbit maximum,
+`BranchProc/Probability/Ergodic/MaximalErgodic.lean` now exposes the finite-orbit maximum,
 its nonnegativity and recursion, measurability and integrability interfaces,
 Garsia's pointwise estimate, the fixed-level integral inequality, and the
 maximal ergodic inequality; the module header states these ten declarations
@@ -7206,7 +7206,7 @@ unfinished.
 ## Step-corridor probability-rate interfaces (2026-10-25)
 
 Reviewed all seven modules in
-`Probability/Process/Path/PathClass/StepCorridor/Probability/Rate`. The
+`BranchProc/Probability/Process/Path/PathClass/StepCorridor/Probability/Rate`. The
 interfaces are distinct complete results: finite-union rates; their
 null-measurable pullback form; absolute and relative inner/outer approximation
 rates; continuous-boundary rates; and the stable constant-corridor rate. The
@@ -7238,8 +7238,8 @@ The pinned Mathlib `MeasurePreserving.integral_comp` in
 non-injective measure-preserving map, but Mathlib does not package the
 integrable real-valued composition identity as a named theorem. The general
 result now lives at its measure-integral owner,
-`MeasureTheory/Integral/MeasurePreserving.lean`, as
-`MeasureTheory.MeasurePreserving.integral_comp_of_integrable`:
+`BranchProc/MeasureTheory/Integral/MeasurePreserving.lean`, as
+`BranchProc.MeasureTheory.MeasurePreserving.integral_comp_of_integrable`:
 
 `MeasurePreserving φ μ ν → Integrable f ν →
   ∫ x, f (φ x) ∂μ = ∫ y, f y ∂ν`.
@@ -7249,7 +7249,7 @@ its callers now apply the general theorem to `hT.iterate m`. The four affected
 Kingman modules and the new integral module build successfully with the pinned
 toolchain (3,014 jobs).
 
-The broader `Probability/Ergodic/Kingman/` review remains in progress. Its
+The broader `BranchProc/Probability/Ergodic/Kingman/` review remains in progress. Its
 five modules form a theorem chain, but several currently expose intermediate
 proof constructions despite their module descriptions identifying them as
 internal infrastructure. The next review must distinguish reusable sequence,
@@ -7271,9 +7271,9 @@ declaration-by-declaration review.
 ## EReal asymptotic-factor limits (2026-10-24)
 
 The three one-sided estimates formerly declared in
-`Probability/Ergodic/Kingman/Companion.lean` depend only on an arbitrary
+`BranchProc/Probability/Ergodic/Kingman/Companion.lean` depend only on an arbitrary
 nontrivial filter, real-valued functions `c` and `z`, the condition `z ≤ 0`,
-and `c → 1`. They now live in `Order/EReal/LiminfLimsup.lean`, alongside the
+and `c → 1`. They now live in `BranchProc/Order/EReal/LiminfLimsup.lean`, alongside the
 existing translation and vanishing-perturbation API, with statements generalized
 from `ℕ` and `atTop` to arbitrary filters. The Kingman modules retain only the
 specific choice `c k = (k+2)/(k+1)` and its cocycle comparisons.
@@ -7291,7 +7291,7 @@ and the `Kingman/Core` entry build successfully with the pinned toolchain
 
 ## Kingman cocycle basics and Fekete support (2026-10-24)
 
-`Probability/Ergodic/Kingman/Fekete.lean` mixed the reusable cocycle interface and Fekete
+`BranchProc/Probability/Ergodic/Kingman/Fekete.lean` mixed the reusable cocycle interface and Fekete
 integral limit with Fatou-envelope steps used only by the Kingman proof. The reusable
 `IsSubadditiveCocycle` interface, its finite-block inequalities, and the normalized cocycle
 objects now live in `Kingman/Basic.lean`; the two integral-subadditivity/Fekete statements stay
@@ -7301,8 +7301,8 @@ support does not become part of the entry module's exported imports. The one-use
 reindexing step is now private in `Core`.
 
 The finite-measure real-valued invariance statement
-`ProbabilityTheory.ae_eq_comp_of_le_comp`, asserting that `F ≤ F ∘ T` almost everywhere
-implies `F ∘ T =ᵐ[μ] F`, moved to `Probability/Ergodic/Invariant.lean`. This is a useful
+`BranchProc.ProbabilityTheory.ae_eq_comp_of_le_comp`, asserting that `F ≤ F ∘ T` almost everywhere
+implies `F ∘ T =ᵐ[μ] F`, moved to `BranchProc/Probability/Ergodic/Invariant.lean`. This is a useful
 standalone ergodic lemma rather than a Kingman-specific estimate. The abstraction review
 compared the exact assumptions with the pinned Mathlib APIs: `MeasurePreserving.measure_preimage`
 preserves the measure of null-measurable preimages in
@@ -7316,7 +7316,7 @@ measure-preserving API](https://leanprover-community.github.io/mathlib4_docs/Mat
 and [measure API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Basic.html).
 
 The identity for the integral of a Birkhoff average was moved from the Kingman Fatou proof to
-`Probability/Ergodic/Birkhoff.lean` and generalized to complete real normed-space-valued
+`BranchProc/Probability/Ergodic/Birkhoff.lean` and generalized to complete real normed-space-valued
 observables. The closest pinned Mathlib result is
 `integral_birkhoffAverage_measure` in
 `Vendor/Mathlib/Mathlib/Dynamics/BirkhoffSum/NormedSpace.lean`, which integrates against a
@@ -7338,7 +7338,7 @@ The iterate-specific set-integral change of variables used by the Derriennic pro
 with Mathlib's `setIntegral_map` API. Its natural assumptions are a measure-preserving self-map,
 an invariant measurable set, and an almost-everywhere strongly measurable integrand; injectivity
 and integrability are unnecessary. The general result now lives at its measure-integral owner as
-`MeasureTheory.MeasurePreserving.setIntegral_comp_of_preimage_eq`, for any real normed-space-valued
+`BranchProc.MeasureTheory.MeasurePreserving.setIntegral_comp_of_preimage_eq`, for any real normed-space-valued
 integrand. The iterate reduction remains private in `Kingman/Lemmas/Derriennic.lean`.
 
 The pinned Mathlib revision provides `setIntegral_map`, but no named result combining it with
@@ -7382,12 +7382,12 @@ follow-up dependency build (4,102 Lake jobs).
 The same private identity was proved in three endpoint-deviation modules:
 `history n 0 increment i = AdditivePath.displacement i.val increment`. The defining
 finite-history path is general over an additive commutative monoid and arbitrary initial value,
-so `Probability/Process/RandomWalk/Path/Basic.lean` now exposes the coordinate formula
+so `BranchProc/Probability/Process/RandomWalk/Path/Basic.lean` now exposes the coordinate formula
 `history n initial increment i = initial + AdditivePath.displacement i.val increment` as
 `RandomWalk.history_apply`. The three specialized copies were removed and their callers use the
 shared path API. This is a path-coordinate interface, not a theorem-specific probability estimate.
 
-The pinned Mathlib source provides `Fin.partialSum` and its finite-vector
+The pinned Mathlib source provides `BranchProc.Fin.partialSum` and its finite-vector
 recurrences in `Mathlib/Algebra/BigOperators/Fin.lean`. The local result was
 checked against that API: it connects the repository's `RandomWalk.history`
 representation to the repository's infinite increment-path displacement, so
@@ -7443,7 +7443,7 @@ The one-use parameter selection and sharp-upper block estimates remain under `Ra
 
 ## Mogulskii path-corridor proof boundary (2026-10-24; superseded 2026-10-29)
 
-The earlier placement of `Path/CorridorApproximation.lean` at the Mogul’skii level has been superseded. Its proof only used that the spatial scale tends to infinity; the stronger `IsMogulskiiScale` hypothesis was unnecessary, and the estimate had no production caller. The uniform margin-to-corridor theorem now lives in `Probability/Process/RandomWalk/Path/Block/Corridor/SecondMoment.lean`, where it is stated for every diverging scale and unit-second-moment IID increments, alongside the fixed-block finite-variance comparison it composes. The Mogul’skii-specific module was removed, and the theorem no longer carries an unrelated article citation.
+The earlier placement of `Path/CorridorApproximation.lean` at the Mogul’skii level has been superseded. Its proof only used that the spatial scale tends to infinity; the stronger `IsMogulskiiScale` hypothesis was unnecessary, and the estimate had no production caller. The uniform margin-to-corridor theorem now lives in `BranchProc/Probability/Process/RandomWalk/Path/Block/Corridor/SecondMoment.lean`, where it is stated for every diverging scale and unit-second-moment IID increments, alongside the fixed-block finite-variance comparison it composes. The Mogul’skii-specific module was removed, and the theorem no longer carries an unrelated article citation.
 
 `Path/Lemmas/PartitionTightness.lean` contains only the fixed-constant finite-partition endpoint-to-corridor comparisons used by the Gaussian finite-reference and return-kernel proofs; its three module-visible declarations remain `lemma`s under `Mogulskii.Lemmas`. `Path/Realization.lean` owns the complete transfer from the canonical IID sequence law to arbitrary IID coordinate realizations and the resulting path-class rates, used by the stable and terminal-left source wrappers.
 
@@ -7466,7 +7466,7 @@ The Kingman core audit then found that only `ae_tendsto_cdiv` and the two final 
 
 ## General real-filter perturbation limits (2026-10-24)
 
-The bounded real-sequence perturbation identity previously lived in `Probability/Ergodic/Birkhoff.lean`, and Kingman's proof carried a second bounded-sequence proof for `liminf`. Both results now live in `Order/Filter/LiminfLimsup.lean`, generalized from `ℕ` with `atTop` to an arbitrary nontrivial filter and filter-bounded real-valued functions. The `liminf` identity is proved from the `limsup` identity by applying Mathlib's antitone limit map to negation. The pinned Mathlib source provides `limsup_add_const`, `liminf_add_const`, and the antitone liminf/limsup map lemmas in `Topology/Algebra/Order/LiminfLimsup.lean`, but no combined vanishing-perturbation identity; see the [Mathlib liminf/limsup API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Order/LiminfLimsup.html). Birkhoff and Kingman now import the general result, and their specialized copies were removed. `Order.Filter.LiminfLimsup`, `Probability.Ergodic.Birkhoff`, and `Probability.Ergodic.Kingman.Core` build successfully with the pinned toolchain (3,020 jobs).
+The bounded real-sequence perturbation identity previously lived in `BranchProc/Probability/Ergodic/Birkhoff.lean`, and Kingman's proof carried a second bounded-sequence proof for `liminf`. Both results now live in `BranchProc/Order/Filter/LiminfLimsup.lean`, generalized from `ℕ` with `atTop` to an arbitrary nontrivial filter and filter-bounded real-valued functions. The `liminf` identity is proved from the `limsup` identity by applying Mathlib's antitone limit map to negation. The pinned Mathlib source provides `limsup_add_const`, `liminf_add_const`, and the antitone liminf/limsup map lemmas in `BranchProc/Topology/Algebra/Order/LiminfLimsup.lean`, but no combined vanishing-perturbation identity; see the [Mathlib liminf/limsup API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Order/LiminfLimsup.html). Birkhoff and Kingman now import the general result, and their specialized copies were removed. `Order.Filter.LiminfLimsup`, `Probability.Ergodic.Birkhoff`, and `Probability.Ergodic.Kingman.Core` build successfully with the pinned toolchain (3,020 jobs).
 
 ## Production-tree layout recheck (2026-10-24)
 
@@ -7573,8 +7573,8 @@ event's path and endpoint facts. These declarations therefore remain outside
 `Lemmas/` and stay under `HorizontalTube/Blocks/`, where the local block event
 and endpoint-window semantics are defined. The underlying conditional
 expectation identity and conditional block-product induction already have
-general owners in `Probability/Independence/ConditionalIntegral.lean` and
-`Probability/Process/Filtration/ConditionalBlocks.lean`; the pinned vendored
+general owners in `BranchProc/Probability/Independence/ConditionalIntegral.lean` and
+`BranchProc/Probability/Process/Filtration/ConditionalBlocks.lean`; the pinned vendored
 Mathlib also supplies `MeasureTheory.condExp_indep_eq` for independent
 measurable σ-algebras. The horizontal-tube block modules specialize those
 general ingredients to a useful path-event interface rather than duplicating
@@ -7692,7 +7692,7 @@ slow-variation specializations, the count on a segment of relative duration
 `τ`, and the balanced core count with one reserved bridge block. Their module
 header lists each statement and its limit formula. All five participate in
 the stable rate or partition proof chain; the generic floor, quotient, and
-remainder estimates are already owned by `Analysis/Asymptotics/Scale/Block/`
+remainder estimates are already owned by `BranchProc/Analysis/Asymptotics/Scale/Block/`
 and are used here directly. These stable-specific wrappers are module-internal
 (`lemma`, outside a public section) and are imported with `import all` by their
 proof clients. Keeping the five related results in one nested `Lemmas/Partition`
@@ -7706,7 +7706,7 @@ and [documentation guide](https://leanprover-community.github.io/contribute/doc.
 
 ## Paving projection proof-support placement (2026-10-24)
 
-The former `MeasureTheory/Analytic/Paving.lean` collided with its semantic
+The former `BranchProc/MeasureTheory/Analytic/Paving.lean` collided with its semantic
 directory and mixed closure interfaces with the projection theorem. The
 public definitions and closure results now live in `Paving/Basic.lean`; the
 antitone-sequence projection result lives in `Paving/Projection.lean`. Its
@@ -7763,7 +7763,7 @@ clients build with the pinned toolchain.
 The structural scan verifies that all production modules have module
 docstrings, but it does not establish that each header enumerates its public
 declarations with mathematical statements. A manual pass found this missing
-from `MeasureTheory/Measure/CadlagPath/ContinuityTimes.lean`; its header now
+from `BranchProc/MeasureTheory/Measure/CadlagPath/ContinuityTimes.lean`; its header now
 lists the rational-side jump relation, its measurability and interior-time
 characterization, the almost-every-time continuity theorem, and the density
 consequence with their formulas. The remaining public-header and source
@@ -7796,7 +7796,7 @@ and citation verification remain open.
 A fresh use-site and abstraction review supersedes the earlier placement of all
 five stable block-count limits under `Stable/Lemmas/Partition.lean`. The generic
 quotient, remainder, and balanced-partition arguments already live in
-`Analysis/Asymptotics/Scale/Block/{Count,Partition}.lean`. Four complete
+`BranchProc/Analysis/Asymptotics/Scale/Block/{Count,Partition}.lean`. Four complete
 stable-scale consequences now live at their semantic owner in
 `Stable/Scale/BlockCount.lean`: the complete-horizon block count, its two
 slow-variation forms, and the count for a varying macroscopic segment. Their
@@ -7872,7 +7872,7 @@ representation entry point build successfully with the pinned toolchain.
 The canonical first-order jump displacement `h(x)=x 1_{|x|<1}` was also
 reviewed against its clients in the stable jump model, Poisson characteristic
 functions, and finite-variation Lévy theory. It is now defined with its
-integrability theorem in `MeasureTheory/Measure/Levy/Cutoff.lean`;
+integrability theorem in `BranchProc/MeasureTheory/Measure/Levy/Cutoff.lean`;
 `LevyKhintchine/FiniteVariation.lean` retains the complex compensation and
 uncompensated-integrand identities. Literature search found the natural general
 notion of a truncation function: bounded `h : ℝᵈ → ℝᵈ` equal to the identity
@@ -7888,7 +7888,7 @@ interface remains outside the current formalization scope.
 ## Stable random-walk path-law escape-rate ownership (2026-10-25)
 
 `exists_generatedStableProcess_escapeRate_of_tightSource` previously lived in
-`Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/FromIncrementLaw/Path/Law.lean`.
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/FromIncrementLaw/Path/Law.lean`.
 Its hypotheses are a zero-centered stable domain-of-attraction limit, tightness
 of normalized random-walk path laws, and a nontrivial sign probability at zero;
 its conclusion constructs a stable clock path law and its tube escape rate.
@@ -7897,7 +7897,7 @@ random-walk small-deviation estimate. It is used both by Mogulskii's raw-source
 assembly and by a finite-variance entrance estimate outside that subtree, so
 it is a reusable bridge between stable random-walk path-law limits and stable
 process small deviations. The module and declaration now live at
-`Probability/Process/RandomWalk/FunctionalLimit/Stable/PathLaw/EscapeRate.lean`
+`BranchProc/Probability/Process/RandomWalk/FunctionalLimit/Stable/PathLaw/EscapeRate.lean`
 under the functional-limit namespace, with no compatibility alias.
 
 The standard stable functional-limit framework is stated by Embrechts,
@@ -7910,7 +7910,7 @@ stable path-law construction with its path-law escape-rate transfer.
 
 ## N-selection endpoint-deviation namespace and orientation-neutral names (2026-10-25)
 
-The modules under `Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/`
+The modules under `BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/`
 all declared their results in `...NSelection.Tail`, although they define endpoint
 sublevel events, endpoint-deviation bounds, and their proof support. That namespace
 suggested a general tail API which the modules do not provide. Their declarations
@@ -8056,7 +8056,7 @@ theorem entry build successfully with the pinned toolchain (4,104 Lake jobs).
 ## Poisson characteristic-function helper visibility (2026-10-25)
 
 Reviewed the seven direct modules in
-`Probability/RandomMeasure/Poisson/CharacteristicFunction/`. The public
+`BranchProc/Probability/RandomMeasure/Poisson/CharacteristicFunction/`. The public
 `PartitionedSum.lean` API is the finite-prefix characteristic formula with
 the intensity-measure integrals. Its normalized-law formula and the
 single-piece exponent conversion are proof steps used only to establish that
@@ -8106,18 +8106,18 @@ abstraction, module-header, and citation review is still in progress.
 ## N-selection probability interfaces (2026-10-25)
 
 The 2026-10-25 audit reviewed the then-current direct modules in
-`Probability/BranchingRandomWalk/Selection/NSelection/`. That historical tree
+`BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/`. That historical tree
 separated dynamic-rank measurability (`AtRank.lean`), stopping-time rank vectors
 (`AtStoppingTime.lean`), finite-value selection (`ByValue.lean`), possibly
 infinite candidate populations (`Infinite.lean`), root-indexed position
 specializations (`Position.lean`), and the empty-fallback selector
 (`Totalized.lean`). Subsequent semantic review moved generic fixed-time
-measurability to `MeasureTheory/Selection/NSelection` and stopped-process
-rank selection to `Probability/Process/Stopping/Selection/Ranked.lean`; only
+measurability to `BranchProc/MeasureTheory/Selection/NSelection` and stopped-process
+rank selection to `BranchProc/Probability/Process/Stopping/Selection/Ranked.lean`; only
 the root-indexed position adapter remains under the BRW owner. These complete
 interfaces do not belong in theorem-specific `Lemmas/` directories.
 
-Removed `Probability/BranchingRandomWalk/Selection/NSelection/Basic.lean`.
+Removed `BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/Basic.lean`.
 Its sole declaration, `NBranchingRandomWalk`, stored only a measure and an
 `IsProbabilityMeasure` proof, had no clients, and added no operation or
 branching-specific data. Mathlib's pinned
@@ -8136,18 +8136,18 @@ module-header, and citation review remains open.
 
 ## Brownian terminal-excursion corridor ownership (2026-10-25)
 
-`Probability/Process/Brownian/Meander/Corridor.lean` exposed a fixed corridor
+`BranchProc/Probability/Process/Brownian/Meander/Corridor.lean` exposed a fixed corridor
 with the constants from Wang Yiyang's Chapter 3, Lemma 3.5 and Appendix A.2,
 Lemma A.7, together with its openness proof. A full Lean reference search
 found one client: the transition-probability proof support in
 `FunctionalLimit/Conditioned/Transition/Lemmas/Meander/CorridorProbability.lean`.
 The event is an input to that specific proof chain, while its topological fact
-is an instance of the general `Skorokhod.rangeBelowEndsIn` openness theorem in
-`Topology/Cadlag/Skorokhod/Corridor/Upper.lean`. The fixed event and its
+is an instance of the general `BranchProc.Skorokhod.rangeBelowEndsIn` openness theorem in
+`BranchProc/Topology/Cadlag/Skorokhod/Corridor/Upper.lean`. The fixed event and its
 openness proof now live privately in the transition proof module; the former
 standalone Brownian Meander corridor module was deleted. The path-law,
 last-zero, last-sign-change, and support declarations remain in
-`Probability/Process/Brownian/Meander/`, where they define the reusable
+`BranchProc/Probability/Process/Brownian/Meander/`, where they define the reusable
 Brownian terminal-excursion construction and its distributional properties.
 
 The pinned Mathlib subtree at commit
@@ -8174,16 +8174,16 @@ and citation audit.
 
 ## Càdlàg path ownership and unit-block concatenation (2026-10-25)
 
-Reviewed the seven direct modules in `Topology/Cadlag/`. Each module now
+Reviewed the seven direct modules in `BranchProc/Topology/Cadlag/`. Each module now
 starts with a `Public declarations` list naming its exposed Lean declarations
 and describing the associated path, map, or theorem. The two initial-interval
-results formerly exposed from `Topology/Cadlag/Basic.lean` have a single
+results formerly exposed from `BranchProc/Topology/Cadlag/Basic.lean` have a single
 client: the short-time corridor probability argument. They now live as
-private helpers in `Probability/Process/Corridor/ShortTime.lean`, beside
+private helpers in `BranchProc/Probability/Process/Corridor/ShortTime.lean`, beside
 that argument. They need no standalone file or `Lemmas/` directory: both are
 small, nonreusable steps in one proof.
 
-`Topology/Cadlag/Concatenation.lean` constructs a càdlàg path from countably
+`BranchProc/Topology/Cadlag/Concatenation.lean` constructs a càdlàg path from countably
 many unit-interval paths. Its state space is now an arbitrary topological
 additive commutative monoid; the path regularity theorem adds continuity of
 addition, and the increment decomposition adds the additive-group structure
@@ -8213,11 +8213,11 @@ ownership, abstraction, module-header, and citation audit is still open.
 
 ## Additive-path and block-sum algebra (2026-10-25)
 
-Reviewed `Algebra/BigOperators/AdditivePath/Basic.lean` and `Block.lean` as a
+Reviewed `BranchProc/Algebra/BigOperators/AdditivePath/Basic.lean` and `Block.lean` as a
 single semantic family. Their headers now use `## Public declarations`, list
 fully qualified Lean names, and give the finite-sum formulas. `displacement`
 and `fromIncrements` define the infinite additive path; `finitePrefix` is
-explicitly built from Mathlib's `Fin.partialSum`. `blockSum` is the named
+explicitly built from Mathlib's `BranchProc.Fin.partialSum`. `blockSum` is the named
 consecutive-window operation over `Finset.Ico`, and its split, shifted-sum,
 variable-block reconstruction, and constant-shift identities form one
 reusable block-algebra interface. They belong together in `Block.lean`; for
@@ -8227,7 +8227,7 @@ not a proof-only `Lemmas/` collection.
 
 The pinned Mathlib source at
 `380f2aafb622cb2c1c93dac545b6389083c68c51` supplies the general finite prefix
-sum and interval-sum identities: `Fin.partialSum` in
+sum and interval-sum identities: `BranchProc.Fin.partialSum` in
 `Vendor/Mathlib/Mathlib/Algebra/BigOperators/Fin.lean` and
 `Finset.sum_Ico_eq_sum_range` in
 `Vendor/Mathlib/Mathlib/Algebra/BigOperators/Intervals.lean`. The project
@@ -8244,7 +8244,7 @@ remains open.
 
 ## Finite partial sums and cyclic path rotation (2026-10-25)
 
-Reviewed `Algebra/BigOperators/PartialSum.lean` and
+Reviewed `BranchProc/Algebra/BigOperators/PartialSum.lean` and
 `CyclicReindex.lean`. Both module headers now use the standard
 `## Public declarations` heading and name their public APIs. `PartialSum.lean`
 contains the generic identities for finite partial sums together with the
@@ -8256,7 +8256,7 @@ cyclic partial-sum API. Its proof steps do not need a standalone file. The
 parent directory has only these two direct modules alongside the
 `AdditivePath/` semantic family.
 
-Mathlib already defines `Fin.partialSum`, its basic induction identities,
+Mathlib already defines `BranchProc.Fin.partialSum`, its basic induction identities,
 and the permutation `finCycle`; the repository modules build on those to
 describe endpoint differences, cyclic path rotation, and finite block
 formulas. The pinned sources are
@@ -8272,7 +8272,7 @@ remains open.
 Mathlib already provides `finCycle`, the permutation $i\mapsto i+k$ on
 `Fin n`, in `Mathlib/Logic/Equiv/Fin/Rotate.lean`. A web and pinned-source
 review found no Mathlib theorem relating that permutation to partial sums of
-an arbitrary finite increment vector. `Algebra/BigOperators/CyclicReindex.lean`
+an arbitrary finite increment vector. `BranchProc/Algebra/BigOperators/CyclicReindex.lean`
 therefore uses Mathlib's permutation directly and owns only the path-level
 results: partial sums under `finCycle`, block endpoint differences, and the
 generic drift-removal identity. This removes the repository's duplicate
@@ -8358,7 +8358,7 @@ inverse-limit theorem, rather than introducing another asymptotic operation:
 [Mathlib power limits](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Monoid.html)
 and [Mathlib positive-side inverse limits](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Order/Field.html).
 These consequences fit the existing generic scale module, so no auxiliary
-file was added. `Analysis/Asymptotics/Scale/Basic.lean`, the Mogulskii scale
+file was added. `BranchProc/Analysis/Asymptotics/Scale/Basic.lean`, the Mogulskii scale
 and block-scale modules, the finite-variance endpoint-corridor client, and
 `Mogulskii/Theorems.lean` build successfully with the pinned toolchain. The
 latest combined verification completed 4,123 Lake jobs. The repository-wide
@@ -8454,7 +8454,7 @@ ownership, abstraction, header, and citation audit remains incomplete.
 
 ## IID sequence block module review (2026-10-25)
 
-Reviewed the seven modules under `Probability/Sequence/IID/`. Their module
+Reviewed the seven modules under `BranchProc/Probability/Sequence/IID/`. Their module
 split follows distinct interfaces: the canonical IID law, finite block
 coordinates and their consecutive-block independence, prefix/next-block event
 factorization, stopping-time blocks, characteristic functions, and the prefix
@@ -8534,7 +8534,7 @@ Added exact public-declaration lists to these three module headers and built
 them successfully with the pinned toolchain. The production inventory now has
 1,553 modules, 251 with a `## Public declarations` section, and 1,302 still
 requiring declaration-level review. This pass covers only the three named
-modules; the other 66 files under `Probability/Process/Stable/` and the
+modules; the other 66 files under `BranchProc/Probability/Process/Stable/` and the
 repository-wide ownership, abstraction, header, and citation review remain
 open.
 
@@ -8546,7 +8546,7 @@ empty lower-level `Lemmas/` directory and updated the current directory map.
 
 ## Kernel survival module review (2026-10-25)
 
-Reviewed all six direct modules under `Probability/Kernel/Survival/`.
+Reviewed all six direct modules under `BranchProc/Probability/Kernel/Survival/`.
 `Basic.lean` owns iterated total mass and two-block Chapman--Kolmogorov
 bounds; `Blocking.lean` converts uniform one-block estimates to arbitrary
 horizons; `Return.lean` restricts both endpoints to one measurable set;
@@ -8581,14 +8581,14 @@ standardized declaration heading, leaving 1,294 for the remaining audit.
 
 The previous review correctly treated the survival statements as public
 interfaces, but its flat placement grouped a generic construction with a
-return-sequence application. `Probability/Kernel/Bridge.lean` now owns
+return-sequence application. `BranchProc/Probability/Kernel/Bridge.lean` now owns
 `bridgeKernel`, which restricts any finite power of a kernel to source and
 target subtypes. Mathlib provides the component APIs `Kernel.comap`,
 `Kernel.comapRight`, and kernel composition/powers, but no named operation
 that packages this source-to-target transition. The wrapper is therefore
 public at the general kernel layer.
 
-`Probability/Kernel/Survival/Return/{Basic,VariableBlocks,Bridge}.lean`
+`BranchProc/Probability/Kernel/Survival/Return/{Basic,VariableBlocks,Bridge}.lean`
 contains the complete return family: one return block, finite lists of
 varying return lengths, and a final bridge after those returns. These results
 are generic for measurable kernels and support applications outside one
@@ -8606,7 +8606,7 @@ Lake jobs). The production inventory now contains 1,584 modules.
 
 ## Partial-step kernel API review (2026-10-25)
 
-Reviewed all six modules under `Probability/Kernel/Step/` and compared their
+Reviewed all six modules under `BranchProc/Probability/Kernel/Step/` and compared their
 public declarations and dependency boundaries. `Basic.lean` owns the
 noise-law-to-kernel constructions; `Path.lean` owns finite step histories
 and event measurability; `Survival.lean` sums over finite weighted
@@ -8632,8 +8632,8 @@ documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Prob
 Removed `ProbabilityTheory.Kernel.iidSequenceLaw_map_blockCoordinates_zero`
 from `Iteration.lean`. The exact candidate was the map-law identity for the
 first `n` coordinates; its three consumers needed only event probabilities.
-The existing `ProbabilityTheory.iidSequenceLaw_measure_blockCoordinates_preimage_eq_pi`
-in `Probability/Sequence/IID/Basic.lean` gives the finite-product law for
+The existing `BranchProc.ProbabilityTheory.iidSequenceLaw_measure_blockCoordinates_preimage_eq_pi`
+in `BranchProc/Probability/Sequence/IID/Basic.lean` gives the finite-product law for
 every block start and every measurable finite-block event, so the three
 consumers now use that API directly. The specialized theorem was a
 proof-chain wrapper, not a second public interface; no compatibility alias
@@ -8650,7 +8650,7 @@ standardized declaration heading, and 1,288 still awaiting review.
 The previous Step review exposed a misplaced module: the finite weighted
 partial-step constructor had been under `Kernel/FiniteState/`, although its
 target type is arbitrary and only its branch-index type must be finite. Moved
-it to `Probability/Kernel/Step/FiniteBranches.lean`, updated all imports, and
+it to `BranchProc/Probability/Kernel/Step/FiniteBranches.lean`, updated all imports, and
 removed the old module path without a forwarding alias. The finite-state
 directory now contains only `Matrix.lean`, whose representation genuinely
 requires a finite carrier. The Step directory has seven cohesive interface
@@ -8665,7 +8665,7 @@ condition that each row has mass zero or one, so it does not cover arbitrary
 row masses at most one. The local sub-Markov predicate and its closure laws
 therefore remain a reusable kernel-level API. The local `IsMarkovKernel.pow`
 instance is likewise a general closure result, and remains in
-`Probability/Kernel/Markov.lean`. The comparison used the official [Mathlib
+`BranchProc/Probability/Kernel/Markov.lean`. The comparison used the official [Mathlib
 kernel API documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Basic.html)
 and [kernel composition documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/Comp.html),
 then checked the pinned source tree.
@@ -8699,7 +8699,7 @@ the three proof modules to `## Internal proof declarations`. Checked the
 listed declaration names against the source declarations and retained the
 Bolthausen and Vysotsky references at the exact lemma/equation and page
 locations already cited by the formalization. The first-window module
-declarations use the shared `ProbabilityTheory.RandomWalk.FunctionalLimit.Conditioned`
+declarations use the shared `BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Conditioned`
 namespace because they describe one conditioned-process construction across
 the event, selection, and limit stages; the directory split remains an
 organizational boundary. The five public modules and three proof modules build
@@ -8720,8 +8720,8 @@ coordinate-identification steps. Those finite-block
 declarations were used only in that file's product-probability derivation.
 
 The two prefix-product results specialize
-`ProbabilityTheory.iidSequenceLaw_measure_prefix_inter_block_eq_mul` from
-`Probability/Sequence/IID/Blocks/Prefix.lean`, which already handles every
+`BranchProc.ProbabilityTheory.iidSequenceLaw_measure_prefix_inter_block_eq_mul` from
+`BranchProc/Probability/Sequence/IID/Blocks/Prefix.lean`, which already handles every
 measurable prefix-filtration event and every measurable finite-block event.
 Their transition-specific hypotheses make them one-use support for the
 robust entrance edge proof. Moved the derivation to
@@ -8731,7 +8731,7 @@ finite-block encoding and measurability steps `private`. The edge probability
 module imports this support with `import all`; moving/upper-tube modules now
 import `Transition/Event.lean` directly. No specialized public copy of the
 general IID factorization remains. The helper declarations now use the
-`ProbabilityTheory.RandomWalk.SmallDeviation.Entrance` namespace, matching
+`BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Entrance` namespace, matching
 their proof owner; the reusable transition event remains in the conditioned
 random-walk namespace. The conditional identity
 $P(D)=P(D\mid C)P(C)$ had one caller and was an instance of Mathlib's
@@ -8794,7 +8794,7 @@ to pinned Mathlib's `ProbabilityMeasure.le_liminf_measure_open_of_tendsto` in
 `Measure.pi_pi` and the mapped-set formula directly; it remains a
 proof-specific Gaussian block calculation. Gaussian interval positivity and
 monotonicity are already owned by
-`Probability/Distributions/Gaussian/FiniteProduct.lean`, so the remaining
+`BranchProc/Probability/Distributions/Gaussian/FiniteProduct.lean`, so the remaining
 error-budget choices stay theorem-specific.
 
 Added the standard `## Public declarations` or `## Internal proof declarations`
@@ -8846,7 +8846,7 @@ complete the repository-wide semantic, abstraction, or citation audit.
 The Brownian uniform-grid laws describe finite-dimensional distributions of
 any pre-Brownian process, independent of a random-walk limit. Moved them from
 `RandomWalk/FunctionalLimit/Donsker/Path/Brownian.lean` to
-`Probability/Process/Brownian/FiniteDimensional/UniformGrid.lean`; the
+`BranchProc/Probability/Process/Brownian/FiniteDimensional/UniformGrid.lean`; the
 random-walk endpoint convergence result now lives in
 `Donsker/FiniteDimensional/Brownian.lean`. This follows Mathlib's semantic
 boundary: its `IsPreBrownianReal` API owns arbitrary finite-dimensional laws
@@ -9027,7 +9027,7 @@ substantial, theorem-specific derivation and remain under `Lemmas/`.
 and interval-cover lower-rate statements, so both stay outside `Lemmas/`.
 The hypotheses in these results retain the Mogulskii scale, horizontal-tube
 event, and Gaussian return conditions. The generic scale arithmetic remains
-owned by `Analysis/Asymptotics/Scale/`. A later use-site review found that the
+owned by `BranchProc/Analysis/Asymptotics/Scale/`. A later use-site review found that the
 interval-cover helper has just this one caller and adds a boundary-shrunken
 center condition to Mathlib's general finite metric covers; it now lives under
 `Rate/Partition/Lemmas/FiniteCover.lean` instead of the path-corridor API.
@@ -9077,7 +9077,7 @@ limits of both balanced block lengths in the stable time scale.
 
 The path-limit transfer uses the existing reusable corridor API
 `measure_skorokhodCorridorEndsIn_le_liminf` from
-`Probability/Process/Path/Skorokhod/Corridor/Basic.lean`; that module delegates
+`BranchProc/Probability/Process/Path/Skorokhod/Corridor/Basic.lean`; that module delegates
 open-set convergence to the pinned Mathlib Portmanteau result
 `ProbabilityMeasure.le_liminf_measure_open_of_tendsto` in
 [`Mathlib/MeasureTheory/Measure/Portmanteau.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/MeasureTheory/Measure/Portmanteau.lean).
@@ -9304,11 +9304,11 @@ Donsker, normal-domain, endpoint-corridor, robust-entrance, and cyclic finite
 path modules retain their complete mathematical interfaces. The positive-mass
 prefix selection used only by the robust edge proof moved from `Entrance/Edge/`
 to `Entrance/Robust/Lemmas/Edge/PositiveMassPrefixes.lean`; its general
-positive-mass interval input remains in `Probability/Distributions/Moments/`.
+positive-mass interval input remains in `BranchProc/Probability/Distributions/Moments/`.
 The finite linear-path-ball law transfer in `Rotation/Lemmas.lean` is marked
 as internal proof support, alongside its private path and measurability steps;
 the generic finite-coordinate IID law remains in
-`Probability/Sequence/IID/Basic.lean`. The robust edge, middle-start, and
+`BranchProc/Probability/Sequence/IID/Basic.lean`. The robust edge, middle-start, and
 three-region arguments remain under `Robust/Lemmas/`. All 24 module headers
 now distinguish public interfaces from internal proof declarations and state
 their mathematical content. Thesis references in the changed proof chain name
@@ -9343,7 +9343,7 @@ parent directory name. The complete repository audit remains open.
 
 ## Random-walk fluctuation and ladder interfaces (2026-10-25)
 
-Audited the 17-module `Probability/Process/RandomWalk/Fluctuation` subtree.
+Audited the 17-module `BranchProc/Probability/Process/RandomWalk/Fluctuation` subtree.
 Ascending and descending strict-record processes, ladder times and heights,
 renewal functions, the finite-variance sign limit, and the Sparre--Andersen
 rotation, composition, recurrence, and survival statements are complete
@@ -9362,7 +9362,7 @@ repository semantic and citation audit remains open.
 
 ## Random-walk transition and killed kernels (2026-10-25)
 
-Audited the 16-module `Probability/Process/RandomWalk/Kernel` subtree. The
+Audited the 16-module `BranchProc/Probability/Process/RandomWalk/Kernel` subtree. The
 translation-invariant increment kernel and its convolution law remain in
 `Basic.lean`; the ordinary and strong Markov properties remain in
 `Markov/Basic.lean` and `Markov/Stopping.lean`. The killed-walk, return-kernel,
@@ -9382,7 +9382,7 @@ directory names. The repository-wide semantic and citation audit remains open.
 
 ## Rademacher finite-interval and terminal-path interfaces (2026-10-25)
 
-Reviewed the 36-module `Probability/Process/RandomWalk/Rademacher` family.
+Reviewed the 36-module `BranchProc/Probability/Process/RandomWalk/Rademacher` family.
 The simple symmetric walk, its conditioned path law, last-sign-change index,
 finite killed interval, discrete sine spectrum, terminal path mixture, and
 Bolthausen path limit remain grouped by their mathematical interfaces. The
@@ -9509,7 +9509,7 @@ name. The repository-wide audit remains unfinished.
 
 ## Stable process path laws (2026-10-25)
 
-Reviewed the six-module `Probability/Process/Stable/PathLaw` family. The
+Reviewed the six-module `BranchProc/Probability/Process/Stable/PathLaw` family. The
 path-law predicate and its projections remain at `Basic.lean`; the canonical
 unit-interval restriction, strict-to-monotone grid extension, iid-block
 concatenation, full-process construction, and Gaussian linear-tube support
@@ -9528,7 +9528,7 @@ name. The repository-wide audit remains unfinished.
 
 ## Stable-process escape-rate interfaces (2026-10-25)
 
-Reviewed all six modules in `Probability/Process/Stable/SmallDeviation/EscapeRate`.
+Reviewed all six modules in `BranchProc/Probability/Process/Stable/SmallDeviation/EscapeRate`.
 The rational range rate, its centered/shifted corridor consequences, and the
 endpoint-constrained rate are complete theorem interfaces. `PathLaw/Basic.lean`
 owns the finite-horizon tube and escape-rate predicate; `PathLaw/Transfer.lean`
@@ -9574,7 +9574,7 @@ results and remain as peer modules in their upper-bound family. In
 `Shrinking.lean`, removed a duplicate path-geometry theorem: the local
 extra-width inclusion was weaker than the existing
 `fullSegmentCorridorEvent_subset_rationalHorizonTubeEvent_exact` in
-`Probability/Process/Corridor/Range.lean`. The proof now uses that generic
+`BranchProc/Probability/Process/Corridor/Range.lean`. The proof now uses that generic
 interface directly, so the shrinking argument has no local duplicate. Added
 formula-level declaration inventories to the five modules.
 
@@ -9741,7 +9741,7 @@ still in progress.
 
 ## Continuous-path first-passage modules (2026-10-25)
 
-Reviewed the six modules under `Probability/Process/Path/FirstPassage`. Their
+Reviewed the six modules under `BranchProc/Probability/Process/Path/FirstPassage`. Their
 boundaries follow distinct mathematical interfaces: continuous-path first
 passage and its measurability (`Basic`), uniform grid approximation
 (`GridApproximation`), path reflection (`Reflection`), restart identities
@@ -9774,7 +9774,7 @@ unfinished.
 ## Stable partition lower-bound proof support (2026-10-25)
 
 Reviewed the lower-bound modules under
-`Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor/Partition/Lower`.
+`BranchProc/Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor/Partition/Lower`.
 The cell return-event definition remains in `Lower/Geometry.lean` because it
 appears in the statement of the complete partition lower bound. The translated
 path construction, core-window containment, full-cell bounds, and event
@@ -9800,7 +9800,7 @@ semantic, citation, and inventory audit is still in progress.
 
 ## Kingman envelope-invariance interface (2026-10-25)
 
-Reviewed the six proof-support modules under `Probability/Ergodic/Kingman/Lemmas`.
+Reviewed the six proof-support modules under `BranchProc/Probability/Ergodic/Kingman/Lemmas`.
 The almost-everywhere invariance of the normalized liminf envelope is the
 liminf part of Proposition 3.3 in Anders Karlsson's Chapter 12, and its
 statement applies to every finite measure-preserving system and integrable
@@ -9849,7 +9849,7 @@ remains unfinished.
 ## N-selection causal law and restarted coupling (2026-10-25)
 
 Reviewed the product-law and causal-source modules under
-`Probability/BranchingRandomWalk/Selection/NSelection/Law`. The six concrete
+`BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/Law`. The six concrete
 causal source specializations now sit together under `Law/Causal/`, while the
 product-law theorem for the totalized first-`N` target remains at `Law/` as the
 shared entry. This grouping makes the main law interface visible and gathers
@@ -9887,7 +9887,7 @@ inventory audit is still in progress.
 
 ## Rank-matching coupling interfaces (2026-10-25)
 
-Reviewed the six modules in `Probability/BranchingRandomWalk/Coupling/Rank`.
+Reviewed the six modules in `BranchProc/Probability/BranchingRandomWalk/Coupling/Rank`.
 Their boundaries form a sequence of complete interfaces: `Preimage` defines
 the guarded inverse and its range, measurability, and data-installation
 properties; `Choice` turns it into an injective generation map; `Block`
@@ -9905,7 +9905,7 @@ exposing a helper solely to spell out that definition.
 The range-measurability review found that the branching-random-walk tree had
 duplicated a general criterion: a function with countable actual range is
 measurable when each of its fibres is measurable. That criterion now lives in
-the existing `MeasureTheory/MeasurableSpace/CountableEvaluation.lean` module,
+the existing `BranchProc/MeasureTheory/MeasurableSpace/CountableEvaluation.lean` module,
 alongside measurable evaluation at a countable-range selector. The
 finite-random-set membership specialization remains private in `Rank/Preimage`;
 other clients continue to use Mathlib's fixed-finite-set measurability API.
@@ -9971,7 +9971,7 @@ unfinished.
 
 ## Branching-cloud slice order (2026-10-25)
 
-Reviewed `Combinatorics/BranchingWalk/Cloud/Order`. The six existing modules
+Reviewed `BranchProc/Combinatorics/BranchingWalk/Cloud/Order`. The six existing modules
 form a coherent interface: `Slice` defines the lower-tail measure order and
 rankwise order on one cloud slice; `Basic` lifts the slice relation to every
 time; `DominatingMap` carries an injective comparison between labelled sets;
@@ -10005,7 +10005,7 @@ unfinished.
 ## N-selection mechanism and order-dual extrema (2026-10-25)
 
 Reviewed all seven modules under
-``Combinatorics/BranchingWalk/Selection/`NSelection/Mechanism/`. They form the
+``BranchProc/Combinatorics/BranchingWalk/Selection/`NSelection/Mechanism/`. They form the
 finite and lower-finite selection interface: `Leftmost` owns finite
 label-ordered selection, `ByValue` and `AtRank` provide observed-value keys
 and rank lookup, `Infinite` characterizes first-$N$ segments for lower-finite
@@ -10018,7 +10018,7 @@ standalone heading.
 
 The set-extremum equivalences formerly kept beside the N-selection
 order-duality argument are generic statements about order duals. They now live
-in `Order/Bounds/OrderDual.lean`, with only the cloud-frontier client importing
+in `BranchProc/Order/Bounds/OrderDual.lean`, with only the cloud-frontier client importing
 the equivalence it uses. The pinned Mathlib API has duality results phrased
 through preimages in `Bounds/Basic` and image results for monotone or strictly
 antitone maps in `Bounds/Image`; the local image equivalences work with only
@@ -10026,7 +10026,7 @@ antitone maps in `Bounds/Image`; the local image equivalences work with only
 ([Mathlib `Bounds.Basic`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Order/Bounds/Basic.lean),
 [Mathlib `Bounds.Image`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Order/Bounds/Image.lean)).
 
-The seven mechanism modules, `Order/Bounds/OrderDual`, and the dependent
+The seven mechanism modules, `BranchProc/Order/Bounds/OrderDual`, and the dependent
 `Walk/Frontier` module build with the pinned toolchain (2,029 Lake jobs); the
 build completed successfully and `git diff --check` passes. A fresh
 production scan of the opening module docstrings finds 1,560 modules. It
@@ -10040,7 +10040,7 @@ abstraction, citation, and declaration-inventory audit remains unfinished.
 
 ## Deterministic bounds and finite range covers (2026-10-25)
 
-Reviewed all six direct modules in `Order/Bounds`. `OrderDual` states the
+Reviewed all six direct modules in `BranchProc/Order/Bounds`. `OrderDual` states the
 direct-image least/greatest equivalences; `IntegerRangeCover` translates any
 nonempty finite integer family of diameter at most $w$ into $[0,w]$;
 `RangeCover` covers a zero-rooted real function of diameter below $2$ by a
@@ -10073,9 +10073,9 @@ name. The repository-wide audit remains incomplete.
 
 ## Finite interval and rational-coordinate grids (2026-10-25)
 
-Reviewed all six modules under `Order/Interval`. `UniformGrid` owns the
+Reviewed all six modules under `BranchProc/Order/Interval`. `BranchProc.UniformGrid` owns the
 affine points $a+\frac{j}{n}(b-a)$ on a finite interval and the divisibility
-criterion and index map for grid refinement. `DyadicGrid` specializes the
+criterion and index map for grid refinement. `BranchProc.DyadicGrid` specializes the
 block count to $2^k$ and supplies the canonical inclusion between successive
 levels. `RationalCoordinate/UnitInterval` is the shared subtype of rational
 coordinates in $\left[0,1\right]$. `RationalGrid/Arithmetic` contains private numerator,
@@ -10088,7 +10088,7 @@ two adapter theorems are complete statements rather than proof-only lemmas.
 
 The pinned Mathlib `Finset.sort` and `Finset.orderIsoOfFin` API enumerates a
 finite ordered set and identifies it with `Fin n`; it does not specify affine
-spacing on an interval. The local `UniformGrid` therefore adds interval
+spacing on an interval. The local `BranchProc.UniformGrid` therefore adds interval
 coordinates and exact refinement maps, while reusing Mathlib's ordered finite
 types and field arithmetic ([Mathlib `Finset.Sort`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Sort.html)).
 All six interval modules and representative dyadic, rational-coordinate,
@@ -10105,14 +10105,14 @@ repository-wide semantic, citation, and inventory review.
 
 ## Rational and dyadic unit-interval topology adapters (2026-10-25)
 
-Reviewed `Topology/Order/DyadicUnitInterval.lean` and
-`Topology/Order/UnitInterval/Rational.lean`. The rational adapter embeds the
+Reviewed `BranchProc/Topology/Order/DyadicUnitInterval.lean` and
+`BranchProc/Topology/Order/UnitInterval/Rational.lean`. The rational adapter embeds the
 subtype $\left[0,1\right]\cap\mathbb Q$ into the real unit interval and gives
 the corresponding dense-range and nonnegative-real coordinate maps. The
-dyadic adapter realizes the finite grids from `Order/Interval/DyadicGrid` as
+dyadic adapter realizes the finite grids from `BranchProc/Order/Interval/DyadicGrid` as
 a countable dense subset of the real unit interval. Both belong under
-`Topology/Order`: the rational subtype and finite affine grids remain in
-`Order/Interval`, while these modules add the topological density interfaces
+`BranchProc/Topology/Order`: the rational subtype and finite affine grids remain in
+`BranchProc/Order/Interval`, while these modules add the topological density interfaces
 used by path and process clients.
 
 Mathlib already provides `Rat.denseRange_cast` for all rationals in an
@@ -10137,8 +10137,8 @@ placement review is still substantial.
 
 ## Order-topological floor, limit, and interval-time interfaces (2026-10-25)
 
-Reviewed `Topology/Order/FloorCadlag.lean`, `Topology/Order/Limit.lean`, and
-`Topology/Order/UnitInterval/Time.lean`. The floor module gives càdlàg
+Reviewed `BranchProc/Topology/Order/FloorCadlag.lean`, `BranchProc/Topology/Order/Limit.lean`, and
+`BranchProc/Topology/Order/UnitInterval/Time.lean`. The floor module gives càdlàg
 regularity for both $x\mapsto\lfloor x\rfloor$ and
 $x\mapsto\lfloor x\rfloor_+$. The limit module proves a two-index squeeze:
 for each fixed approximant index, eventual lower and upper bounds converge
@@ -10149,7 +10149,7 @@ clock interfaces.
 
 The unit-interval coordinate was duplicated locally under an uppercase
 `UnitInterval` namespace. The pinned Mathlib module already defines
-`unitInterval.toNNReal`, its continuity theorem, endpoint values, and the
+`BranchProc.unitInterval.toNNReal`, its continuity theorem, endpoint values, and the
 coercion formula. The local duplicate and its continuity/range wrappers have
 been removed; call sites now use the Mathlib coordinate directly. This module
 retains the additional affine-parametrization results and the semantically
@@ -10165,7 +10165,7 @@ uses a separate approximant index and only requires eventual bounds after an
 index is fixed, so it is a genuine extension of that API rather than a second
 statement of the same-index squeeze theorem ([pinned Mathlib source](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Topology/Order/Basic.lean), [official API docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Basic.html)).
 Mathlib has no `IsCadlag` floor instances; the two floor theorems remain in
-`Topology/Order` as deterministic order-topology facts that provide the
+`BranchProc/Topology/Order` as deterministic order-topology facts that provide the
 standard examples used by path representations.
 
 All affected production clients for the unit-interval coordinate migration
@@ -10180,7 +10180,7 @@ repository-wide review.
 
 ## Extended-real filter limits (2026-10-25)
 
-Reviewed the single public module `Order/EReal/LiminfLimsup.lean` and its
+Reviewed the single public module `BranchProc/Order/EReal/LiminfLimsup.lean` and its
 eleven declarations. It exposes real-translation identities, equality under
 vanishing real-valued perturbations, and one-sided liminf/limsup comparisons
 when a nonpositive sequence is multiplied by a coefficient converging to
@@ -10209,7 +10209,7 @@ is not complete.
 
 ## General filter limits and slow diagonal selection (2026-10-25)
 
-Reviewed the two modules directly under `Order/Filter`. `LiminfLimsup` groups
+Reviewed the two modules directly under `BranchProc/Order/Filter`. `LiminfLimsup` groups
 the bounded-real limsup and liminf invariance statements under the same
 vanishing-perturbation hypothesis. `SlowDiagonal` contains one general
 selector: from $\forall k,\;P(k,n)$ eventually for each fixed $k$, it
@@ -10218,7 +10218,7 @@ selector is a standalone public result because it states a general
 order/filter construction independently of an asymptotic scale. The
 scale-level wrapper applies it to quantitative errors, and the regular-
 variation slow-scale construction consumes that wrapper. The scale-specific
-error bound remains in `Analysis/Asymptotics/Scale/SlowDiagonal`.
+error bound remains in `BranchProc/Analysis/Asymptotics/Scale/SlowDiagonal`.
 
 This split follows Mathlib's module-location review criteria: declarations may
 be placed in a focused file when that gives clients a smaller import, and a
@@ -10263,7 +10263,7 @@ between a proof-chain module and a reusable subject-level API.
 
 For example, `Stable/Discrete/Endpoint/BandTransfer/Lower/Lemmas/BalancedBlocks.lean`
 specializes the general balanced-partition limit in
-`Analysis/Asymptotics/Scale/Block/Partition` to stable Mogulskii parameters.
+`BranchProc/Analysis/Asymptotics/Scale/Block/Partition` to stable Mogulskii parameters.
 Its single 117-line result is used twice inside the 799-line
 `Lower/CellBridge.lean` assembly and has no other client. It remains under
 `Lemmas/`: the stable specialization is a non-reusable proof step, while the
@@ -10282,15 +10282,15 @@ still in progress.
 
 ## Multi-root population candidates and full selection (2026-10-25)
 
-Reviewed the complete `Probability/BranchingRandomWalk/Population/Candidates`
+Reviewed the complete `BranchProc/Probability/BranchingRandomWalk/Population/Candidates`
 family, including the root-indexed and finite multi-root candidate interfaces,
 measurability, the position/address tie order, and the finite-to-full selection
 bridge. The generic infinite-population interface already lives at
-``Combinatorics/BranchingWalk/Selection/`NSelection/Mechanism/Infinite.lean`:
+``BranchProc/Combinatorics/BranchingWalk/Selection/`NSelection/Mechanism/Infinite.lean`:
 `IsLowerFiniteBy`, `IsFirstNBy`, and `AdmitsFirstNBy` formulate existence and
 specification of a first-$N$ segment without branching-process assumptions.
 The deterministic generation-candidate API in
-`Combinatorics/BranchingWalk/Population/Candidates/Generation.lean` uses that
+`BranchProc/Combinatorics/BranchingWalk/Population/Candidates/Generation.lean` uses that
 interface directly. The finite multi-root
 bridge has an additional ordered-offspring obligation: every realized child
 at a slot $j\ge N$ has $N$ earlier realized siblings. This is not another
@@ -10330,12 +10330,12 @@ source tree and exclude vendored dependencies, tests, and build output.
 
 ## Algebra and linear-algebra module boundaries (2026-10-25)
 
-Reviewed all eight production modules under `Algebra/` and `LinearAlgebra/`,
+Reviewed all eight production modules under `BranchProc/Algebra/` and `BranchProc/LinearAlgebra/`,
 including their public declaration inventories, imports, callers, and overlap
 with the pinned Mathlib source. `PartialSum` and `CyclicReindex` form the finite
 partial-sum and cyclic-path API; the cyclic permutation itself is Mathlib's
 `finCycle`. `AdditivePath/` owns the infinite increment path and its finite
-block sums, while `Algebra/Order/BigOperators/AdditivePath` owns deterministic
+block sums, while `BranchProc/Algebra/Order/BigOperators/AdditivePath` owns deterministic
 order bounds. `WeightedSum` gives three related inequalities for nonnegative
 finite masses and bounded real weights. The finite-state matrix module
 consumes those inequalities, and the Rademacher matrix modules consume its
@@ -10380,12 +10380,12 @@ audit remains open.
 
 ## Continuous-path last-sign-change API inventory (2026-10-25)
 
-Audited `Topology/ContinuousMap/LastSignChange.lean` against its 24
+Audited `BranchProc/Topology/ContinuousMap/LastSignChange.lean` against its 24
 module-visible declarations. The family defines the endpoint-based last
 opposite-sign time, identifies it with the no-further-sign-change start, and
 records the measurability and continuity properties needed for the normalized
 terminal-excursion transforms. These are continuous-path constructions and
-regularity results, so their owner remains `Topology/ContinuousMap`; the
+regularity results, so their owner remains `BranchProc/Topology/ContinuousMap`; the
 Brownian law identification is in its separate probability module. The pinned
 Mathlib topology tree has no matching last-sign-change or path-transform API.
 The module docstring now uses the standard public-declaration heading and
@@ -10401,7 +10401,7 @@ Positive” (Ann. Probab. 2(4), 1974, DOI 10.1214/aop/1176996607).
 
 ## Finite-partition Skorokhod time-change proof support (2026-10-25)
 
-Reviewed all modules under `Topology/Cadlag/Skorokhod/TimeChange/FinitePartition/`.
+Reviewed all modules under `BranchProc/Topology/Cadlag/Skorokhod/TimeChange/FinitePartition/`.
 The five subject-level modules now have exact public-declaration inventories:
 `Affine`, `Basic`, `Monotone`, `Homeomorph`, and `LogDistortion`. They define
 normalized affine interpolation, the matching partition map, its order and
@@ -10435,7 +10435,7 @@ wide semantic, abstraction, and citation audit remains incomplete.
 
 ## Probability independence module ownership (2026-10-25)
 
-Reviewed the seven modules under `Probability/Independence/`. Their topic split
+Reviewed the seven modules under `BranchProc/Probability/Independence/`. Their topic split
 matches Mathlib's independence interfaces, which separate foundational
 independence, integration identities, conditional independence, infinite
 products, and integrability rather than collecting all results into a single
@@ -10478,7 +10478,7 @@ internal-proof inventories, leaving 754 modules for manual classification.
 
 ## Convergence-in-distribution module inventory (2026-10-25)
 
-Reviewed the 12 modules under `Probability/ConvergenceInDistribution/`:
+Reviewed the 12 modules under `BranchProc/Probability/ConvergenceInDistribution/`:
 the six root interfaces, two approximation principles, the càdlàg finite-grid
 criterion, and the three continuous-path interfaces. Their boundaries describe
 complete probability results: weak-convergence operations and event bounds,
@@ -10502,7 +10502,7 @@ requiring declaration-level review.
 
 ## Brownian stopping-time independence modules (2026-10-25)
 
-Reviewed the five modules under `Probability/Process/Brownian/Independence/`.
+Reviewed the five modules under `BranchProc/Probability/Process/Brownian/Independence/`.
 Their boundaries follow the Brownian object and stopping-time stage:
 deterministic-time past/future paths, finite-valued stopping times and their
 stopped-past independence, finite-grid first passage, and the continuous
@@ -10526,11 +10526,11 @@ classification.
 
 ## Adaptive feedback event-induction abstraction (2026-10-25)
 
-The scan found `Probability/Process/Path/Skorokhod/Corridor/Feedback/Probability.lean`
+The scan found `BranchProc/Probability/Process/Path/Skorokhod/Corridor/Feedback/Probability.lean`
 had no importers and only an internal use of its recursive probability bound.
 Its proof depends only on event-level branch factorizations, so the result did
 not belong under the path-corridor namespace. Moved the complete induction
-interface to `Probability/Independence/AdaptiveChoice.lean` as
+interface to `BranchProc/Probability/Independence/AdaptiveChoice.lean` as
 `measure_adaptiveSuccess_ge_pow_of_factorization`, with the two branch
 probabilities allowed to vary by step, and retained its positivity corollary
 there. The more structured independent-random-variable theorem
@@ -10550,12 +10550,12 @@ internal-proof inventories; 748 modules still need declaration-level review.
 ## Uniform rational corridor-block API (2026-10-25)
 
 Reviewed all eleven modules under
-`Probability/Process/Path/Skorokhod/Corridor/UniformBlocks/`. The direct
+`BranchProc/Probability/Process/Path/Skorokhod/Corridor/UniformBlocks/`. The direct
 modules have distinct semantic roles: `Basic` defines block times, translated
 paths, and the block tube; `Prefix` defines stopped prefixes; `Events` packages
 their path-space and process events; `Gluing` owns corridor events and the
 endpoint-bin concatenation statement; and `Cover` proves rational-time block
-coverage and its corridor/tube consequences. The nested `Probability/` and
+coverage and its corridor/tube consequences. The nested `BranchProc/Probability/` and
 `Feedback/` modules remain grouped by the corresponding measure-theoretic and
 adaptive-event subjects. These declarations are general constructions or
 complete probability interfaces, so this family does not need a proof-only
@@ -10582,8 +10582,8 @@ internal-proof inventories; 731 modules still need declaration-level review.
 ## Generic and Brownian first-window interfaces (2026-10-25)
 
 Reviewed the paired first-window families in
-`Probability/Process/Path/AboveStart/` and
-`Probability/Process/Brownian/AboveStart/`. The generic path modules own the
+`BranchProc/Probability/Process/Path/AboveStart/` and
+`BranchProc/Probability/Process/Brownian/AboveStart/`. The generic path modules own the
 eligibility predicate, first-window time, continuity criteria, running-minimum
 characterization, endpoint-return geometry, and uncentered/centered path
 transforms. The Brownian modules add probability-one finiteness, almost-sure
@@ -10672,12 +10672,12 @@ Reviewed the one-declaration cases found in the internal-module scan.
 `PrefixGeometry.lean` had the same importer and formed consecutive stages for
 selecting fixed increment windows and fitting them into widening corridors;
 they are now grouped in `PrefixSetup.lean`. By contrast,
-`MeasureTheory/Analytic/Paving/Lemmas/FiniteUnion.lean` remains a separate
+`BranchProc/MeasureTheory/Analytic/Paving/Lemmas/FiniteUnion.lean` remains a separate
 internal module: its finite-union-to-natural-indexed-union representation is
 a distinct proof transformation used twice by `Projection.lean`, rather than a
 short identity that belongs beside a definition.
 
-The three `Analysis/Fourier/Bochner/Lemmas/` modules remain separate internal
+The three `BranchProc/Analysis/Fourier/Bochner/Lemmas/` modules remain separate internal
 stages for Fejér approximation, Gaussian smoothing, and inverse-Fourier
 measure construction. Their declarations are private. In particular,
 `exists_probMeasure_of_pd_integrable` is used only to represent the Gaussian-
@@ -10724,7 +10724,7 @@ unclassified; the semantic and declaration audit remains open.
 
 ## Brownian meander public boundary (2026-10-25)
 
-Audited the four modules under `Probability/Process/Brownian/Meander/`.
+Audited the four modules under `BranchProc/Probability/Process/Brownian/Meander/`.
 `LastZero.lean`, `LastZeroLaw.lean`, `LastZeroSupport.lean`, and
 `LastSignChange.lean` each state complete Brownian results at the public
 interface: respectively the terminal-zero and positivity facts, the
@@ -10787,7 +10787,7 @@ file/directory stem collisions, zero directories with more than eight direct
 Lean files, and zero parents containing both `Lemmas.lean` and `Lemmas/`.
 These checks do not certify semantic ownership or public reusability. The
 Mogul'skii theorem import entry remains
-`Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Theorems.lean`; it
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Theorems.lean`; it
 lists the formalized interfaces for source Theorems 1--3 and records that
 Theorem 4 is not yet formalized. Its subordinate `Gaussian/`, `Stable/`,
 `RandomWalkBounds/`, `Rate/`, `Scale/`, and `Path/` directories own theorem
@@ -10813,15 +10813,15 @@ in the mechanical structure scan are not completion of that audit.
 ## Combinatorics inventories and Poisson helper visibility (2026-10-25)
 
 Standardized the formula-bearing declaration inventories in the 38
-`Combinatorics/` modules that had descriptive module docs but no recognized
+`BranchProc/Combinatorics/` modules that had descriptive module docs but no recognized
 inventory heading. The inventory now covers all 123 production modules under
-`Combinatorics/`; this pass changed documentation only. For example, the
+`BranchProc/Combinatorics/`; this pass changed documentation only. For example, the
 branching-walk, particle-cloud, population, selection-coupling, genealogy,
 Ulam--Harris-tree, and composition modules now place their existing
 declaration/formula descriptions under `## Public declarations`.
 
 The recursive review also found that
-`Probability/RandomMeasure/Poisson/RandomMeasure/Lemmas.lean` contradicted its
+`BranchProc/Probability/RandomMeasure/Poisson/RandomMeasure/Lemmas.lean` contradicted its
 own internal-only module description: it used `public import` and
 `@[expose] public section`. Both visibility markers are removed, and its two
 proof clients now use `import all` to access the helper declarations without
@@ -10841,7 +10841,7 @@ at zero. The full semantic audit is still in progress.
 
 ## Hitting-time, time-grid, and independent-increment interfaces (2026-10-25)
 
-Reviewed 14 modules in `Probability/Process/HittingTime/`, `TimeGrid/`, and
+Reviewed 14 modules in `BranchProc/Probability/Process/HittingTime/`, `TimeGrid/`, and
 `IndepIncrements/`, and added formula-bearing `## Public declarations`
 inventories. The public boundary is supported by the statements themselves:
 `firstDeclaredSuccess` packages a sequence of generation-indexed events as a
@@ -10877,7 +10877,7 @@ the requested eventual PR merge remain outstanding.
 
 ## Discrete scale inverses and block arithmetic (2026-10-25)
 
-Reviewed the six public modules in `Analysis/Asymptotics/Scale/Inverse/` and
+Reviewed the six public modules in `BranchProc/Analysis/Asymptotics/Scale/Inverse/` and
 `Scale/Block/`. Their definitions and limit theorems are general over
 integer-valued time scales, block lengths, and horizons; they support both
 Gaussian and stable small-deviation arguments, and the balanced partition is
@@ -10908,7 +10908,7 @@ repository-wide review and requested PR merge remain outstanding.
 ## Analysis module inventories and subject ownership (2026-10-25)
 
 Standardized the formula-bearing `## Public declarations` inventory in the
-remaining 29 `Analysis/` modules. They cover distinct subject groups:
+remaining 29 `BranchProc/Analysis/` modules. They cover distinct subject groups:
 power-sum and exponential comparisons, regular variation and sequential
 limits, deterministic scale selection, trigonometric and complex-exponential
 asymptotics, and the cosine Tauberian kernel. The declarations remain under
@@ -10921,7 +10921,7 @@ and specific power-limit results, but a focused search found no corresponding
 regular-variation, Potter-envelope, or asymptotic-inversion interface. The
 new inventories were checked against their module descriptions, and all 29
 targets build successfully (3,631 Lake jobs). This pass completes the
-standard declaration-inventory headings under `Analysis/`; the full
+standard declaration-inventory headings under `BranchProc/Analysis/`; the full
 type-level abstraction review of its statements remains part of the broader
 audit.
 
@@ -10939,7 +10939,7 @@ requested PR merge remain outstanding.
 ## Characteristic-function Tauberian module boundary (2026-10-25)
 
 Reviewed the probability `Tauberian/` modules together with their
-`Analysis/Fourier/CosineTauberian/` dependencies. The frequency-averaging
+`BranchProc/Analysis/Fourier/CosineTauberian/` dependencies. The frequency-averaging
 identity and the two-sided-tail coercivity statements quantify over arbitrary
 probability measures; the later index-two limit gives a complete tail
 asymptotic consequence under compact-uniform regular variation. These remain
@@ -11033,8 +11033,8 @@ exponentials to equality in the nonzero-complex subtype.
 This is the appropriate abstraction boundary: the local clients consume
 Mathlib's generic covering-map uniqueness theorem directly, without adding a
 specialized corollary. Mathlib groups related logarithm-branch results by
-topic in `Analysis/Complex/BranchLogRoot.lean` and exponential properties by
-topic in `Analysis/SpecialFunctions/Exp.lean`, which supports concept-based
+topic in `BranchProc/Analysis/Complex/BranchLogRoot.lean` and exponential properties by
+topic in `BranchProc/Analysis/SpecialFunctions/Exp.lean`, which supports concept-based
 modules rather than one file per corollary.
 
 The same pass corrected a stale module reference in
@@ -11046,7 +11046,7 @@ builds successfully after the source reference was corrected.
 
 ## Lévy--Khintchine module boundary and declaration inventory (2026-10-25)
 
-Reviewed the complete `Probability/Distributions/InfinitelyDivisible/LevyKhintchine/`
+Reviewed the complete `BranchProc/Probability/Distributions/InfinitelyDivisible/LevyKhintchine/`
 tree. Its six direct modules own the triple and exponent, compensated
 integrand, scaling and finite-variation identities, the semigroup representation,
 the law-level representation, and uniqueness. The long extraction chain remains
@@ -11137,7 +11137,7 @@ the general convex-composition result `Martingale.submartingale_convex_comp`
 and its norm and monotone-convex consequences. The pinned Mathlib source
 already provides the lower-level conditional Jensen inequality and the core
 martingale API, but no such process-level composition theorem. The generic
-three-result interface now lives in `Probability/Process/Martingale/Convex.lean`,
+three-result interface now lives in `BranchProc/Probability/Process/Martingale/Convex.lean`,
 beside the martingale semantics, and the random-walk module imports it directly.
 This retains the arbitrary partial-order time index, Banach-valued state, and
 σ-finite filtration hypotheses rather than specializing the result to random
@@ -11196,8 +11196,8 @@ The module-heading scan confirms that all 152 modules under a `Lemmas/`
 subtree already identify their internal proof declarations; unclassified modules
 are outside those proof-only trees and are candidates for public interface
 inventories, apart from the import-parser script. Added formula-bearing public
-inventories to `Algebra/Order/BigOperators/{AdditivePath,WeightedSum}.lean` and
-`Order/SetDissipate.lean`; all three modules build.
+inventories to `BranchProc/Algebra/Order/BigOperators/{AdditivePath,WeightedSum}.lean` and
+`BranchProc/Order/SetDissipate.lean`; all three modules build.
 
 The updated production count is 1,557 modules: 896 have public inventories,
 156 have internal-proof inventories, one is counted in both groups, and 506
@@ -11209,7 +11209,7 @@ outstanding.
 
 ## Characteristic-function interfaces and Mathlib overlap (2026-10-26)
 
-Reviewed `MeasureTheory/Measure/CharacteristicFunction/{Convolution,
+Reviewed `BranchProc/MeasureTheory/Measure/CharacteristicFunction/{Convolution,
 Nondegenerate,PositiveDefinite,Convergence}.lean` against the pinned Mathlib
 source and its official API documentation. Mathlib already proves
 `charFun (μ ∗ ν) t = charFun μ t * charFun ν t` and gives Lévy's equivalence
@@ -11254,10 +11254,10 @@ requested PR merge remain outstanding.
 ## Lévy-measure module consolidation (2026-10-26)
 
 The core predicate and atom-free-radius result were under
-`MeasureTheory/Measure/Levy/`, while scaling and canonical cutoff results were
-under the parallel `MeasureTheory/Measure/LevyMeasure/` tree. The four modules
+`BranchProc/MeasureTheory/Measure/Levy/`, while scaling and canonical cutoff results were
+under the parallel `BranchProc/MeasureTheory/Measure/LevyMeasure/` tree. The four modules
 all describe the same real Lévy-measure object, so consolidated them under
-`MeasureTheory/Measure/Levy/{Basic,AtomFreeRadii,Cutoff,Scaling}.lean` and
+`BranchProc/MeasureTheory/Measure/Levy/{Basic,AtomFreeRadii,Cutoff,Scaling}.lean` and
 removed the old `LevyMeasure` module paths without compatibility aliases. Updated
 all Lean imports and the ownership map.
 
@@ -11267,7 +11267,7 @@ integrability and finite-annulus properties, null-sphere radius selection, the
 canonical reciprocal small/large-jump decomposition, and measure scaling under
 nonzero dilations. The atom-free-radius result is stated for every Lévy measure
 and built from the more abstract null-fiber result in
-`MeasureTheory/Measure/LevelSet.lean`, so its location beside `IsLevyMeasure`
+`BranchProc/MeasureTheory/Measure/LevelSet.lean`, so its location beside `IsLevyMeasure`
 remains appropriate. Formula-bearing public inventories now cover the class,
 scaling, atom-free radii, and cutoff results.
 
@@ -11361,9 +11361,9 @@ completion claim.
 
 ## General exponential tilts of random-measure laws (2026-10-26)
 
-Moved `PointProcess/Tilted.lean` to `Probability/RandomMeasure/ExponentialTilt.lean`
-and changed its declarations from the `ProbabilityTheory.PointProcess`
-namespace to `ProbabilityTheory.RandomMeasure`. Its inputs are a law on
+Moved `PointProcess/Tilted.lean` to `BranchProc/Probability/RandomMeasure/ExponentialTilt.lean`
+and changed its declarations from the `BranchProc.ProbabilityTheory.PointProcess`
+namespace to `BranchProc.ProbabilityTheory.RandomMeasure`. Its inputs are a law on
 `Measure E`, an arbitrary measurable potential $F:E\to\mathbb R$, and a real
 parameter $\theta$; it constructs the law obtained from
 $(e^{\theta F}\nu)\circ F^{-1}$ and integrates that law against the original
@@ -11393,7 +11393,7 @@ modules remains outstanding.
 
 ## Tail criteria for moment convergence (2026-10-26)
 
-Reviewed the five modules in `Probability/MeasureTheory/Convergence/`. They
+Reviewed the five modules in `BranchProc/Probability/MeasureTheory/Convergence/`. They
 state complete results with distinct assumptions: fixed-measure fourth-moment
 and tail control; varying probability laws; polynomial tails with logarithmic
 fourth-moment growth; conversion from second moments to \(L^2\) and variance;
@@ -11465,7 +11465,7 @@ the deterministic range-to-open-tube inclusion, and an almost-sure zero
 start. Its stable-process-law hypothesis supplied only that last property.
 Generalized it to arbitrary measurable source spaces, path-valued random
 variables, and zero-start limiting laws, and initially placed it in
-`Probability/ConvergenceInDistribution/SkorokhodRange.lean`: for a path law
+`BranchProc/Probability/ConvergenceInDistribution/SkorokhodRange.lean`: for a path law
 converging to the law of `cX`, with `c>0`, the
 range-oscillation bound `w∈ℝ`, and margin `δ>0`,
 \[
@@ -11488,7 +11488,7 @@ the axiom-check source to the new public name, without a compatibility alias.
 ## Càdlàg convergence module grouping (2026-10-26)
 
 Moved the general range-oscillation limit theorem from the root of
-`Probability/ConvergenceInDistribution/` to
+`BranchProc/Probability/ConvergenceInDistribution/` to
 `CadlagPath/RangeOscillation.lean`. The result is public and applies to
 arbitrary path-valued random variables, but its hypotheses and conclusion use
 the Skorokhod càdlàg path space and its range-oscillation sets. The neighboring
@@ -11549,15 +11549,15 @@ semantic ownership review remains in progress.
 ## Step-selection population and finite-filter ownership pass (2026-10-26)
 
 Added mathematical public-declaration inventories to every module under
-`Probability/BranchingRandomWalk/Population/Processes/StepSelection/`, making
+`BranchProc/Probability/BranchingRandomWalk/Population/Processes/StepSelection/`, making
 the `Definition/`, `Field/`, and `Trials/` roles in `SplitSchedule/` visible at
 each file. The root `PreserveFirst.lean` and `Scheduled.lean` modules now use
 Lean's module system and explicitly re-export their semantic dependencies.
 
 The audit of `StepSelection/Filter.lean` found that its generic proof depended
 only on coordinatewise membership measurability. Added the reusable theorem
-`MeasureTheory.Measurable.finset_filter` at
-`MeasureTheory/MeasurableSpace/Finset/Filter.lean`, requiring no countability
+`BranchProc.MeasureTheory.Measurable.finset_filter` at
+`BranchProc/MeasureTheory/MeasurableSpace/Finset/Filter.lean`, requiring no countability
 assumption on the element type. The branching-step theorem now specializes
 this result, and its unnecessary `[Countable α]` assumption was removed. The
 pinned Mathlib `MeasurableSpace/Constructions` module provides
@@ -11586,7 +11586,7 @@ audit remain open.
 
 Added mathematical public-declaration inventories to the six previously
 unindexed modules under
-`Probability/BranchingRandomWalk/Genealogy/Exploration/RootIndexed/SelectedSubtrees/`.
+`BranchProc/Probability/BranchingRandomWalk/Genealogy/Exploration/RootIndexed/SelectedSubtrees/`.
 The inventory distinguishes deterministic reindexing, generation-measurable
 root choice, iterative replacement, coordinate and position identities,
 spatial coupling, and selected-root offspring batches. The one-use event-cell
@@ -11595,13 +11595,13 @@ around generic function composition was removed.
 
 The equal-generation address-extension injectivity result was moved from the
 branching-random-walk subtree into the existing
-`Combinatorics/UlamHarris/Generation.lean` module and generalized to arbitrary
+`BranchProc/Combinatorics/UlamHarris/Generation.lean` module and generalized to arbitrary
 root types, index types, and child-label types. It states that if the root and
 address pairs are injectively indexed and all root addresses have the same
 length, then appending arbitrary suffixes preserves injectivity. The theorem
 uses the standard list prefix and cancellation API; it does not warrant a
 single-theorem file. `SelectedSubtrees/Coordinates.lean` and
-`Probability/BranchingRandomWalk/Coupling/Rank/Block.lean` now call this
+`BranchProc/Probability/BranchingRandomWalk/Coupling/Rank/Block.lean` now call this
 combinatorial result directly.
 
 The selected-subtree modules, the generic Ulam--Harris generation module, and
@@ -11618,12 +11618,12 @@ remain open.
 ## Measurable branching-step ordering audit (2026-10-26)
 
 Added mathematical public-declaration inventories to the four remaining
-modules under `Probability/BranchingRandomWalk/Step/Ordering/`. Their roles
+modules under `BranchProc/Probability/BranchingRandomWalk/Step/Ordering/`. Their roles
 are now explicit: measurable ordered realizations (`Realization`), optional
 least-slot observations and generation measurability (`Field`), law and
 point-measure transport (`Law`), and simultaneous almost-sure field
 properties (`Support`). The directory owns one-step ordering only; recursive
-address transport remains in the deterministic `Combinatorics` layer.
+address transport remains in the deterministic `BranchProc.Combinatorics` layer.
 
 `Ordering/Basic.lean` contained two short pushforward-measure facts used only
 by `Step/Law/MultiRoot.lean`. They were inlined there and the file was removed;
@@ -11646,7 +11646,7 @@ semantic ownership audit remain in progress.
 ## Scalar domain-of-attraction interface audit (2026-10-26)
 
 Added mathematical public-declaration inventories to all five modules under
-`Probability/Distributions/DomainOfAttraction/`. The modules divide by
+`BranchProc/Probability/Distributions/DomainOfAttraction/`. The modules divide by
 mathematical role: `Basic` defines scalar centered sums and the two attraction
 predicates; `Normalization` transfers limits under a scale change; `Block`
 handles varying block lengths; `Centering` proves zero mean from an
@@ -11680,7 +11680,7 @@ The full declaration-level review and semantic ownership audit remain open.
 ## Stable norming and Tauberian consequences audit (2026-10-26)
 
 Added mathematical public-declaration inventories to the four modules in
-`Probability/Distributions/Stable/Attraction/NormingRatios/`. Their boundaries
+`BranchProc/Probability/Distributions/Stable/Attraction/NormingRatios/`. Their boundaries
 follow the proof's mathematical stages: discrete norming ratios (`Index`),
 compact-uniform characteristic-defect convergence (`UniformDefect`),
 continuous-frequency regular variation (`RegularVariation`), and inverse
@@ -11696,7 +11696,7 @@ proved locally there and no longer has a separate public module.
 
 The pinned Mathlib source has no regular-variation API. Its asymptotic layer
 provides general $O/o$ relations, while this repository's
-`Analysis/Asymptotics/RegularVariation/` defines the filter-based regular
+`BranchProc/Analysis/Asymptotics/RegularVariation/` defines the filter-based regular
 variation abstraction used by the stable-attraction modules; the stable
 norming and tail consequences therefore remain in the probability layer.
 See the [Mathlib asymptotics API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Asymptotics/Basic.html).
@@ -11720,7 +11720,7 @@ power-tail and regular-variation asymptotics. The proof clients now import the
 module that owns each result directly.
 
 Moved complete two-sided-tail integrability criteria, including the
-regular-variation specialization, to `Probability/Distributions/Moments`,
+regular-variation specialization, to `BranchProc/Probability/Distributions/Moments`,
 where they apply beyond the truncation subtopic. The regular-variation result
 now uses the generic tail-integrability criterion instead of repeating its
 layer-cake argument. No compatibility aliases remain for the removed module.
@@ -11755,8 +11755,8 @@ and the import-boundary checker and `git diff --check` pass; the compatibility
 and Mogulskii rescaling modules retain their existing `haveI`/`letI` style
 warnings.
 
-A fresh header scan over the production source roots (`Algebra`, `Analysis`,
-`Combinatorics`, `LinearAlgebra`, `MeasureTheory`, `Order`, `Probability`, and
+A fresh header scan over the production source roots (`Algebra`, `BranchProc.Analysis`,
+`BranchProc.Combinatorics`, `LinearAlgebra`, `MeasureTheory`, `Order`, `Probability`, and
 `Topology`, excluding tests and vendored sources) finds 1,555 modules: 960
 with public-declaration inventories, 155 with internal-proof inventories, one
 with both, and 439 with neither. The repository-wide declaration and semantic
@@ -11766,7 +11766,7 @@ ownership audit therefore remains in progress.
 
 Added opening mathematical inventories to the corridor-energy and
 finite-corridor-approximation modules under
-`MeasureTheory/Measure/CadlagPath/PathClass/StepCorridor/`. The inventories
+`BranchProc/MeasureTheory/Measure/CadlagPath/PathClass/StepCorridor/`. The inventories
 state the width-cost formula, common-partition energy identity, inner/outer
 energy-limit relation, relative approximation condition, and the finite-cell
 lower and upper energy limits. These files contain reusable deterministic
@@ -11837,7 +11837,7 @@ the stable Lévy-measure proof. Its only hypotheses are an arbitrary real
 measure and the estimate $\nu(|x|>t)\le Ct^{-\alpha}$ for $t>0$, with
 $C<\infty$ and $\alpha<1$; for each $R>0$, the conclusion is
 $\int\min(R,|x|)\,d\nu<\infty$. It now belongs to
-`MeasureTheory/Measure/Tails/Power.lean`, while the stable-law specialization
+`BranchProc/MeasureTheory/Measure/Tails/Power.lean`, while the stable-law specialization
 stays in `LevyMeasure/Cutoff/Variation.lean`. This boundary uses Mathlib's
 general layer-cake identities; its API documentation lists the power-tail
 integral formula at
@@ -11858,7 +11858,7 @@ progress.
 ## Random and causal selection interfaces (2026-10-26)
 
 Audited the base selection modules under
-`Probability/BranchingRandomWalk/Selection/`. The existing split follows the
+`BranchProc/Probability/BranchingRandomWalk/Selection/`. The existing split follows the
 data and information available to the rule: `Random.lean` handles arbitrary
 set-valued candidates, `Finite/` handles finite candidates and value-ranked
 selection, `Causal.lean` and `FiniteCausal.lean` add a domain flow, and
@@ -11952,7 +11952,7 @@ neither. The full inventory and semantic-ownership audit remain in progress.
 ## Proportional block-scale ownership (2026-10-26)
 
 Moved `Path/Block/Scale.lean` to
-`Analysis/Asymptotics/Scale/Block/Proportional.lean` and moved its declarations
+`BranchProc/Analysis/Asymptotics/Scale/Block/Proportional.lean` and moved its declarations
 from the random-walk namespace to `Asymptotics`. The module contains only
 deterministic floor-scaled lengths and their ratio and covering limits; the
 finite-block path semantics remain under `Path/Block/`. Its main limit now
@@ -11988,7 +11988,7 @@ document point to the corrected owner. No forwarding alias retains the old
 namespace.
 
 The pinned project API already has
-`MeasureTheory/Measure/CadlagPath/PathClass/StepCorridor/Energy.lean`, which
+`BranchProc/MeasureTheory/Measure/CadlagPath/PathClass/StepCorridor/Energy.lean`, which
 defines the extended-real `widthCost`, integrates it over a
 `ContinuousAdmissibleStepCorridor`, and minimizes over finite unions. That
 interface has a different domain and codomain from the real-function formula
@@ -12028,7 +12028,7 @@ review.
 
 ## Measure-theory interface and citation pass (2026-10-26)
 
-Reviewed the 13 production modules under `MeasureTheory/` that lacked a
+Reviewed the 13 production modules under `BranchProc/MeasureTheory/` that lacked a
 standardized declaration inventory. Their owners match their statements:
 analytic projection and compact-system closure; finite partial-sum
 measurability; measure-preserving integral identities; measurability of
@@ -12043,7 +12043,7 @@ Theory and Stochastic Calculus* (first edition, Routledge, 1992), Theorem 1.34.
 The matching entries in `MODULE_OWNERSHIP.md` now name the actual module paths;
 in particular, the optional Dirac sum lives under
 `Measure/Algebra/DiracSum.lean`. The same structural scan found an empty
-`Probability/Process/IndepIncrements/FiniteObservations/Lemmas/` directory;
+`BranchProc/Probability/Process/IndepIncrements/FiniteObservations/Lemmas/` directory;
 it has been removed. The phrase-level citation scan of production
 Lean sources finds no generic “the paper” or “the thesis” reference, and the
 Mogul'skii Gaussian specialization now repeats its exact article and theorem
@@ -12059,7 +12059,7 @@ audit remains unfinished.
 ## Mogul'skii support-tree and auxiliary-module review (2026-10-26)
 
 At this checkpoint, a fresh structural pass over
-`Probability/Process/RandomWalk/SmallDeviation/Mogulskii/` found 117 Lean
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/` found 117 Lean
 modules, all with a formula-bearing declaration inventory.
 `Theorems.lean` is the article-level import entry; its header identifies the
 formalized theorem interfaces and records that Theorem 4 still lacks a Lean
@@ -12105,7 +12105,7 @@ and public finite-variance entrance/bridge theorem statements. Its statement
 only concerns a finite real increment block, its partial sums, two corridor
 bounds, and incoming/outgoing endpoint cores; it has no distribution, moment,
 or scaling assumptions. It therefore moved to
-`Probability/Process/RandomWalk/Path/Block/Corridor/CoreReturn.lean`, where the
+`BranchProc/Probability/Process/RandomWalk/Path/Block/Corridor/CoreReturn.lean`, where the
 event, its product measurability, and its pathwise endpoint/corridor
 consequences form the general public interface. The Mogul'skii-only
 partition-grid identities and endpoint-core induction now live under
@@ -12116,7 +12116,7 @@ theorem-specific proof chain out of `RandomWalkBounds/`.
 
 The previous Mogul'skii-specific IID factorization wrapper was removed. Its
 proof now applies the general variable-length consecutive-block factorization
-from `Probability/Sequence/IID/Blocks/Consecutive.lean` to the new event and
+from `BranchProc/Probability/Sequence/IID/Blocks/Consecutive.lean` to the new event and
 its measurability theorem. No compatibility aliases for the old event or
 module paths were retained. The new public module built successfully, and the
 six affected entrance, bridge, partition, and endpoint-band modules compiled
@@ -12153,7 +12153,7 @@ standalone import-parser utility is excluded.
 
 The former
 `Mogulskii/RandomWalkBounds/Partition/Corridor.lean` is now
-`Probability/Process/RandomWalk/Path/Block/Partition/StepCorridor.lean`.
+`BranchProc/Probability/Process/RandomWalk/Path/Block/Partition/StepCorridor.lean`.
 Its floor-rounded grid, cell lengths, pathwise cell constraint, and IID
 finite-product upper bound assume only a pair of `StepBoundary` objects and an
 IID real increment law. They require no moment, stability, or asymptotic-scale
@@ -12182,7 +12182,7 @@ clients. Their event spaces consist only of finite real increment paths, strict
 horizontal tubes or corridors, terminal intervals, IID laws, and killed
 transition kernels. The declarations impose no moment, variance, stable-domain,
 or Mogul'skii scaling hypotheses. Their reusable owner is therefore
-`Probability/Process/RandomWalk/SmallDeviation/HorizontalTube/`. The APIs now
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/HorizontalTube/`. The APIs now
 live in `EndpointBand/{Basic,Iteration}.lean` and
 `EndpointBand/Donsker/Normalized.lean`, and in
 `EndpointWindow/{Basic,Iteration}.lean` and
@@ -12245,12 +12245,12 @@ directory, but its statement only uses a measurable increment space, the IID
 sequence law, measurable prefix and next-block events, and a finite cover.
 It has no additive operation, path displacement, corridor, or moment
 hypothesis. Its semantic owner is now
-`Probability/Sequence/IID/Blocks/FiniteCover.lean`, in `ProbabilityTheory`,
+`BranchProc/Probability/Sequence/IID/Blocks/FiniteCover.lean`, in `ProbabilityTheory`,
 beside the prefix-factorization result it composes. This also removes the
 unneeded `AddCommMonoid` and `MeasurableAdd₂` assumptions.
 
 The path-specific weak-limit package remains in
-`Probability/Process/RandomWalk/Path/Block/Corridor/FiniteBridge.lean`, where
+`BranchProc/Probability/Process/RandomWalk/Path/Block/Corridor/FiniteBridge.lean`, where
 the normalized càdlàg path and application-supplied bridge geometry enter.
 The corridor directory retains its event definitions, geometric and
 measurability APIs, distribution-free comparison, second-moment bound, and
@@ -12261,8 +12261,8 @@ alias remains.
 ## Branching-process headers and proof-module visibility (2026-10-26)
 
 Added formula-bearing public declaration inventories to
-`Probability/BranchingProcess/Offspring/{Law,Map,PointMeasure,FieldLaw}.lean`
-and `Probability/BranchingProcess/GaltonWatson/{Law,Generation,BranchingProperty,BoundedGrowth}.lean`.
+`BranchProc/Probability/BranchingProcess/Offspring/{Law,Map,PointMeasure,FieldLaw}.lean`
+and `BranchProc/Probability/BranchingProcess/GaltonWatson/{Law,Generation,BranchingProperty,BoundedGrowth}.lean`.
 The ownership map now distinguishes these unmarked Galton--Watson
 configuration-law and generation interfaces from spatial branching-random-walk
 models.
@@ -12301,13 +12301,13 @@ declaration-inventory, and source-citation audits remain unfinished.
 
 ## Random branching-step interface and inventory pass (2026-10-26)
 
-Reviewed the `Probability/BranchingRandomWalk/Step/` hierarchy as a semantic
+Reviewed the `BranchProc/Probability/BranchingRandomWalk/Step/` hierarchy as a semantic
 group. The coordinate presentation, optional-step law, independently sampled
 field, point-measure observation, and generation-filtration position are
 distinct public interfaces, so they remain in their existing `Presentation/`,
 `Law/`, `Field/`, `PointMeasure/`, and `Position/Measurability` owners. The
 deterministic step and point-measure objects remain under
-`Combinatorics/BranchingWalk/Step/`. Added formula-bearing public declaration
+`BranchProc/Combinatorics/BranchingWalk/Step/`. Added formula-bearing public declaration
 inventories to all 13 Step modules that lacked the standard header; the
 offspring-count module's existing formula list now uses the standard
 `## Public declarations` heading. The ownership map records these layer
@@ -12326,7 +12326,7 @@ unfinished.
 ## Root-indexed genealogy and exploration inventories (2026-10-26)
 
 Added formula-bearing `## Public declarations` inventories to the remaining
-modules in `Probability/BranchingRandomWalk/Genealogy/`. The pass covered
+modules in `BranchProc/Probability/BranchingRandomWalk/Genealogy/`. The pass covered
 root-indexed fields and laws, abstract and selected subtree exploration,
 stopped-population factorization, Galton--Watson adapters, and pre-sampled
 reserve lineages. The Genealogy subtree now has no module without either a
@@ -12340,8 +12340,8 @@ inventories, 162 with internal-proof inventories, one with both, and 268 with
 neither. This pass changed module documentation only; it added no declarations
 or proof terms. `git diff --check` passes. The remaining unclassified modules
 are concentrated in `BranchingRandomWalk/Selection` (34), `Spine` (34),
-`Restart` (21), `Population` (13), `Timing` (10), `Topology/Cadlag/Skorokhod`
-(40), and `Probability/Process/RandomWalk` (31). Semantic ownership and
+`Restart` (21), `Population` (13), `Timing` (10), `BranchProc/Topology/Cadlag/Skorokhod`
+(40), and `BranchProc/Probability/Process/RandomWalk` (31). Semantic ownership and
 source-by-source citation audits remain open.
 
 
@@ -12377,7 +12377,7 @@ outstanding.
 ## Spine generation-decomposition and cross-child API review (2026-10-26)
 
 Added a formula-bearing `## Public declarations` inventory to
-`Probability/BranchingRandomWalk/Spine/GenerationBranching/Decomposition.lean`
+`BranchProc/Probability/BranchingRandomWalk/Spine/GenerationBranching/Decomposition.lean`
 for its generation-address equivalence, root/subtree product law,
 path-potential recursion, and three integral identities.
 
@@ -12412,7 +12412,7 @@ source-citation audits remain in progress.
 
 Moved the diagonal/off-diagonal decomposition of a countable `ENNReal` pair
 sum out of the branching-random-walk path decomposition. The public theorem
-`ENNReal.tsum_prod_eq_tsum_diagonal_add_offDiagonal` now accepts any weight
+`BranchProc.ENNReal.tsum_prod_eq_tsum_diagonal_add_offDiagonal` now accepts any weight
 `f : ι × ι → ℝ≥0∞` and assumes only countability and decidable equality of
 `ι`. The branching theorem `pathGeneration_succ_sq_eq_diagonal_add_offDiagonal`
 remains with the BRW generation decomposition and specializes the generic
@@ -12423,7 +12423,7 @@ The pinned Mathlib revision supplies the product reindexing and ENNReal
 addition identities used in the proof, but not this arbitrary-weight pair
 partition. The source review was checked against the pinned fork revision
 `380f2aafb622cb2c1c93dac545b6389083c68c51` and the upstream Mathlib
-`Topology/Algebra/InfiniteSum` organization. The affected three-module build
+`BranchProc/Topology/Algebra/InfiniteSum` organization. The affected three-module build
 completed successfully (3,216 Lake jobs), and `git diff --check` passes. The
 production tree contains 1,559 modules: 1,132 with only public declaration
 inventories, 161 with only internal-proof inventories, one with both, and
@@ -12452,7 +12452,7 @@ Semantic ownership and source-by-source citation audits remain in progress.
 ## Skorokhod extended-distance inventories and source citation (2026-10-26)
 
 Added formula-bearing public-declaration inventories to the five extended-
-distance modules under `Topology/Cadlag/Skorokhod/EDistance/`. The base
+distance modules under `BranchProc/Topology/Cadlag/Skorokhod/EDistance/`. The base
 module owns the uniform and ordinary `J₁` extended-distance formulas;
 `Logarithmic/Basic` owns Billingsley's logarithmic cost and its conversion
 modulus; `Comparison`, `Separation`, and `Topology` own the quantitative
@@ -12474,11 +12474,11 @@ and citation audits remain in progress.
 
 ## Generalize compact-path range bounds (2026-10-26)
 
-Reviewed the compactness helpers in `Topology/Cadlag/Skorokhod/Compactness/`.
+Reviewed the compactness helpers in `BranchProc/Topology/Cadlag/Skorokhod/Compactness/`.
 The previous real-valued `zeroPath` and its distance identity had only local
 proof clients. Mathlib's pinned `Mathlib/Topology/Order/Cadlag.lean` already
 provides `IsCadlag.const` for every topological codomain, so the path subtype
-now exposes `CadlagPath.const` in `Topology/Cadlag/Basic.lean`. The reusable
+now exposes `BranchProc.CadlagPath.const` in `BranchProc/Topology/Cadlag/Basic.lean`. The reusable
 distance identity
 `j1EDist f (CadlagPath.const value) = uniformEDist f (CadlagPath.const value)`
 holds for every pseudo-emetric state space; it belongs beside the `J₁`
@@ -12512,7 +12512,7 @@ The two range-subtype path identities are a coherent reusable map interface,
 not compactness-proof support: for any subset `A ⊆ E`, forgetting the subtype
 preserves `j1EDist` and gives an isometry
 `D([0,1], A) → D([0,1], E)`. They now live in
-`Topology/Cadlag/Skorokhod/Maps/Range.lean`. The abstraction review checked the
+`BranchProc/Topology/Cadlag/Skorokhod/Maps/Range.lean`. The abstraction review checked the
 pinned Mathlib source `Mathlib/Topology/MetricSpace/Isometry.lean` at revision
 `380f2aafb622cb2c1c93dac545b6389083c68c51`: Mathlib provides the generic
 subtype inclusion isometry `isometry_subtype_coe`, but no path-space lift of
@@ -12563,10 +12563,10 @@ abstraction, and source-citation reviews still need work.
 
 ## Coupling order comparison abstraction (2026-10-26)
 
-Reviewed `Probability/Coupling/{Basic,Tail}.lean` and their clients. The
+Reviewed `BranchProc/Probability/Coupling/{Basic,Tail}.lean` and their clients. The
 upper-tail estimate was a complete result, but its proof duplicated the
 coupling-marginal event transfer for a single threshold set. Added
-`Probability/Coupling/Order.lean` with the reusable statement for any
+`BranchProc/Probability/Coupling/Order.lean` with the reusable statement for any
 measurable upper set `s` in a measurable codomain with only an `LE` relation:
 if `g(p.2) ≤ f(p.1)` almost surely under a coupling, then
 `ν (g ⁻¹' s) ≤ μ (f ⁻¹' s)`. `Tail.lean` now proves the real upper-tail form by
@@ -12594,7 +12594,7 @@ repository-wide module, abstraction, proof-quality, or citation audit.
 
 ## Random-walk path oscillation API (2026-10-26)
 
-Reviewed `Probability/Process/RandomWalk/Path/Event/Oscillation.lean` and its
+Reviewed `BranchProc/Probability/Process/RandomWalk/Path/Event/Oscillation.lean` and its
 clients. The event, its measurability statement, its probability under an
 increment-path law, and horizon monotonicity form one public finite-path API;
 the event is used by block, corridor, and small-deviation modules. The two
@@ -12644,7 +12644,7 @@ citation audit.
 
 ## Branching random-walk root interfaces (2026-10-26)
 
-Reviewed the four direct modules under `Probability/BranchingRandomWalk/`.
+Reviewed the four direct modules under `BranchProc/Probability/BranchingRandomWalk/`.
 They have distinct semantic roles: `Law.lean` names arbitrary walk laws,
 `IID.lean` constructs and transports the canonical product-field law,
 `Measurability.lean` proves coordinate and survival-event measurability, and
@@ -12672,12 +12672,12 @@ declaration, abstraction, and citation audit remains open.
 A fresh production scan after these edits finds 1,563 Lean modules: 1,188
 with only public-declaration inventories, 162 with only internal-proof
 inventories, one with both, and 212 with neither. Of the 212 missing
-inventories, 207 are under `Probability/` and five are under `Topology/`.
+inventories, 207 are under `BranchProc/Probability/` and five are under `BranchProc/Topology/`.
 The same-level source-file/directory collision scan remains at zero.
 
 ## Real Gaussian distribution modules (2026-10-26)
 
-Reviewed `Probability/Distributions/Gaussian/`. Its four direct files are
+Reviewed `BranchProc/Probability/Distributions/Gaussian/`. Its four direct files are
 independent distribution-level interfaces: interval positivity and CDF
 bounds, centered half-line mass and scaling, fourth-moment finiteness and
 scaling, and finite products of interval probabilities. These are complete
@@ -12690,7 +12690,7 @@ The whole-repository inventory and abstraction review remains open.
 
 ## Finite random-walk path-window module boundary (2026-10-26)
 
-Reviewed `Probability/Process/RandomWalk/Path/Window/`. This is one coherent
+Reviewed `BranchProc/Probability/Process/RandomWalk/Path/Window/`. This is one coherent
 path-window interface with three distinct responsibilities: `Basic.lean`
 defines finite path constraints and their translation, block, restart, and
 interval-shrinkage identities; `Core.lean` owns measurability and the
@@ -12744,8 +12744,8 @@ complete.
 
 ## Real-distribution and finite-product interfaces (2026-10-26)
 
-Standardized the declaration inventories in `Probability/Distributions/
-{Rademacher,Scaling}.lean` and `Probability/MeasureTheory/FiniteProduct.lean`.
+Standardized the declaration inventories in `BranchProc/Probability/Distributions/
+{Rademacher,Scaling}.lean` and `BranchProc/Probability/MeasureTheory/FiniteProduct.lean`.
 The Rademacher module groups its two-point probability law with the Boolean
 encoding, pushforward identity, integral formula, and unit truncated second
 moment. `FiniteProduct.lean` keeps the two reverse logarithmic comparisons
@@ -12754,7 +12754,7 @@ product bounds. The single theorem in `Scaling.lean` remains a standalone
 module because it states the complete distribution-level scaling law and
 does not depend on a particular random-walk or named distribution.
 
-The scaling result is now `ProbabilityTheory.cdf_map_mul`, with arbitrary
+The scaling result is now `BranchProc.ProbabilityTheory.cdf_map_mul`, with arbitrary
 threshold $x$: for $r>0$,
 $\operatorname{cdf}((y\mapsto ry)_*\mu)(x)=\operatorname{cdf}(\mu)(x/r)$.
 This is the inverse-image identity for $(-\infty,x]$ under positive
@@ -12776,9 +12776,9 @@ neither. The full repository-wide audit remains open.
 
 Separated general measure estimates from the interpolation path layer. The
 dominated-convergence consequence for integrable nonnegative functions now
-lives in `Probability/MeasureTheory/Convergence/IndicatorTail.lean`; the
+lives in `BranchProc/Probability/MeasureTheory/Convergence/IndicatorTail.lean`; the
 second-moment tail estimate now lives in
-`Probability/MeasureTheory/Moments/SecondMomentTail.lean`. The latter keeps
+`BranchProc/Probability/MeasureTheory/Moments/SecondMomentTail.lean`. The latter keeps
 the restricted-measure wrapper for Mathlib's Markov inequality private and
 exposes only the second-moment statement used by truncation and maximal-jump
 arguments. The generic level-set theorem is a direct dominated-convergence
@@ -12792,7 +12792,7 @@ one-use Markov wrapper; callers use the general threshold statement or the
 second-moment interface directly.
 
 The random-walk path maximum is now owned by
-`Probability/Process/RandomWalk/Path/MaximalJump/Basic.lean`, including its
+`BranchProc/Probability/Process/RandomWalk/Path/MaximalJump/Basic.lean`, including its
 pointwise, nonnegativity, and measurability properties. IID finite-variance
 tail and convergence estimates live in `MaximalJump/FiniteVariance.lean`.
 The step-versus-polygonal Skorokhod estimate is separated into
@@ -12814,7 +12814,7 @@ repository-wide semantic, abstraction, and citation pass remains unfinished.
 ## Continuous-path headers and Poisson random-measure ownership (2026-10-26)
 
 Standardized the public-declaration headers for the continuous-process path
-interfaces under `Probability/Process/Path`: finite-horizon reversal,
+interfaces under `BranchProc/Probability/Process/Path`: finite-horizon reversal,
 rational-time restriction, independence from dense evaluations, range-
 oscillation mass, càdlàg path realization, unit-interval restriction,
 finite-horizon rescaling, continuous and càdlàg path representations,
@@ -12856,7 +12856,7 @@ and ownership decisions are still under review.
 ## IID geometric reward proof support (2026-10-26)
 
 The general geometric-trial reward interface is now organized as
-`Probability/Sequence/IID/GeometricReward/Definitions.lean` for the failed-prefix
+`BranchProc/Probability/Sequence/IID/GeometricReward/Definitions.lean` for the failed-prefix
 event and reward summand, `Basic.lean` for the full first-moment and
 exponential-transform theorems, and `Lemmas/FailurePrefix.lean` for the two
 one-use independence and one-term integral calculations. Those calculations
@@ -12877,7 +12877,7 @@ remaining-header audit is still in progress.
 ## Branching trial timing declaration inventories (2026-10-26)
 
 Added formula-level public declaration inventories to all seven modules under
-`Probability/BranchingRandomWalk/Timing/{Candidates,Schedule,Splits}`. The
+`BranchProc/Probability/BranchingRandomWalk/Timing/{Candidates,Schedule,Splits}`. The
 inventories distinguish the reusable ordered-candidate interface, causal
 start/completion schedules, frontier-adapted state recursion, population
 overflow times, and first-split stopping times. These are complete timing
@@ -12921,7 +12921,7 @@ generic layer.
 ## Rooted-trial reserve-spine interfaces (2026-10-26)
 
 Added formula-level public inventories to the five modules under
-`Probability/BranchingRandomWalk/Restart/RootedTrial/Spine/`. Their roles are
+`BranchProc/Probability/BranchingRandomWalk/Restart/RootedTrial/Spine/`. Their roles are
 the selected reserve path and causal population (`ReservePath`), live split
 count and recursive reserve-subtree identities (`Splits`), stopped-root
 split-completion times (`SelectedRoot`), sibling-subtree event factorization
@@ -12944,10 +12944,10 @@ and 146 inventories still need review.
 ## Normalized weighted-sum cancellation (2026-10-26)
 
 The five finite algebra declarations previously in
-`Probability/BranchingRandomWalk/Spine/FiniteKernel.lean` had no Lean clients;
+`BranchProc/Probability/BranchingRandomWalk/Spine/FiniteKernel.lean` had no Lean clients;
 the file's exponential specialization was unused and its name suggested a
 transition-kernel API that it did not define. The generic normalized-weight
-identities now live at `Algebra/BigOperators/WeightedSum/Cancellation.lean`.
+identities now live at `BranchProc/Algebra/BigOperators/WeightedSum/Cancellation.lean`.
 This is a finite-real-sum result independent of a branching model. The
 exponential specialization and positivity wrapper were removed as unused
 one-route scaffolding; the existing probability many-to-one interfaces remain
@@ -13029,7 +13029,7 @@ existing semantic owners, not proof-only fragments.
 The generic public `measurable_countable_choice` wrapper in the selected
 population module was removed. The pinned Mathlib source has the more general
 `measurable_from_prod_countable_right` theorem in
-[`MeasureTheory/MeasurableSpace/Constructions.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean#L510),
+[`BranchProc/MeasureTheory/MeasurableSpace/Constructions.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean#L510),
 which assumes a countable first product factor with measurable singletons and
 measurable slices. A direct application to the dependent root-step field
 exceeded the module's default heartbeat limit during elaboration, so the
@@ -13044,14 +13044,14 @@ Spine path, branching-walk path, and Skorokhod partition modules.
 
 The path-integral recursion for IID random walks has been moved from
 `BranchingRandomWalk/Spine/Path/Decomposition/IncrementSplit.lean` to the
-random-walk path owner `Probability/Process/RandomWalk/Path/Measure.lean`.
+random-walk path owner `BranchProc/Probability/Process/RandomWalk/Path/Measure.lean`.
 Only the two arbitrary-law history-integral recursions remain public there;
 the first-coordinate/tail product-law steps are private proof support. This
 matches the general product-measure API in the pinned Mathlib source,
-[`Probability/ProductMeasure.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Probability/ProductMeasure.lean#L373)
+[`BranchProc/Probability/ProductMeasure.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Probability/ProductMeasure.lean#L373)
 (`Measure.infinitePi_map_restrict`), together with the independent-coordinate
 results in
-[`Probability/Independence/InfinitePi.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Probability/Independence/InfinitePi.lean#L132).
+[`BranchProc/Probability/Independence/InfinitePi.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Probability/Independence/InfinitePi.lean#L132).
 
 Structural checks find no directory with more than eight direct Lean modules,
 same-level file/directory stem collisions, repeated parent/file stems, or
@@ -13072,12 +13072,12 @@ organization is still in progress.
 
 Moved `smallJumpSet`, `largeJumpSet ε`, and their membership, measurability,
 complement, and antitone facts from the Lévy–Khintchine proof-support tree to
-`MeasureTheory/Measure/Levy/JumpRegions.lean`. The sets describe the standard
+`BranchProc/MeasureTheory/Measure/Levy/JumpRegions.lean`. The sets describe the standard
 unit cutoff and arbitrary radial cutoffs for Lévy measures; they are used by
 both the representation and convolution-semigroup developments, so they are
 part of the Lévy-measure interface rather than private support for one proof.
 The pinned Mathlib source has the general Lévy-measure definition and tail
-finiteness API in `MeasureTheory/Measure/Levy/Basic.lean`, but no corresponding
+finiteness API in `BranchProc/MeasureTheory/Measure/Levy/Basic.lean`, but no corresponding
 named cutoff-set API. The new module depends on that semantic owner and exposes
 the small set API publicly; the nine consumers now import the owner directly.
 All ten affected modules compile successfully. This is one completed item in
@@ -13152,12 +13152,12 @@ remains in progress.
 Reviewed the module-visible `theorem` declarations found under `Lemmas/` in
 the affected probability and additive-path areas. The three floor-index
 estimates in
-`Probability/Process/RandomWalk/Path/Interpolation/Finite/Lemmas/Grid.lean`
+`BranchProc/Probability/Process/RandomWalk/Path/Interpolation/Finite/Lemmas/Grid.lean`
 remain local `lemma`s: they express the integer rounding details for one
 uniform-grid interpolation bound. The norm estimate formerly in that proof
 module was more general than its client. It is now
-`AdditivePath.norm_displacement_sub_le_length_mul_of_forall_norm_le` in
-`Algebra/BigOperators/AdditivePath/Block.lean`: for a seminormed additive
+`BranchProc.AdditivePath.norm_displacement_sub_le_length_mul_of_forall_norm_le` in
+`BranchProc/Algebra/BigOperators/AdditivePath/Block.lean`: for a seminormed additive
 commutative group, if every increment on `[left,right)` has norm at most
 `bound`, then
 `‖D_right - D_left‖ ≤ (right - left) * bound`. Its proof uses Mathlib's
@@ -13177,7 +13177,7 @@ sets, documented at
 this local endpoint-adjusted construction currently serves only the Mogul'skii
 finite-reference-family argument, so it does not warrant a separate public
 topology entry point. The `prmPiece` measure-sum identity in
-`Probability/RandomMeasure/Poisson/RandomMeasure/Lemmas.lean` is likewise a
+`BranchProc/Probability/RandomMeasure/Poisson/RandomMeasure/Lemmas.lean` is likewise a
 proof-specific decomposition for that named Poisson partition. These
 declarations use `lemma` in `Lemmas/` modules.
 
@@ -13320,7 +13320,7 @@ endpoint results under `FiniteVariance/`.
 ## Random-walk range small-deviation ownership (2026-10-26)
 
 Reviewed the five direct modules under
-`Probability/Process/RandomWalk/SmallDeviation/Range/`. They state complete
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Range/`. They state complete
 results with distinct hypotheses: the finite-horizon IID range-to-block
 comparison, the centered-unit-variance Donsker comparison, the source-corridor
 block bound, the exponent-two finite `M₃` cover, and the assembled finite-
@@ -13329,8 +13329,8 @@ public results under a proof-only `Lemmas/` directory would hide usable
 interfaces. `Rate.lean` is the entry for the assembled probability estimate.
 
 The corridor cover is already abstracted at the appropriate levels:
-`Order/Bounds/RangeCover.lean` handles an arbitrary index type, and
-`Topology/Cadlag/Skorokhod/SmallDeviation/RangeCover.lean` adapts it to
+`BranchProc/Order/Bounds/RangeCover.lean` handles an arbitrary index type, and
+`BranchProc/Topology/Cadlag/Skorokhod/SmallDeviation/RangeCover.lean` adapts it to
 càdlàg paths. The random-walk module only constructs the finite `M₃` union and
 computes its energy at exponent two. Renamed `GaussianCover.lean` to
 `QuadraticEnergyCover.lean` because this construction does not use a Gaussian
@@ -13390,8 +13390,8 @@ and default-value lemmas in
 [`Mathlib/Logic/Function/Basic.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Logic/Function/Basic.lean).
 Replaced both local extensions by `Function.extend Fin.val block (fun _ => 0)`;
 no compatibility aliases remain. Added the reusable measurable specialization
-`ProbabilityTheory.measurable_function_extend_fin_val` to
-`Probability/Sequence/Block.lean`, for arbitrary measurable value spaces and
+`BranchProc.ProbabilityTheory.measurable_function_extend_fin_val` to
+`BranchProc/Probability/Sequence/Block.lean`, for arbitrary measurable value spaces and
 arbitrary fixed defaults. The pinned Mathlib also has
 `MeasurableEmbedding.measurable_extend` in
 [`Mathlib/MeasureTheory/MeasurableSpace/Embedding.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/MeasureTheory/MeasurableSpace/Embedding.lean),
@@ -13464,8 +13464,8 @@ This applies the repository rule that short single-caller helpers belong in
 their caller, while a proof-only module should group a substantial, coherent
 derivation rather than just definitions and one estimate.
 
-The formula-bearing declaration inventories in `Topology/Cadlag/Skorokhod/Topology.lean`
-and `Topology/Cadlag/Skorokhod/TimeChange/Sequence.lean` were also clarified:
+The formula-bearing declaration inventories in `BranchProc/Topology/Cadlag/Skorokhod/Topology.lean`
+and `BranchProc/Topology/Cadlag/Skorokhod/TimeChange/Sequence.lean` were also clarified:
 the induced $J_1$ distance, the recursive and prefix-tail composition laws,
 and the finite distortion-sum bounds are now stated explicitly in the module
 headers, as required by `CONTRIBUTING.md` for relational declarations.
@@ -13486,7 +13486,7 @@ construction remains in `Rate/Partition/Lemmas/FiniteCover.lean`.
 
 Clarified the header formulas for the induced $J_1$ distance and finite
 time-change composition and distortion bounds in
-`Topology/Cadlag/Skorokhod/{Topology,TimeChange/Sequence}.lean`; both modules
+`BranchProc/Topology/Cadlag/Skorokhod/{Topology,TimeChange/Sequence}.lean`; both modules
 build with the pinned toolchain (2,148 Lake jobs).
 
 The current non-vendored production tree has 1,571 Lean modules: 1,406 have a
@@ -13561,7 +13561,7 @@ the branching genealogy. The current subject grouping is therefore retained.
 
 ## Partial-step kernel interface review (2026-10-26)
 
-Reviewed the seven direct modules under `Probability/Kernel/Step/` and their
+Reviewed the seven direct modules under `BranchProc/Probability/Kernel/Step/` and their
 dependency progression. `Basic` turns a measurable noise-driven total or
 option-valued step into a kernel; `FiniteBranches` gives the finite weighted
 specialization; `Path` and `Survival` define finite-history semantics and
@@ -13575,7 +13575,7 @@ Checked the abstraction against the pinned Mathlib source at
 `380f2aafb622cb2c1c93dac545b6389083c68c51` and its official
 [`Kernel.comp` source](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Probability/Kernel/Composition/Comp.lean).
 Mathlib owns generic kernels, kernel composition, and kernel powers; the
-pinned `Probability/Kernel/` source has no option-valued noise-step or
+pinned `BranchProc/Probability/Kernel/` source has no option-valued noise-step or
 finite-branch survival interface. The local definitions are adapters to those
 general kernel operations and use the canonical IID sequence-law API for the
 path identification. The abstraction boundary and module placement remain
@@ -13583,7 +13583,7 @@ suitable.
 
 ## Single-result finite-mixture module review (2026-10-26)
 
-Rechecked `Probability/ConvergenceInDistribution/EscapingMixture.lean`, which
+Rechecked `BranchProc/Probability/ConvergenceInDistribution/EscapingMixture.lean`, which
 has one production caller in the Bolthausen meander identification. Its result
 is the complete weak-convergence theorem for finite probability mixtures
 whose weights vanish at each fixed index while the component laws converge to
@@ -13623,10 +13623,10 @@ which says that the upper exponential growth of a finite ENNReal sum is the
 maximum of the component growth rates under normalization by the natural-number
 index. That API does not cover an arbitrary diverging scale or an indexed
 family of real exponents. The repository's
-`Analysis/Asymptotics/Sequence/LogSum.lean` instead studies logarithmic ratios
+`BranchProc/Analysis/Asymptotics/Sequence/LogSum.lean` instead studies logarithmic ratios
 of positive sums at a denominator tending to $-\infty$; it does not state this
 upper exponential-budget estimate. Therefore
-`Analysis/Asymptotics/Sequence/ExponentialSum.lean` owns the reusable
+`BranchProc/Analysis/Asymptotics/Sequence/ExponentialSum.lean` owns the reusable
 uniform-gap result. The two probability modules now use it only for the final
 finite-sum absorption; their model-specific hypotheses and estimates remain
 with their current owners. Targeted builds of the new module and both clients
@@ -13640,7 +13640,7 @@ helper in the drawdown-spine proof chain. Both instances used only
 $u/L^3\to t>0$. The reusable statement needs less: for any filter, if
 $L\to+\infty$, $u\geq0$, $C\geq0$, $p>0$, and $u\leq C L^p$ eventually,
 then $\log(u+1)/L\to0$. This now lives in
-`Analysis/Asymptotics/Sequence/LogarithmicScale.lean`; the two call sites
+`BranchProc/Analysis/Asymptotics/Sequence/LogarithmicScale.lean`; the two call sites
 derive the required eventual power bound from their scale limits. The duplicate
 cubic helper was removed, with no alias retained.
 
@@ -13677,7 +13677,7 @@ The remaining declaration and citation audit is still open.
 
 ## Weak-convergence module ownership recheck (2026-10-26)
 
-Rechecked the direct modules in `Probability/ConvergenceInDistribution/`
+Rechecked the direct modules in `BranchProc/Probability/ConvergenceInDistribution/`
 against the pinned Mathlib source and its [official API documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Function/ConvergenceInDistribution.html).
 The direct modules now consist of the general convergence operations,
 Portmanteau consequences, continuous mapping under almost-sure continuity,
@@ -13708,7 +13708,7 @@ the weak-convergence mapping module also removed its unused-tactic warning.
 ## Causal N-selection law interfaces (2026-10-26)
 
 Reviewed the six direct modules in
-`Probability/BranchingRandomWalk/Selection/NSelection/Law/Causal/` and their
+`BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/Law/Causal/` and their
 production importers. `Population`, `Selection`, and `StepSelection` give
 distinct product-law interfaces for general causal populations, arbitrary
 causal finite-selection mechanisms, and step-local selection rules.
@@ -13737,14 +13737,14 @@ form $\mu_i(K^c)\leq\operatorname{ofReal}(\varepsilon)$ for every positive
 real $\varepsilon$ imply the desired bound for any positive `ENNReal` error.
 This argument depends only on compact range events of càdlàg path laws and
 works for an arbitrary indexing filter. It is now the public theorem
-`MeasureTheory.exists_eventually_compactRange_bound_of_real_error` in
-`MeasureTheory/Measure/CadlagPath/Tightness.lean`; both local duplicates were
+`BranchProc.MeasureTheory.exists_eventually_compactRange_bound_of_real_error` in
+`BranchProc/MeasureTheory/Measure/CadlagPath/Tightness.lean`; both local duplicates were
 removed, and `Stable/Tightness/Range.lean` now imports that semantic owner
 directly.
 
 The normal and stable final tightness modules also each had a private adapter
 that repeated the existing general theorem
-`MeasureTheory.isTightMeasureSet_range_of_eventually_compactRange_and_oscillationPartitions`.
+`BranchProc.MeasureTheory.isTightMeasureSet_range_of_eventually_compactRange_and_oscillationPartitions`.
 Removed both adapters and applied the semantic-owner theorem directly,
 including its individual-law tightness premise. Added exact declaration lists
 to `Stable/Tightness/Range.lean` and `Stable/Tightness/Result.lean`, and added
@@ -13755,7 +13755,7 @@ the pinned toolchain.
 ## Stable tightness file granularity (2026-10-26)
 
 Reviewed the six direct modules under
-`Probability/Process/RandomWalk/FunctionalLimit/Stable/Tightness/` by the
+`BranchProc/Probability/Process/RandomWalk/FunctionalLimit/Stable/Tightness/` by the
 mathematical content and proof size of their declarations. `BlockTail` contains
 the stable one-block, adjacent-block, stopping-time, and index-regime bounds;
 `LocalOscillation` contains the resulting double-excursion and endpoint
@@ -13845,9 +13845,9 @@ Mogulskii clients import the new owner directly.
 
 ## Functional-limit corridor adapter granularity (2026-10-26)
 
-Reviewed `Probability/Process/RandomWalk/FunctionalLimit/Donsker/Path/Corridor.lean`
+Reviewed `BranchProc/Probability/Process/RandomWalk/FunctionalLimit/Donsker/Path/Corridor.lean`
 against the general continuous-path Portmanteau statements in
-`Probability/ConvergenceInDistribution/ContinuousMap/Corridor.lean` and checked
+`BranchProc/Probability/ConvergenceInDistribution/ContinuousMap/Corridor.lean` and checked
 all production references. Mathlib's Portmanteau API owns the general weak-
 convergence bounds ([Portmanteau documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Portmanteau.html));
 the repository's generic continuous-map module applies those bounds to open
@@ -13871,7 +13871,7 @@ repository-wide declaration, abstraction, and citation audit.
 ## Donsker finite-dimensional module boundaries (2026-10-26)
 
 Reviewed the four modules under
-`Probability/Process/RandomWalk/FunctionalLimit/Donsker/FiniteDimensional/`
+`BranchProc/Probability/Process/RandomWalk/FunctionalLimit/Donsker/FiniteDimensional/`
 and their complete production import chain. `Basic.lean` gives the canonical
 scalar block-sum limit, the finite IID product step, and the cumulative
 endpoint vector limit; `Brownian.lean` identifies that endpoint vector with
@@ -13889,7 +13889,7 @@ The pinned Mathlib CLT module supplies the scalar IID central limit theorem
 ([Mathlib CLT API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/CentralLimitTheorem.html));
 the project-level `TendstoInDistribution.pi_of_iIndepFun` supplies the
 general finite-product convergence step, and Brownian uniform-grid laws are
-owned by `Probability/Process/Brownian/FiniteDimensional/UniformGrid.lean`.
+owned by `BranchProc/Probability/Process/Brownian/FiniteDimensional/UniformGrid.lean`.
 The Donsker adapter therefore specializes existing scalar, product, and
 Brownian-grid interfaces without duplicating them.
 
@@ -13906,7 +13906,7 @@ successfully after this import-boundary change.
 The earlier `Donsker/Entrance/` grouping recorded above was organized by proof
 technique rather than by the result's subject. Moved its finite middle-corridor
 event to
-`Probability/Process/RandomWalk/SmallDeviation/Entrance/FiniteVariance/InteriorEvent.lean`
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Entrance/FiniteVariance/InteriorEvent.lean`
 and the complete centered finite-variance lower bound to the adjacent
 `InteriorDiffusive.lean`. The Brownian support, linear-path ball, scale
 comparison, and finite-grid identification steps now live under
@@ -13961,7 +13961,7 @@ remains incomplete.
 ## Donsker tightness interface and helper visibility (2026-10-26)
 
 Reviewed the public estimates in
-`Probability/Process/RandomWalk/FunctionalLimit/Donsker/Tightness/Path.lean`.
+`BranchProc/Probability/Process/RandomWalk/FunctionalLimit/Donsker/Tightness/Path.lean`.
 The one-scale oscillation estimate and the explicit maximal bound are complete
 random-walk path-law results; the two tightness implications form the
 Donsker-specific interface to the general continuous-path criteria. The
@@ -14009,8 +14009,8 @@ specialization remains because the finite-cover argument uses its fixed-slope
 event inclusion.
 
 The local terminal-knot identity duplicated
-`Fin.cyclicPartialSum_last_eq_of_zero` from
-`Algebra/BigOperators/PartialSum.lean`; both uses now call that generic owner
+`BranchProc.Fin.cyclicPartialSum_last_eq_of_zero` from
+`BranchProc/Algebra/BigOperators/PartialSum.lean`; both uses now call that generic owner
 directly. The surviving public inventory names the finite linear-tube
 rotation, the all-offset corridor result, and the lower-edge specialization.
 Built `LinearTube`, `CyclicCover`, `FiniteProduct`, and `NormalDomain`
@@ -14060,17 +14060,17 @@ factorization use the general result directly.
 `Composition/InclusionExclusion.lean` and its adjacent-block proof modules now
 depend on the event interface directly. The new general measurability theorem
 uses only `[AddMonoid G]`, `[Preorder G]`, measurable addition, and measurability
-of `Set.Ici 0`; a private induction proves measurability of each `Fin.partialSum`.
+of `Set.Ici 0`; a private induction proves measurability of each `BranchProc.Fin.partialSum`.
 
 The abstraction check compared this event result with Mathlib's pinned APIs.
-`Fin.partialSum` is the generic prefix-sum operation in
+`BranchProc.Fin.partialSum` is the generic prefix-sum operation in
 `Mathlib/Algebra/BigOperators/Fin.lean`; Mathlib also provides
 `Finset.measurable_sum` in `Mathlib/MeasureTheory/Group/Arithmetic.lean`, which
 covers each finite sum of measurable coordinate maps but does not state the
 intersection event for all partial sums. The repo theorem supplies the random-walk survival-event interface under the
 weakest assumptions used here.
 The pinned sources were checked at Mathlib revision
-`380f2aafb622cb2c1c93dac545b6389083c68c51` ([`Fin.partialSum` documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Fin.html), [`Finset.measurable_sum` documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Group/Arithmetic.html)).
+`380f2aafb622cb2c1c93dac545b6389083c68c51` ([`BranchProc.Fin.partialSum` documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Fin.html), [`Finset.measurable_sum` documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Group/Arithmetic.html)).
 
 The affected rotation, composition, and conditioned-meander client modules
 build successfully (3,416 Lake jobs). A fresh structural scan over 1,574
@@ -14106,12 +14106,12 @@ sequence power estimate, and path-survival probability bound are ordinary
 proof imports.
 
 Mathlib comparison for the finite-survival measurability interface: the pinned
-`Fin.partialSum` definition and recurrence are in
+`BranchProc.Fin.partialSum` definition and recurrence are in
 `Mathlib/Algebra/BigOperators/Fin.lean`; `Finset.measurable_sum` is in
 `Mathlib/MeasureTheory/Group/Arithmetic.lean`. These APIs provide prefix sums
 and measurability of finite sums of measurable functions, while the repository
 result packages their finite intersection as a random-walk survival event
-([Mathlib `Fin.partialSum`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Fin.html),
+([Mathlib `BranchProc.Fin.partialSum`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Fin.html),
 [Mathlib `Finset.measurable_sum`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Group/Arithmetic.html),
 pinned revision `380f2aafb622cb2c1c93dac545b6389083c68c51`).
 
@@ -14164,13 +14164,13 @@ none lack an inventory. It finds zero file/directory stem collisions, parent-
 stem repeats, directories over eight direct Lean modules, or duplicate
 `Lemmas.lean` plus `Lemmas/` entries.
 The finite-dimensional threshold corollary in `BlockLaw.lean` also reuses the
-existing general `Fin.measurable_partialSum` theorem from
-`MeasureTheory/Function/FinPartialSum.lean`; its duplicated local induction
+existing general `BranchProc.Fin.measurable_partialSum` theorem from
+`BranchProc/MeasureTheory/Function/FinPartialSum.lean`; its duplicated local induction
 was removed rather than introducing another partial-sum measurability result.
 
 ## Brownian meander public-import boundary (2026-10-26)
 
-Reviewed the four modules under `Probability/Process/Brownian/Meander/` and
+Reviewed the four modules under `BranchProc/Probability/Process/Brownian/Meander/` and
 their three conditioned-random-walk clients. `LastZero.lean` uses Gaussian
 atomlessness only in a proof, so the Gaussian module is now an ordinary
 import. `LastZeroLaw.lean` directly exposes the Brownian path, finite-horizon
@@ -14218,14 +14218,14 @@ liminf theorem, so it belongs at the semantic owner rather than in `Lemmas/`.
 
 The remaining eight cross-owner candidates, alongside the internal
 `EscapeRateTubeLower` bridge, are
-`MeasureTheory/Analytic/Paving/Lemmas/FiniteUnion.lean`,
-`Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Gaussian/Blocks/Lemmas/UniformReturnKernel.lean`,
-`Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Gaussian/Blocks/Lemmas/ProductParameters.lean`,
-`Probability/Process/Path/AboveStart/FirstWindow/EndpointReturn/Lemmas/RationalCover.lean`,
-`Probability/Distributions/InfinitelyDivisible/LevyKhintchine/Semigroup/CanonicalMeasure/Lemmas/Bounds.lean`,
-`Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/SecondStage/Roots/Lemmas/AllAvoid.lean`,
-`Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/FirstStage/Lemmas/PZAssembly.lean`, and
-`Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/Limit/InfiniteOffspring/Kingman/Lemmas/ArrayBounds.lean`.
+`BranchProc/MeasureTheory/Analytic/Paving/Lemmas/FiniteUnion.lean`,
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Gaussian/Blocks/Lemmas/UniformReturnKernel.lean`,
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Gaussian/Blocks/Lemmas/ProductParameters.lean`,
+`BranchProc/Probability/Process/Path/AboveStart/FirstWindow/EndpointReturn/Lemmas/RationalCover.lean`,
+`BranchProc/Probability/Distributions/InfinitelyDivisible/LevyKhintchine/Semigroup/CanonicalMeasure/Lemmas/Bounds.lean`,
+`BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/SecondStage/Roots/Lemmas/AllAvoid.lean`,
+`BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/FirstStage/Lemmas/PZAssembly.lean`, and
+`BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/Limit/InfiniteOffspring/Kingman/Lemmas/ArrayBounds.lean`.
 All eight are theorem-family proof support and remain under `Lemmas/`: the
 paving conversion only reindexes the existing
 `mem_supClosure_set_iff` representation for the projection induction; the two
@@ -14329,7 +14329,7 @@ also consumed by the general `RandomWalk/SmallDeviation/Range` family. These
 declarations depend on the random-walk path convention and IID law, without a
 stable-domain, moment, or Mogul'skii-rate hypothesis. The path constructor and
 those interfaces now belong to
-`Probability/Process/RandomWalk/Path/Skorokhod/TerminalLeft/Basic.lean`;
+`BranchProc/Probability/Process/RandomWalk/Path/Skorokhod/TerminalLeft/Basic.lean`;
 the cellwise continuous-boundary characterization and measurability result
 are in its `ContinuousBoundary.lean` sibling. The source convention's
 historical attribution to A. A. Mogul'skii, Theorem 3, Section 4, remains in
@@ -14349,7 +14349,7 @@ abstraction, repeated-basename, and citation audit.
 
 ## IID sequence module ownership and import boundary (2026-10-26)
 
-Reviewed all ten modules under `Probability/Sequence/IID/`. `Basic.lean` owns
+Reviewed all ten modules under `BranchProc/Probability/Sequence/IID/`. `Basic.lean` owns
 the canonical law `Measure.infinitePi (fun _ : ℕ => ν)` and its coordinate,
 finite-prefix, and finite-block interfaces. `Law.lean` packages the
 identically distributed case of Mathlib's general law-of-an-independent-family
@@ -14403,8 +14403,8 @@ audit.
 
 ## Sequence infrastructure and finite-family independence (2026-10-26)
 
-Reviewed the complete `Probability/Sequence/` subtree (13 modules) and the
-related `Probability/Independence/FiniteFamily.lean`. `Sequence/Block.lean`
+Reviewed the complete `BranchProc/Probability/Sequence/` subtree (13 modules) and the
+related `BranchProc/Probability/Independence/FiniteFamily.lean`. `Sequence/Block.lean`
 owns generic finite and padded coordinate blocks; `Sequence/Filtration.lean`
 defines the strict prefix domain flow needed by those blocks for arbitrary
 measurable coordinate spaces. Mathlib's `Filtration.natural` requires
@@ -14445,7 +14445,7 @@ follow the project import-order convention.
 
 ## Independence interfaces and proof imports (2026-10-26)
 
-Reviewed all seven modules under `Probability/Independence/`. Their current
+Reviewed all seven modules under `BranchProc/Probability/Independence/`. Their current
 organization follows the declaration semantics: adaptive finite choices,
 conditional integration, finite-family extension, indicator integration,
 independent-reserve expectation bounds, fourth-moment formulas, and null
@@ -14476,7 +14476,7 @@ in this cluster.
 
 ## Random-walk finite-window interface audit (2026-10-26)
 
-Reviewed all three modules under `Probability/Process/RandomWalk/Path/Window/`
+Reviewed all three modules under `BranchProc/Probability/Process/RandomWalk/Path/Window/`
 and their direct clients. `Basic.lean` owns finite coordinate-window
 predicates, interval-path predicates, and translation/splitting identities.
 `Core.lean` owns measurability for these path events, and `Endpoint.lean`
@@ -14508,7 +14508,7 @@ The restart schedule and the predicate
 the random-walk path module. Their callers include root-indexed branching
 positions and finite branching populations, so their domain is a finite
 discrete path with subtraction, without a random-walk law or a real-valued
-state requirement. They now belong to `Probability/Process/Path/Restart/`:
+state requirement. They now belong to `BranchProc/Probability/Process/Path/Restart/`:
 `Basic.lean` owns the schedule and predicate, `Measurability.lean` proves the
 event measurable under `MeasurableSub₂`, and `Bounds.lean` gives the general
 ordered-additive endpoint estimate. The random-walk `Restart/Windows.lean`
@@ -14571,7 +14571,7 @@ reference identifies the right source result.
 ## Initial-population speed modules and naming (2026-10-27)
 
 Reviewed the 10 remaining modules under
-`Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/InitialPopulation/`.
+`BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/InitialPopulation/`.
 Their paths distinguish the exact-capacity split/speed transfer (`Basic.lean`),
 the actual finite-root population and its hitting-time trajectory
 (`Trajectory/`), fresh-field and joint-law statements (`Field/`), and final
@@ -14609,7 +14609,7 @@ missing upstream.
 
 ## Brownian Bessel radial-path ownership and citation (2026-10-27)
 
-Reviewed the three modules under `Probability/Process/Brownian/Bessel/`.
+Reviewed the three modules under `BranchProc/Probability/Process/Brownian/Bessel/`.
 `ThreeDimensional.lean` owns the product law, radius, radial path law, and the
 coordinatewise radial perturbation estimate; `Endpoint.lean` states endpoint
 positivity; `Support.lean` proves support for nonnegative linear paths. The
@@ -14619,7 +14619,7 @@ than proof stages. The radial perturbation estimate is retained as public
 Bessel API: it states the coordinatewise control of the BES(3) radial map,
 which is the input for path support and other path-law comparisons.
 
-The declarations now live in `ProbabilityTheory.BrownianBessel3`, following
+The declarations now live in `BranchProc.ProbabilityTheory.BrownianBessel3`, following
 the `ProbabilityTheory` namespace used by the neighboring Brownian modules;
 the old root-level namespace has no compatibility aliases. The module
 docstrings identify the exact Imhof result and now give the full citation:
@@ -14650,7 +14650,7 @@ longer includes it. This supersedes the reuse judgment recorded above. The
 three Bessel modules and the four Brownian meander modules have
 been reconciled in the module audit ledger; their article-level results remain
 at their subject owners, with the meander transforms themselves owned by
-`Topology/ContinuousMap`. The affected Bessel targets build successfully
+`BranchProc/Topology/ContinuousMap`. The affected Bessel targets build successfully
 (3,565 Lake jobs).
 
 At this point in the review, the ledger records 306/1602 modules as reviewed
@@ -14662,7 +14662,7 @@ or extra `Lemmas/` layer is needed for that group.
 
 ## Brownian construction module ownership and dependency check (2026-10-27)
 
-Reviewed the three modules under `Probability/Process/Brownian/Construction/`.
+Reviewed the three modules under `BranchProc/Probability/Process/Brownian/Construction/`.
 `Existence.lean` supplies the standard Gaussian pre-Brownian and continuous
 Brownian witnesses on the path-block probability space used by the random-walk
 functional-limit clients. `KolmogorovMoment.lean` states the reusable
@@ -14699,7 +14699,7 @@ and the pinned BrownianMotion source at
 ## Random-walk ladder modules and exported imports (2026-10-27)
 
 Reviewed all six modules under
-`Probability/Process/RandomWalk/Fluctuation/Ladder/`. `RecordLocalTime.lean`
+`BranchProc/Probability/Process/RandomWalk/Fluctuation/Ladder/`. `RecordLocalTime.lean`
 defines strict ascending records and their finite local time;
 `Ascending.lean` builds ladder times and heights from that count.
 `Descending/LocalTime.lean` obtains the descending objects by applying the
@@ -14733,7 +14733,7 @@ statement of Caravenna--Chaumont's Lemma 2.1.
 `Descending/FiniteVariance.lean` had exported three proof-only dependencies:
 the continuous-path Donsker result and Brownian nonnegative-path and
 construction modules. They are now ordinary imports. Its public theorem types
-do expose `iidSequenceLaw`, so `Probability/Sequence/IID/Basic.lean` is now an
+do expose `iidSequenceLaw`, so `BranchProc/Probability/Sequence/IID/Basic.lean` is now an
 explicit public import; the other public imports supply the survival event,
 descending ladder time, and moment assumption used in the theorem statements.
 The targeted module build completed successfully (3,703 Lake jobs), and a
@@ -14743,7 +14743,7 @@ cluster, not a completion count for the whole-library audit.
 
 ## Finite-variance positivity parameter and Spitzer condition (2026-10-27)
 
-Reviewed `Probability/Process/RandomWalk/Fluctuation/FiniteVarianceSignLimit.lean`.
+Reviewed `BranchProc/Probability/Process/RandomWalk/Fluctuation/FiniteVarianceSignLimit.lean`.
 Its three statements are complete probability limits for a centered
 finite-variance IID walk: positive partial sums converge in probability to
 mass $1/2$, their Cesàro averages satisfy Spitzer's condition with parameter
@@ -14768,7 +14768,7 @@ interfaces used here, but no random-walk positivity-parameter or Spitzer
 condition statement.
 
 The declaration signatures expose `IsCenteredSecondMoment`,
-`iidSequenceLaw`, and `AdditivePath.displacement`. Accordingly,
+`iidSequenceLaw`, and `BranchProc.AdditivePath.displacement`. Accordingly,
 `Moments.Real`, `Sequence.IID.Basic`, and `AdditivePath.Basic` are the public
 imports. The normal-attraction, Gaussian-sign, Portmanteau, and Cesàro-limit
 modules occur only in proof bodies and are now ordinary imports. The module
@@ -14778,7 +14778,7 @@ import-boundary checker and `git diff --check` pass.
 
 ## Random-walk corridor ownership and exported imports (2026-10-27)
 
-Reviewed all six modules in `Probability/Process/RandomWalk/Path/Corridor/`.
+Reviewed all six modules in `BranchProc/Probability/Process/RandomWalk/Path/Corridor/`.
 `Basic.lean` owns open and closed real-valued path corridors on arbitrary time
 sets and their deterministic inclusions. `Horizontal/Basic.lean` owns the
 finite horizontal-tube predicates and their deterministic interval,
@@ -14801,7 +14801,7 @@ The module builds successfully with this boundary (3,117 Lake jobs).
 The pinned Mathlib sources provide general continuous-map, interval, and
 measure interfaces, but no finite IID horizontal-tube event or equivalence
 between that event and the normalized random-walk step path. The repository's
-`Topology/ContinuousMap/Corridor.lean` owns the general continuous-path range
+`BranchProc/Topology/ContinuousMap/Corridor.lean` owns the general continuous-path range
 sets; the random-walk path modules specialize these to step paths, finite
 increment events, and their IID law. The existing width-monotonicity citation
 in `Horizontal/Core.lean` identifies Wang Yiyang, *Asymptotic Speed of the
@@ -14817,7 +14817,7 @@ positive-citation audit remains open.
 
 ## General Markov-process interfaces (2026-10-27)
 
-Reviewed both modules in `Probability/Process/Markov/`. `Basic.lean` defines
+Reviewed both modules in `BranchProc/Probability/Process/Markov/`. `Basic.lean` defines
 the two-time kernel composition property, the conditional-expectation
 definition of a Markov process, and the time-homogeneous discrete-chain
 specialization. `Stopping/Basic.lean` defines the finite-valued stopping-time
@@ -14836,7 +14836,7 @@ module supplies the Markov-kernel composition instance and the
 Chapman--Kolmogorov identity for powers, but it does not expose the instance
 `IsMarkovKernel (K ^ n)`. A scratch module importing only the pinned Mathlib
 composition API fails to synthesize that instance. The induction in
-`Probability/Kernel/Markov.lean` fills this precise gap; it is a generic kernel
+`BranchProc/Probability/Kernel/Markov.lean` fills this precise gap; it is a generic kernel
 closure result, not a process-specific helper. This matches the current
 [Mathlib kernel-composition API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/Comp.html)
 and its pinned source.
@@ -14853,7 +14853,7 @@ and [stopping-time API](https://leanprover-community.github.io/mathlib4_docs/Mat
 
 ## Brownian and exponent-two stable-process bridge (2026-10-27)
 
-Reviewed both modules in `Probability/Process/Stable/Brownian/`.
+Reviewed both modules in `BranchProc/Probability/Process/Stable/Brownian/`.
 `Basic.lean` identifies the Gaussian increment laws and independent-increment
 structure of Brownian motion with the exponent-two stable Lévy interface, and
 proves the converse from the standard Gaussian stable specification to
@@ -14890,7 +14890,7 @@ repository-wide semantic and citation review remains open.
 
 ## Skorokhod time-change limits (2026-10-27)
 
-Reviewed all four modules in `Topology/Cadlag/Skorokhod/TimeChange/Limit/`.
+Reviewed all four modules in `BranchProc/Topology/Cadlag/Skorokhod/TimeChange/Limit/`.
 `Convergence.lean` gives the continuous-map uniform limit of cumulative clocks
 under summable logarithmic-distortion bounds; `Strict.lean` upgrades that
 limit to an endpoint-preserving strictly increasing time change;
@@ -14913,7 +14913,7 @@ incomplete.
 ## Billingsley metric completion (2026-10-27)
 
 Reviewed the four-module family under
-`Topology/Cadlag/Skorokhod/EDistance/Logarithmic/Completion/`. The public
+`BranchProc/Topology/Cadlag/Skorokhod/EDistance/Logarithmic/Completion/`. The public
 entry point is `Completeness.lean`, which proves convergence of every Cauchy
 sequence and installs the resulting `CompleteSpace` instance. The general
 construction `AlignedCauchy.lean` remains at the outer level: summably close
@@ -14921,7 +14921,7 @@ paths under time-change alignment have a càdlàg uniform limit, independent of
 the Billingsley metric. The two remaining steps specialize to the completeness
 proof: extracting a summably aligned subsequence, then turning its aligned
 uniform limit into Billingsley convergence. They now live under the single
-`Completion/Lemmas/` subtree and use the `Skorokhod.Completion.Lemmas`
+`Completion/Lemmas/` subtree and use the `BranchProc.Skorokhod.Completion.Lemmas`
 namespace. This makes the theorem entry point visible while preserving the
 general alignment result as a directly reusable interface.
 
@@ -15029,7 +15029,7 @@ named stage of the proof or its event interface, and every file remains below
 
 Removed `Mogulskii/Lemmas/Partition/EndpointToCorridor.lean` after comparing
 its three package-private proof-support estimates with
-`Probability/Process/RandomWalk/Path/Block/Partition/Maximal.lean`. The latter
+`BranchProc/Probability/Process/RandomWalk/Path/Block/Partition/Maximal.lean`. The latter
 already gives the endpoint-to-corridor bound for arbitrary positive spatial
 scales and block-length sequences with a convergent normalized length ratio;
 the Mogul'skii wrapper fixed these to `IsMogulskiiScale` and
@@ -15057,7 +15057,7 @@ file/directory collisions, 234 repeated-basename groups covering 952 modules,
 
 The three finite-partition endpoint-core modules were moved out of the
 Mogul'skii-specific proof chain to the generic random-walk path owner at
-`Probability/Process/RandomWalk/Path/Block/Partition/CoreReturn/`. Their
+`BranchProc/Probability/Process/RandomWalk/Path/Block/Partition/CoreReturn/`. Their
 hypotheses require only IID increments, a finite `StepBoundary` partition,
 positive spatial scale, and local core-return events. At that checkpoint, the terminal-left path-convention adapters remained under
 `SmallDeviation/Mogulskii/Discrete/TerminalLeft/Partition/Lemmas/`. The
@@ -15172,14 +15172,14 @@ groups has not been established.
 
 This pass separated finite-slot Galton--Watson moment derivations from
 abstract recursion-based growth estimates into
-Probability/BranchingProcess/GaltonWatson/Moments.lean and Growth.lean. It
+BranchProc/Probability/BranchingProcess/GaltonWatson/Moments.lean and Growth.lean. It
 also separated pathwise diagonal, off-diagonal, and MRCA identities in
 Spine/Path/SecondMoment/Basic.lean from distinct-child joint laws and
 integrated recursions in SubtreeLaws.lean. The latter still imports Mathlib's
 countable pair-partition module because its pathwise square decomposition
 uses ENNReal.tsum_prod_eq_tsum_diagonal_add_offDiagonal. The reusable
 real-logarithm estimate used in the growth proof is
-Analysis/SpecialFunctions/LogarithmicCeiling.lean; Mathlib provides the
+BranchProc/Analysis/SpecialFunctions/LogarithmicCeiling.lean; Mathlib provides the
 logarithm-in-base and real-power ingredients but no packaged real-target
 natural-ceiling bound in the checked revision (see
 https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Log/Base.html
@@ -15216,7 +15216,7 @@ The 233 repeated-basename groups are review candidates, not 233 known defects.
 
 ## Brownian finite-coordinate path-law reindexing (2026-10-27)
 
-Reviewed `Probability/Process/Brownian/PathLaw/Skorokhod.lean` against its
+Reviewed `BranchProc/Probability/Process/Brownian/PathLaw/Skorokhod.lean` against its
 clients and the pinned Mathlib finite-index APIs. The finite-coordinate map
 from the image of a unit-interval time set back to the original time set is
 used only to state and prove the adjacent Brownian finite-evaluation laws.
@@ -15231,20 +15231,20 @@ Because the custom map has no independent client or theorem-level meaning, it
 is now private proof support. The two public law statements express their
 finite-coordinate pushforward directly, and the module header lists only
 public Brownian interfaces. `lake env lean
-Probability/Process/Brownian/PathLaw/Skorokhod.lean` succeeds. This resolves
+BranchProc/Probability/Process/Brownian/PathLaw/Skorokhod.lean` succeeds. This resolves
 this module's API-visibility question; it does not alter the outstanding
 repository-wide semantic and citation audit.
 
 ## Continuous path-version extraction and Brownian path-law modules (2026-10-27)
 
-Reviewed all three modules in `Probability/Process/Brownian/PathLaw/` and
+Reviewed all three modules in `BranchProc/Probability/Process/Brownian/PathLaw/` and
 compared their constructions with the generic continuous-path API and pinned
 Mathlib. The measurable path-version proof in
 `Brownian/PathLaw/ContinuousModification.lean` used only coordinate
 measurability, almost-sure continuity, and the measurable equivalence between
 continuous maps and continuous functions. That argument is now the reusable
-`ProbabilityTheory.exists_measurable_continuousPathVersion` theorem in the
-generic process-path owner `Probability/Process/Path/Representation/Continuous.lean`;
+`BranchProc.ProbabilityTheory.exists_measurable_continuousPathVersion` theorem in the
+generic process-path owner `BranchProc/Probability/Process/Path/Representation/Continuous.lean`;
 the Brownian existence theorem specializes it using `IsBrownianReal.cont`.
 The generic theorem states the stronger simultaneous identity
 `∀ᵐ ω, ∀ t, Y ω t = X t ω`. Mathlib's Borel continuous-map API supplies
@@ -15275,13 +15275,13 @@ and Brownian declarations therefore retain their intended import boundaries.
 
 The deterministic map $t\mapsto at$ on $[0,1]$ was duplicated by the
 Skorokhod linear-path constructor and the Brownian support development. It now
-has a single generic owner, `Topology/ContinuousMap/LinearPath.lean`, as
-`ContinuousMap.linearPath`; `Skorokhod.linearPath` embeds that object, and the
+has a single generic owner, `BranchProc/Topology/ContinuousMap/LinearPath.lean`, as
+`BranchProc.ContinuousMap.linearPath`; `BranchProc.Skorokhod.linearPath` embeds that object, and the
 Brownian support theorems state their results about the same continuous path.
 The Brownian-specific duplicate definition and its old declaration names were
 removed, with all clients updated to the canonical declarations. The generic
 construction is independent of probability and of the Skorokhod metric, so
-`Topology/ContinuousMap/` is its lowest semantic owner. A search of the pinned
+`BranchProc/Topology/ContinuousMap/` is its lowest semantic owner. A search of the pinned
 Mathlib source found no existing unit-interval linear-path construction.
 
 The current structural inventory covers 1,579 production Lean modules in the
@@ -15293,7 +15293,7 @@ collisions, no file whose stem repeats its parent directory, no parallel
 `Lemmas.lean` modules. A fresh declaration-heading scan found no production
 module without a `Public declarations` or `Internal declarations` inventory;
 the sole missing inventory was added to
-`Probability/Process/RandomWalk/Path/Block/Partition/CoreReturn/Basic.lean`.
+`BranchProc/Probability/Process/RandomWalk/Path/Block/Partition/CoreReturn/Basic.lean`.
 The direct-parent name scan also finds no file whose stem begins with its
 parent directory name (for example, `InitialPopulationFreshField.lean` under
 `InitialPopulation/`).
@@ -15332,10 +15332,10 @@ module-by-module mathematical ownership and source-attribution audit.
 The clipped source-grid index, terminal cell lengths, corridor-to-cell
 implication, and IID selected-cell range-probability bound had no stable-law,
 normalization-asymptotic, or Mogulskii-rate assumptions. They are now owned by
-`Probability/Process/RandomWalk/Path/Skorokhod/TerminalLeft/Partition/Basic.lean`
+`BranchProc/Probability/Process/RandomWalk/Path/Skorokhod/TerminalLeft/Partition/Basic.lean`
 and `CellBounds.lean`, alongside the terminal-left path representation. The
 Mogulskii-specific endpoint-core geometry and product lower-bound derivation
-are under `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Lemmas/TerminalLeft/Partition/`.
+are under `BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Lemmas/TerminalLeft/Partition/`.
 The old `Mogulskii/Discrete/` subtree was removed; all clients use the new
 canonical declarations, with no forwarding modules or aliases. The Mogulskii
 tree now contains 103 production modules.
@@ -15356,7 +15356,7 @@ normal-domain path limit with positive Brownian linear-ball mass, so the
 semantic owner is `FunctionalLimit/Normal/PathLimit/LinearTube.lean`, beside
 the Gaussian-domain path-limit statements. The `NormalDomain` entrance theorem
 and the finite-variance interior-event proof now import this owner directly;
-all four declarations use the `ProbabilityTheory.RandomWalk.FunctionalLimit.Normal`
+all four declarations use the `BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Normal`
 namespace, with no old-path module or forwarding alias.
 
 The public import lists were narrowed to declarations appearing in public
@@ -15432,7 +15432,7 @@ arguments in the internal `Lemmas` hierarchy.
 
 ## Poisson characteristic-function module grouping (2026-10-27)
 
-The seven direct modules in `Probability/RandomMeasure/Poisson/CharacteristicFunction`
+The seven direct modules in `BranchProc/Probability/RandomMeasure/Poisson/CharacteristicFunction`
 each expose a distinct probability or Fourier interface: one finite-intensity
 piece, finite partition sums, a Poisson random-measure integral, sums of
 independent sources, arbitrary time windows, finite families of weighted
@@ -15484,7 +15484,7 @@ passed their targeted build.
 
 ## Mogulskii Gaussian subtree review (2026-10-27)
 
-The 11 modules under `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Gaussian/`
+The 11 modules under `BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Gaussian/`
 separate theorem interfaces from one-use derivations consistently. The five
 finite-block derivation modules and the normal-constant calibration live in
 `Blocks/Lemmas/` and `Lemmas/`; they expose no public declarations. The
@@ -15535,10 +15535,10 @@ the specialization $a_n\to\infty$ and $a_n/\sqrt n\to0`;
 `Gaussian/EscapeConstant.lean`. The former `DiffusiveBlocks.lean` contained
 deterministic results needing no probability-law assumption, so its block
 length $b_n=\lfloor c a_n^2\rfloor$ and complete-block limits now live at
-`Analysis/Asymptotics/Scale/Block/Diffusive.lean`, stated for the generic
+`BranchProc/Analysis/Asymptotics/Scale/Block/Diffusive.lean`, stated for the generic
 small-deviation scale relation. Mathlib supplies the underlying natural-floor
 limits `tendsto_nat_floor_atTop` and `tendsto_nat_floor_div_atTop` in
-[`Analysis/SpecificLimits/Basic.lean`](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Analysis/SpecificLimits/Basic.lean);
+[`BranchProc/Analysis/SpecificLimits/Basic.lean`](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Analysis/SpecificLimits/Basic.lean);
 the repository's `Scale/Block/Length` and `Count` modules supply the rounded
 length and quotient interfaces used here. The moved module builds with its direct
 Mogulskii and Drawdown clients. No helper-only module remains at the
@@ -15549,7 +15549,7 @@ Mogulskii and Drawdown clients. No helper-only module remains at the
 A fresh source scan covers all 158 modules in `Lemmas/` directories and all
 three standalone `Lemmas.lean` modules. It found two cross-module proof steps
 written with the `theorem` keyword in
-`Topology/Cadlag/Skorokhod/EDistance/Logarithmic/Completion/Lemmas/`.
+`BranchProc/Topology/Cadlag/Skorokhod/EDistance/Logarithmic/Completion/Lemmas/`.
 `cauchySeq_subsequence_has_summableLogAlignment` and
 `summablyAligned_subsequence_tendsto_billingsley` are consumed only by the
 neighboring `Completion.lean` proof of logarithmic Skorokhod completeness;
@@ -15564,10 +15564,10 @@ consumer build successfully (2,161 Lake jobs).
 ## Unit-block time-coordinate ownership (2026-10-27)
 
 The clamped time coordinate used by concatenated unit-interval paths was
-previously defined in `Topology/Cadlag/Concatenation.lean`. Its monotonicity,
+previously defined in `BranchProc/Topology/Cadlag/Concatenation.lean`. Its monotonicity,
 continuity, floor cases, and finite-sum identities concern the time partition
 itself and do not depend on càdlàg paths. They now live in
-`Topology/Order/UnitInterval/Time.lean` as `unitInterval.blockParameter` and
+`BranchProc/Topology/Order/UnitInterval/Time.lean` as `BranchProc.unitInterval.blockParameter` and
 its coordinate and finite-sum interface. The implementation uses Mathlib's
 `Set.projIcc` projection onto `[0,1]`; the path concatenation module retains
 only endpoint, path regularity, and increment results. Stable path-law clients
@@ -15586,7 +15586,7 @@ repository-wide semantic and citation audit.
 
 ## Killed-return API proof visibility (2026-10-27)
 
-`Probability/Process/RandomWalk/Kernel/Killed/Return/Basic.lean` had three
+`BranchProc/Probability/Process/RandomWalk/Kernel/Killed/Return/Basic.lean` had three
 path-encoding results used only in the proof of the killed-kernel event
 identity. `runPartialSteps_killedStep_sequencePrefix_eq_some`,
 `runPartialSteps_killedStep_sequencePrefix_eq_none`, and
@@ -15597,7 +15597,7 @@ provides the caller-facing IID event statement in terms of `StaysIn` and the
 additive endpoint; the encoding-specific declaration was removed.
 
 Two further public wrappers duplicated the general results in
-`Probability/Kernel/Survival/Return.lean`: iteration of a uniform return-row
+`BranchProc/Probability/Kernel/Survival/Return.lean`: iteration of a uniform return-row
 lower bound is now applied directly through
 `Kernel.pow_le_remainingMass_mul` in `Return/Uniform.lean`, and the unused
 random-walk specialization of `Kernel.remainingMass_returnKernel_le` was
@@ -15656,10 +15656,10 @@ substitute for those reviews.
 
 ## Brownian meander ownership review (2026-10-27)
 
-Reviewed the four modules under `Probability/Process/Brownian/Meander/` and
+Reviewed the four modules under `BranchProc/Probability/Process/Brownian/Meander/` and
 their direct conditioned-random-walk clients. The deterministic last-zero and
 last-sign-change functionals, normalized path maps, and their continuity and
-measurability results belong to the general `Topology/ContinuousMap/` layer.
+measurability results belong to the general `BranchProc/Topology/ContinuousMap/` layer.
 The Brownian modules own the almost-sure terminal-excursion facts, the
 pushforward path law, its positivity and support properties, and the equality
 between the Bolthausen and Iglehart constructions. The random-walk conditioned
@@ -15680,7 +15680,7 @@ clients completed successfully (3,722 Lake jobs).
 
 ## Analytic capacity interface review (2026-10-27)
 
-Reviewed the four modules under `MeasureTheory/Analytic/Capacity/`. They form
+Reviewed the four modules under `BranchProc/MeasureTheory/Analytic/Capacity/`. They form
 a public mathematical interface rather than a collection of theorem-specific
 proof steps: `Basic.lean` defines capacities and capacitable sets;
 `CountableClosure.lean` proves the general countable-paving closure estimate;
@@ -15691,7 +15691,7 @@ inside `CountableClosure.lean` and the single-use preimage closure argument in
 `Projection.lean` are private. The one downstream path-corridor client uses
 the resulting analytic-measurability interface, while the capacity axioms
 and projection theorem apply to arbitrary set families and compact systems;
-they therefore remain at the reusable `MeasureTheory/Analytic/Capacity/`
+they therefore remain at the reusable `BranchProc/MeasureTheory/Analytic/Capacity/`
 level, with no additional `Lemmas/` directory.
 
 The pinned Mathlib source tree defines `AnalyticSet` and proves that Borel
@@ -15699,7 +15699,7 @@ sets are analytic and that continuous images of analytic sets remain analytic
 in `Mathlib/MeasureTheory/Constructions/Polish/Basic.lean`. It does not provide
 the paving-analytic predicate, abstract capacities, or Choquet capacitability.
 Thus the paving and capacity declarations fill a general measure-theoretic
-gap. The former local `MeasureTheory/Analytic/Projection.lean` only renamed
+gap. The former local `BranchProc/MeasureTheory/Analytic/Projection.lean` only renamed
 Mathlib's continuous-image result and had no clients, so it was removed rather
 than retained as a wrapper.
 The module namespace remains `MeasureTheory.Analytic.Paving`: capacities are
@@ -15708,7 +15708,7 @@ countable closure operations; the sibling `Paving` modules own those closure
 operations and the analytic-set predicate. The citations identify He,
 Wang, and Yan's Theorems 1.34--1.35 and Bichteler's Theorem A.5.8(ii).
 
-The adjacent `MeasureTheory/Analytic/Paving/Lemmas/FiniteUnion.lean` contains
+The adjacent `BranchProc/MeasureTheory/Analytic/Paving/Lemmas/FiniteUnion.lean` contains
 one shared conversion from the project-wide finite-set characterization of
 `supClosure` to the `ℕ`-indexed finite-union representation required by both
 the paving and capacity projection proofs. Keeping this substantial,
@@ -15726,8 +15726,8 @@ modules also succeeds (2,007 Lake jobs).
 
 The compact-system product and closure theorems are generic set-family results,
 so `image2_prod`, `countableInfClosure`, `pi`, `supClosure`, and the derived
-`infClosure` theorem have moved from `MeasureTheory/Analytic/CompactSystem.lean`
-to `Topology/Compactness/CompactSystem/Operations.lean`. Their declarations
+`infClosure` theorem have moved from `BranchProc/MeasureTheory/Analytic/CompactSystem.lean`
+to `BranchProc/Topology/Compactness/CompactSystem/Operations.lean`. Their declarations
 now extend Mathlib's root `IsCompactSystem` namespace directly. The paving and
 capacity modules import this operations module as a proof dependency; no
 compatibility aliases retain the former analytic namespace.
@@ -15743,7 +15743,7 @@ and `git diff --check` passes.
 
 ## Order-topology interface follow-up (2026-10-27)
 
-Rechecked the five modules under `Topology/Order/` against their production
+Rechecked the five modules under `BranchProc/Topology/Order/` against their production
 clients and the pinned Mathlib API. The dyadic dense subset, rational
 coordinate embedding, floor càdlàg results, two-index squeeze theorem, and
 affine/block time coordinates are all stated at their topological or ordered
@@ -15752,7 +15752,7 @@ a complete reusable dense-coordinate interface. No theorem-specific
 proof-only module is misplaced in this subtree.
 
 Removed the duplicate `unitInterval.toNNReal_top` wrapper from
-`Topology/Order/UnitInterval/Time.lean`. Its five uses in three production
+`BranchProc/Topology/Order/UnitInterval/Time.lean`. Its five uses in three production
 clients now use Mathlib's `unitInterval.toNNReal_one` directly; the unit-
 interval owner and all three affected clients build successfully (3,418 Lake
 jobs). The repository import-boundary checker also passes all ten configured
@@ -15769,16 +15769,16 @@ successfully (3,323 Lake jobs). That build also exposed seven Mathlib
 first-passage proofs. Replaced those proof binders by `have`/`let`, as the
 Lean 4 linter recommends for proposition proofs; the three changed Brownian
 modules and their path-law consumers rebuild successfully with no warnings.
-The five `Topology/Order` owner modules were also rebuilt directly on
+The five `BranchProc/Topology/Order` owner modules were also rebuilt directly on
 2026-10-27 (1,591 Lake jobs), and their recovered ledger rows were restored.
 
 ## Finite-sum and additive-path interface review (2026-10-27)
 
-Reviewed the seven modules under `Algebra/BigOperators/` and
-`Algebra/Order/BigOperators/` against their production clients and the pinned
-Mathlib API. Mathlib owns `Fin.partialSum`, `Fin.finCycle`, finite-sum
+Reviewed the seven modules under `BranchProc/Algebra/BigOperators/` and
+`BranchProc/Algebra/Order/BigOperators/` against their production clients and the pinned
+Mathlib API. Mathlib owns `BranchProc.Fin.partialSum`, `Fin.finCycle`, finite-sum
 reindexing, and the ordered-sum comparison primitives used in these proofs.
-The local `AdditivePath` interface packages accumulated increments and finite
+The local `BranchProc.AdditivePath` interface packages accumulated increments and finite
 path prefixes without probability assumptions; `PartialSum` states endpoint
 and cyclic-rotation identities; `CyclicReindex` relates Mathlib's
 `Fin.finCycle` permutation to those path sums. These are mathematical
@@ -15786,10 +15786,10 @@ interfaces used across random walks, branching walks, Brownian grids, and
 finite-state estimates, so they remain at the algebraic owner rather than
 under a theorem-specific `Lemmas/` tree. The module layout has no same-parent
 name collisions and no proof-only `Lemmas/` candidates. The continuous
-finite-partial-sum map in `Topology/Algebra/BigOperators/PartialSum.lean`
-complements `MeasureTheory/Function/FinPartialSum.lean`: the former assumes
+finite-partial-sum map in `BranchProc/Topology/Algebra/BigOperators/PartialSum.lean`
+complements `BranchProc/MeasureTheory/Function/FinPartialSum.lean`: the former assumes
 continuous addition and proves continuity, while the latter assumes measurable
-addition and proves measurability. Both reuse Mathlib's `Fin.partialSum`
+addition and proves measurability. Both reuse Mathlib's `BranchProc.Fin.partialSum`
 without duplicating its definition. The topology module's recovered ledger row
 was checked against the current source and rebuilt directly (1,287 Lake jobs).
 
@@ -15828,15 +15828,15 @@ review; the remaining library-wide semantic and citation audit is still open.
 
 ## Continuity of finite partial sums (2026-10-27)
 
-Reviewed `Topology/Algebra/BigOperators/PartialSum.lean`. Its map
+Reviewed `BranchProc/Topology/Algebra/BigOperators/PartialSum.lean`. Its map
 `Fin.partialSum : (Fin n → E) → Fin (n + 1) → E` is continuous when `E` is a
 topological additive monoid with continuous addition. The proof checks each
 output coordinate by induction on its `Fin` index, using continuity of
 coordinate evaluation and addition. This is a complete, reusable topological
-interface and belongs under `Topology/Algebra/BigOperators`, outside a
+interface and belongs under `BranchProc/Topology/Algebra/BigOperators`, outside a
 proof-only `Lemmas/` directory.
 
-The pinned Mathlib source has no theorem asserting continuity of `Fin.partialSum`
+The pinned Mathlib source has no theorem asserting continuity of `BranchProc.Fin.partialSum`
 as a map between these finite function spaces. It supplies the underlying
 `ContinuousAdd` instances and pointwise continuity of addition; the local
 declaration packages those facts for finite cumulative paths. No external
@@ -15849,7 +15849,7 @@ reviewed; the recorded module and its existing path-law clients build.
 
 ## Mogul'skii theorem index and support hierarchy (2026-10-27)
 
-Rechecked the 101-module `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/`
+Rechecked the 101-module `BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/`
 subtree, focusing here on its root entry. `Theorems.lean` is the single
 article-theorem import index. It identifies Mogul'skii's Theorems 1--4 by
 source equation or section, gives each source formula and its Lean interface,
@@ -15909,7 +15909,7 @@ wrapper was too aggressive. Mathlib supplies `unitInterval.toNNReal_one`, but
 not the named maximal-endpoint simplification. Five proof sites repeated the
 same subtype-coercion proof in the segment and Brownian meander modules.
 Restored `unitInterval.toNNReal_top` as a simp lemma at
-`Topology/Order/UnitInterval/Time.lean` and replaced the repeated local proofs
+`BranchProc/Topology/Order/UnitInterval/Time.lean` and replaced the repeated local proofs
 with this semantic endpoint result. The stable fixed-time entrance module had
 two corresponding endpoint equalities left unsolved; they now close using the
 same simplification lemma.
@@ -15947,16 +15947,16 @@ with Mathlib and relevant literature.
 
 ## Order-dual set-extrema API placement (2026-10-27)
 
-An initial cleanup removed `Order/Bounds/OrderDual.lean` because two of its
+An initial cleanup removed `BranchProc/Order/Bounds/OrderDual.lean` because two of its
 three declarations had no current clients. Comparing their hypotheses with
 Mathlib's API showed that the family is a complete, reusable order-duality
 interface: all three image-extremum equivalences require only `[LE]`, while
 Mathlib's `IsLeast.dual` and `IsGreatest.dual` require `[Preorder]` ([Mathlib
 order-bounds API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Bounds/Basic.html)).
 The weaker assumptions matter because the sole production caller in
-``Combinatorics/BranchingWalk/Selection/`NSelection/Walk/Frontier.lean` has only
+``BranchProc/Combinatorics/BranchingWalk/Selection/`NSelection/Walk/Frontier.lean` has only
 `[LE]`. Restored the public API at the semantic path
-`Order/OrderDual/SetExtrema.lean`, and returned the caller to that shared
+`BranchProc/Order/OrderDual/SetExtrema.lean`, and returned the caller to that shared
 result. This avoids both the misleading `Bounds` ownership and a private copy
 of a genuinely generic theorem.
 
@@ -15969,9 +15969,9 @@ whole-tree semantic audit.
 
 ## Feedback bounds ownership and symmetry review (2026-10-27)
 
-The five public results in `Order/Bounds/Feedback.lean` were placed in the
+The five public results in `BranchProc/Order/Bounds/Feedback.lean` were placed in the
 `Real` namespace even though their semantic owner is the feedback-bounds
-module. Moved them to `Order.Bounds` and updated both production clients; no
+module. Moved them to `BranchProc.Order.Bounds` and updated both production clients; no
 compatibility aliases remain. The negative scaled-window estimate now follows
 from the positive estimate by applying it to `-z` and `-d`, then reversing the
 two inequalities. The estimate's assumptions and conclusion are unchanged.
@@ -15983,7 +15983,7 @@ other declarations and proof chains in those client files remains open.
 
 ## Finite integer-range abstraction (2026-10-27)
 
-Generalized `Order/Bounds/IntegerRangeCover.lean` from a function on an
+Generalized `BranchProc/Order/Bounds/IntegerRangeCover.lean` from a function on an
 entire finite type to an integer-valued function restricted to any nonempty
 `Finset` in an ambient type. This removes an unnecessary `Fintype` assumption
 and makes the result directly reusable for selected finite families. Mathlib's
@@ -15999,10 +15999,10 @@ Updated the Rademacher finite-interval client to specialize the generalized
 result to `Finset.univ`. Both modules build successfully (3,140 Lake jobs).
 
 
-## Order/Bounds finite range and corridor estimates (2026-10-27)
+## BranchProc/Order/Bounds finite range and corridor estimates (2026-10-27)
 
 Completed the semantic review of the five deterministic estimate modules in
-`Order/Bounds`:
+`BranchProc/Order/Bounds`:
 
 - `FiniteRangeTranslation` states the finite-diameter translation theorem for
   any linearly ordered additive group. The hypothesis on all pairs in a
@@ -16040,9 +16040,9 @@ build successfully. The theorem-specific Mathlib comparisons do not require a
 bibliographic citation; relevant API pages are linked above. The full-tree
 semantic audit remains open.
 
-## Order/Interval: pinned Mathlib API review (2026-10-27)
+## BranchProc/Order/Interval: pinned Mathlib API review (2026-10-27)
 
-This adds the pinned-library comparison to the existing `Order/Interval`
+This adds the pinned-library comparison to the existing `BranchProc/Order/Interval`
 review. The pinned Mathlib revision is
 `380f2aafb622cb2c1c93dac545b6389083c68c51`. Mathlib supplies the finite
 `Finset.lcm` and divisibility API used for common denominators, as well as
@@ -16057,15 +16057,15 @@ interval, and finite extrema for arbitrary finite families. The normalization
 and numerator/denominator calculations remain private implementation details;
 the complete grid constructions remain public outside `Lemmas/`.
 
-The six `Order/Interval` owners and seven direct production clients build in
+The six `BranchProc/Order/Interval` owners and seven direct production clients build in
 one Lake invocation (3,482 jobs). The build verifies those modules; semantic
 review of the declarations in the clients remains open.
 
 ## Filter limit lemmas and extended-real perturbations (2026-10-27)
 
-Reviewed the two `Order/Filter` modules and `Order/EReal/LiminfLimsup`.
-`Filter.limsup_eq_of_sub_tendsto_zero` and
-`Filter.liminf_eq_of_sub_tendsto_zero` now apply to functions into a densely
+Reviewed the two `BranchProc/Order/Filter` modules and `BranchProc/Order/EReal/LiminfLimsup`.
+`BranchProc.Filter.limsup_eq_of_sub_tendsto_zero` and
+`BranchProc.Filter.liminf_eq_of_sub_tendsto_zero` now apply to functions into a densely
 ordered, conditionally complete additive group with its order topology and
 continuous addition and negation. This removes the previous specialization to
 `ℝ`. The proof compares each limsup up to an arbitrary `δ > 0`, uses density
@@ -16074,7 +16074,7 @@ monotonicity results for limsup and liminf. The assumptions match the generic
 order-topology APIs in
 [Mathlib's limsup/liminf algebra module](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Order/LiminfLimsup.html).
 
-`Filter.exists_tendsto_slowDiagonal` is a general selection theorem: if every
+`BranchProc.Filter.exists_tendsto_slowDiagonal` is a general selection theorem: if every
 fixed natural parameter eventually satisfies `P k n`, it constructs a
 nondecreasing `d n → ∞` for which `P (d n) n` eventually holds. The
 construction uses finite thresholds, an increasing envelope, and the maximum
@@ -16097,7 +16097,7 @@ so they do not belong in `Lemmas/`.
 
 ## Unit-interval time coordinates (2026-10-27)
 
-Completed the review of `Topology/Order/UnitInterval/Time.lean`. Its public
+Completed the review of `BranchProc/Topology/Order/UnitInterval/Time.lean`. Its public
 API consists of affine surjectivity on nonnegative intervals, the real clock
 on `unitInterval`, and the clamped coordinate
 \[
@@ -16126,8 +16126,8 @@ Moved the pathwise concatenation and horizon-monotonicity results
 `fullEntrance_inter_continuation_subset_fullCorridor`,
 `fullReturn_inter_return_subset_fullReturn`, and
 `fullSegmentCorridorEvent_mono_length` from
-`Probability/Process/Path/Skorokhod/Corridor/Segment.lean` to
-`Probability/Process/Corridor/Segment.lean`. Their proofs use only the
+`BranchProc/Probability/Process/Path/Skorokhod/Corridor/Segment.lean` to
+`BranchProc/Probability/Process/Corridor/Segment.lean`. Their proofs use only the
 segment-corridor event definitions and the affine unit-interval clock; they
 require no càdlàg hypothesis, rational-coordinate argument, or Skorokhod
 topology. The process-level corridor module now owns these complete reusable
@@ -16147,7 +16147,7 @@ of the full proof/style audit.
 
 ## Lower-set congruence for set dissipation (2026-10-27)
 
-Reviewed `Order/SetDissipate`. The pinned Mathlib module defines
+Reviewed `BranchProc/Order/SetDissipate`. The pinned Mathlib module defines
 `Set.dissipate s x = ⋂ y ≤ x, s y`, but provides no congruence result for
 families agreeing on that lower set. Generalized the local theorem from
 natural-indexed sequences to arbitrary `α` with only `[LE α]`:
@@ -16156,7 +16156,7 @@ natural-indexed sequences to arbitrary `α` with only `[LE α]`:
   \Longrightarrow \operatorname{dissipate}(s,x)=\operatorname{dissipate}(t,x).
 \]
 The theorem is independent of capacity theory, so it stays beside Mathlib's
-set-order definition rather than under `MeasureTheory/Analytic/Capacity` or a
+set-order definition rather than under `BranchProc/MeasureTheory/Analytic/Capacity` or a
 proof-only `Lemmas/` directory. The capacity call site and its owners build.
 
 The vendored BrownianMotion package contained an `ℕ`-specific helper with the
@@ -16180,9 +16180,9 @@ is outside these counts and remains a separate audit scope.
 
 ## Rational-coordinate feedback path interface (2026-10-27)
 
-Reviewed `Probability/Process/Path/Skorokhod/Corridor/UniformBlocks/Feedback/Basic.lean`. It owns one coherent reusable API: measurable endpoint-correction events, sign-selected finite-prefix events, invariance under stopping at a block boundary, and deterministic endpoint/coordinate bounds. `FullPath.lean` uses the coordinate bound, while `Probability.lean` uses the prefix event algebra and one-step extension. The declarations depend on the rational uniform-block path interface and therefore remain in this semantic subdirectory; they are not isolated proof-only steps for one theorem.
+Reviewed `BranchProc/Probability/Process/Path/Skorokhod/Corridor/UniformBlocks/Feedback/Basic.lean`. It owns one coherent reusable API: measurable endpoint-correction events, sign-selected finite-prefix events, invariance under stopping at a block boundary, and deterministic endpoint/coordinate bounds. `FullPath.lean` uses the coordinate bound, while `Probability.lean` uses the prefix event algebra and one-step extension. The declarations depend on the rational uniform-block path interface and therefore remain in this semantic subdirectory; they are not isolated proof-only steps for one theorem.
 
-The module now imports `Order.Bounds.Feedback` ordinarily because its generic scalar estimates occur only inside proof terms. The scalar recurrence and within-block inequalities remain at the reusable `Order/Bounds` level. Mathlib's pinned ordered-group absolute-value API supplies the general absolute-value and triangle-inequality primitives, but the checked sources contain no sign-adaptive finite-feedback recurrence. No result from an external paper is stated in this module, so a bibliography citation does not apply.
+The module now imports `Order.Bounds.Feedback` ordinarily because its generic scalar estimates occur only inside proof terms. The scalar recurrence and within-block inequalities remain at the reusable `BranchProc/Order/Bounds` level. Mathlib's pinned ordered-group absolute-value API supplies the general absolute-value and triangle-inequality primitives, but the checked sources contain no sign-adaptive finite-feedback recurrence. No result from an external paper is stated in this module, so a bibliography citation does not apply.
 
 `Feedback/FullPath.lean` owns the extension from rational coordinates to all of `unitInterval` under càdlàg regularity. It is a reusable consequence of the feedback event interface; its `Segment` dependency is only needed in the proof and is an ordinary import. The owner and direct client rebuilt successfully (3,173 Lake jobs).
 
@@ -16196,7 +16196,7 @@ The sign-selected binary specialization in `Feedback/Probability.lean` has one i
 
 ## Stationary laws of rational uniform blocks (2026-10-27)
 
-Reviewed `UniformBlocks/Probability/Stationarity.lean`. It exposes the path-valued equal-law theorem for translated blocks of a finite rational uniform partition. Its proof delegates to the more abstract equal-duration time-change theorem in `Probability/Process/IndepIncrements/PathLaw/StationaryTimeChange.lean`, whose index type and monotone time changes are arbitrary subject to equal elapsed durations. The rational-uniform theorem remains a reusable API at the uniform-block process layer; it is used by feedback probabilities, corridor bounds, lower assembly, upper bounds, and stable block bounds.
+Reviewed `UniformBlocks/Probability/Stationarity.lean`. It exposes the path-valued equal-law theorem for translated blocks of a finite rational uniform partition. Its proof delegates to the more abstract equal-duration time-change theorem in `BranchProc/Probability/Process/IndepIncrements/PathLaw/StationaryTimeChange.lean`, whose index type and monotone time changes are arbitrary subject to equal elapsed durations. The rational-uniform theorem remains a reusable API at the uniform-block process layer; it is used by feedback probabilities, corridor bounds, lower assembly, upper bounds, and stable block bounds.
 
 Mathlib supplies `IdentDistrib` and the `HasIndepIncrements` process API, but the checked pinned sources do not provide this equal-duration path-law theorem. The module has no theorem-specific external bibliography claim. Its owner and four direct clients built or were up to date in the 3,204-job Lake invocation.
 
@@ -16218,8 +16218,8 @@ Removed the unused tube-specific `rationalUniformPrefixTubeSet` and `rationalUni
 ## Rational-coordinate corridors and uniform-block gluing (2026-10-27)
 
 Moved the general rational-coordinate path corridor and endpoint-return set
-from `Probability/Process/Path/Skorokhod/Corridor/UniformBlocks/Gluing.lean`
-to `Probability/Process/Path/Skorokhod/Corridor/RationalCoordinate.lean`. The
+from `BranchProc/Probability/Process/Path/Skorokhod/Corridor/UniformBlocks/Gluing.lean`
+to `BranchProc/Probability/Process/Path/Skorokhod/Corridor/RationalCoordinate.lean`. The
 new owner defines the pointwise rational-time corridor and return event, proves
 measurability, and supplies the margin enlargement, positive-scaling, and
 monotonicity properties. These sets are used directly across 12 production
@@ -16308,7 +16308,7 @@ finite real-interval margin cover; it uses Mathlib's
 
 Superseding result: subsequent caller changes left one proof-local use of `Canonical`, so that module and its test-only API print have been removed. The general power-scale theorem is now used directly. The text below records the earlier audit state.
 
-Reviewed `Scale/Basic.lean`, `Canonical.lean`, `CenteredTube.lean`, and `DiffusiveBlocks.lean`. The base module now exports only the Mogul'skii scale API and its general asymptotic dependency; unused public re-exports of IID and moment APIs were removed. The 21 direct importers of the scale modules rebuilt successfully (4,791 Lake jobs). `Canonical` remains separate because its single reusable witness is used by three Gaussian path-rate modules and requires the power-scale API only in its proof. `CenteredTube` owns the two centered Rademacher specializations, while `DiffusiveBlocks` owns the Mogul'skii-specific floor and block-count limits; their generic components remain in `Analysis/Asymptotics/Scale/Block/`.
+Reviewed `Scale/Basic.lean`, `Canonical.lean`, `CenteredTube.lean`, and `DiffusiveBlocks.lean`. The base module now exports only the Mogul'skii scale API and its general asymptotic dependency; unused public re-exports of IID and moment APIs were removed. The 21 direct importers of the scale modules rebuilt successfully (4,791 Lake jobs). `Canonical` remains separate because its single reusable witness is used by three Gaussian path-rate modules and requires the power-scale API only in its proof. `CenteredTube` owns the two centered Rademacher specializations, while `DiffusiveBlocks` owns the Mogul'skii-specific floor and block-count limits; their generic components remain in `BranchProc/Analysis/Asymptotics/Scale/Block/`.
 
 
 ## Stable Mogul'skii scale organization (2026-10-27)
@@ -16329,8 +16329,8 @@ one-use proof fragments; the two stable rate upper-bound theorems consume the
 block-probability bounds.
 
 `Stable/Rate/Upper.lean` factors its analytic step through the generic
-`ProbabilityTheory.limsup_probabilityRate_le_of_eventually_le_pow` theorem in
-`Probability/MeasureTheory/Asymptotics/LogarithmicRate.lean`; the stable module
+`BranchProc.ProbabilityTheory.limsup_probabilityRate_le_of_eventually_le_pow` theorem in
+`BranchProc/Probability/MeasureTheory/Asymptotics/LogarithmicRate.lean`; the stable module
 supplies the limit of the stable normalization times its block count and the
 stable one-block path estimate. Mathlib's asymptotic-equivalence API supplies
 general comparison and limit-transfer operations, while this probability
@@ -16547,7 +16547,7 @@ built successfully (4,125 Lake jobs). The pinned Mathlib source tree was
 searched at revision `380f2afb622cb2c1c93dac545b6389083c68c51`; it has no
 matching Donsker or random-walk range interface. Its general closed-set
 Portmanteau result is the nearby
-`MeasureTheory.TendstoInDistribution.limsup_measure_map_le_of_isClosed`; the
+`BranchProc.MeasureTheory.TendstoInDistribution.limsup_measure_map_le_of_isClosed`; the
 new estimate adds the Brownian finite-cover bound to that general transfer.
 The module's mathematical ownership and cited route are reviewed;
 line-by-line comparison with Mogulskii's source proof remains part of the
@@ -16556,7 +16556,7 @@ outstanding proof-route audit.
 
 ## Power-asymptotics abstraction review (2026-10-27)
 
-The six modules under `Analysis/Asymptotics/Power/` expose independent
+The six modules under `BranchProc/Analysis/Asymptotics/Power/` expose independent
 power-bound results: extended-real moment ratios, floor-power products,
 polynomial lower bounds for sequences, finite power sums, power-tail integral
 asymptotics, and exponential-versus-polynomial budgets. These are complete
@@ -16589,7 +16589,7 @@ fixed by using Mathlib's `unitInterval.toNNReal_one` explicitly.
 
 ## ContinuousMap owner-module status restoration (2026-10-27)
 
-Rechecked the existing module-level audits for `Topology/ContinuousMap/Corridor.lean`,
+Rechecked the existing module-level audits for `BranchProc/Topology/ContinuousMap/Corridor.lean`,
 `LastSignChange.lean`, and `LinearPath.lean` against their current public
 inventories and source. Their owners remain the continuous-path topology layer:
 range corridors are reusable uniform-metric events, last-sign-change times are
@@ -16601,7 +16601,7 @@ with no paper-specific claim. All three direct Lake targets build successfully
 
 ## Càdlàg and Skorokhod owner-module status restoration (2026-10-27)
 
-Rechecked the existing module reviews for `Topology/Cadlag/Basic.lean`,
+Rechecked the existing module reviews for `BranchProc/Topology/Cadlag/Basic.lean`,
 `Concatenation.lean`, `Skorokhod/Topology.lean`, and
 `Skorokhod/TimeChange/Sequence.lean` against the current declarations. Their
 APIs remain at the general càdlàg and time-change layers: path subtype
@@ -16612,17 +16612,17 @@ Lake targets build successfully (2,150 jobs).
 
 ## Skorokhod corridor and range adapters (2026-10-27)
 
-Rechecked the current declarations in `Topology/Cadlag/Skorokhod/Corridor/Upper.lean`,
+Rechecked the current declarations in `BranchProc/Topology/Cadlag/Skorokhod/Corridor/Upper.lean`,
 `Maps/Range.lean`, and `SmallDeviation/RangeCover.lean` against the existing
 module audits. The terminal upper-corridor openness result is the general
 path-space API used by the thesis-specific transition argument; forgetting a
 state-range subtype gives a reusable $J_1$ isometry; and the finite corridor
 cover is the path-space specialization of the more abstract arbitrary-index
-cover in `Order/Bounds`. These results remain outside proof-only `Lemmas/`
+cover in `BranchProc/Order/Bounds`. These results remain outside proof-only `Lemmas/`
 modules. Their three direct Lake targets build successfully (2,102 jobs).
 
 
-The current `Topology/Compactness/CompactSystem/Operations.lean` source and
+The current `BranchProc/Topology/Compactness/CompactSystem/Operations.lean` source and
 its recovered row were rechecked against the official Mathlib compact-system
 API, which provides the base predicate and characterization results but no
 product or closure operations. The local generic operations remain at the
@@ -16631,7 +16631,7 @@ builds successfully (1,074 jobs).
 
 ## Regular-variation analysis layer (2026-10-27)
 
-The ten modules under `Analysis/Asymptotics/RegularVariation/` form a coherent
+The ten modules under `BranchProc/Analysis/Asymptotics/RegularVariation/` form a coherent
 public analysis library: the ratio definition and algebraic laws at infinity,
 the right-sided definition at zero and its Potter bounds, compact-uniform
 ratios, Karamata integrals, the monotone-density theorem, lower-power bounds,
@@ -16645,7 +16645,7 @@ is nevertheless a complete estimate for arbitrary regularly varying functions
 with eventually monotone reciprocal, rather than a proof helper tied to one
 construction. The decision to keep it in a semantic `LowerPower` module follows
 the Mathlib subject-module pattern: for example, Mathlib has separate
-`Analysis/Asymptotics/LinearGrowth` and `SuperpolynomialDecay` modules, each
+`BranchProc/Analysis/Asymptotics/LinearGrowth` and `SuperpolynomialDecay` modules, each
 organized around a mathematical API rather than by a minimum theorem count
 ([LinearGrowth](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Asymptotics/LinearGrowth.html),
 [SuperpolynomialDecay](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Asymptotics/SuperpolynomialDecay.html)).
@@ -16677,7 +16677,7 @@ Mathlib abstraction, and citations are reviewed for all ten modules.
 
 ## Local quadratic-error helper ownership (2026-10-27)
 
-`Analysis/Asymptotics/Scale/Tolerance.lean` contained one theorem choosing a
+`BranchProc/Analysis/Asymptotics/Scale/Tolerance.lean` contained one theorem choosing a
 small radius so that an `ENNReal.ofReal` quadratic error is below a positive
 threshold. Repository search found only one caller, the private three-point
 return-margin construction in Mogulskii's strict-interior lower-rate proof.
@@ -16690,7 +16690,7 @@ public declaration were removed. The consumer target builds successfully
 
 ## Deterministic scale module audit (2026-10-27)
 
-The 13 modules under Analysis/Asymptotics/Scale are grouped by mathematical
+The 13 modules under BranchProc/Analysis/Asymptotics/Scale are grouped by mathematical
 role: the scale predicate and constructors at the root, five block-length
 and partition modules under Block/, three discrete inverse modules under
 Inverse/, and two power-scale modules under Power/, with sampling and
@@ -16762,7 +16762,7 @@ stable law.
 
 The stable block-length and block-count modules keep their stable-specific
 consequences next to their definitions and use the generic floor, quotient,
-and remainder results from `Analysis/Asymptotics/Scale/Block/`. The index-two
+and remainder results from `BranchProc/Analysis/Asymptotics/Scale/Block/`. The index-two
 module remains a public semantic bridge identifying the stable block length
 with its diffusive specialization. Updated dependent files to import the
 rate-rescaling and inverse-norming declarations from their defining modules.
@@ -16788,7 +16788,7 @@ and PR merge remain open.
 ## Finite-variance drifted-tube lower-bound audit (2026-10-27)
 
 The Lemma 3.5 entry is
-`Probability/Process/RandomWalk/SmallDeviation/DriftedTube/FiniteVarianceLower/EndpointBounds.lean`.
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/DriftedTube/FiniteVarianceLower/EndpointBounds.lean`.
 It is the only article-level module in this subtree and states the lower bounds
 for both endpoint windows. Its 36 supporting modules are grouped under
 `FiniteVarianceLower/Lemmas/Staircase/`, then divided by role into setup,
@@ -16832,7 +16832,7 @@ make the two public results duplicate APIs.
 
 The audit found the same deterministic identity in private form in the
 Drawdown and DriftedTube conditional-block proofs. The generic identity is
-now `ProbabilityTheory.RandomWalk.blockCoordinates_prefix_add_partialSum_eq_displacement`
+now `BranchProc.ProbabilityTheory.RandomWalk.blockCoordinates_prefix_add_partialSum_eq_displacement`
 in `Path/Block/Partition/Basic.lean`, quantified over any additive
 commutative monoid. Both consumers use that shared path result; their local
 copies were removed. The identity belongs to path partitioning because it
@@ -16882,7 +16882,7 @@ All seven modules outside `Bounds/` were checked for semantic placement, public/
 
 The five Gaussian block modules are proof-only files under `Gaussian/Blocks/Lemmas/`. They combine finite-dimensional block convergence, the open-set Portmanteau bound, finite Gaussian products, the maximal inequality, and a finite-cover uniformization. The general block-convergence, product-measure, maximal, and killed-return APIs remain at their broader owners; these Mogulskii-specific estimates have no independent reusable interface. `Gaussian/Lemmas/NormalConstant.lean` is likewise a one-use calibration step and stays under `Lemmas/`.
 
-The exponent-two stable-process coefficient theorems remain in `Mogulskii/Gaussian/EscapeConstant.lean`, since the proof calibrates the stable escape rate using the Mogulskii random-walk path-class result. Their public statements now use the canonical $n^{1/4}$ scale internally, removing an unnecessary `IsMogulskiiScale` argument. The concrete standard-Brownian path-law result moved to `Probability/Process/Brownian/SmallDeviation/Range/EscapeConstant.lean`, where the namespace, file path, and statement match the Brownian object. The three downstream Gaussian path-rate modules no longer import or pass the canonical scale solely for coefficient identification.
+The exponent-two stable-process coefficient theorems remain in `Mogulskii/Gaussian/EscapeConstant.lean`, since the proof calibrates the stable escape rate using the Mogulskii random-walk path-class result. Their public statements now use the canonical $n^{1/4}$ scale internally, removing an unnecessary `IsMogulskiiScale` argument. The concrete standard-Brownian path-law result moved to `BranchProc/Probability/Process/Brownian/SmallDeviation/Range/EscapeConstant.lean`, where the namespace, file path, and statement match the Brownian object. The three downstream Gaussian path-rate modules no longer import or pass the canonical scale solely for coefficient identification.
 
 All 11 Mogulskii Gaussian modules and the new Brownian range module were checked for placement, public/internal visibility, available Mathlib abstractions, and source references. The elementary finite-product gap-selection proof and the Brownian specialization were reviewed directly; the article-level probabilistic proof routes remain partial pending line-by-line comparison with Mogulskii, Theorem 3, Section 4, p. 764. The changed theorem entry and dependent path-rate targets compiled successfully.
 
@@ -16891,9 +16891,9 @@ All 11 Mogulskii Gaussian modules and the new Brownian range module were checked
 
 `Spectrum/DiagonalBasis.lean` provides a generic finite-basis formula by combining Mathlib's basis representation identity with the eigenvector-power formula. Mathlib supplies those component results, but no combined finite-basis expansion with the same hypotheses; the public theorem therefore remains at the spectrum owner.
 
-The former `Spectrum/FiniteState/Eigenfunction.lean` consisted of matrix results rather than a spectrum-specific construction. It now lives at `LinearAlgebra/Matrix/FiniteKernel/Eigenfunction.lean`. Its weighted row identity is generalized from real matrices to matrices over a commutative semiring, and the nonnegative row-sum bounds are generalized to ordered commutative rings. The Rademacher finite-interval module now imports this algebraic owner and retains the killed-kernel and survival interpretation. The private induction helper remains local.
+The former `Spectrum/FiniteState/Eigenfunction.lean` consisted of matrix results rather than a spectrum-specific construction. It now lives at `BranchProc/LinearAlgebra/Matrix/FiniteKernel/Eigenfunction.lean`. Its weighted row identity is generalized from real matrices to matrices over a commutative semiring, and the nonnegative row-sum bounds are generalized to ordered commutative rings. The Rademacher finite-interval module now imports this algebraic owner and retains the killed-kernel and survival interpretation. The private induction helper remains local.
 
-The proof route uses Mathlib's `Matrix.mulVec_mulVec`, `Matrix.pow_apply_nonneg`, and `Module.End.HasEigenvector.pow_apply`, together with the repository's `Finset.weightedSum_bounds_of_sum_eq`; the exact aggregate statements are absent from the inspected Mathlib interfaces. Both linear-algebra modules and the changed Rademacher clients passed their dependent Lake build (3,141 jobs).
+The proof route uses Mathlib's `Matrix.mulVec_mulVec`, `Matrix.pow_apply_nonneg`, and `Module.End.HasEigenvector.pow_apply`, together with the repository's `BranchProc.Finset.weightedSum_bounds_of_sum_eq`; the exact aggregate statements are absent from the inspected Mathlib interfaces. Both linear-algebra modules and the changed Rademacher clients passed their dependent Lake build (3,141 jobs).
 
 The 2026-10-30 re-audit confirmed the ownership of all three linear-algebra
 modules. Mathlib's `HasEigenvector.pow_apply` is the general single-vector
@@ -16913,7 +16913,7 @@ helper remains private.
 
 ## Kernel step API and finite-branch audit (2026-10-27)
 
-The seven modules under `Probability/Kernel/Step/` are mathematical interfaces, not a flat collection of proof helpers. The four general modules own noise-law constructors (`Basic`), finite-history path semantics (`Path`), survival recursion (`Iteration`), and measurable endpoint recursion (`Endpoint`). The finite weighted specialization now has its own `FiniteBranches/` directory: `Basic` constructs finite weighted option-valued transitions, `Survival` compares explicit history weights with kernel mass, and `IID` identifies those events with the canonical sequence law. These are complete constructions and reusable probability identities, so they remain outside `Lemmas/`.
+The seven modules under `BranchProc/Probability/Kernel/Step/` are mathematical interfaces, not a flat collection of proof helpers. The four general modules own noise-law constructors (`Basic`), finite-history path semantics (`Path`), survival recursion (`Iteration`), and measurable endpoint recursion (`Endpoint`). The finite weighted specialization now has its own `FiniteBranches/` directory: `Basic` constructs finite weighted option-valued transitions, `Survival` compares explicit history weights with kernel mass, and `IID` identifies those events with the canonical sequence law. These are complete constructions and reusable probability identities, so they remain outside `Lemmas/`.
 
 The two head-tail event equivalences used only inside `Iteration` and `Endpoint`, together with the intermediate next-survival set, are now private. `Path` no longer imports the kernel constructor module; its exposed path and measurability interface imports only option measurability and sequence block coordinates. `Iteration` imports `Basic` directly for its kernel statements. The Rademacher killed-kernel client no longer imports the unrelated finite-branch IID module; it imports the IID sequence-law definition it uses directly.
 
@@ -16922,16 +16922,16 @@ The abstraction audit compared the constructors with Mathlib's `Kernel.map`, `Ke
 
 ## Finite matrix-kernel bridge and sub-stochastic abstraction audit (2026-10-27)
 
-`Probability/Kernel/FiniteState/Matrix.lean` remains the finite-state adapter from real matrices to Mathlib `Kernel`: it owns `Kernel.ofRealMatrix`, its set-mass and row-mass formulas, matrix multiplication as kernel composition, powers, and the sub-Markov instance. These declarations are representation bridges with probability-measure semantics and remain together in this one public module. The existing proof routes use Mathlib's finite Dirac sums and kernel composition, with the matrix-power identity proved by induction; the formulas and their nonnegativity hypotheses were checked against the uses in the Rademacher interval matrix modules.
+`BranchProc/Probability/Kernel/FiniteState/Matrix.lean` remains the finite-state adapter from real matrices to Mathlib `Kernel`: it owns `Kernel.ofRealMatrix`, its set-mass and row-mass formulas, matrix multiplication as kernel composition, powers, and the sub-Markov instance. These declarations are representation bridges with probability-measure semantics and remain together in this one public module. The existing proof routes use Mathlib's finite Dirac sums and kernel composition, with the matrix-power identity proved by induction; the formulas and their nonnegativity hypotheses were checked against the uses in the Rademacher interval matrix modules.
 
-The predicate `Matrix.IsRowSubstochastic` was only a pure matrix property, so it moved to `LinearAlgebra/Matrix/Substochastic.lean` and now applies to any semiring with a partial order. Mathlib's `Matrix.rowStochastic` is the adjacent abstraction, but it requires each row sum to equal one; the local predicate requires only a row sum at most one and is therefore strictly needed for killed kernels. The new module states the exact entrywise and row-sum conditions and proves that row-stochastic matrices are row-substochastic. The finite-state adapter imports this mathematical interface rather than owning it.
+The predicate `BranchProc.Matrix.IsRowSubstochastic` was only a pure matrix property, so it moved to `BranchProc/LinearAlgebra/Matrix/Substochastic.lean` and now applies to any semiring with a partial order. Mathlib's `Matrix.rowStochastic` is the adjacent abstraction, but it requires each row sum to equal one; the local predicate requires only a row sum at most one and is therefore strictly needed for killed kernels. The new module states the exact entrywise and row-sum conditions and proves that row-stochastic matrices are row-substochastic. The finite-state adapter imports this mathematical interface rather than owning it.
 
 The Mathlib comparison used its pinned `Mathlib.LinearAlgebra.Matrix.Stochastic` interface and the official [row-stochastic matrix documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Stochastic.html). The kernel representation uses Mathlib's existing finite-kernel composition and measure API; no matching finite-matrix-to-kernel adapter was found in the local Mathlib source search. The new abstraction, bridge, and affected Rademacher targets built successfully (3,138 Lake jobs).
 
 
 ## Asymptotic sequence interfaces audit (2026-10-27)
 
-The five modules under `Analysis/Asymptotics/Sequence/` were checked for
+The five modules under `BranchProc/Analysis/Asymptotics/Sequence/` were checked for
 semantic ownership, public interface size, Mathlib overlap, citations, and
 proof route. `ExponentialSum.lean` includes the empty finite-index case by
 using `|F|+1` in the logarithmic cost. `LogSum.lean` likewise removes
@@ -16958,12 +16958,12 @@ targets built successfully in a 4,963-job Lake build.
 ## Balanced partition ownership audit (2026-10-27)
 
 The finite balanced-length constructor is now owned by
-`Combinatorics/Sequence/BalancedPartition.lean`. It defines the quotient and
+`BranchProc/Combinatorics/Sequence/BalancedPartition.lean`. It defines the quotient and
 short length, constructs the finite list, and proves its exact cardinality,
 sum, and two-value characterization. The unused public helper definitions
 for the remainder and the number of longer blocks were removed from the API;
 the quotient/remainder expressions remain internal to the construction.
-`Analysis/Asymptotics/Scale/Block/Partition.lean` now contains only the three
+`BranchProc/Analysis/Asymptotics/Scale/Block/Partition.lean` now contains only the three
 limiting results. This separates discrete combinatorial construction from
 asymptotic scale consequences.
 
@@ -17008,15 +17008,15 @@ lower-bound group was reorganized so the reusable discrete core-return theorem
 remains public and one-use endpoint-mass, path-limit, and block steps live in
 `Lower/Lemmas/`; the entry and its direct clients passed fresh builds (3,559
 and 3,770 Lake jobs). Earlier passes reviewed all 14 modules under
-`Analysis/Asymptotics/Scale/` and moved and rebuilt the terminal-left
+`BranchProc/Analysis/Asymptotics/Scale/` and moved and rebuilt the terminal-left
 horizontal-tube corridor helper with its direct clients. Remaining
-semantic-review counts by root are `Probability/` 1,151,
-`Combinatorics/` 123, `MeasureTheory/` 69, `Topology/` 56, and
-`Analysis/` 28.
+semantic-review counts by root are `BranchProc/Probability/` 1,151,
+`BranchProc/Combinatorics/` 123, `BranchProc/MeasureTheory/` 69, `BranchProc/Topology/` 56, and
+`BranchProc/Analysis/` 28.
 
-The full `Probability/Kernel/` subtree has 17/17 modules complete on all four
+The full `BranchProc/Probability/Kernel/` subtree has 17/17 modules complete on all four
 semantic review axes. The 13 modules under
-`Probability/Process/RandomWalk/Kernel/Killed/` are also fully reviewed:
+`BranchProc/Probability/Process/RandomWalk/Kernel/Killed/` are also fully reviewed:
 `Basic`, `Comparison`, and `Partition` own killed-walk construction,
 path-event comparison, and equal-block path identification; `Return/` groups
 return, entrance, endpoint-law, path, comparison, and iteration interfaces;
@@ -17097,7 +17097,7 @@ terminal-left developments. The endpoint-mass and path-limit transfers and
 four one-use return, bridge, survival, and block-probability estimates now live
 under `Lower/Lemmas/`; the stable balanced-block specialization remains there
 beside them. The general vanishing-reference partition theorem stays at
-`Analysis/Asymptotics/Scale/Block/Partition.lean`.
+`BranchProc/Analysis/Asymptotics/Scale/Block/Partition.lean`.
 
 Direct import search found no clients of the moved endpoint-mass or path-limit
 modules outside this proof chain. The previous public-import chain from
@@ -17111,7 +17111,7 @@ partial. The moved proof modules and public core-return entry passed the
 
 ## Drawdown proof-family audit (2026-10-27)
 
-The 13 modules under `Probability/Process/RandomWalk/SmallDeviation/Drawdown/`
+The 13 modules under `BranchProc/Probability/Process/RandomWalk/SmallDeviation/Drawdown/`
 were reviewed for semantic ownership, Mathlib overlap, citations, and proof
 route. `Event.lean` owns the reusable finite-horizon increment-sequence event
 and its deterministic path consequences; it is used by DriftedTube and
@@ -17146,7 +17146,7 @@ review; these were review items, not confirmed structural defects.
 ## Branching-random-walk Drawdown family audit (2026-10-27)
 
 The 14 modules under
-`Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Drawdown/`
+`BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Drawdown/`
 were reviewed for ownership and references. `Population.lean` owns the
 first-`N` selected-population event with bounded drawdown; `Large.lean` owns
 the complementary large-drawdown/first-passage estimate. Its public event and
@@ -17179,7 +17179,7 @@ one axis.
 
 ## Skorokhod time-change family audit (2026-10-27)
 
-The 14 modules under `Topology/Cadlag/Skorokhod/TimeChange/` were reviewed
+The 14 modules under `BranchProc/Topology/Cadlag/Skorokhod/TimeChange/` were reviewed
 against their current declarations, dependency boundaries, cited definitions,
 and proof structure. `Basic`, `LogDistortion`, `Sequence`, `Breakpoint`, and
 `FinitePartition/` expose coherent time-change or finite-partition operations.
@@ -17227,7 +17227,7 @@ complete; 1448 still need at least one axis.
 
 ## Probability independence foundation audit (2026-10-27)
 
-Reviewed the seven modules under `Probability/Independence/`: `AdaptiveChoice`,
+Reviewed the seven modules under `BranchProc/Probability/Independence/`: `AdaptiveChoice`,
 `ConditionalIntegral`, `FiniteFamily`, `NullSections`,
 `Integration/Basic`, `Integration/Reserve`, and `Moment/Fourth`. Their paths
 follow the mathematical subjects: event selection from independent
@@ -17264,30 +17264,30 @@ the current whole-library checkpoint above and in
 
 ## Càdlàg measurability and finite partial-sum maps (2026-10-28)
 
-The fixed-time measurability theorem `IsCadlag.measurable` has moved from
-`MeasureTheory/Function/Cadlag.lean` to
-`Topology/Cadlag/Measurability.lean`. Its subject is the measurable time
+The fixed-time measurability theorem `BranchProc.IsCadlag.measurable` has moved from
+`BranchProc/MeasureTheory/Function/Cadlag.lean` to
+`BranchProc/Topology/Cadlag/Measurability.lean`. Its subject is the measurable time
 section of a càdlàg object, built from the càdlàg discontinuity theorem and
 Mathlib's countable-discontinuity measurability criterion. The previous owner
 placed a càdlàg path property under a general measure-theory function folder.
-The sole client, `Topology/Cadlag/Skorokhod/Evaluation/Integral.lean`, uses
+The sole client, `BranchProc/Topology/Cadlag/Skorokhod/Evaluation/Integral.lean`, uses
 the result only in proofs, so the import is now ordinary rather than public.
 The destination has eight direct modules, within the repository's grouping
 threshold, and no compatibility alias is retained.
 
-The second module, `MeasureTheory/Function/FinPartialSum.lean`, is correctly
+The second module, `BranchProc/MeasureTheory/Function/FinPartialSum.lean`, is correctly
 owned at the measurable-function layer: it proves measurability of
 `increments ↦ Fin.partialSum increments time` for an arbitrary measurable
 additive monoid, without adding topology or random-walk assumptions. The
 result is used by finite-dimensional independent-increment and random-walk
-path modules. The namespace `Fin` matches the underlying `Fin.partialSum`
+path modules. The namespace `Fin` matches the underlying `BranchProc.Fin.partialSum`
 operation; no additional `Lemmas/` module is warranted.
 
 Both statements were compared with pinned Mathlib revision
 `380f2aafb622cb2c1c93dac545b6389083c68c51`. Mathlib's
 [`measurable_of_countable_not_continuousAt`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean)
 provides the general measurability step, and
-[`Fin.partialSum`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Algebra/BigOperators/Fin.lean)
+[`BranchProc.Fin.partialSum`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Algebra/BigOperators/Fin.lean)
 provides the finite-prefix operation and its recurrence. Mathlib has no
 measurable partial-sum specialization, so that declaration is a useful public
 interface. The moved càdlàg module and its affected Skorokhod client built
@@ -17317,7 +17317,7 @@ and 1,333 pending. The largest remaining root groups are Probability (1,150),
 Combinatorics (123), MeasureTheory (69), Topology (56), and Analysis (28).
 The module ledger is the source of per-file status.
 
-`Probability/Independence/ConditionalIntegral.lean` is now fully reviewed. Its
+`BranchProc/Probability/Independence/ConditionalIntegral.lean` is now fully reviewed. Its
 conditional-expectation identity no longer assumes a standard-Borel future
 space; only the regular conditional distribution result retains that
 hypothesis. It and seven direct client targets passed in the 4,704-job Lake
@@ -17326,7 +17326,7 @@ build. This updates the earlier independence-audit note above.
 
 ## Restarted finite-path interface audit (2026-10-28)
 
-The three modules under `Probability/Process/Path/Restart/` form one coherent
+The three modules under `BranchProc/Probability/Process/Path/Restart/` form one coherent
 reusable interface. `Basic.lean` defines the deterministic anchor that refers
 to time zero through a cutoff and to the cutoff thereafter, together with the
 finite path window predicate. The schedule facts are used by branching
@@ -17360,7 +17360,7 @@ pending. Remaining modules by root are Probability (1,147), Combinatorics
 
 ## Measure-theoretic event limits, inner measure, and level sets (2026-10-28)
 
-The three direct modules in `MeasureTheory/Measure/` each own a complete
+The three direct modules in `BranchProc/MeasureTheory/Measure/` each own a complete
 measure-theoretic interface. `EventLimits.lean` now states null-measurable
 event convergence for any countable index type with a countably generated
 filter and any null-measurable target. It extends Mathlib's measurable-event
@@ -17391,7 +17391,7 @@ there is no `LevelSet` or `AtomFreeRadii` source module; its
 contains the Lévy-measure definition and no corresponding results. Both local
 headers now identify WANG Yiyang and the repository license. The actual migrated
 `Levy/Basic.lean` retains its LeanLevy attribution. `AtomFreeRadii.lean` stays
-under `MeasureTheory/Measure/Levy/` because its two results are complete
+under `BranchProc/MeasureTheory/Measure/Levy/` because its two results are complete
 Lévy-measure consequences; only proof-specific calculations remain local. Its
 Mathlib and `LevelSet` proof dependencies now use ordinary imports.
 
@@ -17421,7 +17421,7 @@ partial, and 1,326 pending. Remaining modules by root are Probability
 The stable-law operation modules were checked against the pinned Mathlib
 revision `380f2aafb622cb2c1c93dac545b6389083c68c51`, their local callers, the
 module-header rule, and the proof-helper visibility rule. The four direct
-modules under `Probability/Distributions/Stable/Operations/` are complete
+modules under `BranchProc/Probability/Distributions/Stable/Operations/` are complete
 interfaces: `Convolution.lean` gives the stable convolution scale, the
 time-law semigroup, convolution roots, and integer-time powers;
 `Scaling.lean` gives positive spatial rescaling for ordinary and strict stable
@@ -17436,7 +17436,7 @@ the product measure under addition, as documented in
 The pinned Mathlib probability-distribution tree contains no stable-law
 predicate, stable time law, or stable-law reflection/scaling theorem, so the
 four interfaces correctly remain in the stable-distribution subject. The
-generic CDF dilation theorem in `Probability/Distributions/Scaling.lean` is a
+generic CDF dilation theorem in `BranchProc/Probability/Distributions/Scaling.lean` is a
 proof dependency of stable scaling and remains an ordinary import.
 
 `Sign.lean` previously kept strict-stability preservation under negation as a
@@ -17477,7 +17477,7 @@ stable law; `Exponent/CharacteristicFunction.lean` gives the weighted-sum
 modulus identity and the positive exponential form of the characteristic
 function modulus. Their use of `IsStrictlyAlphaStable`, `IsAlphaStable`, and
 the local Lévy--Khintchine triple keeps them under
-`Probability/Distributions/Stable/Exponent/`.
+`BranchProc/Probability/Distributions/Stable/Exponent/`.
 
 The modulus formula in `IsAlphaStable.exists_pos_norm_charFun_eq_exp` now cites
 G. Samorodnitsky and M. S. Taqqu, *Stable Non-Gaussian Random Processes:
@@ -17493,7 +17493,7 @@ Mathlib revision `380f2aafb622cb2c1c93dac545b6389083c68c51`, Mathlib provides
 generic characteristic functions, convolution, and continuous-logarithm
 tools, but no stable-specific characteristic-function or exponent formula.
 
-Their shared additive fact, `Analysis/FunctionalEquation/NNReal.lean`,
+Their shared additive fact, `BranchProc/Analysis/FunctionalEquation/NNReal.lean`,
 states that a continuous additive `f : ℝ≥0 → E` into a Hausdorff topological
 real vector space satisfies `f x = (x : ℝ) • f 1`. The codomain assumptions
 were weakened from a normed-space structure to
@@ -17503,7 +17503,7 @@ natural setting for the odd extension used in the proof. The pinned
 [`map_real_smul`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Topology/Instances/RealVectorSpace.lean)
 already handles continuous additive maps defined on all of `ℝ`; the local
 result is the reusable nonnegative-domain extension. It therefore remains in
-`Analysis/FunctionalEquation/`, while its Mathlib real-vector-space lemma is
+`BranchProc/Analysis/FunctionalEquation/`, while its Mathlib real-vector-space lemma is
 now an ordinary import because only the proof uses it.
 
 The additive-map module and the two exponent modules, together with their
@@ -17525,7 +17525,7 @@ partial, and 1,320 pending. Remaining modules by root are Probability
 
 The stable scaling identities `alphaStableScale_two_sq` and
 `alphaStableScale_two_nonneg` now live in
-`Probability/Distributions/Stable/Basic.lean` beside their defining scale. They
+`BranchProc/Probability/Distributions/Stable/Basic.lean` beside their defining scale. They
 use only the generic real-power API, so `Gaussian/Basic.lean` no longer owns
 identities that apply to every index-two stable scale. That file remains the
 semantic owner of the Gaussian characterization of strict index-two laws. Its
@@ -17546,7 +17546,7 @@ The pinned Mathlib tree at revision
 `380f2aafb622cb2c1c93dac545b6389083c68c51` supplies the generic CDF, measure-map,
 variance, `L^p`, and product-integral APIs used here; a source search found no
 alpha-stable support or exponential-moment interface. Thus the stable-specific
-statements belong under `Probability/Distributions/Stable/Support/`, while
+statements belong under `BranchProc/Probability/Distributions/Stable/Support/`, while
 generic probability machinery remains a Mathlib dependency. No external theorem
 is formalized verbatim in these four modules, so no literature citation applies.
 
@@ -17568,9 +17568,9 @@ generic owners and is imported ordinarily where it appears only in proofs.
 uses the generic Poisson split-law result directly. No external theorem is
 formalized verbatim in this cluster.
 
-`Tail/EndpointLaw.lean` belonged under `Probability/Process/Stable/JumpModel/`:
+`Tail/EndpointLaw.lean` belonged under `BranchProc/Probability/Process/Stable/JumpModel/`:
 its public results describe Poisson jump-sum endpoint laws and process
-increments. It now lives at `Probability/Process/Stable/JumpModel/EndpointLaw.lean`,
+increments. It now lives at `BranchProc/Probability/Process/Stable/JumpModel/EndpointLaw.lean`,
 removing a process-level dependency from the distribution layer. The dependent
 `FiniteWindows`, `IncrementLaw`, `IndependentIncrements`, and stable
 `PoissonModel` modules use ordinary imports for proof-only dependencies.
@@ -17624,7 +17624,7 @@ modules by root are Probability (1,129), Combinatorics (123), MeasureTheory
 
 ## Cosine Tauberian analysis audit (2026-10-28)
 
-The five modules under `Analysis/Fourier/CosineTauberian/` form one coherent
+The five modules under `BranchProc/Analysis/Fourier/CosineTauberian/` form one coherent
 analysis API: `FrequencyAverage` proves uniform coercivity of the averaged
 cosine defect; `Kernel` defines and bounds the sinc kernel; `Inversion`
 identifies its compactly supported cubic Fourier profile; `Mellin` derives
@@ -17669,7 +17669,7 @@ modules by root are Probability (1,129), Combinatorics (123), MeasureTheory
 
 ## Positive-definite and Fourier representation audit (2026-10-28)
 
-`Analysis/Fourier/PositiveDefinite.lean` and
+`BranchProc/Analysis/Fourier/PositiveDefinite.lean` and
 `ConditionallyPositiveDefinite/{Basic,Schoenberg}.lean` define complete,
 group-level APIs: finite quadratic-form positive definiteness, its zero-sum
 conditional version, and the Schoenberg exponential theorem. They remain
@@ -17679,7 +17679,7 @@ function-level positive-definite, conditionally positive-definite, or
 Schoenberg interface.
 
 The Bochner representation is organized as one public entry,
-`Analysis/Fourier/Bochner/Theorem.lean`, with three proof stages under
+`BranchProc/Analysis/Fourier/Bochner/Theorem.lean`, with three proof stages under
 `Bochner/Lemmas/`. A source scan confirmed that every top-level declaration in
 those three support modules is `private`, so the `Lemmas/` boundary matches
 their one-theorem role. The public theorem now cites S. Bochner, “A theorem on
@@ -17708,8 +17708,8 @@ modules by root are Probability (1,129), Combinatorics (123), MeasureTheory
 
 ## Special-function and finite-sum audit (2026-10-28)
 
-Seven modules under `Analysis/SpecialFunctions/` and
-`Analysis/SpecificLimits/` were reviewed. Their single-result modules still
+Seven modules under `BranchProc/Analysis/SpecialFunctions/` and
+`BranchProc/Analysis/SpecificLimits/` were reviewed. Their single-result modules still
 contain general analytic statements used by clients: the real-parameter
 complex-exponential derivative limit has two Lévy–Khintchine clients; the
 real logarithmic-ceiling inequality has two Galton–Watson clients; and the
@@ -17753,7 +17753,7 @@ modules by root are Probability (1,129), Combinatorics (123), MeasureTheory
 ## Regular-variation proof-route review (2026-10-28)
 
 The eight previously partial proof-route reviews in
-`Analysis/Asymptotics/RegularVariation/` are now reconciled against the actual
+`BranchProc/Analysis/Asymptotics/RegularVariation/` are now reconciled against the actual
 Lean derivations and the cited results in Bingham, Goldie, and Teugels,
 *Regular Variation* (Cambridge University Press, 1987), Chapter 1. The
 bibliographic chapter record is available from [Cambridge University
@@ -17786,8 +17786,8 @@ remaining ledger gaps.
 
 At this checkpoint, 215 of the 1,588 production modules have all semantic
 review axes complete, leaving 1,373 modules with at least one outstanding
-review axis. The remaining rows are in `Probability` (1,129), `Combinatorics`
-(123), `MeasureTheory` (65), and `Topology` (56); `Analysis` now has no
+review axis. The remaining rows are in `Probability` (1,129), `BranchProc.Combinatorics`
+(123), `MeasureTheory` (65), and `Topology` (56); `BranchProc.Analysis` now has no
 semantic review gaps. The ledger records a passing Lake build and structural
 scan for all 1,588 production modules. A fresh source/ledger comparison is
 exact, the production tree has no same-parent Lean-file/directory name
@@ -17795,7 +17795,7 @@ collisions, and no production directory has more than eight direct Lean files.
 
 ## Continuous-map path API and import-boundary review (2026-10-28)
 
-The three reviewed modules remain at `Topology/ContinuousMap/`. The pinned
+The three reviewed modules remain at `BranchProc/Topology/ContinuousMap/`. The pinned
 Mathlib [Arzelà–Ascoli API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/UniformSpace/Ascoli.html)
 provides the general compactness theorem. `Compactness.lean` supplies path
 modulus and multiscale oscillation criteria that turn into its equicontinuity,
@@ -17809,7 +17809,7 @@ found no matching last-zero or finite corridor-cover API.
 the last zero, its measurable threshold functional, and the affine terminal
 path transform. This keeps path geometry and measurability in topology while
 the Brownian path law and meander distribution remain under
-`Probability/Process/Brownian/Meander`. The transform's relation to Donald L.
+`BranchProc/Probability/Process/Brownian/Meander`. The transform's relation to Donald L.
 Iglehart, “Functional Central Limit Theorems for Random Walks Conditioned to
 Stay Positive” (1974), Section 3, is identified in the module header and
 matches the implemented last-zero, terminal-rescaling, and absolute-value
@@ -17826,7 +17826,7 @@ than replace them.
 The import audit moved Arzelà–Ascoli, compactness proof support, proper-map
 projection, evaluation, Borel order, arithmetic measurability, and the finite
 grid/floor proof dependencies to ordinary imports where they support proofs
-only. The direct caller `Topology/ContinuousMap/LastSignChange.lean` now
+only. The direct caller `BranchProc/Topology/ContinuousMap/LastSignChange.lean` now
 imports `Mathlib.MeasureTheory.Constructions.BorelSpace.Order` itself for its
 use of `measurable_of_Ioi`, instead of relying on a transitive public import.
 All three owner modules and their 13 direct production callers passed a
@@ -17837,7 +17837,7 @@ record.
 
 After the ContinuousMap audit, the current semantic review count is 218 of
 1,588 modules, with 1,370 gaps. The remaining rows are `Probability` 1,129,
-`Combinatorics` 123, `MeasureTheory` 65, and `Topology` 53; `Analysis` remains
+`BranchProc.Combinatorics` 123, `MeasureTheory` 65, and `Topology` 53; `BranchProc.Analysis` remains
 fully reviewed. These are module-axis gaps rather than structural-scan or
 recorded build failures.
 
@@ -17977,7 +17977,7 @@ successfully with their full dependency chain (2,175 Lake jobs).
 
 ## Càdlàg foundations and terminal-left path ownership (2026-10-28)
 
-The generic `Topology/Cadlag` interfaces were reviewed together. `Oscillation`
+The generic `BranchProc/Topology/Cadlag` interfaces were reviewed together. `Oscillation`
 owns left- and right-sided local oscillation bounds; `Jump` owns finite
 large-jump and countable-discontinuity results, with its selection and cover
 steps private in the defining module; `Range` owns the path-valued constraint
@@ -18000,8 +18000,8 @@ matching theorem in the pinned Mathlib source and are derived from local
 oscillation bounds and compactness.
 
 `terminalLeftPath` and the $D_0$ endpoint subspace moved from the `Cadlag`
-root into `Topology/Cadlag/Skorokhod/Path/TerminalLeft.lean`, matching the
-`Skorokhod` namespace and path-space semantics. The transformation now works
+root into `BranchProc/Topology/Cadlag/Skorokhod/Path/TerminalLeft.lean`, matching the
+`BranchProc.Skorokhod` namespace and path-space semantics. The transformation now works
 for any topological state type. The theorem that it maps every càdlàg path
 into $D_0$ states the T₂ assumption needed for uniqueness of the left limit;
 real-valued Borel measurability stays with its `MeasureTheory` owner. The
@@ -18036,20 +18036,20 @@ identifies rational-coordinate corridor events with full càdlàg path events,
 from the generic metric cutoff. The path-gluing module had no source importers
 or named callers, so `Corridor/Gluing.lean` and its unused event interface were
 removed. The duplicate `straightPath` construction was removed in favor of the
-existing `Skorokhod.linearPath` API; the generic continuous path remains in
-`Topology/ContinuousMap/LinearPath.lean`, and J₁ estimates remain in
-`Topology/Cadlag/Skorokhod/Path/Linear.lean`. The unused whole-path rational
+existing `BranchProc.Skorokhod.linearPath` API; the generic continuous path remains in
+`BranchProc/Topology/ContinuousMap/LinearPath.lean`, and J₁ estimates remain in
+`BranchProc/Topology/Cadlag/Skorokhod/Path/Linear.lean`. The unused whole-path rational
 corridor wrapper was also removed.
 
 To keep the rational-coordinate extension at the right abstraction level,
-`IsCadlag.range_subset_of_dense` now lives in `Topology/Cadlag/Range.lean`:
+`IsCadlag.range_subset_of_dense` now lives in `BranchProc/Topology/Cadlag/Range.lean`:
 for a càdlàg path, a closed range constraint holding on a dense set of times
 that contains $\top$ holds throughout the path range. The pinned Mathlib
 revision `380f2aafb622cb2c1c93dac545b6389083c68c51` supplies the generic
 `IsCadlag` right-continuity API and the metric distance-to-set continuity and
 closure criteria, but not this dense-time closed-range extension. The generic
 bounded open-set cutoff $x\mapsto\min(1,\operatorname{dist}(x,s^c))$ now
-lives in `Topology/MetricSpace/Cutoff.lean`; the Skorokhod weights specialize
+lives in `BranchProc/Topology/MetricSpace/Cutoff.lean`; the Skorokhod weights specialize
 it. See the official [Mathlib càdlàg API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Cadlag.html)
 and [metric distance API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/HausdorffDistance.html).
 
@@ -18069,7 +18069,7 @@ The finite step-corridor tree is a coherent deterministic path-space API.
 `Boundary/Basic` owns finite right-continuous boundaries and their endpoint
 traces; `Boundary/Partition` forms the shared knot grid and exact open cells;
 `Basic` defines the M₁/M₂ path classes and characterizes continuous
-admissibility; `ContinuousBoundary` and `UniformGrid` give the continuous
+admissibility; `ContinuousBoundary` and `BranchProc.UniformGrid` give the continuous
 boundary approximation; `Partition/{LowerCores,LowerGeometry}` construct the
 finite endpoint cores and strict inner cell bounds; and `TerminalWindow`
 names the concrete one-jump corridor used by its energy and discrete
@@ -18136,7 +18136,7 @@ Lake jobs.
 
 The abstraction review of `Oscillation/Basic.lean` remains open: its
 real-valued pairwise oscillation predicate duplicates the corresponding
-predicate in `Probability/Process/RandomWalk/Path/Event/Oscillation.lean`,
+predicate in `BranchProc/Probability/Process/RandomWalk/Path/Event/Oscillation.lean`,
 while Mathlib's `Metric.ediam` provides the generic range-diameter API. This
 requires a joint interface decision before that row is marked complete.
 
@@ -18165,8 +18165,8 @@ interfaces. All five direct Lake targets passed together (2,053 jobs).
 ## Metric-valued oscillation ownership and current inventory (2026-10-28)
 
 The duplicate real-valued pairwise oscillation predicates have been replaced by
-`Topology/MetricSpace/Oscillation.lean`. Its generic
-`Metric.OscillationBounded` predicate applies to any function into a
+`BranchProc/Topology/MetricSpace/Oscillation.lean`. Its generic
+`BranchProc.Metric.OscillationBounded` predicate applies to any function into a
 pseudo-metric space and is connected to Mathlib's extended range diameter API
 [`Metric.ediam`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/EMetricSpace/Diam.html).
 Skorokhod tubes, finite random-walk block events, and continuous-path corridor
@@ -18178,7 +18178,7 @@ conversion explicitly.
 The production source inventory and `MODULE_AUDIT_LEDGER.csv` now agree at
 1,593 modules, with no missing or stale ledger rows. The structural scan finds
 no same-parent Lean-file/directory name collisions; the largest directory has
-seven direct Lean files (`Topology/Cadlag`). All modules have a recorded
+seven direct Lean files (`BranchProc/Topology/Cadlag`). All modules have a recorded
 structural pass and Lake pass. Of the production files, 1,528 use the Lean
 `module` system and 65 remain legacy files. A direct-import scan finds 30 of
 the legacy files depend on local non-module files; the remaining 35 have no
@@ -18208,7 +18208,7 @@ owners and direct clients pass a focused Lake build of 3,321 jobs.
 The Brownian meander last-zero construction and its law/support results remain
 public in `Brownian/Meander`, while the three one-use conditioned-transition
 meander steps remain under `Transition/Lemmas/Meander`. Generic interval and
-running minima remain in `Probability/Process/Path/Extrema`; Brownian
+running minima remain in `BranchProc/Probability/Process/Path/Extrema`; Brownian
 atomlessness remains in `Brownian/Reflection/Path`. These placements were
 checked against the pinned Mathlib path and Brownian APIs and the cited
 Bolthausen, Iglehart, and thesis proof steps. The last-sign-change proof-route
@@ -18304,7 +18304,7 @@ the formulas and formalization status of Theorems 1--4. Its 103-module subtree
 has 11 modules with all four semantic review axes complete, 25 with at least
 one semantic axis pending, and 67 with partial reviews only.
 The killed-kernel/branching-walk path identity now belongs to
-`Probability/BranchingRandomWalk/Walk/Path/RademacherFiniteInterval.lean`.
+`BranchProc/Probability/BranchingRandomWalk/Walk/Path/RademacherFiniteInterval.lean`.
 Its reusable lower-level dependencies are Mathlib's
 `Kernel.comp_apply` and `Kernel.pow_add_apply_eq_lintegral` in
 `Mathlib/Probability/Kernel/Composition/Comp.lean`; these provide generic
@@ -18320,7 +18320,7 @@ organize distinct mathematical interfaces; the wider review of the full
 ### Public-interface boundary corrections (2026-10-28)
 
 The moving-partition step-path family and its approximation identity now live in
-`Topology/Cadlag/Skorokhod/Compactness/MovingPartition.lean`. They are complete
+`BranchProc/Topology/Cadlag/Skorokhod/Compactness/MovingPartition.lean`. They are complete
 path-space interfaces used by compactness criteria and the separability proof,
 so keeping them in `Compactness/Lemmas` hid useful declarations. The public
 countable-dense-set theorem now lives in `Path/Separable.lean`; only the
@@ -18328,7 +18328,7 @@ countable parameter construction remains under `Path/Lemmas/Separable.lean`.
 
 The metric-valued large-jump separation and oscillation consequences now live
 in the public semantic module
-`Topology/Cadlag/Skorokhod/Oscillation/DoubleExcursion/JumpControl.lean`;
+`BranchProc/Topology/Cadlag/Skorokhod/Oscillation/DoubleExcursion/JumpControl.lean`;
 they are reusable pathwise results. Mogulskii's one-use stable return-block
 proof chain remains under `Lower/Lemmas/StableReturnBlocks.lean`, while the
 rate-bound helpers are named `Lemmas/EndpointCLT.lean` and
@@ -18467,7 +18467,7 @@ The stable discrete escape-rate chain is now included in the semantic audit.
 `EscapeRateLowerBound.lean` is a complete public theorem interface; its
 real-log consequence and reserved-terminal-bridge count remain private proof
 support under `Lemmas/` and `Lemmas/Partition/`. The general quotient
-block-count theorem remains at `Analysis/Asymptotics/Scale/Block/Count.lean`.
+block-count theorem remains at `BranchProc/Analysis/Asymptotics/Scale/Block/Count.lean`.
 The three modules' ownership, imports, abstraction boundary, and citations have
 been reviewed; comparison with Mogul'skii, Theorem 1, equation (15), remains
 partial at the detailed proof-route level. The path-class and escape-rate
@@ -18499,7 +18499,7 @@ The horizontal-tube directory now has no modules with pending placement,
 abstraction, citation, or proof-route review. The conditional-product adapter
 used only by the endpoint-window block assembly is under
 `HorizontalTube/Blocks/Lemmas/`; the generic sequential conditional-block
-product theorem remains at `Probability/Process/Filtration/ConditionalBlocks`.
+product theorem remains at `BranchProc/Probability/Process/Filtration/ConditionalBlocks`.
 The block upper bounds remain public at their horizontal-tube owner, while
 finite-variance partition parameters and rate selection remain under
 `FiniteVarianceUpper/Lemmas/`. Donsker-based diffusive estimates identify
@@ -18584,7 +18584,7 @@ complete reusable statements; the finite-population bounds and independent
 field expansions are internal proof support in the sole `Lemmas/` subtree.
 The former Galton--Watson `Growth.lean` was subsequently reviewed separately;
 its process-independent results now live in
-`Probability/MeasureTheory/Moments/SecondMomentGrowth.lean`, while the
+`BranchProc/Probability/MeasureTheory/Moments/SecondMomentGrowth.lean`, while the
 finite-slot specialization remains in `BoundedGrowth.lean`. Both removed
 module paths have no compatibility aliases. The first focused build compiled
 the six moment modules and their initial clients (3,217 Lake jobs).
@@ -18621,7 +18621,7 @@ sequence, and the moment identities
 $\mathbb E Z_n=\rho^n$ and
 $M_{n+1}=\rho^2M_n+v\rho^n$. They therefore express a general probability
 consequence of a geometric second-moment recursion. The generic result now
-lives in `Probability/MeasureTheory/Moments/SecondMomentGrowth.lean`; the
+lives in `BranchProc/Probability/MeasureTheory/Moments/SecondMomentGrowth.lean`; the
 finite-slot process proof is in `GaltonWatson/BoundedGrowth.lean`. The old
 module and old theorem names were removed, and all production clients now
 import the general owner directly.
@@ -18653,7 +18653,7 @@ audit and final pull-request merge remain outstanding.
 
 ## Measure-theoretic probability subtree audit (2026-10-28)
 
-Reviewed the modules under `Probability/MeasureTheory/{Asymptotics,Convergence,
+Reviewed the modules under `BranchProc/Probability/MeasureTheory/{Asymptotics,Convergence,
 Moments,SmallValue}` and the sibling `FiniteProduct.lean` against their
 mathematical statements, direct production clients, source citations, and the
 pinned Mathlib APIs. The complete rate-transfer, moment-convergence,
@@ -18766,7 +18766,7 @@ audit remains unfinished.
 ## Cyclic-rotation core audit (2026-10-28)
 
 The four modules under
-`Probability/Process/RandomWalk/Fluctuation/SparreAndersen/Rotation/` now have
+`BranchProc/Probability/Process/RandomWalk/Fluctuation/SparreAndersen/Rotation/` now have
 complete placement, abstraction, citation, and proof-route reviews. `Basic.lean`
 owns the cyclic-survival event and its measurable coordinate-permutation
 representation; `Cover.lean` states the generic finite-vector event cover;
@@ -18777,7 +18777,7 @@ cover was removed. Its more general finite-vector theorem remains public.
 
 The proof reuses Mathlib's finite-product coordinate-permutation interface,
 `Measure.pi_map_piCongrLeft`, and the repository's generic
-`Fin.measurable_partialSum` theorem. The cyclic survival event and its
+`BranchProc.Fin.measurable_partialSum` theorem. The cyclic survival event and its
 random-walk probability inequalities have no matching Mathlib specialization.
 The source is Bauer, Godrèche, and Luck, *Statistics of persistent events in
 the binomial random walk: Will the drunken sailor hit the sober man?*,
@@ -18801,7 +18801,7 @@ unfinished.
 
 The cyclic-gap construction has been moved out of the random-walk probability
 tree because it depends only on finite cyclic indexing, finite sequences, and
-positive compositions. `Combinatorics/Sequence/CyclicGap/Basic.lean` defines
+positive compositions. `BranchProc/Combinatorics/Sequence/CyclicGap/Basic.lean` defines
 the gaps, their coordinate blocks, and the associated composition;
 `Reindex.lean` exposes the marked-composition bijection and the weighted sum
 identity for every commutative semiring. The inverse-map proof chain is
@@ -18811,7 +18811,7 @@ equivalence, while the cyclic-subset/marked-final-gap correspondence is the
 additional combinatorial result. See [Mathlib's Composition API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Composition.html).
 
 The probability-specific endpoint identities remain under
-`Probability/Process/RandomWalk/Fluctuation/SparreAndersen/Composition/`:
+`BranchProc/Probability/Process/RandomWalk/Fluctuation/SparreAndersen/Composition/`:
 `InclusionExclusion.lean`, `CyclicGapSum.lean`, and
 `EndpointProbability.lean`. The latter replaces the former generic filename
 `Formula.lean`. Its three block-event, measure, and IID-factorization proof
@@ -19185,13 +19185,13 @@ On 2026-10-29, the abstract exploration coordinate modules were audited.
 `Abstract/AddressFiltration`; the past, future, and descendant spaces specialize it.
 `Abstract/Exploration/Space` keeps the reusable order and independence
 theorems and imports their semantic owner directly. The fixed-family subtree
-law now uses `Combinatorics.UlamHarris.RootIndexed.appendAddresses_injective`
+law now uses `BranchProc.Combinatorics.UlamHarris.RootIndexed.appendAddresses_injective`
 through a `Unit` root label; its one-use specialized public wrapper was
 removed. The abstract subtree-field base file was renamed from `Property` to
 `Subtree`; all direct importers were updated with no compatibility alias. The
 focused build of the coordinate, exploration, subtree-vector, and
 RootIndexed factorization modules passed with 3,156 Lake jobs. The generic
-partition result now lives at `MeasureTheory/Measure/Partition`; it states
+partition result now lives at `BranchProc/MeasureTheory/Measure/Partition`; it states
 that countable disjoint families with `P(B i) = P(A i) * c` satisfy
 `P(⋃ i, B i) = P(⋃ i, A i) * c`. It composes Mathlib's `measure_iUnion` and
 `ENNReal.tsum_mul_right` APIs and is used in nine factorization modules,
@@ -19238,7 +19238,7 @@ the Lean module header and none has `public import`, an exposed public section,
 or an explicit public declaration.
 
 The scan found that
-`Probability/BranchingRandomWalk/Genealogy/Exploration/Abstract/Lemmas/SelectionCell.lean`
+`BranchProc/Probability/BranchingRandomWalk/Genealogy/Exploration/Abstract/Lemmas/SelectionCell.lean`
 only defined the one-line cell
 $A\cap\{\omega\mid \operatorname{chosen}(\omega)=u\}$ used by the two
 selected-subtree proof modules. The definition now appears privately in those
@@ -19247,7 +19247,7 @@ and their direct importers passed a focused build of 3,173 Lake jobs.
 
 ## Entrance proof-support abstraction check (2026-10-29)
 
-Reviewed `Probability/Process/RandomWalk/SmallDeviation/Entrance/Lemmas/Rotation/FinitePath.lean`,
+Reviewed `BranchProc/Probability/Process/RandomWalk/SmallDeviation/Entrance/Lemmas/Rotation/FinitePath.lean`,
 which is imported by three entrance-estimate modules. It defines the finite
 increment-vector encoding used to place a normalized walk in the càdlàg path
 space, its grid-knot evaluation, and the linear-path ball event used by the
@@ -19291,7 +19291,7 @@ import path retained.
 
 ## Paving finite-union representation audit (2026-10-29)
 
-`MeasureTheory/Analytic/Paving/Lemmas/FiniteUnion.lean` converts the public
+`BranchProc/MeasureTheory/Analytic/Paving/Lemmas/FiniteUnion.lean` converts the public
 finite-set representation of `supClosure` membership into a family indexed by
 a finite subset of `ℕ`. The general set-indexed characterization remains in
 the paving API; this form supports the arguments in `Paving/Projection.lean`
@@ -19318,8 +19318,8 @@ come from the earlier row-level snapshot because the CSV ledger's per-module
 status values have not yet been reconciled with the audit records.
 
 The path inventory itself reconciles exactly. During this pass, the detailed
-records for the six `Analysis/Asymptotics/Power/` modules, eight
-`Analysis/Asymptotics/RegularVariation/` modules, and two metric-space modules
+records for the six `BranchProc/Analysis/Asymptotics/Power/` modules, eight
+`BranchProc/Analysis/Asymptotics/RegularVariation/` modules, and two metric-space modules
 were restored to their CSV rows, including their build and review references.
 The ledger now records 23 reviewed, 11 partial, and 1,568 pending modules; those totals still conflict
 with the last comprehensive audit snapshot above. The per-module ledger needs
@@ -19328,7 +19328,7 @@ completion count.
 
 ## Metric-space cutoff and oscillation audit (2026-10-29)
 
-`Topology/MetricSpace/Oscillation.lean` gives the pointwise function interface
+`BranchProc/Topology/MetricSpace/Oscillation.lean` gives the pointwise function interface
 for pairwise metric bounds and connects it to Mathlib's `Metric.ediam` on the
 range. Mathlib already owns the set-level diameter API, while path-space,
 continuous-path, and random-walk clients use the function-level predicate.
@@ -19336,7 +19336,7 @@ This is a general reusable interface, so it stays at the metric-space layer.
 The affected owners and direct clients passed the previously recorded 4,134-job
 Lake build.
 
-`Topology/MetricSpace/Cutoff.lean` owns the generic clipped distance to the
+`BranchProc/Topology/MetricSpace/Cutoff.lean` owns the generic clipped distance to the
 complement of an open set; Skorokhod corridor weights specialize it. The pinned
 Mathlib API supplies `infDist` and its continuity. The hypothesis that the
 complement is nonempty in `openSetCutoff_pos_iff` is required by the current
@@ -19357,7 +19357,7 @@ row-level restoration rather than a new global semantic audit.
 
 ## Canonical branching-property module boundary (2026-10-29)
 
-`Probability/BranchingRandomWalk/BranchingProperty.lean` states the canonical
+`BranchProc/Probability/BranchingRandomWalk/BranchingProperty.lean` states the canonical
 i.i.d. specialization of the selected root-indexed fresh-field law. It is a
 complete public branching-property result, rather than an intermediate step
 for one proof. Its two direct dependencies already use Lean's `module`
@@ -19369,7 +19369,7 @@ files among the 1,602 production modules.
 
 ## Coupling tail-comparison module boundary (2026-10-29)
 
-`Probability/Coupling/Tail.lean` specializes the general measurable-upper-set
+`BranchProc/Probability/Coupling/Tail.lean` specializes the general measurable-upper-set
 comparison from `Order.lean` to the real upper tail `Set.Ici threshold`.
 Together with `Basic.lean` and `Order.lean`, it forms the coupling API recorded
 in the 2026-10-26 abstraction review. Its direct dependency already used the
@@ -19382,7 +19382,7 @@ finds 1,550 module-header files and 52 remaining legacy files.
 
 ## Finite-cloud endpoint-order module boundary (2026-10-29)
 
-``Combinatorics/BranchingWalk/Selection/`Coupling/EndpointMinimum.lean` gives
+``BranchProc/Combinatorics/BranchingWalk/Selection/`Coupling/EndpointMinimum.lean` gives
 the finite-population consequence of an injective slice-dominating map:
 the target cloud's minimum observed value is at most the source minimum, and
 the corresponding upper-tail event transfers to the source. The statements
@@ -19397,7 +19397,7 @@ with 1,910 Lake jobs. The current production module-system count is 1,551, with
 
 ## Stable escape-rate law-invariance module boundary (2026-10-29)
 
-`Probability/Process/Stable/SmallDeviation/EscapeRate/Law.lean` proves that
+`BranchProc/Probability/Process/Stable/SmallDeviation/EscapeRate/Law.lean` proves that
 two limits of the rational-range log rate are equal when the stable processes
 have the same increment law. The proof first identifies the rate functions
 pointwise using the rational-range probability identity, then applies
@@ -19412,11 +19412,11 @@ status reconstruction still incomplete.
 
 ## Stable constant-corridor rate module audit (2026-10-29)
 
-`Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor/ConstantCorridorRate.lean` proves the complete logarithmic rate for every fixed finite corridor with `lower < 0 < upper`. It reuses `exists_tendsto_log_scaledConstantCorridorEvent` and the existing `M₂` energy of `constantBounds`; the statement carries eventual positivity and null-measurability as well as the limit. It is a complete parameterized stable-corridor result. Its stable-clock and Lévy-process hypotheses place it under the stable-process small-deviation owner, even though its only current downstream importer is a regression example. The two direct imports are public because their stable-rate and corridor-energy declarations occur in the exported theorem statement. The file now uses Lean's `module` syntax. Its focused target built successfully with 3,440 Lake jobs.
+`BranchProc/Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor/ConstantCorridorRate.lean` proves the complete logarithmic rate for every fixed finite corridor with `lower < 0 < upper`. It reuses `exists_tendsto_log_scaledConstantCorridorEvent` and the existing `M₂` energy of `constantBounds`; the statement carries eventual positivity and null-measurability as well as the limit. It is a complete parameterized stable-corridor result. Its stable-clock and Lévy-process hypotheses place it under the stable-process small-deviation owner, even though its only current downstream importer is a regression example. The two direct imports are public because their stable-rate and corridor-energy declarations occur in the exported theorem statement. The file now uses Lean's `module` syntax. Its focused target built successfully with 3,440 Lake jobs.
 
 ## Stable corridor and terminal-left module-boundary audit (2026-10-29)
 
-`Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor/ConstantCorridorRate.lean` is now a module-system file. Its two direct imports are public because the exported fixed-boundary stable-rate theorem uses both the generic stable-rate result and the `M₂` corridor-energy interface. The target built with 3,440 Lake jobs, and `BranchingProcessTest/Mogulskii/Rates/PathClassRate.lean` compiled against it.
+`BranchProc/Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor/ConstantCorridorRate.lean` is now a module-system file. Its two direct imports are public because the exported fixed-boundary stable-rate theorem uses both the generic stable-rate result and the `M₂` corridor-energy interface. The target built with 3,440 Lake jobs, and `BranchingProcessTest/Mogulskii/Rates/PathClassRate.lean` compiled against it.
 
 Three additional leaf modules with no direct legacy-module dependencies were migrated: `Mogulskii/Gaussian/Path/ExplicitRate.lean`, `Mogulskii/Stable/Discrete/TerminalLeft/PathClass/InnerOuter.lean`, and `Mogulskii/Stable/Discrete/TerminalLeft/Realization.lean`. Their mathematical declarations remain at their existing owners. Signature dependencies are public imports; `Measure.innerMeasure` is now imported explicitly where it appears in the exposed conclusions, while stable-rate transfer and path-limit adapters used only by proofs are ordinary imports. The latter two failed their first module-system build because legacy transitive imports had supplied these names implicitly; after adding the direct imports, both targets built successfully in a 3,926-job Lake invocation, and the explicit Gaussian-rate target built in the preceding 4,120-job invocation. These are module-boundary migrations; their full mathematical proof and client audits remain open. The working-tree inventory now has 1,556 module-system files and 46 legacy files among 1,602 production modules.
 
@@ -19426,28 +19426,28 @@ Three additional leaf modules with no direct legacy-module dependencies were mig
 
 ## Selection coupling module and declaration audit (2026-10-29)
 
-The three files in `Probability/BranchingRandomWalk/Selection/Coupling/` state distinct complete pathwise comparisons: a capacity-bounded source against the root-indexed selected population, a labelled single-root step trial against a multi-root selected population, and a causal retained cloud against a finite target's first-$N$ cloud. The generic equal-rank and cloud-order foundations remain with their existing semantic owners; these are branching-specific endpoints, so no new generic API was introduced. They remain visible outside `Lemmas/`. The old docstrings omitted exact names for several public declarations; all three now list exact Lean names and state their mathematical conditions. Their direct dependency closure migrated to module syntax with public imports only for declarations appearing in exposed APIs; field construction details remain ordinary imports. All three targets built successfully with 3,330 Lake jobs, and the production `SplitSchedule/Field/Coupling.lean` importer built successfully with 3,338 jobs. A full comparison of these specialized statements against other general coupling abstractions remains part of the ongoing semantic audit.
+The three files in `BranchProc/Probability/BranchingRandomWalk/Selection/Coupling/` state distinct complete pathwise comparisons: a capacity-bounded source against the root-indexed selected population, a labelled single-root step trial against a multi-root selected population, and a causal retained cloud against a finite target's first-$N$ cloud. The generic equal-rank and cloud-order foundations remain with their existing semantic owners; these are branching-specific endpoints, so no new generic API was introduced. They remain visible outside `Lemmas/`. The old docstrings omitted exact names for several public declarations; all three now list exact Lean names and state their mathematical conditions. Their direct dependency closure migrated to module syntax with public imports only for declarations appearing in exposed APIs; field construction details remain ordinary imports. All three targets built successfully with 3,330 Lake jobs, and the production `SplitSchedule/Field/Coupling.lean` importer built successfully with 3,338 jobs. A full comparison of these specialized statements against other general coupling abstractions remains part of the ongoing semantic audit.
 
 ## Affine-corridor spine second-moment interface (2026-10-29)
 
-`Probability/BranchingRandomWalk/Spine/Tube/Corridor/SecondMoment.lean` exposes the exact identity between the second moment of the generation-$N$ affine-corridor count, its first moment, and the sum of ordered-pair contributions indexed by the MRCA generation. Its `PairBound` dependency owns the contribution appearing in the statement, so the file uses a public import. This is a complete branching-spine theorem rather than a one-use proof step; it stays outside `Lemmas/` beside the corridor pair-bound module. The focused target built successfully with 3,251 Lake jobs.
+`BranchProc/Probability/BranchingRandomWalk/Spine/Tube/Corridor/SecondMoment.lean` exposes the exact identity between the second moment of the generation-$N$ affine-corridor count, its first moment, and the sum of ordered-pair contributions indexed by the MRCA generation. Its `PairBound` dependency owns the contribution appearing in the statement, so the file uses a public import. This is a complete branching-spine theorem rather than a one-use proof step; it stays outside `Lemmas/` beside the corridor pair-bound module. The focused target built successfully with 3,251 Lake jobs.
 
 ## Restart trial geometric first-moment result (2026-10-29)
 
-`Probability/BranchingRandomWalk/Restart/Trial/GeometricFirstMoment.lean` contains two complete reserve-cycle results: a failed-generation positive-displacement expectation bound for any fixed positive-probability cutoff, and an existence theorem selecting a cutoff with positive split probability under the stated offspring assumptions. The first specializes the generic IID geometric-reward bound; the second adds the branching reserve selection's cutoff existence. These declarations remain together under `Restart/Trial/` as one coherent cycle-cost API, rather than as two one-line files or proof-only lemmas. The module docstring now lists both exact Lean names. The generic reward-term object and reserve-event/offspring types are public dependencies; the imported generic reward estimate is used only in the proof. The target built successfully with 3,148 Lake jobs.
+`BranchProc/Probability/BranchingRandomWalk/Restart/Trial/GeometricFirstMoment.lean` contains two complete reserve-cycle results: a failed-generation positive-displacement expectation bound for any fixed positive-probability cutoff, and an existence theorem selecting a cutoff with positive split probability under the stated offspring assumptions. The first specializes the generic IID geometric-reward bound; the second adds the branching reserve selection's cutoff existence. These declarations remain together under `Restart/Trial/` as one coherent cycle-cost API, rather than as two one-line files or proof-only lemmas. The module docstring now lists both exact Lean names. The generic reward-term object and reserve-event/offspring types are public dependencies; the imported generic reward estimate is used only in the proof. The target built successfully with 3,148 Lake jobs.
 
 ## Fixed and adaptive equal-rank product-law modules (2026-10-29)
 
-`Probability/BranchingRandomWalk/Coupling/Rank/{Law,Adaptive}.lean` now use the module system. `Law.lean` states the fixed rank-installation identity with generic pasting and the resulting product-law preservation; `Adaptive.lean` states the past-measurable, generation-$n$ splice law. These are complete probability interfaces with distinct fixed and adaptive hypotheses, so they remain at `Coupling/Rank/` outside `Lemmas/`. Their module headers now list exact declaration names and equations. The direct rank-choice and product-field-law owners are public imports. Both focused targets built successfully in a 3,168-job Lake invocation.
+`BranchProc/Probability/BranchingRandomWalk/Coupling/Rank/{Law,Adaptive}.lean` now use the module system. `Law.lean` states the fixed rank-installation identity with generic pasting and the resulting product-law preservation; `Adaptive.lean` states the past-measurable, generation-$n$ splice law. These are complete probability interfaces with distinct fixed and adaptive hypotheses, so they remain at `Coupling/Rank/` outside `Lemmas/`. Their module headers now list exact declaration names and equations. The direct rank-choice and product-field-law owners are public imports. Both focused targets built successfully in a 3,168-job Lake invocation.
 
 ## Causal selected-population product-law family (2026-10-29)
 
-The four modules in `Probability/BranchingRandomWalk/Selection/NSelection/Law/Causal/` now compile with the module system: `SelectedPopulation.lean` constructs the finite causal first-$N$ source and proves slice finiteness/cardinality, `Selection.lean` handles a general causal finite-selection mechanism, `StepSelection.lean` specializes to a measurable time-homogeneous step rule, and `NestedRoots.lean` proves the almost-sure injection for nested root sets. These files state complete source, law, or coupling interfaces and remain together under `Law/Causal/`, outside `Lemmas/`. Their direct API owners are public imports. The four focused targets built with 3,372 Lake jobs; `EndpointDeviation/Roots/Monotonicity.lean`, a direct nested-root client, also built with 3,366 jobs. Full mathematical and Mathlib abstraction review remains in progress.
+The four modules in `BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/Law/Causal/` now compile with the module system: `SelectedPopulation.lean` constructs the finite causal first-$N$ source and proves slice finiteness/cardinality, `Selection.lean` handles a general causal finite-selection mechanism, `StepSelection.lean` specializes to a measurable time-homogeneous step rule, and `NestedRoots.lean` proves the almost-sure injection for nested root sets. These files state complete source, law, or coupling interfaces and remain together under `Law/Causal/`, outside `Lemmas/`. Their direct API owners are public imports. The four focused targets built with 3,372 Lake jobs; `EndpointDeviation/Roots/Monotonicity.lean`, a direct nested-root client, also built with 3,366 jobs. Full mathematical and Mathlib abstraction review remains in progress.
 
 
 ## Finite first-split completion proof boundary (2026-10-29)
 
-`Probability/BranchingRandomWalk/Restart/RootedTrial/Completion/FiniteSplit.lean`
+`BranchProc/Probability/BranchingRandomWalk/Restart/RootedTrial/Completion/FiniteSplit.lean`
 now exposes only the complete almost-sure finite-completion theorem. The no-split
 prefix event, measurable depth representative, one-step recursion, and
 almost-sure nonemptiness argument are single-proof support, so they are housed
@@ -19492,7 +19492,7 @@ partial semantic audit pending broader endpoint-family and Mathlib comparison.
 
 ## Finite-sum event expectation bound (2026-10-29)
 
-`Probability/Independence/Integration/Basic.lean` now exposes
+`BranchProc/Probability/Independence/Integration/Basic.lean` now exposes
 `integral_const_add_finset_abs_mul_indicator_le` for a probability measure,
 a finite family of integrable observables, and termwise independence of each
 absolute observable from an event indicator. It states
@@ -19506,7 +19506,7 @@ when \(C,B\ge0\), \(\sum_{i\in s}\int |f_i|\,d\mu\le B\), and
 The theorem belongs with the independent-event integration API: its proof uses
 the finite-sum factorization already stated there, followed by the independent
 product-integral identity supplied by Mathlib. The pinned Mathlib source at
-[Probability/Independence/Integration.lean](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Probability/Independence/Integration.lean)
+[BranchProc/Probability/Independence/Integration.lean](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Probability/Independence/Integration.lean)
 provides the product-integral factorization; its API does not package this
 finite-sum first-moment bound. The former
 `BranchingRandomWalk.Restart.Success.PositiveReward` theorem only specialized
@@ -19523,13 +19523,13 @@ Rebuilt the six reviewed modules `AdaptiveChoice`, `ConditionalIntegral`,
 together; all targets passed in a 3,108-job Lake invocation. Together with
 `Integration/Basic`, whose focused build passed after adding the general
 finite-sum event expectation bound, all seven modules in
-`Probability/Independence/` now have current successful build records. The
+`BranchProc/Probability/Independence/` now have current successful build records. The
 semantic audit entries above remain the source for their abstraction and
 placement decisions.
 
 ## Sequence and IID module build refresh (2026-10-29)
 
-The current `Probability/Sequence/` tree has 14 production modules: three
+The current `BranchProc/Probability/Sequence/` tree has 14 production modules: three
 sequence interfaces and eleven IID modules. The earlier count of 13 predates
 the split of the geometric-reward theorem module into
 `GeometricReward/FirstMoment.lean` and
@@ -19543,7 +19543,7 @@ after the split.
 
 ## Convergence-in-distribution build refresh (2026-10-29)
 
-The current `Probability/ConvergenceInDistribution/` tree contains 13 modules:
+The current `BranchProc/Probability/ConvergenceInDistribution/` tree contains 13 modules:
 six general weak-convergence interfaces, two approximation results, two
 `CadlagPath/` consequences, and three `ContinuousMap/` consequences.
 The earlier 12-module inventory preceded the final càdlàg range-oscillation
@@ -19554,7 +19554,7 @@ path-space results, with no proof-only directory needed in this subtree.
 
 ## Brownian stopping-time independence build refresh (2026-10-29)
 
-Rebuilt all five modules under `Probability/Process/Brownian/Independence/`:
+Rebuilt all five modules under `BranchProc/Probability/Process/Brownian/Independence/`:
 `FiniteStoppingTime`, `FirstPassage`, `FirstPassageGrid`,
 `PastFuturePaths`, and `StoppedPast`. The targets passed in a 3,317-job Lake
 invocation. Lean reported existing `haveI`/`letI` style suggestions in three
@@ -19563,7 +19563,7 @@ were left unchanged pending a focused check of their uses.
 
 ## Random-walk fluctuation ladder build refresh (2026-10-29)
 
-Rebuilt the six modules under `Probability/Process/RandomWalk/Fluctuation/Ladder/`
+Rebuilt the six modules under `BranchProc/Probability/Process/RandomWalk/Fluctuation/Ladder/`
 and `FiniteVarianceSignLimit.lean`. All targets passed in a 3,714-job Lake
 invocation. The ladder ownership, proof-support boundaries, and primary-text
 references remain as recorded in the 2026-10-27 review; the finite-variance
@@ -19586,10 +19586,10 @@ The seven fluctuation targets built successfully in the preceding refresh.
 
 The duplicate finite-prefix calculation in `Rotation/Probability.lean` and
 `Survival/FiniteVarianceLower.lean` is now the generic
-`AdditivePath.partialSum_eq_displacement` theorem under only
-`[AddCommMonoid E]`. Mathlib's pinned finite-sum API provides `Fin.partialSum`
+`BranchProc.AdditivePath.partialSum_eq_displacement` theorem under only
+`[AddCommMonoid E]`. Mathlib's pinned finite-sum API provides `BranchProc.Fin.partialSum`
 and finite-sum/range-sum identities, but no theorem connecting this operation
-to the repository's `AdditivePath.displacement`; the shared bridge belongs
+to the repository's `BranchProc.AdditivePath.displacement`; the shared bridge belongs
 beside the latter definition. The public survival interface now states the
 canonical equivalence between nonnegative finite-vector partial sums and
 `SurvivesNonnegative`, so the two probability arguments use one owner.
@@ -19604,7 +19604,7 @@ part of the public import interface. This follows the existing internal
 `Lemmas/` pattern and preserves the Bauer--Godrèche--Luck, Section 2 equation
 (2.2), and Appendix A proof routes. The cyclic-rotation and composition APIs
 remain at their mathematical owners, with the generic cyclic-gap machinery in
-`Combinatorics/Sequence/CyclicGap/`.
+`BranchProc/Combinatorics/Sequence/CyclicGap/`.
 
 Added or normalized declaration inventory headers in seven production files
 that lacked either `## Public declarations` or `## Internal proof declarations`.
@@ -19626,16 +19626,16 @@ audit remains open.
 
 ## Deterministic scale and sequence asymptotics audit (2026-10-29)
 
-Reviewed the 14 existing modules in `Analysis/Asymptotics/Scale/` and the
+Reviewed the 14 existing modules in `BranchProc/Analysis/Asymptotics/Scale/` and the
 real-valued slow-diagonal interface. The generic square-root ratio theorem
-now lives in `Analysis/Asymptotics/Sequence/SqrtRatio.lean`; it assumes only
+now lives in `BranchProc/Analysis/Asymptotics/Sequence/SqrtRatio.lean`; it assumes only
 nonnegative numerator, eventual positive denominator, and convergence of the
 squared ratio. The pinned Mathlib source supplies continuity and square-root
 identities but no theorem with this ratio interface. The everywhere-positive
 representative used once by the Gaussian finite-partition proof is now local
 to that proof. The real-valued slow-diagonal estimate moved to
-`Analysis/Asymptotics/Sequence/SlowDiagonal.lean`, alongside general
-sequence-limit tools and above its `Order/Filter` selector. All importers and
+`BranchProc/Analysis/Asymptotics/Sequence/SlowDiagonal.lean`, alongside general
+sequence-limit tools and above its `BranchProc/Order/Filter` selector. All importers and
 current ownership documentation were updated without compatibility aliases.
 
 The scale modules were checked for assumptions, clients, public API scope,
@@ -19662,7 +19662,7 @@ proof. The two targets built successfully in 2,079 Lake jobs.
 
 ## Finite-sequence and cyclic-gap combinatorics review (2026-10-29)
 
-Reviewed all six production modules under `Combinatorics/Sequence/` that
+Reviewed all six production modules under `BranchProc/Combinatorics/Sequence/` that
 define balanced schedules, finite sequence blocks, cyclic gaps, and finite
 sequence leaders. `BalancedPartition` supplies a quotient/remainder
 construction used by the Mogulskii partition and finite-variance bridge
@@ -19673,7 +19673,7 @@ the balanced schedule from a horizon and reference length. The canonical
 sequence window and variable-length block-start sum are used by additive-path
 and IID block interfaces.
 
-The cyclic-gap API remains under `Combinatorics/Sequence/CyclicGap/` because
+The cyclic-gap API remains under `BranchProc/Combinatorics/Sequence/CyclicGap/` because
 it defines a probability-independent extension of Mathlib's linear
 composition data: a nonempty subset of `Fin n` determines positive cyclic
 gaps, and a composition with an offset in its last part determines those
@@ -19700,8 +19700,8 @@ open.
 
 ## Special-function and geometric-sum audit (2026-10-29)
 
-Reviewed the six modules in `Analysis/SpecialFunctions/`. The log-ceiling
-statement extends Mathlib's `Real.logb` and natural-target ceiling APIs to a
+Reviewed the six modules in `BranchProc/Analysis/SpecialFunctions/`. The log-ceiling
+statement extends Mathlib's `BranchProc.Real.logb` and natural-target ceiling APIs to a
 real target; the official [log-base API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Log/Base.html)
 contains the base logarithm, its real-power relation, and natural-input
 ceiling results. `Trigonometric/SincBounds.lean` adds two-sided bounds by
@@ -19709,7 +19709,7 @@ ceiling results. `Trigonometric/SincBounds.lean` adds two-sided bounds by
 The spectral sine norm and cosine-power inequality have no matching sampled
 finite-sum or power-bound result in the pinned Mathlib source.
 
-`Analysis/SpecificLimits/Geometric.lean` was removed after checking Mathlib's
+`BranchProc/Analysis/SpecificLimits/Geometric.lean` was removed after checking Mathlib's
 [ordered-field geometric-sum API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Field/GeomSum.html):
 `geom_sum_Ico_le_of_lt_one` gives both rate bounds after shifting the index
 interval. The two spectral clients now use that theorem directly. The immediate
@@ -19744,8 +19744,8 @@ The build emitted existing style and tactic-suggestion messages but no errors.
 
 ## Branching combinatorics semantic audit (2026-10-29)
 
-Reviewed nine modules spanning `Combinatorics/Branching`,
-`Combinatorics/BranchingWalk`, and `Combinatorics/UlamHarris`. The unit-marked
+Reviewed nine modules spanning `BranchProc/Combinatorics/Branching`,
+`BranchProc/Combinatorics/BranchingWalk`, and `BranchProc/Combinatorics/UlamHarris`. The unit-marked
 branching specializations, the projection that forgets spatial marks, and the
 deterministic branching-tree name are complete interfaces used by the probability
 and genealogy layers, so they remain outside `Lemmas/`. Their respective
@@ -19772,7 +19772,7 @@ Reviewed `Basic/Genealogy/{Ancestor,Descendant,GenerationSize}.lean`. The ancest
 relation is the converse of surviving-path descendant reachability and its
 properties reuse the descendant API. Both relations and their generation
 slices are tied to a particular branching walk, so they remain under
-`Combinatorics/BranchingWalk/Basic/Genealogy/` as substantive interfaces.
+`BranchProc/Combinatorics/BranchingWalk/Basic/Genealogy/` as substantive interfaces.
 
 Generalized `generationSlice_finite` and the finite extended-count result to
 root-indexed walks with finite root and child-slot types. The single-root
@@ -19789,10 +19789,10 @@ modules.
 
 ## Root-indexed structural-parent ownership review (2026-10-29)
 
-Reviewed `Combinatorics/UlamHarris/Relation.lean`,
-`Combinatorics/BranchingWalk/Basic/Sibling/ParentSibling.lean`,
-`Combinatorics/BranchingWalk/Population/Genealogy.lean`, and
-`Probability/BranchingRandomWalk/Population/Processes/Causal/Genealogy.lean`.
+Reviewed `BranchProc/Combinatorics/UlamHarris/Relation.lean`,
+`BranchProc/Combinatorics/BranchingWalk/Basic/Sibling/ParentSibling.lean`,
+`BranchProc/Combinatorics/BranchingWalk/Population/Genealogy.lean`, and
+`BranchProc/Probability/BranchingRandomWalk/Population/Processes/Causal/Genealogy.lean`.
 
 Moved the address-only operation `RootIndexed.parent (r,u) = (r,u.dropLast)`
 from the branching-walk sibling module into `UlamHarris/Relation.lean`, beside
@@ -19850,7 +19850,7 @@ The ledger now records 159 reviewed modules and 1,446 pending modules out of
 
 ## Ulam--Harris tree interfaces and split-event ownership (2026-10-29)
 
-Reviewed the remaining 21 modules under `Combinatorics/UlamHarris/`:
+Reviewed the remaining 21 modules under `BranchProc/Combinatorics/UlamHarris/`:
 `Basic`, `Generation`, `Order`; the four remaining `MarkedTree/` modules;
 `Tree/Finite/{Basic,Space}`, all five `Tree/Graph/` modules,
 `Tree/LocallyFinite/{Basic,Space}`, the three remaining `Tree/Topology/`
@@ -19871,8 +19871,8 @@ the child relation of a concrete address tree as a quiver, digraph, and simple
 graph, then transfer the corresponding complete graph properties. These are
 model adapters and results, rather than proof-chain lemmas.
 
-Moved `splitDeclaration` out of `Combinatorics/UlamHarris/Split.lean` and into
-`Probability/BranchingRandomWalk/Timing/Splits/Declared.lean`, beside the
+Moved `splitDeclaration` out of `BranchProc/Combinatorics/UlamHarris/Split.lean` and into
+`BranchProc/Probability/BranchingRandomWalk/Timing/Splits/Declared.lean`, beside the
 first-declaration stopping-time theorem that consumes it. Every caller was
 already in the branching-random-walk timing or lineage layers. The event reads
 the mark at a random lineage address and represents a split declaration one
@@ -19897,7 +19897,7 @@ Lean files, and no `Lemmas.lean`/`Lemmas/` conflicts.
 
 ## Generic first-declaration and candidate observability audit (2026-10-29)
 
-Reviewed the four modules under `Probability/Process/HittingTime/`.
+Reviewed the four modules under `BranchProc/Probability/Process/HittingTime/`.
 `Declarations.lean` builds the first event time on Mathlib's `hittingAfter`
 using a zero-one indicator process, then provides event-level characterizations,
 one-generation shifting, and stopping-time criteria. Its first-time wrapper is
@@ -19933,7 +19933,7 @@ together with the stable-process rate module that supplies Theorem 2:
 `Stable/Discrete/FromIncrementLaw/{Normal/{ContinuousBoundary,Domain,FiniteVariance},Stable/Domain}`,
 `Stable/Discrete/PathClass/Rate`,
 `Stable/Discrete/TerminalLeft/Partition/Limit`, and
-`Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor/Rate`.
+`BranchProc/Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor/Rate`.
 `Theorems.lean` is the single article-level entry: it lists the source
 statements and Lean declarations for Theorems 1--3, reexports those theorem
 interfaces, and records Theorem 4 as not yet formalized. Its other subtrees
@@ -19947,7 +19947,7 @@ Gaussian specialization, the raw normal-domain rate and its finite-variance
 corollary, the non-Gaussian stable-domain rate, the discrete path-class
 approximation theorem, the terminal-left finite-partition estimate, and the
 stable-process approximation theorem. The latter is owned by
-`Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor/Rate`, outside
+`BranchProc/Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor/Rate`, outside
 the random-walk subtree, because it concerns the limiting stable process and
 is also a standalone process result. Mogul'skii's Theorem 2 reexports that
 result through the article entry.
@@ -19969,9 +19969,9 @@ all recorded build entries pass.
 
 ## Mogul'skii rate-bound proof boundary (2026-10-29)
 
-Reviewed the four rate-bound entry modules and their five nested proof-support modules under `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Rate/Bounds/`. `Lower.lean` owns the general return-block logarithmic transfer and its horizontal-tube specialization; `StrictInterior.lean` chooses a three-point return margin and applies that transfer. `Upper.lean` owns the coarse diffusive-block power bounds; `SharpUpper.lean` assembles the fixed-cover estimate and exact rate. These are distinct user-facing conclusions, so keeping the four entry files is justified. The nine declarations under `Lemmas/` each have one client in this chain and stay proof support.
+Reviewed the four rate-bound entry modules and their five nested proof-support modules under `BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Rate/Bounds/`. `Lower.lean` owns the general return-block logarithmic transfer and its horizontal-tube specialization; `StrictInterior.lean` chooses a three-point return margin and applies that transfer. `Upper.lean` owns the coarse diffusive-block power bounds; `SharpUpper.lean` assembles the fixed-cover estimate and exact rate. These are distinct user-facing conclusions, so keeping the four entry files is justified. The nine declarations under `Lemmas/` each have one client in this chain and stay proof support.
 
-The possible abstraction in `Lemmas/EndpointCLT.lean` was compared with the pinned Mathlib APIs `Probability.CentralLimitTheorem` and `MeasureTheory.Measure.Portmanteau`. Mathlib supplies the normalized-sum CLT and general weak-convergence probability bounds; the local lemma composes those primitives with the Mogulskii diffusive block length, the killed-walk kernel, and a uniform starting-point estimate. Its only client is the Mogulskii upper-bound proof, so it remains under `Lemmas/` rather than becoming a process-level public theorem. `Lemmas/SharpUpper/BlockEstimate.lean` specializes the already reusable arbitrary-block finite-cover estimate in `Probability/Process/RandomWalk/SmallDeviation/Range/FiniteCoverUpper`; the sharp-rate parameter choice and logarithmic transfer are likewise one-use proof stages. No file move or new abstraction is warranted.
+The possible abstraction in `Lemmas/EndpointCLT.lean` was compared with the pinned Mathlib APIs `Probability.CentralLimitTheorem` and `MeasureTheory.Measure.Portmanteau`. Mathlib supplies the normalized-sum CLT and general weak-convergence probability bounds; the local lemma composes those primitives with the Mogulskii diffusive block length, the killed-walk kernel, and a uniform starting-point estimate. Its only client is the Mogulskii upper-bound proof, so it remains under `Lemmas/` rather than becoming a process-level public theorem. `Lemmas/SharpUpper/BlockEstimate.lean` specializes the already reusable arbitrary-block finite-cover estimate in `BranchProc/Probability/Process/RandomWalk/SmallDeviation/Range/FiniteCoverUpper`; the sharp-rate parameter choice and logarithmic transfer are likewise one-use proof stages. No file move or new abstraction is warranted.
 
 The production ledger now records 225 of 1604 modules as semantically reviewed and 1379 as pending. The separate 137 test modules remain outside the production semantic ledger; the structural scan includes them and currently finds no same-parent file/directory stem collisions, directories with more than eight direct Lean files, or `Lemmas.lean`/`Lemmas/` conflicts.
 
@@ -19992,16 +19992,16 @@ The production ledger now records 225 of 1604 modules as semantically reviewed a
 
 ## Stable-scale multiplier API placement (2026-10-29)
 
-Promoted `Stable/Scale/Lemmas/SlowMultiplier.lean` to `Stable/Scale/SlowMultiplier.lean`. The module contains complete stable-domain constructions: a real-valued multiplier preserving both the small-deviation ratio and stable-time regular-variation limit, and a natural-valued diagonal that also preserves an arbitrary family of fixed-parameter eventual conditions. The generic diagonal theorems remain in `Analysis/Asymptotics/RegularVariation/SlowScale.lean`; the stable specialization is a reusable API for stable Mogul'skii scale arguments, so it belongs beside `IsStableMogulskiiScale` rather than inside proof-only `Lemmas/`. Exposed both declarations from the new module, updated the axiom-verification import, and removed the old path. The module build and verification file compilation succeeded.
+Promoted `Stable/Scale/Lemmas/SlowMultiplier.lean` to `Stable/Scale/SlowMultiplier.lean`. The module contains complete stable-domain constructions: a real-valued multiplier preserving both the small-deviation ratio and stable-time regular-variation limit, and a natural-valued diagonal that also preserves an arbitrary family of fixed-parameter eventual conditions. The generic diagonal theorems remain in `BranchProc/Analysis/Asymptotics/RegularVariation/SlowScale.lean`; the stable specialization is a reusable API for stable Mogul'skii scale arguments, so it belongs beside `IsStableMogulskiiScale` rather than inside proof-only `Lemmas/`. Exposed both declarations from the new module, updated the axiom-verification import, and removed the old path. The module build and verification file compilation succeeded.
 
 The production ledger now records 225 of 1604 modules as semantically reviewed and 1379 as pending.
 
 
 ## Stable-scale, corridor, and rate interfaces (2026-10-29)
 
-Reviewed the stable scale predicate, block length/count specializations, index-two block bridge, slowly varying rate estimates, one-block corridor interface, and stable upper/lower rate theorems. `Stable/Scale/Basic` combines the law-specific stable norming with the generic two-scale predicate in `Analysis/Asymptotics/Scale/Basic`; `BlockLength` and `BlockCount` specialize the generic floor-block results in `Analysis/Asymptotics/Scale/Block/` to stable time. Their law-aware formulas therefore stay under `Mogulskii/Stable/Scale`. The index-two identities bridge to the already generic diffusive block length. The slow-variation rate proof uses the monotone Potter theorem as cited from N. H. Bingham, C. M. Goldie, and J. L. Teugels, *Regular Variation*, Theorem 1.5.6.
+Reviewed the stable scale predicate, block length/count specializations, index-two block bridge, slowly varying rate estimates, one-block corridor interface, and stable upper/lower rate theorems. `Stable/Scale/Basic` combines the law-specific stable norming with the generic two-scale predicate in `BranchProc/Analysis/Asymptotics/Scale/Basic`; `BlockLength` and `BlockCount` specialize the generic floor-block results in `BranchProc/Analysis/Asymptotics/Scale/Block/` to stable time. Their law-aware formulas therefore stay under `Mogulskii/Stable/Scale`. The index-two identities bridge to the already generic diffusive block length. The slow-variation rate proof uses the monotone Potter theorem as cited from N. H. Bingham, C. M. Goldie, and J. L. Teugels, *Regular Variation*, Theorem 1.5.6.
 
-`Stable/Corridor` owns the one-block event and path-limit interface used by both stable rate directions. `Stable/Rate/Upper` reuses `Probability/MeasureTheory/Asymptotics/LogarithmicRate` for the generic power-to-log transfer and `Analysis/Asymptotics/Scale/Block/Count` for quotient block counts; its remaining statements add the stable corridor and path-law hypotheses. `Rate/Lower/{Liminf,Limit}` provides the complete lower and limit conclusions corresponding to Mogulskii's stable horizontal-tube theorem. These modules are complete mathematical interfaces, not one-use proof fragments, so they remain outside `Lemmas/`. No duplicated general block or logarithmic-rate API was found.
+`Stable/Corridor` owns the one-block event and path-limit interface used by both stable rate directions. `Stable/Rate/Upper` reuses `BranchProc/Probability/MeasureTheory/Asymptotics/LogarithmicRate` for the generic power-to-log transfer and `BranchProc/Analysis/Asymptotics/Scale/Block/Count` for quotient block counts; its remaining statements add the stable corridor and path-law hypotheses. `Rate/Lower/{Liminf,Limit}` provides the complete lower and limit conclusions corresponding to Mogulskii's stable horizontal-tube theorem. These modules are complete mathematical interfaces, not one-use proof fragments, so they remain outside `Lemmas/`. No duplicated general block or logarithmic-rate API was found.
 
 The production semantic ledger now records 225/1604 modules as reviewed (1379 pending). Mogulskii currently has 37 reviewed and 66 pending modules.
 
@@ -20024,7 +20024,7 @@ The production semantic ledger now records 242/1604 modules as reviewed (1362 pe
 
 ## Increment-law normalization and path-rate interfaces (2026-10-29)
 
-Reviewed the nine remaining modules in `Stable/Discrete/FromIncrementLaw/Normal/HorizontalTube`, `Normal/PositiveNormalization`, `Stable/Normalization`, and `Path/`. The centered finite-variance closed-tube rate and its sampled-width, real-width, and generalized-inverse forms are complete source-facing theorems for WANG Yiyang, Chapter 3, Lemma 3.1(i); `EndpointWindow` gives the corresponding complete rates for Lemma 3.1(ii). Their generic scale and sampled-time composition is already owned by `Analysis/Asymptotics/Scale`, while the one-use corridor-union proof remains in the nested `Normal/HorizontalTube/Lemmas/` folder. The Gaussian and stable normalization modules construct law-aware inputs from raw domain-of-attraction data. The path realization record and continuous-boundary modules expose complete rate interfaces for canonical and arbitrary i.i.d. realizations. The current placement separates source-law theorems, path realization, and one-use proof steps; no reusable generic statement was duplicated or found missing.
+Reviewed the nine remaining modules in `Stable/Discrete/FromIncrementLaw/Normal/HorizontalTube`, `Normal/PositiveNormalization`, `Stable/Normalization`, and `Path/`. The centered finite-variance closed-tube rate and its sampled-width, real-width, and generalized-inverse forms are complete source-facing theorems for WANG Yiyang, Chapter 3, Lemma 3.1(i); `EndpointWindow` gives the corresponding complete rates for Lemma 3.1(ii). Their generic scale and sampled-time composition is already owned by `BranchProc/Analysis/Asymptotics/Scale`, while the one-use corridor-union proof remains in the nested `Normal/HorizontalTube/Lemmas/` folder. The Gaussian and stable normalization modules construct law-aware inputs from raw domain-of-attraction data. The path realization record and continuous-boundary modules expose complete rate interfaces for canonical and arbitrary i.i.d. realizations. The current placement separates source-law theorems, path realization, and one-use proof steps; no reusable generic statement was duplicated or found missing.
 
 The production semantic ledger now records 251/1604 modules as reviewed (1353 pending). Mogulskii has 63/104 reviewed and 41 pending modules.
 
@@ -20045,7 +20045,7 @@ The production semantic ledger now records 253/1603 modules as reviewed (1350 pe
 
 ## Mogul’skii scale witness review (2026-10-29)
 
-`Scale/Basic.lean` defines the reused semantic predicate `IsMogulskiiScale`. The fixed sequence $n^{1/4}$ appears only in the Gaussian escape-rate coefficient proof; its scale property follows from the general `Asymptotics.isSmallDeviationScale_natCast_rpow_of_lt` theorem at $(p,q)=(1/4,1/2)$. The one-client `Scale/Canonical.lean` wrapper and its test-only public-axiom line were removed, and the local proof now imports the generic power-scale theorem directly.
+`Scale/Basic.lean` defines the reused semantic predicate `IsMogulskiiScale`. The fixed sequence $n^{1/4}$ appears only in the Gaussian escape-rate coefficient proof; its scale property follows from the general `BranchProc.Asymptotics.isSmallDeviationScale_natCast_rpow_of_lt` theorem at $(p,q)=(1/4,1/2)$. The one-client `Scale/Canonical.lean` wrapper and its test-only public-axiom line were removed, and the local proof now imports the generic power-scale theorem directly.
 
 The production semantic ledger now records 255/1602 modules as reviewed (1347 pending). Mogulskii has 65/102 reviewed and 37 pending modules.
 
@@ -20066,18 +20066,18 @@ The production semantic ledger now records 258/1602 modules as reviewed (1344 pe
 
 ## Order-theoretic bounds, limit rules, and grid interfaces (2026-10-29)
 
-Reviewed the 16 modules under `Order/`. The bound modules state complete deterministic inequalities over ordered additive groups and real-valued paths; their production adapters are in the Levy/Poisson entrance, Skorokhod corridor, stable small-deviation, and finite-range random-walk owners. `Truncation.lean` currently has no production importer, but its pointwise, finite-sum, and cardinality forms are a reusable finite-family tail decomposition. `RangeCover.lean` owns the arbitrary-index function statement; the càdlàg path adapter remains in its path-space owner.
+Reviewed the 16 modules under `BranchProc/Order/`. The bound modules state complete deterministic inequalities over ordered additive groups and real-valued paths; their production adapters are in the Levy/Poisson entrance, Skorokhod corridor, stable small-deviation, and finite-range random-walk owners. `Truncation.lean` currently has no production importer, but its pointwise, finite-sum, and cardinality forms are a reusable finite-family tail decomposition. `RangeCover.lean` owns the arbitrary-index function statement; the càdlàg path adapter remains in its path-space owner.
 
-`UniformGrid.lean` is the shared affine-grid object used across eight production imports. `DyadicGrid` and `RationalGrid` each add a complete grid construction with distinct dyadic-refinement and exact-rational-coordinate contracts. The private common-denominator steps remain implementation details in `RationalGrid/Arithmetic`; its public theorems are complete finite-grid constructions. The rational unit-interval subtype is a shared coordinate type with 33 production importers.
+`UniformGrid.lean` is the shared affine-grid object used across eight production imports. `BranchProc.DyadicGrid` and `BranchProc.RationalGrid` each add a complete grid construction with distinct dyadic-refinement and exact-rational-coordinate contracts. The private common-denominator steps remain implementation details in `RationalGrid/Arithmetic`; its public theorems are complete finite-grid constructions. The rational unit-interval subtype is a shared coordinate type with 33 production importers.
 
-The filter modules split by mathematical contract: `Filter/SlowDiagonal` supplies the fixed-parameter eventual selector, and the asymptotic wrapper adds a vanishing real-error constraint; `Filter/LiminfLimsup` identifies limits under a vanishing difference. The EReal owner transfers real-valued limits through the real embedding and handles sign-sensitive scaling. Mathlib's order-topological liminf/limsup API provides bounded addition and order inequalities, while the local equality packages the vanishing-difference argument; see [Mathlib's order-topological liminf/limsup API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Order/LiminfLimsup.html). The local set-extrema image equivalences are used by branching-walk frontier transport and require only `[LE]`; Mathlib's `IsLeast.dual` and `IsGreatest.dual` require `[Preorder]`, as documented in [Mathlib.Order.Bounds.Basic](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Bounds/Basic.html). `Set.dissipate_congr` similarly extends Mathlib's dissipate definition with the exact lower-index congruence needed by countable capacity closure.
+The filter modules split by mathematical contract: `Filter/SlowDiagonal` supplies the fixed-parameter eventual selector, and the asymptotic wrapper adds a vanishing real-error constraint; `Filter/LiminfLimsup` identifies limits under a vanishing difference. The EReal owner transfers real-valued limits through the real embedding and handles sign-sensitive scaling. Mathlib's order-topological liminf/limsup API provides bounded addition and order inequalities, while the local equality packages the vanishing-difference argument; see [Mathlib's order-topological liminf/limsup API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Order/LiminfLimsup.html). The local set-extrema image equivalences are used by branching-walk frontier transport and require only `[LE]`; Mathlib's `IsLeast.dual` and `IsGreatest.dual` require `[Preorder]`, as documented in [Mathlib.Order.Bounds.Basic](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Bounds/Basic.html). `BranchProc.Set.dissipate_congr` similarly extends Mathlib's dissipate definition with the exact lower-index congruence needed by countable capacity closure.
 
 No move into `Lemmas/` is warranted for this group: the public files own complete reusable constructions or deterministic interfaces, and the rational-grid denominator calculation is already private. All 16 modules have passing recorded builds. The production semantic ledger now records 274/1602 modules reviewed (1328 pending); Mogulskii remains at 68/102 reviewed (34 pending).
 
 
 ## Skorokhod oscillation interface and proof-support placement (2026-10-29)
 
-Reviewed the ten modules under `Topology/Cadlag/Skorokhod/Oscillation/`. `Oscillation/Basic` specializes the reusable metric predicate `Metric.OscillationBounded` to path-space open and closed events; the strict partial-sum event in `Probability/Process/RandomWalk/Path/Event/Oscillation` is a finite-horizon event on increment paths and has a different type and contract. The earlier possible-duplicate concern is resolved: these declarations share the metric notion but do not duplicate a predicate. Mathlib's `Metric.ediam` is the set-level range-diameter API; its function-level range bounds are the generic basis for the path adapters ([Mathlib bounded metric-space API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Bounded.html)).
+Reviewed the ten modules under `BranchProc/Topology/Cadlag/Skorokhod/Oscillation/`. `Oscillation/Basic` specializes the reusable metric predicate `BranchProc.Metric.OscillationBounded` to path-space open and closed events; the strict partial-sum event in `BranchProc/Probability/Process/RandomWalk/Path/Event/Oscillation` is a finite-horizon event on increment paths and has a different type and contract. The earlier possible-duplicate concern is resolved: these declarations share the metric notion but do not duplicate a predicate. Mathlib's `Metric.ediam` is the set-level range-diameter API; its function-level range bounds are the generic basis for the path adapters ([Mathlib bounded metric-space API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Bounded.html)).
 
 `Dense` gives countable rational-coordinate descriptions of the path events. `Partition/{Basic,Finite,Existence,Measurability,Pullback}` owns the partition structure, finite-knot construction, càdlàg existence theorem, measurable path sets, and time-change transport. `DoubleExcursion/{Basic,Converse}` gives both directions between partition control and the pathwise double-excursion/endpoint conditions, with the converse stated for metric-valued paths. The source is identified as Patrick Billingsley, *Convergence of Probability Measures*, 1st ed., Wiley (1968), Chapter 3, §14, Theorem 14.4, p. 119.
 
@@ -20086,9 +20086,9 @@ The three jump-localization and oscillation estimates in `DoubleExcursion/JumpCo
 The production ledger now records 284/1602 modules reviewed (1318 pending); Mogulskii remains 68/102 reviewed (34 pending). All production ledger rows retain passing recorded build status, and the structural scan still reports zero same-parent file/directory stem conflicts, zero `Lemmas.lean`/`Lemmas/` conflicts, and zero directories with more than eight direct Lean files.
 
 
-## Topology/Order ledger reconciliation (2026-10-29)
+## BranchProc/Topology/Order ledger reconciliation (2026-10-29)
 
-Restored the semantic-review ledger entries for the five `Topology/Order` modules from the completed 2026-10-25 and 2026-10-27 reviews, then checked the current source and callers. This aligns the machine-readable ledger with the detailed Mathlib comparisons, owner decisions, and successful build records already in this audit log. No source change was needed in this group.
+Restored the semantic-review ledger entries for the five `BranchProc/Topology/Order` modules from the completed 2026-10-25 and 2026-10-27 reviews, then checked the current source and callers. This aligns the machine-readable ledger with the detailed Mathlib comparisons, owner decisions, and successful build records already in this audit log. No source change was needed in this group.
 
 The production semantic ledger now records 289/1602 modules reviewed (1313 pending); Mogulskii remains 68/102 reviewed (34 pending).
 
@@ -20102,7 +20102,7 @@ The production semantic ledger now records 294/1602 modules reviewed (1308 pendi
 
 ## Mogulskii endpoint-window rate interfaces (2026-10-29)
 
-Rechecked the three terminal-window rate modules against their current import graph and the existing Mathlib/source audit. `Rate/Endpoint/Windows` states complete lower-rate transfers from endpoint-window and spectral-window probability inputs. `Rate/Endpoint/Selection/Basic` gives the sharp finite-variance horizontal-tube lower rate and its limit. The fixed floor parameters, diffusive-ratio conversions, and common endpoint proportions are needed only for that final selection step, so `Selection/Lemmas/FixedParameters` remains nested as proof support; the reusable floor and scale estimates are in `Analysis/Asymptotics/Scale`. The article citations identify Mogulskii Theorem 3, Section 4, p. 764, and WANG Yiyang Chapter 3, Lemma 3.1(i), where relevant.
+Rechecked the three terminal-window rate modules against their current import graph and the existing Mathlib/source audit. `Rate/Endpoint/Windows` states complete lower-rate transfers from endpoint-window and spectral-window probability inputs. `Rate/Endpoint/Selection/Basic` gives the sharp finite-variance horizontal-tube lower rate and its limit. The fixed floor parameters, diffusive-ratio conversions, and common endpoint proportions are needed only for that final selection step, so `Selection/Lemmas/FixedParameters` remains nested as proof support; the reusable floor and scale estimates are in `BranchProc/Analysis/Asymptotics/Scale`. The article citations identify Mogulskii Theorem 3, Section 4, p. 764, and WANG Yiyang Chapter 3, Lemma 3.1(i), where relevant.
 
 The production semantic ledger now records 297/1602 modules reviewed (1305 pending); Mogulskii is 76/102 reviewed (26 pending).
 
@@ -20119,9 +20119,9 @@ The production semantic ledger now records 299/1602 modules reviewed (1303 pendi
 Reconciled and rechecked the 25 generic-path and Brownian first-window modules
 against the current source layout. Generic eligibility, running-minimum
 characterization, time-functional results, endpoint-return consequences, and
-path shifts remain under `Probability/Process/Path/AboveStart/`; the recent
+path shifts remain under `BranchProc/Probability/Process/Path/AboveStart/`; the recent
 move groups those results under `Time/`, `Shift/`, and `EndpointReturn/`.
-Brownian-law statements remain under `Probability/Process/Brownian/AboveStart/FirstWindow/`,
+Brownian-law statements remain under `BranchProc/Probability/Process/Brownian/AboveStart/FirstWindow/`,
 with the four one-use existence, cutoff-boundary, interior-return, and
 endpoint-return proof stages under its single `Lemmas/` child.
 
@@ -20159,7 +20159,7 @@ The source inventory and audit ledger now match at 1603 production modules;
 
 ## Gaussian distribution API and one-use import cleanup (2026-10-29)
 
-The initial audit reviewed four modules under `Probability/Distributions/Gaussian/`.
+The initial audit reviewed four modules under `BranchProc/Probability/Distributions/Gaussian/`.
 The current-tree re-audit below supersedes that boundary: `Interval` and `Sign`
 remain distribution-level interfaces, while the unused finite-product wrappers
 were removed and the one-client fourth-moment formulas moved to Brownian's
@@ -20176,7 +20176,7 @@ finite-family parameter-selection result stays private to the Mogulskii proof.
 
 Moved `rateCoefficient` and its positivity theorem from the path-class
 step-corridor probability directory to
-`Probability/Process/Stable/SmallDeviation/EscapeRate/Normalization.lean`.
+`BranchProc/Probability/Process/Stable/SmallDeviation/EscapeRate/Normalization.lean`.
 The definition is the shared scaling relation
 \(\kappa(\alpha,C)=-2^\alpha C\) between the half-width-one escape constant
 and the full-width energy rate. Stable path-class, random-walk range, and
@@ -20196,7 +20196,7 @@ Mogulskii remains at 78/101 reviewed (23 pending).
 ## Step-corridor probability interfaces and public boundaries (2026-10-29)
 
 Reviewed the partition and probability-rate interfaces under
-`Probability/Process/Path/PathClass/StepCorridor/Probability/`. The two
+`BranchProc/Probability/Process/Path/PathClass/StepCorridor/Probability/`. The two
 `Partition` modules stay public: `Independence` packages common-cell path
 maps under Mathlib's general `HasIndepIncrements` interface, and `Range`
 exports the range event and product bounds used in public stable-partition
@@ -20213,10 +20213,10 @@ criterion. Their multiple clients and public conclusion types justify the
 separate files; one-use numerical arguments remain private in their callers.
 `StableRate.lean` owns the stable path-law constant-corridor event and rate.
 The fixed-boundary rate theorem has since moved to
-`Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor/ConstantCorridorRate.lean`,
+`BranchProc/Probability/Process/Stable/SmallDeviation/PathClass/StepCorridor/ConstantCorridorRate.lean`,
 where its stable-clock and Lévy-process assumptions are visible in the path.
 `rateCoefficient` likewise moved to
-`Probability/Process/Stable/SmallDeviation/EscapeRate/Normalization.lean`;
+`BranchProc/Probability/Process/Stable/SmallDeviation/EscapeRate/Normalization.lean`;
 no path-class-local alias remains.
 
 The nine probability and partition targets build successfully (3,456 Lake
@@ -20339,7 +20339,7 @@ those indices.
 
 `Lemmas/Staircase/Concrete/Uniform` combines the sequential lower and upper
 estimates and applies the generic sequence-to-uniform-threshold result in
-`Analysis/Asymptotics/Sequence/UniformThreshold`. Its contradiction argument
+`BranchProc/Analysis/Asymptotics/Sequence/UniformThreshold`. Its contradiction argument
 matches the paper's shared-threshold step. These two modules are proof support
 under `Lemmas`; the public endpoint estimate remains in `FiniteVarianceLower/EndpointBounds`.
 The focused Lean compilations of these modules and `EndpointBounds` succeeded.
@@ -20371,7 +20371,7 @@ probability iteration, and final remainder estimate. It additionally allows
 horizon zero, for which the asserted exponential bound is immediate. The
 proof-only tilted-tube-to-drawdown step is grouped with the block estimate.
 Pinned Mathlib revision `380f2aafb622cb2c1c93dac545b6389083c68c51` provides the
-fully additive `Fin.partialSum` construction
+fully additive `BranchProc.Fin.partialSum` construction
 ([source](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Algebra/BigOperators/Fin.lean),
 [API documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Fin.html)); it does not define the path event for a linearly moving tube.
 
@@ -20399,7 +20399,7 @@ proofs and remain public at their HorizontalTube owner. `Blocks/UpperBound.lean`
 exposes complete finite-time comparisons from tube survival to block
 oscillation and the resulting exponential bound. They require an IID law but
 no variance assumptions; the path event inclusion belongs to HorizontalTube,
-while finite prefix sums use Mathlib's `Fin.partialSum`.
+while finite prefix sums use Mathlib's `BranchProc.Fin.partialSum`.
 
 `Blocks/Geometry.lean` keeps the endpoint-window product lower bound as its
 public interface. The one-use induction that moves a successful prefix into
@@ -20407,7 +20407,7 @@ the next tube is now a private lemma in that module. The lower-bound block
 product specialization lives in `Blocks/Lemmas/ConditionalProduct.lean` and is
 declared as a lemma; the reusable conditional-block product theorem it applies
 is `measureReal_initialInterConditionalBlockIntersection_ge_mul_prod_prefix`
-in `Probability/Process/Filtration/ConditionalBlocks.lean`.
+in `BranchProc/Probability/Process/Filtration/ConditionalBlocks.lean`.
 
 The Mogulskii reference attached to the finite-block upper bounds identifies
 the 1974 Russian publication (vol. 19, no. 4, pp. 755--765) and the 1975
@@ -20518,7 +20518,7 @@ of 1,603 modules reviewed and 1,204 pending.
 
 ## Nonnegative-real continuous additive extension (2026-10-29)
 
-`Analysis/FunctionalEquation/NNReal.lean` exposes the reusable theorem
+`BranchProc/Analysis/FunctionalEquation/NNReal.lean` exposes the reusable theorem
 `continuous_additive_nnreal_eq_smul`: if `f : ℝ≥0 → E` is continuous and
 additive and `E` is a Hausdorff topological real vector space, then
 `f x = (x : ℝ) • f 1`. The result extends a continuous additive map from the
@@ -20545,7 +20545,7 @@ Lake jobs).
 
 ## Branching path displacement algebra (2026-10-29)
 
-Reviewed `Combinatorics/BranchingWalk/Basic/Position/{Displace,DisplacementMap,Basic}.lean`. These three modules form one small semantic family: the address-carrying displacement recursion, its raw-mark-to-position map, and the resulting root-indexed walk position. All three belong under `Basic/Position/`; they expose complete constructions and path laws, so their APIs stay outside `Lemmas/`. The recursive displacement and its partial `Option` form use addition in path order and therefore need only `[AddMonoid X]`. The append and rebase identities use associativity, not commutativity. The coordinate formulas through `Finset.sum` remain under `[AddCommMonoid X]`, matching Mathlib's finite-sum API. The one-use recursion `displace?_eq_some_of_survive` is now a private lemma inside `Displace.lean`; the public iff characterization remains available. The module header now lists the full public surface.
+Reviewed `BranchProc/Combinatorics/BranchingWalk/Basic/Position/{Displace,DisplacementMap,Basic}.lean`. These three modules form one small semantic family: the address-carrying displacement recursion, its raw-mark-to-position map, and the resulting root-indexed walk position. All three belong under `Basic/Position/`; they expose complete constructions and path laws, so their APIs stay outside `Lemmas/`. The recursive displacement and its partial `Option` form use addition in path order and therefore need only `[AddMonoid X]`. The append and rebase identities use associativity, not commutativity. The coordinate formulas through `Finset.sum` remain under `[AddCommMonoid X]`, matching Mathlib's finite-sum API. The one-use recursion `displace?_eq_some_of_survive` is now a private lemma inside `Displace.lean`; the public iff characterization remains available. The module header now lists the full public surface.
 
 The abstraction comparison checked the pinned Mathlib revision
 `380f2aafb622cb2c1c93dac545b6389083c68c51`: the official
@@ -20564,7 +20564,7 @@ and eight direct marked-tree, genealogy, and spine clients built successfully
 
 The reusable predicates `StepField.IsFinitelySupported` and
 `RootIndexed.BranchingWalk.IsFinitelySupported` now live in
-`Combinatorics/BranchingWalk/Basic/FiniteSupport.lean`. Their natural-number
+`BranchProc/Combinatorics/BranchingWalk/Basic/FiniteSupport.lean`. Their natural-number
 orderability instances remain in `Basic/Ordering/Orderable.lean`, where step
 support is converted into an orderable child enumeration. The field-level
 direct sibling predicate is now named `StepField.IsSiblingClosed`, matching
@@ -20702,7 +20702,7 @@ remains in progress.
 ## Mogulskii small-deviation hierarchy audit (2026-10-29)
 
 The public theorem entry remains
-`Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Theorems.lean`; it
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Theorems.lean`; it
 records the source statements and Lean interfaces for Mogul’skii Theorems 1–3
 and explicitly records Theorem 4 as unformalized. `Gaussian/` and `Stable/`
 separate finite-variance and stable-law regimes; `Rate/`, `Scale/`, and
@@ -20730,22 +20730,22 @@ collisions, no directory with more than eight direct Lean files, and no
 ## Branching cloud model, order, and rank interfaces (2026-10-29)
 
 The cloud layer separates its model (`Cloud/Basic.lean`), slice counting
-measure (`SliceMeasure.lean`), fixed-time measure/rank order (`Order/Slice.lean`),
-and all-time lower-tail domination (`Order/Domination.lean`). Matching witnesses
-live in `Order/SliceDominatingMap.lean`; the generic injective dominating map
-interface is `Order/DominatingMap.lean`. `Rank/Slice.lean` and
+measure (`SliceMeasure.lean`), fixed-time measure/rank order (`BranchProc/Order/Slice.lean`),
+and all-time lower-tail domination (`BranchProc/Order/Domination.lean`). Matching witnesses
+live in `BranchProc/Order/SliceDominatingMap.lean`; the generic injective dominating map
+interface is `BranchProc/Order/DominatingMap.lean`. `Rank/Slice.lean` and
 `Rank/Descendant.lean` define distinct rank concepts on a time slice and below a
 particle. The frontier, measurability, and leftmost-selection results remain in
 their semantic subtrees.
 
-`Order/Basic.lean` was renamed `Order/Domination.lean` because it owns the
-all-time cloud order and depends on the fixed-time `Order/Slice` layer. The
+`BranchProc/Order/Basic.lean` was renamed `BranchProc/Order/Domination.lean` because it owns the
+all-time cloud order and depends on the fixed-time `BranchProc/Order/Slice` layer. The
 generic finite lower-level-set count consequence is now part of
-`Order/DominatingMap.lean`, using Mathlib's
+`BranchProc/Order/DominatingMap.lean`, using Mathlib's
 `Finset.card_le_card_of_injOn`. The address-order-free dynamic first-N matching
-theorem is public in `Order/DynamicSelection.lean`: three independent coupling
+theorem is public in `BranchProc/Order/DynamicSelection.lean`: three independent coupling
 clients use it, so it belongs with the Cloud selection interface rather than
-in `Lemmas/`. `Order/Selection.lean` publicly reexports it. The Cloud owners
+in `Lemmas/`. `BranchProc/Order/Selection.lean` publicly reexports it. The Cloud owners
 and those direct clients built successfully (3,331 Lake jobs). The production
 inventory has 1,605 modules: 463 semantically reviewed and 1,142 pending.
 
@@ -20774,7 +20774,7 @@ zero missing or untracked ledger paths.
 
 ## Drawdown finite-variance upper estimate (2026-10-29)
 
-Reviewed all 13 modules under `Probability/Process/RandomWalk/SmallDeviation/Drawdown`.
+Reviewed all 13 modules under `BranchProc/Probability/Process/RandomWalk/SmallDeviation/Drawdown`.
 The root `Event.lean` defines the finite-horizon drawdown-and-endpoint event
 used by both random-walk and branching-random-walk estimates; `Scaling.lean`
 owns its measurable-set and increment-rescaling laws. The theorem entry is
@@ -20799,7 +20799,7 @@ pending modules.
 ## Random-walk range small-deviation interfaces (2026-10-29)
 
 Reviewed the six subject-level modules under
-`Probability/Process/RandomWalk/SmallDeviation/Range/`. They expose the IID
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Range/`. They expose the IID
 finite-block comparison, the finite-block Donsker comparison, the explicit
 finite Brownian cover bound, the exponent-two corridor cover, the finite-
 variance block bound, and the assembled finite-variance range rate. The
@@ -20851,7 +20851,7 @@ zero `Lemmas.lean`/`Lemmas/` conflicts. The empty generated folder
 
 ## Rooted branching-walk infinite lineage (2026-10-29)
 
-`Combinatorics/BranchingWalk/Genealogy/Survival.lean` is the complete
+`BranchProc/Combinatorics/BranchingWalk/Genealogy/Survival.lean` is the complete
 interface for the passage from surviving addresses of every finite depth to
 one infinite lineage. The equivalence assumes only that every prefix surviving
 from the specified root has finitely many surviving children. This is weaker
@@ -20910,11 +20910,11 @@ conflicts.
 
 ## Generic Ulam--Harris offspring ownership review (2026-10-29)
 
-`RootIndexed.childAddress` is now owned by `Combinatorics/UlamHarris/Relation.lean`,
+`RootIndexed.childAddress` is now owned by `BranchProc/Combinatorics/UlamHarris/Relation.lean`,
 alongside the structural parent operation and direct-child relation. The
 arbitrary-set constructions `offspringPairSet` and `offspringAddressSet`, with
 their membership characterizations, now live in
-`Combinatorics/BranchingWalk/Population/Offspring.lean`. This removes the
+`BranchProc/Combinatorics/BranchingWalk/Population/Offspring.lean`. This removes the
 dependency from the general `Population` interface to
 `Selection/Coupling/Offspring`. The finite parent-slot and address sets remain
 under `Selection/Coupling/Offspring/Finite.lean`, where they support the
@@ -21035,7 +21035,7 @@ parallel `Lemmas.lean` and `Lemmas/` entries.
 ## Random-walk Skorokhod path and terminal-left partition audit (2026-10-29)
 
 Reviewed the 16 modules already under
-`Probability/Process/RandomWalk/Path/Skorokhod/` and added two modules for the
+`BranchProc/Probability/Process/RandomWalk/Path/Skorokhod/` and added two modules for the
 terminal-left partition construction. The existing groups by corridors,
 endpoint corridors, oscillation, range, and tightness match their mathematical
 interfaces. The terminal-left partition now has a distinct `Definitions`
@@ -21076,7 +21076,7 @@ directories, or parallel `Lemmas.lean` and `Lemmas/` entries.
 
 ## Branching-walk space-time trajectory abstraction (2026-10-29)
 
-Reviewed the three modules under `Combinatorics/BranchingWalk/Trajectory/`.
+Reviewed the three modules under `BranchProc/Combinatorics/BranchingWalk/Trajectory/`.
 The package has no production importer outside its own three-module family,
 so cross-module use alone does not motivate retaining it. The object itself is
 a complete generic construction: it pairs a time-indexed vertex image with
@@ -21119,7 +21119,7 @@ single-slot walk is a substantive specialization: `Walk/Basic` identifies its
 unique generation addresses and encodes optional increment sequences;
 `Walk/Equiv` gives the corresponding equivalence with an initial position;
 `Walk/Path/Position` connects its positions and generation clouds to the
-general `AdditivePath` and block-sum interfaces. These statements are
+general `BranchProc.AdditivePath` and block-sum interfaces. These statements are
 complementary, and their current `Walk/Basic`, `Walk/Equiv`, and
 `Walk/Path/Position` ownership follows the object, equivalence, and path
 semantics.
@@ -21130,7 +21130,7 @@ steps, which is precisely the hypothesis needed for the walk's surviving
 addresses to form an ordered tree. Mathlib's quiver paths encode composable
 arrows, while `Quiver.Arborescence` encodes unique directed paths from a root;
 neither supplies the ordered Ulam--Harris address carrier and optional child
-slots used here. The bridge therefore remains at `Combinatorics/Branching`.
+slots used here. The bridge therefore remains at `BranchProc/Combinatorics/Branching`.
 
 The relation `SelectContain` already had reflexivity, transitivity, and
 antisymmetry proofs, and the module described it as a partial order. It now
@@ -21152,20 +21152,20 @@ records 602 of 1,610 modules as semantically reviewed and 1,008 as pending.
 
 ## Enumerative composition and simple-graph height criteria (2026-10-29)
 
-Reviewed the remaining two modules under `Combinatorics/`. The positive-
+Reviewed the remaining two modules under `BranchProc/Combinatorics/`. The positive-
 composition extension gives a concrete first-part/tail equivalence and the
 resulting finite-sum reindexing. Mathlib's pinned
 `Composition.recOnSingleAppend` and `Composition.recOnAppendSingle` provide
 induction principles over block lists, while `Composition.append` provides
 concatenation; none gives the first-part Sigma equivalence or the finite-sum
 formula needed to regroup composition weights. These reusable composition
-interfaces therefore stay in `Combinatorics/Enumerative/Composition/FirstPart`,
+interfaces therefore stay in `BranchProc/Combinatorics/Enumerative/Composition/FirstPart`,
 separate from the Sparre--Andersen coefficient recurrence that consumes them.
 The comparison used Mathlib commit
 `380f2aafb622cb2c1c93dac545b6389083c68c51` ([Composition source](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Combinatorics/Enumerative/Composition.lean),
 [API documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Composition.html)).
 
-`SimpleGraph.isAcyclic_of_height` is a generic graph theorem, not a
+`BranchProc.SimpleGraph.isAcyclic_of_height` is a generic graph theorem, not a
 Ulam--Harris helper: a cycle has a vertex of maximal height, and the two
 incident cycle vertices must coincide when each vertex has at most one
 neighbor of height at most its own. The height codomain is now any `LinearOrder`
@@ -21187,14 +21187,14 @@ SimpleGraph source](https://github.com/leanprover-community/mathlib4/blob/380f2a
 
 The composition module, generalized height criterion, and their direct
 clients built successfully in a 3,214-job Lake build. This completes the
-semantic review of the production `Combinatorics/` modules. The production
+semantic review of the production `BranchProc/Combinatorics/` modules. The production
 ledger records 604 of 1,610 modules reviewed and 1,006 pending.
 
 
 ## Entrance finite-variance bridge ownership and citation review (2026-10-29)
 
 Reviewed all 27 modules in
-`Probability/Process/RandomWalk/SmallDeviation/Entrance/`. Public event and
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Entrance/`. Public event and
 probability interfaces remain at `Entrance/`, `FiniteVariance/`, and
 `Robust/`; the theorem-specific rotation, Donsker, and three-region proof
 chains remain under their single `Lemmas/` subtrees. The reusable cyclic
@@ -21230,7 +21230,7 @@ directories, or parallel `Lemmas.lean` and `Lemmas/` entries.
 ## Finite random-walk block interfaces and partition-cell traces (2026-10-29)
 
 Reviewed the 29 previously pending modules in
-`Probability/Process/RandomWalk/Path/Block/`. The existing divisions by
+`BranchProc/Probability/Process/RandomWalk/Path/Block/`. The existing divisions by
 `Corridor/`, `Law/`, `Maximal/`, and `Partition/` match their public
 mathematical interfaces. The root owns finite-block operations and
 oscillation events; the child modules state complete event, IID-law,
@@ -21244,7 +21244,7 @@ Three modules independently proved that a `StepBoundary` equals its right
 trace throughout a common partition cell, including the left knot. Added the
 general half-open-cell statement
 `StepBoundary.eval_eq_rightTrace_on_commonPartitionCell_of_le` to
-`Topology/Cadlag/Skorokhod/PathClass/StepCorridor/Boundary/Partition.lean`.
+`BranchProc/Topology/Cadlag/Skorokhod/PathClass/StepCorridor/Boundary/Partition.lean`.
 The block-partition and Mogulskii terminal-left clients now use this shared
 result; the path-corridor probability client uses it in its cell-coordinate
 helper. Mathlib's [`Topology.Order.Cadlag`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Cadlag.html)
@@ -21262,8 +21262,8 @@ parallel `Lemmas.lean` and `Lemmas/` entries.
 
 ## Core càdlàg path layer audit (2026-10-29)
 
-The six core modules directly under `Topology/Cadlag/` were reviewed together.
-`Basic.lean` builds the reusable `CadlagPath` subtype and its range and
+The six core modules directly under `BranchProc/Topology/Cadlag/` were reviewed together.
+`Basic.lean` builds the reusable `BranchProc.CadlagPath` subtype and its range and
 monotone-clock operations on Mathlib's `IsCadlag` predicate; it does not impose
 path-space topology. `Concatenation.lean` constructs a càdlàg path from
 unit-time segments and gives its finite-sum and increment formulas. These are
@@ -21283,7 +21283,7 @@ The pinned Mathlib source
 provides the `IsCadlag` predicate, one-sided limits, and local boundedness.
 It does not provide the path subtype, compact-time finite-jump/countability
 results, metric oscillation radii, or uniform-limit theorem reviewed here.
-The direct `Topology/Cadlag/` directory has eight Lean files including the
+The direct `BranchProc/Topology/Cadlag/` directory has eight Lean files including the
 previously reviewed `Range.lean`, within the repository's eight-file limit;
 its reusable subject interfaces stay at this level, while proof-only support
 is private or under the single nested `Lemmas/` directory where needed.
@@ -21304,20 +21304,20 @@ zero-starting paths with bounded oscillation by horizontal corridors. The
 cover depends only on the oscillation width and a finite location grid, so its
 owner is the continuous path topology; probability estimates using the cover
 remain in the probability and measure layers. The five direct modules under
-`Topology/ContinuousMap/` stay within the eight-file directory limit and each
+`BranchProc/Topology/ContinuousMap/` stay within the eight-file directory limit and each
 owns a distinct path-space interface.
 
 ## Unit-interval terminal segment and meander path ownership audit (2026-10-29)
 
 The affine reparameterization of `[start,1]` was moved out of the last-zero
-module into `Topology/Order/UnitInterval/Time.lean`. It is the reusable
+module into `BranchProc/Topology/Order/UnitInterval/Time.lean`. It is the reusable
 unit-interval specialization of Mathlib's `AffineMap.lineMap`, with the
 coordinate identity, endpoint values, and continuity in both inputs recorded
 at the time-coordinate owner. Both last-zero and sign-change paths use this
 same clock map, so they no longer own copies of a generic time operation.
 See the pinned Mathlib [`AffineMap.lineMap`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/LinearAlgebra/AffineSpace/AffineMap.lean#L486).
 
-`Topology/ContinuousMap/LastZero.lean` owns the zero-set supremum,
+`BranchProc/Topology/ContinuousMap/LastZero.lean` owns the zero-set supremum,
 closed-level and measurability results, continuity at paths whose last zero
 is the initial time, and Iglehart's normalized terminal-excursion map.
 `LastSignChange.lean` owns Bolthausen's sign-stable time, the endpoint-sign
@@ -21325,24 +21325,24 @@ last-opposite time, the comparison with the last-zero time, and the associated
 path transforms. The two start-time conventions remain separate because they
 differ when the endpoint is zero; the endpoint-nonzero equality is explicit.
 The joint continuity helper used only in the transform proof remains private.
-These are two complete path-functional APIs in `Topology/ContinuousMap/`,
+These are two complete path-functional APIs in `BranchProc/Topology/ContinuousMap/`,
 while the laws and probability statements remain in
-`Probability/Process/Brownian/Meander/`.
+`BranchProc/Probability/Process/Brownian/Meander/`.
 
 The five affected Lean targets, including the Brownian support and Rademacher
 terminal-transform clients, built successfully (3,583 Lake jobs).
 
-The 2026-10-30 reconciliation also reviewed `Topology/Algebra/BigOperators/PartialSum.lean`,
-`Topology/Algebra/InfiniteSum/ENNReal/PairPartition.lean`, and
-`Topology/Compactness/CompactSystem/Operations.lean`. The finite partial-sum
+The 2026-10-30 reconciliation also reviewed `BranchProc/Topology/Algebra/BigOperators/PartialSum.lean`,
+`BranchProc/Topology/Algebra/InfiniteSum/ENNReal/PairPartition.lean`, and
+`BranchProc/Topology/Compactness/CompactSystem/Operations.lean`. The finite partial-sum
 map and diagonal/off-diagonal `tsum` identity are generic topological-algebra
 interfaces; Mathlib supplies their finite-sum and `tsum_prod` ingredients but
 not these packaged statements. `CompactSystem.Operations` extends Mathlib's
 compact-system predicate with constructions independent of the analytic
 paving client. These belong outside proof-only `Lemmas/` directories. The
 eight reviewed modules are recorded in the audit ledger; the continuous-path
-modules remain at `Topology/ContinuousMap`, while Brownian law statements
-remain at `Probability/Process/Brownian/Meander`.
+modules remain at `BranchProc/Topology/ContinuousMap`, while Brownian law statements
+remain at `BranchProc/Probability/Process/Brownian/Meander`.
 
 
 ## Skorokhod path-space interface audit (2026-10-29)
@@ -21366,7 +21366,7 @@ module ledger entries now record the semantic and ownership review.
 
 ## Skorokhod compactness audit (2026-10-29)
 
-All five direct modules under `Topology/Cadlag/Skorokhod/Compactness/` were
+All five direct modules under `BranchProc/Topology/Cadlag/Skorokhod/Compactness/` were
 reviewed. `StepPath` owns the separated-knot parameter space and the continuous
 step-path constructor; `Basic` owns fixed-partition compact images and compact
 family bounds; `MovingPartition` packages the reusable compact finite-family
@@ -21385,7 +21385,7 @@ specialization.
 
 ## Skorokhod extended-distance audit (2026-10-29)
 
-The ten modules in `Topology/Cadlag/Skorokhod/EDistance/` were reviewed
+The ten modules in `BranchProc/Topology/Cadlag/Skorokhod/EDistance/` were reviewed
 against Billingsley's logarithmic metric construction. `Basic` owns the
 pseudo-emetric uniform and J₁ costs; `Logarithmic/Basic` defines the
 Billingsley clock cost and its explicit conversion modulus; `Comparison`
@@ -21462,12 +21462,12 @@ original 1974 article, §1, and against the path/event ownership boundaries in
 this repository. `Boundary/Basic` defines finite extended-real step boundaries
 and their traces; `Boundary/Partition` supplies the common jump partition.
 `Basic` owns the M₁/M₂ path-set predicates and the trace-separation criterion
-for a continuous admissible path. `UniformGrid` and `ContinuousBoundary`
+for a continuous admissible path. `BranchProc.UniformGrid` and `ContinuousBoundary`
 provide the continuous-boundary approximation and sandwich, while
 `Partition/{LowerCores,LowerGeometry}` gives finite deterministic interior
 geometry for endpoint concatenation. The one-terminal-jump corridor used in
 the normal-domain endpoint-window proof is kept with that proof under
-`Probability/Process/RandomWalk/SmallDeviation/Mogulskii/.../Lemmas/`; its
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/.../Lemmas/`; its
 concrete constructor and unit-energy calculation have no separate public
 topology or measure module. Mathlib has generic
 `IsCadlag`, finite-set, and uniform-grid primitives, but no finite EReal
@@ -21483,7 +21483,7 @@ metric/Borel entry; `Maps/{Continuous,Range}` gives the continuous-path
 embedding and the isometric subtype-forgetting map. `SmallDeviation/PathSets`
 owns law-independent path-event operations, and `RangeCover` applies the generic
 finite corridor-cover theorem to those sets. The two algebra/topology modules
-state a general continuity result for `Fin.partialSum` and a countable ENNReal
+state a general continuity result for `BranchProc.Fin.partialSum` and a countable ENNReal
 diagonal/off-diagonal sum decomposition; neither duplicates Mathlib's existing
 API. `CompactSystem/Operations` extends Mathlib's `IsCompactSystem` by generic
 product and closure operations. Their ownership descriptions are in
@@ -21493,7 +21493,7 @@ Topology production-module audit is complete.
 
 ## Càdlàg path measure interfaces (2026-10-29)
 
-The 13 remaining production modules under `MeasureTheory/Measure/CadlagPath`
+The 13 remaining production modules under `BranchProc/MeasureTheory/Measure/CadlagPath`
 were reviewed by ownership, abstraction level, clients, and overlap with the
 pinned Mathlib source. `ContinuityTimes`, `FiniteDimensional/Dense`,
 `RangeCover`, `Support/Corridor`, and `Tightness` expose complete path-law
@@ -21515,13 +21515,13 @@ and approximation interfaces remain in their semantic owner modules.
 
 ## Brownian construction and path-law interfaces (2026-10-29)
 
-The 16 pending modules in `Probability/Process/Brownian` were reviewed
+The 16 pending modules in `BranchProc/Probability/Process/Brownian` were reviewed
 against Mathlib's `IsPreBrownianReal` and `IsBrownianReal` interfaces, the
 pinned BrownianMotion dependency, their production clients, and the cited
 proof routes. The grid laws, finite-horizon reversal, path-law uniqueness and
 scaling, support criteria, and Brownian corridor estimates are complete
 Brownian-specific interfaces. Generic path embedding, finite covers, and
-measure operations remain with `Probability/Process/Path`, `Topology`, and
+measure operations remain with `BranchProc/Probability/Process/Path`, `Topology`, and
 `MeasureTheory`. The one-use fourth-moment Kolmogorov estimate now lives under
 `Construction/Lemmas/`; `PreBrownianModification` uses the package's generic
 Kolmogorov-Chentsov theorem.
@@ -21537,8 +21537,8 @@ as internal proof support instead of importing that unbuildable umbrella.
 
 ## Paving, capacity, and compact-system abstraction review (2026-10-29)
 
-Semantically reviewed the seven modules under `MeasureTheory/Analytic/Paving/`
-and the four under `MeasureTheory/Analytic/Capacity/`. The paving foundation,
+Semantically reviewed the seven modules under `BranchProc/MeasureTheory/Analytic/Paving/`
+and the four under `BranchProc/MeasureTheory/Analytic/Capacity/`. The paving foundation,
 paving-analytic definition and closure operations, interval characterization,
 projection theorem, capacity structure, projected-capacity construction,
 countable-closure theorem, and Choquet consequences each define complete,
@@ -21551,7 +21551,7 @@ and compact systems.
 The bidirectional ownership review found generic compact-system facts still
 embedded in `Paving/Basic.lean`: finite-subset and interval systems,
 equivalence transport, and sigma/sum constructions. These now live in
-`Topology/Compactness/CompactSystem/Operations.lean` beside the existing
+`BranchProc/Topology/Compactness/CompactSystem/Operations.lean` beside the existing
 generic product and closure operations. Their former declarations were removed
 from the analytic paving module; callers import the topological owner. This
 uses Mathlib's `IsCompactSystem` directly and avoids compatibility aliases.
@@ -21568,7 +21568,7 @@ completed versions and does not import the unfinished alternatives.
 The prior assertion that Mathlib had no `AnalyticSet` API was inaccurate; it
 is corrected above. The local continuous-image wrapper was deleted because
 Mathlib already supplies the result and the wrapper had no clients. The 11
-remaining paving/capacity modules plus `Topology/Compactness/CompactSystem/Operations`
+remaining paving/capacity modules plus `BranchProc/Topology/Compactness/CompactSystem/Operations`
 build successfully with the pinned toolchain (2,007 Lake jobs). At this
 checkpoint the production ledger covers all 1,607 Lean modules: 718 have a
 completed semantic review and 889 remain. The structural scan finds no
@@ -21577,7 +21577,7 @@ unledgered modules, same-stem file/directory collisions, `Lemmas.lean` versus
 `git diff --check` passes.
 
 The 2026-10-30 ledger reconciliation confirms all four modules in
-`MeasureTheory/Analytic/Capacity/` as reviewed. The capacity structure,
+`BranchProc/MeasureTheory/Analytic/Capacity/` as reviewed. The capacity structure,
 countable-closure capacitability theorem, projected-capacity construction,
 and Choquet consequences are complete abstract interfaces. The recursion
 used to select countable approximants and the projection-to-countable-closure
@@ -21598,7 +21598,7 @@ completed successfully (1,529 jobs).
 
 The reconciled production ledger now records 770 of 1,606 modules as
 semantically reviewed and 836 pending. This checkpoint includes all
-production modules in `Combinatorics/`, the three audited linear-algebra
+production modules in `BranchProc/Combinatorics/`, the three audited linear-algebra
 modules, the 11 paving/capacity modules, and eight non-càdlàg topology
 modules. The 137 `BranchingProcessTest/` files remain a separate organization
 review scope.
@@ -21618,12 +21618,12 @@ layer. `integral_comp_of_integrable` is now stated for real normed-space-valued
 functions and does not assume injectivity.
 
 The càdlàg path audit found two definitions of rational unit-interval
-coordinates. Both now use `RationalCoordinate.UnitInterval`; the generic dense
+coordinates. Both now use `BranchProc.RationalCoordinate.UnitInterval`; the generic dense
 evaluation map and its measurable embedding live in
-`MeasureTheory/MeasurableSpace/CadlagPath/Basic.lean`, beside the Borel
+`BranchProc/MeasureTheory/MeasurableSpace/CadlagPath/Basic.lean`, beside the Borel
 structure they generate. The redundant local rational-time subtype/map and
 the duplicate path-law embedding specialization were removed. Finite-measure
-uniqueness remains in `MeasureTheory/Measure/CadlagPath/FiniteDimensional/Dense.lean`.
+uniqueness remains in `BranchProc/MeasureTheory/Measure/CadlagPath/FiniteDimensional/Dense.lean`.
 The affected modules and their clients build successfully.
 
 The production ledger still covers all 1,607 Lean modules. At this checkpoint,
@@ -21634,8 +21634,8 @@ with more than eight direct Lean modules, conflicting `Lemmas.lean` and
 `Lemmas/` entries, or filenames that repeat their parent directory name.
 
 The 2026-10-30 ledger reconciliation separately confirms
-`MeasureTheory/Integral/Lebesgue/RestrictLimit.lean` and
-`MeasureTheory/Integral/MeasurePreserving.lean`. The former specializes
+`BranchProc/MeasureTheory/Integral/Lebesgue/RestrictLimit.lean` and
+`BranchProc/MeasureTheory/Integral/MeasurePreserving.lean`. The former specializes
 dominated convergence to measurable bands that almost every point eventually
 leaves; Mathlib's `tendsto_setLIntegral_zero` instead assumes that the
 measures of those bands tend to zero. The latter removes the
@@ -21644,8 +21644,8 @@ the integrand is integrable, and provides its invariant-set set-integral
 counterpart. Both are retained as general measure interfaces. The current
 production ledger contains 1,606 modules: 772 reviewed and 834 pending.
 
-The same reconciliation confirms `MeasureTheory/Function/FinPartialSum.lean`
-and `MeasureTheory/OuterMeasure/Finite/Cover.lean`. The former exposes the
+The same reconciliation confirms `BranchProc/MeasureTheory/Function/FinPartialSum.lean`
+and `BranchProc/MeasureTheory/OuterMeasure/Finite/Cover.lean`. The former exposes the
 measurability of finite partial-sum coordinates for arbitrary measurable
 additive monoids; the latter gives finite-cover consequences for arbitrary
 outer measures using Mathlib's finite subadditivity. Neither belongs under a
@@ -21655,14 +21655,14 @@ probability-specific owner. The current ledger now records 774 reviewed and
 
 ## Characteristic-function distribution API review (2026-10-29)
 
-Reviewed the 11 modules under `Probability/Distributions/CharacteristicFunction/`
+Reviewed the 11 modules under `BranchProc/Probability/Distributions/CharacteristicFunction/`
 against pinned Mathlib's characteristic-function and Gaussian Fourier APIs,
 their public declarations, and their internal proof structure. The cosine
 defect, symmetrized difference law and tail comparison, regular-variation
 transfer, Gaussian/Laplace identities, truncated-moment comparisons, and
 frequency-average/integrated-tail conclusions are probability-level results
 that complement Mathlib's characteristic-function primitives and the generic
-cosine Tauberian kernels in `Analysis/Fourier/CosineTauberian`. The supporting
+cosine Tauberian kernels in `BranchProc/Analysis/Fourier/CosineTauberian`. The supporting
 pointwise bounds and interval identities remain private inside their owning
 proof modules. Gaussian smoothing now reuses the existing `cosineDefectIntegral`
 API instead of defining a second local cosine defect.
@@ -21674,7 +21674,7 @@ builds successfully with its pinned Mathlib dependency.
 
 ## Truncated-moment and tail interface review (2026-10-29)
 
-Reviewed all five modules under `Probability/Distributions/Moments/Truncated/`
+Reviewed all five modules under `BranchProc/Probability/Distributions/Moments/Truncated/`
 against Mathlib's generic Layercake, the local regular-variation API, and
 production clients. The truncated-moment definition, its capped-moment
 representations, tail-integral equivalences, and regular-variation criteria
@@ -21705,11 +21705,11 @@ The ledger now records 782 reviewed modules and 825 pending modules out of
 ## Stable-domain norming asymptotics review (2026-10-29)
 
 Reviewed the five modules under
-`Probability/Distributions/Stable/Attraction/Norming/Asymptotics/` against
+`BranchProc/Probability/Distributions/Stable/Attraction/Norming/Asymptotics/` against
 the local regular-variation and rounded-block APIs and the pinned Mathlib
 tree. Their results specialize the stable truncated-moment factor, stable
 time scale, and norming relation; the general asymptotic-inverse argument is
-already owned by `Analysis/Asymptotics/RegularVariation/AsymptoticInverse`
+already owned by `BranchProc/Analysis/Asymptotics/RegularVariation/AsymptoticInverse`
 and is reused directly. The modules therefore remain in the stable-domain
 layer, while Potter, regular-variation uniformity, tail integration, and floor
 rounding stay with their generic owners. Pinned Mathlib contains no stable
@@ -21728,7 +21728,7 @@ half-line-mass interfaces against the pinned Mathlib measure/convolution APIs,
 the local stable-law predicate, their module headers, and production imports.
 Mathlib supplies the general measure pushforward and convolution operations;
 the stable-specific closure laws, convolution semigroup, roots, and support
-consequences remain owned by `Probability/Distributions/Stable`. The
+consequences remain owned by `BranchProc/Probability/Distributions/Stable`. The
 CDF-at-zero and half-line-mass results describe support, so `Sign.lean` now
 lives under `Stable/Support/` rather than `Stable/Operations/`. All imports were
 updated without retaining a compatibility alias.
@@ -21766,18 +21766,18 @@ Reviewed the stable Lévy-measure `Scaling`, `Tail`, `Cutoff`, and
 Lévy--Khintchine finite-variation module, Poisson unit-time intensity APIs, and
 all production clients. The existing tree already provides generic reciprocal
 jump bands and small-band cutoff selection in
-`MeasureTheory/Measure/Levy/Cutoff`. The finite-mass theorem for every
+`BranchProc/MeasureTheory/Measure/Levy/Cutoff`. The finite-mass theorem for every
 reciprocal large-jump band was moved there as
 `IsLevyMeasure.measure_largeJumpBand_lt_top`, and all callers now use that
 generic result.
 
 The first-moment `smallJumpMean` and derived `uncompensatedDrift` definitions
 were moved from the stable-specific cutoff proof to
-`Probability/Distributions/InfinitelyDivisible/LevyKhintchine/FiniteVariation`,
+`BranchProc/Probability/Distributions/InfinitelyDivisible/LevyKhintchine/FiniteVariation`,
 which already owns the canonical compensation and uncompensated-integrand
 identities. The finite truncated first-moment implication for the unit-time
 small-jump mark is now the generic
-`Probability/RandomMeasure/Poisson/Intensity/LevyCutoff` result for any Lévy
+`BranchProc/Probability/RandomMeasure/Poisson/Intensity/LevyCutoff` result for any Lévy
 measure. Its stable-only wrapper and two unreferenced cutoff convenience
 wrappers were removed, along with the now-empty `Stable/LevyMeasure/Cutoff/Basic`
 module. Stable drift cancellation, small-jump variation, homogeneous tails,
@@ -21812,7 +21812,7 @@ This placement follows the pinned Mathlib organization: general characteristic-
 function results live under characteristic-function or independence owners,
 while distribution-specific predicates and consequences live with the
 corresponding distribution (for example, Gaussian results under
-`Probability/Distributions/Gaussian`). The pinned Mathlib tree has no stable-law
+`BranchProc/Probability/Distributions/Gaussian`). The pinned Mathlib tree has no stable-law
 predicate to reuse. The moved module, stable-law foundations, and direct
 production clients pass the focused Lake build (see current turn build output).
 The ledger now records 807 semantically reviewed modules and 800 pending modules
@@ -21826,7 +21826,7 @@ and stable norming definitions. The general normalized-i.i.d.-sum formula and
 its characteristic-function limit remain in `DomainOfAttraction`; the stable
 layer specializes those results using the stable characteristic-function
 modulus. The stable norming module defines the truncated-moment factor and its
-associated rates, while general regular variation remains in `Analysis`.
+associated rates, while general regular variation remains in `BranchProc.Analysis`.
 Removed the unused pointwise existential projection from
 `Stable/Attraction/CharacteristicFunction.lean`; the all-frequency theorem
 already supplies the client-facing result and no caller used the projection.
@@ -21873,7 +21873,7 @@ interface. The public results remain in `NormingRatios/`: index-ratio and
 divergence limits, compact-uniform characteristic-defect convergence,
 continuous-frequency regular variation, and stable tail/truncated-moment
 consequences. Generic regular-variation and Tauberian machinery stays in
-`Analysis/`; sum-law, first-crossing, and local comparison calculations remain
+`BranchProc/Analysis/`; sum-law, first-crossing, and local comparison calculations remain
 proof details. The rounded integer reindexing and index-one sine-centering
 transfer are now organized under their owning `Rescaling/Lemmas/` and
 `Stable/Discrete/Lemmas/` directories. Gaussian-law characterization and the
@@ -21919,12 +21919,12 @@ and 749 pending modules; every listed module has a successful Lake build.
 
 ## Galton–Watson offspring laws and moments (2026-10-29)
 
-Reviewed the 15 production modules under `Probability/BranchingProcess/`. The
+Reviewed the 15 production modules under `BranchProc/Probability/BranchingProcess/`. The
 `Offspring/` files form the single-configuration law, mark-map, point-measure,
 count, and independent-field interfaces. The `GaltonWatson/` files define the
 presampled process law, generation observations, and finite-slot moment
 recurrences; the general Paley–Zygmund and second-moment growth results remain
-in `Probability/MeasureTheory/Moments/`. The two one-use expansion and
+in `BranchProc/Probability/MeasureTheory/Moments/`. The two one-use expansion and
 finiteness files stay under `GaltonWatson/Moments/Lemmas/`. The generic
 product-law and independent-coordinate APIs are supplied by Mathlib
 `Measure.infinitePi` and `iIndepFun`, so no additional product-independence
@@ -21940,7 +21940,7 @@ ledger build field remains `pass`.
 
 ## Random branching-step field interfaces (2026-10-29)
 
-Reviewed the 17 pending modules under `Probability/BranchingRandomWalk/Step/`.
+Reviewed the 17 pending modules under `BranchProc/Probability/BranchingRandomWalk/Step/`.
 The `Presentation/`, `Field/`, and `Law/` APIs distinguish coordinate sampling,
 measurable assembly, deterministic optional-step maps, and IID address fields.
 `Ordering/` owns measurable order realization, ordered field observations, and
@@ -21959,7 +21959,7 @@ and 717 as pending; all listed module builds pass.
 
 ## Abstract address exploration and stopped subtree laws (2026-10-29)
 
-Reviewed the 11 modules under `Probability/BranchingRandomWalk/Genealogy/
+Reviewed the 11 modules under `BranchProc/Probability/BranchingRandomWalk/Genealogy/
 Exploration/Abstract/`. Renamed `DomainFlow.lean` to `AddressFiltration.lean`
 because it defines coordinate-generated address spaces and their generation
 filtrations. Renamed `StoppedPopulation/DependentLaw.lean` to
@@ -21981,7 +21981,7 @@ The renamed and migrated interfaces compiled successfully.
 
 ## Root-indexed address filtrations (2026-10-29)
 
-Reviewed the four modules under `Probability/BranchingRandomWalk/Genealogy/
+Reviewed the four modules under `BranchProc/Probability/BranchingRandomWalk/Genealogy/
 Exploration/RootIndexed/AddressFiltration/`. Renamed the old `DomainFlow/`
 folder to `AddressFiltration/`: its modules define coordinate sigma-algebras,
 root-restricted filtrations, fresh-descendant independence, and the measurable
@@ -22000,7 +22000,7 @@ reviewed and 702 as pending; every ledger build field remains `pass`.
 
 ## General kernel module ledger reconciliation (2026-10-30)
 
-Rechecked the 17 modules under `Probability/Kernel/` against their current
+Rechecked the 17 modules under `BranchProc/Probability/Kernel/` against their current
 source and production clients. The interfaces divide into generic kernel
 closure and sub-Markov structure, measurable noisy/partial steps and finite
 histories, finite-state matrix representation, remaining-mass estimates, and
@@ -22023,7 +22023,7 @@ builds.
 
 ## Measure-theoretic moment interfaces (2026-10-30)
 
-Reviewed the four public modules under `Probability/MeasureTheory/Moments/`
+Reviewed the four public modules under `BranchProc/Probability/MeasureTheory/Moments/`
 against their statements, clients, and pinned Mathlib sources. `PaleyZygmund`
 owns the general threshold and support-event inequalities; `SecondMomentGrowth`
 owns the sequence-level geometric recurrence and its probability consequences;
@@ -22050,8 +22050,8 @@ the source-path reconciliation recorded below.
 ## Nonnegative rational topology ownership (2026-10-30)
 
 Moved the canonical inclusion and density results for $\mathbb Q_{\ge 0}$ in
-$\mathbb R_{\ge 0}$ from `Probability/Process/TimeGrid/Dense/` to
-`Topology/Order/NNReal/Rational.lean`. The identity wrapper
+$\mathbb R_{\ge 0}$ from `BranchProc/Probability/Process/TimeGrid/Dense/` to
+`BranchProc/Topology/Order/NNReal/Rational.lean`. The identity wrapper
 `ProbabilityTheory.nonnegativeRationalTime` and its forwarding lemmas were
 removed; all seven process and path clients now use the canonical coercion
 and the topology-owned density/interval-selection theorems. The pinned
@@ -22078,7 +22078,7 @@ entry is now `pass`. The semantic audit remains incomplete.
 
 ## Independent-increment module audit (2026-10-30)
 
-Audited the eight modules under `Probability/Process/IndepIncrements/` and
+Audited the eight modules under `BranchProc/Probability/Process/IndepIncrements/` and
 compared their statements with the pinned Mathlib
 [`HasIndepIncrements` API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Process/HasIndepIncrements/Basic.html)
 and its source in `Vendor/Mathlib/Mathlib/Probability/Independence/Process/HasIndepIncrements/Basic.lean`.
@@ -22157,8 +22157,8 @@ build field passes. The full semantic audit and PR merge remain outstanding.
 
 ## Generic rational-range law transfer (2026-10-30)
 
-Reviewed `Probability/Process/Corridor/Range.lean` and
-`Probability/Process/Stable/Corridor/Law.lean` against their direct client and
+Reviewed `BranchProc/Probability/Process/Corridor/Range.lean` and
+`BranchProc/Probability/Process/Stable/Corridor/Law.lean` against their direct client and
 Mathlib's `IdentDistrib` measure interface. The generic corridor owner now
 contains the law-invariance theorem for rational range events; the stable
 module derives the rational-coordinate process law from stable clock
@@ -22195,7 +22195,7 @@ tree currently contains 137 Lean modules.
 ## Stable fixed-time continuity and corridor endpoint transfer (2026-10-30)
 
 Moved the rational interior-oscillation-to-endpoint result out of the stable
-process module into `Probability/Process/Corridor/Range.lean`. The theorem now
+process module into `BranchProc/Probability/Process/Corridor/Range.lean`. The theorem now
 requires only almost-sure càdlàg paths and almost-sure continuity at time one;
 the stable partition client supplies these from the stable process and its
 fixed-time no-jump theorem. Mathlib provides the deterministic
@@ -22220,7 +22220,7 @@ pass. The separate `BranchingProcessTest/` tree contains 137 Lean modules.
 
 ## Generic small-deviation energy normalization (2026-10-30)
 
-Reviewed `Probability/MeasureTheory/Asymptotics/SmallDeviation.lean` and the
+Reviewed `BranchProc/Probability/MeasureTheory/Asymptotics/SmallDeviation.lean` and the
 production clients of its rate and energy interfaces. The full-width scalar
 coefficient `smallDeviationEnergyCoefficient α C = -(C * 2^α)` depends only on
 the exponent and negative logarithmic rate constant. It has no stable-process
@@ -22242,7 +22242,7 @@ coefficient, so the scalar definition remains project-owned.
 
 ## Generic logarithmic rate transfers (2026-10-30)
 
-Reviewed `Probability/MeasureTheory/Asymptotics/LogarithmicRate.lean` and its
+Reviewed `BranchProc/Probability/MeasureTheory/Asymptotics/LogarithmicRate.lean` and its
 four direct Mogulskii clients. The finite-product lower transfer and eventual
 power-bound limsup transfer require only probability-valued sequences, finite
 products or a scalar power bound, and the stated asymptotic normalization.
@@ -22257,7 +22257,7 @@ production semantic ledger now records 373 of 1,610 modules as reviewed and
 
 ## Measure-theoretic convergence interfaces (2026-10-30)
 
-Reviewed all six direct modules in `Probability/MeasureTheory/Convergence/`
+Reviewed all six direct modules in `BranchProc/Probability/MeasureTheory/Convergence/`
 and their production clients. The folder has six direct Lean files, within the
 repository limit; there are no same-stem folder/file conflicts or
 `Lemmas.lean`/`Lemmas/` conflicts. Each module presents a complete abstract
@@ -22277,11 +22277,11 @@ production modules as reviewed and 1,231 pending.
 
 ## Nonnegative-real continuous-additive interface (2026-10-30)
 
-Rechecked `Analysis/FunctionalEquation/NNReal.lean` against Mathlib and its two
+Rechecked `BranchProc/Analysis/FunctionalEquation/NNReal.lean` against Mathlib and its two
 stable-distribution clients. Mathlib's `map_real_smul` proves real-linearity
 for continuous additive homomorphisms whose domain is a real vector space; it
 does not cover `ℝ≥0` as the source. The local theorem is therefore a genuine
-generic extension, remains in the one-file `Analysis/FunctionalEquation/`
+generic extension, remains in the one-file `BranchProc/Analysis/FunctionalEquation/`
 module, and is not a proof-only lemma. Its API now takes an
 `AddMonoidHomClass` map plus continuity, matching Mathlib's generic map-class
 style and the statement of `map_real_smul`; clients package their additive
@@ -22294,14 +22294,14 @@ and [`AddMonoidHomClass`/continuous map interfaces](https://leanprover-community
 
 ## Deterministic branching-walk data and path positions (2026-10-30)
 
-Reviewed the eight pending interfaces under `Combinatorics/BranchingWalk/Basic/`. Their public objects belong to the deterministic branching-walk layer: pointwise finite-support and orderability predicates; sibling closure and relabelability; address-dependent displacement and mapped positions; and realized-particle sets with generation slices. Each supplies a complete reusable semantic interface, so none belongs under `Lemmas/` and no new `Lemmas/` directory is needed. The position layer already separates the generic fixed-increment `AdditivePath` interface from the state-dependent Ulam--Harris step field. Mathlib's `Quiver.Path` models composable arrows and endpoints; list folds and `mapAccumr` are generic traversals. None exposes the address-carrying marked-step displacement operation, so the review keeps that operation in its current semantic owner rather than adding a thin generic state-accumulator layer.
+Reviewed the eight pending interfaces under `BranchProc/Combinatorics/BranchingWalk/Basic/`. Their public objects belong to the deterministic branching-walk layer: pointwise finite-support and orderability predicates; sibling closure and relabelability; address-dependent displacement and mapped positions; and realized-particle sets with generation slices. Each supplies a complete reusable semantic interface, so none belongs under `Lemmas/` and no new `Lemmas/` directory is needed. The position layer already separates the generic fixed-increment `BranchProc.AdditivePath` interface from the state-dependent Ulam--Harris step field. Mathlib's `Quiver.Path` models composable arrows and endpoints; list folds and `mapAccumr` are generic traversals. None exposes the address-carrying marked-step displacement operation, so the review keeps that operation in its current semantic owner rather than adding a thin generic state-accumulator layer.
 
 Checked Mathlib at the pinned revision `380f2aafb622cb2c1c93dac545b6389083c68c51`: [Quiver.Path](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/Path.html) and [List lemmas, including `mapAccumr`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/List/Lemmas.html). The 8 modules and 3 direct deterministic clients build with `lake -Kjobs=2 build` (1,920 Lake jobs). The production ledger now records 388 of 1,610 modules reviewed and 1,222 pending.
 
 
 ## Generic lower-tail measure order and cloud slice measures (2026-10-30)
 
-Moved the relation on arbitrary measures `∀ a, μ (Iic a) ≤ ν (Iic a)` from the Cloud proof layer to `MeasureTheory/Measure/LowerTail.lean` as `Measure.LowerTailDominates`, with its reflexive and transitive laws. It has only the natural assumptions of a measurable space and preorder, and no finite-mass or probability hypothesis. The pinned Mathlib API has pointwise order on measures, which compares all measurable sets, and Borel-order uniqueness from half-line values, which proves equality under stronger hypotheses; neither defines this lower-tail inequality relation. Cloud modules now specialize the generic relation, with no compatibility alias.
+Moved the relation on arbitrary measures `∀ a, μ (Iic a) ≤ ν (Iic a)` from the Cloud proof layer to `BranchProc/MeasureTheory/Measure/LowerTail.lean` as `Measure.LowerTailDominates`, with its reflexive and transitive laws. It has only the natural assumptions of a measurable space and preorder, and no finite-mass or probability hypothesis. The pinned Mathlib API has pointwise order on measures, which compares all measurable sets, and Borel-order uniqueness from half-line values, which proves equality under stronger hypotheses; neither defines this lower-tail inequality relation. Cloud modules now specialize the generic relation, with no compatibility alias.
 
 The same review found that `Cloud/SliceMeasure.lean` duplicated pinned Mathlib's `Measure.map_dirac'`; the local wrapper was removed and its sole use now calls Mathlib directly. Its generic indicator-sum/`encard` bridge is used once and is now private, while the public cloud-level threshold evaluation remains. Checked Mathlib at pinned revision `380f2aafb622cb2c1c93dac545b6389083c68c51`: [measure order](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/CompleteLattice.html), [Borel measure order and `ext_of_Iic`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Constructions/BorelSpace/Order.html), and [`Measure.map_dirac'`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Dirac/Basic.html). The generic module, the cloud slice measure module, and their Cloud order/coupling clients build with `lake -Kjobs=2 build` (2,040 Lake jobs). The production ledger now covers 1,611 modules: 390 have completed semantic review and 1,221 remain pending.
 
@@ -22327,7 +22327,7 @@ preserves and reflects its relation. Neither is the cross-carrier structure
 `f '' source ⊆ target`, `InjOn f source`, and
 `targetScore (f a) ≤ sourceScore a`. The bundle and finite threshold-cardinality
 bound therefore moved from `Cloud/Order/DominatingMap.lean` to the generic
-`Order/DominatingMap.lean`; `Cloud.SliceDominatingMap` remains its cloud
+`BranchProc/Order/DominatingMap.lean`; `Cloud.SliceDominatingMap` remains its cloud
 specialization. No compatibility alias was retained.
 
 The ownership table and production ledger now record these boundaries. The
@@ -22352,7 +22352,7 @@ and [`Finset.card_le_card_of_injOn`](https://leanprover-community.github.io/math
 
 ## Ordered branching-step interfaces and finite-rank support (2026-10-30)
 
-Reviewed the eight direct modules in `Combinatorics/BranchingWalk/Step/Ordering/`. They describe distinct reusable interfaces: initial-segment support, support-covering relabeling, increasing and decreasing mark order, potential-observed order, increasing normal form, predecessor cardinality, generic finite slot prefixes, and point-measure invariance. The direct directory remains at eight modules. The finite mark-then-slot rank used only to construct the normal form now lives in `Step/Ordering/Lemmas/FiniteRank.lean`; `Orderable.lean` imports it internally and no longer lists or exports those proof steps as public declarations. `SiblingRank.lean` now describes cardinal ranks rather than ordinals.
+Reviewed the eight direct modules in `BranchProc/Combinatorics/BranchingWalk/Step/Ordering/`. They describe distinct reusable interfaces: initial-segment support, support-covering relabeling, increasing and decreasing mark order, potential-observed order, increasing normal form, predecessor cardinality, generic finite slot prefixes, and point-measure invariance. The direct directory remains at eight modules. The finite mark-then-slot rank used only to construct the normal form now lives in `Step/Ordering/Lemmas/FiniteRank.lean`; `Orderable.lean` imports it internally and no longer lists or exports those proof steps as public declarations. `SiblingRank.lean` now describes cardinal ranks rather than ordinals.
 
 Compared the finite enumeration with Mathlib's [`Finset.sort` and `Finset.orderIsoOfFin`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Sort.html). They supply sorted lists and an order isomorphism for a finite set with its inherited linear order. The step proof orders the support by the lexicographic pair (mark, slot), then extends the enumeration to an injective relabeling of all of $\mathbb N$ whose unused labels avoid the support. Mathlib supplies the generic finite-order tools, but not this optional-step support and complement construction; the local rank argument remains proof-only instead of becoming a separate reusable API. `SlotOrder.lean` directly uses Mathlib's [`orderIsoNatOfLinearSuccPredArch`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/LinearLocallyFinite.html) for linearly locally finite slot types with a bottom and no maximum.
 
@@ -22360,7 +22360,7 @@ The eight interface modules, the nested rank-support module, and their direct or
 
 ## Measurable random branching-step ordering (2026-10-30)
 
-Reviewed the four modules under `Probability/BranchingRandomWalk/Step/Ordering/`. They expose complete interfaces for a measurable child reordering, its nodewise optional first mark and generation measurability, transport of the raw offspring law and its point-measure/exponential-weight observations, and almost-sure orderedness and first-child survival in the product step field. All four modules remain direct subject modules. The directory has four direct files; the single short coordinate-law lemma in `Support.lean` remains private beside its use, so a `Lemmas/` subtree would add a needless module boundary.
+Reviewed the four modules under `BranchProc/Probability/BranchingRandomWalk/Step/Ordering/`. They expose complete interfaces for a measurable child reordering, its nodewise optional first mark and generation measurability, transport of the raw offspring law and its point-measure/exponential-weight observations, and almost-sure orderedness and first-child survival in the product step field. All four modules remain direct subject modules. The directory has four direct files; the single short coordinate-law lemma in `Support.lean` remains private beside its use, so a `Lemmas/` subtree would add a needless module boundary.
 
 Compared these constructions with Mathlib's [`Measure.map`, `map_apply`, and `map_map`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Map.html) and [`iIndepFun` and infinite product-law interfaces](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/InfinitePi.html). The local `StepLaw.sorted` and `sortedPotentialImage` are ordinary pushforwards and use Mathlib's map infrastructure; the product field likewise uses the existing coordinate product law. The extra structure records which optional child marks survive reordering, preserves their point-measure multiplicities, and locates the first-child observation in the generation domain. Those clauses are specific to the branching-step model, so there is no duplicated generic measure abstraction to move outward.
 
@@ -22368,7 +22368,7 @@ The four ordering modules and six direct assumption, multi-root law, restart, se
 
 ## Random branching-step field foundations (2026-10-30)
 
-Reviewed the three direct modules in `Probability/BranchingRandomWalk/Step/Field/`. `Basic.lean` is the samplewise measurable realization from random step presentations to deterministic fields; `Update.lean` provides the generation-local update measurability used by ranked-field couplings; `FiniteWeight.lean` exposes the complete result that boundary normalization makes the negative exponential child weight finite at every coordinate of a countably indexed product field, almost surely. The finite-weight module previously exposed a one-step event and two short conversion theorems that repeated `HasBoundaryNormalization.ae_totalPotentialWeight_ne_top`; these are now inside the proof of the all-coordinate theorem. The unused `FiniteWeight` import was also removed from `Environment/Basic.lean`. No extra `Lemmas/` directory is needed: the remaining declarations are complete subject results, and the former intermediate steps were short.
+Reviewed the three direct modules in `BranchProc/Probability/BranchingRandomWalk/Step/Field/`. `Basic.lean` is the samplewise measurable realization from random step presentations to deterministic fields; `Update.lean` provides the generation-local update measurability used by ranked-field couplings; `FiniteWeight.lean` exposes the complete result that boundary normalization makes the negative exponential child weight finite at every coordinate of a countably indexed product field, almost surely. The finite-weight module previously exposed a one-step event and two short conversion theorems that repeated `HasBoundaryNormalization.ae_totalPotentialWeight_ne_top`; these are now inside the proof of the all-coordinate theorem. The unused `FiniteWeight` import was also removed from `Environment/Basic.lean`. No extra `Lemmas/` directory is needed: the remaining declarations are complete subject results, and the former intermediate steps were short.
 
 Compared the field realization and update with Mathlib's product measurable-space and `Measure.infinitePi`/`iIndepFun` interfaces ([official documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/InfinitePi.html)). Samplewise realization uses the standard measurable-function-to-product characterization, and the forest law uses the existing coordinate product law. The generation update is a coordinatewise specialization of measurable product maps, but Mathlib has no theorem for this repository's nested address-indexed optional-step update; its reusable statement stays beside the random step-field layer and is shared by two coupling clients.
 
@@ -22399,11 +22399,11 @@ semantic organization audit remains open.
 
 ## Generic offspring-field law migration (2026-10-30)
 
-Removed `Probability/BranchingRandomWalk/Step/Law/Field.lean`, whose four
+Removed `BranchProc/Probability/BranchingRandomWalk/Step/Law/Field.lean`, whose four
 `stepFieldLaw` declarations forwarded the generic optional-child-slot product
 law, coordinate marginals, coordinate independence, and measurable mark maps.
 The owner is
-`Probability/BranchingProcess/Offspring/FieldLaw.lean`: those constructions
+`BranchProc/Probability/BranchingProcess/Offspring/FieldLaw.lean`: those constructions
 depend on the child-slot configuration and address product, not on spatial
 displacement or branching-random-walk selection. Updated the 75 affected
 production clients to use that interface directly; the genuinely root-indexed
@@ -22479,7 +22479,7 @@ organization audit remains open.
 
 ## Stable random-walk truncation-bias ownership (2026-10-30)
 
-Reviewed `Probability/Process/RandomWalk/FunctionalLimit/Stable/Centering.lean`.
+Reviewed `BranchProc/Probability/Process/RandomWalk/FunctionalLimit/Stable/Centering.lean`.
 It owns the stable-domain truncated-mean bounds, the index-one sine-centering
 condition $n\int\sin(x/B_n)\,\nu(dx)\to0$, and its normalization-reindexing
 result. The public estimates identify the limits of
@@ -22537,7 +22537,7 @@ stable-discrete interfaces for path-class assembly.
 
 The shared one-cell range-rate estimate is used by both ordinary and
 terminal-left corridor upper bounds. Its namespace now matches its semantic
-owner, `ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete`.
+owner, `BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete`.
 The affected interfaces and their direct clients build successfully with
 `lake -Kjobs=2 build` (4,143 jobs). The 101-module Mogul'skii subtree now has 86
 modules reviewed and 15 pending; across the 1,607 production modules, 448 are
@@ -22601,16 +22601,16 @@ whole-range inequality in `Range`. The deterministic endpoint identities,
 measure comparisons, finite-variance maximal error, corridor gluing, and IID
 product lower bounds each expose complete results at their semantic owner.
 Their one-use calculations remain private or in the existing theorem-specific
-`Lemmas/` trees. Mathlib supplies `Fin.partialSum`, finite-sum estimates,
+`Lemmas/` trees. Mathlib supplies `BranchProc.Fin.partialSum`, finite-sum estimates,
 measure bounds, second-moment tools, and generic IID independence; it does not
-package the repository's `AdditivePath` block coordinates, normalized
+package the repository's `BranchProc.AdditivePath` block coordinates, normalized
 `StepBoundary` grid, or core-return corridor implication. See the [Mathlib
 moments API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Moments/Basic.html)
 and [IID independence API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Basic.html).
 
 Moved the quotient/remainder schedule whose last block absorbs the remainder
-from `Probability/Process/RandomWalk/Path/Block/Partition/TailMerged.lean` to
-the generic `Combinatorics/Sequence/TailMergedBlock.lean`. Its domain is only
+from `BranchProc/Probability/Process/RandomWalk/Path/Block/Partition/TailMerged.lean` to
+the generic `BranchProc/Combinatorics/Sequence/TailMergedBlock.lean`. Its domain is only
 natural-number interval data, and its consumers now import the generic
 sequence module. The touched DriftedTube entry point and all direct schedule
 clients build successfully (4,795 Lake jobs). A fresh scan of 1,606 production
@@ -22619,7 +22619,7 @@ modules and 137 test modules found no same-level file/directory collisions,
 empty source directories. There are also no direct folder/file prefix repeats
 such as `InitialPopulation/InitialPopulationFreshField.lean`; the pinned
 Mathlib tree has 70 such semantically named files among 8,554 modules (for
-example, `Order/OrderDual.lean`), so this is not a blanket naming ban. The
+example, `BranchProc/Order/OrderDual.lean`), so this is not a blanket naming ban. The
 semantic ledger records 474 reviewed modules and 1,132 still pending.
 
 ## Finite random-walk block and corridor interfaces (2026-10-30)
@@ -22657,7 +22657,7 @@ pending; the repository-wide organization audit remains open.
 ## Random-walk polygonal-path interpolation (2026-10-30)
 
 Re-audited the twelve current modules under
-`Probability/Process/RandomWalk/Path/Interpolation/`, including the new
+`BranchProc/Probability/Process/RandomWalk/Path/Interpolation/`, including the new
 `Limit/FiniteHorizon` and `Path/Approximation` modules and the removal of the
 former `Limit/FirstWindow` and `Path/MaximalJump` files. The current split
 tracks the mathematical interfaces: `Basic` defines the normalized polygonal
@@ -22671,10 +22671,10 @@ convergence. The first-window survival equivalence remains under
 The one-use floor and partial-sum calculations stay in the single nested
 `Finite/Lemmas/Grid` module; the complete uniform-grid estimate remains public
 at `Finite/Grid`. No other file in this family is merely a one-use proof chain.
-The existing generic `Topology/ContinuousMap/LinearPath` is only the map
+The existing generic `BranchProc/Topology/ContinuousMap/LinearPath` is only the map
 $t\mapsto at$; it does not express the discrete normalized increment-sum
 interpolation. The pinned Mathlib source has no
-`Topology/Algebra/Order/PiecewiseLinear` module. Mathlib PR
+`BranchProc/Topology/Algebra/Order/PiecewiseLinear` module. Mathlib PR
 [#35753](https://github.com/leanprover-community/mathlib4/pull/35753) proposes
 regular-grid piecewise-linear helpers, but that API is not available in the
 pinned dependency; the random-walk-specific definitions therefore remain at
@@ -22690,7 +22690,7 @@ remains open.
 ## Hard-truncated random-walk path interfaces (2026-10-30)
 
 Re-audited the ten current modules under
-`Probability/Process/RandomWalk/Path/Truncation/`. The direct modules each own
+`BranchProc/Probability/Process/RandomWalk/Path/Truncation/`. The direct modules each own
 a complete result at their mathematical layer: the truncation map, its moment
 and asymptotic estimates, normalized and adjacent-block event bounds, and the
 path oscillation estimate. `Maximal/` separates fourth-moment estimates,
@@ -22707,8 +22707,8 @@ Mathlib's
 random-walk development uses $[-r,r]$. They differ at $-r$ when the increment
 law has an atom there, so replacing the local definition would change the
 statements. Generic truncated second moments remain owned by
-`Probability/Distributions/Moments/Truncated`; tail-integral estimates remain
-in `Probability/MeasureTheory`. The symmetric increment cutoff is used by the
+`BranchProc/Probability/Distributions/Moments/Truncated`; tail-integral estimates remain
+in `BranchProc/Probability/MeasureTheory`. The symmetric increment cutoff is used by the
 random-walk finite-variance and stable functional-limit developments, which
 justifies retaining this model-level interface.
 
@@ -22757,7 +22757,7 @@ and the full shifted functional limit; `Meander/` identifies the limiting
 path law and states the finite-variance convergence; `Survival/` packages the
 finite-horizon conditioning law and scaling; `Transition/` owns the normalized
 corridor event and the complete diffusive lower bound. Brownian meander path
-laws and support remain in `Probability/Process/Brownian/Meander`. The finite
+laws and support remain in `BranchProc/Probability/Process/Brownian/Meander`. The finite
 block factorization, prefix characterization, fixed-horizon convergence,
 cyclic-rotation survival estimate, and meander corridor transfers are
 theorem-specific proof steps and stay in the nested `Lemmas/` directories.
@@ -22781,9 +22781,9 @@ and transition interfaces from their proof-only lemmas. The ledger records
 ## Brownian first-window probability interfaces (2026-10-30)
 
 Re-audited the thirteen pending current modules under
-`Probability/Process/Brownian/AboveStart/FirstWindow/`. The generic path
+`BranchProc/Probability/Process/Brownian/AboveStart/FirstWindow/`. The generic path
 selector, first-window time, endpoint-return geometry, and centered or
-uncentered shift maps remain under `Probability/Process/Path/AboveStart`; this
+uncentered shift maps remain under `BranchProc/Probability/Process/Path/AboveStart`; this
 folder owns their Brownian-law specializations: almost-sure finiteness,
 continuity of the time and shift maps, endpoint-hitting consequences, and
 finite-horizon projected-law and cutoff limits. The uncentered and centered
@@ -22809,13 +22809,13 @@ pending out of 1,606 production modules.
 ## General first-window path constructions (2026-10-30)
 
 Re-audited the nine current pending modules under
-`Probability/Process/Path/AboveStart/FirstWindow/`. This confirms the
+`BranchProc/Probability/Process/Path/AboveStart/FirstWindow/`. This confirms the
 general/Brownian boundary: the selector, first-window time, endpoint-return
 geometry, and uncentered or centered shifts are deterministic interfaces on
 continuous paths and remain outside `Brownian/`. The current `Time/`,
 `Shift/`, and `EndpointReturn/` nesting tracks those distinct semantic
 interfaces. Brownian probability-one finiteness, continuity, and cutoff
-statements remain in `Probability/Process/Brownian/AboveStart/FirstWindow/`.
+statements remain in `BranchProc/Probability/Process/Brownian/AboveStart/FirstWindow/`.
 The rational-cover argument has one Brownian proof-chain use and stays under
 `EndpointReturn/Lemmas/`.
 
@@ -22831,7 +22831,7 @@ records 568 reviewed and 1,038 pending out of 1,606 production modules.
 ## Killed random-walk kernel interfaces (2026-10-30)
 
 Re-audited all thirteen modules under
-`Probability/Process/RandomWalk/Kernel/Killed/`. `Basic`, `Comparison`, and
+`BranchProc/Probability/Process/RandomWalk/Kernel/Killed/`. `Basic`, `Comparison`, and
 `Partition` define the killed increment kernel, remaining-mass comparisons,
 and the path-event identification. `Return/` separates return-kernel
 construction, endpoint laws, bridge and entrance bounds, path comparisons,
@@ -22839,7 +22839,7 @@ and uniform iteration; `Survival/` gives the horizontal-tube identity and
 uniform block estimates. These are complete random-walk kernel interfaces
 used by multiple small-deviation constructions, so none belongs in
 `Lemmas/`. The generic kernel survival and return-block iteration already
-reside in `Probability/Kernel/Survival`; this subtree contains the additive
+reside in `BranchProc/Probability/Kernel/Survival`; this subtree contains the additive
 IID-walk specialization, not a duplicate of that generic API.
 
 The module inventories identify their event and kernel formulas. Short path
@@ -22853,7 +22853,7 @@ All thirteen modules build successfully (3,145 Lake jobs). The ledger records
 ## Drifted-tube endpoint theorem modules (2026-10-30)
 
 Reviewed the 43 current modules under
-`Probability/Process/RandomWalk/SmallDeviation/DriftedTube/`. The public
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/DriftedTube/`. The public
 source-facing entries are `FiniteVarianceLower/EndpointBounds` for Wang
 Yiyang, Chapter 3, Lemma 3.5, and `FiniteVarianceUpper/Basic` for Chapter 3,
 Lemma 3.4. The moving-tube event, block event, deterministic inclusion, and
@@ -22876,7 +22876,7 @@ records 624 reviewed and 982 pending out of 1,606 modules.
 ## Drawdown small-deviation ownership (2026-10-30)
 
 Audited the 13 modules under
-`Probability/Process/RandomWalk/SmallDeviation/Drawdown/`. `Event.lean` owns
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Drawdown/`. `Event.lean` owns
 the finite-horizon drawdown-plus-endpoint event and its deterministic corridor
 consequences; `Scaling.lean` owns its measurability and positive-rescaling
 identities; `FiniteVarianceUpper/Theorems.lean` is the public finite-variance
@@ -22902,7 +22902,7 @@ production modules.
 ## Random-walk entrance module ownership (2026-10-30)
 
 Audited all 28 modules under
-`Probability/Process/RandomWalk/SmallDeviation/Entrance/`. The public event
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Entrance/`. The public event
 and theorem interfaces are `MovingCorridor`, `NormalDomainEvent` and
 `NormalDomain`, the four finite-variance event/interior/bridge modules, and
 `Robust/{Event,Measurability,PowerLower,FiniteVariance}`. In particular,
@@ -22915,7 +22915,7 @@ one-use constructions are grouped under `Lemmas/Rotation/`,
 The path-specific cyclic rotation and finite-path transfer used by
 `NormalDomain` stay under `Entrance/Lemmas/Rotation/`. Generic finite-product
 reindex-cover measure transfer belongs to
-`MeasureTheory/Measure/Pi/FiniteReindexCover`, while the IID survival
+`BranchProc/MeasureTheory/Measure/Pi/FiniteReindexCover`, while the IID survival
 inequality belongs to
 `RandomWalk/Fluctuation/SparreAndersen/Rotation/Probability`. Mathlib's
 finite product measure and independence interfaces cover those general
@@ -22935,12 +22935,12 @@ pending out of 1,606 production modules.
 ## HorizontalTube current-tree audit (2026-10-30)
 
 Reconciled all 25 current modules under
-`Probability/Process/RandomWalk/SmallDeviation/HorizontalTube/` with the
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/HorizontalTube/` with the
 module ledger. The unclear `Blocks/Geometry.lean` name is now
 `Blocks/EndpointWindowProduct.lean`; no compatibility alias remains. The
 public product statement covers arbitrary finite schedules, endpoint windows,
 good sets, and one-block lower bounds, while the generic conditional product
-principle remains at `Probability/Process/Filtration/ConditionalBlocks`. The
+principle remains at `BranchProc/Probability/Process/Filtration/ConditionalBlocks`. The
 two conditional-expectation calculations used only by this construction are
 private declarations under `Blocks/Lemmas/ConditionalProduct.lean`.
 
@@ -22958,18 +22958,18 @@ Theorem 4 remains a formalization gap.
 ## Rademacher finite-interval spectral audit (2026-10-30)
 
 Reviewed all 25 modules previously grouped under
-`Probability/Process/RandomWalk/Rademacher/FiniteInterval/`. The discrete sine
+`BranchProc/Probability/Process/RandomWalk/Rademacher/FiniteInterval/`. The discrete sine
 basis, eigenvalue ordering, killed-walk path semantics, survival rates, and
 target-site estimates remain in that model family; Mathlib supplies general
 finite-dimensional symmetric spectral theory, but not this interval's explicit
 sine modes. The centered-lattice radius and effective-width limits are generic
 scale facts used by Rademacher, Brownian, and stable-process results, so
 `FiniteInterval/Scale.lean` moved to
-`Analysis/Asymptotics/Scale/CenteredInterval.lean`. Mathlib's existing floor
+`BranchProc/Analysis/Asymptotics/Scale/CenteredInterval.lean`. Mathlib's existing floor
 limit theorems supply its rounding limits. The two unused stronger log-width
 wrappers were removed from `CenteredTube.lean`, and the duplicate existential
 row-sum bounds were replaced at their call sites by
-`Matrix.pow_rowSum_bounds_of_bounded_eigenfunction`.
+`BranchProc.Matrix.pow_rowSum_bounds_of_bounded_eigenfunction`.
 
 The focused build of the 25 finite-interval modules, the new scale module, and
 the Brownian and stable clients completed successfully (4,100 Lake jobs, two
@@ -22982,10 +22982,10 @@ production modules. The full semantic audit is still in progress.
 Reviewed the ten generic selection modules and their project clients. The
 arbitrary-set selection records, capacity-$N$ selection, ordered first-$N$
 mechanisms, value-key tie-breaking, lower-finite specifications, and
-lower-tail Hall/equal-rank matching now live under `Combinatorics/Selection/`.
+lower-tail Hall/equal-rank matching now live under `BranchProc/Combinatorics/Selection/`.
 Their statements range over arbitrary types, finite sets, ordered values, and
 lower-finite candidate sets, with no branching-walk assumptions. The public
-namespace is `Combinatorics.Selection` (and its `NSelection` subnamespace).
+namespace is `BranchProc.Combinatorics.Selection` (and its `NSelection` subnamespace).
 All import paths and fully qualified references use the new names; no aliases
 for the previous BranchingWalk paths remain.
 
@@ -22996,7 +22996,7 @@ selection on sets, value-key first-$N$ selection for lower-finite populations,
 or the lower-tail count and matching interfaces. The specific mechanisms
 therefore remain useful public combinatorics results. Branching-walk cloud and
 offspring coupling, deterministic selected walks, and frontier speed remain
-under ``Combinatorics/BranchingWalk/Selection/``.
+under ``BranchProc/Combinatorics/BranchingWalk/Selection/``.
 
 The ten relocated modules are recorded at their new paths in the audit ledger.
 One module was already semantically reviewed before relocation, so this batch
@@ -23014,7 +23014,7 @@ directories.
 ## Branching-walk selection interfaces and coupling layers (2026-10-30)
 
 Reviewed the fifteen remaining selection, coupling, and deterministic-walk
-modules under ``Combinatorics/BranchingWalk/Selection/``. `Contain` and
+modules under ``BranchProc/Combinatorics/BranchingWalk/Selection/``. `Contain` and
 `WalkTransform` express sub-walk selection; `Coupling/` constructs population
 clouds and transfers domination through offspring slots, child positions, a
 single first-$N$ step, and pathwise iteration; `NSelection/Walk/` owns the
@@ -23025,8 +23025,8 @@ remain public at those semantic owners rather than moving into proof-only
 `Lemmas/` directories.
 
 The generic first-$N$, order-statistic, and lower-tail matching mechanisms used
-by these modules now come from `Combinatorics/Selection/`. Random laws and
-measurability remain in `Probability/`. The full production library builds
+by these modules now come from `BranchProc/Combinatorics/Selection/`. Random laws and
+measurability remain in `BranchProc/Probability/`. The full production library builds
 with the relocated API. The ledger now records 739 reviewed and 867 pending
 out of 1,606 production modules; the 137 `BranchingProcessTest/` modules are
 a separate, still-unreviewed organization audit scope.
@@ -23034,7 +23034,7 @@ a separate, still-unreviewed organization audit scope.
 
 ## Remaining combinatorics and deterministic walk modules (2026-10-30)
 
-Reviewed the remaining nine pending modules in `Combinatorics/`: the
+Reviewed the remaining nine pending modules in `BranchProc/Combinatorics/`: the
 space-time trajectory object and its step-field/measurability adapters,
 branching-tree genealogy, singleton-walk and additive-path correspondences,
 the first-part decomposition of positive compositions, and the graph height
@@ -23046,7 +23046,7 @@ remain outside proof-only `Lemmas/` folders. All nine are covered by the
 successful full production build.
 
 The production ledger now records 748 reviewed and 858 pending modules out of
-1,606. All production modules under `Combinatorics/` have now received a
+1,606. All production modules under `BranchProc/Combinatorics/` have now received a
 semantic ownership and abstraction review. The separate 137-module test tree
 has not yet been reviewed.
 
@@ -23119,7 +23119,7 @@ constructions; the two cutoff APIs have different set contracts.
 
 The radial atom-avoidance wrapper was used only by the Lévy–Khintchine
 representation proof chain. Its general ingredient,
-`MeasureTheory.exists_measure_zero_fiber_of_not_countable`, already lives at
+`BranchProc.MeasureTheory.exists_measure_zero_fiber_of_not_countable`, already lives at
 the reusable measure-theory layer. The wrapper now lives under
 `LevyKhintchine/Lemmas/Representation/Lemmas/` and its three clients import
 that proof-support module directly. The moved module and all clients built
@@ -23131,7 +23131,7 @@ The ledger now records 878 reviewed and 725 pending modules.
 
 ## Measurable-space and càdlàg corridor interface audit (2026-10-30)
 
-Reviewed the nine remaining modules in `MeasureTheory/MeasurableSpace/` against
+Reviewed the nine remaining modules in `BranchProc/MeasureTheory/MeasurableSpace/` against
 their direct clients and the pinned Mathlib source. The countable-selector
 evaluation and measurable finite-set filter theorems are general operations;
 Mathlib supplies the countable-coordinate and `Finset` membership primitives,
@@ -23184,7 +23184,7 @@ integral calculations inside the latter are private. No module move was needed.
 
 The latest production ledger contains 1,603 modules, with 885 semantically
 reviewed and 718 pending. Pending production modules are all under
-`Probability/` (701) and `MeasureTheory/` (17). The 137 modules under
+`BranchProc/Probability/` (701) and `BranchProc/MeasureTheory/` (17). The 137 modules under
 `BranchingProcessTest/` remain a separate unaudited scope; including them,
 855 modules remain for semantic review. The production structural scan still
 passes for all 1,603 ledger modules; test-tree structure has not yet been
@@ -23196,7 +23196,7 @@ scanned.
 Reviewed the general event-limit, disjoint-partition, finite product-reindex,
 measure-map invariance, convolution-power, and two-sided-window interfaces.
 These statements are independent of a single process model and form usable
-measure-theoretic APIs. `MeasureTheory.Measure.convPower` adds an indexed
+measure-theoretic APIs. `BranchProc.MeasureTheory.Measure.convPower` adds an indexed
 convolution iteration to Mathlib's binary convolution API; event convergence
 and finite-cover reindexing combine standard integral/product-measure
 primitives into results used by path-law and random-walk arguments.
@@ -23218,8 +23218,8 @@ branching-step finite-child bounds now use the Mathlib theorem directly. The
 affected branching-step selection clients built successfully (3,398 jobs).
 
 The production inventory now contains 1,602 modules, with 894 semantically
-reviewed and 708 pending. Pending production modules are under `Probability/`
-(701) and `MeasureTheory/` (7). The 137 modules under
+reviewed and 708 pending. Pending production modules are under `BranchProc/Probability/`
+(701) and `BranchProc/MeasureTheory/` (7). The 137 modules under
 `BranchingProcessTest/` remain a separate unaudited scope; including them, 845
 modules remain for semantic review. Production structural checks must be
 rerun after this deletion; the test tree remains outside that scan.
@@ -23238,7 +23238,7 @@ definiteness proof. These interfaces complement the pinned Mathlib
 characteristic-function and Levy-convergence APIs.
 
 Moved the recurrence result from `Measure/Recurrence/BlockBounds` to
-`Algebra/Order/Monoid/Recurrence` and generalized it from measures of events
+`BranchProc/Algebra/Order/Monoid/Recurrence` and generalized it from measures of events
 to sequences in any ordered commutative monoid. The three clients now supply
 `fun n => P (E n)` directly. Mathlib provides the ordered-multiplication
 monotonicity used by the induction, but no matching sequence recurrence
@@ -23249,7 +23249,7 @@ a forwarding alias. The generic module and all three clients built successfully
 
 The production ledger now contains 1,602 modules, with 901 semantically
 reviewed and 701 pending; the remaining production review is entirely under
-`Probability/`. The separate 137-module test tree remains unaudited, leaving
+`BranchProc/Probability/`. The separate 137-module test tree remains unaudited, leaving
 838 modules for semantic review across both trees. The production structural scan passes and the ledger paths match the filesystem.
 A separate scan of all 137 test modules found no same-stem or `Lemmas`
 collisions, repeated prefixes, `Source/` folders, or directories with more than
@@ -23280,13 +23280,13 @@ records these public entry points.
 
 The production ledger now contains 1,602 modules, with 907 semantically
 reviewed and 695 pending; all pending production modules are under
-`Probability/`. Together with the 137 semantically unaudited test modules,
+`BranchProc/Probability/`. Together with the 137 semantically unaudited test modules,
 832 modules remain for semantic review. Production and test-tree structural
 scans both pass.
 
 ## Brownian terminal-excursion law audit (2026-10-30)
 
-Reviewed the four modules under `Probability/Process/Brownian/Meander/`.
+Reviewed the four modules under `BranchProc/Probability/Process/Brownian/Meander/`.
 `LastZero` proves the almost-sure last-zero and positivity facts needed for
 Iglehart's terminal-excursion transform; `LastZeroLaw` defines its measurable
 continuous-path image law and positivity properties; `LastSignChange` proves
@@ -23305,7 +23305,7 @@ this semantic pass. Production and test-tree structural scans pass.
 
 ## Branching-process current-tree semantic recheck (2026-10-30)
 
-Rechecked the 15 current production modules under `Probability/BranchingProcess/`
+Rechecked the 15 current production modules under `BranchProc/Probability/BranchingProcess/`
 against the declarations, imports, and clients. The offspring package owns the
 complete optional-slot configuration law, mark and point-measure pushforwards,
 child-count interface, and independent address field. The Galton--Watson package
@@ -23331,7 +23331,7 @@ modules. Mathlib's `measurable_withDensity` varies the density for a fixed base
 measure, and the Giry API provides measurable integration over a variable
 measure; the pinned API has no corresponding theorem for the map
 $\mu\mapsto\mu.withDensity(w)$ with fixed measurable $w$. The parameter-dual
-result is now owned by `MeasureTheory/Measure/WithDensity.lean`; the random-
+result is now owned by `BranchProc/MeasureTheory/Measure/WithDensity.lean`; the random-
 measure module imports it and retains the exponential weighted image and
 mixture law. The package's `RandomMeasure/Lemmas.lean` remains proof support for
 partial counts and convergence used by evaluation and disjoint-set independence.
@@ -23384,7 +23384,7 @@ Poisson-random-measure integral characteristic formula.
 The one-use unit-time product integral `integral_timeWindow_prod_mark` had two
 proof clients and was only a specialization of Mathlib’s `Measure.prod_restrict`
 and `integral_prod`. It now lives in
-`Probability/RandomMeasure/Poisson/Intensity/Lemmas/TimeWindowIntegral.lean`,
+`BranchProc/Probability/RandomMeasure/Poisson/Intensity/Lemmas/TimeWindowIntegral.lean`,
 which is imported privately by its characteristic-function clients. The
 remaining five unit-time identities stay in `Intensity/TimeMark.lean` because
 they describe reusable product-intensity, mark-window, and support facts used
@@ -23488,10 +23488,10 @@ directory with more than eight direct Lean files, and no sibling
 
 The repository import-boundary checker still named two retired module paths.
 The continuous-path measure bound now lives at
-`MeasureTheory/Measure/ContinuousMap/RangeOscillation.lean`, so the checker
+`BranchProc/MeasureTheory/Measure/ContinuousMap/RangeOscillation.lean`, so the checker
 and its fixture now use `MeasureTheory.Measure.ContinuousMap.RangeOscillation`.
 The event-probability recurrence was generalized and moved to
-`Algebra/Order/Monoid/Recurrence.lean`; the obsolete
+`BranchProc/Algebra/Order/Monoid/Recurrence.lean`; the obsolete
 `MeasureTheory.Measure.Recurrence.BlockBounds` entry was replaced by a
 boundary check on the actual ordered-monoid theorem. Both modules had already
 passed semantic review, so the ledger review count is unchanged. The updated
@@ -23631,18 +23631,18 @@ pending semantic review.
 
 ## Generic selector and branching-walk ownership (2026-10-30)
 
-The generic capacity selector in `Combinatorics/Selection/NSelection/Basic.lean`
+The generic capacity selector in `BranchProc/Combinatorics/Selection/NSelection/Basic.lean`
 acts on `Set ι` and returns a `Finset ι`; its laws only refer to subset
 membership and cardinality. `Mechanism/` adds order, rank, and tie-breaking,
 without addresses, offspring, generations, or a branching population process.
 Those interfaces therefore belong to generic combinatorics. The measurable
-theorems are now under `MeasureTheory/Selection/NSelection/`, where their
+theorems are now under `BranchProc/MeasureTheory/Selection/NSelection/`, where their
 measurable-space assumptions belong. Their declarations remain in
-``Combinatorics.Selection.NSelection``, the namespace of the selector they
+``BranchProc.Combinatorics.Selection.NSelection``, the namespace of the selector they
 characterize; this does not make the core selector measure-theoretic.
 
 The branching-walk meaning starts in
-``Combinatorics/BranchingWalk/Selection/`NSelection/Walk/Basic.lean`: a `Walk`
+``BranchProc/Combinatorics/BranchingWalk/Selection/`NSelection/Walk/Basic.lean`: a `Walk`
 has an initial population, an offspring map, and a generation recursion that
 uses a capacity selector. Cloud coupling, trajectories, and speeds likewise
 remain in the BranchingWalk subtree. This is the boundary between the reusable
@@ -23650,8 +23650,8 @@ selection rule and one domain-specific process built from it.
 
 The totalized selector and the definitions `lowerSection` and
 `lowerFiniteDomain` live with the order-theoretic mechanism in
-`Combinatorics/Selection/NSelection/Mechanism/`. The modules under
-`MeasureTheory/Selection/NSelection/` prove measurable properties of those
+`BranchProc/Combinatorics/Selection/NSelection/Mechanism/`. The modules under
+`BranchProc/MeasureTheory/Selection/NSelection/` prove measurable properties of those
 definitions; they do not own the underlying selection objects. These files
 state generic measurable interfaces for ordered candidate sets, so their
 measure-theoretic location does not turn the selector definition into a
@@ -23662,7 +23662,7 @@ and `Finset.min`/`Finset.max`, which select one extremal element. It does not
 provide this project's capacity-`N` selector interface, including its
 set-valued and lower-finite forms ([`Finset.sort`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Sort.html),
 [`Finset.min` and `Finset.max`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Max.html)). The selector's measurable properties
-are grouped under `MeasureTheory/Selection/NSelection/`, according to the
+are grouped under `BranchProc/MeasureTheory/Selection/NSelection/`, according to the
 assumptions needed to state them; the underlying selection definitions remain
 in the generic combinatorics layer.
 
@@ -23702,16 +23702,16 @@ semantic review.
 ## Selection ownership and restarted-population proof boundaries (2026-10-30)
 
 Reviewed the selection layers against their actual definitions. The generic
-`NSelection` mechanism stays in `Combinatorics/Selection/NSelection/`; the
+`NSelection` mechanism stays in `BranchProc/Combinatorics/Selection/NSelection/`; the
 first-N rule itself contains no branching data. The deterministic selected
 walk, which adds offspring sets and generation populations, stays in
-``Combinatorics/BranchingWalk/Selection/`NSelection/Walk/`. This split keeps the
+``BranchProc/Combinatorics/BranchingWalk/Selection/`NSelection/Walk/`. This split keeps the
 operator at its reusable level and the process semantics with BranchingWalk.
 
 The converse between restarted path windows and selected-population membership
 is a general causal-population fact, so
 `mem_ofRestartedRealPositionSets_of_path` now lives beside the forward
-implication in `Probability/BranchingRandomWalk/Population/Processes/Causal/Path/Window.lean`.
+implication in `BranchProc/Probability/BranchingRandomWalk/Population/Processes/Causal/Path/Window.lean`.
 It is stated for arbitrary roots and child labels, a measurable mark type, and
 a measurable real-valued observation. The positive-a successful-root
 cardinality embedding is used only by `Population/LowCount.lean`; it now lives
@@ -23732,30 +23732,30 @@ in progress.
 ## General selection mechanism ownership (2026-10-30)
 
 The environment-dependent selection interfaces are now owned by
-`MeasureTheory/Selection/`: their statements require measurable candidate
+`BranchProc/MeasureTheory/Selection/`: their statements require measurable candidate
 spaces, joint measurability, and—in the causal forms—time-indexed domain
 flows, while remaining independent of any branching model. Their BRW clients
 are adapters for root-indexed particles and selected-cloud couplings. The
 causal finite-selection overflow time is label-generic and belongs with the
 process stopping-time interfaces. The deterministic `NSelection` structures remain
-under `Combinatorics/Selection/NSelection/`; the recursively selected walk
-remains under ``Combinatorics/BranchingWalk/Selection/`NSelection/Walk/`.
+under `BranchProc/Combinatorics/Selection/NSelection/`; the recursively selected walk
+remains under ``BranchProc/Combinatorics/BranchingWalk/Selection/`NSelection/Walk/`.
 This reflects ownership by the object defined, rather than by the current
 caller. The combinatorial selector and ranked specification remain under
-`Combinatorics/Selection/NSelection/`. Its measurable realization theorems
-now live under `MeasureTheory/Selection/NSelection/`, where their measurable
+`BranchProc/Combinatorics/Selection/NSelection/`. Its measurable realization theorems
+now live under `BranchProc/MeasureTheory/Selection/NSelection/`, where their measurable
 candidate spaces and value comparisons belong; this layer imports the generic
 selector. The general environment-dependent mechanism interface lives under
-`MeasureTheory/Selection/`. The six moved modules and their direct BRW clients
+`BranchProc/MeasureTheory/Selection/`. The six moved modules and their direct BRW clients
 built successfully with `lake -Kjobs=2 build` (3,345 jobs). The ledger has
 1,604 production modules, with 983 reviewed and 621 pending; 137 test modules
 remain pending semantic review. The general `populationOverflowTime` interface previously placed under
-`Probability/BranchingRandomWalk/Timing/Schedule/` now lives under
-`Probability/Process/HittingTime/PopulationOverflow.lean`; its definition
+`BranchProc/Probability/BranchingRandomWalk/Timing/Schedule/` now lives under
+`BranchProc/Probability/Process/HittingTime/PopulationOverflow.lean`; its definition
 and stopping-time results quantify over arbitrary set-valued populations.
 The BRW selection module keeps only the root-indexed causal-population
 adapter. Both targets build successfully with `lake -Kjobs=2 build`
-(3,035 jobs). `Probability/BranchingRandomWalk/Selection/Coupling/Basic.lean` now imports
+(3,035 jobs). `BranchProc/Probability/BranchingRandomWalk/Selection/Coupling/Basic.lean` now imports
 only the generic causal mechanism and cloud-selection interfaces used in its
 public statements. Six unused field and sibling-coupling imports were
 removed, and the narrowed module builds successfully. The production ledger
@@ -23764,15 +23764,15 @@ remain pending semantic review. The full repository audit remains in progress.
 
 ## Capacity selection and root-indexed coupling review (2026-10-30)
 
-The `NSelection` structure remains in `Combinatorics/Selection/NSelection/`:
+The `NSelection` structure remains in `BranchProc/Combinatorics/Selection/NSelection/`:
 its definition is a capacity-bounded finite-subset selector on arbitrary sets.
 This is a generic candidate-set combinatorial interface; the word
 `Selection` here does not yet carry offspring or generation semantics.
-``Combinatorics/BranchingWalk/Selection/`NSelection/Walk/` adds offspring and
-generation recursion, while `MeasureTheory/Selection/` owns environment-
-dependent measurable rules. `MeasureTheory/Selection/NSelection/` owns the
+``BranchProc/Combinatorics/BranchingWalk/Selection/`NSelection/Walk/` adds offspring and
+generation recursion, while `BranchProc/MeasureTheory/Selection/` owns environment-
+dependent measurable rules. `BranchProc/MeasureTheory/Selection/NSelection/` owns the
 measurability properties of ranked selection maps and imports the core
-definition from `Combinatorics/Selection/NSelection/`. The core selector
+definition from `BranchProc/Combinatorics/Selection/NSelection/`. The core selector
 remains independent of measurable and branching data.
 
 The root-indexed finite selector and two population-coupling modules were
@@ -23787,7 +23787,7 @@ updated. Both the adapter and its split-schedule client built successfully
 with `lake -Kjobs=2 build` (3,339 jobs). The related generic coupling and
 root-indexed selection modules also built successfully (3,288 jobs). After
 moving the five ranked-selector measurability modules under
-`MeasureTheory/Selection/NSelection/`, those modules and their affected
+`BranchProc/MeasureTheory/Selection/NSelection/`, those modules and their affected
 production clients built successfully with `lake -Kjobs=2 build` (3,440 jobs).
 
 The import-boundary checker passed (10 public entries, 839 graph visits).
@@ -23801,7 +23801,7 @@ progress.
 
 ## Recursive rank-installed field proof-support review (2026-10-30)
 
-`Probability/BranchingRandomWalk/Coupling/Field/Ranked/` owns the recursive
+`BranchProc/Probability/BranchingRandomWalk/Coupling/Field/Ranked/` owns the recursive
 equal-rank installation construction, its generation-domain measurability,
 selected-population and position observables, and finite-stage product-law
 preservation. The construction uses root-indexed step fields and predictable
@@ -23829,23 +23829,23 @@ audit remains in progress.
 
 ## Selection semantics and branching-field coupling review (2026-10-30)
 
-The generic `Combinatorics/Selection/` modules operate on candidate sets and
+The generic `BranchProc/Combinatorics/Selection/` modules operate on candidate sets and
 finite sets: a mechanism returns a subset, `NSelection` adds the capacity
 cardinality law, and the ordered and matching modules use only order and
 finite-set structure. These declarations do not describe offspring or
-generation updates. ``Combinatorics/BranchingWalk/Selection/`NSelection/Walk/`
+generation updates. ``BranchProc/Combinatorics/BranchingWalk/Selection/`NSelection/Walk/`
 adds the branching semantics by collecting each generation's children and
 recursively selecting the next population. Measurable, environment-dependent
-rules belong to `MeasureTheory/Selection/`, and stochastic laws and estimates
-belong to `Probability/BranchingRandomWalk/Selection/`. The generic selector
-therefore remains under `Combinatorics`; the walk process remains under
+rules belong to `BranchProc/MeasureTheory/Selection/`, and stochastic laws and estimates
+belong to `BranchProc/Probability/BranchingRandomWalk/Selection/`. The generic selector
+therefore remains under `BranchProc.Combinatorics`; the walk process remains under
 `BranchingWalk`. Mathlib supplies finite-set primitives under ``Data/Finset``
-and subject-specific combinatorial interfaces under `Combinatorics`, but no
+and subject-specific combinatorial interfaces under `BranchProc.Combinatorics`, but no
 direct counterpart of this repository's capacity-`N` selector was found.
 
 The three offspring-assumption modules under
-`Probability/BranchingRandomWalk/Assumptions/` and the five field-coupling
-modules under `Probability/BranchingRandomWalk/Coupling/` were reviewed. Their
+`BranchProc/Probability/BranchingRandomWalk/Assumptions/` and the five field-coupling
+modules under `BranchProc/Probability/BranchingRandomWalk/Coupling/` were reviewed. Their
 claims depend on raw offspring laws, root-indexed addresses, generation-domain
 flows, spatial positions, or random cloud couplings, so they remain in the
 branching-random-walk layer. The generic optional-preimage measurability
@@ -23865,7 +23865,7 @@ own semantic review. The full repository audit remains in progress.
 
 ## Brownian range small-deviation module review (2026-10-30)
 
-The five modules in `Probability/Process/Brownian/SmallDeviation/Range/` have
+The five modules in `BranchProc/Probability/Process/Brownian/SmallDeviation/Range/` have
 distinct roles. `EscapeConstant` specializes the general stable-process escape
 constant to standard Brownian motion. `FiniteCover` exposes the fixed finite
 spectral-cover probability bound, while `UpperRate` exposes the explicit
@@ -23921,20 +23921,20 @@ repository audit remains in progress.
 
 The `NSelection` name occurs at several semantic layers, so the owner follows
 the mathematical object rather than the presence of a measurability theorem.
-`Combinatorics/Selection/NSelection/` owns the abstract capacity-$N$ selector
+`BranchProc/Combinatorics/Selection/NSelection/` owns the abstract capacity-$N$ selector
 on arbitrary candidate sets and its deterministic order-based mechanisms.
-`MeasureTheory/Selection/NSelection/` contains only measurable realizations
+`BranchProc/MeasureTheory/Selection/NSelection/` contains only measurable realizations
 and measurability theorems for that generic selector; it does not own or
 define the `NSelection` object. A different, branching-walk-specific
 `NSelection` transforms offspring fields and recursively builds generations;
 it belongs under
-`Combinatorics/BranchingWalk/Selection/NSelection/Walk/`. Its stochastic laws,
+`BranchProc/Combinatorics/BranchingWalk/Selection/NSelection/Walk/`. Its stochastic laws,
 speed limits, and deviation estimates belong under
-`Probability/BranchingRandomWalk/Selection/NSelection/`.
+`BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/`.
 
 ## Brownian Bessel endpoint hypothesis review (2026-10-30)
 
-The four modules in `Probability/Process/Brownian/Bessel/` have one coherent
+The four modules in `BranchProc/Probability/Process/Brownian/Bessel/` have one coherent
 model owner. `ThreeDimensional.lean` constructs the product law, radial
 process, unit-interval path, and path law. `Endpoint.lean` now separates the
 time-one radius fact from the path-law statement: `ae_pos_endpoint` uses only
@@ -23958,21 +23958,21 @@ The complete repository audit remains in progress.
 
 This separation matches Mathlib's object-first organization: finite-set
 operations and the `Finset` measurable-space instance are supplied by their
-respective ``Data/Finset`` and `MeasureTheory/MeasurableSpace` modules, while
+respective ``Data/Finset`` and `BranchProc/MeasureTheory/MeasurableSpace` modules, while
 selection semantics are not identified with the measurable-space structure.
 The pinned Mathlib API gives `measurable_finset_iff` for finite-set-valued maps,
 which the local ranked-selector measurability proofs use; it does not define
 capacity-$N$ or branching-walk selection. The official
 [finite-set measurability API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/MeasurableSpace/Constructions.html)
 documents this boundary. No `NSelection` module is present under the project's
-`MeasureTheory/MeasurableSpace/` tree. The deterministic and generic
+`BranchProc/MeasureTheory/MeasurableSpace/` tree. The deterministic and generic
 measure-theoretic selector modules have reviewed ledger entries; the separate
 branching-random-walk probability subtree remains part of the ongoing audit.
 
 ## Brownian construction ledger reconciliation (2026-10-30)
 
 Reconciled the two remaining pending production rows in
-`Probability/Process/Brownian/Construction/` with the existing API and
+`BranchProc/Probability/Process/Brownian/Construction/` with the existing API and
 dependency review above. `Existence.lean` owns the complete pre-Brownian and
 continuous Brownian witness results; `PreBrownianModification.lean` owns the
 continuous modification interface for an arbitrary pre-Brownian process. The
@@ -23989,7 +23989,7 @@ consequences in Reflection/Path/, reflection at finite and continuous
 first-passage times in Reflection/FirstPassage/, and descending hitting-time
 laws and increments in Reflection/Descending/. Their current placement
 matches those interfaces; the generic path-reflection map remains under
-Probability/Process/Path/Reflection, and finite-observation hitting uses
+BranchProc/Probability/Process/Path/Reflection, and finite-observation hitting uses
 Mathlib's hittingBtwn API. Mathlib supplies the generic hitting-time
 constructions but does not provide the Brownian reflection principle as a
 path-law result. The stopping-time reflection argument follows Theorem 2.1 of
@@ -24000,7 +24000,7 @@ in Bolthausen's Lemma 2.3.
 The audit found one layer leak: isClosed_nonnegativeUnitPaths was a
 Brownian-specific module exposing a pure topological fact. It is now replaced
 by ContinuousMap.isClosed_setOf_forall_mem in
-Topology/ContinuousMap/Range.lean, which proves that pointwise membership
+BranchProc/Topology/ContinuousMap/Range.lean, which proves that pointwise membership
 in a closed target set defines a closed subset of the continuous-map space.
 The Brownian null-path result and a random-walk Donsker Portmanteau proof both
 reuse this general theorem. The interval-specific Corridor API remains useful
@@ -24016,16 +24016,16 @@ remains in progress.
 ## Distinguishing generic and branching N-selection (2026-10-30)
 
 The repository contains two related but distinct objects with the name
-NSelection. `Combinatorics.Selection.NSelection` is a capacity-$N$ selector
+NSelection. `BranchProc.Combinatorics.Selection.NSelection` is a capacity-$N$ selector
 on arbitrary candidate sets: it returns a finite subset, retains every point
 below capacity, and returns exactly $N$ points when the input is infinite.
 Its finite-input interface is consumed by generic measurable-selection
 modules and by the deterministic branching-walk recursion. By contrast,
-`Combinatorics.Branching.NSelection` is a transformation on entire branching
+`BranchProc.Combinatorics.Branching.NSelection` is a transformation on entire branching
 walks whose output has at most $N$ offspring at each node. The former is a
 candidate-set combinatorial structure; the latter is explicitly
 BranchingWalk semantics and stays under
-`Combinatorics/BranchingWalk/Selection/`.
+`BranchProc/Combinatorics/BranchingWalk/Selection/`.
 
 The pinned Mathlib source provides the underlying finite-subset operations,
 including `Set.Infinite.exists_subset_card_eq` under
@@ -24033,19 +24033,19 @@ including `Set.Infinite.exists_subset_card_eq` under
 does not package these into an order-transportable capacity-selection
 structure. This higher-level interface has generic measurable clients as
 well as branching clients, so keeping the generic selector in
-Combinatorics/Selection/ gives it the appropriate abstraction boundary. The
+BranchProc/Combinatorics/Selection/ gives it the appropriate abstraction boundary. The
 exact distinction is recorded in the ownership table.
 
 
 ## Brownian range input consolidation (2026-10-30)
 
-The previous Probability/Process/Brownian/Support/Range.lean combined two
+The previous BranchProc/Probability/Process/Brownian/Support/Range.lean combined two
 Brownian range facts with support results, though its only client was the
 finite-cover small-deviation proof. The range-oscillation cover inequality
 was an unused wrapper around the generic MeasureTheory result, so it was
 removed. The continuous path's almost-sure start-at-zero fact has one client;
 it is now a private lemma in
-Probability/Process/Brownian/SmallDeviation/Range/Lemmas/FiniteCoverTransfer.lean.
+BranchProc/Probability/Process/Brownian/SmallDeviation/Range/Lemmas/FiniteCoverTransfer.lean.
 That keeps the proof input beside the Donsker transfer that consumes it and
 leaves Brownian/Support with the linear-path support interfaces.
 
@@ -24062,9 +24062,9 @@ Reviewed the nine remaining Brownian production modules in
 FiniteDimensional, Marginal, PathLaw, Scaling, Support, and TimeReversal.
 Their path-valued versions and image laws remain Brownian specializations;
 the generic continuous and Skorokhod path maps are owned by
-Probability/Process/Path/Representation. The Brownian continuous-path law
+BranchProc/Probability/Process/Path/Representation. The Brownian continuous-path law
 uniqueness result delegates its reusable step to
-Probability/ConvergenceInDistribution/ContinuousMap/FiniteDimensional, whose
+BranchProc/Probability/ConvergenceInDistribution/ContinuousMap/FiniteDimensional, whose
 finite-evaluation projections determine a measure on continuous-path space.
 The Brownian module only identifies those projections from the common
 projective-family law, so another generic adapter would duplicate the existing
@@ -24087,10 +24087,10 @@ identities with their small/large Lévy-band specializations. The general
 identities depend only on the two realized Poisson measures, their support
 relations, and (for increments) pathwise integrability. They now live beside
 the `poissonEntrancePath` definition under
-`Probability/RandomMeasure/Poisson/JumpPath/Entrance/Endpoint.lean` and
+`BranchProc/Probability/RandomMeasure/Poisson/JumpPath/Entrance/Endpoint.lean` and
 `Increment.lean`. The Lévy `PoissonConfiguration/Endpoint.lean` and
 `Increment.lean` now expose only the fixed-cutoff almost-sure results.
-`Path.lean` remains under `Probability/Process/Levy` because canonical-to-cutoff
+`Path.lean` remains under `BranchProc/Probability/Process/Levy` because canonical-to-cutoff
 path equality and its zero-start statement depend on the small- and large-jump
 bands.
 
@@ -24105,13 +24105,13 @@ The production inventory now contains 1,608 modules: 1,050 are reviewed and
 
 ## One-jump corridor entrance ownership review (2026-10-30)
 
-`Probability/Process/Levy/Jump/Entrance.lean` states a positive-probability
+`BranchProc/Probability/Process/Levy/Jump/Entrance.lean` states a positive-probability
 result from a Poisson count, a mark, an independent small-variation bound, and
 an explicit path decomposition. The theorem has no `IsLevyProcess` assumption;
 its conclusion is a process-corridor event. It now lives in
-`Probability/Process/Corridor/PoissonEntrance.lean`, and the Skorokhod segment
+`BranchProc/Probability/Process/Corridor/PoissonEntrance.lean`, and the Skorokhod segment
 adapter imports that module directly. The canonical finite-variation theorem
-remains in `Probability/Process/Levy/Jump/Intensity/Entrance/Canonical.lean`
+remains in `BranchProc/Probability/Process/Levy/Jump/Intensity/Entrance/Canonical.lean`
 because it selects the small/large Lévy cutoff bands and constructs their
 Poisson path model.
 
@@ -24123,10 +24123,10 @@ small-deviation Poisson-model client built successfully with
 
 ## Uniform-block prefix recurrence helper ownership review (2026-10-30)
 
-`Probability/Process/Corridor/CoreReturn.lean` only iterated a one-step
+`BranchProc/Probability/Process/Corridor/CoreReturn.lean` only iterated a one-step
 probability inequality for two rational uniform-prefix corridor events. The
 induction itself is already the general theorem
-`IsOrderedMonoid.pow_le_of_mul_le_succ`; the wrappers have clients only in the
+`BranchProc.IsOrderedMonoid.pow_le_of_mul_le_succ`; the wrappers have clients only in the
 stable lower-bound assembly chain. Moved them to
 `UniformBlocks/Probability/Lemmas/PrefixRecurrence.lean`, next to the event
 definitions they specialize and under `Lemmas/` to identify their supporting
@@ -24171,7 +24171,7 @@ contains 1,609 modules: 1,061 are reviewed and 548 remain pending.
 The Chernoff proof for counting successful initial roots separated into a
 generic event-count theorem and a root-field specialization. The reusable
 `measure_iidEventCount_le_quarter_mean` now lives in
-`Probability/Independence/FiniteEventCount.lean`; for any finite family of
+`BranchProc/Probability/Independence/FiniteEventCount.lean`; for any finite family of
 independent, identically distributed observations and measurable event of
 probability `q`, it bounds the probability of at most one quarter of the mean
 by `exp (-|A| q / 4)`. Its hypotheses and statement contain no branching,
@@ -24221,12 +24221,12 @@ folder. The new module and four direct production clients built successfully
 with `lake -Kjobs=2 build` (3,185 Lake jobs); the updated restart test source
 compiled with `lake env lean`.
 
-The deterministic `Combinatorics/BranchingWalk/Selection/NSelection/Walk/`
+The deterministic `BranchProc/Combinatorics/BranchingWalk/Selection/NSelection/Walk/`
 object consumes offspring sets and generation recursion. Its `Walk/Basic.lean`
 had also re-exported `Step/Measure/PointMeasure.lean`, though it used no point
 measure declaration. That unrelated public dependency was removed; the walk,
 cloud, and frontier modules built successfully with `lake -Kjobs=2 build`
-(1,790 Lake jobs). `MeasureTheory/Selection/NSelection/` continues to own
+(1,790 Lake jobs). `BranchProc/MeasureTheory/Selection/NSelection/` continues to own
 measurability interfaces only, leaving the selector and branching-walk model
 at their respective semantic levels.
 
@@ -24255,9 +24255,9 @@ N-selection speed folder. It accepts an arbitrary integrable real array and
 only assumes stationary means, almost-everywhere subadditivity, and a linear
 lower bound on expected values. A repository-wide reference search found no
 client, and the theorem has no N-selection data. It now lives in
-`Probability/Process/Subadditive/Expected.lean` under
-`ProbabilityTheory.Subadditive`, with the old namespace/path removed. Mathlib's
-[`Analysis/Subadditive`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Subadditive.html)
+`BranchProc/Probability/Process/Subadditive/Expected.lean` under
+`BranchProc.ProbabilityTheory.Subadditive`, with the old namespace/path removed. Mathlib's
+[`BranchProc/Analysis/Subadditive`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Subadditive.html)
 provides deterministic scalar Fekete convergence; this module supplies the
 expectation-array reduction. The moved public result built successfully with
 `lake -Kjobs=2 build`.
@@ -24276,8 +24276,8 @@ in progress.
 The invariant-event/tail-event argument in
 `Environment/ErgodicEnvironment.lean` depends only on an i.i.d. sequence and
 its infinite product law. It now appears once as the general theorem
-`ProbabilityTheory.iidSequenceShift_ergodic` in
-`Probability/Ergodic/IIDShift.lean`; Mathlib supplies the product-coordinate
+`BranchProc.ProbabilityTheory.iidSequenceShift_ergodic` in
+`BranchProc/Probability/Ergodic/IIDShift.lean`; Mathlib supplies the product-coordinate
 independence and Kolmogorov zero-one law, but has no packaged ergodicity theorem
 for this shift. The branching-random-walk environment module is now a short
 specialization of that theorem. Its `generationSuffix` proof helper was removed
@@ -24297,13 +24297,13 @@ semantic audit remains in progress.
 
 ## Root-indexed finite-selection adapter review (2026-10-30)
 
-`Probability/BranchingRandomWalk/Selection/Finite/RootIndexed.lean` constructs
+`BranchProc/Probability/BranchingRandomWalk/Selection/Finite/RootIndexed.lean` constructs
 leftmost and rightmost causal finite-capacity selectors from measurable
 positions on arbitrary root-indexed pre-sampled forests. Its signature uses
 `StepField`, `TreeNode`, the generation step filtration, and the generation
 position process, so it is a BranchingRandomWalk adapter. The generic ranked
-selector remains in `Combinatorics/Selection/`, and its measurability results
-remain in `MeasureTheory/Selection/`. The rightmost constructor reuses the
+selector remains in `BranchProc/Combinatorics/Selection/`, and its measurability results
+remain in `BranchProc/MeasureTheory/Selection/`. The rightmost constructor reuses the
 leftmost one through `OrderDual`; the module contains two reusable adapters
 and their defining equations, with no proof-only declarations to relocate.
 The module's existing structural-scan and Lake-build records pass. The
@@ -24312,7 +24312,7 @@ and 522 pending; the repository-wide audit remains in progress.
 
 ## Step-selected population coupling review (2026-10-30)
 
-`Probability/BranchingRandomWalk/Selection/Coupling/StepSelection.lean`
+`BranchProc/Probability/BranchingRandomWalk/Selection/Coupling/StepSelection.lean`
 specializes the all-generation selected-population coupling to labelled
 step-selected source particles. Its hypotheses and conclusion use root-indexed
 fields, generation populations, offspring slots, mapped increments, and a
@@ -24330,12 +24330,12 @@ production modules, with 1,090 semantically reviewed and 521 pending.
 The selector has arbitrary candidate and value types, but its public
 operation evaluates a time-indexed ranked selector at a discrete stopping
 time. Its generic capacity-$N$ selector remains in
-`Combinatorics/Selection/NSelection`; fixed-time measurability remains under
-`MeasureTheory/Selection/NSelection`. The stopped selector and its
+`BranchProc/Combinatorics/Selection/NSelection`; fixed-time measurability remains under
+`BranchProc/MeasureTheory/Selection/NSelection`. The stopped selector and its
 stopping-σ-algebra measurability now live in
-`Probability/Process/Stopping/Selection/Ranked.lean`, matching Mathlib's owner
+`BranchProc/Probability/Process/Stopping/Selection/Ranked.lean`, matching Mathlib's owner
 for `IsStoppingTime` and stopped-process operations. The declaration namespace
-remains `Combinatorics.Selection.NSelection`, and BRW restart clients use this
+remains `BranchProc.Combinatorics.Selection.NSelection`, and BRW restart clients use this
 as a generic process-level dependency. The ownership change was checked against
 the pinned Mathlib source at revision
 380f2aafb622cb2c1c93dac545b6389083c68c51 and its [official stopping-process
@@ -24345,13 +24345,13 @@ The moved module and restart endpoint entry points built successfully with `lake
 ## Real-marked branching-step order duality (2026-10-30)
 
 The generic Step operation was separated from the spine-law consequences.
-`Combinatorics/BranchingWalk/Step/Ordering/OrderDual.lean` owns the real-mark
+`BranchProc/Combinatorics/BranchingWalk/Step/Ordering/OrderDual.lean` owns the real-mark
 map into `OrderDual ℝ`, support preservation, potential negation, and the
 slotwise and total exponential-weight identities. They hold for arbitrary
 slot types without a probability law. The countable-slot tilted-law identity,
 its negation pushforward, boundary-normalization transfer, integral formula,
 and $L^2$ consequence stay in
-`Probability/BranchingRandomWalk/Spine/Tilted/OrderDualLaw.lean`.
+`BranchProc/Probability/BranchingRandomWalk/Spine/Tilted/OrderDualLaw.lean`.
 
 Mathlib's pinned `Mathlib.Order.OrderDual` provides the order-reversing type
 and the explicit `OrderDual.toDual`/`ofDual` maps; its API does not specialize
@@ -24366,29 +24366,29 @@ is excluded as a tooling script.
 
 ## N-selection and generation-candidate semantic boundary (2026-10-30)
 
-`Combinatorics/Selection/NSelection/Basic.lean` owns the deterministic
+`BranchProc/Combinatorics/Selection/NSelection/Basic.lean` owns the deterministic
 capacity-`N` operation on arbitrary candidate sets. Its type has no measurable
 space or branching data; it depends only on set inclusion, finite subsets, and
-cardinality. `Combinatorics/Selection` is the generic combinatorial layer here,
-not a synonym for BranchingWalk. `MeasureTheory/Selection/NSelection/` is a
+cardinality. `BranchProc/Combinatorics/Selection` is the generic combinatorial layer here,
+not a synonym for BranchingWalk. `BranchProc/MeasureTheory/Selection/NSelection/` is a
 dependent theorem layer: it imports that operation and proves measurability,
 including a measurable realization of the first-`N` specification; it does not
 define a second `NSelection` object. The branching-step selector has the
 different input `Step α X` and invariant `R ξ ⊆ support ξ`, so it belongs in
-`Combinatorics/BranchingWalk/Step/Selection`. The `NSelection` recursion on
+`BranchProc/Combinatorics/BranchingWalk/Step/Selection`. The `NSelection` recursion on
 offspring and generations is separately owned by
-`Combinatorics/BranchingWalk/Selection/NSelection/Walk/`.
+`BranchProc/Combinatorics/BranchingWalk/Selection/NSelection/Walk/`.
 
 The full root-indexed child-address set of one generation is now defined in
-`Combinatorics/BranchingWalk/Population/Candidates/Generation.lean`, where it
+`BranchProc/Combinatorics/BranchingWalk/Population/Candidates/Generation.lean`, where it
 depends on Ulam--Harris addresses and branching-step survival but no sample
 space. Its domain-flow measurability theorem is in
-`Probability/BranchingRandomWalk/Population/Candidates/RootIndexed/Measurability.lean`.
+`BranchProc/Probability/BranchingRandomWalk/Population/Candidates/RootIndexed/Measurability.lean`.
 At this checkpoint, `RootIndexed/Real.lean` remained in the probability model
 layer because its public conclusion was stated for the generation-truncated
 observed-position function. The 2026-10-31 candidate ownership correction
 below supersedes that placement: the deterministic lower-finiteness argument
-now lives in `Combinatorics/BranchingWalk/Population/Candidates/`, and the
+now lives in `BranchProc/Combinatorics/BranchingWalk/Population/Candidates/`, and the
 field-observable specialization has its own `RealPosition.lean` interface.
 
 This placement follows Mathlib's separation of finite-set data and ordering:
@@ -24406,9 +24406,9 @@ reduction in the initial-population transport; that equality is now explicit
 and the repaired target builds.
 
 The subsequent ownership review moved the arbitrary set-valued parallel and
-concurrent-start constructions to `Probability/Process/Parallel/` and
-`Probability/Process/Stopping/Concurrent/`; their root-indexed and split-
-schedule specializations remain in `Probability/BranchingRandomWalk/`. The
+concurrent-start constructions to `BranchProc/Probability/Process/Parallel/` and
+`BranchProc/Probability/Process/Stopping/Concurrent/`; their root-indexed and split-
+schedule specializations remain in `BranchProc/Probability/BranchingRandomWalk/`. The
 focused build of both generic families and their affected BranchingRandomWalk
 clients completed successfully (3,381 Lake jobs). The selection review also
 confirmed the distinction between the general candidate-subset rule and the
@@ -24440,11 +24440,11 @@ semantically reviewed and 503 pending. Source-to-ledger reconciliation found
 no missing or stale paths.
 
 The selection ownership boundary remains semantic: generic candidate-set
-selection and rank rules under `Combinatorics/Selection/` return finite,
+selection and rank rules under `BranchProc/Combinatorics/Selection/` return finite,
 capacity-bounded subsets and carry only set, finite-set, cardinality, and order
 data. The recursive process that branches, forms generations, and retains a
 capacity-limited population remains under
-`Combinatorics/BranchingWalk/Selection/`. Mathlib provides finite-set filtering
+`BranchProc/Combinatorics/BranchingWalk/Selection/`. Mathlib provides finite-set filtering
 and ordering primitives rather than a project-level selection mechanism; the
 separation here reflects the extra process semantics supplied by the
 BranchingWalk modules.
@@ -24455,16 +24455,16 @@ BranchingWalk modules.
 The N-selection particle-system dynamics are a branching-walk construction:
 children are generated, grouped by generation, ranked, and retained in a
 finite population. Their deterministic definition stays under
-`Combinatorics/BranchingWalk/Selection/NSelection/Walk/`; stochastic laws and
-speed estimates stay under `Probability/BranchingRandomWalk/Selection/`.
-`Combinatorics/Selection/NSelection/` owns only the reusable first-N subset
-mechanism on arbitrary candidate sets. `MeasureTheory/Selection/NSelection/`
+`BranchProc/Combinatorics/BranchingWalk/Selection/NSelection/Walk/`; stochastic laws and
+speed estimates stay under `BranchProc/Probability/BranchingRandomWalk/Selection/`.
+`BranchProc/Combinatorics/Selection/NSelection/` owns only the reusable first-N subset
+mechanism on arbitrary candidate sets. `BranchProc/MeasureTheory/Selection/NSelection/`
 contains measurability results for that generic mechanism; it defines no
 branching model and does not own the N-selection process. Its set-valued
 selector module is named `FromSet.lean` because the candidate set may be finite
 or infinite. The `NSelection` object is not a measurable-space construction:
-`MeasureTheory/Selection/NSelection/` states measurability properties of the
-generic combinatorial selector, while `MeasureTheory/MeasurableSpace/` owns
+`BranchProc/MeasureTheory/Selection/NSelection/` states measurability properties of the
+generic combinatorial selector, while `BranchProc/MeasureTheory/MeasurableSpace/` owns
 measurable-space structures and generated σ-algebras. This distinction keeps
 the deterministic selector, its measurable realizations, and the measurable
 spaces on which they operate at their respective semantic levels.
@@ -24484,7 +24484,7 @@ identifies this file's leftmost convention as order-dual to their rightmost
 convention.
 
 The three sibling-step modules are grouped under
-`Combinatorics/BranchingWalk/Step/Ordering/Sibling/` because they define
+`BranchProc/Combinatorics/BranchingWalk/Step/Ordering/Sibling/` because they define
 sibling closure, support-preserving sibling relabelling, and sibling ranks.
 The other ordering modules remain at the parent because they own distinct
 ordering, measure-invariance, or order-duality APIs. A targeted Lake build of
@@ -24493,7 +24493,7 @@ The optional-offspring array helper, public array module, and Kingman clients
 completed a targeted build after the split (3,337 jobs). Intermediate build
 errors from an adjacent doc comment and an unmatched section terminator were
 repaired before the successful build. The renamed
-`MeasureTheory/Selection/NSelection/FromSet.lean` module and its direct clients
+`BranchProc/MeasureTheory/Selection/NSelection/FromSet.lean` module and its direct clients
 also built successfully (3,143 jobs).
 
 A fresh source-to-ledger reconciliation has 1,618 production modules, with
@@ -24534,7 +24534,7 @@ The full audit and final PR verification remain outstanding.
 
 ## Generic finite-path restart-window review (2026-10-30)
 
-The three modules under `Probability/Process/Path/Restart/` have been audited.
+The three modules under `BranchProc/Probability/Process/Path/Restart/` have been audited.
 `Basic.lean` defines the cutoff-based anchor and the relation
 `x(k) - x(restartAnchor cutoff k) ∈ window k` for a finite path.
 `Bounds.lean` derives endpoint displacement bounds using only an additively
@@ -24581,7 +24581,7 @@ modules.
 
 ## Stable-law operations review (2026-10-30)
 
-The three modules under `Probability/Distributions/Stable/Operations/` have
+The three modules under `BranchProc/Probability/Distributions/Stable/Operations/` have
 been audited. `Convolution.lean` owns the scaled stable time law, its
 convolution-semigroup identity, convolution roots, and integer-time powers.
 `Scaling.lean` proves weak and strict stability under every nonzero real scale.
@@ -24599,7 +24599,7 @@ modules out of 1,618 production modules.
 
 ## Stable-law support review (2026-10-30)
 
-The three modules under `Probability/Distributions/Stable/Support/` own
+The three modules under `BranchProc/Probability/Distributions/Stable/Support/` own
 substantive support conclusions for strictly stable probability laws.
 `BoundedSupport.lean` shows that a strictly stable law of index below two
 cannot be concentrated on a bounded interval, and gives the corresponding
@@ -24641,7 +24641,7 @@ modules and 460 pending modules out of 1,618 production modules.
 
 ## Truncated moments and stable norming asymptotics review (2026-10-30)
 
-The five modules under `Probability/Distributions/Moments/Truncated/` form a
+The five modules under `BranchProc/Probability/Distributions/Moments/Truncated/` form a
 coherent public family. `Basic.lean` defines
 `Vμ(u)=∫_{[-u,u]}x² μ(dx)`, its monotonicity under local finiteness, and its
 limit under global second-moment integrability. `Layercake.lean` owns the
@@ -24674,7 +24674,7 @@ Theory and Its Applications*, Vol. II, 2nd ed. (Wiley, 1971), Section XVII.5,
 Theorem 2 (ISBN 978-0-471-25709-7).
 
 The four modules under
-`Probability/Distributions/Stable/Attraction/Norming/Asymptotics/` are also
+`BranchProc/Probability/Distributions/Stable/Attraction/Norming/Asymptotics/` are also
 complete subject-level results. `Inverse.lean` transfers the stable time
 scale to rounded and asymptotically equivalent block lengths;
 `Tail.lean` gives tail and truncated-moment limits along stable normings;
@@ -24695,7 +24695,7 @@ Full-library review and the final PR merge remain outstanding.
 
 ## Selection ownership boundary review (2026-10-30)
 
-`Combinatorics/Selection/` owns candidate-set operations that have no branching
+`BranchProc/Combinatorics/Selection/` owns candidate-set operations that have no branching
 walk data in their signatures: `Mechanism` maps `Set ι` to a selected subset,
 `FiniteMechanism` acts on `Finset ι`, and `NSelection` adds the exact capacity
 rule `card(select s) = min N (card s)` for finite inputs. Ordered first-`N`
@@ -24704,15 +24704,15 @@ ordered candidate types. These signatures do not encode particles, offspring,
 generations, or a walk update.
 
 The generic layer has non-BranchingWalk clients:
-`MeasureTheory/Selection/Random.lean` adds environment-dependent randomness to
+`BranchProc/MeasureTheory/Selection/Random.lean` adds environment-dependent randomness to
 a general capacity selector, and
-`Probability/Process/Stopping/Selection/Ranked.lean` evaluates a generic ranked
+`BranchProc/Probability/Process/Stopping/Selection/Ranked.lean` evaluates a generic ranked
 candidate selector at a stopping time. The branching-walk meaning begins when a
 candidate cloud is formed from offspring and then selected to produce the next
 generation; those constructions remain in
-`Combinatorics/BranchingWalk/Selection/` and
-`Probability/BranchingRandomWalk/Selection/`. Generic API comments in
-`Combinatorics/Selection/Basic.lean` now describe predicate restriction and
+`BranchProc/Combinatorics/BranchingWalk/Selection/` and
+`BranchProc/Probability/BranchingRandomWalk/Selection/`. Generic API comments in
+`BranchProc/Combinatorics/Selection/Basic.lean` now describe predicate restriction and
 subset membership without importing survival or killing terminology.
 
 The pinned Mathlib revision
@@ -24723,14 +24723,14 @@ provides sorted finite enumerations and order embeddings, while
 provides relation-based matching. The pinned APIs do not package these into an
 N-selection mechanism or the repository's lower-tail rank-matching interface.
 This supports keeping the abstract candidate-selection layer under
-`Combinatorics`, while retaining offspring/generation semantics under
+`BranchProc.Combinatorics`, while retaining offspring/generation semantics under
 `BranchingWalk`.
 
 
 ## Single-root selected-subtree ownership update (2026-10-30)
 
 The public selected-subtree field results are now located at
-`Probability/BranchingRandomWalk/Genealogy/Exploration/Abstract/SelectedSubtree.lean`
+`BranchProc/Probability/BranchingRandomWalk/Genealogy/Exploration/Abstract/SelectedSubtree.lean`
 and `.../Abstract/SelectedSubtreeVector.lean`. Their inputs are arbitrary
 countable-range measurable address selections from a single pre-sampled tree
 field; they do not use the `selectedPopulation` model. Abstract exploration and
@@ -24774,7 +24774,7 @@ family of distinct roots whose depths equal the stopping generation. Its proof
 partitions by the pair `(generation, selected root-family value)`, applies the
 fixed-generation `RootIndexed.selectedSubtreeStepFieldVector` factorization on
 each cell, and combines the cells with
-`MeasureTheory.measure_iUnion_eq_mul_of_disjoint_factor`. The statement keeps
+`BranchProc.MeasureTheory.measure_iUnion_eq_mul_of_disjoint_factor`. The statement keeps
 root-indexed input and output laws, so it remains separate from the single-tree
 stopped-vector result in `Abstract/StoppingSubtreeVector/`. Its restart and
 selected-population clients compiled with the focused 4,833-job Lake build,
@@ -24786,7 +24786,7 @@ not provide the branching-field factorization.
 
 ## Branching step-selection population review (2026-10-30)
 
-The eight modules at `Probability/BranchingRandomWalk/Population/Processes/StepSelection/`
+The eight modules at `BranchProc/Probability/BranchingRandomWalk/Population/Processes/StepSelection/`
 were reviewed. `Basic.lean` defines the generation recursion from a finite
 branching-step selector; `RootIndexed.lean` and `Concurrent/` lift it to labelled
 roots and observable scheduled starts. `Filter.lean`, `FirstN.lean`, and
@@ -24796,9 +24796,9 @@ generation membership through retained child slots along a genealogy. These
 modules remain under the branching-random-walk probability layer because
 their statements involve offspring supports, address generations, root-indexed
 fields, or the generation-domain filtration. The selector interfaces stay in
-`Combinatorics/BranchingWalk/Step/Selection/Finite.lean`; the generic
-capacity-`N` candidate mechanism stays in `Combinatorics/Selection/`;
-measurable finite-selection primitives stay in `MeasureTheory/Selection/`.
+`BranchProc/Combinatorics/BranchingWalk/Step/Selection/Finite.lean`; the generic
+capacity-`N` candidate mechanism stays in `BranchProc/Combinatorics/Selection/`;
+measurable finite-selection primitives stay in `BranchProc/MeasureTheory/Selection/`.
 The audited files were already recorded with passing Lake builds; this review
 made no source-code changes. The production ledger now records 1,183 reviewed
 and 434 pending modules out of 1,617.
@@ -24829,7 +24829,7 @@ The causal-population modules were checked against the local `StepSelection`
 model. `CausalPopulation` permits generation-dependent retention based on the
 whole available generation domain; `Step.FiniteSelection` applies a fixed
 local slot selector at each parent. The former therefore remains a separate
-process-level abstraction under `Probability/BranchingRandomWalk/Population/Processes/Causal/`.
+process-level abstraction under `BranchProc/Probability/BranchingRandomWalk/Population/Processes/Causal/`.
 Its `Capacity/`, `Path/`, and `RelativePosition/` subdirectories each hold a
 coherent family: finite-horizon overflow estimates, ancestral path bounds and
 window identities, and relative-position selected populations with finiteness
@@ -24848,9 +24848,9 @@ a generation-locality theorem for that process, and
 `ParameterizedRootIndexed.lean` exposes its jointly measurable parameterized
 finite-generation population and endpoint. All three are model-specific
 branching-random-walk results. This confirms the layer split: the abstract
-capacity selector remains under `Combinatorics/Selection/`, while recursive
+capacity selector remains under `BranchProc/Combinatorics/Selection/`, while recursive
 offspring selection and its random-field laws stay in
-`Probability/BranchingRandomWalk/Population/Processes/Selected/`. The three
+`BranchProc/Probability/BranchingRandomWalk/Population/Processes/Selected/`. The three
 modules were already recorded as Lake-build passing; the ledger now records
 1,206 reviewed and 411 pending modules out of 1,617.
 
@@ -24865,8 +24865,8 @@ presampled Galton-Watson law. `Measurability.lean` contains only coordinate
 and survival measurability. Its unrelated public import of `Law.lean` was
 removed; `Measurability` and its direct `Walk/Basic` client compile in a
 focused build (3,150 jobs). A later semantic review moved the deterministic
-one-or-two-child recurrence from `Probability/BranchingRandomWalk/Population/Growth/`
-to `Combinatorics/BranchingWalk/Population/Growth/`: its statement uses only
+one-or-two-child recurrence from `BranchProc/Probability/BranchingRandomWalk/Population/Growth/`
+to `BranchProc/Combinatorics/BranchingWalk/Population/Growth/`: its statement uses only
 natural-number sequences and no probability law or random environment. The
 pinned Mathlib search found no existing branching-population API for this
 recurrence, so it remains a branching-population estimate without adding a
@@ -24885,7 +24885,7 @@ factorization to the two roots of the first selected-population split, and
 `RootedTrial/Basic.lean` transfers the local split completion to a fixed
 descendant root with its deterministic generation offset. Their types retain
 the branching field, address, split, or lineage data, so they remain in
-`Probability/BranchingRandomWalk/Restart/`. Existing passing build records were
+`BranchProc/Probability/BranchingRandomWalk/Restart/`. Existing passing build records were
 left intact because this review changed no Lean source. The ledger records
 1,216 reviewed and 401 pending modules out of 1,617.
 
@@ -24924,7 +24924,7 @@ reviewed and 388 pending modules out of 1,617.
 
 ## Finite-slot selected-population moment review (2026-10-30)
 
-The `Restart/RootedTrial/FiniteSlot/` family keeps its domain boundary. `Coupling.lean` defines the binary-address population and proves its selected-offspring row law; `Lemmas/Coding.lean` contains only the encode/decode support for that construction. `Moments.lean` was compared with the general finite-slot Galton--Watson recurrences in `Probability/BranchingProcess/GaltonWatson/Moments/FirstMoment.lean` and `SecondMoment.lean`. Those theorems integrate the generation size under the actual Galton--Watson process law. The `FiniteSlot` results instead integrate the selected BRW population under the original offspring-field law and derive the connection through its own coding, row independence, and conditional expectation. No existing law-identification API identifies these observables, so the model-specific recurrences remain as the bridge used by `Growth.lean`; the probability estimate itself reuses `Probability/MeasureTheory/Moments/SecondMomentGrowth.lean`. Existing ledger build statuses for all four modules are `pass`. The ledger records 1233 reviewed and 384 pending modules out of 1617.
+The `Restart/RootedTrial/FiniteSlot/` family keeps its domain boundary. `Coupling.lean` defines the binary-address population and proves its selected-offspring row law; `Lemmas/Coding.lean` contains only the encode/decode support for that construction. `Moments.lean` was compared with the general finite-slot Galton--Watson recurrences in `BranchProc/Probability/BranchingProcess/GaltonWatson/Moments/FirstMoment.lean` and `SecondMoment.lean`. Those theorems integrate the generation size under the actual Galton--Watson process law. The `FiniteSlot` results instead integrate the selected BRW population under the original offspring-field law and derive the connection through its own coding, row independence, and conditional expectation. No existing law-identification API identifies these observables, so the model-specific recurrences remain as the bridge used by `Growth.lean`; the probability estimate itself reuses `BranchProc/Probability/MeasureTheory/Moments/SecondMomentGrowth.lean`. Existing ledger build statuses for all four modules are `pass`. The ledger records 1233 reviewed and 384 pending modules out of 1617.
 
 
 ## Ordered child-slot selection ownership (2026-10-30)
@@ -24933,10 +24933,10 @@ The `Restart/RootedTrial/FiniteSlot/` family keeps its domain boundary. `Couplin
 choose child labels from a branching step. Their operation is deterministic
 combinatorics, but its input and meaning are specifically BranchingWalk, so
 the definitions and membership facts belong in
-`Combinatorics/BranchingWalk/Step/Selection/Slot.lean`. Their measurable
-versions belong in `MeasureTheory/BranchingWalk/Step/Selection/Slot.lean`.
+`BranchProc/Combinatorics/BranchingWalk/Step/Selection/Slot.lean`. Their measurable
+versions belong in `BranchProc/MeasureTheory/BranchingWalk/Step/Selection/Slot.lean`.
 This keeps them distinct from the abstract capacity selector under
-`Combinatorics/Selection/` and from random selector laws. The old definitions
+`BranchProc/Combinatorics/Selection/` and from random selector laws. The old definitions
 were removed from the probabilistic restart trial modules, which now consume
 the BranchingWalk interface.
 
@@ -24971,7 +24971,7 @@ the sampled-step marginal. Both are substantive bounds, so they remain outside
 
 ## Branching-walk selection layer boundary (2026-10-30)
 
-`Combinatorics/Selection` remains the owner of generic selector mechanisms.
+`BranchProc/Combinatorics/Selection` remains the owner of generic selector mechanisms.
 For `M : Combinatorics.Selection.NSelection ι N`, the selector has type
 `Set ι → Finset ι`, satisfies `M.select s ⊆ s`, and has cardinality
 `min N (s.toFinset.card)` for finite `s` and `N` for infinite `s`. It has no
@@ -24979,19 +24979,19 @@ branching-step or offspring semantics. A step selector has a different type
 and invariant: `R : Combinatorics.Branching.Step.FiniteSelection α X` maps each
 step `ξ` to a finite set `R ξ ⊆ support ξ`. Its slot-order and potential-based
 constructions belong in
-`Combinatorics/BranchingWalk/Step/Selection`; their measurable statements
-belong in `MeasureTheory/BranchingWalk/Step/Selection`. Measurability
-statements for the generic `NSelection` remain in `MeasureTheory/Selection`.
+`BranchProc/Combinatorics/BranchingWalk/Step/Selection`; their measurable statements
+belong in `BranchProc/MeasureTheory/BranchingWalk/Step/Selection`. Measurability
+statements for the generic `NSelection` remain in `BranchProc/MeasureTheory/Selection`.
 Selected populations iterated by generation belong in
-`Combinatorics/BranchingWalk/Selection`, and laws and estimates for random
-branching populations belong in `Probability/BranchingRandomWalk`. The
+`BranchProc/Combinatorics/BranchingWalk/Selection`, and laws and estimates for random
+branching populations belong in `BranchProc/Probability/BranchingRandomWalk`. The
 placement follows the input and invariant of each object: a generic selector
 remains combinatorial when a branching walk uses it, while a finite selector
 whose domain is a branching step has BranchingWalk semantics.
 
 The generic owner also has clients outside the branching-walk hierarchy:
-`MeasureTheory/Selection/NSelection` proves measurable realizations for
-arbitrary candidate types, and `Probability/Process/Stopping/Selection/Ranked`
+`BranchProc/MeasureTheory/Selection/NSelection` proves measurable realizations for
+arbitrary candidate types, and `BranchProc/Probability/Process/Stopping/Selection/Ranked`
 applies the rank interface to arbitrary time-indexed finite candidate sets.
 Neither statement includes offspring or genealogy data. These clients confirm
 that the combinatorial selector is a reusable interface rather than a
@@ -25000,7 +25000,7 @@ branching-specific type moved outward only to shorten imports.
 The ownership was checked against the pinned Mathlib revision
 `380f2aafb622cb2c1c93dac545b6389083c68c51`. Mathlib organizes finite subsets
 under `Data/Finset` and graph walks under
-`Combinatorics/SimpleGraph/Walk`; see the pinned
+`BranchProc/Combinatorics/SimpleGraph/Walk`; see the pinned
 [`Mathlib/Data/Finset/Basic.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Data/Finset/Basic.lean)
 and
 [`Mathlib/Combinatorics/SimpleGraph/Walk/Basic.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Combinatorics/SimpleGraph/Walk/Basic.lean).
@@ -25065,7 +25065,7 @@ The production inventory excludes `.lake/`, `Vendor/`,
 reconciles exactly with the ledger. The structural scan found no file/directory
 same-stem collisions, no repeated parent/file stems, no directory with more
 than eight direct Lean modules, and no directory containing both `Lemmas.lean`
-and `Lemmas/`. `Probability/Process/Path/FirstPassage/` has eight direct
+and `Lemmas/`. `BranchProc/Probability/Process/Path/FirstPassage/` has eight direct
 modules and is the largest directory. The ledger records 1,222 reviewed and
 398 pending modules; semantic review remains in progress.
 
@@ -25076,7 +25076,7 @@ The continuous process representation module now contains only the maps that
 turn a coordinate process into a path-valued random variable and their
 measurable version theorem. Deterministic maps on `C(ℝ≥0, ℝ)`—freezing a path,
 shifting its time origin, and rebasing it at zero—are grouped in
-`Probability/Process/Path/Transform/Continuous.lean`. Their declarations depend
+`BranchProc/Probability/Process/Path/Transform/Continuous.lean`. Their declarations depend
 on continuous path space and do not require a stochastic process. Direct clients
 import the transform owner, while process-to-path realization remains in
 `Representation/Continuous.lean`. This split follows the definition's
@@ -25085,9 +25085,9 @@ operations.
 
 
 The 2026-10-30 path-module audit placed the almost-surely càdlàg path-valued
-realization in `Probability/Process/Path/Representation/Cadlag.lean`, alongside
+realization in `BranchProc/Probability/Process/Path/Representation/Cadlag.lean`, alongside
 the continuous and Skorokhod path representations. The short-horizon rational
-corridor probability limit moved to `Probability/Process/Corridor/ShortTime.lean`:
+corridor probability limit moved to `BranchProc/Probability/Process/Corridor/ShortTime.lean`:
 its public theorem is a process-level corridor probability statement under an
 a.s. càdlàg hypothesis, and it is not a deterministic path lemma. Both moves
 update all direct imports and remove the now-empty `Path/Cadlag/` directory.
@@ -25097,7 +25097,7 @@ update all direct imports and remove the now-empty `Path/Cadlag/` directory.
 
 The fixed-unit-window predicate and the order-theoretic first-window times
 $T^s$ and $T$ are in
-`Probability/Process/Path/AboveStart/FirstWindow/Time/Core.lean`. The public
+`BranchProc/Probability/Process/Path/AboveStart/FirstWindow/Time/Core.lean`. The public
 measurability and countable-infimum results are in `Time/Basic.lean`; the
 rational-grid approximation proof is grouped under the private
 `Time/Lemmas/Approximation.lean`. The characterization of the first time by a
@@ -25140,29 +25140,29 @@ used only by the endpoint positive-moment proof, so they now live under
 
 The selection interface has several related owners, distinguished by the
 data in their inputs and conclusions. The abstract
-`Combinatorics.Selection.NSelection` is a capacity rule on arbitrary candidate
+`BranchProc.Combinatorics.Selection.NSelection` is a capacity rule on arbitrary candidate
 sets, with signature `Set ι → Finset ι`; it contains no particle, offspring,
 generation, or walk state. The actual N-branching random walk is the recursive
-particle system in `Combinatorics/BranchingWalk/Selection/NSelection/Walk/`,
+particle system in `BranchProc/Combinatorics/BranchingWalk/Selection/NSelection/Walk/`,
 where offspring form each candidate cloud and the selector produces the next
 generation. Its probability laws and estimates remain under
-`Probability/BranchingRandomWalk/Selection/NSelection/`. The source literature
+`BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/`. The source literature
 likewise treats N-selection as a branching-selection particle system
 ([Bérard--Maillard](https://arxiv.org/abs/1311.1488)).
 
-`MeasureTheory/Selection/NSelection/` owns measurable realizations and
+`BranchProc/MeasureTheory/Selection/NSelection/` owns measurable realizations and
 measurability results for the generic selector; those files express measurable
 properties of selector maps, not the branching model. Step selectors whose
 domain is an offspring configuration remain under
-`Combinatorics/BranchingWalk/Step/Selection/`, with their measurable
-statements under `MeasureTheory/BranchingWalk/Step/Selection/`.
-The source-tree check confirms that `MeasureTheory/MeasurableSpace/` contains
+`BranchProc/Combinatorics/BranchingWalk/Step/Selection/`, with their measurable
+statements under `BranchProc/MeasureTheory/BranchingWalk/Step/Selection/`.
+The source-tree check confirms that `BranchProc/MeasureTheory/MeasurableSpace/` contains
 no `NSelection` declarations or references. It owns constructions and
 properties of measurable-space structures; an instance or measurability
 hypothesis alone does not make a selector theorem part of that subject.
 
 The endpoint positive-moment proof now uses the reusable fresh-step law
-`Probability/BranchingRandomWalk/Genealogy/RootIndexed/Law/PredictableAddress.lean`.
+`BranchProc/Probability/BranchingRandomWalk/Genealogy/RootIndexed/Law/PredictableAddress.lean`.
 If a root/address of depth $n$ is chosen measurably from the generation-$n$
 domain flow, then its step has the original one-step law; countability is
 required only for the range of the chosen root/address. This theorem belongs to
@@ -25216,18 +25216,18 @@ state, generation index, or transition law.
 
 The recursive branching-walk object adds precisely those data:
 $P_{n+1}=M(\bigcup_{x\in P_n}\mathrm{children}(x))$. It therefore remains
-under `Combinatorics/BranchingWalk/Selection/NSelection/Walk/`; selectors
+under `BranchProc/Combinatorics/BranchingWalk/Selection/NSelection/Walk/`; selectors
 whose input itself is a branching step remain under
-`Combinatorics/BranchingWalk/Step/Selection/`.
+`BranchProc/Combinatorics/BranchingWalk/Step/Selection/`.
 
 This separation is reflected in actual dependencies. The generic measurable
-interface in `MeasureTheory/Selection/Random.lean` imports the capacity
+interface in `BranchProc/MeasureTheory/Selection/Random.lean` imports the capacity
 selector without importing BranchingWalk. The stopped-rank results in
-`Probability/Process/Stopping/Selection/Ranked.lean` likewise use its generic
+`BranchProc/Probability/Process/Stopping/Selection/Ranked.lean` likewise use its generic
 rank interface. Moving the deterministic selector under BranchingWalk would
 make these model-independent modules depend on the branching model. Keep the
-generic candidate-set operation at `Combinatorics/Selection/` and keep the
-recursive particle system under `Combinatorics/BranchingWalk/`.
+generic candidate-set operation at `BranchProc/Combinatorics/Selection/` and keep the
+recursive particle system under `BranchProc/Combinatorics/BranchingWalk/`.
 
 The pinned Mathlib snapshot is `maix00/mathlib4` revision
 `380f2aafb622cb2c1c93dac545b6389083c68c51`. Its
@@ -25269,9 +25269,9 @@ in `Speed.lean` and `Kingman/Limit.lean`. The source ledger reconciles at
 
 ## Branching-walk law and observation modules (2026-10-31)
 
-Reviewed `Probability/BranchingRandomWalk/{Law,IID,Measurability}.lean`,
-`Probability/BranchingRandomWalk/Genealogy/GaltonWatson.lean`, and
-`Probability/BranchingRandomWalk/Walk/Basic.lean`. `WalkLaw` names an arbitrary
+Reviewed `BranchProc/Probability/BranchingRandomWalk/{Law,IID,Measurability}.lean`,
+`BranchProc/Probability/BranchingRandomWalk/Genealogy/GaltonWatson.lean`, and
+`BranchProc/Probability/BranchingRandomWalk/Walk/Basic.lean`. `WalkLaw` names an arbitrary
 probability measure on the branching-walk realization space; the underlying
 construction remains Mathlib's `ProbabilityMeasure`. `iid` is the canonical
 product law of complete offspring configurations, independent across
@@ -25282,7 +25282,7 @@ singleton-slot `RandomWalk` remains the one-child specialization and adds no
 survival assumption to its type.
 
 The root-coordinate and fixed-address survival measurability results remain
-under `Probability/BranchingRandomWalk/Measurability.lean`. They concern the
+under `BranchProc/Probability/BranchingRandomWalk/Measurability.lean`. They concern the
 generation domain flow defined on branching-walk step fields; they do not
 define a new measurable-space structure, selection rule, or probability law.
 This dependency makes the probability-process observation layer their owner,
@@ -25290,8 +25290,8 @@ while the base measurable space on a branching walk is induced by its
 combinatorial step and initial-position coordinates.
 
 The deterministic two-child population recurrence estimate has been moved
-from `Probability/BranchingRandomWalk/Population/Growth/` to
-`Combinatorics/BranchingWalk/Population/Growth/`. Its hypotheses are only
+from `BranchProc/Probability/BranchingRandomWalk/Population/Growth/` to
+`BranchProc/Combinatorics/BranchingWalk/Population/Growth/`. Its hypotheses are only
 natural-number sequences with $p_0=1$, $e_n\le p_n$, and
 $p_{n+1}=p_n+e_n$; it uses no random environment, probability law, or
 measurability assumption. The exact pinned Mathlib search found no existing
@@ -25313,10 +25313,10 @@ are specific to the selected population's first split.
 The selected-child count encoding was separated by semantic layer. The map
 `Step.FiniteSelection.binaryOffspringStep` and its exact child-count identity
 are deterministic branching-step combinatorics, so they now live in
-`Combinatorics/BranchingWalk/Step/Selection/FiniteSlot.lean`. Its measurable
-realization is in `MeasureTheory/BranchingWalk/Step/Selection/FiniteSlot.lean`;
+`BranchProc/Combinatorics/BranchingWalk/Step/Selection/FiniteSlot.lean`. Its measurable
+realization is in `BranchProc/MeasureTheory/BranchingWalk/Step/Selection/FiniteSlot.lean`;
 the probability pushforward law and supercriticality criterion remain in
-`Probability/BranchingRandomWalk/Restart/RootedTrial/FiniteSlot/Offspring.lean`.
+`BranchProc/Probability/BranchingRandomWalk/Restart/RootedTrial/FiniteSlot/Offspring.lean`.
 The finite-slot coupling, moment recursions, and growth estimates are full
 probability interfaces, while their one-use binary-address and subtree-law
 proof chain remains under `FiniteSlot/Lemmas/`.
@@ -25333,12 +25333,12 @@ and its reserve-causal client. The builds report existing style-linter
 warnings in neighboring proofs.
 
 This review maintains the N-selection boundary: a deterministic capacity
-selector belongs to `Combinatorics/Selection/`; its application to branching
+selector belongs to `BranchProc/Combinatorics/Selection/`; its application to branching
 steps or generations adds `BranchingWalk` semantics; measurability theorems
-belong to `MeasureTheory/Selection/` or the branching-step measurable layer;
-only laws and random evolution belong to `Probability/BranchingRandomWalk/`.
+belong to `BranchProc/MeasureTheory/Selection/` or the branching-step measurable layer;
+only laws and random evolution belong to `BranchProc/Probability/BranchingRandomWalk/`.
 The typeclass assumption `[MeasurableSpace α]` alone does not move a
-combinatorial construction into `MeasureTheory/MeasurableSpace/`.
+combinatorial construction into `BranchProc/MeasureTheory/MeasurableSpace/`.
 
 The source ledger currently reconciles at 1,626 production modules, with
 1,283 semantically reviewed and 343 pending; there are no missing, stale, or
@@ -25346,17 +25346,17 @@ duplicate ledger rows.
 
 ## Generic selection and drawdown ownership review (2026-10-31)
 
-The generic `Combinatorics.Selection.NSelection` interface remains in
-`Combinatorics/Selection/NSelection/`: it maps an arbitrary candidate set
+The generic `BranchProc.Combinatorics.Selection.NSelection` interface remains in
+`BranchProc/Combinatorics/Selection/NSelection/`: it maps an arbitrary candidate set
 `S` to a finite subset `M.select S`, with capacity `N` and no tree, offspring,
 generation, or population-process parameter. This is a reusable capacity
 selector, so its abstract definition belongs to combinatorics. The branching
 semantics begin when the candidates are generated from offspring or when the
 selected set is iterated across generations; those interfaces remain under
-`Combinatorics/BranchingWalk/Selection/`. Measurable realizations are in
-`MeasureTheory/Selection/`, branching-step measurability is in
-`MeasureTheory/BranchingWalk/Step/Selection/`, and stochastic laws and
-population estimates remain in `Probability/BranchingRandomWalk/Selection/`.
+`BranchProc/Combinatorics/BranchingWalk/Selection/`. Measurable realizations are in
+`BranchProc/MeasureTheory/Selection/`, branching-step measurability is in
+`BranchProc/MeasureTheory/BranchingWalk/Step/Selection/`, and stochastic laws and
+population estimates remain in `BranchProc/Probability/BranchingRandomWalk/Selection/`.
 This boundary follows the mathematical inputs of each declaration rather
 than the word “selection” or a typeclass assumption alone.
 
@@ -25365,7 +25365,7 @@ population from `Drawdown/Large.lean`; the population definition together
 with its cardinality and generation-flow properties now has one owner in
 `Drawdown/Population.lean`. The measurable one-root first-crossing event and
 its many-to-one probability bound moved from the N-selection estimate to
-`Probability/BranchingRandomWalk/Spine/FirstPassage.lean`, where they apply to
+`BranchProc/Probability/BranchingRandomWalk/Spine/FirstPassage.lean`, where they apply to
 a general single-root branching random walk. The selected-population event
 and its bound remain in `Drawdown/Large.lean`. The long address-count estimate
 used only to assemble that probability bound is under
@@ -25382,10 +25382,10 @@ property to `Drawdown/Population.lean`, where the population is defined, and
 moved the subtree path-potential/position-difference identity to the generic
 `Spine/Path/Decomposition/Branching.lean` interface. The second-stage
 N-selection embedding now reuses that Spine identity instead of carrying a
-private duplicate. The generic selector remains in `Combinatorics`; only its
-measurability results are in `MeasureTheory/Selection`, while recursive
+private duplicate. The generic selector remains in `BranchProc.Combinatorics`; only its
+measurability results are in `BranchProc/MeasureTheory/Selection`, while recursive
 offspring selection is in `BranchingWalk`. No `NSelection` definition or
-selector theorem was placed under `MeasureTheory/MeasurableSpace`.
+selector theorem was placed under `BranchProc/MeasureTheory/MeasurableSpace`.
 
 The focused client build, including `Drawdown/Large` and the second-stage
 embedding, passed all `3,924` Lake jobs. The source ledger reconciles at
@@ -25484,17 +25484,17 @@ the boundary-normalized tilted potential increments and proves the coordinate
 law and independence statements. `Spine/RandomWalk/Basic.lean` packages this
 process as the canonical single-root random walk and provides the endpoint
 many-to-one interface. Both depend on the branching step field and its tilted
-potential law, so their owner is `Probability/BranchingRandomWalk/Spine`.
+potential law, so their owner is `BranchProc/Probability/BranchingRandomWalk/Spine`.
 Mathlib supplies the generic infinite-product and independence interface
 ([`Measure.infinitePi` and `iIndepFun_infinitePi`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/InfinitePi.html)); the project modules specialize it to the BRW spine without adding another IID abstraction. The modules'
 existing Lake build status is `pass`.
 
-The generic `Combinatorics/Selection/NSelection` interface remains separate
-from `Combinatorics/BranchingWalk/Selection/NSelection/Walk`: the former maps
+The generic `BranchProc/Combinatorics/Selection/NSelection` interface remains separate
+from `BranchProc/Combinatorics/BranchingWalk/Selection/NSelection/Walk`: the former maps
 arbitrary candidate sets to finite capacity-bounded subsets, while the latter
 maps branching walks to sub-walks with at most N children per node. Mathlib
 organizes the supporting finite-set and matching primitives under
-`Data/Finset` and `Combinatorics/Hall`
+`Data/Finset` and `BranchProc/Combinatorics/Hall`
 ([`Finset`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Defs.html),
 [Hall's theorem](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Hall/Basic.html)); this supports the existing semantic split.
 
@@ -25532,12 +25532,12 @@ and now records 801 reviewed and 827 pending.
 
 ## BRW first-N selected-population coupling review (2026-10-31)
 
-`Probability/BranchingRandomWalk/Selection/Coupling/SelectedPopulation.lean`
+`BranchProc/Probability/BranchingRandomWalk/Selection/Coupling/SelectedPopulation.lean`
 instantiates the arbitrary-offspring pathwise coupling with the causal first-
 `N` population on a root-indexed pre-sampled field. Its source and target
 clouds and generation-wise injective domination are now stated explicitly in
 the module header. The generic first-`N` selection and generation induction
-remain in `Combinatorics/BranchingWalk`; this module owns the probability-layer
+remain in `BranchProc/Combinatorics/BranchingWalk`; this module owns the probability-layer
 population adapter. The corresponding ownership row now names the three
 coupling interfaces by role.
 
@@ -25569,14 +25569,14 @@ reviewed and 823 pending.
 ## Selection ownership boundaries and endpoint population interface (2026-10-31)
 
 The selector names refer to three distinct mathematical objects. The generic
-`Combinatorics.Selection.NSelection` maps an arbitrary candidate set to a
-finite subset of capacity at most `N`. `Combinatorics.Branching.RootIndexed.NSelection`
+`BranchProc.Combinatorics.Selection.NSelection` maps an arbitrary candidate set to a
+finite subset of capacity at most `N`. `BranchProc.Combinatorics.Branching.RootIndexed.NSelection`
 acts on a complete branching walk and requires every node of its output to
-have at most `N` surviving children; `Combinatorics.Branching.Step.FiniteSelection`
+have at most `N` surviving children; `BranchProc.Combinatorics.Branching.Step.FiniteSelection`
 selects child slots from one step. Their measurable statements belong in the
 corresponding `MeasureTheory` adapters, while branching laws and estimates stay
-in `Probability/BranchingRandomWalk`. The generic selector itself has no
-measurable-space parameter and remains in `Combinatorics/Selection`.
+in `BranchProc/Probability/BranchingRandomWalk`. The generic selector itself has no
+measurable-space parameter and remains in `BranchProc/Combinatorics/Selection`.
 
 `AsymptoticSpeed/Selection/PopulationBatch.lean` is a complete BRW probability
 interface: it ranks the totalized selected population, proves the ranked-root
@@ -25602,7 +25602,7 @@ used only a real sequence `position`, an almost-sure limit of
 `position n / n`, pairwise-independent identically distributed integrable
 increments, and pathwise comparisons at times `k * L`. Its two conclusions
 were therefore moved to
-`Probability/Sequence/IID/Blocks/SpeedComparison.lean`; the hypotheses now
+`BranchProc/Probability/Sequence/IID/Blocks/SpeedComparison.lean`; the hypotheses now
 state the normalized-position limit directly, without referring to the
 branching-specific `HasAsymptoticSpeed` predicate. No compatibility alias is
 retained.
@@ -25651,7 +25651,7 @@ The discrete trial modules separate the selected-population growth event
 `Restart/Success/GoodSplit`; its probability conclusion follows from the
 branching offspring assumptions. `Trial/GeometricFirstMoment` is the
 `StepLaw` application of the general IID marked-reward formula in
-`Probability/Sequence/IID/GeometricReward`. Mathlib's `geometricMeasure`
+`BranchProc/Probability/Sequence/IID/GeometricReward`. Mathlib's `geometricMeasure`
 provides the waiting-time distribution, while the repository formula also
 tracks mark-dependent reward on each IID trial. Fresh reserve-subtree
 independence and its first-moment factorization form the reusable reserve
@@ -25696,12 +25696,12 @@ Rechecked `Reserve/Candidates.lean` and the two `Coupling/` modules against thei
 
 ## Selection and finite-matching ownership recheck (2026-10-31)
 
-The deterministic capacity selector in `Combinatorics/Selection/NSelection/Basic.lean`
+The deterministic capacity selector in `BranchProc/Combinatorics/Selection/NSelection/Basic.lean`
 has type `Set ι → Finset ι`, with subset and exact-capacity cardinality laws;
 it has no offspring, genealogy, or generation data. The branching-walk layer
-adds those inputs in `Combinatorics/BranchingWalk/Selection/NSelection/Walk/Basic.lean`
+adds those inputs in `BranchProc/Combinatorics/BranchingWalk/Selection/NSelection/Walk/Basic.lean`
 and defines the generation step by collecting child sets and applying the
-selector. The generic interface therefore remains in `Combinatorics/Selection`,
+selector. The generic interface therefore remains in `BranchProc/Combinatorics/Selection`,
 while the recursive walk and child-step selectors remain in `BranchingWalk`.
 The generic random-selector and stopped-rank modules also consume the abstract
 interface, consistent with that dependency direction.
@@ -25711,7 +25711,7 @@ The Mathlib comparison found finite-set filtering and sorting under
 `Mathlib/Combinatorics/Hall/Basic.lean`; it does not supply this project's
 capacity-`N` selector interface. A theorem in the former
 `Selection/NSelection/Matching/Hall.lean` depended only on finite populations
-and ordered values, so it now lives in `Combinatorics/Matching/LowerTail.lean`.
+and ordered values, so it now lives in `BranchProc/Combinatorics/Matching/LowerTail.lean`.
 The remaining `NSelection/Matching/Hall.lean` declarations use first-`N`
 selection and stay with that specialization. No compatibility alias remains.
 
@@ -25784,13 +25784,13 @@ production modules out of 1,629.
 ## Selection ownership and endpoint moment review (2026-10-31)
 
 Selection ownership was checked from declaration inputs and import edges.
-`Combinatorics/Selection/` defines deterministic capacity-constrained
+`BranchProc/Combinatorics/Selection/` defines deterministic capacity-constrained
 candidate-set selectors using only sets, finite sets, and cardinality. These
 selectors are also used by generic measurable selection and stopped ranked
 selection. Their application to offspring sets and recursive generations is
-owned by `Combinatorics/BranchingWalk/Selection/`; measurable realizations and
+owned by `BranchProc/Combinatorics/BranchingWalk/Selection/`; measurable realizations and
 random branching populations stay at their respective measure-theory and
-probability layers. The selection modules under `Combinatorics/Selection/`
+probability layers. The selection modules under `BranchProc/Combinatorics/Selection/`
 have no imports from the branching-walk or branching-random-walk layers. This
 matches Mathlib's separation of finite-set order operations in
 `Mathlib/Data/Finset/Order.lean` and general finite Hall matching in
@@ -25799,7 +25799,7 @@ matches Mathlib's separation of finite-set order operations in
 The finite-sum moment estimate used by the endpoint proof assumes only an
 arbitrary measure, measurability, nonnegative summands, integrability, and a
 uniform moment upper bound. It now lives in
-`MeasureTheory/Integral/Moments/FiniteSum.lean`; the branching-random-walk
+`BranchProc/MeasureTheory/Integral/Moments/FiniteSum.lean`; the branching-random-walk
 lineage adapter imports it from the measure-theory layer. The four
 `Endpoint/PositiveMoment/` modules were reviewed: `Basic.lean` gives the
 negative-part estimate, `Closure.lean` gives the positive-part estimate, and
@@ -25849,7 +25849,7 @@ product-law and almost-sure domination results.
 matched-population stage stability, and the finite-stage injection induction.
 All three are consumed only by `Restarted/Coupling.lean`; the proof already
 uses the general pathwise one-generation injection in
-`Combinatorics/BranchingWalk/Selection/NSelection/Coupling/Step.lean`, so a
+`BranchProc/Combinatorics/BranchingWalk/Selection/NSelection/Coupling/Step.lean`, so a
 second public coupling abstraction is unnecessary. The existing nested
 `Lemmas/` placement is appropriate. The focused target modules had successful
 Lake builds recorded in the ledger.
@@ -25920,14 +25920,14 @@ of 1,629.
 ## Selection ownership and infinite-offspring speed proof boundaries (2026-10-31)
 
 Reviewed the generic and branching-specific selection modules against their input
-objects and production clients. `Combinatorics/Selection/NSelection/Basic.lean`
+objects and production clients. `BranchProc/Combinatorics/Selection/NSelection/Basic.lean`
 defines a capacity-$N$ subset selector on an arbitrary candidate set: it has no
 offspring relation or generation recursion. Generic measurable selection and
 stopped ranked selection use this interface outside the branching-walk model.
-`Combinatorics/BranchingWalk/Selection/` owns the separate objects whose inputs
+`BranchProc/Combinatorics/BranchingWalk/Selection/` owns the separate objects whose inputs
 are branching walks or offspring steps, including subwalk containment and the
 generation update that selects from the union of child sets. The generic
-interface therefore remains in `Combinatorics/Selection/`, while model-specific
+interface therefore remains in `BranchProc/Combinatorics/Selection/`, while model-specific
 selection remains under `BranchingWalk/Selection/`. This is consistent with
 Mathlib's placement of a set-enumeration choice function as an explicit
 parameter in `Mathlib.Data.Set.Enumerate` and of finite predicate selection in
@@ -25978,11 +25978,11 @@ finite exponential weights, lower-finite offspring populations, and the
 first-$N$ successor rule; endpoint-deviation, restarted-law, and initial-speed
 modules consume these conclusions.
 
-`Probability/BranchingRandomWalk/Selection/Overflow.lean` had a different
+`BranchProc/Probability/BranchingRandomWalk/Selection/Overflow.lean` had a different
 semantic signature: its declarations used only a causal finite selection
 mechanism, a finite candidate process, and a label type. The old `RootIndexed`
 label specialization was removed. The module now lives at
-`Probability/Process/Stopping/Selection/Overflow.lean` and is polymorphic in
+`BranchProc/Probability/Process/Stopping/Selection/Overflow.lean` and is polymorphic in
 all labels. Its primary stopping-time criterion accepts measurable population
 sizes directly, so it works for arbitrary label types. The convenience
 criterion deriving size measurability from adapted finite-set candidates
@@ -26001,21 +26001,21 @@ ledger now records 1,023 reviewed and 606 pending production modules out of
 ## Candidate selection ownership correction (2026-10-31)
 
 The `Selection` name is split by the mathematical input. The generic
-`Combinatorics/Selection/NSelection/` interface maps any candidate set to a
+`BranchProc/Combinatorics/Selection/NSelection/` interface maps any candidate set to a
 finite subset of capacity $N$ and depends only on membership, cardinality, and
 order. It has no genealogy, offspring, generation, or probability-space data.
 The recursion that applies this selector to child populations belongs under
-`Combinatorics/BranchingWalk/Selection/`; the root-indexed realized-candidate
+`BranchProc/Combinatorics/BranchingWalk/Selection/`; the root-indexed realized-candidate
 construction belongs under
-`Probability/BranchingRandomWalk/Population/Candidates/`. Measurability of
-generic selectors remains in `MeasureTheory/Selection/`, and the random
+`BranchProc/Probability/BranchingRandomWalk/Population/Candidates/`. Measurability of
+generic selectors remains in `BranchProc/MeasureTheory/Selection/`, and the random
 branching-walk laws and estimates remain in
-`Probability/BranchingRandomWalk/Selection/`.
+`BranchProc/Probability/BranchingRandomWalk/Selection/`.
 
-The former `Probability/BranchingRandomWalk/Population/Candidates/RootIndexed/Real.lean`
+The former `BranchProc/Probability/BranchingRandomWalk/Population/Candidates/RootIndexed/Real.lean`
 combined a deterministic theorem with a field-observable presentation. The
 core theorem has moved to
-`Combinatorics/BranchingWalk/Population/Candidates/ExponentialWeight.lean`:
+`BranchProc/Combinatorics/BranchingWalk/Population/Candidates/ExponentialWeight.lean`:
 for arbitrary root and slot types, finite negative exponential offspring
 weight at each member of a finite parent population implies lower-finiteness
 of the full child's real-position order. This statement requires neither a
@@ -26023,7 +26023,7 @@ probability law nor measurability. The assumption that every parent has depth
 $n$ was removed because the lower-section argument depends only on the
 parent's step and the child-position recursion.
 
-`Probability/BranchingRandomWalk/Population/Candidates/RootIndexed/RealPosition.lean`
+`BranchProc/Probability/BranchingRandomWalk/Population/Candidates/RootIndexed/RealPosition.lean`
 retains the useful process-facing specialization. It identifies the actual
 branching-walk position with the generation-truncated observable on the
 generation-$(n+1)$ child set, so the totalized N-selection process can consume
@@ -26071,7 +26071,7 @@ of 1,629.
 
 ## Generic selection layer versus branching-walk selection (2026-10-31)
 
-The `Combinatorics/Selection/` layer was checked by its declarations and
+The `BranchProc/Combinatorics/Selection/` layer was checked by its declarations and
 import graph. `Selection.Mechanism` is a map from arbitrary candidate sets to
 subsets; `NSelection` adds the capacity law
 \(|S(A)|=\min(N,|A|)\) for finite candidates and \(|S(A)|=N\) for infinite
@@ -26080,31 +26080,31 @@ membership, finite cardinality, and order. These objects carry no child-slot,
 genealogy, generation, branching-walk, or probability-space data.
 
 The dependency graph confirms that this is a lower-level reusable interface:
-`MeasureTheory/Selection/` imports the generic selectors to prove measurability,
-while `Combinatorics/BranchingWalk/Selection/` imports them to select child
+`BranchProc/MeasureTheory/Selection/` imports the generic selectors to prove measurability,
+while `BranchProc/Combinatorics/BranchingWalk/Selection/` imports them to select child
 slots, compare offspring clouds, and construct selected branching walks. Moving
 the generic interface under `BranchingWalk` would make the measure-theory
 selection layer depend on a branching-process model that its definitions do not
 use. The current split therefore follows the mathematical dependencies:
-abstract candidate-set selection in `Combinatorics/Selection/`, measurable
-realizations in `MeasureTheory/Selection/`, deterministic branching-walk
-applications in `Combinatorics/BranchingWalk/Selection/`, and their random laws
-in `Probability/BranchingRandomWalk/Selection/`.
+abstract candidate-set selection in `BranchProc/Combinatorics/Selection/`, measurable
+realizations in `BranchProc/MeasureTheory/Selection/`, deterministic branching-walk
+applications in `BranchProc/Combinatorics/BranchingWalk/Selection/`, and their random laws
+in `BranchProc/Probability/BranchingRandomWalk/Selection/`.
 
 The pinned Mathlib source provides the lower-level primitives `Finset.filter`
 (`Mathlib/Data/Finset/Filter.lean`) and `Finset.choose`
 (`Mathlib/Data/Finset/Basic.lean`). The pinned source search found no general
 capacity-$N$ selector or selector-mechanism interface; the project structure
 packages a distinct reusable specification above those primitives. Its
-placement in `Combinatorics` is based on this abstraction boundary, while
+placement in `BranchProc.Combinatorics` is based on this abstraction boundary, while
 branch-specific selection rules remain in the branching-walk subtree.
 
 The cross-potential statistic review also moved the deterministic observable
 `crossPotentialWeight φ θ ξ = \sum_{i\ne j} w_i w_j` to
-`Combinatorics/BranchingWalk/Step/Measure/ExponentialWeight.lean`, where
+`BranchProc/Combinatorics/BranchingWalk/Step/Measure/ExponentialWeight.lean`, where
 \(w_i=\operatorname{realizedPotentialWeight}(\varphi,\theta,\xi,i)\).
 The raw-law condition `HasFiniteCrossWeight` remains in
-`Probability/BranchingRandomWalk/Assumptions/CrossWeight.lean` and specializes
+`BranchProc/Probability/BranchingRandomWalk/Assumptions/CrossWeight.lean` and specializes
 the integral to \(\theta=-1\). Its second-moment callers now use the explicit
 identity with the summed-potential exponential expression. The affected Lean
 modules built with `lake -Kjobs=2 build`.
@@ -26115,7 +26115,7 @@ of 1,629.
 
 ## Current Rademacher hierarchy and ledger recovery (2026-10-31)
 
-Rechecked the current 35-module `Probability/Process/RandomWalk/Rademacher/`
+Rechecked the current 35-module `BranchProc/Probability/Process/RandomWalk/Rademacher/`
 family against its source headers, declaration sets, import graph, and directory
 contents. The root keeps the canonical IID path, the Boolean-to-real
 conditioned-path bridge, and the last-sign-change path object. `FiniteInterval/`
@@ -26143,7 +26143,7 @@ of 1,629.
 
 ## Branching-random-walk coupling directory review (2026-10-31)
 
-The production modules under `Probability/BranchingRandomWalk/Coupling/` were
+The production modules under `BranchProc/Probability/BranchingRandomWalk/Coupling/` were
 reviewed by their input objects and declaration roles. `Slice.lean` states
 almost-sure domination of branching-walk cloud slices under a measure-level
 coupling. `Rank/` constructs equal-rank matches between rooted populations,
@@ -26180,14 +26180,14 @@ records these five modules as reviewed.
 ## Finite-sum moment interface inventory correction (2026-10-31)
 
 The production-source/ledger reconciliation found
-`MeasureTheory/Integral/Moments/FiniteSum.lean` missing from the ledger. Its
+`BranchProc/MeasureTheory/Integral/Moments/FiniteSum.lean` missing from the ledger. Its
 public theorem bounds the ((p+1))-st moment of a finite sum of nonnegative
 measurable real-valued functions under an arbitrary measure, using a uniform
 bound on each summand's moment. The statement is generic in the index type,
 finite set, measure, and moment order; the sole production client is a
 branching-random-walk endpoint-moment proof. The theorem packages the
 finite-sum power inequality with Bochner-integral linearity and monotonicity,
-so it is a reusable `MeasureTheory/Integral/Moments` result rather than a
+so it is a reusable `BranchProc/MeasureTheory/Integral/Moments` result rather than a
 branching-specific helper. The targeted build
 `lake -Kjobs=2 build MeasureTheory.Integral.Moments.FiniteSum` passed.
 
@@ -26245,17 +26245,17 @@ under `Lemmas/`.
 ## N-selection semantic ownership and Entrance support check (2026-10-31)
 
 The selector terminology was checked against the actual declaration types and
-imports. `Combinatorics.Selection.NSelection` is the generic capacity-$N$ map
+imports. `BranchProc.Combinatorics.Selection.NSelection` is the generic capacity-$N$ map
 $S:\mathcal P(\iota)\to\operatorname{Finset}(\iota)$ with
 $S(A)\subseteq A$; it has no offspring, genealogy, or generation arguments.
 Its measurable properties therefore live under
-`MeasureTheory/Selection/NSelection/`, while the object itself remains under
-`Combinatorics/Selection/`. No selector definition belongs under
-`MeasureTheory/MeasurableSpace/`, which owns measurable-space structures and
+`BranchProc/MeasureTheory/Selection/NSelection/`, while the object itself remains under
+`BranchProc/Combinatorics/Selection/`. No selector definition belongs under
+`BranchProc/MeasureTheory/MeasurableSpace/`, which owns measurable-space structures and
 generated sigma algebras. The generation-by-generation offspring recursion
 and branching-walk transforms belong under
-`Combinatorics/BranchingWalk/Selection/NSelection/`; their random laws and
-estimates belong under `Probability/BranchingRandomWalk/Selection/`. This
+`BranchProc/Combinatorics/BranchingWalk/Selection/NSelection/`; their random laws and
+estimates belong under `BranchProc/Probability/BranchingRandomWalk/Selection/`. This
 keeps the generic capacity selector, its measurable properties, and the
 branching-selection process at the layers of their respective inputs and
 invariants.
@@ -26312,15 +26312,15 @@ tracked separately from production modules.
 
 ## Tail-integral ownership and second-moment convergence (2026-10-31)
 
-Two declarations under `Probability/MeasureTheory` have no probability
+Two declarations under `BranchProc/Probability/MeasureTheory` have no probability
 assumptions: the moving-level-set integral limit and the real second-moment
-tail bound. They now live at `MeasureTheory/Integral/Convergence/IndicatorTail`
-and `MeasureTheory/Measure/Tails/SecondMoment`, respectively, with their
+tail bound. They now live at `BranchProc/MeasureTheory/Integral/Convergence/IndicatorTail`
+and `BranchProc/MeasureTheory/Measure/Tails/SecondMoment`, respectively, with their
 declarations in the `MeasureTheory` namespace. Both random-walk path clients
 import the measure-theory owners directly.
 
 The four probability-specific second-moment convergence modules are grouped
-under `Probability/MeasureTheory/Convergence/SecondMoment/`; the unrelated
+under `BranchProc/Probability/MeasureTheory/Convergence/SecondMoment/`; the unrelated
 one-sided expectation estimate stays at `Convergence/TailExpectation`. Mathlib
 provides `UniformIntegrable` and the fixed-measure Vitali theorem
 ([official API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Function/UniformIntegrable.html)).
@@ -26339,14 +26339,14 @@ target and the audit ledger. The production inventory remains 1,629 modules;
 
 A source-level review confirms three distinct declarations that share the name
 `NSelection`: the generic capacity-$N$ candidate-set mechanism in
-`Combinatorics/Selection/NSelection`; the branching-walk transform and
-generation recursion in `Combinatorics/BranchingWalk/Selection/NSelection/Walk`;
+`BranchProc/Combinatorics/Selection/NSelection`; the branching-walk transform and
+generation recursion in `BranchProc/Combinatorics/BranchingWalk/Selection/NSelection/Walk`;
 and branching-random-walk laws and estimates in
-`Probability/BranchingRandomWalk/Selection/NSelection`. Measurability results
-for the generic mechanism remain in `MeasureTheory/Selection/NSelection`,
+`BranchProc/Probability/BranchingRandomWalk/Selection/NSelection`. Measurability results
+for the generic mechanism remain in `BranchProc/MeasureTheory/Selection/NSelection`,
 where they describe measurable selector maps rather than measurable-space
 structures. No `NSelection` module belongs directly under
-`MeasureTheory/MeasurableSpace`. The current ownership table had a stale sentence
+`BranchProc/MeasureTheory/MeasurableSpace`. The current ownership table had a stale sentence
 assigning removed `ByValue`, `Infinite`, `Totalized`, and `AtRank` files to the
 probability layer; that sentence is corrected to match the current source tree.
 All 113 production modules across these four subtrees are marked reviewed in
@@ -26420,7 +26420,7 @@ inventory remains 1,629 modules, with 1,251 reviewed and 378 pending.
 
 ## Stable-process small-deviation semantic and proof-tree audit (2026-10-31)
 
-The 49 previously pending modules in `Probability/Process/Stable/SmallDeviation/`
+The 49 previously pending modules in `BranchProc/Probability/Process/Stable/SmallDeviation/`
 were checked by their public statements, model assumptions, imports, and proof
 visibility. `Blocks/Lower/` contains the stable return, entrance, and feedback
 probability arguments; `Blocks/Upper/` contains independent-block tube upper
@@ -26445,7 +26445,7 @@ reviewed and 329 remain pending.
 
 ## Branching-genealogy exploration ownership review (2026-10-31)
 
-The 30 modules under `Probability/BranchingRandomWalk/Genealogy/Exploration/`
+The 30 modules under `BranchProc/Probability/BranchingRandomWalk/Genealogy/Exploration/`
 were checked by their definitions, imports, declarations, public-header
 inventories, and directory structure. `Abstract/` removes root labels or a
 particular selected-population process while retaining Ulam--Harris addresses,
@@ -26456,7 +26456,7 @@ filtrations, selected fresh-subtree families, and position-preserving maps.
 branching-walk population and its fixed-time or stopped cells. A selector may
 choose the roots, but these modules' objects and conclusions concern
 genealogical descendants and branching-field laws; the generic candidate-set
-selector remains under `Combinatorics/Selection`.
+selector remains under `BranchProc/Combinatorics/Selection`.
 
 The subdirectories have no same-level file/directory stem collisions, no
 duplicate `Lemmas` entries, and at most seven direct Lean modules. The header
@@ -26469,7 +26469,7 @@ remains 1,629 modules, with 1,328 reviewed and 301 pending.
 
 ## Root-indexed genealogy field and law review (2026-10-31)
 
-The remaining 11 modules in `Probability/BranchingRandomWalk/Genealogy/` were
+The remaining 11 modules in `BranchProc/Probability/BranchingRandomWalk/Genealogy/` were
 reviewed by their domain types, public statements, imports, and current module
 headers. `RootIndexed/Field/` owns position, relative-position, generation
 measurability, and the first-$N$ measurable adapter on root-indexed branching
@@ -26481,7 +26481,7 @@ paths and the raw-candidate/declaration-time relation
 with their process and probability owners.
 
 `RootIndexed/Field/Selection` is an adapter using
-`MeasureTheory/Selection/NSelection`; it does not relocate the generic
+`BranchProc/MeasureTheory/Selection/NSelection`; it does not relocate the generic
 candidate-set selector into a branching namespace. The only missing header
 entry was `ReserveLineages.sigma_eq_tau_add_one`, now listed with its pointwise
 time-shift formula. The full genealogy tree has no same-level stem collisions
@@ -26491,7 +26491,7 @@ with 1,339 reviewed and 290 pending.
 
 ## Singleton branching-walk probability bridge review (2026-10-31)
 
-The six remaining modules under `Probability/BranchingRandomWalk/Walk/` were
+The six remaining modules under `BranchProc/Probability/BranchingRandomWalk/Walk/` were
 checked against their represented objects and imported random-walk APIs.
 `MeasurableEquiv` encodes a singleton-slot walk by its initial position and
 optional increments. `Path/` transfers path law, interval-window, scaling,
@@ -26499,7 +26499,7 @@ and generation-cloud statements between that tree representation and the
 ordinary increment-path model. `Rademacher` gives the symmetric-increment
 branching-walk realization. These modules retain the branching-walk owner
 because their statements explicitly use the singleton-slot walk; the generic
-increment-path APIs remain under `Probability/Process/RandomWalk`.
+increment-path APIs remain under `BranchProc/Probability/Process/RandomWalk`.
 
 All six module headers list their public declarations, and the source scan
 found no generic `paper`/`thesis` references or `lemma3` names. The `Walk/`
@@ -26512,7 +26512,7 @@ pending.
 
 ## Random-walk path API review (2026-10-31)
 
-The 31 outstanding modules in `Probability/Process/RandomWalk/Path/` were
+The 31 outstanding modules in `BranchProc/Probability/Process/RandomWalk/Path/` were
 reviewed against their definitions, imported abstractions, theorem statements,
 current clients, and file headers. `Adapted/` specializes the sequence-prefix
 filtration and IID block independence to walk positions and sums; `Moment/`
@@ -26540,7 +26540,7 @@ records 1,376 reviewed and 253 pending modules out of 1,629.
 ## Stable random-walk path-law review (2026-10-31)
 
 The five pending modules in
-`Probability/Process/RandomWalk/FunctionalLimit/Stable/PathLaw/` were checked
+`BranchProc/Probability/Process/RandomWalk/FunctionalLimit/Stable/PathLaw/` were checked
 against their theorem statements, imports, clients, and file headers.
 `WalkGrid` and `EndpointGrid` own finite-grid block laws and their path-value
 limits; `Subsequence` extracts tight path-law limits and identifies their
@@ -26571,7 +26571,7 @@ removed from the current working tree.
 ## Stable tightness semantic and API review (2026-10-31)
 
 Reviewed the five public modules under
-`Probability/Process/RandomWalk/FunctionalLimit/Stable/Tightness/` together
+`BranchProc/Probability/Process/RandomWalk/FunctionalLimit/Stable/Tightness/` together
 with their generic path and measure dependencies. `BlockTail` owns explicit
 regular-variation one-block bounds, their stopping-time extension, adjacent
 block products, finite-grid unions, and the three stable-index centering
@@ -26596,7 +26596,7 @@ The selector ownership review was also clarified in
 `MODULE_OWNERSHIP.md`: arbitrary candidate-set selectors use only subset,
 finite-cardinality, and ordering structure and serve non-branching clients as
 well as branching clients. The whole-walk selector separately constrains each
-node's offspring count and remains under `Combinatorics/BranchingWalk`;
+node's offspring count and remains under `BranchProc/Combinatorics/BranchingWalk`;
 measurable random/ranked adapters remain under `MeasureTheory`. This split was
 checked against the pinned Mathlib source: the concrete `Finset.choose`
 operation is in `Mathlib/Data/Finset/Basic.lean` at revision
@@ -26618,7 +26618,7 @@ $a_{k_n}/c_n\to r$, and limits to the image of the stable path law under
 spatial scaling by $r$. Both are substantive public interfaces, so neither
 belongs under `Lemmas/`.
 
-`Probability/ConvergenceInDistribution/DeterministicParameter.lean` supplies
+`BranchProc/Probability/ConvergenceInDistribution/DeterministicParameter.lean` supplies
 the general weak-convergence rule for continuous maps of a convergent random
 element paired with a convergent deterministic parameter. Mathlib provides
 the component APIs for product probability measures, Dirac measures, and
@@ -26630,7 +26630,7 @@ The ledger records 1,389 reviewed and 241 pending modules out of 1,630.
 
 ## Random-walk transition-kernel and Markov API review (2026-10-31)
 
-Reviewed `Probability/Process/RandomWalk/Kernel/Basic.lean` and the two
+Reviewed `BranchProc/Probability/Process/RandomWalk/Kernel/Basic.lean` and the two
 modules under `Kernel/Markov/`. The first defines the translation kernel
 $Q_\nu(x,\cdot)=\nu\circ(z\mapsto x+z)^{-1}$ for an additive IID increment
 law, proves $Q_\nu^n(x,\cdot)=\delta_x*\nu^{*n}$, and identifies the
@@ -26659,31 +26659,31 @@ and 238 pending modules out of 1,631.
 
 ## Stable jump laws and fixed-time Lévy continuity review (2026-10-31)
 
-Reviewed `Probability/Process/Stable/JumpModel/{FiniteWindows,IncrementLaw,IndependentIncrements}.lean` and the fixed-time continuity interface for general Lévy processes. The three jump-model modules expose, respectively, the joint law of disjoint increments, the one-window stable increment law, and finite-grid independent-increment specifications. Their statements now make the interval lengths and the stable scaling exponent explicit.
+Reviewed `BranchProc/Probability/Process/Stable/JumpModel/{FiniteWindows,IncrementLaw,IndependentIncrements}.lean` and the fixed-time continuity interface for general Lévy processes. The three jump-model modules expose, respectively, the joint law of disjoint increments, the one-window stable increment law, and finite-grid independent-increment specifications. Their statements now make the interval lengths and the stable scaling exponent explicit.
 
-A fixed-time no-jump statement follows from stationary increments and almost-sure càdlàg paths. For fixed $t>0$, set $t_n=\frac{tn}{n+1}$. Stationarity identifies $X_t-X_{t_n}$ in law with $X_{t-t_n}-X_0$. Right continuity at zero gives $X_{t-t_n}-X_0\to0$ almost surely; the left-limit property of càdlàg paths gives $X_t-X_{t_n}\to X_t-X_{t-}$ almost surely. Uniqueness of distributional limits yields $\mathbb P(X_{t-}=X_t)=1$. This theorem now lives at `Probability/Process/Levy/PathContinuity.lean`, and the stable path-class argument imports the general result.
+A fixed-time no-jump statement follows from stationary increments and almost-sure càdlàg paths. For fixed $t>0$, set $t_n=\frac{tn}{n+1}$. Stationarity identifies $X_t-X_{t_n}$ in law with $X_{t-t_n}-X_0$. Right continuity at zero gives $X_{t-t_n}-X_0\to0$ almost surely; the left-limit property of càdlàg paths gives $X_t-X_{t_n}\to X_t-X_{t-}$ almost surely. Uniqueness of distributional limits yields $\mathbb P(X_{t-}=X_t)=1$. This theorem now lives at `BranchProc/Probability/Process/Levy/PathContinuity.lean`, and the stable path-class argument imports the general result.
 
 The focused Lake builds succeeded for the three stable jump-law modules, the generic Lévy continuity module, and its stable path-class client. The production ledger records 1,397 reviewed and 234 pending modules out of 1,631.
 
 
 ## Selection semantic-layer review (2026-10-31)
 
-`Combinatorics/Selection/NSelection/Basic.lean` defines a capacity-$N$ map from arbitrary candidate sets to finite subsets, with $|S(A)|=\min(N,|A|)$ for finite $A$ and $|S(A)|=N$ for infinite $A$. Its ordered mechanisms and matching results use candidate sets, finite cardinalities, and order relations. The deterministic branching-walk specialization in `Combinatorics/BranchingWalk/Selection/NSelection/Walk/BranchingWalk.lean` maps a walk to one with at most $N$ surviving offspring at each vertex; child-slot selection stays with branching steps. Measurable adapters remain under `MeasureTheory/Selection`, and the recursively selected random population remains under `Probability/BranchingRandomWalk/Population/Processes/Selected`.
+`BranchProc/Combinatorics/Selection/NSelection/Basic.lean` defines a capacity-$N$ map from arbitrary candidate sets to finite subsets, with $|S(A)|=\min(N,|A|)$ for finite $A$ and $|S(A)|=N$ for infinite $A$. Its ordered mechanisms and matching results use candidate sets, finite cardinalities, and order relations. The deterministic branching-walk specialization in `BranchProc/Combinatorics/BranchingWalk/Selection/NSelection/Walk/BranchingWalk.lean` maps a walk to one with at most $N$ surviving offspring at each vertex; child-slot selection stays with branching steps. Measurable adapters remain under `BranchProc/MeasureTheory/Selection`, and the recursively selected random population remains under `BranchProc/Probability/BranchingRandomWalk/Population/Processes/Selected`.
 
 This ownership follows the neighboring Mathlib layers: generic Hall matching is in [`Mathlib.Combinatorics.Hall`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Hall/Basic.html), while low-level finite-set operations such as `Finset.choose` are in [`Mathlib.Data.Finset.Basic`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Basic.html). Mathlib's `Finset.choose` selects a unique element satisfying a predicate, while the repository's capacity-$N$ interface selects a finite subset with a prescribed cardinality.
 
-Reviewed `Probability/BranchingRandomWalk/Population/Processes/Selected/Basic.lean`: it constructs the common multi-root population recursively from the realized branching field and states its adaptedness, generation depth, capacity bound, and nonemptiness criterion. Its field and generation semantics place it in the branching-random-walk probability layer. The row is now recorded as reviewed; the ledger has 1,398 reviewed and 233 pending modules out of 1,631.
+Reviewed `BranchProc/Probability/BranchingRandomWalk/Population/Processes/Selected/Basic.lean`: it constructs the common multi-root population recursively from the realized branching field and states its adaptedness, generation depth, capacity bound, and nonemptiness criterion. Its field and generation semantics place it in the branching-random-walk probability layer. The row is now recorded as reviewed; the ledger has 1,398 reviewed and 233 pending modules out of 1,631.
 
 
 The generic-versus-branching split also appears in
-`Probability/BranchingRandomWalk/Population/Processes/StepSelection/Basic.lean`.
+`BranchProc/Probability/BranchingRandomWalk/Population/Processes/StepSelection/Basic.lean`.
 It iterates a deterministic finite child-slot rule over the realized branching
 field: $Z_0=\{[]\}$ and
 $Z_{n+1}=\bigcup_{u\in Z_n}\{u\mathbin{++}[i]:i\in R(\omega(u))\}$.
 The module proves generation-depth, population-size, survival, and domain-flow
 adaptation properties. The finite child-slot contract is owned by
-`Combinatorics/BranchingWalk/Step/Selection`; the recursively generated
-random population belongs to `Probability/BranchingRandomWalk`. This module's
+`BranchProc/Combinatorics/BranchingWalk/Step/Selection`; the recursively generated
+random population belongs to `BranchProc/Probability/BranchingRandomWalk`. This module's
 semantic review is recorded in the ledger, which now has 1,399 reviewed and
 232 pending modules out of 1,631.
 
@@ -26691,7 +26691,7 @@ semantic review is recorded in the ledger, which now has 1,399 reviewed and
 ## Step-selection population family review (2026-10-31)
 
 Reviewed the 15 remaining modules under
-`Probability/BranchingRandomWalk/Population/Processes/StepSelection/`.
+`BranchProc/Probability/BranchingRandomWalk/Population/Processes/StepSelection/`.
 `Concurrent/Basic` defines age-indexed root candidates, their global-clock
 components, and finite enabled unions; `Concurrent/Scheduled` gives the direct
 causal-schedule adaptation results. `RootIndexed` adds root-labelled recursive
@@ -26707,7 +26707,7 @@ The tree groups by these objects: `Concurrent` has two direct Lean modules,
 `Definition` three, `Field` five, and `Trials` three; the family root has three
 direct entry modules. Every directory stays within the repository's eight-file
 review threshold, with no `Lemmas/` subtree needed for these interfaces. The
-finite-step contract stays at `Combinatorics/BranchingWalk/Step/Selection`,
+finite-step contract stays at `BranchProc/Combinatorics/BranchingWalk/Step/Selection`,
 while realized fields, generation timing, and split trials remain in the
 branching-random-walk probability layer. During the review of
 `Processes/Selected/Basic.lean`, its private countable-index evaluation proof
@@ -26719,19 +26719,19 @@ modules out of 1,631.
 ## Selection semantic boundary review (2026-10-31)
 
 The two selection layers have different input objects. The generic
-`Combinatorics/Selection` interface acts on `Set ι` or `Finset ι`, carries
+`BranchProc/Combinatorics/Selection` interface acts on `Set ι` or `Finset ι`, carries
 capacity and order data, and has no offspring or genealogy fields. Its ranked
 selector is also used by the arbitrary-candidate stopping-time API. A
-`Combinatorics/BranchingWalk/Step/Selection` interface instead takes an actual
+`BranchProc/Combinatorics/BranchingWalk/Step/Selection` interface instead takes an actual
 branching step and returns selected slots contained in that step's support.
 Whole-walk truncation and generation recursion remain in
-`Combinatorics/BranchingWalk/Selection`. Mathlib's Hall matching API is placed
-under `Combinatorics/Hall`, and its unique finite-set chooser is placed under
+`BranchProc/Combinatorics/BranchingWalk/Selection`. Mathlib's Hall matching API is placed
+under `BranchProc/Combinatorics/Hall`, and its unique finite-set chooser is placed under
 `Data/Finset`, consistent with organizing by the mathematical object.
 
 During the review, the deterministic reserve-slot choice was moved from
-`Probability/BranchingRandomWalk/Restart/RootedTrial/Spine/ReservePath.lean`
-to `Combinatorics/BranchingWalk/Step/Selection/ReserveSpine.lean`. Its input
+`BranchProc/Probability/BranchingRandomWalk/Restart/RootedTrial/Spine/ReservePath.lean`
+to `BranchProc/Combinatorics/BranchingWalk/Step/Selection/ReserveSpine.lean`. Its input
 is a `Step.FiniteSelection`, and its defining cases use only the number and
 order of selected child slots. The recursive path, random-field dependence,
 lineage, and adaptedness statements remain with the probability process. The
@@ -26756,19 +26756,19 @@ expectation clients build successfully; no reserve-specific append lemma
 remains.
 
 The 2026-10-31 selection audit confirms the layer boundaries from the actual
-input types. `Combinatorics.Selection.NSelection` maps arbitrary candidate
+input types. `BranchProc.Combinatorics.Selection.NSelection` maps arbitrary candidate
 sets to finite subsets and carries only capacity, cardinality, and order
 information. The generation recursion that applies it to offspring belongs
-under `Combinatorics/BranchingWalk/Selection/NSelection/Walk`; measurable
-results for the generic selector belong under `MeasureTheory/Selection`,
+under `BranchProc/Combinatorics/BranchingWalk/Selection/NSelection/Walk`; measurable
+results for the generic selector belong under `BranchProc/MeasureTheory/Selection`,
 while measurable branching-step selectors belong under
-`MeasureTheory/BranchingWalk/Step/Selection`. No selector definition belongs
-under `MeasureTheory/MeasurableSpace`, whose modules own measurable-space
+`BranchProc/MeasureTheory/BranchingWalk/Step/Selection`. No selector definition belongs
+under `BranchProc/MeasureTheory/MeasurableSpace`, whose modules own measurable-space
 structures and general operations on them.
 
 In the reserve-spine chain, the deterministic estimate connecting
 `reserveSpineSlot` to `reserveSelectionBelowPotential` now lives in
-`Combinatorics/BranchingWalk/Step/Selection/ReserveSpine.lean`; the shared
+`BranchProc/Combinatorics/BranchingWalk/Step/Selection/ReserveSpine.lean`; the shared
 positive-potential observable and its measurability result live in their
 respective combinatorics and measure-theory owners. The live-spine membership
 property was moved to `Reserve/Causal.lean` beside the source-slice
@@ -26804,7 +26804,7 @@ move, the ledger records 1,420 reviewed and 211 pending modules out of 1,631.
 the concurrent finite-population constructor, and its endpoint cardinality
 bounds. The generation-window injection is private to that estimate; the
 general concurrent-process cardinality theorem is reused from
-`Probability/Process/Stopping/Concurrent/Finite`. Its focused build with the
+`BranchProc/Probability/Process/Stopping/Concurrent/Finite`. Its focused build with the
 root-indexed cap-stopped and causal-source clients succeeded with
 `lake -Kjobs=2` (3,203 jobs). The ledger now records 1,421 reviewed and 210
 pending modules out of 1,631.
@@ -26851,7 +26851,7 @@ now records 1,426 reviewed and 205 pending modules out of 1,631.
 ## N-selection semantics and bounded-split proof reuse (2026-10-31)
 
 The ownership check distinguishes three mathematical objects that share the
-name `NSelection`. `Combinatorics.Selection.NSelection` maps arbitrary
+name `NSelection`. `BranchProc.Combinatorics.Selection.NSelection` maps arbitrary
 candidate sets to finite subsets and records only subset and capacity laws.
 The deterministic process that applies a selector recursively to child slots
 belongs under `Combinatorics.BranchingWalk.Selection.NSelection.Walk`;
@@ -26863,7 +26863,7 @@ recursion. This split follows the actual input and output types, so the
 branching-specific selector remains in the `BranchingWalk` hierarchy.
 
 `Restart/Success/GoodSplit.lean` now reuses the generic offspring event and
-positive-mass theorem from `Probability/BranchingProcess/Offspring/Count.lean`.
+positive-mass theorem from `BranchProc/Probability/BranchingProcess/Offspring/Count.lean`.
 The finite potential-cutoff conclusion requires supercriticality alone; the
 almost-sure nonempty-offspring assumption remains on the separate theorem
 showing that the reserve selector is almost surely nonempty. Duplicate
@@ -26901,13 +26901,13 @@ unit-window modules (`lake -Kjobs=2`, 3,329 jobs). The ledger now records
 ## Selection ownership and full Lean build (2026-10-31)
 
 The ownership split in `lean/ARCHITECTURE.md` matches the declaration inputs.
-`Combinatorics.Selection.NSelection` maps arbitrary candidate sets `Set ι`
+`BranchProc.Combinatorics.Selection.NSelection` maps arbitrary candidate sets `Set ι`
 to capacity-bounded `Finset ι` values. Its generic clients include random
 selection mechanisms and ranked selection at a stopping time. A branching-step
 selector instead takes `Step α X` and returns surviving child slots, while the
 deterministic selected-walk module iterates that rule over offspring sets.
-Those declarations remain under `Combinatorics/BranchingWalk/`, and their random
-laws and couplings remain under `Probability/BranchingRandomWalk/`.
+Those declarations remain under `BranchProc/Combinatorics/BranchingWalk/`, and their random
+laws and couplings remain under `BranchProc/Probability/BranchingRandomWalk/`.
 
 The Mathlib interface used by the generic selector is finite-set filtering and
 ordering (`Finset.filter` and `Finset.sort`); the project-specific capacity
@@ -26921,17 +26921,17 @@ production modules; the build result does not change the semantic-review count.
 ## Generic trial timing ownership (2026-10-31)
 
 The ordered-candidate declaration and causal trial schedule modules previously
-under `Probability/BranchingRandomWalk/Timing/` take only general discrete
+under `BranchProc/Probability/BranchingRandomWalk/Timing/` take only general discrete
 filtrations, arbitrary candidate indices, completion times, readiness events,
 and success sets as inputs. They now live in
-`Probability/Process/HittingTime/OrderedCandidates.lean`,
-`Probability/Process/Stopping/CausalSchedule/Basic.lean`, and
-`Probability/Process/Stopping/TrialSchedule/Completion.lean`. The generic
+`BranchProc/Probability/Process/HittingTime/OrderedCandidates.lean`,
+`BranchProc/Probability/Process/Stopping/CausalSchedule/Basic.lean`, and
+`BranchProc/Probability/Process/Stopping/TrialSchedule/Completion.lean`. The generic
 fixed-duration map accepts any scheduled start family, and the split-schedule
 completion interface now calls it. The ordered-declaration equivalence also
 belongs with the generic ordered-candidate event. The branching-specific
 frontier adaptation theorem remains in
-`Probability/BranchingRandomWalk/Timing/Schedule/Frontier.lean`, where its
+`BranchProc/Probability/BranchingRandomWalk/Timing/Schedule/Frontier.lean`, where its
 statement uses `frontierMarks` and the generation domain flow.
 
 This division matches Mathlib's stopping-time interface, which is stated for
@@ -26948,8 +26948,8 @@ modules.
 ## Branching point-measure and spine audit (2026-10-31)
 
 Reviewed the single-step point-measure modules and the spine point-measure
-route. `Combinatorics/BranchingWalk/Step/Measure/PointMeasure.lean` owns the
-deterministic counting measure on child marks; `Probability/BranchingRandomWalk/Step/PointMeasure/`
+route. `BranchProc/Combinatorics/BranchingWalk/Step/Measure/PointMeasure.lean` owns the
+deterministic counting measure on child marks; `BranchProc/Probability/BranchingRandomWalk/Step/PointMeasure/`
 owns its random-field law, integral identity, and adapter to the generic point
 process interface. The latter retains slot multiplicities, and local
 finiteness is supplied as a samplewise hypothesis at the point-process
@@ -26961,7 +26961,7 @@ iid increment realization. `Spine/Path/ManyToOne/PointMeasure.lean` extends
 that construction to complete ancestral histories over arbitrary measurable
 mark spaces. These declarations use the random-measure offspring model and
 spine law, so they remain in the branching-random-walk probability layer;
-generic path integration remains in `Probability/Process/RandomWalk/Path/Measure.lean`.
+generic path integration remains in `BranchProc/Probability/Process/RandomWalk/Path/Measure.lean`.
 
 The single-step law module now exposes only its measurable-functional integral
 formula. Its forward and backward pushforward wrappers duplicated
@@ -26980,18 +26980,18 @@ of 1,631.
 ## Selection ownership boundary check (2026-10-31)
 
 The declaration signatures confirm three distinct owners. The abstract
-`Combinatorics.Selection.Mechanism` has type `Set ι → Set ι` and only a subset
-law; `Combinatorics.Selection.NSelection` adds a finite-capacity cardinality
+`BranchProc.Combinatorics.Selection.Mechanism` has type `Set ι → Set ι` and only a subset
+law; `BranchProc.Combinatorics.Selection.NSelection` adds a finite-capacity cardinality
 law. Neither takes offspring slots, generations, or a measurable space. A
 branch-step selector instead maps `Step α X` to surviving child slots, and the
 selected-walk recursion forms the union of offspring before applying the
-capacity selector; these remain under `Combinatorics/BranchingWalk/Selection/`.
+capacity selector; these remain under `BranchProc/Combinatorics/BranchingWalk/Selection/`.
 Environment-dependent measurable realizations remain under
-`MeasureTheory/Selection/`, with their random population laws in the
+`BranchProc/MeasureTheory/Selection/`, with their random population laws in the
 probability layer.
 
 No core `NSelection` declaration belongs under
-`MeasureTheory/MeasurableSpace/`. `MeasureTheory/Selection/NSelection/` contains
+`BranchProc/MeasureTheory/MeasurableSpace/`. `BranchProc/MeasureTheory/Selection/NSelection/` contains
 only measurable realizations and measurability theorems for the combinatorial
 selector. This follows the Mathlib split: finite-set selection operations live
 with `Finset`, while the measurable cardinality of `Set.ncard` is in
@@ -27074,7 +27074,7 @@ built successfully separately (1,886 jobs).
 Reviewed the cosine defect, first-order characteristic expansion, Gaussian
 smoothing, symmetrized laws and their tails, truncated-moment comparisons, and
 the probability-specific Tauberian consequences. The general cosine
-frequency-average and inverse kernels remain under `Analysis/Fourier/`; these
+frequency-average and inverse kernels remain under `BranchProc/Analysis/Fourier/`; these
 modules add probability measures, iid difference laws, and two-sided tail
 statements. Their declarations therefore belong to the distribution layer,
 while the reusable deterministic Fourier estimates remain at the analysis
@@ -27106,7 +27106,7 @@ The earlier placement of two corridor-specific power-iteration wrappers under
 `UniformBlocks/Probability/Lemmas/` was reviewed against the repository rule
 that `Lemmas/` contains non-reusable proof support. Their full statements only
 instantiate the general ordered-monoid recurrence
-`IsOrderedMonoid.pow_le_of_mul_le_succ`; the wrappers add no new probability
+`BranchProc.IsOrderedMonoid.pow_le_of_mul_le_succ`; the wrappers add no new probability
 content. Removed the wrapper module and its ledger entry, and changed the three
 stable-process clients to apply the generic recurrence directly. Updated the
 current directory inventory and migration status; the older 2026-10-30 entry
@@ -27123,7 +27123,7 @@ ledger now has 1,630 modules: 1,545 reviewed and 85 pending.
 
 Reviewed the Brownian marginal, continuous modification, finite-horizon
 scaling, time reversal, support, corridor, and range modules. Process-law and
-Brownian-specific conclusions remain under `Probability/Process/Brownian/`;
+Brownian-specific conclusions remain under `BranchProc/Probability/Process/Brownian/`;
 generic path scaling, support criteria, and stable Gaussian path-law inputs are
 imported from their existing owners. The Donsker/spectral calculations and
 fourth-moment Kolmogorov step used only within parent constructions remain in
@@ -27206,7 +27206,7 @@ deterministic reflection, càdlàg path-law representations, restarted-window
 events, unit-time reparameterization, rational-time Skorokhod observations,
 and finite-horizon reversal. The shared definitions depend on path maps,
 topologies, and measures rather than on Brownian or branching laws, so they
-remain under `Probability/Process/Path/`; the Brownian and branching
+remain under `BranchProc/Probability/Process/Path/`; the Brownian and branching
 specializations remain with their processes. Rational approximation lemmas
 used only by first-window measurability stay in `Time/Lemmas/` as package-local
 proof support. The per-module ledger records these ownership and reuse checks.
@@ -27218,16 +27218,16 @@ jobs). The ledger now records 1,590 reviewed modules and 40 pending modules.
 ## Branching-step ownership and selection-layer audit (2026-10-31)
 
 The selection boundary was checked against declaration types and their
-dependencies. `Combinatorics.Selection.NSelection` is the deterministic
+dependencies. `BranchProc.Combinatorics.Selection.NSelection` is the deterministic
 capacity selector on arbitrary candidate sets; it has no sample, measurable
 space, offspring relation, or generation parameter. The distinct
-`Combinatorics.Branching.RootIndexed.NSelection` transforms whole branching
+`BranchProc.Combinatorics.Branching.RootIndexed.NSelection` transforms whole branching
 walks into walks with at most `N` children per node, and therefore belongs to
-`Combinatorics/BranchingWalk/Selection`. `MeasureTheory/Selection/NSelection`
+`BranchProc/Combinatorics/BranchingWalk/Selection`. `BranchProc/MeasureTheory/Selection/NSelection`
 contains measurable specifications and measurability results for the generic
 selector, while probability laws on selected branching walks stay under
-`Probability/BranchingRandomWalk`. No core selector was moved into
-`MeasureTheory/MeasurableSpace`.
+`BranchProc/Probability/BranchingRandomWalk`. No core selector was moved into
+`BranchProc/MeasureTheory/MeasurableSpace`.
 
 This split matches Mathlib's separation of finite-set filtering in
 `Mathlib/Data/Finset/Filter.lean` from measurability of `Set.ncard` in
@@ -27236,13 +27236,13 @@ measurability property of a data-layer construction rather than owning the
 selection operation itself.
 
 Reviewed the twelve pending sampled branching-step modules under
-`Probability/BranchingRandomWalk/Step/{Field,Law,Ordering,Position,Presentation}`.
+`BranchProc/Probability/BranchingRandomWalk/Step/{Field,Law,Ordering,Position,Presentation}`.
 Their declarations concern sample-indexed step presentations, product-field
 laws, almost-sure support properties, or observations adapted to the
 generation filtration, so their probability-process ownership is appropriate.
 Corrected the stale ownership sentence in
 `Step/Position/Measurability.lean`: deterministic step and path-displacement
-definitions are owned by `Combinatorics/BranchingWalk`, while this module proves
+definitions are owned by `BranchProc/Combinatorics/BranchingWalk`, while this module proves
 their generation-filtration measurability. The ledger now records 1,602
 reviewed and 28 pending modules out of 1,630.
 
@@ -27253,8 +27253,8 @@ Reviewed the declarations and all clients of `Spine/Path/Window.lean`. Its
 objects take only a measure on real increment paths, a deterministic restarted
 window, and an endpoint bound; they contain no branching field, genealogy,
 root, or spine parameter. Moved the module to
-`Probability/Process/RandomWalk/Path/Restart/FirstMoment.lean`, placed its
-declarations in `ProbabilityTheory.RandomWalk`, and removed the old module path
+`BranchProc/Probability/Process/RandomWalk/Path/Restart/FirstMoment.lean`, placed its
+declarations in `BranchProc.ProbabilityTheory.RandomWalk`, and removed the old module path
 without a compatibility alias. The causal-population clients import the
 random-walk interface directly, while the branch-path identity module now
 imports its branching path dependency explicitly.
@@ -27266,7 +27266,7 @@ The ledger now records 1,603 reviewed and 27 pending modules out of 1,630.
 
 ## Stable path-law proof-support visibility (2026-10-31)
 
-Reviewed `Probability/Process/Stable/PathLaw/Lemmas/MonotoneGrid.lean`.
+Reviewed `BranchProc/Probability/Process/Stable/PathLaw/Lemmas/MonotoneGrid.lean`.
 Its coordinate insertions, grid deletion maps, and product-measure
 pushforward identities form one proof chain for
 `stableGridPositionLaws_of_strictGridPositionLaws`; they are not independent
@@ -27281,9 +27281,9 @@ interfaces, plus the generic concurrent stopping-process interfaces. A closer
 signature-level review separated the affine-corridor API by mathematical
 content: finite-history path events, restart identities, measurability, and
 deterministic drawdown inclusion now live in
-`Probability/Process/RandomWalk/Path/Corridor/Affine.lean`; the spine tube
+`BranchProc/Probability/Process/RandomWalk/Path/Corridor/Affine.lean`; the spine tube
 module retains only the transfer of that inclusion to its tilted increment
-law in `Probability/BranchingRandomWalk/Spine/Tube/Corridor/Drawdown.lean`.
+law in `BranchProc/Probability/BranchingRandomWalk/Spine/Tube/Corridor/Drawdown.lean`.
 The former `Corridor/Events.lean` path was removed, with no compatibility
 alias. The 26 reviewed modules, stable path-law helper, and affected affine-
 corridor clients built successfully; the latter build completed in 3,950
@@ -27294,7 +27294,7 @@ and no pending entries.
 ## Audit corrections (2026-10-31)
 
 The finite adjacent-block query theorem is a public interface at
-`Probability/Process/IndepIncrements/FiniteObservations/BlockPaths.lean`;
+`BranchProc/Probability/Process/IndepIncrements/FiniteObservations/BlockPaths.lean`;
 its finite-grid enumeration and projection arguments are private details. The
 audit ledger now includes semantic notes for all 1,631 production modules,
 including every previously blank note.
@@ -27315,11 +27315,11 @@ with no build errors.
 ## Selection semantic-layer review (2026-10-31)
 
 Rechecked whether the generic capacity selector belongs under
-`Combinatorics/Selection` or `Combinatorics/BranchingWalk`. The pinned
-`Combinatorics.Selection.NSelection` takes an arbitrary candidate set and
+`BranchProc/Combinatorics/Selection` or `BranchProc/Combinatorics/BranchingWalk`. The pinned
+`BranchProc.Combinatorics.Selection.NSelection` takes an arbitrary candidate set and
 returns a finite subset of cardinality `min N |S|` for finite `S`, and `N`
 for infinite `S`; its type has no branching-step, offspring, or genealogy
-parameter. In contrast, `Combinatorics.Branching.Step.FiniteSelection` takes
+parameter. In contrast, `BranchProc.Combinatorics.Branching.Step.FiniteSelection` takes
 an actual branching step and selects from its surviving child-slot support.
 The former stays in the generic combinatorial layer; the latter and
 generation-wise selection stay under `BranchingWalk`.
@@ -27327,14 +27327,14 @@ generation-wise selection stay under `BranchingWalk`.
 The Mathlib comparison used two nearby but nonidentical interfaces at pinned
 revision `380f2aafb622cb2c1c93dac545b6389083c68c51`:
 `Finset.rado_selection` in
-[`Combinatorics/Compactness.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Combinatorics/Compactness.lean#L67)
+[`BranchProc/Combinatorics/Compactness.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Combinatorics/Compactness.lean#L67)
 combines choices indexed by finite sets into a global choice compatible with
 larger finite sets, and Hall's
 theorem in
-[`Combinatorics/Hall/Basic.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Combinatorics/Hall/Basic.lean#L34)
+[`BranchProc/Combinatorics/Hall/Basic.lean`](https://github.com/leanprover-community/mathlib4/blob/380f2aafb622cb2c1c93dac545b6389083c68c51/Mathlib/Combinatorics/Hall/Basic.lean#L34)
 selects distinct representatives from finite candidate families. Neither
 states a capacity-`N` selector on arbitrary candidate sets. Their ownership
-supports the placement of the generic operation in `Combinatorics`; the
+supports the placement of the generic operation in `BranchProc.Combinatorics`; the
 branching-specific selection remains at its model layer. The official API
 references are [Rado selection](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Compactness.html)
 and [Hall's theorem](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Hall/Basic.html).
@@ -27357,7 +27357,7 @@ The source proof's stages map to these Lean interfaces:
    `robustMovingTransitionEvent` and its Appendix A.2 estimate in
    `Entrance/Robust/FiniteVariance.lean`.
 2. The nominal blocks and merged final block are
-   `Combinatorics/Sequence/TailMergedBlock.lean`; `Setup/BlockTube.lean`
+   `BranchProc/Combinatorics/Sequence/TailMergedBlock.lean`; `Setup/BlockTube.lean`
    gives $H_k=[r_{t_{k+1}},s_{t_k}]$ and
    $\Delta(k)=\Delta-c|I_k|/\Delta^2$; `Setup/EndpointWindow.lean` gives
    the ordinary and terminal endpoint fractions.
@@ -27381,7 +27381,7 @@ indices from `eventually_staircaseGlobalConditions`, and bounds uniform over
 all endpoint windows containing a fixed strict interior interval from
 `HorizontalTube/EndpointWindow/RealWidthLower.lean`; the finite bin thresholds
 are combined by a finite supremum. `Concrete/Uniform.lean` then applies
-`Asymptotics.eventually_uniform_atTop_of_forall_tendsto_nat` to turn the
+`BranchProc.Asymptotics.eventually_uniform_atTop_of_forall_tendsto_nat` to turn the
 sequencewise estimates into one threshold. Its contradiction proof selects
 counterexamples above every threshold. This replaces the source's explicit
 index-subsequence bookkeeping with a stronger uniform endpoint interface;
@@ -27498,16 +27498,16 @@ pass with the reconciled module paths.
 
 Checked explicit Lean source paths in the ownership map, migration plan, and
 formalization checklist against the production tree. Corrected the live
-Kingman theorem reference from the former `Probability/Ergodic/Kingman/Core.lean`
-path to `Probability/Ergodic/Kingman/Theorem.lean`, and updated the assumption
+Kingman theorem reference from the former `BranchProc/Probability/Ergodic/Kingman/Core.lean`
+path to `BranchProc/Probability/Ergodic/Kingman/Theorem.lean`, and updated the assumption
 README's abstract exponential-tilt path from the old point-process module to
-`Probability/RandomMeasure/ExponentialTilt.lean`. The checklist's mention of
+`BranchProc/Probability/RandomMeasure/ExponentialTilt.lean`. The checklist's mention of
 the removed `EndpointDeviation/PolynomialEndpointSublevel.lean` is retained
 because that sentence explicitly records a deleted proof route; other
 unqualified paths are relative to their owning package headings. The broader
 scan covered 98 explicit Lean module paths across the 17 maintained Lean
 Markdown files; all project paths resolve. The remaining
-`MeasureTheory/Measure/Dirac.lean` example in `CONTRIBUTING.md` is an external
+`BranchProc/MeasureTheory/Measure/Dirac.lean` example in `CONTRIBUTING.md` is an external
 Mathlib documentation link, not a project module.
 
 ## Public-header formula follow-up (2026-10-31)
@@ -27539,9 +27539,9 @@ source population, or source increment law. No declarations or proofs changed.
 
 ## Lévy-process finite-horizon path law (2026-10-31)
 
-Added `Probability/Process/Levy/FiniteDimensional.lean` for the reusable
+Added `BranchProc/Probability/Process/Levy/FiniteDimensional.lean` for the reusable
 coordinate-measurability consequence of zero start and stationary increment
-laws. Added `Probability/Process/Levy/PathLaw/UnitInterval.lean` for the
+laws. Added `BranchProc/Probability/Process/Levy/PathLaw/UnitInterval.lean` for the
 canonical law of $t\mapsto X_{Tt}$ on $\mathrm{CadlagPath}([0,1],\mathbb R)$
 and the joint-law identity for every finite evaluation vector. The module also
 identifies the unit-interval law of the time-changed process $t\mapsto X_{Tt}$
@@ -27572,7 +27572,7 @@ and build status.
 
 ## Independent-increment finite-grid convergence (2026-10-31)
 
-Added `Probability/Process/IndepIncrements/Convergence.lean` for the reusable
+Added `BranchProc/Probability/Process/IndepIncrements/Convergence.lean` for the reusable
 finite-grid assembly theorem: if every consecutive increment law converges and
 each source process has independent increments and a zero value at the grid
 anchor, then the position vector converges to partial sums of independent
@@ -27605,7 +27605,7 @@ semantic module paths; their full import paths disambiguate them, following
 the namespace-local naming pattern also used by Mathlib. No compatibility
 aliases were added.
 
-`Probability/Process/Path/FirstPassage` is the only production directory with
+`BranchProc/Probability/Process/Path/FirstPassage` is the only production directory with
 eight direct Lean modules. Each module provides a complete public interface:
 first-passage definitions and deterministic properties, measurability,
 prefix dependence, restart and reflection identities, descending hitting
@@ -27617,16 +27617,16 @@ count because it is a repository script rather than a library module.
 
 ## Continuous state maps on càdlàg paths and Lévy processes (2026-10-31)
 
-`Topology/Cadlag/Basic.lean` now bundles Mathlib's `IsCadlag.continuous_comp`
-operation as `CadlagPath.mapContinuous`: for a continuous `φ : E → F`, it
+`BranchProc/Topology/Cadlag/Basic.lean` now bundles Mathlib's `IsCadlag.continuous_comp`
+operation as `BranchProc.CadlagPath.mapContinuous`: for a continuous `φ : E → F`, it
 constructs the path `t ↦ φ (path t)`. This belongs beside the project path
 structure because it is a general path operation, independent of probability
 laws and Skorokhod-specific metrics. The existing `forgetRange` operation now
-uses this interface, and `Topology/Cadlag/Skorokhod/Path/Scaling.lean` uses it
+uses this interface, and `BranchProc/Topology/Cadlag/Skorokhod/Path/Scaling.lean` uses it
 for spatial scaling. The targeted build of both modules passed. No separate
 proof-only lemma file is warranted for this reusable constructor.
 
-`Probability/Process/Levy/Basic.lean` exposes two matching process-level
+`BranchProc/Probability/Process/Levy/Basic.lean` exposes two matching process-level
 closure theorems. If `φ : E →+ F` is measurable and continuous, then
 `t ↦ φ (X t)` retains zero start, independent and stationary increments, and
 almost-sure càdlàg paths. If `τ : ℝ≥0 →+ ℝ≥0` is continuous, the time-changed
@@ -27637,7 +27637,7 @@ increments, zero start, and càdlàg regularity against the project process
 definition. These reusable closure properties do not assert convergence of
 the changed marginal laws. Both touched Lévy modules built successfully.
 
-`Probability/Process/Levy/PathLaw/UnitInterval.lean` proves that spatial
+`BranchProc/Probability/Process/Levy/PathLaw/UnitInterval.lean` proves that spatial
 scaling of a Lévy process pushes its complete unit-interval path law forward
 by the matching pointwise map on càdlàg paths. It also identifies the law of
 the time-rescaled process $t\mapsto X_{Tt}$ on $[0,1]$ with the horizon-$T$
@@ -27649,7 +27649,7 @@ functional limit or its tightness.
 
 ## Stable-domain Brownian path-class adapter (2026-10-31)
 
-`Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/PathClass/Regimes.lean`
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/PathClass/Regimes.lean`
 specializes the discrete path-class rate to a Mathlib Brownian process. Its
 conclusion presents the path law as a `Measure`, while the reusable Lévy path
 law is bundled as a `ProbabilityMeasure`; the adapter proof now explicitly
@@ -27703,7 +27703,7 @@ ledger; parsing now returns all 1,634 rows with no overflow fields.
 
 ## Lévy path-law convergence from increment limits (2026-10-31)
 
-Added `Probability/Process/Levy/PathLaw/Convergence.lean`. For a tight family
+Added `BranchProc/Probability/Process/Levy/PathLaw/Convergence.lean`. For a tight family
 of unit-interval Lévy path laws, convergence of every rescaled interval
 increment to the corresponding increment of a target Lévy process now implies
 weak convergence of the path laws on `CadlagPath unitInterval ℝ`. The proof
@@ -27719,7 +27719,7 @@ The production-module ledger now contains 1,635 reviewed entries.
 
 ## Lévy path-law convergence from time marginals (2026-10-31)
 
-Extended `Probability/Process/Levy/PathLaw/Convergence.lean` with
+Extended `BranchProc/Probability/Process/Levy/PathLaw/Convergence.lean` with
 `IsLevyProcess.tendsto_unitIntervalPathLaw_of_tight_of_time_marginal_convergence`.
 For a tight family of rescaled unit-interval Lévy path laws, convergence of
 each one-time marginal to the corresponding target marginal now supplies the
@@ -27739,8 +27739,8 @@ pinned toolchain. The production module count remains 1,635.
 
 ## Fixed-time convergence for convolution semigroups (2026-10-31)
 
-Added `Probability/Distributions/InfinitelyDivisible/LevyKhintchine/Semigroup/Convergence.lean` with the public declaration
-`ProbabilityTheory.ConvolutionSemigroup.tendsto_measure_of_tendsto_exponent`.
+Added `BranchProc/Probability/Distributions/InfinitelyDivisible/LevyKhintchine/Semigroup/Convergence.lean` with the public declaration
+`BranchProc.ProbabilityTheory.ConvolutionSemigroup.tendsto_measure_of_tendsto_exponent`.
 For a sequence of convolution semigroups with exponents $\psi_n$ and a limit
 semigroup with exponent $\psi$, the hypothesis
 $\psi_n(\xi)\to\psi(\xi)$ for every $\xi\in\mathbb R$ yields
@@ -27759,8 +27759,8 @@ passes with the pinned toolchain. The production module count is now 1,636.
 
 ## Convolution law of a finite IID sum (2026-10-31)
 
-Extended `Probability/Sequence/IID/Law.lean` with the public result
-`ProbabilityTheory.iidSequenceLaw_map_sum_range_eq_convPower`. For a real
+Extended `BranchProc/Probability/Sequence/IID/Law.lean` with the public result
+`BranchProc.ProbabilityTheory.iidSequenceLaw_map_sum_range_eq_convPower`. For a real
 probability measure $\nu$ and $n\in\mathbb N$, it proves
 \[
   \operatorname{Measure.map}\!\left(\texttt{iidSequenceLaw}\,\nu,
@@ -27769,7 +27769,7 @@ probability measure $\nu$ and $n\in\mathbb N$, it proves
 The proof combines the existing IID characteristic-function product formula
 with Mathlib's uniqueness theorem `Measure.ext_of_charFun` and the convolution
 identity `Measure.charFun_convPower`. The local copy of this argument in
-`Probability/Distributions/Stable/Gaussian/Basic.lean` now calls the generic
+`BranchProc/Probability/Distributions/Stable/Gaussian/Basic.lean` now calls the generic
 result, providing a direct production client for its placement in the IID
 sequence-law module. Both `Probability.Sequence.IID.Law` and
 `Probability.Distributions.Stable.Gaussian.Basic` pass the focused Lake build
@@ -27777,7 +27777,7 @@ sequence-law module. Both `Probability.Sequence.IID.Law` and
 
 ## Infinite divisibility of Lévy-process marginals (2026-10-31)
 
-Added `Probability/Process/Levy/MarginalLaws.lean` with the public theorem
+Added `BranchProc/Probability/Process/Levy/MarginalLaws.lean` with the public theorem
 `IsLevyProcess.isInfinitelyDivisible_timeMarginal`. For a real-valued Lévy
 process $X$, each fixed-time law $\operatorname{Law}(X_t)$ is infinitely
 divisible: for every $n\ge1$, the common law of the $n$ stationary increments
@@ -27810,7 +27810,7 @@ status and year, and the cited chapter/lemma where applicable.
 ## Zero-start stationary-increment law transfer (2026-10-31)
 
 Added `HasStationaryIncrements.identDistrib_increment_of_ae_start` to
-`Probability/Process/StationaryIncrements/Basic.lean`. From
+`BranchProc/Probability/Process/StationaryIncrements/Basic.lean`. From
 $X_{s+t}-X_s\stackrel{d}=X_t-X_0$ and $X_0=0$ almost surely, it derives
 $X_{s+t}-X_s\stackrel{d}=X_t$. The result requires only an additive time
 monoid and a state space with subtraction and `SubNegZeroMonoid`, so it is
@@ -27823,7 +27823,7 @@ instead of repeating the zero-start law transfer. The focused build of
 
 ## Convolution law for stationary independent increments (2026-10-31)
 
-Added `Probability/Process/StationaryIncrements/Convolution.lean` with the
+Added `BranchProc/Probability/Process/StationaryIncrements/Convolution.lean` with the
 generic theorem `HasStationaryIncrements.map_add_eq_conv_of_indepIncrements`:
 for a process with zero start, stationary increments, and independent
 increments,
@@ -27849,10 +27849,10 @@ paper/thesis placeholders and zero disallowed private-name remnants.
 ## Right continuity in distribution for Lévy marginals (2026-10-31)
 
 Generalized `IsLevyProcess.aemeasurable_eval` in
-`Probability/Process/Levy/FiniteDimensional.lean` from real-valued processes to
+`BranchProc/Probability/Process/Levy/FiniteDimensional.lean` from real-valued processes to
 processes valued in a topological additive group. Added
 `IsLevyProcess.tendstoInDistribution_eval_nhdsGT` to
-`Probability/Process/Levy/PathContinuity.lean`, which states for every
+`BranchProc/Probability/Process/Levy/PathContinuity.lean`, which states for every
 $s\ge0$
 \[
   \operatorname{Law}(X_t)\Rightarrow\operatorname{Law}(X_s)
@@ -27868,7 +27868,7 @@ path-continuity module build with the pinned toolchain.
 
 ## Integer-time domain-of-attraction transfer for Lévy processes (2026-10-31)
 
-Strengthened `Probability/Process/Levy/MarginalLaws.lean` with the explicit
+Strengthened `BranchProc/Probability/Process/Levy/MarginalLaws.lean` with the explicit
 equal-partition identity
 \[
   \operatorname{Law}(X_t)
@@ -27878,7 +27878,7 @@ and the integer-time representation as the law of the first $n$ canonical
 i.i.d. increments with common law $\operatorname{Law}(X_1)$. The existing
 infinite-divisibility result now follows from the explicit convolution
 identity. Added
-`Probability/Process/Levy/DomainOfAttraction/IntegerTime.lean`, which transfers
+`BranchProc/Probability/Process/Levy/DomainOfAttraction/IntegerTime.lean`, which transfers
 the scalar domain-of-attraction limit of $X_1$ to
 \[
   a_n^{-1}(X_n-b_n)\Rightarrow\mu.
@@ -27944,11 +27944,11 @@ tube $J_a$, while Lemma 1(II) transfers its escape constant to centered
 corridors. Added the path-space event `stableProcessCenteredCorridor`, its
 escape-rate specification, and the transfer from a stable Lévy-process
 realization to the corresponding stable-clock path law in
-`Probability/Process/Stable/SmallDeviation/EscapeRate/PathLaw/`. This makes
+`BranchProc/Probability/Process/Stable/SmallDeviation/EscapeRate/PathLaw/`. This makes
 the event distinction explicit in Lean.
 
 Added the proof-support module
-`Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Lemmas/Theorem4/Scale/EscapeRate.lean`
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Lemmas/Theorem4/Scale/EscapeRate.lean`
 to combine that centered-corridor rate with the rounded regular-variation
 ratio from equation (43), proving the stable path-probability contribution in
 equation (44). The module is under `Lemmas/Theorem4/` because this combination
@@ -27970,11 +27970,11 @@ with more than eight direct Lean modules, or `Source/` directory.
 Promoted `Process.Path.Cadlag.pathMap_eq_of_cadlag` from a file-private proof
 step to the path-representation interface: for every sample with a càdlàg
 trajectory, the canonical rational-coordinate extension equals the bundled
-path pointwise. The identity depends only on the repository's `CadlagPath`
+path pointwise. The identity depends only on the repository's `BranchProc.CadlagPath`
 representation and dense rational evaluation, with no Lévy or probability
 assumptions.
 
-Added `Probability/Process/Levy/PathLaw/Corridor.lean`. For an `IsLevyProcess`
+Added `BranchProc/Probability/Process/Levy/PathLaw/Corridor.lean`. For an `IsLevyProcess`
 started at zero, its unit-interval path-law mass on
 `Skorokhod.corridorStartingAtZero lower upper` equals the mass of
 `fullSegmentCorridorEvent X 0 horizon lower upper`. This is the complete-path
@@ -28000,12 +28000,12 @@ functional convergence and the resulting Portmanteau comparison remain open.
 
 ## Stable unit-interval path-law self-similarity (2026-11-01)
 
-Added `Probability/Process/Stable/PathLaw/SelfSimilarity.lean`. Its public
+Added `BranchProc/Probability/Process/Stable/PathLaw/SelfSimilarity.lean`. Its public
 path-law uniqueness theorem states that two probability measures on
 `CadlagPath unitInterval ℝ` with the same strictly stable increment law and
 clock coincide. It compares their processes on the countable dense rational
 time coordinates, then applies
-`MeasureTheory.CadlagPath.measure_eq_of_map_finiteDenseEvaluation_eq` to
+`BranchProc.MeasureTheory.CadlagPath.measure_eq_of_map_finiteDenseEvaluation_eq` to
 identify the path measures. The companion theorem gives the stable
 time-space self-similarity
 \[
@@ -28027,7 +28027,7 @@ entries, or `Source/` directory.
 
 ## Endpoint-window path-law bridge and stable rescaling reuse (2026-11-01)
 
-Extended `Probability/Process/Levy/PathLaw/Corridor.lean` with the endpoint
+Extended `BranchProc/Probability/Process/Levy/PathLaw/Corridor.lean` with the endpoint
 window identity
 \[
   \mathcal L((X_{Tt})_{t\in[0,1]})
@@ -28042,7 +28042,7 @@ It stays in the generic Lévy path-law module because it needs only zero start,
 coordinate measurability, and càdlàg paths.
 
 Replaced the private rational-coordinate comparison in
-`Probability/Process/Stable/SmallDeviation/Blocks/Lower/Entrance/FiniteTime.lean`
+`BranchProc/Probability/Process/Stable/SmallDeviation/Blocks/Lower/Entrance/FiniteTime.lean`
 with this path-law event bridge and
 `IsStableLevyProcess.unitIntervalPathLaw_timeSpaceScale`. The new proof follows
 the same path-space law identity used elsewhere and removes the duplicate
@@ -28052,7 +28052,7 @@ finite-time entrance modules build successfully. No LaTeX source was changed.
 ## Stable endpoint-corridor transfer through path-law uniqueness (2026-11-01)
 
 Refactored
-`Probability/Process/Stable/SmallDeviation/EscapeRate/PathLaw/Transfer.lean`:
+`BranchProc/Probability/Process/Stable/SmallDeviation/EscapeRate/PathLaw/Transfer.lean`:
 `IsStableClockProcessLaw.measure_corridorReturnEvent_eq` now identifies the
 given stable clock path measure with the realizing Lévy process's canonical
 unit-interval law through
@@ -28070,10 +28070,10 @@ continues to compile against the same stable path-law interfaces.
 
 ## Deterministic path and regular-variation header formulas (2026-11-01)
 
-Reviewed the public declaration inventories in `Topology/Order/FloorCadlag.lean`,
-`Topology/Cadlag/Concatenation.lean`,
-`Topology/Cadlag/Skorokhod/TimeChange/Breakpoint.lean`, and
-`Analysis/Asymptotics/RegularVariation/MonotoneDensity.lean`. Their headers now
+Reviewed the public declaration inventories in `BranchProc/Topology/Order/FloorCadlag.lean`,
+`BranchProc/Topology/Cadlag/Concatenation.lean`,
+`BranchProc/Topology/Cadlag/Skorokhod/TimeChange/Breakpoint.lean`, and
+`BranchProc/Analysis/Asymptotics/RegularVariation/MonotoneDensity.lean`. Their headers now
 state the floor-map domains, finite block-sum and increment identities, the
 piecewise-affine breakpoint formula and distortion bound, and the
 regular-variation index transfer for an integrated monotone density. The
@@ -28092,21 +28092,21 @@ scan is used only to select candidates for that manual review.
 
 ## Oscillation-partition interface formulas (2026-11-01)
 
-Checked the public module headers in `Topology/Cadlag/Skorokhod/Oscillation/Partition/{Basic,Finite,Existence,Measurability}.lean` and `Topology/Cadlag/Skorokhod/Compactness/MovingPartition.lean` against their structure fields, event definitions, and theorem types. The headers now spell out the half-open cells and separate terminal value, the cellwise oscillation predicate and approximation error, the finite-point index and minimum gap, the strict mesh event and its countable intersection, and the compact moving-partition parameter family. The endpoint convention is explicit: the cell index handles nonterminal times, while time $1$ belongs to the final cell and the step approximation retains $f(1)$. No declarations or proofs changed.
+Checked the public module headers in `BranchProc/Topology/Cadlag/Skorokhod/Oscillation/Partition/{Basic,Finite,Existence,Measurability}.lean` and `BranchProc/Topology/Cadlag/Skorokhod/Compactness/MovingPartition.lean` against their structure fields, event definitions, and theorem types. The headers now spell out the half-open cells and separate terminal value, the cellwise oscillation predicate and approximation error, the finite-point index and minimum gap, the strict mesh event and its countable intersection, and the compact moving-partition parameter family. The endpoint convention is explicit: the cell index handles nonterminal times, while time $1$ belongs to the final cell and the step approximation retains $f(1)$. No declarations or proofs changed.
 
 The five focused modules build with the pinned toolchain. The source inventory remains in exact path agreement with the module ledger; the repository-wide structural scan still reports zero basename collisions, repeated sibling module names, overfull direct-module directories, paired `Lemmas.lean`/`Lemmas/`, and `Source/` directories. Header formula review continues against declaration types.
 
 
 ## Compact-range path criterion header review (2026-11-01)
 
-Refined the public theorem formulas in `Topology/Cadlag/Skorokhod/Compactness/Approximation.lean` and `CompactRange.lean`. They now state the complete subspace-completeness, range, tolerance, common-gap, and pathwise partition quantifiers for total boundedness, compactness, and relative compactness. Both headers give the cellwise predicate as the same-index distance bound. The criterion is identified as the finite-partition form of Patrick Billingsley, *Convergence of Probability Measures*, 1st ed., Wiley, 1968, Chapter 3, §14, Theorem 14.3, p. 116; both compactness theorem docstrings give this exact reference. No declarations or proofs changed.
+Refined the public theorem formulas in `BranchProc/Topology/Cadlag/Skorokhod/Compactness/Approximation.lean` and `CompactRange.lean`. They now state the complete subspace-completeness, range, tolerance, common-gap, and pathwise partition quantifiers for total boundedness, compactness, and relative compactness. Both headers give the cellwise predicate as the same-index distance bound. The criterion is identified as the finite-partition form of Patrick Billingsley, *Convergence of Probability Measures*, 1st ed., Wiley, 1968, Chapter 3, §14, Theorem 14.3, p. 116; both compactness theorem docstrings give this exact reference. No declarations or proofs changed.
 
 ## Poisson source-slot and entrance-path formulas (2026-11-01)
 
 Added mathematical interfaces to the module headers for
-`Probability/RandomMeasure/Poisson/RandomMeasure/SourceSlots.lean`,
-`Probability/RandomMeasure/Poisson/JumpPath/Basic.lean`, and
-`Probability/RandomMeasure/Poisson/JumpPath/Entrance/Endpoint.lean`. The
+`BranchProc/Probability/RandomMeasure/Poisson/RandomMeasure/SourceSlots.lean`,
+`BranchProc/Probability/RandomMeasure/Poisson/JumpPath/Basic.lean`, and
+`BranchProc/Probability/RandomMeasure/Poisson/JumpPath/Entrance/Endpoint.lean`. The
 source-slot header states the realized count as the extended cardinality of
 the slots, characterizes zero and one counts, and gives the restriction and
 integral reductions to the unique mark. The jump-path header gives both the
@@ -28119,16 +28119,16 @@ declarations or proofs changed.
 ## Poisson cutoff formulas and path-law type alignment (2026-11-01)
 
 Added the quantified small-integral event to
-`Probability/RandomMeasure/Poisson/Integration/SmallValue.lean`, the joint
+`BranchProc/Probability/RandomMeasure/Poisson/Integration/SmallValue.lean`, the joint
 small-source and one-jump event to
-`Probability/RandomMeasure/Poisson/Realization/Independent.lean`, and the three
-cutoff intensity conditions to `Probability/RandomMeasure/Poisson/Intensity/Entrance.lean`.
+`BranchProc/Probability/RandomMeasure/Poisson/Realization/Independent.lean`, and the three
+cutoff intensity conditions to `BranchProc/Probability/RandomMeasure/Poisson/Intensity/Entrance.lean`.
 The displayed conditions match the measurable-set, finite-intensity,
 positive-window, and eventual-exclusion hypotheses in the declarations.
 
 The standalone preflight build exposed two path-law type mismatches in
-`Probability/Process/RandomWalk/FunctionalLimit/Normal/PathLimit/Basic.lean`
-and `Probability/Process/Brownian/SmallDeviation/Range/EscapeConstant.lean`.
+`BranchProc/Probability/Process/RandomWalk/FunctionalLimit/Normal/PathLimit/Basic.lean`
+and `BranchProc/Probability/Process/Brownian/SmallDeviation/Range/EscapeConstant.lean`.
 Both consumers now unfold the canonical unit-interval path law to the
 rational-coordinate process path law required by their theorem statements.
 This is a definitional identification; the probability law and escape-rate
@@ -28140,7 +28140,7 @@ The updated subtree is pending its next standalone preflight run.
 
 Added an explicit definition of the windowed small-plus-large jump sum and
 its characteristic function and law to
-`Probability/RandomMeasure/Poisson/CharacteristicFunction/LevyCutoff.lean`.
+`BranchProc/Probability/RandomMeasure/Poisson/CharacteristicFunction/LevyCutoff.lean`.
 The same interface records the unit-time specialization and the support
 consequences when the Lévy measure has no positive or no negative marks. The
 header formulas match the displayed integrands and product laws in the four
@@ -28150,11 +28150,11 @@ the pinned toolchain; no declarations or proofs changed.
 ## Poisson entrance and integral identities (2026-11-01)
 
 Added explicit formulas for the fixed-cutoff positive-probability entrance
-corridor in `Probability/RandomMeasure/Poisson/JumpPath/Entrance/FixedCutoff.lean`,
+corridor in `BranchProc/Probability/RandomMeasure/Poisson/JumpPath/Entrance/FixedCutoff.lean`,
 the cumulative-path and half-open-window increment identities in
-`Probability/RandomMeasure/Poisson/JumpPath/Entrance/Increment.lean`, and the
+`BranchProc/Probability/RandomMeasure/Poisson/JumpPath/Entrance/Increment.lean`, and the
 source-slot series for nonnegative and real-valued Poisson integrals in
-`Probability/RandomMeasure/Poisson/Integration/Integral.lean`. Each formula
+`BranchProc/Probability/RandomMeasure/Poisson/Integration/Integral.lean`. Each formula
 was checked against its declaration's support, integrability, endpoint, and
 cutoff hypotheses. The three modules build successfully in a 3,242-job
 focused Lake build; no declarations or proofs changed.
@@ -28162,7 +28162,7 @@ focused Lake build; no declarations or proofs changed.
 ## Random-measure spine formulas (2026-11-01)
 
 Completed the public module-header formulas in
-`Probability/BranchingRandomWalk/Spine/PointMeasure/{Basic,Endpoint,RandomWalk}.lean`.
+`BranchProc/Probability/BranchingRandomWalk/Spine/PointMeasure/{Basic,Endpoint,RandomWalk}.lean`.
 The headers now give the slot-to-random-measure tilted-law integral identity,
 the weighted and reciprocal-weight endpoint operators and their iterates,
 and the two endpoint formulas under the iid tilted increment product law. Each
@@ -28173,7 +28173,7 @@ declarations or proofs changed.
 ## Spine many-to-one formulas (2026-11-01)
 
 Completed the formula summaries in
-`Probability/BranchingRandomWalk/Spine/PointMeasure/{Basic,Endpoint,RandomWalk}.lean`
+`BranchProc/Probability/BranchingRandomWalk/Spine/PointMeasure/{Basic,Endpoint,RandomWalk}.lean`
 and `Spine/ManyToOne/{EndpointManyToOne,ProductField}.lean`. The headers now
 state the slot-to-measure tilted integral, the endpoint-operator conversion,
 the iterated weighted and unweighted recursions, and their iid partial-sum
@@ -28184,7 +28184,7 @@ the focused five-module build succeeds. No declarations or proofs changed.
 ## Tilted spine law formulas (2026-11-01)
 
 Added formula-level interfaces to
-`Probability/BranchingRandomWalk/Spine/Tilted/{Law,Slot}.lean` and
+`BranchProc/Probability/BranchingRandomWalk/Spine/Tilted/{Law,Slot}.lean` and
 `Spine/RandomWalk/{IncrementProcess,Basic}.lean`. The headers now specify the
 slot-summed tilted measure, normalized slot PMF and potential pushforward,
 countable iid increment product, canonical walk law, and the weighted and
@@ -28206,7 +28206,7 @@ or proofs changed.
 
 ## Stable-law formulas (2026-11-01)
 
-Added mathematical formulas to `Probability/Distributions/Stable/Basic.lean`,
+Added mathematical formulas to `BranchProc/Probability/Distributions/Stable/Basic.lean`,
 `CharacteristicFunction/Modulus.lean`, `Levy/Khintchine.lean`,
 `Exponent/Basic.lean`, and `Gaussian/Basic.lean`. They state the measure-level
 stability identity, characteristic-function modulus and power form, the
@@ -28242,8 +28242,8 @@ build; no declarations or proofs changed.
 ## Branching-spine tube moment formulas (2026-11-01)
 
 Added formulas to the public headers in
-Probability/BranchingRandomWalk/Spine/Tube/Corridor/{Drawdown,FiniteVariance,IndependentRoot,PairBound,SecondMoment}.lean
-and Probability/BranchingRandomWalk/Spine/Tube/SecondMoment/{Basic,MultiGeneration,TwoStage}.lean.
+BranchProc/Probability/BranchingRandomWalk/Spine/Tube/Corridor/{Drawdown,FiniteVariance,IndependentRoot,PairBound,SecondMoment}.lean
+and BranchProc/Probability/BranchingRandomWalk/Spine/Tube/SecondMoment/{Basic,MultiGeneration,TwoStage}.lean.
 They record the drawdown-event transfer, finite-variance affine-corridor
 lower bound, independent-root count estimate, MRCA pair sum, second-moment
 identity, one-step tilted-window bound, and two-stage product law. The
@@ -28255,7 +28255,7 @@ in a 3,869-job Lake build; no declarations or proofs changed.
 ## Stable norming and tail formulas (2026-11-01)
 
 Added display formulas to the public headers in
-`Probability/Distributions/Stable/Attraction/Norming/Basic.lean`,
+`BranchProc/Probability/Distributions/Stable/Attraction/Norming/Basic.lean`,
 `Asymptotics/{Tail,UniformTail,Inverse}.lean`, and
 `Rescaling/Compatibility.lean`. The module documentation now gives the
 truncated-moment factor, stable norming relation, small-deviation rate,
@@ -28269,7 +28269,7 @@ changed.
 ## Stable norming endpoint formulas (2026-11-01)
 
 Added formulas to the public headers in
-`Probability/Distributions/Stable/Attraction/Norming/Asymptotics/Centering.lean`,
+`BranchProc/Probability/Distributions/Stable/Attraction/Norming/Asymptotics/Centering.lean`,
 `Norming/Rescaling/Mogulskii.lean`, and
 `Norming/SpecialCases/{Gaussian,IndexTwo}.lean`. The headers now state the
 sublinear normalization limits, the reindexing and limiting-law rescaling,
@@ -28280,7 +28280,7 @@ proofs changed.
 
 ## Stable attraction norming-ratio formulas (2026-11-01)
 
-Added formulas to `Probability/Distributions/Stable/Attraction/NormingRatios/`
+Added formulas to `BranchProc/Probability/Distributions/Stable/Attraction/NormingRatios/`
 module headers. `Index.lean` states subsequence and consecutive norming ratios;
 `RegularVariation.lean` gives the fixed and compact-uniform characteristic
 defect ratios; `UniformDefect.lean` records the compact-uniform stable power
@@ -28292,7 +28292,7 @@ changed.
 ## Gaussian-domain formulas (2026-11-01)
 
 Added display formulas to the public headers in
-`Probability/Distributions/Stable/Attraction/CharacteristicFunction.lean` and
+`BranchProc/Probability/Distributions/Stable/Attraction/CharacteristicFunction.lean` and
 `Attraction/Normal/{Basic,Centering,CharacteristicTail,Norming,QuadraticTail}.lean`.
 They now state the stable characteristic-defect limits, Gaussian quadratic
 defect cancellation and normalized iid-sum limit, integrability and centering
@@ -28305,10 +28305,10 @@ original-law closed-tail bound; the two corrected headers build in a
 
 ## Coupling, kernel, ergodic, and clock-process formulas (2026-11-01)
 
-Added mathematical displays to the public headers of `Probability/Coupling/`
-(`Basic.lean`, `Order.lean`), `Probability/Ergodic/Invariant.lean`,
-`Probability/Kernel/{Markov,SubMarkov}.lean`, and
-`Probability/Process/Stable/Process.lean`. They state the coupling marginal
+Added mathematical displays to the public headers of `BranchProc/Probability/Coupling/`
+(`Basic.lean`, `Order.lean`), `BranchProc/Probability/Ergodic/Invariant.lean`,
+`BranchProc/Probability/Kernel/{Markov,SubMarkov}.lean`, and
+`BranchProc/Probability/Process/Stable/Process.lean`. They state the coupling marginal
 identities and almost-everywhere order transfer, invariance from monotonicity,
 sub-Markov and Markov row-mass conditions, and the stable clock-process
 interface. The six focused modules build successfully in a 3,043-job Lake
@@ -28317,8 +28317,8 @@ build; no declarations or proofs changed.
 ## Lévy path and stable jump-law formulas (2026-11-01)
 
 Added mathematical formulas to the headers in
-`Probability/Process/Levy/{FiniteDimensional,Jump/PoissonConfiguration/{Endpoint,Increment,Path}}.lean`
-and `Probability/Process/Stable/{Levy,JumpModel/EndpointLaw,PathLaw/MonotoneGrid}.lean`.
+`BranchProc/Probability/Process/Levy/{FiniteDimensional,Jump/PoissonConfiguration/{Endpoint,Increment,Path}}.lean`
+and `BranchProc/Probability/Process/Stable/{Levy,JumpModel/EndpointLaw,PathLaw/MonotoneGrid}.lean`.
 They specify coordinate measurability, cutoff endpoint and half-open-window
 increment identities, canonical/cutoff path agreement, stable time-space
 scaling, Poisson jump-sum laws on time windows, and position laws on monotone
@@ -28329,7 +28329,7 @@ no declarations or proofs changed.
 
 Added the conditional Jensen inequalities, the pathwise time-change increment
 identity, and the fixed-time agreement and pathwise continuity statements to
-the public headers in `Probability/Process/Martingale/Convex.lean`,
+the public headers in `BranchProc/Probability/Process/Martingale/Convex.lean`,
 `IndepIncrements/TimeChange.lean`, and
 `Brownian/Construction/PreBrownianModification.lean`. The three focused
 modules build successfully in a 3,334-job Lake build; no declarations or
@@ -28340,8 +28340,8 @@ proofs changed.
 Added the fourth-moment bound from an exponential moment, the threshold and
 nonzero-event Paley--Zygmund inequalities, and the positive-probability
 small-value conclusion to the headers in
-`Probability/MeasureTheory/Moments/{ExponentialMoment,PaleyZygmund}.lean` and
-`Probability/MeasureTheory/SmallValue/Basic.lean`. The three focused modules
+`BranchProc/Probability/MeasureTheory/Moments/{ExponentialMoment,PaleyZygmund}.lean` and
+`BranchProc/Probability/MeasureTheory/SmallValue/Basic.lean`. The three focused modules
 build successfully in a 3,555-job Lake build; no declarations or proofs
 changed.
 
@@ -28350,7 +28350,7 @@ changed.
 Added the CDF-at-zero sign-mass implications, index-one exponential and
 half-line support conclusions, strict mass loss on bounded intervals, the
 small-jump moment bounds, and the uncompensated drift and exponent identities
-to the headers in `Probability/Distributions/Stable/Support/{Sign,IndexOne,BoundedSupport}.lean`
+to the headers in `BranchProc/Probability/Distributions/Stable/Support/{Sign,IndexOne,BoundedSupport}.lean`
 and `LevyMeasure/Cutoff/{Variation,Drift}.lean`. The five focused modules
 build successfully in a 3,459-job Lake build; no declarations or proofs
 changed.
@@ -28358,7 +28358,7 @@ changed.
 ## Characteristic-function tail and Tauberian formulas (2026-11-01)
 
 Added displayed statements to the public headers of
-`Probability/Distributions/CharacteristicFunction/Symmetrization/Tail.lean`
+`BranchProc/Probability/Distributions/CharacteristicFunction/Symmetrization/Tail.lean`
 and `Tauberian/{FrequencyAverage,FrequencyAverageLimit,SecondTail}.lean`.
 They define the two-sided tail and closed-ball mass used in the symmetrization
 inequalities, give the frequency-averaged cosine-defect identity and tail
@@ -28370,8 +28370,8 @@ successfully in a 3,219-job Lake build; no declarations or proofs changed.
 ## Order and regular-variation interface formulas (2026-11-01)
 
 Added the mathematical interfaces to the public headers of
-`Order/DominatingMap.lean`, `Order/Filter/{SlowDiagonal,LiminfLimsup}.lean`,
-and `Analysis/Asymptotics/{Power/{TailIntegral,ENNRealRatio},RegularVariation/{Basic,Uniform}}.lean`.
+`BranchProc/Order/DominatingMap.lean`, `BranchProc/Order/Filter/{SlowDiagonal,LiminfLimsup}.lean`,
+and `BranchProc/Analysis/Asymptotics/{Power/{TailIntegral,ENNRealRatio},RegularVariation/{Basic,Uniform}}.lean`.
 The displays state the order-dominating injection and cardinality bound, the
 slow-diagonal selection principle, stability of limsup and liminf under a
 vanishing difference, the power-tail integral limit, the extended-real power
@@ -28382,9 +28382,9 @@ in a 2,838-job Lake build; no declarations or proofs changed.
 ## Càdlàg and order-topology formulas (2026-11-01)
 
 Added explicit mathematical statements to the public headers of
-`Topology/Cadlag/{Jump,UniformLimit,Oscillation,Range}.lean`,
-`Topology/MetricSpace/{Oscillation,Cutoff}.lean`, `Topology/Order/Limit.lean`,
-and `Topology/Order/UnitInterval/Time.lean`. They describe the finiteness of
+`BranchProc/Topology/Cadlag/{Jump,UniformLimit,Oscillation,Range}.lean`,
+`BranchProc/Topology/MetricSpace/{Oscillation,Cutoff}.lean`, `BranchProc/Topology/Order/Limit.lean`,
+and `BranchProc/Topology/Order/UnitInterval/Time.lean`. They describe the finiteness of
 large jumps and countability of discontinuities, preservation of càdlàg
 regularity under uniform limits, local one-sided oscillation, extension of
 closed range constraints from dense times, the range-diameter formulation
@@ -28396,7 +28396,7 @@ Lake build; no declarations or proofs changed.
 ## Discrete scale and block formulas (2026-11-01)
 
 Added statement-level formulas to the headers in
-`Analysis/Asymptotics/Scale/Inverse/{Basic,Superquadratic,LevelMultiplicity}.lean`
+`BranchProc/Analysis/Asymptotics/Scale/Inverse/{Basic,Superquadratic,LevelMultiplicity}.lean`
 and `Scale/Block/{Count,Length}.lean`. They specify the generalized-inverse
 threshold and width sandwich, the superquadratic condition and diffusive
 inverse limits, the bounded-level-multiplicity asymptotics, the quotient and
@@ -28407,11 +28407,11 @@ declarations or proofs changed.
 ## Topology and analysis formula headers (2026-11-01)
 
 Added explicit mathematical statements to the public headers of
-`Topology/Compactness/CompactSystem/Operations.lean`,
-`Analysis/SpecialFunctions/{Trigonometric/SincBounds,Complex/Exponential}.lean`,
-`Analysis/Fourier/ConditionallyPositiveDefinite/{Basic,Schoenberg}.lean`,
-`Analysis/Asymptotics/Sequence/SlowDiagonal.lean`, and
-`Analysis/Asymptotics/RegularVariation/Integral/{Basic,Tail}.lean`. The
+`BranchProc/Topology/Compactness/CompactSystem/Operations.lean`,
+`BranchProc/Analysis/SpecialFunctions/{Trigonometric/SincBounds,Complex/Exponential}.lean`,
+`BranchProc/Analysis/Fourier/ConditionallyPositiveDefinite/{Basic,Schoenberg}.lean`,
+`BranchProc/Analysis/Asymptotics/Sequence/SlowDiagonal.lean`, and
+`BranchProc/Analysis/Asymptotics/RegularVariation/Integral/{Basic,Tail}.lean`. The
 statements show the compact-system closures, sinc defect bounds, exponential
 slope limit, conditional-positive-definite quadratic form and Schoenberg
 conclusion, slow-diagonal selector, Karamata integral limits, and integrated
@@ -28422,10 +28422,10 @@ remaining modules for manual formula review out of 1,642 production modules.
 ## Algebraic and spectral formula headers (2026-11-01)
 
 Added explicit statements to the headers of
-`Algebra/BigOperators/WeightedSum/Cancellation.lean`,
-`Algebra/Order/Monoid/Recurrence.lean`,
-`LinearAlgebra/Spectrum/DiagonalBasis.lean`, and
-`LinearAlgebra/Matrix/FiniteKernel/Eigenfunction.lean`. The formulas record
+`BranchProc/Algebra/BigOperators/WeightedSum/Cancellation.lean`,
+`BranchProc/Algebra/Order/Monoid/Recurrence.lean`,
+`BranchProc/LinearAlgebra/Spectrum/DiagonalBasis.lean`, and
+`BranchProc/LinearAlgebra/Matrix/FiniteKernel/Eigenfunction.lean`. The formulas record
 normalized finite-sum identities, iteration of a multiplicative lower
 recurrence, the eigenbasis expansion for operator powers, and weighted row-sum
 bounds for powers of a finite nonnegative matrix. All four focused modules
@@ -28436,9 +28436,9 @@ review out of 1,642 production modules.
 ## Branching structures and genealogy formulas (2026-11-01)
 
 Added mathematical interfaces to the headers of
-`Combinatorics/Branching/{Basic,Map}.lean`,
-`Combinatorics/Sequence/Leader.lean`,
-`Combinatorics/BranchingWalk/Tree/Genealogy.lean`,
+`BranchProc/Combinatorics/Branching/{Basic,Map}.lean`,
+`BranchProc/Combinatorics/Sequence/Leader.lean`,
+`BranchProc/Combinatorics/BranchingWalk/Tree/Genealogy.lean`,
 `BranchingWalk/Walk/{Basic,Equiv}.lean`, and
 `BranchingWalk/Basic/{Map,FiniteSupport}.lean`. These formulas state the
 unmarked specialization, invariance of survival under mark erasure, the
@@ -28451,7 +28451,7 @@ modules for manual formula review out of 1,642 production modules.
 ## Branching-step interface formulas (2026-11-01)
 
 Added formulas to the public headers of
-`Combinatorics/BranchingWalk/Step/{Basic,Map,Relation,Count,Potential}.lean`.
+`BranchProc/Combinatorics/BranchingWalk/Step/{Basic,Map,Relation,Count,Potential}.lean`.
 They state the option-valued step and support, support invariance under mark
 maps, transport of sibling relations, extended child counts, and projected
 path-potential sums. All five focused modules build successfully in a
@@ -28462,7 +28462,7 @@ production modules.
 ## Population, trajectory, and cloud formulas (2026-11-01)
 
 Added explicit interfaces to the public headers of
-`Combinatorics/BranchingWalk/Population/Basic.lean`,
+`BranchProc/Combinatorics/BranchingWalk/Population/Basic.lean`,
 `Trajectory/{Basic,Step,Measurability}.lean`, and
 `Cloud/{Basic,Measurability,SliceMeasure}.lean`. They describe generation
 successors, the vertex/edge trajectory image, the trajectory coordinate
@@ -28475,7 +28475,7 @@ formula review out of 1,642 production modules.
 ## Cloud order and step-ordering formulas (2026-11-01)
 
 Added statement-level formulas to the headers of
-`Combinatorics/BranchingWalk/Cloud/{Order/{Domination,Slice},Rank/Slice.lean}`
+`BranchProc/Combinatorics/BranchingWalk/Cloud/{BranchProc/Order/{Domination,Slice},Rank/Slice.lean}`
 and `Step/{Ordering/ByPotential,Measure/PointMeasure,Generation/Update,Ordering/Sibling/{Closable,Closed}}.lean`.
 They state lower- and upper-tail cloud domination, rankwise particle matching,
 the slice-rank definition, potential-induced step ordering, the step point
@@ -28487,7 +28487,7 @@ remaining modules for manual formula review out of 1,642 production modules.
 ## Branching genealogy and path formulas (2026-11-01)
 
 Added explicit mathematical interfaces to the public headers of
-`Combinatorics/BranchingWalk/Basic/Genealogy/{Descendant,Ancestor,GenerationSize}.lean`,
+`BranchProc/Combinatorics/BranchingWalk/Basic/Genealogy/{Descendant,Ancestor,GenerationSize}.lean`,
 `Basic/Position/{Displace,DisplacementMap}.lean`, `Basic/Ordering/Orderable.lean`,
 `Basic/Sibling/{Closable,Closed,ParentSibling}.lean`, `Basic/Survival/Basic.lean`,
 and `Walk/Path/Position.lean`. The formulas state the descendant and ancestor
@@ -28501,7 +28501,7 @@ changed. The same formula-header review now has 201 remaining modules out of
 ## Measure-theoretic interface formulas (2026-11-01)
 
 Added mathematical statements to the public headers of
-`MeasureTheory/MeasurableSpace/{CountableEvaluation,Option}.lean`,
+`BranchProc/MeasureTheory/MeasurableSpace/{CountableEvaluation,Option}.lean`,
 `Function/FinPartialSum.lean`, `Measure/{LowerTail,LevelSet,Tight/Sequence}.lean`,
 `Integral/{MeasurePreserving,Lebesgue/RestrictLimit}.lean`, and
 `Analytic/Paving/{Basic,Projection}.lean`. The formulas record evaluation at
@@ -28516,7 +28516,7 @@ changed. The same formula-header review now has 191 remaining modules out of
 ## Measure bounds and path-law formulas (2026-11-02)
 
 Added explicit statements to the public headers of
-`MeasureTheory/Measure/{Levy/Cutoff,ContinuousMap/RangeOscillation,Finite/{Domination,OnFamily},Pi/FiniteReindexCover,Windows/TwoSided,Tails/Positive,Algebra/{IntegerValued,DiracSum},CadlagPath/ContinuityTimes}.lean`.
+`BranchProc/MeasureTheory/Measure/{Levy/Cutoff,ContinuousMap/RangeOscillation,Finite/{Domination,OnFamily},Pi/FiniteReindexCover,Windows/TwoSided,Tails/Positive,BranchProc/Algebra/{IntegerValued,DiracSum},CadlagPath/ContinuityTimes}.lean`.
 They state the Lévy truncation integrability condition, finite corridor bounds,
 dominated finiteness on set families, product-measure reindexing bounds,
 two-sided windows and positive-tail thresholds, integer-valued and Dirac-sum
@@ -28528,10 +28528,10 @@ remaining modules out of 1,642 production modules.
 ## Path-space measurability and tightness formulas (2026-11-02)
 
 Added mathematical interfaces to the public headers of
-`MeasureTheory/MeasurableSpace/{CadlagPath/Basic,ContinuousMap/Oscillation}.lean`,
-`MeasureTheory/Measure/CadlagPath/PathClass/StepCorridor/Partition/LowerApproximation.lean`,
-`MeasureTheory/Measure/ContinuousMap/Tightness/Criteria.lean`, and
-`MeasureTheory/OuterMeasure/Finite/Cover.lean`. They describe the rational
+`BranchProc/MeasureTheory/MeasurableSpace/{CadlagPath/Basic,ContinuousMap/Oscillation}.lean`,
+`BranchProc/MeasureTheory/Measure/CadlagPath/PathClass/StepCorridor/Partition/LowerApproximation.lean`,
+`BranchProc/MeasureTheory/Measure/ContinuousMap/Tightness/Criteria.lean`, and
+`BranchProc/MeasureTheory/OuterMeasure/Finite/Cover.lean`. They describe the rational
 coordinate representation of the Skorokhod Borel structure, measurable
 continuous-path constraints, inner corridor width approximation, the
 Arzelà–Ascoli tightness criterion, and the finite-cover outer-measure bound.
@@ -28542,7 +28542,7 @@ remaining modules out of 1,642 production modules.
 ## Random-field coupling formulas (2026-11-02)
 
 Added explicit statements to the public headers of
-`Probability/BranchingRandomWalk/Coupling/Field/{Preimage,Law}.lean` and
+`BranchProc/Probability/BranchingRandomWalk/Coupling/Field/{Preimage,Law}.lean` and
 `Coupling/Rank/{Choice,Field,Preimage,Law}.lean`. The formulas state the
 matched-source/fallback coordinate rule, preservation of the product field
 law under injective pasting, generation-preserving injective rank choices,
@@ -28555,7 +28555,7 @@ production modules.
 ## Recursive coupling formulas (2026-11-02)
 
 Added mathematical statements to the public headers of
-`Probability/BranchingRandomWalk/Coupling/Field/{Adaptive,Position}.lean`,
+`BranchProc/Probability/BranchingRandomWalk/Coupling/Field/{Adaptive,Position}.lean`,
 `Field/Ranked/{Basic,Measurability/Observables}.lean`, and
 `Coupling/Rank/Block/Basic.lean`. They record the right-copy past and
 predictable gluing law, preservation of the selected population and shallow
@@ -28569,7 +28569,7 @@ production modules.
 ## Root-indexed genealogy field formulas (2026-11-02)
 
 Added mathematical statements to the public headers of
-`Probability/BranchingRandomWalk/Genealogy/GaltonWatson.lean`,
+`BranchProc/Probability/BranchingRandomWalk/Genealogy/GaltonWatson.lean`,
 `Genealogy/RootIndexed/Field/{Basic,Filtration}.lean`, and
 `Genealogy/RootIndexed/Law/{FiniteRestriction,IndependentEventCount,RootBatch}.lean`.
 They describe root and coordinate reindexing, the generation domain flow,
@@ -28585,7 +28585,7 @@ public-declaration sections).
 ## Abstract genealogy filtration and subtree-law formulas (2026-11-02)
 
 Added mathematical interfaces to the public headers of
-`Probability/BranchingRandomWalk/Genealogy/Exploration/Abstract/AddressFiltration.lean`,
+`BranchProc/Probability/BranchingRandomWalk/Genealogy/Exploration/Abstract/AddressFiltration.lean`,
 `Exploration/Abstract/Exploration/Space.lean`, and
 `Exploration/Abstract/JointSubtrees.lean`. The formulas record the address-coordinate
 domain spaces, the independence of disjoint coordinate families, and the joint
@@ -28599,7 +28599,7 @@ out of 1,642 modules when Selection-owned paths are omitted from this pass
 ## Lineage and causal-capacity formulas (2026-11-02)
 
 Added mathematical statements to the public headers of
-`Probability/BranchingRandomWalk/Genealogy/Lineage/PreSampled.lean`,
+`BranchProc/Probability/BranchingRandomWalk/Genealogy/Lineage/PreSampled.lean`,
 `Genealogy/RootIndexed/Lineage.lean`, and
 `Population/Processes/Causal/Capacity/{Basic,FirstMoment,Spine}.lean`. The
 formulas record the reserve-lineage recursion and declaration-time shift,
@@ -28614,7 +28614,7 @@ public-declaration sections).
 ## Causal path-window and relative-position formulas (2026-11-02)
 
 Added mathematical statements to the public headers of
-`Probability/BranchingRandomWalk/Population/Processes/Causal/Path/{Bound,Window}.lean`
+`BranchProc/Probability/BranchingRandomWalk/Population/Processes/Causal/Path/{Bound,Window}.lean`
 and `Causal/RelativePosition/{Basic,Real}.lean`. They state the path-generation
 upper bounds, the restarted-window path event and its relation to retained
 particles, the relative-position and restart-anchor formulas, and finite-slice
@@ -28628,7 +28628,7 @@ candidates have public-declaration sections).
 ## Independent-increment block formulas (2026-11-02)
 
 Added mathematical statements to the public headers of
-`Probability/Process/IndepIncrements/Disjoint.lean` and
+`BranchProc/Probability/Process/IndepIncrements/Disjoint.lean` and
 `IndepIncrements/FiniteObservations/{Grid,BlockVectors,BlockPaths,DisjointPaths}.lean`.
 They state independence of separated increments, the finite-grid increment
 family, partial-sum and position vectors on adjacent blocks, and independence
@@ -28642,9 +28642,9 @@ candidates have public-declaration sections).
 ## Filtration, conditional-block, and strong-Markov formulas (2026-11-02)
 
 Added mathematical statements to the public headers of
-`Probability/Process/Filtration/{ConditionalBlocks,GeneratedByCoordinates}.lean`,
-`Probability/Process/Markov/Stopping/Basic.lean`, and
-`Probability/BranchingRandomWalk/Tree/Filtration.lean`. They state the
+`BranchProc/Probability/Process/Filtration/{ConditionalBlocks,GeneratedByCoordinates}.lean`,
+`BranchProc/Probability/Process/Markov/Stopping/Basic.lean`, and
+`BranchProc/Probability/BranchingRandomWalk/Tree/Filtration.lean`. They state the
 conditional block product bounds, coordinate-generated domain, strong Markov
 conditional transition identity, and generation/frontier observations. All
 four focused modules build successfully in a 3,036-job Lake build; no
@@ -28656,7 +28656,7 @@ from this pass (101 candidates have public-declaration sections).
 ## Infinitely-divisible and Lévy–Khintchine formulas (2026-11-02)
 
 Added mathematical statements to the public headers of
-`Probability/Distributions/InfinitelyDivisible/{Basic,CharacteristicFunction/Basic}.lean`
+`BranchProc/Probability/Distributions/InfinitelyDivisible/{Basic,CharacteristicFunction/Basic}.lean`
 and `InfinitelyDivisible/LevyKhintchine/{Defs,Representation,Scaling,FiniteVariation,Uniqueness,Semigroup/LevyKhintchine}.lean`.
 They state convolution-root divisibility, normalized characteristic-function
 logarithms, the Lévy triple and exponent, the law-level representation and
@@ -28670,7 +28670,7 @@ out of 1,642 modules when Selection-owned paths are omitted from this pass
 
 ## Moment and truncated-tail formulas (2026-11-02)
 
-Added formulas to `Probability/Distributions/Moments/TailIntegrability.lean`
+Added formulas to `BranchProc/Probability/Distributions/Moments/TailIntegrability.lean`
 and `Moments/Truncated/{Basic,Layercake,RegularVariation,TailAsymptotics}.lean`.
 They state the layer-cake criterion for first absolute integrability, the
 truncated-second-moment definition and limit, capped-moment identities, the
@@ -28683,8 +28683,8 @@ pass (88 candidates have public-declaration sections).
 
 ## Kernel, characteristic-function, and stable-law formulas (2026-11-02)
 
-Added formulas to `Probability/Kernel/{FiniteState/Matrix,Survival/Return/Bridge,Step/FiniteBranches/Survival}.lean`,
-`Probability/Distributions/CharacteristicFunction/Zero.lean`,
+Added formulas to `BranchProc/Probability/Kernel/{FiniteState/Matrix,Survival/Return/Bridge,Step/FiniteBranches/Survival}.lean`,
+`BranchProc/Probability/Distributions/CharacteristicFunction/Zero.lean`,
 `Distributions/InfinitelyDivisible/LevyKhintchine/Semigroup/Basic.lean`,
 and `Distributions/Stable/Operations/{Convolution,Scaling}.lean`. They state
 matrix-kernel action and composition, finite-branch survival recursion and
@@ -28698,9 +28698,9 @@ separately scoped Selection directories.
 
 ## Subadditive ergodic, IID-cover, and stable-window formulas (2026-11-02)
 
-Added mathematical statements to `Probability/Ergodic/Kingman/{Basic,Fekete,Theorem,Derriennic}.lean`,
-`Probability/Sequence/IID/Blocks/FiniteCover.lean`, and
-`Probability/Distributions/Stable/LevyMeasure/Tail/EntranceWindows.lean`.
+Added mathematical statements to `BranchProc/Probability/Ergodic/Kingman/{Basic,Fekete,Theorem,Derriennic}.lean`,
+`BranchProc/Probability/Sequence/IID/Blocks/FiniteCover.lean`, and
+`BranchProc/Probability/Distributions/Stable/LevyMeasure/Tail/EntranceWindows.lean`.
 They give the cocycle and block inequalities, the integral Fekete limit,
 Kingman's almost-everywhere limits, Derriennic's normalized integral bounds,
 the finite-cover probability comparison, and the positive/negative stable
@@ -28711,7 +28711,7 @@ has 112 remaining modules out of 1,642 (75 with public-declaration sections).
 
 ## Poisson random-measure and characteristic-function formulas (2026-11-02)
 
-Added formulas to `Probability/RandomMeasure/Poisson/RandomMeasure/{Basic,Independence}.lean`,
+Added formulas to `BranchProc/Probability/RandomMeasure/Poisson/RandomMeasure/{Basic,Independence}.lean`,
 `Intensity/{TimeMark,LevyCutoff,Support}.lean`, `Integration/WindowIntegral.lean`,
 and `CharacteristicFunction/{Integral,Piece,PartitionedSum,Independent,FiniteWindows,TimeWindow}.lean`.
 They state point-count evaluation and measurability, disjoint-region independence,
@@ -28724,7 +28724,7 @@ remaining modules, 63 with public-declaration sections.
 
 ## Stable small-deviation formulas (2026-11-02)
 
-Added formulas to `Probability/Process/Stable/SmallDeviation/Blocks/EntranceScaling.lean`,
+Added formulas to `BranchProc/Probability/Process/Stable/SmallDeviation/Blocks/EntranceScaling.lean`,
 `PathClass/StepCorridor/ConstantCorridorRate.lean`, and
 `PathClass/StepCorridor/Partition/Independence.lean`. They state stable
 space-time corridor scaling, the fixed constant-corridor logarithmic rate in
@@ -28737,7 +28737,7 @@ a 3,450-job Lake build; no declarations or proofs changed. The audit now has
 ## Branching-walk population and schedule formulas (2026-11-02)
 
 Added mathematical statements to the public headers of
-`Probability/BranchingRandomWalk/Population/Candidates/Ordering.lean` and
+`BranchProc/Probability/BranchingRandomWalk/Population/Candidates/Ordering.lean` and
 `Population/Processes/StepSelection/{Basic,RootIndexed,SelectedPath}.lean`,
 `Processes/StepSelection/Concurrent/{Basic,Scheduled}.lean`, and
 `Processes/StepSelection/SplitSchedule/Definition/{Basic,Geometric,Roots}.lean`.
@@ -28753,7 +28753,7 @@ from this pass.
 ## Root-indexed field, restart, and split-schedule formulas (2026-11-02)
 
 Added mathematical statements to the public headers of
-`Probability/BranchingRandomWalk/Step/{Field/FiniteWeight,Field/Update,Law/MultiRoot,Ordering/Realization,Ordering/Support,PointMeasure/Process}.lean`,
+`BranchProc/Probability/BranchingRandomWalk/Step/{Field/FiniteWeight,Field/Update,Law/MultiRoot,Ordering/Realization,Ordering/Support,PointMeasure/Process}.lean`,
 `BranchingRandomWalk/Walk/Path/Law.lean`,
 `BranchingRandomWalk/Genealogy/Exploration/Abstract/Exploration/{Domains,SelectedSubtree}.lean`,
 `Genealogy/Exploration/RootIndexed/SelectedSubtrees/{FixedFamily,Iteration,Position,Coordinates,Coupling,GenerationBatch,SelectedFamily}.lean`,
@@ -28773,9 +28773,9 @@ remaining modules, 21 with public-declaration sections.
 ## Restart-spine, finite-slot, and finite-activity formulas (2026-11-02)
 
 Added mathematical statements to the public headers of
-`Probability/BranchingRandomWalk/Restart/{Failure/Estimate,Reserve/Basic,Reserve/Lineage}.lean`,
+`BranchProc/Probability/BranchingRandomWalk/Restart/{Failure/Estimate,Reserve/Basic,Reserve/Lineage}.lean`,
 `RootedTrial/{Basic,Completion/FiniteSplit,Coupling/ReserveSpine,Coupling/SampledMark,FiniteSlot/Growth,FiniteSlot/Moments,Reserve/GrowthSuccess,Reserve/Lineage,Reserve/Recursive,Reward/Expectation,Reward/PositivePart,Spine/SelectedRoot,Spine/SiblingTrial,Spine/Splits}.lean`,
-and `Probability/RandomMeasure/Poisson/Integrability/FiniteActivity.lean`.
+and `BranchProc/Probability/RandomMeasure/Poisson/Integrability/FiniteActivity.lean`.
 They state failure-event first-moment factorization, finite-slot moment and
 growth bounds, sibling-field product laws, stopping-time and split-count
 identities, restart-spine position comparisons, and finite-activity Poisson
@@ -28789,9 +28789,9 @@ The scan now includes the Selection subtrees as well as the rest of the Lean
 source tree. It found 75 headers without mathematical notation among 1,642
 modules; 36 of those headers document public declarations. Added mathematical
 statements to
-Combinatorics/BranchingWalk/Cloud/Order/DynamicSelection.lean,
-Combinatorics/BranchingWalk/Cloud/Order/Selection.lean, and
-Probability/BranchingRandomWalk/Genealogy/RootIndexed/Field/Selection.lean.
+BranchProc/Combinatorics/BranchingWalk/Cloud/Order/DynamicSelection.lean,
+BranchProc/Combinatorics/BranchingWalk/Cloud/Order/Selection.lean, and
+BranchProc/Probability/BranchingRandomWalk/Genealogy/RootIndexed/Field/Selection.lean.
 The formulas state finite dynamic matching, rankwise comparison after
 first-\(N\) restriction, and generation-filtration measurability of
 position-ranked selection. All three modules build successfully in a 3,275-job
@@ -28815,7 +28815,7 @@ The scan confirms zero public-declaration headers without mathematical
 notation, balanced inline/display math delimiters in all such headers, and
 zero control characters. Also repaired the missing closing inline-math
 delimiter in
-Probability/Process/Path/Skorokhod/Corridor/RationalCoordinate.lean.
+BranchProc/Probability/Process/Path/Skorokhod/Corridor/RationalCoordinate.lean.
 
 ## Internal proof-header formula pass completion (2026-11-02)
 
@@ -28854,12 +28854,12 @@ general mathematical interface.
 The repeated-import modules outside the Selection subtree were checked for an
 existing more general interface before considering any move:
 
-* `MeasureTheory/Analytic/Paving/Lemmas/FiniteUnion.lean` only converts the
+* `BranchProc/MeasureTheory/Analytic/Paving/Lemmas/FiniteUnion.lean` only converts the
   existing project-level `mem_supClosure_set_iff` representation to a
   Nat-indexed finite family for the projection argument. The base theorem is
   already at the Paving semantic layer, so the enumeration wrapper remains
   internal.
-* `Probability/RandomMeasure/Poisson/Intensity/Lemmas/TimeWindowIntegral.lean`
+* `BranchProc/Probability/RandomMeasure/Poisson/Intensity/Lemmas/TimeWindowIntegral.lean`
   is a unit-time-window and mark-only specialization of product restriction
   and Fubini. The pinned Mathlib revision already supplies
   `Measure.prod_restrict` and `integral_prod`; the official documentation
@@ -28867,7 +28867,7 @@ existing more general interface before considering any move:
   [`MeasureTheory.Measure.Prod`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Prod.html)
   and [`MeasureTheory.Integral.Prod`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Integral/Prod.html).
   The specialization stays in Poisson proof support.
-* `Probability/Distributions/InfinitelyDivisible/LevyKhintchine/Semigroup/CanonicalMeasure/Lemmas/Bounds.lean`
+* `BranchProc/Probability/Distributions/InfinitelyDivisible/LevyKhintchine/Semigroup/CanonicalMeasure/Lemmas/Bounds.lean`
   uses Mathlib's generic
   `integral_withDensity_eq_integral_toReal_smul` for its weighted-integral
   identity. The remaining mass and tail bounds depend on the canonical
@@ -28876,9 +28876,9 @@ existing more general interface before considering any move:
   `Mathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean` and is
   documented at
   [`MeasureTheory.Integral.Bochner.ContinuousLinearMap`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.html).
-* `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/Lemmas/Partition/BalancedCoreCount.lean`
+* `BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Stable/Discrete/Lemmas/Partition/BalancedCoreCount.lean`
   reduces the reserved-terminal-block quotient to the existing generic
-  `Analysis/Asymptotics/Scale/Block/Count.lean` limit. Its added assertion is
+  `BranchProc/Analysis/Asymptotics/Scale/Block/Count.lean` limit. Its added assertion is
   the stable-scale specialization for this endpoint-core partition, so the
   generic quotient limit remains public and the bridge step remains internal.
 * The rooted-trial endpoint modules `Completion/Lemmas/EndpointHorizon/{RootFamily,Geometry,FreshField}.lean`
@@ -28891,7 +28891,7 @@ existing more general interface before considering any move:
   rank-by-rank target/source fallback and the restricted-measure product
   identity directly.
 * The finite path encoding in
-  `Probability/Process/RandomWalk/SmallDeviation/Entrance/Lemmas/Rotation/FinitePath.lean`
+  `BranchProc/Probability/Process/RandomWalk/SmallDeviation/Entrance/Lemmas/Rotation/FinitePath.lean`
   is specific to the normalized step-path and linear-reference-ball event.
   The separate finite IID cyclic-rotation inequality is already public in
   `Fluctuation/SparreAndersen/Rotation/Probability.lean`; the encoding does
@@ -28941,7 +28941,7 @@ changed in this documentation pass.
 
 ## Finite-variance endpoint tail bridge (2026-11-02)
 
-`Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FiniteVariance.lean`
+`BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/Endpoint/Sequence/FiniteVariance.lean`
 now connects the centered finite-variance random-walk drawdown estimate to the
 first-`N` branching endpoint decomposition. Given
 $H_n/\log^3N_n\to t$, $z_n/\log N_n\to\zeta$, $m_n\le N_n^a$, and
@@ -28958,7 +28958,7 @@ conversion then gives an eventual polynomial tail.
 The public result stays with the first-`N` endpoint application because its
 event and decomposition are specific to selected branching populations. The
 one-walk estimate remains owned by
-`Probability/Process/RandomWalk/SmallDeviation/Drawdown/FiniteVarianceUpper/`.
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Drawdown/FiniteVarianceUpper/`.
 This closes the finite-root logarithmic endpoint-tail interface recorded under
 T11-L in `FORMALIZATION_CHECKLIST.md`. A second theorem transfers this tail
 through the law-preserving restriction from one countable-root field to its
@@ -28970,7 +28970,7 @@ The new module and its imports compile in 4,733 Lake jobs.
 ## Polynomial-tail second moments at a general scale (2026-11-02)
 
 Generalized
-`Probability/MeasureTheory/Convergence/SecondMoment/FromPolynomialTails.lean`
+`BranchProc/Probability/MeasureTheory/Convergence/SecondMoment/FromPolynomialTails.lean`
 from the natural scale $n$ to any real scale $r_n\to\infty$. The public
 `tendsto_integral_sq_of_polynomial_tails_log_fourth_moment_of_scale` states
 that fourth-moment growth bounded by $C(1+(\log r_n)^q)$ and two-sided tails
@@ -29025,7 +29025,7 @@ The test-import review found one deprecated Mathlib import in
 The test now imports the canonical module and passes `lake env lean`.
 
 The terminal-extinction estimate in
-`Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/SecondStage/Failure/Bound.lean`
+`BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/SecondStage/Failure/Bound.lean`
 now accepts a sequence of selected-root thresholds `K n`, assuming
 `K n ≤ m` pointwise and eventual positivity, while retaining a fixed ambient
 root count `m`. Its focused dependency build completed successfully in 4,877
@@ -29040,7 +29040,7 @@ The first standalone CI run for the current preflight head completed the
 in the axiom-report check for
 `BranchingProcessTest/Analysis/Asymptotics/RegularVariationInverse.lean`.
 The test and production declaration use
-`Asymptotics.IsRegularlyVaryingAtTop.tendsto_div_of_tendsto_powerQuotient_ratio`,
+`BranchProc.Asymptotics.IsRegularlyVaryingAtTop.tendsto_div_of_tendsto_powerQuotient_ratio`,
 but `scripts/run-all-lean-tests.py` still listed the former
 `...squareQuotient...` name. The allowlist now matches the current declaration;
 the remaining pull-request run was still executing when this correction was
@@ -29067,15 +29067,15 @@ imports from `Lemmas/` modules.
 
 ## Threshold-count matching module names (2026-11-12)
 
-Renamed `Combinatorics/Matching/LowerTail.lean` to
-`Combinatorics/Matching/ThresholdCountMatching.lean`. Its finite theorem
+Renamed `BranchProc/Combinatorics/Matching/LowerTail.lean` to
+`BranchProc/Combinatorics/Matching/ThresholdCountMatching.lean`. Its finite theorem
 matches `objectsToMatch` into `availablePartners` when, for every order key
 threshold, the number of objects below that threshold is bounded by the
 number of available partners below it. The theorem and its assumptions are
 unchanged; the module name now describes this threshold-count interface.
 
-Renamed `Combinatorics/Selection/NSelection/Matching/Hall.lean` to
-`Combinatorics/Selection/NSelection/Matching/SelectedPopulation.lean`. This
+Renamed `BranchProc/Combinatorics/Selection/NSelection/Matching/Hall.lean` to
+`BranchProc/Combinatorics/Selection/NSelection/Matching/SelectedPopulation.lean`. This
 module specializes the generic matching result to the population chosen by
 the first-`N` rule. `ByRank.lean` remains the equal-rank matching interface.
 Updated the active imports, module headers, ownership map, and audit ledger;
@@ -29085,7 +29085,7 @@ no compatibility aliases.
 ## Threshold-count matching interface refinement (2026-11-12)
 
 Shortened the generic matching module path to
-`Combinatorics/Matching/ThresholdCount.lean` and renamed its public theorem to
+`BranchProc/Combinatorics/Matching/ThresholdCount.lean` and renamed its public theorem to
 `exists_injective_le_of_thresholdCountDomination`; the statement remains the
 finite threshold-count condition
 \[
@@ -29120,21 +29120,21 @@ words elsewhere describe different mathematical objects.
 
 ## Reuse of BrownianMotion's Choquet API (2026-11-13)
 
-The project-local `MeasureTheory/Analytic/Paving/` and
-`MeasureTheory/Analytic/Capacity/` trees duplicated the generic paving,
+The project-local `BranchProc/MeasureTheory/Analytic/Paving/` and
+`BranchProc/MeasureTheory/Analytic/Capacity/` trees duplicated the generic paving,
 capacity, capacitability, and measurable-projection API already provided by
 the BrownianMotion dependency in `BrownianMotion.Choquet.AnalyticSet` and
 `BrownianMotion.Choquet.Capacity`. Their only client outside those trees was
-`MeasureTheory/MeasurableSpace/CadlagPath/PathClass/StepCorridor/NullMeasurable`.
+`BranchProc/MeasureTheory/MeasurableSpace/CadlagPath/PathClass/StepCorridor/NullMeasurable`.
 That client now imports the BrownianMotion capacity module and applies
 `MeasureTheory.MeasurableSet.nullMeasurableSet_snd` directly. The local duplicate
 modules and their current-ledger entries were removed without adding aliases.
 
-The generic `Set.dissipate_congr` result in `Order/SetDissipate.lean` remains:
+The generic `BranchProc.Set.dissipate_congr` result in `BranchProc/Order/SetDissipate.lean` remains:
 the current Mathlib upstream defines `Set.dissipate` and its basic order
 properties, but has no congruence theorem for agreement on all indices below
 the endpoint. The fixed-density theorem
-`MeasureTheory.Measure.measurable_withDensity_fixed` also remains: Mathlib's
+`BranchProc.MeasureTheory.Measure.measurable_withDensity_fixed` also remains: Mathlib's
 `measurable_withDensity` varies the density over a fixed base measure, whereas
 this project theorem varies the base measure for a fixed density. These are
 different parameter directions.
@@ -29174,7 +29174,7 @@ are not retained as compatibility modules.
 
 The selected-path growth-trial construction is specific to the endpoint
 deviation argument, so its owner is
-`Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/SelectedPath/`.
+`BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/SelectedPath/`.
 Its one-use estimates and couplings are kept under the sibling `Lemmas/`
 tree. The reusable first split of a selected population is owned by
 `Population/Processes/StepSelection/SplitTime/`, including the fixed-root
@@ -29183,12 +29183,12 @@ endpoint argument stays under `EndpointDeviation/Lemmas/FirstSplit/`.
 
 The fresh selected-subtree observable integration is owned by
 `Genealogy/Exploration/IndependentSubtreeIntegration.lean`; generic process
-restart interfaces remain at `Probability/Process/HittingTime` and
-`Probability/Sequence/IID/GeometricReward`. The split event is defined in
-`Combinatorics/BranchingWalk/Step/Selection/Split.lean`, its measurability is
-owned by `MeasureTheory/BranchingWalk/Step/Selection/Split.lean`, and the
+restart interfaces remain at `BranchProc/Probability/Process/HittingTime` and
+`BranchProc/Probability/Sequence/IID/GeometricReward`. The split event is defined in
+`BranchProc/Combinatorics/BranchingWalk/Step/Selection/Split.lean`, its measurability is
+owned by `BranchProc/MeasureTheory/BranchingWalk/Step/Selection/Split.lean`, and the
 positive-probability finite-cutoff estimate for a first-or-below-potential
-selector is in `Probability/BranchingRandomWalk/Step/Selection/BoundedSplit.lean`.
+selector is in `BranchProc/Probability/BranchingRandomWalk/Step/Selection/BoundedSplit.lean`.
 The corresponding axiom tests and the test runner now follow these owners.
 
 
@@ -29251,7 +29251,7 @@ in [OPTIONAL_LINE_BRANCHING_AUDIT.md](OPTIONAL_LINE_BRANCHING_AUDIT.md).
 
 `Spine/StoppingLine/{Mass,ManyToOne,Martingale}.lean` exposes line mass,
 its spine expectation identity and its generation-truncation martingale.
-Declarations use `ProbabilityTheory.BranchingProcess.Spine.StoppingLine`,
+Declarations use `BranchProc.ProbabilityTheory.BranchingProcess.Spine.StoppingLine`,
 so names such as `mass` and `truncatedMass` do not repeat that context.
 The one proof-support module is `StoppingLine/Lemmas/Truncation.lean`;
 it contains no independent public construction or process. The ordinary
@@ -29293,17 +29293,17 @@ and BRW model adapters use the single local-density construction and proof.
 
 ## Actual Lévy inverse-time logarithmic rate (2026-12-02)
 
-`Probability/Process/Levy/DomainOfAttraction/Corridor` now has three direct
+`BranchProc/Probability/Process/Levy/DomainOfAttraction/Corridor` now has three direct
 public modules (`FixedWidth`, `InverseTime`, `LogarithmicRate`) and one
 `Lemmas/` grouping. Its `LogarithmicRate/` support contains only the
 constant-specific fixed-width comparison and slow source-rate assembly;
 reusable scalar log comparisons and radius transport stay under
-`Probability/MeasureTheory/Asymptotics`. The actual source (44) rate is the
+`BranchProc/Probability/MeasureTheory/Asymptotics`. The actual source (44) rate is the
 public entry, not its stable-reference-only predecessor. The latter
 `Mogulskii/Lemmas/Theorem4/Scale/EscapeRate` module has been removed; its
 original direct proof is retained as an advisory literature regression.
 
-`Probability/Distributions/Stable/Attraction/Norming/Asymptotics/SmallScale`
+`BranchProc/Probability/Distributions/Stable/Attraction/Norming/Asymptotics/SmallScale`
 owns the existing Potter small-scale proof, now for locally finite measures
 and without full-prefix positivity. Discrete and continuous callers use that
 one implementation; no old-name alias remains. Current source correspondence
@@ -29313,7 +29313,7 @@ and unresolved full Theorem 4 obligations are recorded in
 
 ## Full-horizon independent-increment corridor blocks (2026-12-02)
 
-`Probability/Process/IndepIncrements/Corridor` has three peer public entries:
+`BranchProc/Probability/Process/IndepIncrements/Corridor` has three peer public entries:
 `Blocks` for upper products, `Concatenation` for adjacent-event factorization,
 and `EndpointBlocks` for covering lower products. The five-bin helper partition
 and its elementary gluing facts are private in the lower-entry module; no

@@ -18,8 +18,8 @@
     "recovery_revision": "44520e4e",
     "published_recovery_revision": "2f27a923987d95595a30a897063a59f6c39b5119",
     "replacement_production_entries": [
-      "Probability.BranchingProcess.Spine.LocalBias.StoppingLine.ManyToOne",
-      "Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Martingale"
+      "BranchProc.Probability.BranchingProcess.Spine.LocalBias.StoppingLine.ManyToOne",
+      "BranchProc.Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Martingale"
     ]
   },
   "entries": [

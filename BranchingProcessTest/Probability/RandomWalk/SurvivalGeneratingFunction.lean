@@ -1,6 +1,12 @@
-import Probability.Process.RandomWalk.Fluctuation.SparreAndersen.Survival.GeneratingFunction
+module
 
-open MeasureTheory
+public import BranchProc.Probability.Process.RandomWalk.Fluctuation.SparreAndersen.Survival.GeneratingFunction
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory
 
 -- The probability theorem accepts the degenerate all-zero increment law
 -- without a nondegeneracy, moment, or no-atom premise.
@@ -41,7 +47,7 @@ example :
   rw [hs]
   simp [mul_comm]
 
-#print axioms PowerSeries.eq_of_derivative_eq_mul
-#print axioms PowerSeries.eq_exp_subst_of_derivative_eq_mul
-#print axioms PowerSeries.mk_eq_exp_subst_of_convolution
-#print axioms ProbabilityTheory.RandomWalk.nonnegativeSurvival_generatingFunction
+#print axioms BranchProc.PowerSeries.eq_of_derivative_eq_mul
+#print axioms BranchProc.PowerSeries.eq_exp_subst_of_derivative_eq_mul
+#print axioms BranchProc.PowerSeries.mk_eq_exp_subst_of_convolution
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.nonnegativeSurvival_generatingFunction

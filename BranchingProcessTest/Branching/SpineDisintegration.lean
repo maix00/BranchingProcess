@@ -1,8 +1,14 @@
-import Probability.BranchingProcess.Spine.Tree.BranchingProperty
-import Probability.BranchingProcess.State.Descendants.Observed
+module
 
-open MeasureTheory ProbabilityTheory Combinatorics.Branching
-open scoped ENNReal
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.BranchingProperty
+public import BranchProc.Probability.BranchingProcess.State.Descendants.Observed
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching
+open scoped _root_.ENNReal
 
 namespace SpineDisintegrationExamples
 
@@ -32,7 +38,7 @@ example (Q : Kernel Bool (Step Bool Bool)) [IsMarkovKernel Q]
 
 end SpineDisintegrationExamples
 
-#print axioms ProbabilityTheory.BranchingProcess.State.descendantTrees_jointLaw
-#print axioms ProbabilityTheory.BranchingProcess.State.condExp_descendantTrees
-#print axioms ProbabilityTheory.BranchingProcess.State.treeKernel_children_subtrees
-#print axioms ProbabilityTheory.BranchingProcess.Spine.lintegral_treeKernel_fixedChild_subtrees
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.descendantTrees_jointLaw
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.condExp_descendantTrees
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.treeKernel_children_subtrees
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.lintegral_treeKernel_fixedChild_subtrees

@@ -4,26 +4,32 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Topology.Cadlag.Skorokhod.Oscillation.Partition.Finite
-import Topology.Cadlag.Skorokhod.Oscillation.Partition.Measurability
+module
 
-#print axioms Skorokhod.OscillationPartition.isCadlag_stepFunction
-#print axioms IsCadlag.updateTop
-#print axioms Skorokhod.OscillationPartition.ofFinitePoints
-#print axioms Skorokhod.OscillationPartition.stepPath
-#print axioms Skorokhod.OscillationPartition.stepApproximation
-#print axioms Skorokhod.OscillationPartition.index_eq_of_cell
-#print axioms Skorokhod.OscillationPartition.index_monotone
-#print axioms Skorokhod.OscillationPartition.pullback
-#print axioms Skorokhod.OscillationPartition.size_mul_mesh_le_one
-#print axioms Skorokhod.OscillationPartition.dist_stepApproximation_le
-#print axioms Skorokhod.OscillationPartition.uniformEDist_stepApproximation_le
-#print axioms Skorokhod.OscillationPartition.j1EDist_stepApproximation_le
-#print axioms Skorokhod.OscillationBoundedOnPartition.pullback
-#print axioms Skorokhod.isOpen_admitsOscillationPartition
-#print axioms Skorokhod.measurableSet_admitsOscillationPartition
+public import BranchProc.Topology.Cadlag.Skorokhod.Oscillation.Partition.Finite
+public import BranchProc.Topology.Cadlag.Skorokhod.Oscillation.Partition.Measurability
 
-namespace Skorokhod
+open BranchProc
+
+@[expose] public section
+
+#print axioms BranchProc.Skorokhod.OscillationPartition.isCadlag_stepFunction
+#print axioms BranchProc.IsCadlag.updateTop
+#print axioms BranchProc.Skorokhod.OscillationPartition.ofFinitePoints
+#print axioms BranchProc.Skorokhod.OscillationPartition.stepPath
+#print axioms BranchProc.Skorokhod.OscillationPartition.stepApproximation
+#print axioms BranchProc.Skorokhod.OscillationPartition.index_eq_of_cell
+#print axioms BranchProc.Skorokhod.OscillationPartition.index_monotone
+#print axioms BranchProc.Skorokhod.OscillationPartition.pullback
+#print axioms BranchProc.Skorokhod.OscillationPartition.size_mul_mesh_le_one
+#print axioms BranchProc.Skorokhod.OscillationPartition.dist_stepApproximation_le
+#print axioms BranchProc.Skorokhod.OscillationPartition.uniformEDist_stepApproximation_le
+#print axioms BranchProc.Skorokhod.OscillationPartition.j1EDist_stepApproximation_le
+#print axioms BranchProc.Skorokhod.OscillationBoundedOnPartition.pullback
+#print axioms BranchProc.Skorokhod.isOpen_admitsOscillationPartition
+#print axioms BranchProc.Skorokhod.measurableSet_admitsOscillationPartition
+
+namespace BranchProc.Skorokhod
 
 private def oneCellPoints : Fin 2 → unitInterval := fun i =>
   if i.val = 0 then ⊥ else ⊤
@@ -42,7 +48,7 @@ private noncomputable def terminalJump : CadlagPath unitInterval ℝ := by
   classical
   letI : DecidableEq (↥unitInterval) := inferInstance
   refine ⟨fun t => if t = ⊤ then 1 else 0, ?_⟩
-  exact IsCadlag.const.updateTop 1
+  exact BranchProc.IsCadlag.updateTop (hf := IsCadlag.const) 1
 
 example : terminalJump ⊤ = 1 := by simp [terminalJump]
 
@@ -53,4 +59,4 @@ example : OscillationBoundedOnPartition oneCellPartition terminalJump 0 := by
   intro s t hs ht _
   simp [terminalJump, hs, ht]
 
-end Skorokhod
+end BranchProc.Skorokhod

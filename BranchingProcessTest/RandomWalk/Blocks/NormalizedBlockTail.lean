@@ -4,10 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.RandomWalk.Path.Truncation.Normalized
+module
 
-open MeasureTheory ProbabilityTheory
-open ProbabilityTheory.RandomWalk
+public import BranchProc.Probability.Process.RandomWalk.Path.Truncation.Normalized
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
 
 example (ν : Measure ℝ) [IsProbabilityMeasure ν]
     (sampleSize length : ℕ)
@@ -32,4 +38,4 @@ example (ν : Measure ℝ) [IsProbabilityMeasure ν]
     htailBound hmomentBound hlengthRatio htail hmoment hbias
 
 #print axioms
-  ProbabilityTheory.RandomWalk.measure_blockPrefixExceedance_le_of_normalizedTruncationBounds
+  BranchProc.ProbabilityTheory.RandomWalk.measure_blockPrefixExceedance_le_of_normalizedTruncationBounds

@@ -1,9 +1,15 @@
-import Probability.BranchingRandomWalk.Step.Field.FiniteWeight
-import Probability.BranchingRandomWalk.Step.Ordering.Field
-import Mathlib.Tactic.Linarith
+module
 
-open MeasureTheory Combinatorics.Branching ProbabilityTheory.BranchingRandomWalk
-open scoped ENNReal
+public import BranchProc.Probability.BranchingRandomWalk.Step.Field.FiniteWeight
+public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Field
+public import Mathlib.Tactic.Linarith
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
+open scoped _root_.ENNReal
 
 namespace BranchingProcessTest.FiniteWeightDomain
 
@@ -40,12 +46,12 @@ example {Root X : Type*} [Countable Root] [MeasurableSpace X]
   haveI : IsProbabilityMeasure L.raw := ‹IsProbabilityMeasure μ›
   exact L.field_ae_domain
 
-#print axioms ProbabilityTheory.BranchingRandomWalk.ae_totalPotentialWeight_ne_top
-#print axioms ProbabilityTheory.BranchingRandomWalk.ae_lowerFinite_of_finite_exponentialWeight
-#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.stepFieldLaw_all_finitePotentialWeight
-#print axioms Combinatorics.Branching.finite_realized_children_potential_below
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.ae_totalPotentialWeight_ne_top
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.ae_lowerFinite_of_finite_exponentialWeight
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.stepFieldLaw_all_finitePotentialWeight
+#print axioms BranchProc.Combinatorics.Branching.finite_realized_children_potential_below
 
 end BranchingProcessTest.FiniteWeightDomain
 
-#print axioms ProbabilityTheory.BranchingRandomWalk.StepLaw.field_ae_domain
-#print axioms ProbabilityTheory.BranchingRandomWalk.StepLaw.field_map_ordering
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.field_ae_domain
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.field_map_ordering

@@ -4,10 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Independence.Integration.Basic
+module
+
+public import BranchProc.Probability.Independence.Integration.Basic
+
+open BranchProc
+
+@[expose] public section
 
 /-!
 # Axiom audit for the finite-sum event expectation bound
 -/
 
-#print axioms ProbabilityTheory.integral_const_add_finset_abs_mul_indicator_le
+#print axioms BranchProc.ProbabilityTheory.integral_const_add_finset_abs_mul_indicator_le

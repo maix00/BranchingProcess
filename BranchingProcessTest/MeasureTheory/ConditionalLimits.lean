@@ -1,8 +1,14 @@
-import MeasureTheory.Function.ConditionalExpectation.Interchange
-import MeasureTheory.Function.ConditionalExpectation.Map
+module
 
-open MeasureTheory Filter
-open scoped Topology
+public import BranchProc.MeasureTheory.Function.ConditionalExpectation.Interchange
+public import BranchProc.MeasureTheory.Function.ConditionalExpectation.Map
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Filter
+open scoped _root_.Topology
 
 -- The two limit sequences need not be uniformly integrable. The second
 -- filtration need not generate the ambient sigma algebra.
@@ -29,11 +35,11 @@ example {Ω Y : Type*} [MeasurableSpace Ω] [MeasurableSpace Y]
       μ[(fun ω => f (g ω)) | MeasurableSpace.comap g ⊥] :=
   condExp_map_comp hg bot_le hf
 
-#print axioms MeasureTheory.condLExp_iSup_of_monotone
-#print axioms MeasureTheory.condLExp_liminf_le
-#print axioms MeasureTheory.condExp_le_of_nonneg_tendsto
-#print axioms MeasureTheory.ae_tendsto_condExp_of_vanishing_upper_error
-#print axioms MeasureTheory.ae_eq_limits_of_condExp_exchange
-#print axioms MeasureTheory.condExp_map_comp
+#print axioms BranchProc.MeasureTheory.condLExp_iSup_of_monotone
+#print axioms BranchProc.MeasureTheory.condLExp_liminf_le
+#print axioms BranchProc.MeasureTheory.condExp_le_of_nonneg_tendsto
+#print axioms BranchProc.MeasureTheory.ae_tendsto_condExp_of_vanishing_upper_error
+#print axioms BranchProc.MeasureTheory.ae_eq_limits_of_condExp_exchange
+#print axioms BranchProc.MeasureTheory.condExp_map_comp
 
-#print axioms MeasureTheory.ae_tendsto_condExp_of_iSup_eq
+#print axioms BranchProc.MeasureTheory.ae_tendsto_condExp_of_iSup_eq

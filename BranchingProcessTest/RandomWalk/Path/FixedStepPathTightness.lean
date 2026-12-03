@@ -1,10 +1,16 @@
-import Probability.Process.RandomWalk.Path.Skorokhod.Tightness
+module
 
-open MeasureTheory
+public import BranchProc.Probability.Process.RandomWalk.Path.Skorokhod.Tightness
 
-#print axioms ProbabilityTheory.RandomWalk.isTightMeasureSet_singleton_normalizedStepPathLaw
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory
+
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.isTightMeasureSet_singleton_normalizedStepPathLaw
 #print axioms
-  ProbabilityTheory.RandomWalk.isTightMeasureSet_normalizedStepPathLaw_image_of_finite
+  BranchProc.ProbabilityTheory.RandomWalk.isTightMeasureSet_normalizedStepPathLaw_image_of_finite
 
 example (ν : Measure ℝ) [IsProbabilityMeasure ν] (scale : ℕ → ℝ)
     {I : Set ℕ} (hI : I.Finite) :

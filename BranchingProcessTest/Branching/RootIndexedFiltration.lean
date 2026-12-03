@@ -1,13 +1,20 @@
-import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.Filtration
-import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.Measurability
-import Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.AddressFiltration.PastFuture
+module
 
-open MeasureTheory ProbabilityTheory
-open Combinatorics.UlamHarris Combinatorics.Branching
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.Filtration
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.Measurability
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.AddressFiltration.PastFuture
 
-namespace ProbabilityTheory.BranchingRandomWalk
+open BranchProc
 
-open ProbabilityTheory.BranchingProcess (offspringFieldLaw offspringFieldLaw_coordinate offspringFieldLaw_independent offspringFieldLaw_mapMarks)
+@[expose] public section
+
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.Combinatorics.UlamHarris _root_.BranchProc.Combinatorics.Branching
+
+namespace BranchProc.ProbabilityTheory.BranchingRandomWalk
+open _root_.ProbabilityTheory
+
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess (offspringFieldLaw offspringFieldLaw_coordinate offspringFieldLaw_independent offspringFieldLaw_mapMarks)
 
 example {m : ℕ} {X : Type*} [MeasurableSpace X] (n : ℕ) :
     multiRootStepGenerationSpace (m := m) (X := X) n =
@@ -83,4 +90,4 @@ example {α X : Type*} [MeasurableSpace X]
     iIndepFun (fun i (ω : StepField α X) => ω (σ i)) (offspringFieldLaw μ) :=
   (offspringFieldLaw_independent μ).precomp hσ
 
-end ProbabilityTheory.BranchingRandomWalk
+end BranchProc.ProbabilityTheory.BranchingRandomWalk

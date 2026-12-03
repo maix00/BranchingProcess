@@ -2,7 +2,8 @@
   "site": {
     "title": "BranchingProcess Lab",
     "subtitle": "Lean formalization and executable intuition",
-    "repository": "https://github.com/maix00/BranchingProcess"
+    "repository": "https://github.com/maix00/BranchingProcess",
+    "sourceRevision": "a0182c7c46fa32930ce221b019e88eea05035d72"
   },
   "navigation": [
     {
@@ -31,9 +32,9 @@
       "id": "walk-of-increments",
       "kind": "definition",
       "title": "Walk.ofIncrements",
-      "leanName": "Combinatorics.Branching.Walk.ofIncrements",
-      "module": "Combinatorics.BranchingWalk.Walk.Basic",
-      "source": "Combinatorics/BranchingWalk/Walk/Basic.lean",
+      "leanName": "BranchProc.Combinatorics.Branching.Walk.ofIncrements",
+      "module": "BranchProc.Combinatorics.BranchingWalk.Walk.Basic",
+      "source": "BranchProc/Combinatorics/BranchingWalk/Walk/Basic.lean",
       "status": "verified",
       "tags": [
         "walk",
@@ -44,17 +45,17 @@
       "summary": "Builds a one-branch walk from an initial position and a sequence of increments.",
       "proof": "The construction is computational: the unique child slot at generation n reads increment n.",
       "dependencies": [
-        "Combinatorics.Branching.Walk.singletonStep",
-        "Combinatorics.Branching.Walk.stepFieldOfIncrements"
+        "BranchProc.Combinatorics.Branching.Walk.singletonStep",
+        "BranchProc.Combinatorics.Branching.Walk.stepFieldOfIncrements"
       ]
     },
     {
       "id": "walk-position",
       "kind": "theorem",
       "title": "Walk.position_lineNode",
-      "leanName": "Combinatorics.Branching.Walk.position_lineNode",
-      "module": "Combinatorics.BranchingWalk.Walk.Basic",
-      "source": "Combinatorics/BranchingWalk/Walk/Basic.lean",
+      "leanName": "BranchProc.Combinatorics.Branching.Walk.position_lineNode",
+      "module": "BranchProc.Combinatorics.BranchingWalk.Walk.Basic",
+      "source": "BranchProc/Combinatorics/BranchingWalk/Walk/Basic.lean",
       "status": "verified",
       "tags": [
         "walk",
@@ -70,17 +71,17 @@
         "rewrite the new position as the previous position plus one increment"
       ],
       "dependencies": [
-        "Combinatorics.Branching.Walk.ofIncrements",
-        "Combinatorics.Branching.Walk.displaceWith_lineNode"
+        "BranchProc.Combinatorics.Branching.Walk.ofIncrements",
+        "BranchProc.Combinatorics.Branching.Walk.displaceWith_lineNode"
       ]
     },
     {
       "id": "surviving-particles",
       "kind": "definition",
       "title": "survivingParticlesAt",
-      "leanName": "Combinatorics.Branching.survivingParticlesAt",
-      "module": "Combinatorics.BranchingWalk.Basic.Survival.Basic",
-      "source": "Combinatorics/BranchingWalk/Basic/Survival/Basic.lean",
+      "leanName": "BranchProc.Combinatorics.Branching.survivingParticlesAt",
+      "module": "BranchProc.Combinatorics.BranchingWalk.Basic.Survival.Basic",
+      "source": "BranchProc/Combinatorics/BranchingWalk/Basic/Survival/Basic.lean",
       "status": "verified",
       "tags": [
         "branching",
@@ -91,17 +92,17 @@
       "summary": "The generation slice of the realized genealogy, independent of the visualization.",
       "proof": "The set is a deterministic slice of survivingParticles; different generations are disjoint.",
       "dependencies": [
-        "Combinatorics.Branching.survivingParticles",
-        "Combinatorics.UlamHarris.generation"
+        "BranchProc.Combinatorics.Branching.survivingParticles",
+        "BranchProc.Combinatorics.UlamHarris.generation"
       ]
     },
     {
       "id": "finite-step-corridor",
       "kind": "definition",
       "title": "FiniteStepCorridor",
-      "leanName": "Skorokhod.PathClass.StepCorridor.FiniteStepCorridor",
-      "module": "Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Basic",
-      "source": "Topology/Cadlag/Skorokhod/PathClass/StepCorridor/Basic.lean",
+      "leanName": "BranchProc.Skorokhod.PathClass.StepCorridor.FiniteStepCorridor",
+      "module": "BranchProc.Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Basic",
+      "source": "BranchProc/Topology/Cadlag/Skorokhod/PathClass/StepCorridor/Basic.lean",
       "status": "verified",
       "tags": [
         "step-corridor",
@@ -112,17 +113,17 @@
       "summary": "A finite-step upper and lower boundary defining a strict corridor for cadlag paths.",
       "proof": "The source's M₁ corridor set requires the path to start at zero and stay strictly between both boundaries.",
       "dependencies": [
-        "Skorokhod.PathClass.StepCorridor.StepBoundary",
-        "Skorokhod.PathClass.StepCorridor.FiniteStepCorridor.toSet"
+        "BranchProc.Skorokhod.PathClass.StepCorridor.StepBoundary",
+        "BranchProc.Skorokhod.PathClass.StepCorridor.FiniteStepCorridor.toSet"
       ]
     },
     {
       "id": "step-corridor-class",
       "kind": "theorem",
       "title": "isStepCorridor_corridorSet",
-      "leanName": "Skorokhod.PathClass.StepCorridor.isStepCorridor_corridorSet",
-      "module": "Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Basic",
-      "source": "Topology/Cadlag/Skorokhod/PathClass/StepCorridor/Basic.lean",
+      "leanName": "BranchProc.Skorokhod.PathClass.StepCorridor.isStepCorridor_corridorSet",
+      "module": "BranchProc.Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Basic",
+      "source": "BranchProc/Topology/Cadlag/Skorokhod/PathClass/StepCorridor/Basic.lean",
       "status": "verified",
       "tags": [
         "step-corridor",
@@ -138,17 +139,17 @@
         "close by reflexivity"
       ],
       "dependencies": [
-        "Skorokhod.PathClass.StepCorridor.IsStepCorridor",
-        "Skorokhod.PathClass.StepCorridor.FiniteStepCorridor.toSet"
+        "BranchProc.Skorokhod.PathClass.StepCorridor.IsStepCorridor",
+        "BranchProc.Skorokhod.PathClass.StepCorridor.FiniteStepCorridor.toSet"
       ]
     },
     {
       "id": "continuous-admissible-energy",
       "kind": "definition",
       "title": "ContinuousAdmissibleStepCorridor.energy",
-      "leanName": "Skorokhod.PathClass.StepCorridor.ContinuousAdmissibleStepCorridor.energy",
-      "module": "MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Energy",
-      "source": "MeasureTheory/Measure/CadlagPath/PathClass/StepCorridor/Energy.lean",
+      "leanName": "BranchProc.Skorokhod.PathClass.StepCorridor.ContinuousAdmissibleStepCorridor.energy",
+      "module": "BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Energy",
+      "source": "BranchProc/MeasureTheory/Measure/CadlagPath/PathClass/StepCorridor/Energy.lean",
       "status": "verified",
       "tags": [
         "step-corridor",
@@ -159,8 +160,8 @@
       "summary": "The corridor width energy used by the path-class rate layer.",
       "proof": "The implementation is an extended-real integral; finite step boundaries reduce it to finitely many level cells.",
       "dependencies": [
-        "Skorokhod.PathClass.StepCorridor.widthCost",
-        "Skorokhod.PathClass.StepCorridor.StepBoundary.eval"
+        "BranchProc.Skorokhod.PathClass.StepCorridor.widthCost",
+        "BranchProc.Skorokhod.PathClass.StepCorridor.StepBoundary.eval"
       ]
     }
   ],

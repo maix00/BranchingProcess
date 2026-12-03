@@ -7,7 +7,9 @@ Authors: WANG Yiyang
 module
 
 public import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.Theorem
-public import Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.StoppingSubtrees.Vector.Factorization
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.StoppingSubtrees.Vector.Factorization
+
+open BranchProc
 
 /-!
 # Uniform endpoint upper bound for a short stopping-time window
@@ -30,21 +32,21 @@ with Infinite Offspring* (Fudan University, 2026), Chapter 4, Theorem 1.1,
 case $a=0$.
 -/
 
-open Filter MeasureTheory ProbabilityTheory
-open scoped ENNReal Topology
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open scoped _root_.ENNReal _root_.Topology
 
 @[expose] public section
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
 
-open Combinatorics.Branching Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 
 /-- The polynomial upper bound is uniform over the remaining horizons at the
 restart time in Theorem 1.1 of Wang Yiyang, *Asymptotic Speed of the N-Branching

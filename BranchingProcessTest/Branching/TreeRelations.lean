@@ -1,5 +1,11 @@
-import Combinatorics.UlamHarris.Relation
-import Combinatorics.UlamHarris.Tree.Graph.IsTree
+module
+
+public import BranchProc.Combinatorics.UlamHarris.Relation
+public import BranchProc.Combinatorics.UlamHarris.Tree.Graph.IsTree
+
+open BranchProc
+
+@[expose] public section
 
 /-!
 # Address-level tree relation regression checks
@@ -8,7 +14,7 @@ These examples record the parent-to-child direction and the graph projection
 contract independently of any historical relation name.
 -/
 
-open Combinatorics.UlamHarris
+open _root_.BranchProc.Combinatorics.UlamHarris
 
 example {α : Type*} (parent : TreeNode α) (i : α) :
     TreeNode.IsChild parent (parent ++ [i]) :=

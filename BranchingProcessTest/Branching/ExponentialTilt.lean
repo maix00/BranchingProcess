@@ -1,10 +1,16 @@
-import Probability.RandomMeasure.ExponentialTilt
-import Probability.MeasureTheory.Moments.Tilted
-import Probability.BranchingRandomWalk.Spine.PointMeasure.Basic
-import Probability.BranchingRandomWalk.Spine.Tilted.Marked
+module
 
-open MeasureTheory ProbabilityTheory Combinatorics.Branching
-open scoped ENNReal
+public import BranchProc.Probability.RandomMeasure.ExponentialTilt
+public import BranchProc.Probability.MeasureTheory.Moments.Tilted
+public import BranchProc.Probability.BranchingRandomWalk.Spine.PointMeasure.Basic
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.Marked
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching
+open scoped _root_.ENNReal
 
 -- BRW.pdf, Chapter II, p. 25, Exercise 5: both exponential parameters
 -- enter only through integrability. Even the base measure need not be finite.
@@ -51,14 +57,14 @@ example : IsProbabilityMeasure
   apply BranchingRandomWalk.Spine.tiltedPotentialLaw_isProbability
   simp [totalPotentialWeight, realizedPotentialWeight, survive]
 
-#print axioms ProbabilityTheory.cgf_tilted
-#print axioms ProbabilityTheory.RandomMeasure.tiltedLaw_eq_weightedImage_bind
-#print axioms ProbabilityTheory.RandomMeasure.lintegral_tiltedLaw_exp_mul
-#print axioms ProbabilityTheory.RandomMeasure.withDensity_tiltedLaw
-#print axioms ProbabilityTheory.RandomMeasure.tilted_tiltedLaw_zero
-#print axioms ProbabilityTheory.RandomMeasure.lintegral_tiltedLaw_cancel
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.tiltedFamilyChildLaw_isProbability
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.tiltedPotentialLaw_isProbability
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.tiltedMarkedPotentialLaw_isProbability
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.pointMeasure_hasNormalization
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.pointMeasure_tiltedLaw_isProbability
+#print axioms BranchProc.ProbabilityTheory.cgf_tilted
+#print axioms BranchProc.ProbabilityTheory.RandomMeasure.tiltedLaw_eq_weightedImage_bind
+#print axioms BranchProc.ProbabilityTheory.RandomMeasure.lintegral_tiltedLaw_exp_mul
+#print axioms BranchProc.ProbabilityTheory.RandomMeasure.withDensity_tiltedLaw
+#print axioms BranchProc.ProbabilityTheory.RandomMeasure.tilted_tiltedLaw_zero
+#print axioms BranchProc.ProbabilityTheory.RandomMeasure.lintegral_tiltedLaw_cancel
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedFamilyChildLaw_isProbability
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedPotentialLaw_isProbability
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedMarkedPotentialLaw_isProbability
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pointMeasure_hasNormalization
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pointMeasure_tiltedLaw_isProbability

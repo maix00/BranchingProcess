@@ -24,8 +24,8 @@ N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
 Theorem 1.2.
 -/
 
-open MeasureTheory Filter
-open scoped ENNReal Topology
+open _root_.MeasureTheory  _root_.Filter
+open scoped _root_.ENNReal _root_.Topology
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed.Speed
 

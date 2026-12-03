@@ -4,10 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.Levy.DomainOfAttraction.PathLaw
+module
 
-open Filter MeasureTheory ProbabilityTheory Set
-open scoped ENNReal NNReal Topology
+public import BranchProc.Probability.Process.Levy.DomainOfAttraction.PathLaw
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Set
+open scoped _root_.ENNReal _root_.NNReal _root_.Topology
 
 /-!
 The index-one call has only the original scalar attraction and sine-centering
@@ -47,12 +53,12 @@ example (μ : ℕ → ProbabilityMeasure (CadlagPath unitInterval ℝ))
   obtain ⟨N, g, hg, hN⟩ := hlevel ε hε η hη
   exact ⟨g, hg, eventually_atTop.2 ⟨N, hN⟩⟩
 
-#print axioms Skorokhod.OscillationBoundedOnPartition.norm_le_of_uniformGrid
-#print axioms MeasureTheory.exists_uniform_oscillationPartitions_of_eventual_levelBounds
-#print axioms MeasureTheory.isTightMeasureSet_range_of_evalTight_of_eventual_partitionBounds
-#print axioms ProbabilityTheory.HasIndepIncrements.measure_partitionFailure_le_of_shortMaximum
-#print axioms ProbabilityTheory.HasIndepIncrements.pathLaw_partitionFailure_le_of_shortMaximum
-#print axioms ProbabilityTheory.IsLevyProcess.exists_eventually_partitionBound_of_attraction
-#print axioms ProbabilityTheory.IsLevyProcess.exists_uniform_partitionSequence_of_attraction
-#print axioms ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_attraction
-#print axioms ProbabilityTheory.IsLevyProcess.tendsto_normalizedPathLaw_of_stable_attraction
+#print axioms BranchProc.Skorokhod.OscillationBoundedOnPartition.norm_le_of_uniformGrid
+#print axioms BranchProc.MeasureTheory.exists_uniform_oscillationPartitions_of_eventual_levelBounds
+#print axioms BranchProc.MeasureTheory.isTightMeasureSet_range_of_evalTight_of_eventual_partitionBounds
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.measure_partitionFailure_le_of_shortMaximum
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.pathLaw_partitionFailure_le_of_shortMaximum
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.exists_eventually_partitionBound_of_attraction
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.exists_uniform_partitionSequence_of_attraction
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_attraction
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.tendsto_normalizedPathLaw_of_stable_attraction

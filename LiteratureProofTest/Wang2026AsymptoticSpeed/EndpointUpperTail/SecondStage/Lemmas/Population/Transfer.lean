@@ -11,10 +11,12 @@ import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondS
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Lemmas.Population.Embedding
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Tube
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.Population.RestartedWindow
-import all Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Drawdown.Large
-import all Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.SelectedFamily
-import all Probability.BranchingRandomWalk.Population.Processes.Causal.RelativePosition.Real
-import all Probability.BranchingRandomWalk.Spine.Path.ManyToOne.Event
+import all BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Drawdown.Large
+import all BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.SelectedFamily
+import all BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.RelativePosition.Real
+import all BranchProc.Probability.BranchingRandomWalk.Spine.Path.ManyToOne.Event
+
+open BranchProc
 
 /-!
 # Pathwise population transfer through the second-stage corridor
@@ -35,21 +37,21 @@ Chapter 3, Lemma 3.5 of WANG Yiyang, *Asymptotic Speed of the N-Branching
 Random Walk with Infinite Offspring*.
 -/
 
-open MeasureTheory ProbabilityTheory
-open scoped ENNReal
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open scoped _root_.ENNReal
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
 open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
-open Asymptotics
+open _root_.Asymptotics
 
-open Combinatorics.Branching
-open Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk
-open ProbabilityTheory.BranchingRandomWalk.RootIndexed
-open ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.Combinatorics.Branching
+open _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 open ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
 
 /-- If the selected BRW slice at the first cutoff has at least `K` particles and

@@ -1,4 +1,10 @@
-import Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Transfer
+module
+
+public import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Transfer
+
+open BranchProc
+
+@[expose] public section
 
 #check ProbabilityTheory.IsStableClockProcessLaw.measure_stableProcessTube_eq_rationalRangeProbability
-#print axioms ProbabilityTheory.IsStableClockProcessLaw.measure_stableProcessTube_eq_rationalRangeProbability
+#print axioms BranchProc.ProbabilityTheory.IsStableClockProcessLaw.measure_stableProcessTube_eq_rationalRangeProbability

@@ -1,10 +1,18 @@
-import Analysis.Asymptotics.Sequence.NegativeRatio
-import Probability.Process.RandomWalk.Path.Block.Corridor.Measure
-import Probability.Sequence.IID.Blocks.FiniteCover
-import Probability.Sequence.IID.Blocks.Prefix
+module
 
-#print axioms MeasureTheory.measure_mul_le_card_mul_of_finite_cover
-#print axioms ProbabilityTheory.iidSequenceLaw_measure_prefix_inter_block_eq_mul
-#print axioms ProbabilityTheory.RandomWalk.measurableSet_inOpenPartialSumCorridorEndsIn
-#print axioms ProbabilityTheory.iidSequenceLaw_measure_mul_le_card_mul_of_finite_block_cover
-#print axioms Asymptotics.eventually_one_sub_le_log_ratio_of_mul_bound
+public import BranchProc.MeasureTheory.OuterMeasure.Finite.Cover
+
+public import BranchProc.Analysis.Asymptotics.Sequence.NegativeRatio
+public import BranchProc.Probability.Process.RandomWalk.Path.Block.Corridor.Measure
+public import BranchProc.Probability.Sequence.IID.Blocks.FiniteCover
+public import BranchProc.Probability.Sequence.IID.Blocks.Prefix
+
+open BranchProc
+
+@[expose] public section
+
+#print axioms BranchProc.MeasureTheory.measure_mul_le_card_mul_of_finite_cover
+#print axioms BranchProc.ProbabilityTheory.iidSequenceLaw_measure_prefix_inter_block_eq_mul
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measurableSet_inOpenPartialSumCorridorEndsIn
+#print axioms BranchProc.ProbabilityTheory.iidSequenceLaw_measure_mul_le_card_mul_of_finite_block_cover
+#print axioms BranchProc.Asymptotics.eventually_one_sub_le_log_ratio_of_mul_bound

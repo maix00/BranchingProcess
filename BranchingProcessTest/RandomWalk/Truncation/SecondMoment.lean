@@ -4,7 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.RandomWalk.Path.Truncation.Maximal.SecondMoment
+module
+
+public import BranchProc.Probability.Process.RandomWalk.Path.Truncation.Maximal.SecondMoment
+
+open BranchProc
+
+@[expose] public section
 
 /-!
 # Infinite-variance truncation estimate API checks
@@ -13,8 +19,8 @@ These checks ensure the second-moment truncation estimate requires no global
 second moment of the original increment law and introduces no project axioms.
 -/
 
-open MeasureTheory ProbabilityTheory
-open ProbabilityTheory.RandomWalk
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
 
 example (ν : Measure ℝ) [IsProbabilityMeasure ν] (radius : ℝ) :
     (∫ x, truncatedIncrement radius x ^ 2 ∂ν) =
@@ -51,7 +57,7 @@ example (ν : Measure ℝ) [IsProbabilityMeasure ν]
   measure_exists_block_exists_abs_ge_le_of_shiftedTruncation_second_bounded
     ν blocks length hgap
 
-#print axioms ProbabilityTheory.RandomWalk.integral_truncatedIncrement_sq_eq_truncatedSecondMoment
-#print axioms ProbabilityTheory.RandomWalk.maximal_ineq_sq_blockSum_centeredTruncated_bounded
-#print axioms ProbabilityTheory.RandomWalk.measure_exists_block_exists_abs_ge_le_of_truncation_second_bounded
-#print axioms ProbabilityTheory.RandomWalk.measure_exists_block_exists_abs_ge_le_of_shiftedTruncation_second_bounded
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.integral_truncatedIncrement_sq_eq_truncatedSecondMoment
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.maximal_ineq_sq_blockSum_centeredTruncated_bounded
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_exists_block_exists_abs_ge_le_of_truncation_second_bounded
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_exists_block_exists_abs_ge_le_of_shiftedTruncation_second_bounded

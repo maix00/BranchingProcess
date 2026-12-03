@@ -36,18 +36,18 @@ class VerificationTests(unittest.TestCase):
                 loader.assert_not_called()
 
     def test_related_lean_plan_loads_owned_graph_once(self):
-        path = 'Analysis/Owner.lean'
+        path = 'BranchProc/Analysis/Owner.lean'
         old = 'lemma ok : True := by trivial\n'
         new = old.replace('trivial', 'exact True.intro')
-        loader = unittest.mock.Mock(return_value=({'Analysis.Owner': []}, []))
+        loader = unittest.mock.Mock(return_value=({'BranchProc.Analysis.Owner': []}, []))
         scope, _, steps, info = checks.plan_checks(self.args(), [path], {path: old}, {path: new}, loader)
         self.assertEqual(scope, 'related')
         self.assertEqual(info['module_count'], 1)
         loader.assert_called_once_with(checks.ROOT)
-        self.assertEqual(steps[0], ('build', ['lake', 'build', 'Analysis.Owner']))
+        self.assertEqual(steps[0], ('build', ['lake', 'build', 'BranchProc.Analysis.Owner']))
 
     def test_import_parse_failure_cannot_silently_select_partial_checks(self):
-        path = 'Analysis/Owner.lean'
+        path = 'BranchProc/Analysis/Owner.lean'
         source = 'lemma ok : True := by trivial\n'
         loader = unittest.mock.Mock(return_value=({}, ['invalid owned header']))
         scope, reasons, _, info = checks.plan_checks(
@@ -92,7 +92,7 @@ class VerificationTests(unittest.TestCase):
     def test_theorem_proof_change_preserves_local_scope(self):
         old = 'theorem one : 1 = 1 := by rfl\n'
         new = 'theorem one : 1 = 1 := by decide\n'
-        p = 'Analysis/Example.lean'
+        p = 'BranchProc/Analysis/Example.lean'
         self.assertEqual(checks.requires_full([p], {p: old}, {p: new}), [])
         self.assertEqual(checks.api_surface(old), checks.api_surface(
             old + 'private lemma helper : True := by trivial\n'))
@@ -100,24 +100,24 @@ class VerificationTests(unittest.TestCase):
     def test_unchanged_definition_does_not_escalate_adjacent_proof_edit(self):
         old = 'def value : ℕ := 1\n\nlemma one : 1 = 1 := by rfl\n'
         new = old.replace('by rfl', 'by decide')
-        p = 'Analysis/Example.lean'
+        p = 'BranchProc/Analysis/Example.lean'
         self.assertEqual(checks.requires_full([p], {p: old}, {p: new}), [])
         self.assertTrue(checks.requires_full([p], {p: old}, {p: old.replace(':= 1', ':= 2')}))
 
     def test_public_semantics_and_boundaries_escalate(self):
         old = 'theorem one (x : ℕ) : x = x := by rfl\n'
         for new in ['theorem one (x : ℤ) : x = x := by rfl\n',
-                    'import Analysis.Other\n' + old, '',
+                    'import BranchProc.Analysis.Other\n' + old, '',
                     'public section\n' + old, '@[simp]\n' + old]:
-            p = 'Analysis/Example.lean'
+            p = 'BranchProc/Analysis/Example.lean'
             self.assertTrue(checks.requires_full([p], {p: old}, {p: new}))
-        p = 'Analysis/Example.lean'
+        p = 'BranchProc/Analysis/Example.lean'
         self.assertTrue(checks.requires_full([p], {p: 'def x := 1'}, {p: 'def x := 2'}))
         for p in ['scripts/helper.py', '.github/workflows/build.yml', 'Vendor/Mathlib', 'lean-toolchain']:
             self.assertTrue(checks.requires_full([p], {}, {}))
 
     def test_attributed_multiline_signature_changes_require_full_checks(self):
-        path = 'Analysis/Example.lean'
+        path = 'BranchProc/Analysis/Example.lean'
         for attributes in ['@[simp]', '@[simp]\n@[congr]', '@[simp, fun_prop]']:
             old = attributes + ' theorem value_zero (x : ℕ)\n    (y : ℕ) : x = x := by rfl\n'
             new = old.replace('    (y : ℕ)', '    (_newAssumption : True)\n    (y : ℕ)')
@@ -127,7 +127,7 @@ class VerificationTests(unittest.TestCase):
                     {path: old.replace('by rfl', 'by decide')}), [])
 
     def test_attributed_definition_and_adjacent_proof_are_distinguished(self):
-        path = 'Analysis/Example.lean'
+        path = 'BranchProc/Analysis/Example.lean'
         old = '@[reducible] def value : ℕ := 1\n\n@[simp] theorem one : 1 = 1 := by rfl\n'
         self.assertTrue(checks.requires_full([path], {path: old}, {path: old.replace(':= 1', ':= 2')}))
         self.assertEqual(checks.requires_full([path], {path: old}, {path: old.replace('by rfl', 'by decide')}), [])
@@ -145,17 +145,17 @@ class VerificationTests(unittest.TestCase):
                 read_registry(p)
 
     def test_removed_module_reaches_stale_importers(self):
-        graph = {'Analysis.Client': ['Analysis.Removed'],
-                 'BranchingProcessTest.Client': ['Analysis.Client']}
-        self.assertEqual(checks.affected_modules(['Analysis/Removed.lean'], graph),
-                         {'Analysis.Removed', 'Analysis.Client', 'BranchingProcessTest.Client'})
+        graph = {'BranchProc.Analysis.Client': ['BranchProc.Analysis.Removed'],
+                 'BranchingProcessTest.Client': ['BranchProc.Analysis.Client']}
+        self.assertEqual(checks.affected_modules(['BranchProc/Analysis/Removed.lean'], graph),
+                         {'BranchProc.Analysis.Removed', 'BranchProc.Analysis.Client', 'BranchingProcessTest.Client'})
 
     def test_explicit_module_includes_dependent_modules(self):
-        graph = {'Analysis.Owner': [], 'Analysis.Client': ['Analysis.Owner']}
-        scope, _, steps = checks.make_plan(self.args(module=['Analysis.Owner']), [], {}, {}, graph)
+        graph = {'BranchProc.Analysis.Owner': [], 'BranchProc.Analysis.Client': ['BranchProc.Analysis.Owner']}
+        scope, _, steps = checks.make_plan(self.args(module=['BranchProc.Analysis.Owner']), [], {}, {}, graph)
         self.assertEqual(scope, 'related')
         build = next(command for name, command in steps if name == 'build')
-        self.assertIn('Analysis.Client', build)
+        self.assertIn('BranchProc.Analysis.Client', build)
         self.assertNotIn(['lake', 'build'], [c for _, c in steps])
 
     def test_full_override_and_literature_are_distinct(self):

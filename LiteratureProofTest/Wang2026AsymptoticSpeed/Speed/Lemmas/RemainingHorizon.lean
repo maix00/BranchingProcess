@@ -4,11 +4,19 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointConvergence
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.PositiveMoment.Closure
-import Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.StoppingSubtrees.Vector.Expectation
-import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.TrialRoots
-import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.Lemmas.TrialCount
+module
+
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Splits
+
+public import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointConvergence
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.PositiveMoment.Closure
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.StoppingSubtrees.Vector.Expectation
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.TrialRoots
+import all BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.Lemmas.TrialCount
+
+open BranchProc
+
+@[expose] public section
 
 /-!
 # Endpoint moments after a successful entrance
@@ -32,19 +40,19 @@ This is the uniform remaining-horizon use of Theorem 1.1 in Wang Yiyang,
 (Fudan University, 2026), Theorem 1.2.
 -/
 
-open Filter MeasureTheory ProbabilityTheory
-open scoped ENNReal Topology
+open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open scoped _root_.ENNReal _root_.Topology
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed.Speed
 
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
-open ProbabilityTheory.BranchingRandomWalk
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
-open LiteratureProofTest.Wang2026AsymptoticSpeed
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
+open _root_.LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open Combinatorics.Branching Combinatorics.UlamHarris
-open EndpointDeviation ProbabilityTheory.BranchingRandomWalk.Spine
-open SelectedPath SelectedPath.Completion SelectedPath.GrowthTrial SelectedPath.GrowthTrial.Population
+open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Population
 
 lemma eventually_endpointMean_sub_horizon_le
     (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
@@ -167,7 +175,7 @@ lemma exists_firstSuccessfulTrial_remainingMean_le
       (∫ field, g i field ∂Q) ≤ -a + (Real.pi ^ 2 / 2) * sigma ^ 2 * t + ε := by
     have hpres := RootIndexed.StepField.measurePreserving_first μ (m n)
     have heq : (∫ field, g i (RootIndexed.StepField.first (m n) field) ∂P) =
-        ∫ field, g i field ∂Q := hpres.integral_comp_of_integrable (hint i)
+        ∫ field, g i field ∂Q := BranchProc.MeasureTheory.MeasurePreserving.integral_comp_of_integrable (hφ := hpres) (hint i)
     rw [← heq]
     exact hn i hi
   have hA : MeasurableSet[hτ.measurableSpace] A :=

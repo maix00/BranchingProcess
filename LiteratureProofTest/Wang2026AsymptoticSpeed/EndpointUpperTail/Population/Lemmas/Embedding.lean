@@ -6,14 +6,16 @@ Authors: WANG Yiyang
 
 module
 
-import Combinatorics.UlamHarris.Relation
+import BranchProc.Combinatorics.UlamHarris.Relation
 
-import Probability.BranchingRandomWalk.Spine.Path.ManyToOne.Event
-import Probability.BranchingRandomWalk.Spine.Tube.MRCA.Expansion
+import BranchProc.Probability.BranchingRandomWalk.Spine.Path.ManyToOne.Event
+import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.MRCA.Expansion
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.Population.RestartedWindow
-import Probability.BranchingRandomWalk.Selection.NSelection.Admissible.Real
-import Probability.BranchingRandomWalk.Population.Processes.Causal.Path.Window
-import Probability.Process.Path.Restart.Basic
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Admissible.Real
+import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Path.Window
+import BranchProc.Probability.Process.Path.Restart.Basic
+
+open BranchProc
 
 /-!
 # Embedding first-stage corridor successes into the selected BRW population
@@ -68,21 +70,21 @@ Explicitly,
   \]
 -/
 
-open MeasureTheory
-open scoped ENNReal BigOperators
+open _root_.MeasureTheory
+open scoped _root_.ENNReal _root_.BigOperators
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
-open Asymptotics
+open _root_.Asymptotics
 
-open Combinatorics.Branching
-open Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk
-open ProbabilityTheory.BranchingRandomWalk.Spine
-open ProbabilityTheory.RandomWalk
-open ProbabilityTheory.Process.Path
+open _root_.BranchProc.Combinatorics.Branching
+open _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
+open _root_.BranchProc.ProbabilityTheory.Process.Path
 
 /-- The first-stage affine corridor is exactly the root-relative part of the
 restarted schedule through the cutoff. -/

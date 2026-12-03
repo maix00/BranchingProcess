@@ -4,11 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.Levy.DomainOfAttraction.Corridor.InverseTime
-import Probability.Process.Path.Regularity.RightContinuous
+module
 
-open Filter MeasureTheory ProbabilityTheory Skorokhod Set
-open scoped NNReal Topology
+public import BranchProc.Probability.Process.Levy.DomainOfAttraction.Corridor.InverseTime
+public import BranchProc.Probability.Process.Path.Regularity.RightContinuous
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Skorokhod _root_.Set
+open scoped _root_.NNReal _root_.Topology
 
 /-!
 Right-continuous coordinatewise modifications are compared under an arbitrary
@@ -91,18 +97,18 @@ example {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   h.corridor_probability_bounds_on_inverseScale ν μ hν hY hDOA
     (by intro hh; norm_num at hh) hinverse hscale ha
 
-#print axioms IsRightContinuous.comp_monotone_continuous
-#print axioms IsRightContinuous.range_subset_of_dense
-#print axioms IsRightContinuous.eq_of_eqOn_dense
-#print axioms Skorokhod.rangeInClosedInterval_subset_rangeInOpenInterval
-#print axioms ProbabilityTheory.indist_of_ae_eq_of_rightContinuous
-#print axioms ProbabilityTheory.ae_isCadlag_of_rightContinuous_modification
-#print axioms MeasureTheory.Measure.countable_centeredCorridorBoundary
-#print axioms MeasureTheory.ProbabilityMeasure.centeredCorridor_probability_bounds_of_tendsto_scale_of_lt
-#print axioms MeasureTheory.ProbabilityMeasure.dense_tendsto_measure_centeredCorridor
-#print axioms ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_stable_attraction
-#print axioms ProbabilityTheory.IsLevyProcess.exists_countable_exceptionalWidths_corridor_of_stable_attraction
+#print axioms BranchProc.IsRightContinuous.comp_monotone_continuous
+#print axioms BranchProc.IsRightContinuous.range_subset_of_dense
+#print axioms BranchProc.IsRightContinuous.eq_of_eqOn_dense
+#print axioms BranchProc.Skorokhod.rangeInClosedInterval_subset_rangeInOpenInterval
+#print axioms BranchProc.ProbabilityTheory.indist_of_ae_eq_of_rightContinuous
+#print axioms BranchProc.ProbabilityTheory.ae_isCadlag_of_rightContinuous_modification
+#print axioms BranchProc.MeasureTheory.Measure.countable_centeredCorridorBoundary
+#print axioms BranchProc.MeasureTheory.ProbabilityMeasure.centeredCorridor_probability_bounds_of_tendsto_scale_of_lt
+#print axioms BranchProc.MeasureTheory.ProbabilityMeasure.dense_tendsto_measure_centeredCorridor
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_stable_attraction
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.exists_countable_exceptionalWidths_corridor_of_stable_attraction
 
-#print axioms ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_scaled_rangeInOpenInterval
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.isSlowlyVarying_stableSlowVariation_of_strictStable
-#print axioms ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_on_inverseScale
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_scaled_rangeInOpenInterval
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.isSlowlyVarying_stableSlowVariation_of_strictStable
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_on_inverseScale

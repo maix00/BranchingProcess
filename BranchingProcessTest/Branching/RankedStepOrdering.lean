@@ -1,8 +1,16 @@
-import Probability.BranchingRandomWalk.Step.Ordering.Law
-import Mathlib.Tactic.Linarith
+module
 
-open Combinatorics.Branching Combinatorics.Selection.NSelection
-open MeasureTheory
+public import BranchProc.MeasureTheory.Selection.NSelection.Enumeration
+
+public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Law
+public import Mathlib.Tactic.Linarith
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.Selection.NSelection
+open _root_.MeasureTheory
 
 namespace BranchingProcessTest.RankedStepOrdering
 
@@ -113,29 +121,29 @@ example (n : ℕ) : constantLaw.ordering constantStep n = some 7 := by
 
 end BranchingProcessTest.RankedStepOrdering
 
-#print axioms Combinatorics.Selection.NSelection.IsFirstNBy.rankBy_eq_ncard
-#print axioms Combinatorics.Selection.NSelection.enumerateBy
-#print axioms Combinatorics.Selection.NSelection.enumerateBy_eq_some_iff
-#print axioms Combinatorics.Selection.NSelection.enumerateBy_eq_none_of_not_lowerFinite
-#print axioms Combinatorics.Selection.NSelection.mem_prefix_iff_enumerateBy
-#print axioms Combinatorics.Selection.NSelection.enumerateBy_covers
-#print axioms Combinatorics.Selection.NSelection.enumerateBy_index_unique
-#print axioms Combinatorics.Selection.NSelection.enumerateBy_key_lt
-#print axioms Combinatorics.Selection.NSelection.enumerateBy_eq_none_iff_of_finite
-#print axioms Combinatorics.Selection.NSelection.enumerateBy_ne_none_of_infinite
-#print axioms Combinatorics.Selection.NSelection.enumerateBy_ne_none_of_le
-#print axioms Combinatorics.Selection.NSelection.enumerateBy_tsum
-#print axioms Combinatorics.Selection.NSelection.measurable_enumerateBy
-#print axioms Combinatorics.Branching.Step.ranked
-#print axioms Combinatorics.Branching.Step.ranked_eq_some_iff
-#print axioms Combinatorics.Branching.Step.ranked_eq_none_of_not_lowerFinite
-#print axioms Combinatorics.Branching.Step.ranked_covers
-#print axioms Combinatorics.Branching.Step.ranked_siblingClosed
-#print axioms Combinatorics.Branching.Step.ranked_isOrderedBy
-#print axioms Combinatorics.Branching.Step.ranked_measurable
-#print axioms Combinatorics.Branching.Step.ranked_eq_none_iff
-#print axioms Combinatorics.Branching.Step.ranked_eq_none_iff_of_finite
-#print axioms Combinatorics.Branching.Step.ranked_pointMeasure
+#print axioms BranchProc.Combinatorics.Selection.NSelection.IsFirstNBy.rankBy_eq_ncard
+#print axioms BranchProc.Combinatorics.Selection.NSelection.enumerateBy
+#print axioms BranchProc.Combinatorics.Selection.NSelection.enumerateBy_eq_some_iff
+#print axioms BranchProc.Combinatorics.Selection.NSelection.enumerateBy_eq_none_of_not_lowerFinite
+#print axioms BranchProc.Combinatorics.Selection.NSelection.mem_prefix_iff_enumerateBy
+#print axioms BranchProc.Combinatorics.Selection.NSelection.enumerateBy_covers
+#print axioms BranchProc.Combinatorics.Selection.NSelection.enumerateBy_index_unique
+#print axioms BranchProc.Combinatorics.Selection.NSelection.enumerateBy_key_lt
+#print axioms BranchProc.Combinatorics.Selection.NSelection.enumerateBy_eq_none_iff_of_finite
+#print axioms BranchProc.Combinatorics.Selection.NSelection.enumerateBy_ne_none_of_infinite
+#print axioms BranchProc.Combinatorics.Selection.NSelection.enumerateBy_ne_none_of_le
+#print axioms BranchProc.Combinatorics.Selection.NSelection.enumerateBy_tsum
+#print axioms BranchProc.Combinatorics.Selection.NSelection.measurable_enumerateBy
+#print axioms BranchProc.Combinatorics.Branching.Step.ranked
+#print axioms BranchProc.Combinatorics.Branching.Step.ranked_eq_some_iff
+#print axioms BranchProc.Combinatorics.Branching.Step.ranked_eq_none_of_not_lowerFinite
+#print axioms BranchProc.Combinatorics.Branching.Step.ranked_covers
+#print axioms BranchProc.Combinatorics.Branching.Step.ranked_siblingClosed
+#print axioms BranchProc.Combinatorics.Branching.Step.ranked_isOrderedBy
+#print axioms BranchProc.Combinatorics.Branching.Step.ranked_measurable
+#print axioms BranchProc.Combinatorics.Branching.Step.ranked_eq_none_iff
+#print axioms BranchProc.Combinatorics.Branching.Step.ranked_eq_none_iff_of_finite
+#print axioms BranchProc.Combinatorics.Branching.Step.ranked_pointMeasure
 
-#print axioms ProbabilityTheory.BranchingRandomWalk.MeasurableStepOrdering.ranked
-#print axioms ProbabilityTheory.BranchingRandomWalk.StepLaw.ranked
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.MeasurableStepOrdering.ranked
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.ranked

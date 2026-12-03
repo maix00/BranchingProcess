@@ -9,16 +9,16 @@ than the application that first needs it.
 
 | Domain | Owns | Examples |
 | --- | --- | --- |
-| `Combinatorics` | Deterministic trees, optional child steps, genealogies, and finite selections | `UlamHarris`, `BranchingWalk`, `TreeNode`, generic capacity-$N$ selectors |
-| `Algebra`, `Order`, `Analysis` | Deterministic paths, finite sums, grids, inequalities, scales, and asymptotics | `AdditivePath`, `UniformGrid`, `BlockScale` |
+| `BranchProc.Combinatorics` | Deterministic trees, optional child steps, genealogies, and finite selections | `UlamHarris`, `BranchingWalk`, `TreeNode`, generic capacity-$N$ selectors |
+| `Algebra`, `Order`, `BranchProc.Analysis` | Deterministic paths, finite sums, grids, inequalities, scales, and asymptotics | `BranchProc.AdditivePath`, `BranchProc.UniformGrid`, `BlockScale` |
 | `MeasureTheory` | Operations and properties of measures, measurable spaces, and integrals that do not require a probability model | convolution powers, Dirac sums, measurable random-selection mechanisms, finite-sum moment bounds, measure limits |
-| `Topology` | Path spaces, càdlàg geometry, and Skorokhod criteria | `CadlagPath`, oscillation and compactness criteria |
-| `Probability/Process/Path` | Generic discrete and continuous process-path operations that do not require a random-walk law | finite restart schedules, relative-window events, path restriction and first passage |
+| `Topology` | Path spaces, càdlàg geometry, and Skorokhod criteria | `BranchProc.CadlagPath`, oscillation and compactness criteria |
+| `BranchProc/Probability/Process/Path` | Generic discrete and continuous process-path operations that do not require a random-walk law | finite restart schedules, relative-window events, path restriction and first passage |
 | `Probability` | Laws, filtrations, independence, random processes, and almost-everywhere statements | IID sequences, random walks, Lévy and stable processes |
-| `Probability/BranchingProcess` | State-update offspring kernels, general state-tree laws, strong branching and local family-biased spines | `Offspring`, `State`, `Spine/LocalBias/StateChain` |
-| `Probability/BranchingRandomWalk` | Random branching models and their bridges to general process and measure interfaces | offspring fields, spines, selection and coupling |
+| `BranchProc/Probability/BranchingProcess` | State-update offspring kernels, general state-tree laws, strong branching and local family-biased spines | `Offspring`, `State`, `Spine/LocalBias/StateChain` |
+| `BranchProc/Probability/BranchingRandomWalk` | Random branching models and their bridges to general process and measure interfaces | offspring fields, spines, selection and coupling |
 
-`Combinatorics/UlamHarris/Relation.lean` owns structural root-preserving
+`BranchProc/Combinatorics/UlamHarris/Relation.lean` owns structural root-preserving
 ancestry (same root, prefix address), without a survival hypothesis.
 `UlamHarris/Line/Basic.lean` defines lines directly with Mathlib `IsAntichain`,
 including their root-fiber and generation characterizations. `Ray.lean` owns
@@ -31,8 +31,8 @@ objects and results. `BranchingWalk/Population/Line.lean` instantiates them
 for actual population generations. Random optional/stopping-line measurability
 conditions belong in the probability layer and are not part of `IsLine`.
 
-`Probability/Process/Tree/Line/` owns random-line information conditions,
-under `ProbabilityTheory.Tree`, independently of BRW dynamics. `Basic.lean`
+`BranchProc/Probability/Process/Tree/Line/` owns random-line information conditions,
+under `BranchProc.ProbabilityTheory.Tree`, independently of BRW dynamics. `Basic.lean`
 uses Mathlib's membership-generated measurable space on sets and reuses
 `RootIndexed.IsLine`. `IsOptionalLine` is the stopping criterion: for each
 fixed line ℓ, `{L ≼ ℓ}` belongs to its supplied information sigma algebra.
@@ -105,9 +105,9 @@ then identifies the full descendant-family product kernel with native
 `State/Descendants/Observed.lean` derives the original generation and
 stopping-generation conclusions from this interface. See
 `docs/architecture/OPTIONAL_LINE_BRANCHING_AUDIT.md` for scope and references.
-`MeasureTheory/Measure/Tails/Quadratic.lean` owns vanishing quadratic upper
+`BranchProc/MeasureTheory/Measure/Tails/Quadratic.lean` owns vanishing quadratic upper
 tails and their finite-second-moment perturbation invariance. The maximal
-finite-horizon consequence belongs to `Probability/Sequence/Maximal/`;
+finite-horizon consequence belongs to `BranchProc/Probability/Sequence/Maximal/`;
 it needs only common marginal laws, not independence or a branching model.
 `BranchingRandomWalk/Spine/Tilted/FamilyChild.lean` retains the raw family
 and distinguished child. `Tilted/Law.lean` derives the original scalar
@@ -123,11 +123,11 @@ truncates ordered child slots. These are different operations.
 See `docs/architecture/SPINAL_WEIGHT_TAIL_AUDIT.md` for the completed full-path,
 marked-corridor, endpoint and speed chains and the scope of auxiliary examples.
 The state-kernel spine construction belongs to
-`Probability/BranchingProcess/Spine/`. `Family/Joint.lean` owns the single
+`BranchProc/Probability/BranchingProcess/Spine/`. `Family/Joint.lean` owns the single
 joint family/selected-child bias; `Family/Marginals.lean` derives both
 marginals and `Family/Conditional.lean` derives conditional child selection.
 `Offspring/Mean.lean` owns the mean child kernel, and the independent native
-kernel density operation lives in `Probability/Kernel/DoobTransform/Basic.lean`.
+kernel density operation lives in `BranchProc/Probability/Kernel/DoobTransform/Basic.lean`.
 `DoobTransform/Composition.lean` owns weight cancellation and native kernel
 iteration; `Trajectory.lean` owns the finite-history endpoint density, and
 `Restriction.lean` owns the normalized kernel on `{0 < h < ∞}`. The generic
@@ -227,7 +227,7 @@ mixed-generation, reversible-coding and information-erasure examples belong
 only in `BranchingProcessTest/Branching/RandomLine.lean`.
 
 
-`Combinatorics/BranchingWalk/Basic/State/Recursion.lean` owns the single
+`BranchProc/Combinatorics/BranchingWalk/Basic/State/Recursion.lean` owns the single
 state-update recursion `stateAlong F β s v p`, with update
 `F : State → Mark → State`. Its optional observation `stateAlong?` uses the
 same recursion and the finite-path survival predicate; `stateTree` is the
@@ -240,22 +240,22 @@ recursor. The entry `Basic/State.lean` proves the additive interpretation
 `stateAlong_add` and gives the bundled walk's state operation.
 `MarkedTree/State.lean` constructs the realized state-marked tree. These are
 reusable constructions outside `Lemmas/`.
-`MeasureTheory/BranchingWalk/State.lean` owns coordinate measurability for
+`BranchProc/MeasureTheory/BranchingWalk/State.lean` owns coordinate measurability for
 arbitrary measurable initial states and mark fields.
-`MeasureTheory/BranchingWalk/MarkedTree.lean` proves measurability of the
+`BranchProc/MeasureTheory/BranchingWalk/MarkedTree.lean` proves measurability of the
 entire realized state-marked tree representation. Generation and ancestral-information
 observability bridges belong in
-`Probability/BranchingRandomWalk/Genealogy/RootIndexed/Field/State.lean`.
+`BranchProc/Probability/BranchingRandomWalk/Genealogy/RootIndexed/Field/State.lean`.
 The existing additive `position_measurable` specializes this update result.
 This deterministic interpretation does not impose a probability law or
 independence; a state-dependent branching kernel is a separate probabilistic
 model, not implied by the update map.
-`Probability/BranchingProcess/Offspring/Kernel.lean` owns the state-dependent
+`BranchProc/Probability/BranchingProcess/Offspring/Kernel.lean` owns the state-dependent
 indexed offspring kernel and its state-update and point-measure images. It
 uses Mathlib `Kernel` and `IsMarkovKernel` and the existing generic offspring
 point-measure interface, without depending on random-walk probability modules.
 
-`Probability/BranchingProcess/State/Generation.lean` constructs the actual
+`BranchProc/Probability/BranchingProcess/State/Generation.lean` constructs the actual
 state-dependent process by applying the offspring-state kernel independently
 to the present parents, then using Mathlib's Ionescu--Tulcea law. The root
 initial law is an arbitrary joint distribution, not necessarily a product.
@@ -281,7 +281,7 @@ The former independent-mark kernel definition and its public parallel family
 interface have been removed, without aliases.
 `Genealogy/Exploration/Abstract/State.lean` retains only the concrete raw-field
 conditional-law adapters, whose conclusions now use that same canonical kernel.
-Their namespace is `ProbabilityTheory.BranchingRandomWalk.Exploration.State`,
+Their namespace is `BranchProc.ProbabilityTheory.BranchingRandomWalk.Exploration.State`,
 with names `condExp_selectedTrees`, `condExp_stoppedTrees`, and
 `condExp_stoppedTrees_on_finite`. They condition on the full mark-field past,
 not only the state path, so their
@@ -294,16 +294,16 @@ The additive and potential-displacement measurability proofs likewise invoke
 
 | Interface | Owner and role |
 | --- | --- |
-| Doob transforms | `Probability/Kernel/DoobTransform/` owns kernel normalization, iteration, restriction to positive states and finite-path density laws. Branching spines call these interfaces. |
-| Restart schedules | `Probability/Process/Path/Restart/` owns model-independent schedules and observable path bounds; branching growth trials remain with their target model. |
-| Tree lines | `Combinatorics/UlamHarris/Line/` owns deterministic cuts; `Probability/Process/Tree/Line/` owns information and optionality. State-dependent branching supplies descendant-law specializations. |
-| Small-deviation entry | `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Theorems.lean` identifies the original numbered results; semantic owner modules contain their proofs and explicit hypotheses. |
-| Selected-population first split | `Probability/BranchingRandomWalk/Population/Processes/StepSelection/SplitTime/` owns the observable completion, selected sibling roots and their stopped descendant-law factorization for arbitrary finite selection rules. |
-| Endpoint and speed estimates | `Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/` and `Frontier/AsymptoticSpeed/` own the selected BRW results, not generic restart theory. |
-| First-N transition observations | `Combinatorics/Selection/NSelection/Mechanism/Infinite/ThresholdCount.lean` owns the exact capacity-capped extended-cardinality formula. `MeasureTheory/Selection/NSelection/CountingMeasure.lean` owns the finite selected-value measure, its measurability and batch-change law criterion. `Matching/ByRank.lean` derives its bijective-partner threshold comparison from this generic count theorem, without exact-capacity assumptions. These are observations of the existing selector, not another process or selector implementation. |
-| Ranked child ordering | Deterministic complete enumeration belongs to `Combinatorics/Selection/NSelection/Enumeration.lean`; its measurable operation to `MeasureTheory/Selection/NSelection/Enumeration.lean`; optional offspring marks, ordered output and complete point-measure preservation to `Combinatorics/BranchingWalk/Step/Ordering/Ranked.lean`. The domain is lower-finite keys, with an empty fallback; no second offspring law or probabilistic assumptions are introduced. `Probability/BranchingRandomWalk/Step/Ordering/Domain.lean` derives its a.e. validity from finite expected exponential weight at any negative parameter; `Step/Field/FiniteWeight.lean` lifts finite weight to all countably many field coordinates. Normalization is a derived specialization. |
-| Active offspring transition laws | `Combinatorics/BranchingWalk/Population/SelectedOffspring.lean` owns the counting-measure observation of the existing selector, including jointly measurable optional updates; total updates are `some`-valued special cases. `Step/Map.lean` owns partial mark mapping, from which total-map measurability is derived; `Step/Measure/PointMeasure.lean` similarly derives total point-measure mapping from the partial-map result. `Step/Ordering/Selection.lean` owns its raw/ordered independent-batch law identity, both at fixed states and jointly with random past states; only the latter integrates over a past-state law. `Population/Processes/Selected/Transition.lean` specializes existing independent-subtree branching to the actual full-candidate selected process on finite population cells. `Selected/Observation/CountingMeasure.lean` identifies the actual successor with that batch observation by the parent/child-address bijection. Parent bijections preserve the observation. `Mechanism/Finite/AtRank.lean` and its measurable owner retain missing ranks as `Option` values, and counting measures determine those optional values. No repaired run, front-N-slot process or new path recursion is introduced. The seven direct `Step/Ordering` files remain peer interfaces for the same ordering object. |
-| Selected-BRW ordering and physical-law speed | `Step/Ordering/Realization.lean` owns measurable legal-domain orderings; `Law.lean` adds a.e. raw-law validity and `StepLaw.ranked`. `Field.lean` lifts domain validity and identifies coordinatewise product laws. `Basic/Position/Affine.lean` owns realized displacement algebra; `Genealogy/RootIndexed/Field/Affine.lean` owns root-position covariance; `Population/Processes/Selected/{Map,Affine}.lean` owns actual selected-address identities. `Selection/NSelection/Law/Affine.lean` then identifies the actual endpoint trajectory-law pushforward. Sorting-versus-original selected-process law identification, not affine mark mapping, remains open; a whole-tree address relabeling is one possible route, not assumed necessary. See [audit](docs/architecture/NONCENTERED_SPEED_AUDIT.md). |
+| Doob transforms | `BranchProc/Probability/Kernel/DoobTransform/` owns kernel normalization, iteration, restriction to positive states and finite-path density laws. Branching spines call these interfaces. |
+| Restart schedules | `BranchProc/Probability/Process/Path/Restart/` owns model-independent schedules and observable path bounds; branching growth trials remain with their target model. |
+| Tree lines | `BranchProc/Combinatorics/UlamHarris/Line/` owns deterministic cuts; `BranchProc/Probability/Process/Tree/Line/` owns information and optionality. State-dependent branching supplies descendant-law specializations. |
+| Small-deviation entry | `BranchProc/Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Theorems.lean` identifies the original numbered results; semantic owner modules contain their proofs and explicit hypotheses. |
+| Selected-population first split | `BranchProc/Probability/BranchingRandomWalk/Population/Processes/StepSelection/SplitTime/` owns the observable completion, selected sibling roots and their stopped descendant-law factorization for arbitrary finite selection rules. |
+| Endpoint and speed estimates | `BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/` and `Frontier/AsymptoticSpeed/` own the selected BRW results, not generic restart theory. |
+| First-N transition observations | `BranchProc/Combinatorics/Selection/NSelection/Mechanism/Infinite/ThresholdCount.lean` owns the exact capacity-capped extended-cardinality formula. `BranchProc/MeasureTheory/Selection/NSelection/CountingMeasure.lean` owns the finite selected-value measure, its measurability and batch-change law criterion. `Matching/ByRank.lean` derives its bijective-partner threshold comparison from this generic count theorem, without exact-capacity assumptions. These are observations of the existing selector, not another process or selector implementation. |
+| Ranked child ordering | Deterministic complete enumeration belongs to `BranchProc/Combinatorics/Selection/NSelection/Enumeration.lean`; its measurable operation to `BranchProc/MeasureTheory/Selection/NSelection/Enumeration.lean`; optional offspring marks, ordered output and complete point-measure preservation to `BranchProc/Combinatorics/BranchingWalk/Step/Ordering/Ranked.lean`. The domain is lower-finite keys, with an empty fallback; no second offspring law or probabilistic assumptions are introduced. `BranchProc/Probability/BranchingRandomWalk/Step/Ordering/Domain.lean` derives its a.e. validity from finite expected exponential weight at any negative parameter; `Step/Field/FiniteWeight.lean` lifts finite weight to all countably many field coordinates. Normalization is a derived specialization. |
+| Actual selected-process laws | `Population/SelectedOffspring.lean` owns counting-measure and complete optional-rank observations of the same selector, with partial updates, active-parent embeddings and bijection special cases. `BranchProc/MeasureTheory/Measure/Prod.lean` integrates equal conditional observation laws jointly with a parameter. `Population/OffspringBatch.lean` integrates unused independent parent coordinates. `Step/Ordering/Selection.lean` derives both observations' raw/sorted laws from one point-measure comparison. `Selection/NSelection/Law/Transition.lean` is the native full-candidate position kernel; `Law/Ordering.lean` identifies the actual complete position and endpoint laws before/after local sorting. Actual-process owners are `Population/Processes/Selected/Transition.lean` (freshness) and `Selected/Observation/{CountingMeasure,Ranked,Transition,PathLaw}.lean` (successor identification, adaptation, all-past-event kernel identity and native path-law uniqueness). Empty/under-capacity populations and multiplicities are retained. No repaired process or same-old-address tree identity is introduced. |
+| Selected-BRW ordering and physical-law speed | `Step/Ordering/{Realization,Law,Field}.lean` owns measurable legal-domain orderings, a.e. validity and product laws. `Basic/Position/Affine.lean`, `Genealogy/RootIndexed/Field/Affine.lean` and `Population/Processes/Selected/{Map,Affine}.lean` own realized displacement and selected-address covariance. `Selection/NSelection/Law/Ordering.lean` closes actual raw/sorted position and endpoint trajectory-law equality. `Law/Nonempty.lean` gives a single probability-one event of nonextinction for every initial vector, with positive capacity/nonempty initial roots and only nonempty reproduction and finite physical left sublevels. `Law/Affine.lean` retains the fully general extinction-indicator covariance and derives simultaneous positive-affine identities and the ordinary linear trajectory law on that nonextinct process. Raw weak-hypothesis and noncentered limit assembly remain open; see [audit](docs/architecture/NONCENTERED_SPEED_AUDIT.md). |
 | Required regressions | `BranchingProcessTest/` tests production interfaces. The central registry owns expected axiom declarations. |
 | Reference arguments | `LiteratureProofTest/<CitationKey>/` preserves displaced reference-specific routes and support; production and required regressions cannot import it. Its CI is advisory. |
 
@@ -321,3 +321,22 @@ The additive and potential-displacement measurability proofs likewise invoke
 
 Update current responsibilities when ownership changes. Record historical reasons
 in an audit rather than appending another dated narrative to this file.
+
+## Dependency and public-entry migration
+
+The Palomar preparation branch replaces both Vendor gitlinks by public fixed Git
+requirements: canonical Mathlib and the compatible BrownianMotion fork, at the
+unchanged revisions in `lake-manifest.json`. Native Lake package checkouts live
+below `.lake/packages`; CI reads cache identities from the committed manifest
+before checkout. The coordinated `BranchProc` module/declaration migration is
+planned in [the module migration plan](docs/development/BRANCHPROC_MODULE_MIGRATION.md)
+and has not yet moved production files. The normative naming policy has one owner
+in the module conventions. Result verification projects remain with their
+bibliographic owners; they do not own duplicate production mathematics.
+
+The dependency provenance audit matched the canonical Mathlib commit's tree
+`6af598a89f622a3e57de7d0006101917a643308d` against the local pinned checkout.
+BrownianMotion's upstream parent `8fd8dc52830cdd07cf9cc8eadd533e284425fa6f`
+(tree `a2ee02b3a1c68ca34faf795aca65c6268d4f1ff6`) is publicly available in
+`RemyDegenne/brownian-motion`; its difference to the pinned fork commit is
+exactly `lake-manifest.json`, not Lean mathematics. License remains Apache-2.0.

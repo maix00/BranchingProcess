@@ -4,7 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.RandomWalk.SmallDeviation.Drawdown.Scaling
+module
+
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Drawdown.Scaling
+
+open BranchProc
+
+@[expose] public section
 
 /-!
 # Axiom audit for drawdown-event scaling
@@ -14,10 +20,10 @@ and probability scaling identities under division by a positive constant.
 -/
 
 #print axioms
-  ProbabilityTheory.RandomWalk.SmallDeviation.Drawdown.measurableSet_noLargeDropEndpointBelowEvent
+  BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Drawdown.measurableSet_noLargeDropEndpointBelowEvent
 
 #print axioms
-  ProbabilityTheory.RandomWalk.SmallDeviation.Drawdown.noLargeDropEndpointBelowEvent_preimage_div
+  BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Drawdown.noLargeDropEndpointBelowEvent_preimage_div
 
 #print axioms
-  ProbabilityTheory.RandomWalk.SmallDeviation.Drawdown.iidSequenceLaw_measure_noLargeDropEndpointBelowEvent_eq_map_div
+  BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Drawdown.iidSequenceLaw_measure_noLargeDropEndpointBelowEvent_eq_map_div

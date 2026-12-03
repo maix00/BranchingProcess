@@ -1,11 +1,17 @@
-import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Survival
-import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Examples
-import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Convergence.Criterion
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
 
-open MeasureTheory ProbabilityTheory Combinatorics.Branching
-open ProbabilityTheory.BranchingProcess.Spine
-open scoped ENNReal
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Survival
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Examples
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Convergence.Criterion
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine
+open scoped _root_.ENNReal
 
 namespace HomogeneousSpineExamples
 
@@ -62,7 +68,7 @@ example : Integrable (fun p : Step ι S × ι =>
 end Scores
 
 section OriginalLaw
-open BranchingProcess.Spine.LocalBias Filter
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias _root_.Filter
 variable {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]
   [Countable ι] [MeasurableSingletonClass ι]
 
@@ -97,50 +103,50 @@ example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (hX : HasLaw X (iidSequenceLaw ν) P) (hint : Integrable id ν) :
     ∀ᵐ ω ∂P, Tendsto (fun n => (∑ k ∈ Finset.range n, X ω k) / (n : ℝ))
       atTop (nhds (∫ x, x ∂ν)) := by
-  simpa only [smul_eq_mul, div_eq_mul_inv, mul_comm] using hX.ae_tendsto_average hint
+  simpa only [smul_eq_mul, div_eq_mul_inv, mul_comm] using BranchProc.ProbabilityTheory.HasLaw.ae_tendsto_average (hX := hX) hint
 
 end OriginalLaw
 end HomogeneousSpineExamples
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.distinguishedIndex
-#print axioms ProbabilityTheory.BranchingProcess.Spine.distinguishedIndex_eq
-#print axioms ProbabilityTheory.BranchingProcess.Spine.measurable_distinguishedIndex
-#print axioms ProbabilityTheory.BranchingProcess.Spine.familyChild
-#print axioms ProbabilityTheory.BranchingProcess.Spine.measurable_familyChild
-#print axioms ProbabilityTheory.BranchingProcess.Spine.familyChild_distinguishChild
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.reproductionKernel_familyChild
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_familyChild
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ofFamilyDensity
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ofFamilyDensity_isAdmissible
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.familyChildKernel_const
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_familyChild_const
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_familyChildKernel_family
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.integrable_familyChildKernel_iff
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.integrable_familyChildKernel_family_iff
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_familyDensity_lt_top
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.integral_familyChildKernel
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.integral_familyChildKernel_normalized
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.distinguishedIndex
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.distinguishedIndex_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.measurable_distinguishedIndex
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.familyChild
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.measurable_familyChild
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.familyChild_distinguishChild
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.reproductionKernel_familyChild
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_familyChild
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ofFamilyDensity
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ofFamilyDensity_isAdmissible
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.familyChildKernel_const
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_familyChild_const
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_familyChildKernel_family
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.integrable_familyChildKernel_iff
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.integrable_familyChildKernel_family_iff
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_familyDensity_lt_top
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.integral_familyChildKernel
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.integral_familyChildKernel_normalized
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.generationFamilyChild
-#print axioms ProbabilityTheory.BranchingProcess.Spine.measurable_generationFamilyChild
-#print axioms ProbabilityTheory.BranchingProcess.Spine.generationFamilyChild_eq
-#print axioms ProbabilityTheory.BranchingProcess.Spine.generationFamilyChild_eq_of_isRay
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_generationKernel_distinguishedChild
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_generationFamilyChild
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_spineFamilyPath
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_homogeneous_spineScores
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_spineWeightPath
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_spineLogIncrementPath
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_spineLogIncrement
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_homogeneous_spineLog_slope
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_of_homogeneous_moments
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_positive_homogeneous_logMean
-#print axioms ProbabilityTheory.Kernel.trajMeasure_const
-#print axioms ProbabilityTheory.HasLaw.ae_tendsto_average
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.generationFamilyChild
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.measurable_generationFamilyChild
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.generationFamilyChild_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.generationFamilyChild_eq_of_isRay
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_generationKernel_distinguishedChild
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_generationFamilyChild
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_spineFamilyPath
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_homogeneous_spineScores
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_spineWeightPath
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_spineLogIncrementPath
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_spineLogIncrement
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_homogeneous_spineLog_slope
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_of_homogeneous_moments
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_positive_homogeneous_logMean
+#print axioms BranchProc.ProbabilityTheory.Kernel.trajMeasure_const
+#print axioms BranchProc.ProbabilityTheory.HasLaw.ae_tendsto_average
 #print axioms HomogeneousSpineExamples.mean_one_terminal_density
 
 namespace HomogeneousSpineExamples
-open ProbabilityTheory.BranchingProcess.Spine.LocalBias
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias
 
 -- A zero spinal logarithmic increment alone cannot imply degeneracy.
 -- This unary deterministic tree conserves its entire density at every generation.
@@ -165,14 +171,14 @@ example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (hX : HasLaw X (iidSequenceLaw ν) P) (hint : Integrable id ν)
     (hmean : (∫ x, x ∂ν) = 0) (hne : ¬(id : ℝ → ℝ) =ᵐ[ν] 0) :
     ∀ᵐ ω ∂P, ¬BddAbove (Set.range (fun n => AdditivePath.displacement n (X ω))) :=
-  hX.ae_not_bddAbove_displacement_of_zeroMean hint hmean hne
+  BranchProc.ProbabilityTheory.HasLaw.ae_not_bddAbove_displacement_of_zeroMean (hX := hX) hint hmean hne
 
 end HomogeneousSpineExamples
 
-#print axioms ProbabilityTheory.IdentDistrib.integral_sub_eq_zero_of_integrable_sub
-#print axioms ProbabilityTheory.RandomWalk.ae_eq_zero_of_stationary_reflection
-#print axioms ProbabilityTheory.HasLaw.ae_not_bddAbove_displacement_of_zeroMean
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_zero_homogeneous_logMean
+#print axioms BranchProc.ProbabilityTheory.IdentDistrib.integral_sub_eq_zero_of_integrable_sub
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.ae_eq_zero_of_stationary_reflection
+#print axioms BranchProc.ProbabilityTheory.HasLaw.ae_not_bddAbove_displacement_of_zeroMean
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_zero_homogeneous_logMean
 #print axioms HomogeneousSpineExamples.unary_unitWeight_conservation
 
 -- An infinite positive moment is permitted: this lower bound uses only the
@@ -183,17 +189,17 @@ example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (hneg : Integrable (fun x : ℝ => min x 0) ν) :
     ∀ᵐ ω ∂P, ∀ᶠ (n : ℕ) in Filter.atTop,
       ((∫ x : ℝ, min x 0 ∂ν)-1) * (n : ℝ) ≤ ∑ k ∈ Finset.range n, X ω k :=
-  hX.ae_eventually_sum_ge_mul_nat_of_integrable_negativePart hneg
+  BranchProc.ProbabilityTheory.HasLaw.ae_eventually_sum_ge_mul_nat_of_integrable_negativePart (hX := hX) hneg
 
-#print axioms MeasureTheory.lintegral_ofReal_le_mul_tsum_tail
-#print axioms MeasureTheory.tsum_tail_eq_top_of_lintegral_eq_top
-#print axioms ProbabilityTheory.HasLaw.ae_frequently_mul_nat_lt_of_infinite_positiveMoment
-#print axioms ProbabilityTheory.HasLaw.ae_eventually_sum_ge_mul_nat_of_integrable_negativePart
-#print axioms Asymptotics.limsup_mul_eq_top_of_log_rate_gap
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_infinite_homogeneous_logMoment
+#print axioms BranchProc.MeasureTheory.lintegral_ofReal_le_mul_tsum_tail
+#print axioms BranchProc.MeasureTheory.tsum_tail_eq_top_of_lintegral_eq_top
+#print axioms BranchProc.ProbabilityTheory.HasLaw.ae_frequently_mul_nat_lt_of_infinite_positiveMoment
+#print axioms BranchProc.ProbabilityTheory.HasLaw.ae_eventually_sum_ge_mul_nat_of_integrable_negativePart
+#print axioms BranchProc.Asymptotics.limsup_mul_eq_top_of_log_rate_gap
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_infinite_homogeneous_logMoment
 
 namespace HomogeneousSpineExamples
-open ProbabilityTheory.BranchingProcess.Spine.LocalBias
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias
 
 -- Source supercriticality excludes the critical exception when every present
 -- child has positive weight. Physical child count alone would not suffice.
@@ -212,15 +218,15 @@ example {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι] [Countable ι]
 
 end HomogeneousSpineExamples
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.weighted_logMoment_lt_top_of_negativePart_and_family
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.weighted_logMoment_lt_top_of_negativePart_and_family
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.logMoment_ne_zero_of_supercritical_positiveWeightCount
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.logMoment_ne_zero_of_supercritical_positiveWeightCount
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.not_ae_limsup_totalWeight_eq_zero_iff_homogeneous_moments
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.not_ae_limsup_totalWeight_eq_zero_iff_homogeneous_moments
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_iff_homogeneous_moments
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_iff_homogeneous_moments
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_limsup_totalWeight_eq_one_iff_homogeneous_moments
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_limsup_totalWeight_eq_one_iff_homogeneous_moments
 
 -- Two physical children can still carry just one positive unit weight.
 -- Thus physical supercriticality alone cannot replace the criterion's
@@ -232,7 +238,7 @@ example : (∑' i : Bool, ∫⁻ _ξ : Step Bool Unit,
   simp [tsum_fintype]
 
 namespace HomogeneousSpineExamples
-open ProbabilityTheory.BranchingProcess.Spine.LocalBias Filter
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias _root_.Filter
 
 -- The original physical supercriticality hypothesis is sufficient when all
 -- present children, and only those children, have nonzero weights. No finite
@@ -265,13 +271,13 @@ lemma weightedRay_of_physical_supercriticality
 
 end HomogeneousSpineExamples
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_ne_zero_of_density
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.not_ae_no_weightedRay_of_supercritical_positiveWeightCount
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.exists_supercritical_normalized_no_weightedRay
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_ne_zero_of_density
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.not_ae_no_weightedRay_of_supercritical_positiveWeightCount
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.exists_supercritical_normalized_no_weightedRay
 #print axioms HomogeneousSpineExamples.weightedRay_of_physical_supercriticality
 
 namespace HomogeneousSpineExamples
-open ProbabilityTheory.BranchingProcess.Spine.LocalBias Filter
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias _root_.Filter
 
 -- A genuinely infinite deterministic family with infinite expected total
 -- weight is admitted: survival needs no weight normalization or moment.

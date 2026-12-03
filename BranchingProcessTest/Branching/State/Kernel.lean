@@ -1,7 +1,13 @@
-import Probability.BranchingProcess.State.Descendants.Observed
+module
 
-open MeasureTheory ProbabilityTheory Combinatorics.Branching
-open ProbabilityTheory.BranchingProcess.State
+public import BranchProc.Probability.BranchingProcess.State.Descendants.Observed
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess.State
 
 -- A genuine state-dependent law: false is sterile, true has two child slots.
 private noncomputable def typeOffspring : Kernel Bool (Step Bool Bool) :=
@@ -47,13 +53,13 @@ example {Root ι α S : Type*} [MeasurableSpace S]
       Measure.infinitePi (fun i ↦ treeKernel K (h ⟨a, by simp⟩ (r i))) :=
   traj_descendantTrees K a h r hr
 
-#print axioms ProbabilityTheory.Kernel.infinitePi_compProd
-#print axioms ProbabilityTheory.Kernel.trajMeasure_infinitePi
-#print axioms ProbabilityTheory.Kernel.map_traj_eq_trajMeasure
-#print axioms ProbabilityTheory.Kernel.condExp_of_jointLaw
-#print axioms ProbabilityTheory.BranchingProcess.State.generationPathLaw_oneStep
-#print axioms ProbabilityTheory.BranchingProcess.State.traj_descendantTrees
-#print axioms ProbabilityTheory.BranchingProcess.State.condExp_descendantTrees
-#print axioms ProbabilityTheory.BranchingProcess.State.condExp_selectedDescendantTrees
+#print axioms BranchProc.ProbabilityTheory.Kernel.infinitePi_compProd
+#print axioms BranchProc.ProbabilityTheory.Kernel.trajMeasure_infinitePi
+#print axioms BranchProc.ProbabilityTheory.Kernel.map_traj_eq_trajMeasure
+#print axioms BranchProc.ProbabilityTheory.Kernel.condExp_of_jointLaw
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.generationPathLaw_oneStep
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.traj_descendantTrees
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.condExp_descendantTrees
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.condExp_selectedDescendantTrees
 
-#print axioms ProbabilityTheory.BranchingProcess.State.stopped_descendantTrees_condExp
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.stopped_descendantTrees_condExp

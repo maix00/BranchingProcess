@@ -1,6 +1,12 @@
-import Probability.Process.Tree.Line.Information.Pasting
+module
 
-open MeasureTheory ProbabilityTheory.Tree Combinatorics.UlamHarris
+public import BranchProc.Probability.Process.Tree.Line.Information.Pasting
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.BranchProc.ProbabilityTheory.Tree _root_.BranchProc.Combinatorics.UlamHarris
 
 -- An event observable at the later line becomes observable at the pasted
 -- line on the cell where that later line is used.
@@ -21,4 +27,4 @@ example {Ω Root α : Type*} [MeasurableSpace Ω]
   rw [he, hc]
   exact ⟨@MeasurableSet.empty Ω hL.measurableSpace, hB⟩
 
-#print axioms ProbabilityTheory.Tree.IsOptionalLine.measurableSet_ite_of_precedes
+#print axioms BranchProc.ProbabilityTheory.Tree.IsOptionalLine.measurableSet_ite_of_precedes

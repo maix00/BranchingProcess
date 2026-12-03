@@ -1,5 +1,13 @@
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Rate.Lower.Limit
+module
 
-#print axioms ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_openHorizontalTubeProbability_ge_exp_of_stableEscapeRate
-#print axioms ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.stableEscapeRate_liminf_lower
-#print axioms ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.tendsto_stableSmallDeviationRate_mul_log_openHorizontalTubeProbability_of_escapeRate
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.EscapeRateLowerBound
+
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Rate.Lower.Limit
+
+open BranchProc
+
+@[expose] public section
+
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_openHorizontalTubeProbability_ge_exp_of_stableEscapeRate
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.stableEscapeRate_liminf_lower
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.tendsto_stableSmallDeviationRate_mul_log_openHorizontalTubeProbability_of_escapeRate

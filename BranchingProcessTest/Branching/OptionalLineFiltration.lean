@@ -1,12 +1,18 @@
-import Probability.Process.Tree.Line.ConditionalExpectation
-import Probability.Process.Tree.Line.Pasting
-import Probability.BranchingProcess.State.StrongBranching
-import Mathlib.MeasureTheory.MeasurableSpace.Instances
-import Mathlib.Probability.Martingale.Convergence
+module
 
-open MeasureTheory ProbabilityTheory ProbabilityTheory.Tree Combinatorics.UlamHarris Filter
+public import BranchProc.Probability.Process.Tree.Line.ConditionalExpectation
+public import BranchProc.Probability.Process.Tree.Line.Pasting
+public import BranchProc.Probability.BranchingProcess.State.StrongBranching
+public import Mathlib.MeasureTheory.MeasurableSpace.Instances
+public import Mathlib.Probability.Martingale.Convergence
 
-open scoped Topology
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.ProbabilityTheory.Tree _root_.BranchProc.Combinatorics.UlamHarris _root_.Filter
+
+open scoped _root_.Topology
 
 namespace OptionalLineFiltrationExamples
 
@@ -75,7 +81,7 @@ example (ν : Measure Bool) [IsFiniteMeasure ν] (f : Bool → ℝ) :
 
 end OptionalLineFiltrationExamples
 
-#print axioms ProbabilityTheory.Tree.IsOptionalLine.filtration
+#print axioms BranchProc.ProbabilityTheory.Tree.IsOptionalLine.filtration
 #print axioms OptionalLineFiltrationExamples.tower
 #print axioms OptionalLineFiltrationExamples.conditionalExpectation_martingale
 #print axioms OptionalLineFiltrationExamples.upward_ae
@@ -146,42 +152,42 @@ example {Ω Root α : Type*} [mΩ : MeasurableSpace Ω]
 
 end OptionalLineLocalizationExamples
 
-#print axioms Combinatorics.UlamHarris.RootIndexed.Line.precedes_firstEntrance_iff
-#print axioms ProbabilityTheory.Tree.IsOptionalLine.measurableSet_subset_stopped
-#print axioms ProbabilityTheory.Tree.IsOptionalLine.measurable_stopped
-#print axioms ProbabilityTheory.Tree.IsOptionalLine.measurableSet_subset
-#print axioms ProbabilityTheory.Tree.IsOptionalLine.measurableSet_inter_subset
-#print axioms ProbabilityTheory.Tree.IsOptionalLine.condExp_of_selected_cut
+#print axioms BranchProc.Combinatorics.UlamHarris.RootIndexed.Line.precedes_firstEntrance_iff
+#print axioms BranchProc.ProbabilityTheory.Tree.IsOptionalLine.measurableSet_subset_stopped
+#print axioms BranchProc.ProbabilityTheory.Tree.IsOptionalLine.measurable_stopped
+#print axioms BranchProc.ProbabilityTheory.Tree.IsOptionalLine.measurableSet_subset
+#print axioms BranchProc.ProbabilityTheory.Tree.IsOptionalLine.measurableSet_inter_subset
+#print axioms BranchProc.ProbabilityTheory.Tree.IsOptionalLine.condExp_of_selected_cut
 #print axioms OptionalLineLocalizationExamples.mixedCut_isLine
 
-#print axioms ProbabilityTheory.Tree.ancestralPast_le_linePast_of_no_strict_ancestor
-#print axioms ProbabilityTheory.Tree.IsOptionalLine.measurableSet_inter_mem_of_ancestralPast
-#print axioms ProbabilityTheory.Tree.IsOptionalLine.measurable_selected_state
-#print axioms ProbabilityTheory.BranchingProcess.State.stateAt_ofFn
-#print axioms ProbabilityTheory.BranchingProcess.State.stateAt_measurable_ancestralPast
-#print axioms ProbabilityTheory.BranchingProcess.State.linePast_generation_eq_piLE
-#print axioms ProbabilityTheory.BranchingProcess.State.stateAt_measurable_selected
+#print axioms BranchProc.ProbabilityTheory.Tree.ancestralPast_le_linePast_of_no_strict_ancestor
+#print axioms BranchProc.ProbabilityTheory.Tree.IsOptionalLine.measurableSet_inter_mem_of_ancestralPast
+#print axioms BranchProc.ProbabilityTheory.Tree.IsOptionalLine.measurable_selected_state
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.stateAt_ofFn
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.stateAt_measurable_ancestralPast
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.linePast_generation_eq_piLE
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.stateAt_measurable_selected
 
-#print axioms MeasureTheory.condExp_finsetProd_of_complement
-#print axioms ProbabilityTheory.Kernel.condExp_coordinate_of_jointLaw
-#print axioms ProbabilityTheory.Kernel.hasCondDistrib_of_condExp_generator
-#print axioms ProbabilityTheory.Tree.IsOptionalLine.measurable_boundary_state
-#print axioms ProbabilityTheory.BranchingProcess.State.descendantTree_ofFn
-#print axioms ProbabilityTheory.BranchingProcess.State.descendantTree_measurable_linePast
-#print axioms ProbabilityTheory.BranchingProcess.State.linePast_singleton_eq_comap_complementObservation
-#print axioms ProbabilityTheory.BranchingProcess.State.condExp_descendantTree
-#print axioms ProbabilityTheory.BranchingProcess.State.condExp_prod_descendantTrees
-#print axioms ProbabilityTheory.BranchingProcess.State.condExp_prod_selectedDescendantTrees
-#print axioms ProbabilityTheory.BranchingProcess.State.setIntegral_prod_descendantTrees_optionalLine
-#print axioms ProbabilityTheory.BranchingProcess.State.condExp_prod_on_optionalLine
-#print axioms ProbabilityTheory.BranchingProcess.State.descendantTreesKernel.isMarkovKernel
-#print axioms ProbabilityTheory.BranchingProcess.State.hasCondDistrib_descendantTrees_optionalLine
-#print axioms ProbabilityTheory.BranchingProcess.State.condExp_descendantTrees_optionalLine
-#print axioms ProbabilityTheory.BranchingProcess.State.condExp_selectedDescendantTree
+#print axioms BranchProc.MeasureTheory.condExp_finsetProd_of_complement
+#print axioms BranchProc.ProbabilityTheory.Kernel.condExp_coordinate_of_jointLaw
+#print axioms BranchProc.ProbabilityTheory.Kernel.hasCondDistrib_of_condExp_generator
+#print axioms BranchProc.ProbabilityTheory.Tree.IsOptionalLine.measurable_boundary_state
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.descendantTree_ofFn
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.descendantTree_measurable_linePast
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.linePast_singleton_eq_comap_complementObservation
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.condExp_descendantTree
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.condExp_prod_descendantTrees
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.condExp_prod_selectedDescendantTrees
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.setIntegral_prod_descendantTrees_optionalLine
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.condExp_prod_on_optionalLine
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.descendantTreesKernel.isMarkovKernel
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.hasCondDistrib_descendantTrees_optionalLine
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.condExp_descendantTrees_optionalLine
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.condExp_selectedDescendantTree
 
 namespace OptionalLineLocalizationExamples
 
-open ProbabilityTheory.BranchingProcess.State Combinatorics.Branching
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess.State _root_.BranchProc.Combinatorics.Branching
 
 def mixedCutRoots (b : Bool) : RootIndexed.TreeNode Unit Bool :=
   if b then ((), [true, false]) else ((), [false])
@@ -227,10 +233,10 @@ end OptionalLineLocalizationExamples
 
 namespace OptionalLineRandomCutExamples
 
-open Classical
+open _root_.Classical
 
-open ProbabilityTheory.BranchingProcess.State Combinatorics.Branching
-open OptionalLineLocalizationExamples
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess.State _root_.BranchProc.Combinatorics.Branching
+open _root_.OptionalLineLocalizationExamples
 
 abbrev History := Π n : ℕ, (Unit × (Fin n → Bool)) → Option Bool
 
@@ -307,7 +313,7 @@ end OptionalLineRandomCutExamples
 #print axioms OptionalLineRandomCutExamples.branching_on_decision
 
 
-open scoped ENNReal
+open scoped _root_.ENNReal
 
 -- No selector can exist on an empty line. The empty tested family still gives
 -- the full conditional identity, including an infinite payoff, on that line.
@@ -332,14 +338,14 @@ example {S : Type*} [MeasurableSpace S]
     (fun i => i.elim) (fun _ => ∞) measurable_const
   simpa using hc
 
-#print axioms ProbabilityTheory.HasCondDistrib.condLExp_eq
-#print axioms ProbabilityTheory.BranchingProcess.State.condLExp_descendantTrees_optionalLine
+#print axioms BranchProc.ProbabilityTheory.HasCondDistrib.condLExp_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.condLExp_descendantTrees_optionalLine
 
 
 namespace OptionalLineRandomCutExamples
 
-open ProbabilityTheory.BranchingProcess.State Combinatorics.Branching
-open OptionalLineLocalizationExamples
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess.State _root_.BranchProc.Combinatorics.Branching
+open _root_.OptionalLineLocalizationExamples
 
 -- This line is empty on one initial-state event and contains different depths
 -- on its complement. Infinite payoffs can be localized without choosing a root
@@ -358,4 +364,4 @@ example (K : Kernel Bool (Step Bool Bool)) [IsMarkovKernel K]
 
 end OptionalLineRandomCutExamples
 
-#print axioms ProbabilityTheory.BranchingProcess.State.condLExp_on_optionalLine
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.condLExp_on_optionalLine

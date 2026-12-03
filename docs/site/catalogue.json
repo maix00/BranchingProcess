@@ -67,5 +67,9 @@
     "simulationWheelSHA256": "2479c077478f399bb594797da3e613203d3edf6093deafe0125abbd34a1e20e5",
     "sourceInstant": "2026-12-02T16:39:40+08:00",
     "leanVersion": "0.1.0"
+  },
+  "leanSource": {
+    "commit": "a0182c7c46fa32930ce221b019e88eea05035d72",
+    "note": "BranchProc module migration snapshot; simulation and readable proof pins are independent."
   }
 }

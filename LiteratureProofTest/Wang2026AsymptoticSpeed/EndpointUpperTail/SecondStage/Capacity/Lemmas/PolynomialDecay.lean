@@ -6,16 +6,18 @@ Authors: WANG Yiyang
 
 module
 
-import Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.Spine
-import Probability.Process.RandomWalk.Path.Corridor.Horizontal.Core
-import Probability.Process.RandomWalk.Path.Restart.Basic
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
+import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.Spine
+import BranchProc.Probability.Process.RandomWalk.Path.Corridor.Horizontal.Core
+import BranchProc.Probability.Process.RandomWalk.Path.Restart.Basic
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.FirstStage.Cutoff
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.Population.RestartedWindow
-import Probability.BranchingRandomWalk.Spine.Tube.Corridor.PairBound
-import Analysis.Asymptotics.Sequence.Exponential.Sum
+import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.PairBound
+import BranchProc.Analysis.Asymptotics.Sequence.Exponential.Sum
 
-import all Analysis.Asymptotics.Sequence.CubicScale
+import all BranchProc.Analysis.Asymptotics.Sequence.CubicScale
+
+open BranchProc
 /-!
 # Polynomial decay of the capacity overflow probability
 
@@ -30,17 +32,17 @@ Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite
 Offspring* (Fudan University, 2026), Chapter 4, Theorem 1.1, case $0<a<1$.
 -/
 
-open Filter
-open scoped ENNReal Topology
+open _root_.Filter
+open scoped _root_.ENNReal _root_.Topology
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
 open ProbabilityTheory.BranchingRandomWalk
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory
 
 open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
-open Asymptotics
+open _root_.Asymptotics _root_.BranchProc.Asymptotics
 
 /-- The two-phase capacity estimate has polynomial decay when
 the initial root count has exponent `a`, the two multiplicity factors have

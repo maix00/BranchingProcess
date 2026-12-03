@@ -1,11 +1,17 @@
-import Probability.BranchingProcess.Spine.Tree.Density.AdaptedPayoff
-import Probability.BranchingProcess.Spine.Tree.Density.Conditional
-import Probability.BranchingProcess.Spine.Tree.Density.Martingale
-import Probability.BranchingProcess.Spine.StoppingLine.ManyToOne
-import Probability.BranchingProcess.Spine.StoppingLine.Martingale
+module
 
-open MeasureTheory ProbabilityTheory Combinatorics.Branching Finset
-open scoped ENNReal
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Density.AdaptedPayoff
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Density.Conditional
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Density.Martingale
+public import BranchProc.Probability.BranchingProcess.Spine.StoppingLine.ManyToOne
+public import BranchProc.Probability.BranchingProcess.Spine.StoppingLine.Martingale
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching _root_.Finset
+open scoped _root_.ENNReal
 
 namespace SpineDensityExamples
 
@@ -160,30 +166,30 @@ example :
 
 end SpineDensityExamples
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.addressWeight_eq_endpointRatio
-#print axioms ProbabilityTheory.BranchingProcess.Spine.lintegral_treeKernel_fixedAddress
-#print axioms ProbabilityTheory.BranchingProcess.Spine.treeKernel_finiteHistory
-#print axioms ProbabilityTheory.BranchingProcess.Spine.treeKernel_fixedAddress_measure
-#print axioms ProbabilityTheory.BranchingProcess.Spine.lintegral_totalWeight
-#print axioms ProbabilityTheory.BranchingProcess.Spine.eq_treeKernel_marginal_of_finiteHistory
-#print axioms ProbabilityTheory.BranchingProcess.Spine.condLExp_treeKernel_fixedAddress
-#print axioms ProbabilityTheory.BranchingProcess.Spine.ae_treeKernel_totalWeight
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.addressWeight_eq_endpointRatio
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.lintegral_treeKernel_fixedAddress
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.treeKernel_finiteHistory
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.treeKernel_fixedAddress_measure
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.lintegral_totalWeight
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.eq_treeKernel_marginal_of_finiteHistory
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.condLExp_treeKernel_fixedAddress
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.ae_treeKernel_totalWeight
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.measurable_spineRay
-#print axioms ProbabilityTheory.BranchingProcess.Spine.ae_treeKernel_spineRay
-#print axioms ProbabilityTheory.BranchingProcess.Spine.ae_treeKernel_spinePrefix
-#print axioms ProbabilityTheory.BranchingProcess.Spine.condLExp_treeKernel_spinePrefix
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.measurable_spineRay
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.ae_treeKernel_spineRay
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.ae_treeKernel_spinePrefix
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.condLExp_treeKernel_spinePrefix
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.lintegral_generationPayoff_eq
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_truncate
-#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.lintegral_mass_eq
-#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.lintegral_mass_le_one
-#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.martingale_truncatedMass
-#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.integral_truncatedMass
-#print axioms ProbabilityTheory.BranchingProcess.Spine.martingale_totalWeight
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.lintegral_generationPayoff_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_truncate
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.StoppingLine.lintegral_mass_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.StoppingLine.lintegral_mass_le_one
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.StoppingLine.martingale_truncatedMass
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.StoppingLine.integral_truncatedMass
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.martingale_totalWeight
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_tendsto_truncatedMass
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_tendsto_truncatedMass
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_truncatedMass_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_truncatedMass_eq
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.lintegral_adaptedPayoff_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.lintegral_adaptedPayoff_eq

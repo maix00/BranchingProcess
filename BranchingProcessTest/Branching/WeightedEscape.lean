@@ -1,11 +1,17 @@
-import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.Criterion
-import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.Escape
-import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.UniformIntegrability
+module
 
-open MeasureTheory ProbabilityTheory Combinatorics.Branching Combinatorics.UlamHarris Filter Preorder
-open scoped ENNReal Topology
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.Criterion
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.Escape
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.UniformIntegrability
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris _root_.Filter _root_.Preorder
+open scoped _root_.ENNReal _root_.Topology
 namespace WeightedEscapeExamples
-open BranchingProcess BranchingProcess.Spine BranchingProcess.Spine.LocalBias
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias
 
 abbrev Path := Π k : ℕ, (Unit × (Fin k → ℕ)) → Option Unit
 local notation "readTree" => fun x : Path => fun a => State.stateAt ((), a) x
@@ -47,9 +53,9 @@ example (B : LocalBias Unit ℕ)
   simp only [hj, ite_false]
 
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_generationMass_of_weighted_escape
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncateMass_of_weighted_escape
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_eq_limits_of_weighted_escape
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tendsto_generationMass_of_weighted_escape
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncateMass_of_weighted_escape
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_eq_limits_of_weighted_escape
 #print axioms WeightedEscapeExamples.empty_line_cut_approximates
 
 -- A stationary root line has mass one: nesting without escape cannot imply
@@ -81,18 +87,18 @@ lemma empty_line_mass_zero
 
 end WeightedEscapeExamples
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_mass_le_truncatedMass
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_zero_of_truncateMass_tendsto
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_zero_of_weighted_escape
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.condExp_mass_le_truncatedMass
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_zero_of_truncateMass_tendsto
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_mass_zero_of_weighted_escape
 #print axioms WeightedEscapeExamples.root_line_mass
 #print axioms WeightedEscapeExamples.empty_line_mass_zero
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_eq_one_of_uniformIntegrable_of_meetsEveryRay
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_eq_one_of_uniformIntegrable_of_meetsEveryRay
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_and_tendsto_eLpNorm_one_mass_of_uniformIntegrable
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_and_tendsto_eLpNorm_one_mass_of_uniformIntegrable
 
 namespace WeightedEscapeExamples
-open BranchingProcess BranchingProcess.Spine BranchingProcess.Spine.LocalBias
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias
 local notation "readTree" => fun x : Path => fun a => State.stateAt ((), a) x
 local notation "past" => Tree.linePast
   (MeasurableSpace.comap (State.rootStates (Root := Unit) (α := ℕ) (S := Unit)) inferInstance)
@@ -101,7 +107,7 @@ local notation "past" => Tree.linePast
 -- No line limit or ordinary terminal moment is supplied. Native martingale
 -- convergence constructs the ordinary representative; the covering-line
 -- theorem derives both line convergence assertions from it.
-open Classical in
+open _root_.Classical in
 example (Q : Kernel Unit (Step ℕ Unit)) [IsMarkovKernel Q]
     (B : LocalBias Unit ℕ) (hB : B.IsAdmissible Q) (s : B.domain)
     (L : ℕ → (List ℕ → Option Unit) → Set (Unit × List ℕ))
@@ -128,6 +134,6 @@ example (Q : Kernel Unit (Step ℕ Unit)) [IsMarkovKernel Q]
 
 end WeightedEscapeExamples
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_ne_zero_of_meets_weightedRay
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.homogeneous_moments_of_line_martingale_convergence
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.exists_line_martingale_limit_iff_homogeneous_moments
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_ne_zero_of_meets_weightedRay
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.homogeneous_moments_of_line_martingale_convergence
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.exists_line_martingale_limit_iff_homogeneous_moments

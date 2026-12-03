@@ -1,7 +1,13 @@
-import Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Inverse
+module
 
-open Filter MeasureTheory
-open scoped Topology
+public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Inverse
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.Filter _root_.MeasureTheory
+open scoped _root_.Topology
 
 /-- The compact-uniform ratio API is available for monotone power functions. -/
 example {ρ : ℝ} (hρ : 0 ≤ ρ) :
@@ -81,11 +87,11 @@ example {ν : Measure ℝ} [IsProbabilityMeasure ν]
       hnormTop hnormRatio (by norm_num : (0 : ℝ) < 2) (by norm_num : (2 : ℝ) ≤ 2)
       hslow' hscale hconstant
 
-#print axioms Asymptotics.IsRegularlyVaryingAtTop.tendstoUniformlyOn_ratio_of_eventuallyMonotone
-#print axioms Asymptotics.IsRegularlyVaryingAtTop.tendsto_div_of_tendsto_value_ratio
-#print axioms Asymptotics.IsRegularlyVaryingAtTop.tendsto_div_of_tendsto_powerQuotient_ratio
-#print axioms ProbabilityTheory.truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation
-#print axioms ProbabilityTheory.stableScaleTime_tendsto_atTop_of_stableSlowVariation
-#print axioms ProbabilityTheory.tendsto_floorBlock_normalization_div_scale
+#print axioms BranchProc.Asymptotics.IsRegularlyVaryingAtTop.tendstoUniformlyOn_ratio_of_eventuallyMonotone
+#print axioms BranchProc.Asymptotics.IsRegularlyVaryingAtTop.tendsto_div_of_tendsto_value_ratio
+#print axioms BranchProc.Asymptotics.IsRegularlyVaryingAtTop.tendsto_div_of_tendsto_powerQuotient_ratio
+#print axioms BranchProc.ProbabilityTheory.truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation
+#print axioms BranchProc.ProbabilityTheory.stableScaleTime_tendsto_atTop_of_stableSlowVariation
+#print axioms BranchProc.ProbabilityTheory.tendsto_floorBlock_normalization_div_scale
 
-#print axioms ProbabilityTheory.tendsto_normalization_div_scale_of_blockLengthRatio
+#print axioms BranchProc.ProbabilityTheory.tendsto_normalization_div_scale_of_blockLengthRatio

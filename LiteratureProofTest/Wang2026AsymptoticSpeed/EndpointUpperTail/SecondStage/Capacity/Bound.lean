@@ -8,16 +8,18 @@ module
 
 public import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Population
 public import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.FirstStage.Cutoff
-public import Probability.Distributions.Moments.Real
-public import Probability.BranchingRandomWalk.Assumptions.Structural
-public import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.Basic
-public import Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.Basic
-public import Probability.BranchingRandomWalk.Spine.Tilted.Law
-import all Analysis.Asymptotics.Sequence.CubicScale
+public import BranchProc.Probability.Distributions.Moments.Real
+public import BranchProc.Probability.BranchingRandomWalk.Assumptions.Structural
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.Basic
+public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.Basic
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.Law
+import all BranchProc.Analysis.Asymptotics.Sequence.CubicScale
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Capacity.Lemmas.Critical
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Capacity.Lemmas.PolynomialDecay
-import Probability.Process.RandomWalk.SmallDeviation.DriftedTube.FiniteVarianceUpper.Basic
-import Analysis.Asymptotics.Sequence.LogarithmicScale
+import BranchProc.Probability.Process.RandomWalk.SmallDeviation.DriftedTube.FiniteVarianceUpper.Basic
+import BranchProc.Analysis.Asymptotics.Sequence.LogarithmicScale
+
+open BranchProc
 
 /-!
 # Polynomial capacity bound for the critical restarted corridor
@@ -36,24 +38,24 @@ Chapter 4, proof of Theorem 1.1 for $0<a<1$. The sum of expected generation
 sizes is bounded using the critical drift from Chapter 3, Lemma 3.7.
 -/
 
-open Filter MeasureTheory
-open scoped ENNReal Topology
+open _root_.Filter _root_.MeasureTheory
+open scoped _root_.ENNReal _root_.Topology
 
 @[expose] public section
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
-open Asymptotics
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
+open _root_.Asymptotics _root_.BranchProc.Asymptotics
 
-open Combinatorics.Branching
-open ProbabilityTheory.BranchingRandomWalk.RootIndexed
-open ProbabilityTheory.BranchingRandomWalk.Spine
-open ProbabilityTheory.RandomWalk.SmallDeviation.DriftedTube
+open _root_.BranchProc.Combinatorics.Branching
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.DriftedTube
 
 /-- The capacity term in the proof of Wang Yiyang's Theorem 1.1, Chapter 4
 of *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*
