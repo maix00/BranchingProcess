@@ -51,5 +51,26 @@
     ".lake/palomar-after-port-comparator.log",
     ".lake/palomar-source-header-audit.log"
   ],
-  "schema_sha256": "d046400f3cbf235aa233bbb79817b6978fbbfbe53466953481546b3efde5a155"
+  "schema_sha256": "d046400f3cbf235aa233bbb79817b6978fbbfbe53466953481546b3efde5a155",
+  "latest_source_validation": {
+    "source_commit": "a1acd45dae9303e964408a48e864587cb4cd68f6",
+    "main_merge": "8ae10892936c1ec8d12a3a76bc6c06a318cbade1",
+    "main_tree": "863d088f2ea304fe62e53ece2ac18c143da80641",
+    "preparation_after_main_merge": "9ed086a40e3f076bf475fb5c7d12e92b316a87c6",
+    "preparation_tree_unchanged_by_main_merge": true,
+    "required_checks_exit": 0,
+    "required_lean_tests": 193,
+    "literature_entries": 17,
+    "literature_exit": 0,
+    "native_header_audit": 2229,
+    "independent_Challenge_Solution_build_exit": 0,
+    "logs": [
+      ".lake/palomar-latest-source-required/report.json",
+      ".lake/palomar-latest-source-literature/report.json",
+      ".lake/palomar-latest-source-header-audit.log",
+      ".lake/palomar-latest-fixture-build.log",
+      ".lake/palomar-latest-comparator.log"
+    ],
+    "local_unsandboxed_comparator_exit": 0
+  }
 }

@@ -1,8 +1,29 @@
 # Coordinated BranchProc module-root migration
 
-Status: plan only, 2026-12-03. Do not move production files until the original
-mathematical workstream has saved its checkpoint and the integration coordinator
-has confirmed the common base. One workstream owns the mechanical migration.
+Status: plan only, 2026-12-03. Main integration was accepted through
+[PR #18](https://github.com/maix00/BranchingProcess/pull/18), merge commit
+`8ae10892936c1ec8d12a3a76bc6c06a318cbade1`, tree
+`863d088f2ea304fe62e53ece2ac18c143da80641`. Its required build and independent
+literature checks passed; the tree exactly matches the reviewed integration
+head `25c086df5ab1ac3734632bad3284e43406eca2f3`. Nine clean historical Web/CI
+worktrees and their merged local/remote branches were removed after checking
+ancestry; their commits remain reachable from main. The original mathematical
+worktree and dirty f4e8 checkout were retained. The independent preparation
+branch now includes this main commit. Four additional local preflight checkpoint
+branches were removed only after confirming each was an ancestor of main; remote
+tracking references were pruned. Historical non-ancestor branches remain pending
+content review, as do the active proof and preparation branches. In particular,
+`codex/preflight-cache-bridge`, `codex/preflight-sync-30bbcc0f`,
+`codex/subtree-preflight-20261019` and `codex/theorem-1-1-1-2` are ancestors of
+the active thesis-root `codex/noncentered-model-laws` branch, but not main. Their
+mixed thesis/library history is not interchangeable with the standalone main
+history; retaining these references does not claim unmerged Lean results.
+
+Do not move production files until the original mathematical workstream has saved
+its next checkpoint and the integration coordinator has confirmed the common
+base. It has active uncommitted proof work after `3f10255f2`; integrating that
+checkpoint alone does not authorize rewriting its current imports. One
+workstream owns the mechanical migration.
 
 The repository and Lake package remain `BranchingProcess`. Move the eight
 production roots Algebra, Analysis, Combinatorics, LinearAlgebra, MeasureTheory,
@@ -28,7 +49,7 @@ prefix is also a common mathematical namespace.
 
 For JSON/YAML/catalogue records, distinguish module/path fields from declaration
 names. Axiom registry entry paths move only for production-owned files; expected
-`#print axioms` declaration names do not change. Preserve source references and
+`#print axioms` names change only through the separately reviewed declaration map. Preserve source references and
 line-based web links by regenerating them, not by silently reusing old positions.
 
 Review Lake production globs/targets, the root entry, import graph ownership,
@@ -41,21 +62,21 @@ BranchProc...` and keep the package requirement named BranchingProcess.
 
 Before applying: save all active work, record exact source and dependency SHAs,
 and inventory literal old paths in tracked text. After applying: compare every
-mapped production file to its old contents after *only* import transformation;
+mapped production file against the exact module and declaration transformations;
 review remaining literal references by semantic role. Do not modify frozen
 thesis sources or PDFs to satisfy a repository text search.
 
 ## Acceptance evidence
 
-1. Full production build; all required regressions, their unchanged declaration
+1. Full production build; all required regressions, their mapped declaration
    axiom inventories, import boundaries and style checks.
 2. Independent literature compilation/axiom checks, kept advisory.
 3. Website regeneration, component tests and existing browser checks; source
    links, hashes and catalogue module paths must resolve to moved files.
 4. A clean downstream Lake package requiring this package at the candidate SHA,
    importing `BranchProc` and representative narrow modules, with `#check` on
-   unchanged mathematical declarations. Verify both build and transitive axioms.
-5. Palomar local fixture rebuild/comparison after changing only Solution imports;
+   mapped mathematical declarations. Verify both build and transitive axioms.
+5. Palomar local fixture rebuild/comparison after mapping Solution imports and exact proof references;
    no project-specific source enters the Challenge's import closure.
 6. Verify no owned Lean file lacks `module`, no source exceeds Palomar's line cap,
    no production import points at a deleted root, and no compatibility modules
