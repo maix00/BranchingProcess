@@ -121,7 +121,6 @@ noncomputable def sourceIidRelativePathClassRate_of_rawSource
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     (hα₀ : 0 < α) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization)
     {coordinate : ℕ → Ω → ℝ}
     (hindep : iIndepFun coordinate P)
     (hmeasurable : ∀ k, Measurable (coordinate k))
@@ -131,7 +130,7 @@ noncomputable def sourceIidRelativePathClassRate_of_rawSource
       Skorokhod.terminalLeftPathSpace G) :
     SourceIidRelativePathClassRate (ν := ν) P α scale coordinate G := by
   let hsource := exists_source_finiteCorridorUnion_rates_of_rawSource
-    hsmall hStable hDOA hcdf hα₀ hα₂ hcenter
+    hsmall hStable hDOA hcdf hα₀ hα₂
   let d : ℝ := Classical.choose hsource
   have hsourceD := Classical.choose_spec hsource
   let Csource : ℝ := Classical.choose hsourceD

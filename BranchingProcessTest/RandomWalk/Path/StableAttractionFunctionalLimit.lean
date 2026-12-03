@@ -1,5 +1,8 @@
 module
 
+public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.Centering.Attraction
+public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.Tightness.Result
+
 public import BranchProc.Analysis.Asymptotics.Sequence.Exponential.LogRate
 public import BranchProc.Probability.Kernel.Survival.Return.VariableBlocks
 
@@ -24,13 +27,25 @@ open scoped _root_.Topology
 example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong ν μ B (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hα₂ : α < 2) (hne : α ≠ 1) :
+    (hStable : IsAlphaStable α μ) (hα₂ : α < 2) :
     ∃ P : ProbabilityMeasure (CadlagPath unitInterval ℝ),
       IsStableClockProcessLaw α μ unitInterval.clock (P : Measure _) ∧
       TendstoInDistribution (RandomWalk.normalizedStepCadlagPathIcc B)
         atTop (id : CadlagPath unitInterval ℝ → CadlagPath unitInterval ℝ)
         (fun _ => iidSequenceLaw ν) (P : Measure _) :=
-  exists_stableClockProcessLaw_of_stableDomain hDOA hStable hα₂ (Or.inl hne)
+  exists_stableClockProcessLaw_of_stableDomain hDOA hStable hα₂
+
+-- The actual index-one path limit accepts the original stable law and no
+-- sine-centering or zero-drift input.
+example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
+    {B : ℕ → ℝ} (hDOA : IsInDomainOfAttractionAlong ν μ B (fun _ => 0))
+    (hStable : IsAlphaStable 1 μ) :
+    ∃ P : ProbabilityMeasure (CadlagPath unitInterval ℝ),
+      IsStableClockProcessLaw 1 μ unitInterval.clock (P : Measure _) ∧
+      TendstoInDistribution (RandomWalk.normalizedStepCadlagPathIcc B)
+        atTop (id : CadlagPath unitInterval ℝ → CadlagPath unitInterval ℝ)
+        (fun _ => iidSequenceLaw ν) (P : Measure _) :=
+  exists_stableClockProcessLaw_of_stableDomain hDOA hStable (by norm_num)
 
 -- Index one needs no sine-centering condition for this algebraic law bridge.
 example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
@@ -43,7 +58,6 @@ example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
     (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered (ν.map Prod.fst) B)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
     ∃ d : ℝ, 0 < d ∧ ∃ C : ℝ, C < 0 ∧
       ∀ D < d * C, ∀ (scale threshold : ℕ → ℝ) (horizon : ℕ → ℕ),
@@ -59,7 +73,7 @@ example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
             (-scale n) (scale n) 0 (threshold n) (horizon n) 0) := by
   obtain ⟨d, hd, _, P, _, C, hEscape, hbound⟩ :=
     RandomWalk.SmallDeviation.Marked.exists_corridorLowerRate_of_stableDomain
-      ν hDOA hStable hα₂ hcenter hcdf
+      ν hDOA hStable hα₂ hcdf
   refine ⟨d, hd, C, hEscape.negative, ?_⟩
   intro D hD scale threshold horizon hscale hH hsmall htail
   have h := hbound (-1) 1 D (by norm_num) (by norm_num)
@@ -71,7 +85,6 @@ example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
     (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered (ν.map Prod.fst) B)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
     ∃ d : ℝ, 0 < d ∧ ∃ C : ℝ, C < 0 ∧
       ∀ (scale threshold : ℕ → ℝ) (horizon : ℕ → ℕ),
@@ -87,7 +100,7 @@ example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
           atTop (𝓝 (d * C)) := by
   obtain ⟨d, hd, _, P, _, C, hEscape, hrate⟩ :=
     RandomWalk.SmallDeviation.Marked.exists_corridorLogRate_of_stableDomain
-      ν hDOA hStable hα₂ hcenter hcdf
+      ν hDOA hStable hα₂ hcdf
   refine ⟨d, hd, C, hEscape.negative, ?_⟩
   intro scale threshold horizon hscale hH hsmall htail
   have h := hrate (-1) 1 (by norm_num) (by norm_num)
@@ -119,3 +132,8 @@ example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
 #print axioms BranchProc.ProbabilityTheory.Kernel.mul_pow_mul_le_pow_of_returnKernelSequence
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_endpointLowerRate_of_stableDomain
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_endpointLogRate_of_stableDomain
+
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.abs_truncatedIncrementMean_sub_le
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_abs_sum_le_of_large_truncated_mean
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_eventually_truncationBias_bound_of_stable_attraction
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.isTightMeasureSet_range_normalizedStepPathLaw_of_boundedTruncationBias

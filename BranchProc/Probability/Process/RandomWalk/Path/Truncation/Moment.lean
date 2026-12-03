@@ -31,6 +31,8 @@ the increment law.
 * `integral_truncatedIncrement_pow_four_le` gives
   `∫ (truncatedIncrement radius x)⁴ dν ≤ radius² ∫ x² dν` for nonnegative
   radius and an integrable second moment.
+* `abs_truncatedIncrementMean_sub_le` bounds the difference of two truncated
+  means by the larger radius times the tail above the smaller radius.
 * `truncatedIncrementMean ν radius` is the mean of the truncated increment;
   `centeredTruncatedIncrement ν radius x` subtracts this mean.
   `measurable_centeredTruncatedIncrement`,
@@ -134,6 +136,43 @@ theorem integral_truncatedIncrement_pow_four_le {ν : Measure ℝ}
  /-- Mean of the hard-truncated one-step increment. -/
 noncomputable def truncatedIncrementMean (ν : Measure ℝ) (radius : ℝ) : ℝ :=
   ∫ x, truncatedIncrement radius x ∂ν
+
+/-- Changing truncation radii with a nonnegative larger cutoff changes the mean only through
+increments beyond the smaller radius. No moment of the original law is needed. -/
+theorem abs_truncatedIncrementMean_sub_le
+    (ν : Measure ℝ) [IsFiniteMeasure ν] {r s : ℝ} (hmax : 0 ≤ max r s) :
+    |truncatedIncrementMean ν r - truncatedIncrementMean ν s| ≤
+      max r s * ν.real {x | min r s < |x|} := by
+  let tail : Set ℝ := {x | min r s < |x|}
+  have htail : MeasurableSet tail := measurableSet_lt measurable_const continuous_abs.measurable
+  have hpoint (x : ℝ) : |truncatedIncrement r x - truncatedIncrement s x| ≤
+      tail.indicator (fun _ => max r s) x := by
+    by_cases hx : x ∈ tail
+    · rw [Set.indicator_of_mem hx]
+      by_cases hxr : |x| ≤ r <;> by_cases hxs : |x| ≤ s
+      · simp [truncatedIncrement_of_abs_le hxr, truncatedIncrement_of_abs_le hxs, hmax]
+      · simp only [truncatedIncrement_of_abs_le hxr,
+          truncatedIncrement_of_lt_abs (lt_of_not_ge hxs), sub_zero]
+        exact hxr.trans (le_max_left _ _)
+      · simp only [truncatedIncrement_of_abs_le hxs,
+          truncatedIncrement_of_lt_abs (lt_of_not_ge hxr), zero_sub, abs_neg]
+        exact hxs.trans (le_max_right _ _)
+      · simp [truncatedIncrement_of_lt_abs (lt_of_not_ge hxr),
+          truncatedIncrement_of_lt_abs (lt_of_not_ge hxs), hmax]
+    · have hsmall : |x| ≤ min r s := le_of_not_gt hx
+      simp [Set.indicator_of_notMem hx,
+        truncatedIncrement_of_abs_le (hsmall.trans (min_le_left _ _)),
+        truncatedIncrement_of_abs_le (hsmall.trans (min_le_right _ _))]
+  have hi := (integrable_truncatedIncrement ν r).sub (integrable_truncatedIncrement ν s)
+  rw [truncatedIncrementMean, truncatedIncrementMean, ← integral_sub
+    (integrable_truncatedIncrement ν r) (integrable_truncatedIncrement ν s)]
+  refine (abs_integral_le_integral_abs).trans ?_
+  calc
+    (∫ x, |truncatedIncrement r x - truncatedIncrement s x| ∂ν) ≤
+        ∫ x, tail.indicator (fun _ => max r s) x ∂ν :=
+      integral_mono hi.abs ((integrable_const _).indicator htail) hpoint
+    _ = max r s * ν.real tail := by
+      rw [integral_indicator htail, setIntegral_const, smul_eq_mul, mul_comm]
 
 /-- Centered hard truncation of an increment. -/
 noncomputable def centeredTruncatedIncrement

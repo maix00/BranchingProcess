@@ -40,8 +40,9 @@ is planned.
 Horizontal marked stable corridors have eventually positive probability pₙ
 and the full-horizon rate `κν(aₙ) log(pₙ)/Hₙ → d C/((upper−lower)/2)^α`.
 The raw clock d and the original stable escape constant C are derived from
-scalar attraction. The current entry covers α<2 with explicit index-one
-centering; displacement and mark may be correlated. See
+scalar attraction. The current entry covers every 0<α<2, including arbitrary index-one drift;
+displacement and mark may be correlated. The same horizontal rate holds
+for terminal-window probabilities uniformly over compact initial intervals. See
 [StableRate](BranchProc/Probability/Process/RandomWalk/SmallDeviation/Marked/StableRate.lean)
 for all scale and tail hypotheses. The unmarked
 [upper bound](BranchProc/Probability/Process/RandomWalk/SmallDeviation/HorizontalTube/StableUpper.lean)

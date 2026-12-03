@@ -33,7 +33,7 @@ and the common global cutoff are unchanged. Entrance and terminal blocks
 have the reference length; the remaining horizon is partitioned exactly
 into two adjacent integer block lengths. This reuses the finite-window
 transitions and does not discard the final remainder. The raw clock factor
-is retained. The existing α<2 and index-one sine restriction remain explicit;
+is retained. The existing α<2 restriction remains explicit;
 this theorem does not assert their removal or moving-boundary coverage.
 -/
 
@@ -53,7 +53,6 @@ theorem exists_endpointLowerRate_of_stableDomain
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
     (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered (ν.map Prod.fst) B)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
     ∃ d : ℝ, 0 < d ∧
       Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (B n) / (n : ℝ))
@@ -84,7 +83,7 @@ theorem exists_endpointLowerRate_of_stableDomain
     (Analysis.Fourier.CosineTauberian.cosineTauberianCosineMoment_pos
       hStable.alpha_pos hα₂)) hc
   obtain ⟨P, hP, C, hEscape, htransition⟩ :=
-    exists_transitionBlockLowerBound_of_stableDomain ν hDOA hStable hα₂ hcenter hcdf
+    exists_transitionBlockLowerBound_of_stableDomain ν hDOA hStable hα₂ hcdf
   refine ⟨d, hd, htime, P, hP, C, hEscape, ?_⟩
   intro lower upper left right target radius D hl hlr hu htl htu hradius hD
     scale threshold hscale hsmall htail

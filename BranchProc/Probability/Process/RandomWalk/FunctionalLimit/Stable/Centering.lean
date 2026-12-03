@@ -20,7 +20,8 @@ namespace BranchProc
 For `0 < α < 1`, the uncentered stable-domain convention is compatible with
 hard truncation: its mean is bounded by a capped first moment, whose tail
 integral is controlled by Karamata's theorem. The index-one centering
-convention is intentionally left as a separate input.
+convention is one sufficient input here; `Centering/Attraction.lean` derives
+finite bias bounds directly from scalar attraction without it.
 ## Public declarations
 
 - `truncationBiasConstant α r` is

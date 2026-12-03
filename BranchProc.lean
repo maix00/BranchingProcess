@@ -1243,6 +1243,7 @@ public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Normaliz
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.Weighted
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.OscillationPartitions
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.Centering
+public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.Centering.Attraction
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.FiniteDimensional
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.Convergence
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.EndpointGrid
@@ -1366,6 +1367,7 @@ public import BranchProc.Probability.Process.RandomWalk.Path.Survival.Probabilit
 public import BranchProc.Probability.Process.RandomWalk.Path.Truncation.AdjacentBlocks
 public import BranchProc.Probability.Process.RandomWalk.Path.Truncation.Asymptotic
 public import BranchProc.Probability.Process.RandomWalk.Path.Truncation.Basic
+public import BranchProc.Probability.Process.RandomWalk.Path.Truncation.Concentration
 public import BranchProc.Probability.Process.RandomWalk.Path.Truncation.Maximal.Basic
 public import BranchProc.Probability.Process.RandomWalk.Path.Truncation.Maximal.SecondMoment
 public import BranchProc.Probability.Process.RandomWalk.Path.Truncation.Moment

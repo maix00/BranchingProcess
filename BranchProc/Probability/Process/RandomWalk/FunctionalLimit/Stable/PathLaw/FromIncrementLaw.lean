@@ -6,15 +6,15 @@ Authors: WANG Yiyang
 
 module
 
+public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Basic
+
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.Process
-public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.Centering
+import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.Centering.Attraction
 import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.BlockLimit
 import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.Convergence
 public import BranchProc.Probability.Process.Stable.PathLaw.UnitInterval
 import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.Tightness.Result
 import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Rescaling.Mogulskii
-import BranchProc.Probability.Distributions.DomainOfAttraction.Centering
-import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Centering
 import BranchProc.Probability.Distributions.Stable.Operations.Scaling
 import BranchProc.Probability.Distributions.Stable.Attraction.Strictness
 
@@ -27,12 +27,11 @@ namespace BranchProc
 
 - `BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.isTightMeasureSet_range_normalizedStepPathLaw_of_stableDomain`:
   stable scalar attraction with a canonical stable norming implies J₁
-  tightness for `0<α<2`; at α=1 the stated sine-centering condition is used.
-  Regularly varying tails and, for α>1, integrability and zero mean are
-  derived rather than supplied.
+  tightness for every `0<α<2`, including arbitrary index-one drift.
+  Regularly varying tails and finite truncation-bias bounds are derived
+  from the same scalar convergence; no untruncated increment moment is used.
 - `BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_stableClockProcessLaw_of_stableDomain`:
-  raw uncentered attraction to a stable law, `α<2`, and the same
-  index-one condition construct a stable unit-interval path law P with the
+  raw uncentered attraction to a stable law and `α<2` construct a stable unit-interval path law P with the
   **original** limiting law μ and convergence of the actual normalized
   paths to P. No tightness, process witness, canonical time constant or
   extra increment moment is input.
@@ -46,9 +45,8 @@ normalized-path theorem, with no second Slutsky implementation.
 
 This supplies the `0<α<2` functional-limit bridge used after (2.8) in
 Mallein, *N-branching random walk with α-stable spine*, arXiv:1503.03762v2,
-Lemma 2.6, through its Theorem 2.4. It does not claim that Mallein assumes
-sine centering: the unrestricted α=1 drift and Gaussian endpoint remain
-separate source-coverage obligations.
+Lemma 2.6, through its Theorem 2.4. The index-one truncation mean is controlled directly from scalar convergence.
+The Gaussian endpoint remains a separate source-coverage obligation.
 -/
 
 @[expose] public section
@@ -58,31 +56,21 @@ open scoped _root_.Topology _root_.ENNReal
 
 set_option backward.isDefEq.respectTransparency false
 
-/-- The norming and stable attraction discharge the actual tail and mean
-inputs of the three existing tightness regimes. -/
+/-- The norming and scalar attraction discharge the actual tail and bounded
+truncation-bias inputs of the common tightness criterion. -/
 theorem isTightMeasureSet_range_normalizedStepPathLaw_of_stableDomain
     {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {normalization : ℕ → ℝ}
     (hnorm : IsStableNorming α ν normalization)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization) :
+    (hStable : IsAlphaStable α μ) (hα₂ : α < 2) :
     IsTightMeasureSet (Set.range fun n =>
       RandomWalk.normalizedStepPathLaw ν normalization n) := by
   have hα₀ := hStable.alpha_pos
   have htail := hDOA.isRegularlyVarying_twoSidedTail hStable hα₀ hα₂
-  by_cases hone : α = 1
-  · have hc : IsMogulskiiIndexOneCentered ν normalization :=
-      hcenter.resolve_left (by simpa using hone)
-    exact isTightMeasureSet_range_normalizedStepPathLaw_of_index_one
-      (by simpa [hone] using hnorm) (by simpa [hone] using htail) hc
-  · rcases lt_or_gt_of_ne hone with hlt | hgt
-    · exact isTightMeasureSet_range_normalizedStepPathLaw_of_index_lt_one
-        hnorm hα₀ hlt htail
-    · exact isTightMeasureSet_range_normalizedStepPathLaw_of_index_gt_one
-        hnorm hα₀ hgt hα₂ htail
-        (integrable_id_of_twoSidedTail_regularlyVarying hgt htail)
-        (hDOA.integral_eq_zero_of_index_gt_one hStable hnorm hgt hα₂)
+  exact isTightMeasureSet_range_normalizedStepPathLaw_of_boundedTruncationBias
+    hnorm hα₀ hα₂ htail
+    (exists_eventually_truncationBias_bound_of_stable_attraction hnorm hα₀ hα₂ htail hDOA)
 
 /-- Scalar stable attraction, with strict stability derived, constructs the full functional limit at the
 original normalization. In particular, tightness is a conclusion of the
@@ -91,8 +79,7 @@ theorem exists_stableClockProcessLaw_of_stableDomain
     {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {normalization : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization) :
+    (hStable : IsAlphaStable α μ) (hα₂ : α < 2) :
     ∃ P : ProbabilityMeasure (CadlagPath unitInterval ℝ),
       IsStableClockProcessLaw α μ unitInterval.clock (P : Measure _) ∧
       TendstoInDistribution (RandomWalk.normalizedStepCadlagPathIcc normalization)
@@ -104,10 +91,8 @@ theorem exists_stableClockProcessLaw_of_stableDomain
   let q : ℝ := d ^ (1 / α)
   have hq : 0 < q := Real.rpow_pos_of_pos hd _
   let : IsProbabilityMeasure (μ.map fun x => q * x) := hmap
-  have hcenterB : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν B :=
-    hcenter.imp_right fun hc => hc.of_reindexedNorming hd m hmratio hm heq
   have htight := isTightMeasureSet_range_normalizedStepPathLaw_of_stableDomain
-    hnorm hDOAB hStableB hα₂ hcenterB
+    hnorm hDOAB hStableB hα₂
   have hStrictB : IsStrictlyAlphaStable α (μ.map fun x => q * x) :=
     hStrict.map_mul q hq.ne'
   obtain ⟨PB, hPB, _⟩ := exists_stableClockProcessLaw_of_tightSource hDOAB hStrictB htight

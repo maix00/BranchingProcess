@@ -27,7 +27,7 @@ namespace BranchProc
 ## Public declarations
 
 - `BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube.eventually_closedIntervalProbability_le_exp_of_stableDomain`:
-  uncentered scalar attraction, α<2 and explicit index-one centering,
+  uncentered scalar attraction and α<2, including general index-one drift,
   a reference escape rate C and its actual source clock d>0 give, for
   every D>dC/((upper−lower)/2)^α, eventually uniformly over initial x,
   `P(lower aₙ≤x+Sⱼ≤upper aₙ, 0≤j≤Hₙ)≤exp(D Hₙ/κν(aₙ))`.
@@ -62,7 +62,6 @@ theorem eventually_closedIntervalProbability_le_exp_of_stableDomain
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong ν μ B (fun _ => 0))
     (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν B)
     {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
     {C d : ℝ} (hEscape : HasStableProcessEscapeRate α μ P C)
     (hd : 0 < d)
@@ -128,7 +127,7 @@ theorem eventually_closedIntervalProbability_le_exp_of_stableDomain
       (hDOA.tendsto_scale_atTop hStable) hclock hd hStable.alpha_pos
       hStable.alpha_le_two hslow hscale hA
   obtain ⟨P', hP', hconv⟩ := exists_stableClockProcessLaw_of_stableDomain
-    hDOA hStable hα₂ hcenter
+    hDOA hStable hα₂
   have hPeq : (P' : Measure (CadlagPath unitInterval ℝ)) = P :=
     hP'.unitInterval_measure_eq hEscape.isStableClockProcessLaw
   have hconvP : TendstoInDistribution (normalizedStepCadlagPathIcc B) atTop

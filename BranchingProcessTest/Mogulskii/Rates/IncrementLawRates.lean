@@ -39,7 +39,6 @@ example {Ω : Type*} [MeasurableSpace Ω]
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     (hα₀ : 0 < α) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization)
     {coordinate : ℕ → Ω → ℝ}
     (hindep : iIndepFun coordinate P)
     (hmeasurable : ∀ k, Measurable (coordinate k))
@@ -49,7 +48,7 @@ example {Ω : Type*} [MeasurableSpace Ω]
       Skorokhod.terminalLeftPathSpace G) :
     SourceIidRelativePathClassRate (ν := ν) P α scale coordinate G :=
   sourceIidRelativePathClassRate_of_rawSource P hsmall hStable hDOA hcdf
-    hα₀ hα₂ hcenter hindep hmeasurable hlaw hG
+    hα₀ hα₂ hindep hmeasurable hlaw hG
 
 example {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P]
@@ -69,7 +68,6 @@ example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     (hα₀ : 0 < α) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization)
     (lower upper : C(unitInterval, ℝ))
     (hwidth : ∀ t, lower t < upper t)
     (hstartLower : lower ⊥ < 0) (hstartUpper : 0 < upper ⊥) :
@@ -103,7 +101,7 @@ example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ
         atTop (𝓝 (smallDeviationEnergyCoefficient α (d * Csource) *
           ∫ t : unitInterval, continuousBoundaryDensity α lower upper t ∂volume)) :=
   exists_source_continuousBoundary_inner_outer_rates_of_rawSource
-    hsmall hStable hDOA hcdf hα₀ hα₂ hcenter lower upper hwidth hstartLower hstartUpper
+    hsmall hStable hDOA hcdf hα₀ hα₂ lower upper hwidth hstartLower hstartUpper
 
 example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {normalization scale : ℕ → ℝ}
@@ -112,7 +110,6 @@ example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     (hα₀ : 0 < α) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization)
     (lower upper : C(unitInterval, ℝ))
     (hwidth : ∀ t, lower t < upper t)
     (hstartLower : lower ⊥ < 0) (hstartUpper : 0 < upper ⊥) :
@@ -132,7 +129,7 @@ example {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ
         atTop (𝓝 (smallDeviationEnergyCoefficient α (d * Csource) *
           ∫ t : unitInterval, continuousBoundaryDensity α lower upper t ∂volume)) :=
   exists_source_continuousBoundary_probability_rate_of_rawSource
-    hsmall hStable hDOA hcdf hα₀ hα₂ hcenter lower upper hwidth hstartLower hstartUpper
+    hsmall hStable hDOA hcdf hα₀ hα₂ lower upper hwidth hstartLower hstartUpper
 
 example {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P]
@@ -143,7 +140,6 @@ example {Ω : Type*} [MeasurableSpace Ω]
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     (hα₀ : 0 < α) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization)
     {coordinate : ℕ → Ω → ℝ}
     (hindep : iIndepFun coordinate P)
     (hmeasurable : ∀ k, Measurable (coordinate k))
@@ -165,7 +161,7 @@ example {Ω : Type*} [MeasurableSpace Ω]
         atTop (𝓝 (smallDeviationEnergyCoefficient α (d * Csource) *
           ∫ t : unitInterval, continuousBoundaryDensity α lower upper t ∂volume)) :=
   exists_source_continuousBoundary_probability_rate_of_rawSource_of_iid
-    P hsmall hStable hDOA hcdf hα₀ hα₂ hcenter hindep hmeasurable hlaw
+    P hsmall hStable hDOA hcdf hα₀ hα₂ hindep hmeasurable hlaw
       lower upper hwidth hstartLower hstartUpper
 
 example {ν : Measure ℝ} [IsProbabilityMeasure ν] {scale : ℕ → ℝ}

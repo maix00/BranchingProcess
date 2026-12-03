@@ -75,7 +75,6 @@ theorem exists_source_continuousBoundary_probability_rate_of_rawSource_of_iid
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     (hα₀ : 0 < α) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization)
     {coordinate : ℕ → Ω → ℝ}
     (hindep : iIndepFun coordinate P)
     (hmeasurable : ∀ k, Measurable (coordinate k))
@@ -99,7 +98,7 @@ theorem exists_source_continuousBoundary_probability_rate_of_rawSource_of_iid
           ∫ t : unitInterval, continuousBoundaryDensity α lower upper t ∂volume)) := by
   obtain ⟨d, Csource, hd, hCsource, hpositive, hrate⟩ :=
     exists_source_continuousBoundary_probability_rate_of_rawSource
-      hsmall hStable hDOA hcdf hα₀ hα₂ hcenter lower upper hwidth
+      hsmall hStable hDOA hcdf hα₀ hα₂ lower upper hwidth
       hstartLower hstartUpper
   have hsequence : HasLaw (fun ω k => coordinate k ω)
       (iidSequenceLaw ν) P := BranchProc.ProbabilityTheory.iIndepFun.hasLaw_iidSequenceLaw (hindep := hindep) hmeasurable hlaw

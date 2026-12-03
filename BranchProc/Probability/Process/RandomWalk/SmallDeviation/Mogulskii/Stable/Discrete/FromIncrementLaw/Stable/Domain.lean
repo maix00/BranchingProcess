@@ -95,18 +95,16 @@ open _root_.BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable
 open _root_.BranchProc.ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
 open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
 
-/-- Regularly varying tails and the applicable centering condition give the
-J₁ tightness required by the subsequential path-law construction. The index
-one condition is supplied in the original raw normalization and transferred
-through the same reindexing used below. -/
+/-- Scalar attraction and regularly varying tails give the J₁ tightness
+required by the subsequential path-law construction. At index one a finite
+truncation-bias bound is derived from the same scalar convergence. -/
 private lemma exists_rawSource_reindexed_tightInputs
     {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {normalization scale : ℕ → ℝ}
     (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
     (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
-    (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization) :
+    (hα₂ : α < 2) :
     ∃ d q : ℝ, 0 < d ∧ q = d ^ (1 / α) ∧ 0 < q ∧
       ∃ m : ℕ → ℕ,
         (∀ n, 0 < m n) ∧
@@ -124,18 +122,16 @@ private lemma exists_rawSource_reindexed_tightInputs
       heq, hmap, hStable', hDOA'⟩ :=
     exists_source_reindexed_mogulskii_data hsmall hStable hDOA hα₂
   let : IsProbabilityMeasure (μ.map fun x => q * x) := hmap
-  have hcenter' : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization' :=
-    hcenter.imp_right fun hc => hc.of_reindexedNorming hd m hmratio hmPos heq
   have htight :=
     FunctionalLimit.Stable.isTightMeasureSet_range_normalizedStepPathLaw_of_stableDomain
-      hscale'.stableNorming hDOA' hStable'.isAlphaStable hα₂ hcenter'
+      hscale'.stableNorming hDOA' hStable'.isAlphaStable hα₂
   exact ⟨d, q, hd, hqEq, hq, m, hmPos, hmratio, normalization', hscale', heq,
     hmap, hStable', hDOA', htight⟩
 
 /-- Internal source construction for the relative Mogul'skii theorem. The raw
 domain-of-attraction assumptions generate the path law, its full-time stable
-process, and the escape rate. The index-one sine-centering condition is the
-only regime-specific input. -/
+process, and the escape rate. The index-one bias is derived from scalar convergence,
+with no additional centering condition. -/
 private lemma exists_source_relative_pathClass_rates_with_generated_witness
     {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {normalization scale : ℕ → ℝ}
@@ -143,8 +139,7 @@ private lemma exists_source_relative_pathClass_rates_with_generated_witness
     (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
-    (hα₀ : 0 < α) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization) :
+    (hα₀ : 0 < α) (hα₂ : α < 2) :
     ∃ d q Csource : ℝ,
       0 < d ∧ q = d ^ (1 / α) ∧ 0 < q ∧
       ∃ P : ProbabilityMeasure (CadlagPath unitInterval ℝ),
@@ -174,7 +169,7 @@ private lemma exists_source_relative_pathClass_rates_with_generated_witness
         := by
   obtain ⟨d, q, hd, hqEq, hq, m, hmPos, hmratio, normalization', hscale',
       heq, hmap, hStable', hDOA', htight⟩ :=
-    exists_rawSource_reindexed_tightInputs hsmall hStable hDOA hα₂ hcenter
+    exists_rawSource_reindexed_tightInputs hsmall hStable hDOA hα₂
   let : IsProbabilityMeasure (μ.map fun x => q * x) := hmap
   have hcdf' : 0 < cdf (μ.map fun x => q * x) 0 ∧
       cdf (μ.map fun x => q * x) 0 < 1 := by
@@ -263,8 +258,7 @@ theorem exists_source_finiteCorridorUnion_rates_of_rawSource
     (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
-    (hα₀ : 0 < α) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization) :
+    (hα₀ : 0 < α) (hα₂ : α < 2) :
     ∃ d Csource : ℝ,
       0 < d ∧ Csource < 0 ∧
       Tendsto (probabilityRateDenominator α ν scale) atTop atBot ∧
@@ -287,7 +281,7 @@ theorem exists_source_finiteCorridorUnion_rates_of_rawSource
   obtain ⟨d, _q, Csource, hd, _hq, _hqPos, _P, _hP, _hEscape,
       hCsource, hdenom, hFiniteUnionRate⟩ :=
     exists_source_relative_pathClass_rates_with_generated_witness
-      hsmall hStable hDOA hcdf hα₀ hα₂ hcenter
+      hsmall hStable hDOA hcdf hα₀ hα₂
   exact ⟨d, Csource, hd, hCsource, hdenom, hFiniteUnionRate⟩
 
 /-- A source path-class rate consists of a common corridor energy and the
@@ -335,8 +329,7 @@ theorem exists_source_relative_pathClass_rates_of_rawSource
     (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
-    (hα₀ : 0 < α) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization) :
+    (hα₀ : 0 < α) (hα₂ : α < 2) :
     ∃ d Csource : ℝ, 0 < d ∧ Csource < 0 ∧
       ∀ {G : Set (CadlagPath unitInterval ℝ)},
         HasRelativeVanishingEnergyGapApproximation α
@@ -346,7 +339,7 @@ theorem exists_source_relative_pathClass_rates_of_rawSource
             (smallDeviationEnergyCoefficient α (d * Csource)) H := by
   obtain ⟨d, Csource, hd, hCsource, hdenom, hFiniteUnionRate⟩ :=
     exists_source_finiteCorridorUnion_rates_of_rawSource
-      hsmall hStable hDOA hcdf hα₀ hα₂ hcenter
+      hsmall hStable hDOA hcdf hα₀ hα₂
   let paths : ℕ → (ℕ → ℝ) → CadlagPath unitInterval ℝ := fun n increment =>
     RandomWalk.terminalLeftNormalizedStepCadlagPathIcc scale n increment
   let denominator : ℕ → ℝ := probabilityRateDenominator α ν scale
