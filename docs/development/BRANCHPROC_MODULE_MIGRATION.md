@@ -47,6 +47,16 @@ are unchanged. Never globally replace `MeasureTheory.` or `Probability.`: module
 names and mathematical declaration names are different namespaces, and the former
 prefix is also a common mathematical namespace.
 
+Review explicit `_root_.` escapes at declaration sites as well as uses: an
+outer `namespace BranchProc` does not move a declaration that escapes to `_root_`.
+For example, this library's `_root_.Asymptotics.IsSmallDeviationScale` extensions
+move, whereas Mathlib's `_root_.map_sum` does not. Absence from the exported map
+does not establish upstream ownership: the privately declared
+`MeasureTheory.IsLevyMeasure.integral_unitTime_uncompensated_split` is present
+only in the internal inventory. An `open _root_.MeasureTheory` may need both
+the upstream namespace and the migrated library namespace; do not replace it
+blindly. Local notation and imported scopes likewise retain their actual owner.
+
 For JSON/YAML/catalogue records, distinguish module/path fields from declaration
 names. Axiom registry entry paths move only for production-owned files; expected
 `#print axioms` names change only through the separately reviewed declaration map. Preserve source references and
