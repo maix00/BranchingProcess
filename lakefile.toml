@@ -28,7 +28,3 @@ globs = ["BranchProc.*"]
 name = "BranchingProcessTest"
 globs = ["BranchingProcessTest.+"]
 
-# Advisory reference-proof tests; excluded from defaultTargets.
-[[lean_lib]]
-name = "LiteratureProofTest"
-globs = ["LiteratureProofTest.+"]

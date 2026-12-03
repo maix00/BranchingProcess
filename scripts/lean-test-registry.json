@@ -1999,32 +1999,6 @@
         "BranchProc.ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_corridor_ratio_of_measure_Iio_zero"
       ]
     },
-    "LiteratureProofTest/Wang2026AsymptoticSpeed/EndpointUpperTail/Theorem.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Wang2026AsymptoticSpeed.endpointUpperTail_twoStage"
-      ]
-    },
-    "LiteratureProofTest/Wang2026AsymptoticSpeed/EndpointConvergence.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Wang2026AsymptoticSpeed.tendsto_eLpNorm_two_countableRootEndpointMinimum_div_sub",
-        "LiteratureProofTest.Wang2026AsymptoticSpeed.tendsto_eLpNorm_two_selectedPopulationEndpoint_div_sub"
-      ]
-    },
-    "LiteratureProofTest/Wang2026AsymptoticSpeed/Speed/FourthMoment.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.FourthMoment.singleRootMean_via_secondMoment",
-        "LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.FourthMoment.exists_speed_with_logSq_limit"
-      ]
-    },
-    "LiteratureProofTest/Wang2026AsymptoticSpeed/Speed/Limit.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.exists_speed_with_logSq_limit"
-      ]
-    },
     "BranchingProcessTest/Logic/Axioms.lean": {
       "category": "required",
       "declarations": [
@@ -2035,38 +2009,6 @@
       "category": "required",
       "declarations": [
         "BranchProc.MeasureTheory.Measure.trim_comap_eq_withDensity_of_map_eq"
-      ]
-    },
-    "LiteratureProofTest/Shi2015/ConditionalSpine.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Shi2015.condLExp_treeKernel_fixedAddress",
-        "LiteratureProofTest.Shi2015.ae_treeKernel_totalWeight",
-        "LiteratureProofTest.Shi2015.condLExp_treeKernel_spinePrefix"
-      ]
-    },
-    "LiteratureProofTest/Shi2015/FamilySelection.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Shi2015.ae_biasedFamilyChild_eligible"
-      ]
-    },
-    "LiteratureProofTest/Shi2015/StatePath.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Shi2015.ae_treeKernel_statePath",
-        "LiteratureProofTest.Shi2015.treeKernel_statePath",
-        "LiteratureProofTest.Shi2015.statePath_isMarkovChain"
-      ]
-    },
-    "LiteratureProofTest/BigginsKyprianou2004/LineMass.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.BigginsKyprianou2004.lintegral_mass_eq",
-        "LiteratureProofTest.BigginsKyprianou2004.martingale_truncatedMass",
-        "LiteratureProofTest.BigginsKyprianou2004.ae_truncatedMass_eq",
-        "LiteratureProofTest.BigginsKyprianou2004.integral_truncatedMass",
-        "LiteratureProofTest.BigginsKyprianou2004.ae_tendsto_truncatedMass"
       ]
     },
     "BranchingProcessTest/Branching/OptionalLineCompensation.lean": {
@@ -2145,20 +2087,6 @@
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.StoppingLine.condExp_optionalMass_le",
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_tendsto_optionalMass",
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_eq_limits_of_truncateMass_tendsto"
-      ]
-    },
-    "LiteratureProofTest/Shi2015/NormalTrees.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Shi2015.NormalTrees.treeKernel_normal",
-        "LiteratureProofTest.Shi2015.NormalTrees.treeKernel_normal_map",
-        "LiteratureProofTest.Shi2015.NormalTrees.traj_normalDescendantTrees"
-      ]
-    },
-    "LiteratureProofTest/Wang2026AsymptoticSpeed/Speed/RestartMean.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.eventually_singleRootEndpointMean_div_log_le_of_remainingMean"
       ]
     },
     "BranchingProcessTest/MeasureTheory/ConditionalLimits.lean": {
@@ -2244,23 +2172,6 @@
         "BranchProc.ProbabilityTheory.IsLevyProcess.tendsto_normalizedPathLaw_of_stable_attraction"
       ]
     },
-    "LiteratureProofTest/Mogulskii1974/ContinuousShortExcursions.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions.exists_shortIncrement_constants_of_attraction",
-        "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions.exists_shortMaximum_constants_of_attraction",
-        "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions.exists_eventually_uniform_shortIncrement_bound_of_attraction",
-        "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions.exists_eventually_uniform_shortMaximum_bound_of_attraction"
-      ]
-    },
-    "LiteratureProofTest/Feller1971/NormalBlocks.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Feller1971.NormalBlocks.tendsto_nat_mul_abs_truncatedIncrementMean_div_scale_zero_of_gaussian",
-        "LiteratureProofTest.Feller1971.NormalBlocks.eventually_truncatedIncrementBias_le_of_gaussian",
-        "LiteratureProofTest.Feller1971.NormalBlocks.eventually_measure_blockPrefixExceedance_le_of_gaussian"
-      ]
-    },
     "BranchingProcessTest/Probability/Process/Levy/GaussianAttraction.lean": {
       "category": "required",
       "declarations": [
@@ -2272,17 +2183,6 @@
         "BranchProc.ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_gaussian_attraction",
         "BranchProc.ProbabilityTheory.IsLevyProcess.exists_eventually_partitionBound_of_shortMaximum",
         "BranchProc.ProbabilityTheory.IsLevyProcess.isTightMeasureSet_normalizedPathLaws_of_shortMaximum"
-      ]
-    },
-    "LiteratureProofTest/Mogulskii1974/InverseNorming.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Mogulskii1974.InverseNorming.stableScaleTime_isRegularlyVaryingAtTop",
-        "LiteratureProofTest.Mogulskii1974.InverseNorming.truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation",
-        "LiteratureProofTest.Mogulskii1974.InverseNorming.stableScaleTime_eq_square_div_truncatedSecondMoment",
-        "LiteratureProofTest.Mogulskii1974.InverseNorming.stableScaleTime_tendsto_atTop_of_stableSlowVariation",
-        "LiteratureProofTest.Mogulskii1974.InverseNorming.tendsto_floorBlock_normalization_div_scale",
-        "LiteratureProofTest.Mogulskii1974.InverseNorming.tendsto_normalization_div_scale_of_blockLengthRatio"
       ]
     },
     "BranchingProcessTest/Probability/Process/Levy/RegularityCorridor.lean": {
@@ -2302,19 +2202,6 @@
         "BranchProc.ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_scaled_rangeInOpenInterval",
         "BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.isSlowlyVarying_stableSlowVariation_of_strictStable",
         "BranchProc.ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_on_inverseScale"
-      ]
-    },
-    "LiteratureProofTest/Mogulskii1974/CenteredCorridorRate.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Mogulskii1974.CenteredCorridorRate.centered_corridor_scaling",
-        "LiteratureProofTest.Mogulskii1974.CenteredCorridorRate.stable_reference_block_rate"
-      ]
-    },
-    "LiteratureProofTest/Mogulskii1974/InverseTimeCorridor.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Mogulskii1974.InverseTimeCorridor.inverse_time_corridor_bounds"
       ]
     },
     "BranchingProcessTest/Probability/Process/Levy/LogarithmicRate.lean": {
@@ -2345,21 +2232,6 @@
         "BranchProc.ProbabilityTheory.HasIndepIncrements.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon",
         "BranchProc.ProbabilityTheory.HasIndepIncrements.measure_corridor_mul_le_card_mul_return",
         "BranchProc.ProbabilityTheory.HasIndepIncrements.exists_card_mul_return_bound_of_uniform_continuation"
-      ]
-    },
-    "LiteratureProofTest/Mogulskii1974/FixedCutCorridors.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullEntrance_inter_continuation",
-        "LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullReturn_inter_return",
-        "LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullCorridor_ge_entrance_mul_fullCorridor",
-        "LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullCorridor_le_pow_floor_inv_horizon"
-      ]
-    },
-    "LiteratureProofTest/Mogulskii1974/EndpointBlocks.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Mogulskii1974.EndpointBlocks.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon"
       ]
     },
     "BranchingProcessTest/Probability/Process/Levy/BlockEvents.lean": {

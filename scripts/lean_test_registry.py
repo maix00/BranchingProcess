@@ -16,7 +16,8 @@ def unique_fields(pairs):
     return result
 
 
-def read_registry(path=REGISTRY, category=None):
+def read_registry(path=None, category=None):
+    path = Path(path) if path is not None else REGISTRY
     data = json.loads(path.read_text(), object_pairs_hook=unique_fields)
     if data.get('schema_version') != 1:
         raise ValueError(f'Unsupported test registry: {path}')
@@ -34,17 +35,17 @@ def read_registry(path=REGISTRY, category=None):
     return data
 
 
-def registry_entries(category=None):
-    entries = read_registry(category=category)['entries']
+def registry_entries(category=None, path=None):
+    entries = read_registry(path=path, category=category)['entries']
     return {p: e for p, e in entries.items() if category is None or e.get('category') == category}
 
 
-def allowed_axioms():
-    return set(read_registry(category='policy')['allowed_axioms'])
+def allowed_axioms(path=None):
+    return set(read_registry(path=path, category='policy')['allowed_axioms'])
 
 
-def expected_declarations(path, category):
-    entry = registry_entries(category).get(Path(path).as_posix())
+def expected_declarations(path, category, registry=None):
+    entry = registry_entries(category, path=registry).get(Path(path).as_posix())
     if entry is None:
         raise ValueError(f'Unregistered {category} axiom entry: {path}')
     if entry['category'] != category:

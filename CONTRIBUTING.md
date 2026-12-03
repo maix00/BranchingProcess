@@ -59,7 +59,7 @@ requires a different strategy, obtain the maintainer's agreement before changing
 
 When production replaces a reference's special-case proof by a call to a general
 result, preserve the original route, including necessary local support, under
-`LiteratureProofTest/<CitationKey>/<MathematicalTopic>.lean`. Apply this to earlier
+`LiteratureProofTest/<CitationKey>/<MathematicalTopic>.lean` in BranchingProcessResearch. Apply this to earlier
 migrations by recovering Git history. Record the full reference/version, exact
 result and relevant pages, recovery revision, replacement entry, mathematical
 statement, correspondence of proof steps, and any correction or unresolved input.

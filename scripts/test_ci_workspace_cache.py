@@ -68,7 +68,7 @@ class WorkspaceCacheTests(unittest.TestCase):
         self.assertLess(action.index('Restore completed workspace build'),
                         action.index('Materialize pinned Git dependencies'))
         self.assertIn('run: lake env true', action)
-        for file in ['build.yml', 'literature-proofs.yml', 'pages.yml']:
+        for file in ['build.yml']:
             source = (ROOT / '.github/workflows' / file).read_text()
             self.assertNotRegex(source, r'with:[ \t]*\n[ \t]*- ',
                                 'checkout must not retain an empty with block')
@@ -80,7 +80,6 @@ class WorkspaceCacheTests(unittest.TestCase):
     def test_workflows_save_verified_workspaces_after_their_checks(self):
         for file, check_name, category in [
             ('build.yml', 'Unified required checks', 'required'),
-            ('literature-proofs.yml', 'Compile and audit reference proofs', 'advisory'),
         ]:
             with self.subTest(workflow=file):
                 source = (ROOT / '.github/workflows' / file).read_text()
@@ -89,33 +88,6 @@ class WorkspaceCacheTests(unittest.TestCase):
                 self.assertLess(source.index(check_name), source.index('uses: actions/cache/save@v5'))
                 self.assertIn("steps.checks.outcome == 'success'", source)
                 self.assertIn('key: ${{ steps.workspace.outputs.cache-key }}', source)
-        advisory = (ROOT / '.github/workflows/literature-proofs.yml').read_text()
-        self.assertNotIn('needs:', advisory)
-        self.assertNotIn('workflow_run:', advisory)
-        self.assertIn('continue-on-error: true', advisory)
-
-    def test_ci_trigger_and_pages_report_fallback_are_wired(self):
-        build = (ROOT / '.github/workflows/build.yml').read_text()
-        pages = (ROOT / '.github/workflows/pages.yml').read_text()
-        self.assertIn('branches: [main, preflight]', build)
-        self.assertIn('  pull_request:', build)
-        self.assertIn('  workflow_dispatch:', build)
-        self.assertIn("run.conclusion === 'success'", build)
-        self.assertIn("(run.path || '').split('@')[0] === '.github/workflows/build.yml'", build)
-        self.assertIn('digest-mismatch: error', build)
-        self.assertIn('name: lean-check-report-${{ github.sha }}-${{ github.run_attempt }}', build)
-        self.assertIn('workflow_run:', pages)
-        self.assertIn('types: [completed]', pages)
-        self.assertIn('cancel-in-progress: false', pages)
-        self.assertIn('  workflow_dispatch:', pages)
-        self.assertIn('source-sha: ${{ needs.prepare.outputs.source-sha }}', pages)
-        self.assertIn('python3 -B scripts/check.py --scope full', pages)
-        self.assertIn('digest-mismatch: error', pages)
-        self.assertIn('full-check report absent or mismatched; require full Lean validation', pages)
-
-    def test_pages_validation_policy_unit_tests(self):
-        subprocess.run(['node', '--test', 'scripts/test_ci_pages_policy.mjs'],
-                       cwd=ROOT, check=True, capture_output=True, text=True)
 
 
 if __name__ == '__main__':

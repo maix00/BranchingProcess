@@ -140,17 +140,10 @@ def make_plan(args, changed, before, after, graph):
     if os.environ.get('GITHUB_REF') == 'refs/heads/main' or os.environ.get('GITHUB_BASE_REF') == 'main':
         reasons.append('main integration')
     scope = 'full' if args.scope == 'full' or reasons else 'related'
-    if args.scope == 'literature':
-        return 'literature', [], [('literature', [sys.executable, 'scripts/run-literature-proof-tests.py',
-                                                '--output-dir', str(args.output_dir / 'literature')])]
     steps = []
     if scope == 'full':
         steps = [('tooling', [sys.executable, '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_*.py']),
-                 ('static-components', ['node', '--test', 'scripts/docs/site-components.test.mjs',
-                                        'scripts/docs/annotations/render.test.mjs', 'scripts/test_ci_pages_policy.mjs']),
-                 ('static-pages', ['node', 'scripts/build-pages-site.mjs']),
                  ('build', ['lake', 'build']),
-                 ('visualizers', ['node', 'scripts/check-visualizer-manifest.mjs']),
                  ('regressions', [sys.executable, 'scripts/run-all-lean-tests.py', '--jobs', str(args.jobs),
                                   '--output-dir', str(args.output_dir / 'lean-tests')]),
                  ('imports', [sys.executable, 'scripts/check-lean-import-boundaries.py']),
@@ -202,7 +195,7 @@ def plan_checks(args, changed, before, after, load_graph):
 def main():
     started = time.perf_counter()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--scope', choices=['related', 'full', 'literature'], default='related')
+    parser.add_argument('--scope', choices=['related', 'full'], default='related')
     parser.add_argument('--base', help='compare changes to this Git revision')
     parser.add_argument('--changed', action='append', default=[], help='additional changed path relative to Lean root')
     parser.add_argument('--module', action='append', default=[], help='additional affected module')
