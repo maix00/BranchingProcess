@@ -38,6 +38,15 @@ private def representation (info : ConstantInfo) : String :=
   | .recInfo _ => "recursor"
   | .quotInfo _ => "quotient"
 
+private partial def parameters (type : Expr) : Array Json :=
+  match type with
+  | .forallE name domain body bi =>
+    #[Json.mkObj [
+      ("name", toJson name.toString),
+      ("explicit", toJson bi.isExplicit),
+      ("type_head", toJson (domain.getAppFn.constName?.map Name.toString))]] ++ parameters body
+  | _ => #[]
+
 private def emit (output : IO.FS.Stream) (owner name : Name) (info : ConstantInfo) : IO Unit := do
   let userName := privateToUserName name
   let proposedModule := branchProcPrefix ++ owner
@@ -53,6 +62,7 @@ private def emit (output : IO.FS.Stream) (owner name : Name) (info : ConstantInf
     ("private", toJson (isPrivateName name)),
     ("internal_detail", toJson name.isInternalDetail),
     ("representation", toJson (representation info)),
+    ("parameters", toJson (parameters info.type)),
     ("review_status", toJson "unreviewed; no source edits")]).compress
 
 /-- Elaborated owned-declaration proposals; performs no source edits. -/
