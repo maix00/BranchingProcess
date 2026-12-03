@@ -138,6 +138,13 @@ these are reusable mathematical interfaces, not result-specific `Lemmas/`.
 functional open-window transfer and scalar/joint-noise kernel identity with
 these cores; its central-core marked endpoint return and all-horizon bounds
 do not introduce a second process or path law.
+`Distributions/Stable/Attraction/Strictness.lean` owns the intrinsic law
+consequence that a zero-centered stable attraction limit is strictly stable.
+It privately reuses the existing IID finite-block convergence and native
+limit uniqueness. Raw functional, marked-block and Mogul'skii source entries
+use this same result instead of taking strictness as a separate condition.
+The normal source-data definition publicly imports that dependency because
+its exposed Gaussian-choice construction uses it.
 `FunctionalLimit/NormalizedStep/BlockLimit.lean` owns arbitrary path-limit
 transfer to variable normalized blocks. `Stable/PathLimit/Block.lean` derives
 its stable input and calls it. `Stable/PathLaw/FromIncrementLaw.lean` owns

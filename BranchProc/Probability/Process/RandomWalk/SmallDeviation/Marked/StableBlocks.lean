@@ -23,7 +23,7 @@ namespace BranchProc
 ## Public declarations
 
 - `BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_corridorBlockLowerBound_of_stableDomain`:
-  scalar attraction of the displacement marginal to strictly stable μ,
+  scalar attraction of the displacement marginal to stable μ,
   `α<2`, the explicit index-one centering and two-sided stable mass produce
   the original stable path law P and its negative escape constant C.
   For every δ>0 and sufficiently large fixed amplitude r, blocks with
@@ -63,7 +63,7 @@ theorem exists_corridorBlockLowerBound_of_stableDomain
     (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
-    (hStable : IsStrictlyAlphaStable α μ) (hα₂ : α < 2)
+    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
     (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered (ν.map Prod.fst) B)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     {lower upper ε : ℝ} (hε : 0 < ε)

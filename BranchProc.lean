@@ -867,6 +867,7 @@ public import BranchProc.Probability.Distributions.Poisson.Moments
 public import BranchProc.Probability.Distributions.Rademacher
 public import BranchProc.Probability.Distributions.Scaling
 public import BranchProc.Probability.Distributions.Stable.Attraction.CharacteristicFunction
+public import BranchProc.Probability.Distributions.Stable.Attraction.Strictness
 public import BranchProc.Probability.Distributions.Stable.Attraction.Normal.Basic
 public import BranchProc.Probability.Distributions.Stable.Attraction.Normal.Centering
 public import BranchProc.Probability.Distributions.Stable.Attraction.Normal.CharacteristicTail

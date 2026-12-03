@@ -44,7 +44,7 @@ theorem globalCutoff_returnBlocks_of_stableDomain
     (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
-    (hStable : IsStrictlyAlphaStable α μ) (hα₂ : α < 2)
+    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
     (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered (ν.map Prod.fst) B)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     {lower upper ε : ℝ} (hε : 0 < ε)

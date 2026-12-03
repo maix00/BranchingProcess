@@ -117,7 +117,7 @@ noncomputable def sourceIidRelativePathClassRate_of_rawSource
     {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {normalization scale : ℕ → ℝ}
     (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
-    (hStable : IsStrictlyAlphaStable α μ)
+    (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     (hα₀ : 0 < α) (hα₂ : α < 2)

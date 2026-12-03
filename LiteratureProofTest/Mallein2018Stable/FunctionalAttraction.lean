@@ -14,7 +14,7 @@ public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.P
 ## Public declarations
 
 - `LiteratureProofTest.Mallein2018Stable.FunctionalAttraction.exists_stablePathLimit_of_index_ne_one`:
-  for uncentered attraction to a strictly stable μ with α<2 and α≠1,
+  for uncentered attraction to a stable μ with α<2 and α≠1,
   constructs the unit-interval stable path law and the full functional
   limit at the original norming, without supplied tightness or moments.
 
@@ -39,7 +39,7 @@ theorem exists_stablePathLimit_of_index_ne_one
     {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong ν μ B (fun _ => 0))
-    (hStable : IsStrictlyAlphaStable α μ) (hα₂ : α < 2) (hne : α ≠ 1) :
+    (hStable : IsAlphaStable α μ) (hα₂ : α < 2) (hne : α ≠ 1) :
     ∃ P : ProbabilityMeasure (CadlagPath unitInterval ℝ),
       IsStableClockProcessLaw α μ unitInterval.clock (P : Measure _) ∧
       TendstoInDistribution (RandomWalk.normalizedStepCadlagPathIcc B)

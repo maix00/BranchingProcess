@@ -44,7 +44,7 @@ mathematical bridge is completed.
 | --- | --- | --- |
 | Proposition 2.1 | Biased tree and spine | General `BranchingProcess/Spine/LocalBias` and homogeneous specializations exist. Exact source notation/assumption regression pending. |
 | Lemma 2.2 | Many-to-one | General observed-generation/path formulas exist; reflect positions and identify source tilt in the article regression. |
-| Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction now constructs the full discrete path limit at its original norming for α<2, with the explicit index-one sine condition. The strictly stable α≠1 subrange has a source-assumption regression. Gaussian and unrestricted index-one coverage, and the sharp small-deviation statement, remain open. |
+| Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction now constructs the full discrete path limit at its original norming for α<2, with the explicit index-one sine condition. The general stable α≠1 subrange has a source-assumption regression; strictness is now derived. Gaussian and unrestricted index-one coverage, and the sharp small-deviation statement, remain open. |
 | Corollary 2.5 | Upper bound uniform over initial positions | Existing stable corridor estimates are dependencies. Exact source supremum statement and normalization need a source regression. |
 | Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction now supplies the functional limit, stable escape constant and strict limiting window masses for marked returns (α<2, explicit index-one condition). The source floor-clock/global-cutoff specialization is checked with its deterministic norming ratio explicit. Full sharp stable rate and general entry/terminal windows/moving boundaries remain open. |
 | Theorem 3.1, Remark 3.2 | Near-critical branching survival bounds and regular-variation scaling | Stable branching-barrier assembly open; finite-variance specializations are not the full result. |
@@ -169,8 +169,9 @@ in `LiteratureProofTest/Mallein2018Stable/BlockPathLimit.lean`.
   repeating its three-regime dispatch.
 - `exists_stableClockProcessLaw_of_stableDomain` constructs P and the full
   functional limit at the **original** normalization B and stable law μ.
-  Inputs are uncentered scalar attraction to strictly stable μ, α<2, and
-  `α≠1 ∨ IsMogulskiiIndexOneCentered ν B`. No path law, full-time process,
+  Inputs are uncentered scalar attraction to a general stable μ, α<2, and
+  `α≠1 ∨ IsMogulskiiIndexOneCentered ν B`. Strict stability is derived by
+  the shared zero-centering theorem below. No path law, full-time process,
   tightness, canonical time constant or extra source moment is supplied.
   Reindexing yields B' and the limit `(q·)_*μ`; the proof scales its path
   law by q⁻¹, explicitly proves that the increment law returns to μ, and
@@ -199,8 +200,8 @@ source (2.5), retaining the same global n-cutoff. It no longer assumes a
 functional limit or limiting window masses. The deterministic ratio
 `B_(⌊Aκₙ⌋)/aₙ→r` remains explicit and must be proved for the chosen clock.
 `FunctionalAttraction.lean` checks v2 Theorem 2.4's α<2, α≠1 subrange
-without supplied tightness or process data and with strict stability stated
-explicitly; these are source-assumption regressions, not separate independent proofs of Prokhorov's theorem.
+without supplied strictness, tightness or process data; these are
+source-assumption regressions, not separate independent proofs of Prokhorov's theorem.
 The recovered older direct arguments remain separately manifested.
 
 The index-one sine condition is not asserted to follow from Mallein's
@@ -262,14 +263,40 @@ interfaces outside `Lemmas/`; only the single-file row adapter is private.
    constant needs the matching radius/sign/strict-versus-closed comparison.
    Do not identify C with −C* without that calculation.
 
-7. The raw functional entries presently take `IsStrictlyAlphaStable`, while
-   v2 Theorem 2.4 says stable. Strict stability must be derived from uncentered
-   attraction to a nondegenerate stable law, rather than left as an extra
-   source premise. The expected route splits a sum into independent blocks,
-   uses the existing norming-ratio limit for their lengths, and identifies
-   the two limiting weighted-sum laws. This derivation is not yet formalized.
-   Thus the source regression above is explicitly the strictly stable
-   subcase, not a claim of the entire α≠1 source statement.
+## Strict stability is derived, not an extra source assumption
+
+`Probability/Distributions/Stable/Attraction/Strictness.lean` proves
+`IsInDomainOfAttractionAlong.isStrictlyAlphaStable_of_zeroCenter` for every
+stable index, including 1 and 2. Its hypotheses are the original uncentered
+attraction `Sₙ/Bₙ⇒μ` and `IsAlphaStable α μ`. No moment, functional
+convergence, tightness or sine-centering condition is input.
+
+For each a,b>0, split the IID sum into consecutive independent blocks of
+lengths `⌊n a^α⌋` and `⌊n b^α⌋`. The existing norming-ratio theorem and
+finite independent-block convergence give the limiting law of `aX+bY` for
+independent X,Y of law μ. The combined length gives the limiting law of
+`(a^α+b^α)^(1/α)X`. Native uniqueness of distributional limits and the
+native `finTwoArrow` measure-preserving equivalence identify these laws:
+`(μ⊗μ).map(weightedSum a b)=μ.map(alphaStableScale α a b ·)`.
+Thus no translation remains. The public law theorem lives with attraction,
+using the existing random-walk finite-block realization only as a private
+proof dependency; it exports no new process or second block framework.
+
+The actual-law functional limit, marked stable blocks and their source
+regressions now accept a **general stable** limit and invoke this one core.
+The non-Gaussian Mogul'skii raw-scale data/path/realization entries and the
+normal-domain source data and continuous-boundary entries are weakened in
+place as well. The normal-domain source derives strictness before choosing
+its centered Gaussian representation. Strong-law definitions of stable
+clock processes remain unchanged: without a zero-centered attraction
+hypothesis there is no reason to weaken those definitions mechanically.
+
+The required `StableAttractionFunctionalLimit` regression explicitly checks
+that the index-one strictness bridge needs no sine condition. Strict
+1-stability still permits a shifted Cauchy law with nonzero deterministic
+drift; it does **not** resolve the separate sine-centering gap in the
+functional tightness argument. The remaining source issues above are not
+claimed complete by this bridge.
 
 ## Restart scope
 
@@ -336,3 +363,19 @@ throughout these runs. Reports are in `.lake/mallein-raw-attraction-required`
 and `.lake/mallein-raw-attraction-literature`, based on dirty root `56ef749e`.
 These are warm-workspace local measurements, not remote CI/cache-hit claims.
 Dependency pins, thesis/PDF, main and split-repository paths are unchanged.
+
+### General-stable source checkpoint: executed checks
+
+The new zero-centered-attraction strictness theorem and migrated raw-source
+interfaces passed the full production build (12,475 jobs). The final full
+required scope exited 0 in 240.57 s: all 197 required regressions with exact
+reviewed axiom inventories (198.48 s), tooling, static pages/components,
+visualizers, import boundaries and style on 2,012 production modules.
+The separate literature scope exited 0 in 125.33 s with all 21 entries.
+Reports are retained under `.lake/mallein-strictness-required` and
+`.lake/mallein-strictness-literature`, based on dirty root `ecf5c693`.
+Production statements and proofs were frozen throughout both runs; only
+documentation was updated afterward. These are local warm-workspace checks,
+not a remote-CI claim. Dependency pins, frozen thesis/PDF files, main and
+split-repository paths remain unchanged. The theorem closes the strictness
+input gap; the separate remaining article obligations above remain open.

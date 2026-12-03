@@ -16,6 +16,7 @@ import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Rescaling.
 import BranchProc.Probability.Distributions.DomainOfAttraction.Centering
 import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Centering
 import BranchProc.Probability.Distributions.Stable.Operations.Scaling
+import BranchProc.Probability.Distributions.Stable.Attraction.Strictness
 
 namespace BranchProc
 
@@ -30,13 +31,14 @@ namespace BranchProc
   Regularly varying tails and, for α>1, integrability and zero mean are
   derived rather than supplied.
 - `BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_stableClockProcessLaw_of_stableDomain`:
-  raw uncentered attraction to a strictly stable law, `α<2`, and the same
+  raw uncentered attraction to a stable law, `α<2`, and the same
   index-one condition construct a stable unit-interval path law P with the
   **original** limiting law μ and convergence of the actual normalized
   paths to P. No tightness, process witness, canonical time constant or
   extra increment moment is input.
 
-The raw norming is first reindexed to the canonical time constant; the
+Strict stability is derived from uncentered attraction, not supplied as an
+extra hypothesis. The raw norming is first reindexed to the canonical time constant; the
 resulting spatial factor is explicitly inverted in the path law. The
 original normalization and μ are therefore preserved, not identified with
 a different stable scale. The variable-block transfer uses the general
@@ -82,22 +84,23 @@ theorem isTightMeasureSet_range_normalizedStepPathLaw_of_stableDomain
         (integrable_id_of_twoSidedTail_regularlyVarying hgt htail)
         (hDOA.integral_eq_zero_of_index_gt_one hStable hnorm hgt hα₂)
 
-/-- Scalar stable attraction constructs the full functional limit at the
+/-- Scalar stable attraction, with strict stability derived, constructs the full functional limit at the
 original normalization. In particular, tightness is a conclusion of the
 proof, not a supplied target premise. -/
 theorem exists_stableClockProcessLaw_of_stableDomain
     {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {normalization : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
-    (hStable : IsStrictlyAlphaStable α μ) (hα₂ : α < 2)
+    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
     (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization) :
     ∃ P : ProbabilityMeasure (CadlagPath unitInterval ℝ),
       IsStableClockProcessLaw α μ unitInterval.clock (P : Measure _) ∧
       TendstoInDistribution (RandomWalk.normalizedStepCadlagPathIcc normalization)
         atTop (id : CadlagPath unitInterval ℝ → CadlagPath unitInterval ℝ)
         (fun _ => iidSequenceLaw ν) (P : Measure _) := by
+  have hStrict := hDOA.isStrictlyAlphaStable_of_zeroCenter hStable
   obtain ⟨d, hd, m, hm, hmratio, B, hnorm, heq, hratio, hmap, hStableB, hDOAB⟩ :=
-    hDOA.exists_source_stable_norming hStable.isAlphaStable hα₂
+    hDOA.exists_source_stable_norming hStable hα₂
   let q : ℝ := d ^ (1 / α)
   have hq : 0 < q := Real.rpow_pos_of_pos hd _
   let : IsProbabilityMeasure (μ.map fun x => q * x) := hmap
@@ -106,7 +109,7 @@ theorem exists_stableClockProcessLaw_of_stableDomain
   have htight := isTightMeasureSet_range_normalizedStepPathLaw_of_stableDomain
     hnorm hDOAB hStableB hα₂ hcenterB
   have hStrictB : IsStrictlyAlphaStable α (μ.map fun x => q * x) :=
-    hStable.map_mul q hq.ne'
+    hStrict.map_mul q hq.ne'
   obtain ⟨PB, hPB, _⟩ := exists_stableClockProcessLaw_of_tightSource hDOAB hStrictB htight
   let P := PB.map (Skorokhod.scalePath q⁻¹)
   have hμ : (μ.map fun x => q * x).map (fun x => q⁻¹ * x) = μ := by
