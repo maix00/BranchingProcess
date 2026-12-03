@@ -1,5 +1,9 @@
 module
 
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.Prefix
+
+public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Critical
+
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.StableRangeUpper
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.StablePartitionUpper
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.VariableUpper
@@ -256,3 +260,20 @@ example (scale : ℕ → ℝ) (ξ η : ℕ → ℝ) :
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_variableClosedGridProbability_le_exp_of_stableDomain
 #print axioms BranchProc.ContinuousMap.eventually_uniformCorridor_outer_sections
 #print axioms BranchProc.Asymptotics.FloorPartition.dist_grid_le_of_cut
+
+-- Original critical balance supplies the lower bound; no regular variation,
+-- original variance, probability normalization or stable-domain input is used.
+example {ν : Measure ℝ} [IsLocallyFiniteMeasure ν] {α : ℝ} {scale : ℕ → ℝ}
+    (hscale : Tendsto scale atTop atTop)
+    (hbalance : Tendsto (fun n => scale n * stableScaleTime α ν (scale n) / n)
+      atTop (𝓝 1)) :
+    Tendsto (fun n : ℕ => Real.log (n : ℝ) / scale n) atTop (𝓝 0) := by
+  exact StableScaleTime.tendsto_log_nat_div (by norm_num : (0 : ℝ) < 1 / 2) hscale
+    (hbalance.eventually (le_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1)))
+
+#print axioms BranchProc.ProbabilityTheory.StableScaleTime.exists_eventually_nat_le_cube
+#print axioms BranchProc.ProbabilityTheory.StableScaleTime.tendsto_log_nat_div
+
+#print axioms BranchProc.Asymptotics.FloorPartition.exists_prefix_cut
+
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_prefixProbability_le_exp_of_stableDomain

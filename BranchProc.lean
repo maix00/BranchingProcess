@@ -721,6 +721,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.ManyToOne.Endpoin
 public import BranchProc.Probability.BranchingRandomWalk.Spine.ManyToOne.GenerationManyToOne
 public import BranchProc.Probability.BranchingRandomWalk.Spine.ManyToOne.ProductField
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Basic
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.StableUpper
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Crossing
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Decomposition.Branching
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Decomposition.Generation
@@ -880,6 +881,7 @@ public import BranchProc.Probability.Distributions.Stable.Attraction.Normal.Norm
 public import BranchProc.Probability.Distributions.Stable.Attraction.Normal.Norming
 public import BranchProc.Probability.Distributions.Stable.Attraction.Normal.QuadraticTail
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Centering
+public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Critical
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Inverse
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.SmallScale
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Tail
@@ -1512,6 +1514,7 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.ContinuousBoundary
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.Realization
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.RealizationContinuousBoundary
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.Prefix
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.Uniform
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Stable.Domain
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Stable.Normalization

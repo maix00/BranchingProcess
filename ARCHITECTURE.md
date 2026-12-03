@@ -117,3 +117,42 @@ Continuity is required only for the limiting energy comparison, not finite-grid
 measurability. Endpoint rounding is owned by FloorPartition; the uniform outer
 cell geometry belongs to ContinuousMap/Corridor/Partition. These reusable
 mathematical statements do not belong under Lemmas.
+
+## Critical-scale polynomial prefactors
+
+`Stable/Attraction/Norming/Asymptotics/Critical.lean` owns the polynomial
+comparison and logarithmic prefactor consequences of an eventual positive
+lower scale-time balance. They need only local finiteness and a divergent
+spatial scale, with no attraction, regular variation or global moment.
+The pure identity `κ(u)=u²/Vν(u)` has moved from the asymptotic inverse
+proof to `Norming/Basic.lean` under the same single declaration name;
+no alias or duplicate proof remains. The Critical entry uses only that
+basic identity, truncated-second-moment monotonicity and native logarithmic
+small-o. The namespace `ProbabilityTheory.StableScaleTime` groups the two
+new consequences by their mathematical object. Research uses these for
+the growing first-crossing prefactor in Mallein v2 Lemma 3.3.
+
+## Stable linear-barrier survival
+
+`Spine/Barrier/StableUpper.lean` is the single production upper-survival
+entry for ordinary BRW under the critical space/time balance. Its shrinking
+profile, critical-slope algebra, mesh instantiation and finite crossing sum
+are private support of that model theorem. They do not add offspring moments
+or build a parallel probabilistic tree. The first-crossing probability bound
+is reused from Spine/Path/Crossing; the n prefactor uses the new general
+lower-balance logarithmic consequence. The API is exponential, preserving
+zero-probability events and avoiding misuse of Real.log(0).
+
+`FromIncrementLaw/Path/Prefix.lean` instead owns an independently reusable
+random-walk result for original-time prefixes H_n/n→τ>0. Separation is needed
+only on that prefix, and the spatial scale stays a_n. Its single production
+proof applies VariableUpper after compact uniform continuity. It is not
+hidden under the BRW theorem's support. Research BarrierPrefix preserves
+the independent source-time reassembly; BarrierSurvival reassembles the
+actual BRW upper using its own first-crossing, energy and finite-sum route,
+without calling the complete production survival theorem.
+
+The primitive implicit positive root is specified by
+`θ=K w^(−α)−w/(α+1)`, K=−d C 2^α for the actual clock and reference
+escape law. Neither a second inverse-function probability model nor an
+unproved equality with the printed limiting-law normalization is introduced.

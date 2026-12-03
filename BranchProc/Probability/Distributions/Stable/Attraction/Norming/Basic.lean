@@ -9,6 +9,7 @@ module
 public import BranchProc.Probability.Distributions.Moments.Truncated.Basic
 public import BranchProc.Analysis.Asymptotics.RegularVariation.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.FieldSimp
 
 namespace BranchProc
 
@@ -52,6 +53,8 @@ r_n=\frac{a_n^α}{nL^*_ν(a_n)},\qquad
   `n L*ν(aₙ) / aₙ^α`.
 - `stableScaleTime α ν u = u^α / L*ν(u)`; for `α = 2`, this is
   `u² / ∫_{|x| ≤ u} x² ν(dx)`.
+- `stableScaleTime_eq_square_div_truncatedSecondMoment` gives `κν(u)=u²/Vν(u)`
+  at every positive cutoff with Vν(u)>0, for any real α.
 - The public identities express the `α = 2` specializations, positivity of
   `L*ν`, and `stableRateNormalization α ν a n = n / stableScaleTime α ν (aₙ)`.
 -/
@@ -147,6 +150,20 @@ noncomputable def stableScaleTime (α : ℝ) (ν : Measure ℝ) (u : ℝ) : ℝ 
 @[simp] theorem stableScaleTime_two (ν : Measure ℝ) (u : ℝ) :
     stableScaleTime 2 ν u = u ^ 2 / truncatedSecondMoment ν u := by
   simp [stableScaleTime]
+
+/-- At every positive cutoff with positive truncated second moment, the stable
+time scale is the square of the cutoff divided by that moment. -/
+theorem stableScaleTime_eq_square_div_truncatedSecondMoment
+    {α : ℝ} {ν : Measure ℝ} {u : ℝ}
+    (hu : 0 < u) (hV : 0 < truncatedSecondMoment ν u) :
+    stableScaleTime α ν u = u ^ 2 / truncatedSecondMoment ν u := by
+  have hpow : u ^ (α - 2) = u ^ α / u ^ 2 := by
+    calc
+      u ^ (α - 2) = u ^ α / u ^ (2 : ℝ) := Real.rpow_sub hu α 2
+      _ = u ^ α / u ^ 2 := congrArg (fun z : ℝ => u ^ α / z)
+        (Real.rpow_natCast u 2)
+  rw [stableScaleTime, stableSlowVariation, hpow]
+  field_simp [ne_of_gt hV, ne_of_gt (sq_pos_of_pos hu)]
 
 /-- The rate normalization is the number of steps divided by the scale time: `λ n = n / B* (x n)`,
 the number of blocks of `B* (x n)` steps that fit into the `n` steps of the walk. -/

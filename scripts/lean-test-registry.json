@@ -708,7 +708,8 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.siblingContinuationMean_le_of_relative_log_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathGenerationChildMeanOffDiagonal_selectFamily_le",
         "BranchProc.Combinatorics.Branching.totalPotentialWeight_eq_relative_exp_mul",
-        "BranchProc.Combinatorics.Branching.totalPotentialWeight_le_of_relative_log_le"
+        "BranchProc.Combinatorics.Branching.totalPotentialWeight_le_of_relative_log_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Barrier.eventually_measure_survival_le_exp_of_critical_scale"
       ]
     },
     "BranchingProcessTest/Branching/SpineDensity.lean": {
@@ -2634,7 +2635,11 @@
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Partition.eventually_closedCellsProbability_le_exp_of_stableDomain",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_variableClosedGridProbability_le_exp_of_stableDomain",
         "BranchProc.ContinuousMap.eventually_uniformCorridor_outer_sections",
-        "BranchProc.Asymptotics.FloorPartition.dist_grid_le_of_cut"
+        "BranchProc.Asymptotics.FloorPartition.dist_grid_le_of_cut",
+        "BranchProc.ProbabilityTheory.StableScaleTime.exists_eventually_nat_le_cube",
+        "BranchProc.ProbabilityTheory.StableScaleTime.tendsto_log_nat_div",
+        "BranchProc.Asymptotics.FloorPartition.exists_prefix_cut",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_prefixProbability_le_exp_of_stableDomain"
       ]
     }
   }

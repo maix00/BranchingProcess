@@ -1,5 +1,7 @@
 module
 
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.StableUpper
+
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Crossing
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.ChildContinuation
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.FamilySelection
@@ -245,3 +247,5 @@ example : ∃ μ : Measure (Step ℕ ℝ), IsProbabilityMeasure μ ∧
 #print axioms BranchProc.Combinatorics.Branching.totalPotentialWeight_eq_relative_exp_mul
 
 #print axioms BranchProc.Combinatorics.Branching.totalPotentialWeight_le_of_relative_log_le
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Barrier.eventually_measure_survival_le_exp_of_critical_scale

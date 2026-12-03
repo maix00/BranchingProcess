@@ -72,3 +72,11 @@ For branching paths, the first-crossing bound gives the finite sum of weighted
 spinal prefix probabilities before a terminally collapsing corridor. The general
 sibling-continuation estimate uses an actual relative sibling-weight budget,
 without a finite cross moment or an unjustified whole-family-tail substitution.
+
+For ordinary BRW with a stable spine, the [linear-barrier survival upper](BranchProc/Probability/BranchingRandomWalk/Spine/Barrier/StableUpper.lean)
+proves `P(∃|u|=n: V(u_j)≤θ a_n j/n)≤exp(a_n(−w+ε))` eventually
+for every ε>0, under the original exponential normalization, stable attraction
+and critical balance `a_n κ_X(a_n)/n→1`. The positive root satisfies
+`θ=K w^(−α)−w/(α+1)`, with the actual raw-clock escape coefficient K.
+No finite cross moment, original-increment variance or finite offspring
+assumption is added. The matching survival lower bound remains separate.
