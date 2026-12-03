@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "reference": {
+    "key": "Mallein2018Stable",
+    "author": "Bastien Mallein",
+    "title": "N-branching random walk with α-stable spine",
+    "year": 2018,
+    "results": [
+      "arXiv:1503.03762v2 Lemma 2.6, local block exclusion and return iteration only"
+    ],
+    "identifier": "arXiv:1503.03762v2; DOI:10.1137/S0040585X97T988611",
+    "recovery_revision": "158f67cade0a5f92723c7d5ad772e964f5f5b811",
+    "replacement_production_entries": [
+      "BranchProc.Probability.Kernel.Step.Noise.Retention",
+      "BranchProc.Probability.Kernel.Survival.Return.NoiseRestriction"
+    ]
+  },
+  "entries": [
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.MarkedBlocks",
+      "recovery_revision": "158f67cade0a5f92723c7d5ad772e964f5f5b811",
+      "source_correspondence": "Recovered direct quadratic-tail IID prefix and return-block proofs. Original implementation cited the companion arXiv:1510.00602v2 §2.2. The local union-loss and return-product steps also occur in 1503.03762v2 Lemma 2.6, pp. 6–7, but this entry does not claim its complete stable rate. Exact arXiv v2 PDF SHA256 d0f7242047e72f440db418d63e5b8fd69e68c27a5ef008900f8e3c4afc1b35a8. Full published PDF not collated; published numbering and normalization are not assumed identical.",
+      "source_review_status": "recovered_formalization_route_preserved"
+    }
+  ]
+}

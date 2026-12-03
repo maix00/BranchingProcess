@@ -6,7 +6,7 @@ Authors: WANG Yiyang
 
 module
 
-public import BranchProc.Probability.Kernel.Step.Noise.Restriction
+public import BranchProc.Probability.Kernel.Step.Noise.Retention
 public import BranchProc.Probability.Kernel.Step.Endpoint
 public import BranchProc.Probability.Sequence.Maximal.QuadraticTail
 
@@ -23,9 +23,9 @@ namespace BranchProc
   states `x` and measurable targets `A`. The restricted step rejects noise
   values with `mark>αLₙ` and otherwise keeps the original update.
 
-No independence between the mark and update is required. The proof reuses
-`eventually_measureReal_inter_marks_ge` and the native partial-step endpoint
-law. This is the zero-tail-constant local-block argument in B. Mallein,
+No independence between the mark and update is required. The proof derives the block loss from the quadratic tail and applies
+`eventually_pow_restrictNoise_ge_sub`; the native partial-step endpoint law
+is used only in that general retained-transition core. This is the zero-tail-constant local-block argument in B. Mallein,
 *Necessary and sufficient conditions for the convergence of the consistent
 maximal displacement of the branching random walk*, §2.2, Theorem 2.3 and
 proof of Lemma 2.5, arXiv:1510.00602v2.
@@ -42,7 +42,7 @@ set_option backward.isDefEq.respectTransparency false
 /-- Uniform mark retention for all shorter transition times and measurable
 terminal sets. The mark restriction keeps the original joint noise law. -/
 theorem eventually_pow_restrictNoise_ge
-    {S E : Type*} [MeasurableSpace S] [MeasurableSingletonClass S] [MeasurableSpace E]
+    {S E : Type*} [MeasurableSpace S] [MeasurableSpace E]
     (ν : Measure E) [IsProbabilityMeasure ν]
     (step : ℕ → S → E → Option S)
     (hs : ∀ n, Measurable (Function.uncurry (step n)))
@@ -59,30 +59,18 @@ theorem eventually_pow_restrictNoise_ge
           (restrictNoise (step n) {z | mark z ≤ α * scale n})
           (measurable_restrictNoise (step n) (hs n)
             (measurableSet_le hm measurable_const)) ^ m) x target := by
-  have hmark (j : ℕ) : HasLaw (fun ω : ℕ → E => mark (ω j))
-      (ν.map mark) (iidSequenceLaw ν) := by
-    constructor
-    · exact (hm.comp (measurable_pi_apply j)).aemeasurable
-    · rw [show (fun ω : ℕ → E => mark (ω j)) = mark ∘ (fun ω => ω j) from rfl,
-        ← Measure.map_map hm (measurable_pi_apply j), iidSequenceLaw_map_apply]
-  have ht : HasVanishingQuadraticTail (ν.map mark) id :=
-    (hasVanishingQuadraticTail_map_iff mark hm id measurable_id).2 htail
-  have hretain := eventually_measureReal_inter_marks_ge hmark ht hscale hα hp hlength
+  have herror : Tendsto (fun n => (length n : ℝ) *
+      ν.real {z | mark z ≤ α * scale n}ᶜ) atTop (𝓝 0) := by
+    simpa only [Set.compl_ofPred, not_le] using
+      htail.tendsto_nat_mul_tail hscale hα hlength
+  have hretain := eventually_pow_restrictNoise_ge_sub ν step hs
+    (fun n => {z | mark z ≤ α * scale n})
+    (fun _ => measurableSet_le hm measurable_const) herror
+    (show 0 < p / 2 by positivity)
   filter_upwards [hretain] with n hn
-  intro m hmn x target htarget hmass
-  rw [pow_apply_ofPartialStep_eq_iidSequenceLaw ν (step n) (hs n) htarget] at hmass
-  have h := hn {ω | EndsInPrefix (step n) target m x ω} hmass
-  rw [pow_apply_ofPartialStep_eq_iidSequenceLaw ν _ _ htarget]
-  have he : {ω | EndsInPrefix
-      (restrictNoise (step n) {z | mark z ≤ α * scale n}) target m x ω} =
-      {ω | EndsInPrefix (step n) target m x ω ∧
-        ∀ j < m, mark (ω j) ≤ α * scale n} := by
-    ext ω
-    exact endsInPrefix_restrictNoise_iff _ _ _ _ _ _
-  rw [he, ← ofReal_measureReal (measure_ne_top _ _)]
-  apply ENNReal.ofReal_le_ofReal
-  refine h.trans (measureReal_mono ?_)
-  rintro ω ⟨hw, hmarks⟩
-  exact ⟨hw, fun j hj => hmarks j (hj.trans_le hmn)⟩
+  intro m hm x target ht hmass
+  apply ENNReal.ofReal_le_of_le_toReal
+  have h := hn m hm x target ht
+  linarith
 
 end ProbabilityTheory.Kernel

@@ -7,7 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import BranchProc.MeasureTheory.Measure.Tails.Quadratic
-public import Mathlib.Probability.HasLaw
+public import BranchProc.Probability.Sequence.Maximal.RareEvents
 
 namespace BranchProc
 
@@ -48,14 +48,10 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 theorem measureReal_exists_lt_le_of_hasLaw (hB : ∀ j, HasLaw (B j) ν P)
     (m : ℕ) (c : ℝ) :
     P.real {ω | ∃ j < m, c < B j ω} ≤ (m : ℝ) * ν.real (Set.Ioi c) := by
-  have heq : {ω | ∃ j < m, c < B j ω} =
-      ⋃ j ∈ Finset.range m, {ω | c < B j ω} := by
-    ext ω
-    simp
-  rw [heq]
-  refine (measureReal_biUnion_finset_le _ _).trans_eq ?_
-  simp_rw [(hB _).measureReal_eq (measurableSet_Ioi : MeasurableSet {x : ℝ | c < x})]
-  simp [Set.Ioi]
+  simpa only [Finset.mem_range, Set.mem_Ioi, Finset.sum_const, Finset.card_range,
+    nsmul_eq_mul] using
+    measureReal_exists_mem_finset_le_of_hasLaw (Finset.range m) (fun j _ => hB j)
+      (fun _ => Set.Ioi c) (fun _ _ => measurableSet_Ioi)
 
 theorem tendsto_measureReal_exists_lt_of_vanishingQuadraticTail
     (hB : ∀ j, HasLaw (B j) ν P) (htail : HasVanishingQuadraticTail ν id)
@@ -64,14 +60,10 @@ theorem tendsto_measureReal_exists_lt_of_vanishingQuadraticTail
     (hlength : ∀ᶠ n in atTop, (length n : ℝ) ≤ C * scale n ^ 2) :
     Tendsto (fun n => P.real {ω | ∃ j < length n, α * scale n < B j ω})
       atTop (𝓝 0) := by
-  have ht := ((htail.scale_threshold hα).comp hscale).const_mul C
-  simp only [mul_zero] at ht
-  apply squeeze_zero' (Filter.Eventually.of_forall fun _ => measureReal_nonneg) _ ht
-  filter_upwards [hlength] with n hn
-  exact (measureReal_exists_lt_le_of_hasLaw hB _ _).trans
-    (by simpa only [Function.comp_def, id_eq, mul_assoc, Set.Ioi] using
-      mul_le_mul_of_nonneg_right hn (show 0 ≤ ν.real (Set.Ioi (α * scale n)) from
-        measureReal_nonneg))
+  have ht := htail.tendsto_nat_mul_tail hscale hα hlength
+  apply squeeze_zero (fun _ => measureReal_nonneg) _ ht
+  intro n
+  exact measureReal_exists_lt_le_of_hasLaw hB _ _
 
 variable [IsFiniteMeasure P]
 
@@ -84,19 +76,14 @@ theorem eventually_measureReal_inter_marks_ge
     (hlength : ∀ᶠ n in atTop, (length n : ℝ) ≤ C * scale n ^ 2) :
     ∀ᶠ n in atTop, ∀ A : Set Ω, p ≤ P.real A →
       p / 2 ≤ P.real (A ∩ {ω | ∀ j < length n, B j ω ≤ α * scale n}) := by
-  have ht := tendsto_measureReal_exists_lt_of_vanishingQuadraticTail hB htail
-    hscale hα hlength
+  have ht := htail.tendsto_nat_mul_tail hscale hα hlength
   filter_upwards [ht.eventually (gt_mem_nhds (by linarith : (0 : ℝ) < p / 2))] with n hn
   intro A hA
-  have hcover : A ⊆
-      (A ∩ {ω | ∀ j < length n, B j ω ≤ α * scale n}) ∪
-        {ω | ∃ j < length n, α * scale n < B j ω} := by
-    intro ω hω
-    by_cases h : ∀ j < length n, B j ω ≤ α * scale n
-    · exact Or.inl ⟨hω, h⟩
-    · right
-      simpa only [Set.mem_ofPred_eq, not_forall, exists_prop, not_le] using h
-  have h := (measureReal_mono (μ := P) hcover).trans (measureReal_union_le _ _)
+  change (length n : ℝ) * ν.real (Set.Ioi (α * scale n)) < p / 2 at hn
+  have h := measureReal_sub_sum_le_inter_all_of_hasLaw (Finset.range (length n))
+    (fun j _ => hB j) (fun _ => Set.Ioi (α * scale n)) (fun _ _ => measurableSet_Ioi) A
+  simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul,
+    Finset.mem_range, Set.mem_Ioi, not_lt] at h
   linarith
 
 end ProbabilityTheory

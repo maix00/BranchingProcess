@@ -127,6 +127,13 @@ restricts complete families, whereas the existing `Tilted/Truncation.lean`
 truncates ordered child slots. These are different operations.
 See `docs/architecture/SPINAL_WEIGHT_TAIL_AUDIT.md` for the completed full-path,
 marked-corridor, endpoint and speed chains and the scope of auxiliary examples.
+The stable-spine article inventory and remaining source bridges are recorded in
+`docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. Finite marginal exceptional
+observations belong to `Probability/Sequence/Maximal/RareEvents.lean`; their
+retained-transition specialization belongs to `Kernel/Step/Noise/Retention.lean`.
+`Kernel/Survival/Return/NoiseRestriction.lean` reuses existing return iteration
+for arbitrary horizons. Quadratic-tail variants derive from the same cores;
+these are reusable mathematical interfaces, not result-specific `Lemmas/`.
 The state-kernel spine construction belongs to
 `BranchProc/Probability/BranchingProcess/Spine/`. `Family/Joint.lean` owns the single
 joint family/selected-child bias; `Family/Marginals.lean` derives both

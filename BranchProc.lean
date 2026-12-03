@@ -952,6 +952,7 @@ public import BranchProc.Probability.Kernel.Step.Iteration
 public import BranchProc.Probability.Kernel.Step.Noise.Map
 public import BranchProc.Probability.Kernel.Step.Noise.QuadraticTail
 public import BranchProc.Probability.Kernel.Step.Noise.Restriction
+public import BranchProc.Probability.Kernel.Step.Noise.Retention
 public import BranchProc.Probability.Kernel.Step.Path
 public import BranchProc.Probability.Kernel.SubMarkov
 public import BranchProc.Probability.Kernel.Sum
@@ -1662,6 +1663,7 @@ public import BranchProc.Probability.Sequence.IID.TailGrowth
 public import BranchProc.Probability.Sequence.IndependentPrefix
 public import BranchProc.Probability.Sequence.Maximal.Ottaviani
 public import BranchProc.Probability.Sequence.Maximal.QuadraticTail
+public import BranchProc.Probability.Sequence.Maximal.RareEvents
 public import BranchProc.Probability.Sequence.Maximal.TwoExcursions
 public import BranchProc.Topology.Algebra.BigOperators.PartialSum
 public import BranchProc.Topology.Algebra.InfiniteSum.ENNReal.PairPartition

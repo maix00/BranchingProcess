@@ -126,7 +126,6 @@ theorem iidSequenceLaw_apply_endsInPrefix
 /-- An iterated partial-step kernel evaluated on a measurable target equals
 the finite-product probability of surviving and ending in that target. -/
 theorem pow_apply_ofPartialStep
-    [MeasurableSingletonClass α]
     (ν : Measure ξ) [IsProbabilityMeasure ν]
     (step : α → ξ → Option α)
     (hstep : Measurable (Function.uncurry step))
@@ -137,7 +136,7 @@ theorem pow_apply_ofPartialStep
   induction n generalizing a with
   | zero =>
       change Kernel.id a target = _
-      rw [Kernel.id_apply]
+      rw [Kernel.id_apply, Measure.dirac_apply' _ htarget]
       by_cases ha : a ∈ target <;>
         simp [endpointProbability, EndsIn, runPartialSteps, ha]
   | succ n ih =>
@@ -153,7 +152,6 @@ theorem pow_apply_ofPartialStep
 /-- Target mass of an iterated partial-step kernel equals the canonical IID
 prefix event of surviving and ending in that target. -/
 theorem pow_apply_ofPartialStep_eq_iidSequenceLaw
-    [MeasurableSingletonClass α]
     (ν : Measure ξ) [IsProbabilityMeasure ν]
     (step : α → ξ → Option α)
     (hstep : Measurable (Function.uncurry step))

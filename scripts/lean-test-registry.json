@@ -2647,6 +2647,31 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_eLpNorm_one_countableRootEndpointMinimum_sub_linear_drift",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.exists_speed_with_drift_logSq_limit"
       ]
+    },
+    "BranchingProcessTest/Probability/Kernel/RareNoise.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.measureReal_exists_mem_finset_le_of_hasLaw",
+        "BranchProc.ProbabilityTheory.measureReal_sub_sum_le_inter_all_of_hasLaw",
+        "BranchProc.MeasureTheory.HasVanishingQuadraticTail.tendsto_nat_mul_tail",
+        "BranchProc.ProbabilityTheory.Kernel.pow_apply_restrictNoise_ge_sub_error",
+        "BranchProc.ProbabilityTheory.Kernel.eventually_pow_restrictNoise_ge_sub",
+        "BranchProc.ProbabilityTheory.Kernel.eventually_pow_le_survival_restrictNoise_of_error_tendsto",
+        "BranchProc.ProbabilityTheory.Kernel.ofPartialStep_apply",
+        "BranchProc.ProbabilityTheory.Kernel.lintegral_ofPartialStep",
+        "BranchProc.ProbabilityTheory.Kernel.pow_apply_univ_ofPartialStep",
+        "BranchProc.ProbabilityTheory.Kernel.pow_apply_univ_ofPartialStep_eq_iidSequenceLaw",
+        "BranchProc.ProbabilityTheory.Kernel.pow_apply_ofPartialStep",
+        "BranchProc.ProbabilityTheory.Kernel.pow_apply_ofPartialStep_eq_iidSequenceLaw"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/MarkedBlocks.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.MarkedBlocks.eventually_pow_restrictNoise_ge",
+        "LiteratureProofTest.Mallein2018Stable.MarkedBlocks.eventually_pow_le_survival_restrictNoise",
+        "LiteratureProofTest.Mallein2018Stable.MarkedBlocks.tendsto_floorBlock_discardMass"
+      ]
     }
   }
 }

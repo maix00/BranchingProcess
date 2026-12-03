@@ -136,7 +136,6 @@ theorem iidSequenceLaw_apply_survivesPrefix
 /-- The remaining mass after `n` partial-kernel steps is the finite-product
 survival probability. -/
 theorem pow_apply_univ_ofPartialStep
-    [MeasurableSingletonClass α]
     (ν : Measure ξ) [IsProbabilityMeasure ν]
     (step : α → ξ → Option α)
     (hstep : Measurable (Function.uncurry step)) (n : ℕ) (a : α) :
@@ -158,7 +157,6 @@ theorem pow_apply_univ_ofPartialStep
 
 /-- Kernel survival mass equals the canonical IID prefix-survival event. -/
 theorem pow_apply_univ_ofPartialStep_eq_iidSequenceLaw
-    [MeasurableSingletonClass α]
     (ν : Measure ξ) [IsProbabilityMeasure ν]
     (step : α → ξ → Option α)
     (hstep : Measurable (Function.uncurry step)) (n : ℕ) (a : α) :
