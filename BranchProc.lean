@@ -1264,6 +1264,7 @@ public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.T
 public import BranchProc.Probability.Process.RandomWalk.Kernel.Basic
 public import BranchProc.Probability.Process.RandomWalk.Kernel.Endpoint
 public import BranchProc.Probability.Process.RandomWalk.Kernel.Killed.Basic
+public import BranchProc.Probability.Process.RandomWalk.Kernel.Killed.Moving
 public import BranchProc.Probability.Process.RandomWalk.Kernel.Killed.Comparison
 public import BranchProc.Probability.Process.RandomWalk.Kernel.Killed.Partition
 public import BranchProc.Probability.Process.RandomWalk.Kernel.Killed.Return.Basic
@@ -1455,6 +1456,8 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Horizonta
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Scaling
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.StableUpper
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Basic
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.Basic
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.Partition
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.TerminalStep
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.FiniteVarianceLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.PathLawLower

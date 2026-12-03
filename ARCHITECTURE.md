@@ -39,3 +39,22 @@ are controlled uniformly over initial positions without mark conditions.
 combines this upper bound with `StableLower`, proving positivity before
 the logarithmic limit. It introduces neither a second path law nor a
 parallel independent-block/Portmanteau proof.
+
+`Kernel/Killed/Moving.lean` realizes time-dependent allowed sets by adjoining
+only the deterministic time coordinate to the existing killed additive step.
+It works in arbitrary measurable additive commutative monoids, requiring only
+measurable time sections, and identifies the actual partial-sum endpoint event.
+`Marked/Moving/Basic.lean` reads the original joint displacement/mark law,
+restricts every mark by the same threshold, and identifies every kernel power
+with the actual IID event (including the final observation). Its local cell
+comparison is set inclusion, not an assumed Markov property.
+`Marked/Moving/Partition.lean` concatenates these actual transitions through
+measurable position cores, with unequal or zero cell lengths permitted. The
+finite product derives from `Kernel/Composition/Bounds.lean`; there is no
+parallel time-inhomogeneous iterator or path law. This proves the finite
+moving-event product, not yet its continuous-boundary energy limit.
+The added Moving subdirectory groups the distinct moving-corridor family;
+the remaining direct Marked files are peer horizontal/functional interfaces,
+with existing support in the single Lemmas directory. The Killed subject
+has four direct modules and keeps its additive, rather than generic-kernel,
+ownership.

@@ -1,5 +1,7 @@
 module
 
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.Partition
+
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.TerminalStep
 
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Rescaling.Compatibility
@@ -185,3 +187,13 @@ example (scale : ℕ → ℝ) (ξ η : ℕ → ℝ) :
 
 #print axioms BranchProc.ProbabilityTheory.Kernel.mul_apply_le_comp_apply_of_mem
 #print axioms BranchProc.ProbabilityTheory.Kernel.prod_le_list_prod_apply_of_mem
+
+#print axioms BranchProc.ProbabilityTheory.Kernel.prod_le_pow_sum_apply_of_mem
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.timeStep_measurable
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.endsInPrefix_timeStep_iff
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.movingMarkedStep_measurable
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.endsInPrefix_movingMarkedStep_iff
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measurableSet_movingCorridorEndpointEvent
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.pow_movingMarkedStep_apply
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measure_corridorEndpointEvent_le_movingMarkedStep
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.prod_le_measure_movingCorridorEndpointEvent

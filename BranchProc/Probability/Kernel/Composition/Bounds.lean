@@ -15,6 +15,10 @@ namespace BranchProc
 
 ## Public declarations
 
+- `prod_le_pow_sum_apply_of_mem` specializes the finite product to
+  successive powers of one kernel: the total elapsed time is the sum
+  of the block lengths. It derives from the finite-list result.
+
 - `BranchProc.ProbabilityTheory.Kernel.mul_apply_le_comp_apply_of_mem`:
   a uniform lower bound for a second transition multiplies the first
   transition's mass of its entrance set. All three state spaces may differ.
@@ -85,6 +89,27 @@ theorem prod_le_list_prod_apply_of_mem
       _ ≤ c m * ((List.range m).reverse.map K).prod x (core m) :=
         mul_le_mul' le_rfl hprev
       _ ≤ _ := htail
+
+/-- Deterministic blocks of one kernel concatenate to their total duration. -/
+theorem prod_le_pow_sum_apply_of_mem
+    {S : Type*} [MeasurableSpace S] (K : Kernel S S)
+    (length : ℕ → ℕ) (core : ℕ → Set S) (c : ℕ → ℝ≥0∞) (m : ℕ)
+    (hcore : ∀ j ≤ m, MeasurableSet (core j))
+    (hc : ∀ j < m, ∀ x ∈ core j, c j ≤ (K ^ length j) x (core (j + 1))) :
+    ∀ x ∈ core 0, (∏ j ∈ Finset.range m, c j) ≤
+      (K ^ (∑ j ∈ Finset.range m, length j)) x (core m) := by
+  have hp (r : ℕ) : ((List.range r).reverse.map (fun j => K ^ length j)).prod =
+      K ^ (∑ j ∈ Finset.range r, length j) := by
+    induction r with
+    | zero => simp
+    | succ r ih =>
+      simp only [List.range_succ, List.reverse_append, List.reverse_singleton,
+        List.map_append, List.map_cons, List.map_nil, List.prod_append,
+        List.prod_cons, List.prod_nil, mul_one, Finset.sum_range_succ, ih]
+      rw [Nat.add_comm, Kernel.pow_add]
+      rfl
+  simpa only [hp] using prod_le_list_prod_apply_of_mem
+    (fun j => K ^ length j) core c m hcore hc
 
 end ProbabilityTheory.Kernel
 end

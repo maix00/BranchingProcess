@@ -2580,7 +2580,16 @@
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measure_closedGrid_ge_terminalLeft_mul_last",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.tendsto_measure_abs_fst_le_and_snd_le",
         "BranchProc.ProbabilityTheory.Kernel.mul_apply_le_comp_apply_of_mem",
-        "BranchProc.ProbabilityTheory.Kernel.prod_le_list_prod_apply_of_mem"
+        "BranchProc.ProbabilityTheory.Kernel.prod_le_list_prod_apply_of_mem",
+        "BranchProc.ProbabilityTheory.Kernel.prod_le_pow_sum_apply_of_mem",
+        "BranchProc.ProbabilityTheory.RandomWalk.timeStep_measurable",
+        "BranchProc.ProbabilityTheory.RandomWalk.endsInPrefix_timeStep_iff",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.movingMarkedStep_measurable",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.endsInPrefix_movingMarkedStep_iff",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measurableSet_movingCorridorEndpointEvent",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.pow_movingMarkedStep_apply",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measure_corridorEndpointEvent_le_movingMarkedStep",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.prod_le_measure_movingCorridorEndpointEvent"
       ]
     }
   }
