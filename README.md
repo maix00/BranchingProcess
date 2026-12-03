@@ -33,4 +33,6 @@ BranchingProcessResearch project; numerical experiments to BranchingProcessSim;
 website/rendering to BranchingProcessWeb. The public site keeps its existing
 canonical URL, https://maix00.github.io/BranchingProcess/.
 
-This is a local split candidate pending the coordinated source checkpoint.
+Complete mathematical proofs remain in this repository. Literature reproductions,
+website and simulation sources are separately maintained; no Palomar registration
+is planned.

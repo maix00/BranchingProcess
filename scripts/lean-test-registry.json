@@ -27,7 +27,9 @@
         "BranchProc.ProbabilityTheory.truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation",
         "BranchProc.ProbabilityTheory.stableScaleTime_tendsto_atTop_of_stableSlowVariation",
         "BranchProc.ProbabilityTheory.tendsto_floorBlock_normalization_div_scale",
-        "BranchProc.ProbabilityTheory.tendsto_normalization_div_scale_of_blockLengthRatio"
+        "BranchProc.ProbabilityTheory.tendsto_normalization_div_scale_of_blockLengthRatio",
+        "BranchProc.ProbabilityTheory.tendsto_normalization_div_scale_of_blockLengthRatio_and_timeConstant",
+        "BranchProc.ProbabilityTheory.tendsto_floorBlock_normalization_div_scale_of_timeConstant"
       ]
     },
     "BranchingProcessTest/Analysis/Asymptotics/RegularVariationSlowScale.lean": {
@@ -2518,6 +2520,42 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.hasSpinalWeightTail_affine_iff",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_eLpNorm_one_countableRootEndpointMinimum_sub_linear_drift",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.exists_speed_with_drift_logSq_limit"
+      ]
+    },
+    "BranchingProcessTest/Probability/Kernel/RareNoise.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.measureReal_exists_mem_finset_le_of_hasLaw",
+        "BranchProc.ProbabilityTheory.measureReal_sub_sum_le_inter_all_of_hasLaw",
+        "BranchProc.MeasureTheory.HasVanishingQuadraticTail.tendsto_nat_mul_tail",
+        "BranchProc.ProbabilityTheory.Kernel.pow_apply_restrictNoise_ge_sub_error",
+        "BranchProc.ProbabilityTheory.Kernel.eventually_pow_restrictNoise_ge_sub",
+        "BranchProc.ProbabilityTheory.Kernel.eventually_pow_le_survival_restrictNoise_of_error_tendsto",
+        "BranchProc.ProbabilityTheory.Kernel.ofPartialStep_apply",
+        "BranchProc.ProbabilityTheory.Kernel.lintegral_ofPartialStep",
+        "BranchProc.ProbabilityTheory.Kernel.pow_apply_univ_ofPartialStep",
+        "BranchProc.ProbabilityTheory.Kernel.pow_apply_univ_ofPartialStep_eq_iidSequenceLaw",
+        "BranchProc.ProbabilityTheory.Kernel.pow_apply_ofPartialStep",
+        "BranchProc.ProbabilityTheory.Kernel.pow_apply_ofPartialStep_eq_iidSequenceLaw"
+      ]
+    },
+    "BranchingProcessTest/RandomWalk/Blocks/MarkedPathLimit.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_returnBlockProbability_ge_of_pathLawLimit",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_corridorProbability_ge_pow_of_pathLawLimit"
+      ]
+    },
+    "BranchingProcessTest/RandomWalk/Path/StableAttractionFunctionalLimit.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.tendstoInDistribution_normalizedStepBlockPathLaw_of_baseLimit",
+        "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.isTightMeasureSet_range_normalizedStepPathLaw_of_stableDomain",
+        "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_stableClockProcessLaw_of_stableDomain",
+        "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendstoInDistribution_normalizedStepBlockPathLaw_of_baseTightness",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_corridorBlockLowerBound_of_stableDomain",
+        "BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.isStrictlyAlphaStable_of_zeroCenter",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_corridorClockBlockLowerBound_of_stableDomain"
       ]
     }
   }

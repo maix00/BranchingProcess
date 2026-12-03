@@ -87,6 +87,20 @@ example {ν : Measure ℝ} [IsProbabilityMeasure ν]
       hnormTop hnormRatio (by norm_num : (0 : ℝ) < 2) (by norm_num : (2 : ℝ) ≤ 2)
       hslow' hscale hconstant
 
+/-- A non-unit raw clock is retained, including at the Gaussian index. -/
+example {ν : Measure ℝ} [IsProbabilityMeasure ν]
+    {B scale : ℕ → ℝ} {A : ℝ}
+    (hB : Tendsto B atTop atTop)
+    (htime : Tendsto (fun n => ProbabilityTheory.stableScaleTime 2 ν (B n) / (n : ℝ))
+      atTop (nhds 4))
+    (hslow : Asymptotics.IsSlowlyVaryingAtTop (ProbabilityTheory.stableSlowVariation 2 ν))
+    (hscale : Tendsto scale atTop atTop) (hA : 0 < A) :
+    Tendsto (fun n => B (Asymptotics.floorBlockLength
+      (fun n => A * ProbabilityTheory.stableScaleTime 2 ν (scale n)) n) / scale n)
+      atTop (nhds ((4 * A) ^ (1 / (2 : ℝ)))) :=
+  ProbabilityTheory.tendsto_floorBlock_normalization_div_scale_of_timeConstant
+    hB htime (by norm_num) (by norm_num) (by norm_num) hslow hscale hA
+
 #print axioms BranchProc.Asymptotics.IsRegularlyVaryingAtTop.tendstoUniformlyOn_ratio_of_eventuallyMonotone
 #print axioms BranchProc.Asymptotics.IsRegularlyVaryingAtTop.tendsto_div_of_tendsto_value_ratio
 #print axioms BranchProc.Asymptotics.IsRegularlyVaryingAtTop.tendsto_div_of_tendsto_powerQuotient_ratio
@@ -95,3 +109,6 @@ example {ν : Measure ℝ} [IsProbabilityMeasure ν]
 #print axioms BranchProc.ProbabilityTheory.tendsto_floorBlock_normalization_div_scale
 
 #print axioms BranchProc.ProbabilityTheory.tendsto_normalization_div_scale_of_blockLengthRatio
+
+#print axioms BranchProc.ProbabilityTheory.tendsto_normalization_div_scale_of_blockLengthRatio_and_timeConstant
+#print axioms BranchProc.ProbabilityTheory.tendsto_floorBlock_normalization_div_scale_of_timeConstant

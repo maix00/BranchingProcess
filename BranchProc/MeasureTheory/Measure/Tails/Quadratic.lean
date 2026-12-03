@@ -24,6 +24,9 @@ In `MeasureTheory`:
   condition under equality almost everywhere.
 * `BranchProc.MeasureTheory.hasVanishingQuadraticTail_smul_iff` preserves it
   under multiplication of the measure by a finite positive constant.
+* `BranchProc.MeasureTheory.HasVanishingQuadraticTail.tendsto_nat_mul_tail`
+  gives vanishing expected exceedance count on horizons bounded by `C Lₙ²`,
+  for diverging `Lₙ` and thresholds `α Lₙ` with `α>0`.
 * `HasVanishingQuadraticTail.scale_threshold` gives
   `x² μ{f > c x} → 0` for every `c > 0`.
 * `hasVanishingQuadraticTail_max_const_iff` preserves tails when clipping below any constant.
@@ -90,6 +93,23 @@ theorem HasVanishingQuadraticTail.scale_threshold
   have ht := (hf.comp ((tendsto_const_mul_atTop_of_pos hc).2 tendsto_id)).const_mul (c ^ 2)⁻¹
   simpa only [Function.comp_def, id_eq, mul_pow, ← mul_assoc, inv_mul_cancel₀ (pow_ne_zero 2 hc.ne'), one_mul,
     mul_zero] using ht
+
+/-- A quadratic tail controls every deterministic count of quadratic order.
+This statement is measure-theoretic and uses no process or independence. -/
+theorem HasVanishingQuadraticTail.tendsto_nat_mul_tail
+    (hf : HasVanishingQuadraticTail μ f)
+    {scale : ℕ → ℝ} (hscale : Tendsto scale atTop atTop)
+    {length : ℕ → ℕ} {C α : ℝ} (hα : 0 < α)
+    (hlength : ∀ᶠ n in atTop, (length n : ℝ) ≤ C * scale n ^ 2) :
+    Tendsto (fun n => (length n : ℝ) * μ.real {ω | α * scale n < f ω}) atTop (𝓝 0) := by
+  have ht := ((hf.scale_threshold hα).comp hscale).const_mul C
+  simp only [mul_zero] at ht
+  apply squeeze_zero' (Filter.Eventually.of_forall fun n =>
+    mul_nonneg (Nat.cast_nonneg (length n)) measureReal_nonneg) _ ht
+  filter_upwards [hlength] with n hn
+  simpa only [Function.comp_def, mul_assoc] using
+    mul_le_mul_of_nonneg_right hn (show 0 ≤ μ.real {ω | α * scale n < f ω} from
+      measureReal_nonneg)
 
 /-- Pushforward invariance of the tail condition. -/
 theorem hasVanishingQuadraticTail_map_iff {E : Type*} [MeasurableSpace E]

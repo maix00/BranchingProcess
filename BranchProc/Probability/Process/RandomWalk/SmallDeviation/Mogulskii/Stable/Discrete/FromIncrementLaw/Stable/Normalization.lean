@@ -12,6 +12,7 @@ import BranchProc.Probability.Distributions.Stable.Attraction.Normal.Norming
 public import BranchProc.Probability.Distributions.Stable.Operations.Scaling
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Scale.Basic
 public import BranchProc.Probability.Process.Stable.Levy
+import BranchProc.Probability.Distributions.Stable.Attraction.Strictness
 
 namespace BranchProc
 
@@ -59,7 +60,7 @@ theorem exists_source_reindexed_mogulskii_data
     {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
     {α : ℝ} {normalization scale : ℕ → ℝ}
     (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
-    (hStable : IsStrictlyAlphaStable α μ)
+    (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hα₂ : α < 2) :
     ∃ d q : ℝ, 0 < d ∧ q = d ^ (1 / α) ∧ 0 < q ∧
@@ -73,7 +74,8 @@ theorem exists_source_reindexed_mogulskii_data
             IsStrictlyAlphaStable α (μ.map fun x => q * x) ∧
             @IsInDomainOfAttractionAlong ν (μ.map fun x => q * x)
               inferInstance hmap normalization' (fun _ => 0) := by
-  have hlimit : IsAlphaStable α μ := hStable.isAlphaStable
+  have hlimit : IsAlphaStable α μ := hStable
+  have hStrict := hDOA.isStrictlyAlphaStable_of_zeroCenter hStable
   obtain ⟨d, hd, m, hmPos, hmratio, normalization', hnorm, heq,
       hratio, hmap, _hlimit', hDOA'⟩ :=
     hDOA.exists_source_stable_norming hlimit hα₂
@@ -96,7 +98,7 @@ theorem exists_source_reindexed_mogulskii_data
   have hscale' : IsStableMogulskiiScale α ν normalization' scale :=
     ⟨hnorm, hsmall'⟩
   have hStable' : IsStrictlyAlphaStable α (μ.map fun x => q * x) := by
-    simpa [q] using hStable.map_mul q (ne_of_gt hq)
+    simpa [q] using hStrict.map_mul q (ne_of_gt hq)
   exact ⟨d, q, hd, rfl, hq, m, hmPos, hmratio, normalization', hscale', heq,
     hmap, hStable', hDOA'⟩
 
@@ -128,7 +130,7 @@ theorem exists_source_reindexed_mogulskii_inputs
               inferInstance hmap normalization' (fun _ => 0) := by
   obtain ⟨d, q, hd, hqEq, hq, m, hmPos, hmratio, normalization', hscale',
       heq, hmap, hlimit', hDOA'⟩ :=
-    exists_source_reindexed_mogulskii_data hsmall hX.increments.strictlyStable
+    exists_source_reindexed_mogulskii_data hsmall hX.increments.strictlyStable.isAlphaStable
       hDOA hα₂
   have hX' : IsStableLevyProcess α (μ.map fun x => q * x)
       (fun t ω => q * X t ω) Q :=

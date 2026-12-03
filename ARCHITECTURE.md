@@ -17,3 +17,12 @@ positive affine covariance of the actual raw-law position trajectory. They do
 not require the original log-Laplace value to be zero, a supplied sorting map,
 or a neighborhood exponential moment. Exact assumptions remain in the public
 endpoint and speed signatures; source correspondence is audited in Research.
+
+## Stable attraction and marked return blocks
+
+Raw scalar attraction, intrinsic strict stability, variable normalized blocks,
+rare-noise retention and marked endpoint-return bounds remain reusable Core API.
+They share the generic path-limit and kernel-return proofs. Source-specific
+Mallein reassemblies and historical proof comparisons belong to Research, which
+imports these entries rather than maintaining parallel mathematical cores.
+The accepted source checkpoint is 497cf64de4239d2ddaf485d01b95cab12ea90ab4.
