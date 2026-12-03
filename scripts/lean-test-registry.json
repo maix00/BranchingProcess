@@ -2672,6 +2672,19 @@
         "LiteratureProofTest.Mallein2018Stable.MarkedBlocks.eventually_pow_le_survival_restrictNoise",
         "LiteratureProofTest.Mallein2018Stable.MarkedBlocks.tendsto_floorBlock_discardMass"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/FunctionalBlocks.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.globalCutoff_returnBlocks_of_pathLawLimit"
+      ]
+    },
+    "BranchingProcessTest/RandomWalk/Blocks/MarkedPathLimit.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_returnBlockProbability_ge_of_pathLawLimit",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_corridorProbability_ge_pow_of_pathLawLimit"
+      ]
     }
   }
 }

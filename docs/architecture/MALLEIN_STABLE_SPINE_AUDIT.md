@@ -46,7 +46,7 @@ mathematical bridge is completed.
 | Lemma 2.2 | Many-to-one | General observed-generation/path formulas exist; reflect positions and identify source tilt in the article regression. |
 | Theorems 2.3–2.4 | Stable small deviations and functional limit | Mogul'skii stable discrete/continuous-path tools exist; source endpoint and index-one conventions below must be resolved before claiming these exact source versions. |
 | Corollary 2.5 | Upper bound uniform over initial positions | Existing stable corridor estimates are dependencies. Exact source supremum statement and normalization need a source regression. |
-| Lemma 2.6 | Small deviations with correlated rare marks | Local finite-block loss and arbitrary-horizon return concatenation are proved scale-free; floor-block implication of (2.5) is checked independently. Full sharp stable rate, endpoint windows and moving boundaries are open. |
+| Lemma 2.6 | Small deviations with correlated rare marks | Scale-free local loss and arbitrary-horizon returns are proved. Functional block convergence now gives marked true-endpoint return mass, uniformly on the central core; the source floor-clock/global-cutoff specialization is checked. Full sharp stable rate and arbitrary terminal windows/moving boundaries remain open. |
 | Theorem 3.1, Remark 3.2 | Near-critical branching survival bounds and regular-variation scaling | Stable branching-barrier assembly open; finite-variance specializations are not the full result. |
 | Lemma 3.3 | Upper branching-barrier estimate | Many-to-one and uniform small-deviation dependencies exist; source formula not yet assembled. |
 | Lemma 3.4 | Lower branching-barrier estimate | Marked first moment, MRCA second moment and their probability ratio must be assembled with the stable scale. |
@@ -104,6 +104,59 @@ The recovered proofs originally cite the companion arXiv:1510.00602v2,
 §2.2; they implement the same local exclusion/return mechanism, not the
 complete stable rate of 1503.03762v2 Lemma 2.6.
 
+## Functional block transfer to actual marked returns
+
+`SmallDeviation/Marked/PathLawLower.lean` now connects the existing
+`HorizontalTube/EndpointWindow/PathLawTransfer.lean` Portmanteau result to
+the new rare-noise interfaces. No new binning, path law, killing mechanism
+or Markov framework is introduced.
+
+For joint IID observations of law ν on displacement×mark, assume the
+normalized **actual block path**, including its terminal step, converges in
+law to Z. Suppose its seven open limiting corridor/window events each have
+mass strictly greater than p>0. If block lengths are eventually positive,
+spatial scales eventually positive and `bₙν{mark>thresholdₙ}→0`, then:
+
+- `eventually_returnBlockProbability_ge_of_pathLawLimit` gives marked return
+  mass at least p/2 from every `x∈[−3εaₙ,3εaₙ]`, with the actual terminal
+  position in this same interval. Corridor walls are `lower*aₙ,upper*aₙ`;
+  the limiting open corridor is narrowed by `4ε` at each side.
+- `eventually_corridorProbability_ge_pow_of_pathLawLimit` gives the marked
+  survival bound `(p/2)^(⌊H/bₙ⌋+1)` for every H and every such x, with one
+  common eventual index. Thresholdₙ remains the same across all blocks.
+
+The native noise pushforward identifies the unmarked joint-observation
+kernel with the scalar displaced walk. Portmanteau and the existing
+seven-window geometry supply its uniform return rows; the already-proved
+retention and return-product results supply the two marked conclusions.
+The unmarked-row adapter is private, used only by these two statements.
+
+These reusable probability statements belong outside `Lemmas/`. There are
+three direct files in `SmallDeviation/Marked/`, all peer interfaces. The
+existing finite-variance theorem is not replaced by a weaker coarse bound:
+it additionally handles drift, different entry/terminal centers, all block
+lengths in a fixed multiple interval, and the sharp long-horizon exponent.
+Its proof and these results already share the native return/noise machinery;
+forcing it through the new fixed-core functional interface would lose that
+information or require a new derivation of its input, not remove a duplicate.
+
+`LiteratureProofTest/Mallein2018Stable/FunctionalBlocks.lean` checks the
+actual source clock `bₙ=⌊Aκₙ⌋`, κₙ→∞, and condition (2.5) at global n. It
+calls the general block theorem after proving block positivity and the
+fixed-cutoff error limit; it is explicitly a **source-parameter regression**,
+not an independent proof of functional convergence or of the sharp rate.
+The older independently recovered direct arguments remain in MarkedBlocks.
+The required regression is `RandomWalk/Blocks/MarkedPathLimit.lean`.
+
+The functional convergence and strict limiting masses remain explicit
+analytic inputs. They have **not** been inferred from arbitrary raw stable
+attraction in this entry, and no tightness/centering target is silently
+assumed to have been solved. Stable fixed-clock instantiation, arbitrary
+interior entry/terminal windows and the sharp logarithmic cost remain the
+next mathematical steps. Terminal-left transfer is not needed for this
+local block adapter because the existing functional block path already
+contains the true endpoint.
+
 ## Remaining local-to-stable bridges and source issues
 
 1. In Lemma 2.6, (2.5) uses the **global** n-cutoff and blocks have length
@@ -159,7 +212,7 @@ literature checks run serially, with actual results retained in
 `.lake/mallein-rare-noise-required` and `.lake/mallein-rare-noise-literature`.
 No thesis source, PDF, dependency pin or split-repository path is changed.
 
-### This checkpoint's executed checks
+### Initial rare-noise checkpoint: executed checks
 
 On the pinned Lean/Mathlib workspace, required scope exited 0 in 400.02 s:
 12,465 production build jobs (162.31 s), 195 required regression entries
@@ -173,3 +226,16 @@ After required checks, only two production module docstrings/spacing and this
 audit were updated; the final literature run and a final style check covered
 that prose. No theorem statement or proof changed after the full required run.
 Dependency revisions are unchanged. Remote CI has not been claimed as passed.
+
+### Functional marked-block checkpoint: executed checks
+
+The complete required scope exited 0 in 241.04 s: 12,467 build jobs
+(6.88 s in the warm workspace), all 196 required regressions and their
+reviewed axiom inventories (195.34 s), 83 tooling tests, static pages and
+components, visualizers, import boundaries and style on 2,008 modules.
+The separate literature scope exited 0 with all 19 entries, including the
+new global-cutoff functional-block parameter regression. Production statements
+and proofs were frozen throughout both runs. Reports are retained under
+`.lake/mallein-pathlimit-required` and `.lake/mallein-pathlimit-literature`;
+they identify root baseline `57102dd7` with dirty sources. No remote CI or
+new cache-hit claim is made. No thesis/PDF, dependency pin or main change.

@@ -21,6 +21,12 @@
       "recovery_revision": "158f67cade0a5f92723c7d5ad772e964f5f5b811",
       "source_correspondence": "Recovered direct quadratic-tail IID prefix and return-block proofs. Original implementation cited the companion arXiv:1510.00602v2 §2.2. The local union-loss and return-product steps also occur in 1503.03762v2 Lemma 2.6, pp. 6–7, but this entry does not claim its complete stable rate. Exact arXiv v2 PDF SHA256 d0f7242047e72f440db418d63e5b8fd69e68c27a5ef008900f8e3c4afc1b35a8. Full published PDF not collated; published numbering and normalization are not assumed identical.",
       "source_review_status": "recovered_formalization_route_preserved"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks",
+      "recovery_revision": "57102dd77e4fdeb8a8aa7076448344ad8ce6dad2",
+      "source_correspondence": "Source-parameter regression for Lemma 2.6 (2.5), (2.7)–(2.8): fixed global n cutoff and floor(A kappa_n) return blocks from an explicit functional block limit and strict open limiting masses. Calls the library path-limit retention interface; does not independently prove Prokhorov convergence or the full marked stable logarithmic rate. Exact v2 and publication caveats are unchanged.",
+      "source_review_status": "partial_source_parameter_regression"
     }
   ]
 }

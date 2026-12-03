@@ -134,6 +134,10 @@ retained-transition specialization belongs to `Kernel/Step/Noise/Retention.lean`
 `Kernel/Survival/Return/NoiseRestriction.lean` reuses existing return iteration
 for arbitrary horizons. Quadratic-tail variants derive from the same cores;
 these are reusable mathematical interfaces, not result-specific `Lemmas/`.
+`RandomWalk/SmallDeviation/Marked/PathLawLower.lean` combines the existing
+functional open-window transfer and scalar/joint-noise kernel identity with
+these cores; its central-core marked endpoint return and all-horizon bounds
+do not introduce a second process or path law.
 The state-kernel spine construction belongs to
 `BranchProc/Probability/BranchingProcess/Spine/`. `Family/Joint.lean` owns the single
 joint family/selected-child bias; `Family/Marginals.lean` derives both
