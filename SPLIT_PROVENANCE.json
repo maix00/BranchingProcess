@@ -1,7 +1,7 @@
 {
   "source_commit": "6cdbf070c64d816e70a54bde59a76e1863c4224f",
   "repository": "BranchingProcess",
-  "mapping": "../ownership.json during local review",
-  "stage": "local candidate, not public cutover",
-  "original_license": "Apache-2.0"
+  "stage": "Separated reusable Core; full mathematical source history retained",
+  "original_license": "Apache-2.0",
+  "math_checkpoint": "497cf64de4239d2ddaf485d01b95cab12ea90ab4"
 }
