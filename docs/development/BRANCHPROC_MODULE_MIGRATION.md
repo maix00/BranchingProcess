@@ -57,6 +57,26 @@ only in the internal inventory. An `open _root_.MeasureTheory` may need both
 the upstream namespace and the migrated library namespace; do not replace it
 blindly. Local notation and imported scopes likewise retain their actual owner.
 
+Renaming extensions of native types also changes field-notation resolution. A
+probe on the pinned toolchain confirms that a theorem in
+`BranchProc.MeasureTheory.Measure` is not found by `μ.theoremName` on the native
+`MeasureTheory.Measure` type, even after opening both namespaces. Rewrite such
+uses to the mapped declaration applied to `μ` (for example,
+`BranchProc.MeasureTheory.Measure.theoremName μ`) and recompile. Do not add old
+namespace aliases, duplicate type abbreviations or a field-notation shim to hide
+this change. Extensions on library-owned types must be checked separately,
+because their type namespace moves together with their methods.
+
+Use the frozen build's `.ilean` reference records to locate actual callers by
+the pair `(defining module, declaration name)`, including occurrences written in
+short form. Save the source file hash with each source range. The pinned
+toolchain emits reference format version 5; do not silently reinterpret another
+format. A same-spelled reference with a different defining module requires
+review, not automatic rewriting. These ranges identify resolved symbols, but do
+not by themselves supply an expression rewrite for field notation; reconstruct
+and recompile the relevant application. Cover tests, literature and documentation
+separately rather than claiming production `.ilean` records cover those callers.
+
 For JSON/YAML/catalogue records, distinguish module/path fields from declaration
 names. Axiom registry entry paths move only for production-owned files; expected
 `#print axioms` names change only through the separately reviewed declaration map. Preserve source references and
