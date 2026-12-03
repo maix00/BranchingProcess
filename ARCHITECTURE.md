@@ -26,3 +26,8 @@ They share the generic path-limit and kernel-return proofs. Source-specific
 Mallein reassemblies and historical proof comparisons belong to Research, which
 imports these entries rather than maintaining parallel mathematical cores.
 The accepted source checkpoint is 497cf64de4239d2ddaf485d01b95cab12ea90ab4.
+
+`Marked/StableLower.lean` owns the horizontal marked full-horizon lower rate.
+It derives the sharp width coefficient from the existing clock-block theorem,
+using fixed block parameters, margin limits and uniqueness of path laws and
+escape constants. It exports no new probability model or parallel inverse.

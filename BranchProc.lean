@@ -1451,6 +1451,7 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Ba
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.FiniteVarianceLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.PathLawLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableBlocks
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.FiniteVariance
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.ExplicitRate
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.TerminalLeft.Basic

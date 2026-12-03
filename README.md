@@ -36,3 +36,11 @@ canonical URL, https://maix00.github.io/BranchingProcess/.
 Complete mathematical proofs remain in this repository. Literature reproductions,
 website and simulation sources are separately maintained; no Palomar registration
 is planned.
+
+Horizontal marked stable corridors have the sharp exponential lower rate
+`exp(D Hₙ/κν(aₙ)) ≤ P(survival through Hₙ)` for every
+`D < d C / ((upper−lower)/2)^α`, with the raw clock d and original stable
+escape constant C derived from scalar attraction. The current entry covers
+α<2 with its explicit index-one centering; displacement and mark may be
+correlated. See [StableLower](BranchProc/Probability/Process/RandomWalk/SmallDeviation/Marked/StableLower.lean)
+for all scale and tail hypotheses.
