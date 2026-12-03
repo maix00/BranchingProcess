@@ -11,6 +11,7 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import MeasureTheory.Selection.NSelection.Totalized
+public import MeasureTheory.Measure.Algebra.DiracSum
 import MeasureTheory.Selection.NSelection.ByValue
 
 /-!
@@ -25,6 +26,10 @@ import MeasureTheory.Selection.NSelection.ByValue
 - `selectedCountingMeasure` and `measurable_selectedCountingMeasure`: the
   existing totalized selector observed as a finite position measure.
 - `selectedCountingMeasure_eq_of_cappedThresholdCounts`: its equality on lawful domains.
+- `isLowerFiniteBy_of_optionalPointMeasure`: finite mass below each real
+  threshold supplies a lawful domain, independently of the label order.
+- `selectedCountingMeasure_eq_of_optionalPointMeasure`: equal optional-point
+  measures give the same selected position measure on lawful domains.
 - `selectedCountingMeasure_map_eq`: the resulting common transition-law criterion
   under a measurable change of the fresh batch, with explicit a.e. hypotheses.
 -/
@@ -34,6 +39,7 @@ import MeasureTheory.Selection.NSelection.ByValue
 namespace Combinatorics.Selection.NSelection
 
 open MeasureTheory
+open scoped ENNReal
 
 private theorem sum_dirac_Iic {ι : Type*} (value : ι → ℝ) (s : Finset ι) (a : ℝ) :
     (∑ q ∈ s, Measure.dirac (value q)) (Set.Iic a) =
@@ -95,6 +101,46 @@ theorem selectedCountingMeasure_eq_of_cappedThresholdCounts {Ω ι κ : Type*}
     selectedCountingMeasure N value candidates ω = selectedCountingMeasure N other partners ω :=
   (selectFirstNFromSetTotalized_spec N value candidates ω hgood).countingMeasure_eq_of_cappedThresholdCounts
     (selectFirstNFromSetTotalized_spec N other partners ω hgood') hcounts
+
+private theorem optional_threshold_encard {ι : Type*} (f : ι → Option ℝ) (a : ℝ) :
+    Measure.iOptionDiracSum f (Set.Iic a) =
+      ({q | f q ≠ none ∧ (f q).getD 0 ≤ a}.encard : ENNReal) := by
+  rw [Measure.iOptionDiracSum_apply_eq_encard f measurableSet_Iic]
+  congr 2
+  ext q
+  cases h : f q <;> simp [h]
+
+/-- Finite position sublevels suffice for lawful selection for any label tie order. -/
+theorem isLowerFiniteBy_of_optionalPointMeasure {ι : Type*} [LinearOrder ι]
+    (f : ι → Option ℝ)
+    (hfinite : ∀ a, Measure.iOptionDiracSum f (Set.Iic a) < ∞) :
+    IsLowerFiniteBy (fun q => (f q).getD 0) {q | f q ≠ none} := by
+  apply isLowerFiniteBy_of_level_finite
+  intro a
+  apply Set.encard_lt_top_iff.mp
+  apply ENat.toENNReal_lt_top.mp
+  simpa only [Set.mem_ofPred_eq, ← optional_threshold_encard f a] using hfinite a
+
+/-- Equality of complete optional-point measures, including multiplicity,
+identifies the selected position measure. The lawful-domain premises are
+explicit: equality of position measures alone does not control label tie orders. -/
+theorem selectedCountingMeasure_eq_of_optionalPointMeasure
+    {ι κ : Type*} [LinearOrder ι] [LinearOrder κ]
+    (N : ℕ) (f : ι → Option ℝ) (g : κ → Option ℝ)
+    (hf : IsLowerFiniteBy (fun q => (f q).getD 0) {q | f q ≠ none})
+    (hg : IsLowerFiniteBy (fun q => (g q).getD 0) {q | g q ≠ none})
+    (hmeasure : Measure.iOptionDiracSum f = Measure.iOptionDiracSum g) :
+    selectedCountingMeasure N (fun _ : Unit => fun q => (f q).getD 0)
+        (fun _ => {q | f q ≠ none}) () =
+      selectedCountingMeasure N (fun _ : Unit => fun q => (g q).getD 0)
+        (fun _ => {q | g q ≠ none}) () := by
+  apply selectedCountingMeasure_eq_of_cappedThresholdCounts
+    N _ _ _ _ () hf hg
+  intro a
+  congr 1
+  apply ENat.toENNReal_inj.mp
+  simpa only [Set.mem_ofPred_eq, optional_threshold_encard] using
+    congrArg (fun μ : Measure ℝ => μ (Set.Iic a)) hmeasure
 
 /-- A measurable change of a fresh batch preserves its selected-position
 transition law when the lawful candidate multiplicities agree almost surely.

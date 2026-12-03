@@ -2548,6 +2548,20 @@
         "Combinatorics.Selection.NSelection.selectedCountingMeasure_map_eq",
         "Combinatorics.Selection.NSelection.firstNBy_orderKey_thresholdCounts_eq_of_bijectivePartnerSets"
       ]
+    },
+    "BranchingProcessTest/Branching/OffspringTransition.lean": {
+      "category": "required",
+      "declarations": [
+        "MeasureTheory.Measure.iOptionDiracSum_apply_eq_encard",
+        "Combinatorics.Selection.NSelection.isLowerFiniteBy_of_optionalPointMeasure",
+        "Combinatorics.Selection.NSelection.selectedCountingMeasure_eq_of_optionalPointMeasure",
+        "Combinatorics.Branching.Population.selectedOffspringCountingMeasure",
+        "Combinatorics.Branching.Population.measurable_selectedOffspringCountingMeasure_with_update",
+        "Combinatorics.Branching.Population.measurable_selectedOffspringCountingMeasure",
+        "ProbabilityTheory.BranchingRandomWalk.StepLaw.selectedOffspringCountingMeasure_law",
+        "ProbabilityTheory.BranchingRandomWalk.StepLaw.selectedOffspringCountingMeasure_jointLaw",
+        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_batchLaw_on_cell"
+      ]
     }
   }
 }

@@ -40,6 +40,8 @@ retaining repeated values with their multiplicities:
   `∑' i, 1` over the present points lying in `s`.
 * `MeasureTheory.Measure.iOptionDiracSum_measurable` proves measurability of
   the full measure-valued map for countable index types.
+* `MeasureTheory.Measure.iOptionDiracSum_apply_eq_encard` counts the present
+  indices in a measurable set, including infinite multiplicity.
 * `MeasureTheory.Measure.iOptionDiracSum_isIntegerValued` states that every
   measurable set receives a natural-number mass or `∞`, with multiplicity
   retained.
@@ -95,13 +97,11 @@ theorem iOptionDiracSum_measurable [Countable ι] :
     (measurable_option_elim 0 (measurable_one.indicator hs)).comp
       (measurable_pi_apply i)
 
-/-- A Dirac sum of optional points is an integer-valued measure. Each
-measurable set receives one unit of mass for each index whose optional point
-lies in that set, retaining multiplicity. -/
-theorem iOptionDiracSum_isIntegerValued (f : ι → Option X) :
-    IsIntegerValued (iOptionDiracSum f) := by
+/-- Evaluation counts present indices, retaining infinite and repeated atoms. -/
+theorem iOptionDiracSum_apply_eq_encard (f : ι → Option X)
+    {s : Set X} (hs : MeasurableSet s) :
+    iOptionDiracSum f s = ({i | ∃ x, x ∈ s ∧ f i = some x}.encard : ℝ≥0∞) := by
   classical
-  intro s hs
   let I : Set ι := {i | ∃ x, x ∈ s ∧ f i = some x}
   have hterm (i : ι) :
       (match f i with
@@ -110,13 +110,21 @@ theorem iOptionDiracSum_isIntegerValued (f : ι → Option X) :
     cases hi : f i with
     | none => simp [I, hi]
     | some x => by_cases hx : x ∈ s <;> simp [I, hi, hx]
-  have hmass : iOptionDiracSum f s = I.encard := by
-    rw [iOptionDiracSum_apply f hs]
-    calc
-      _ = ∑' i, I.indicator (fun _ => (1 : ℝ≥0∞)) i :=
-        tsum_congr hterm
-      _ = ∑' i : I, (1 : ℝ≥0∞) := (tsum_subtype I fun _ => (1 : ℝ≥0∞)).symm
-      _ = I.encard := ENNReal.tsum_set_one I
+  rw [iOptionDiracSum_apply f hs]
+  calc
+    _ = ∑' i, I.indicator (fun _ => (1 : ℝ≥0∞)) i := tsum_congr hterm
+    _ = ∑' i : I, (1 : ℝ≥0∞) := (tsum_subtype I fun _ => (1 : ℝ≥0∞)).symm
+    _ = I.encard := ENNReal.tsum_set_one I
+
+/-- A Dirac sum of optional points is an integer-valued measure. Each
+measurable set receives a natural-number mass or `∞`, with multiplicity. -/
+theorem iOptionDiracSum_isIntegerValued (f : ι → Option X) :
+    IsIntegerValued (iOptionDiracSum f) := by
+  classical
+  intro s hs
+  let I : Set ι := {i | ∃ x, x ∈ s ∧ f i = some x}
+  have hmass : iOptionDiracSum f s = (I.encard : ℝ≥0∞) :=
+    iOptionDiracSum_apply_eq_encard f hs
   rcases I.finite_or_infinite with hfin | hinf
   · right
     obtain ⟨n, hn⟩ := hfin.exists_encard_eq_coe

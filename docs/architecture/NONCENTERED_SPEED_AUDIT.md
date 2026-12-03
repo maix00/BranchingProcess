@@ -794,3 +794,97 @@ fresh-coordinate swap under an arbitrary possibly asymmetric input measure.
 `git diff --check` passed. No thesis source, PDF, dependency pin or main branch
 was modified. This verification does not upgrade the open full trajectory-law
 statement to a completed theorem.
+
+
+## Actual active batches and locally ordered transitions (2026-12-03)
+
+This stage proves two missing ingredients without changing the selected process.
+For `P = stepFieldLaw μ`, `E = A ∩ {population n = s}`, any generation-`n`
+measurable past observation `Z`, and `b_s(ω)(p)=ω(p.root,p.address)`,
+`RootIndexed.selectedPopulationTotalized_batchLaw_on_cell` proves
+
+```
+(P.restrict E).map (Z, b_s)
+  = ((P.restrict E).map Z).prod (Measure.pi (fun _ : s => μ)).
+```
+
+Here the population is **RootIndexed.selectedPopulationTotalized**, which
+considers all children. The only condition on the cell `s` is that its nodes
+have depth `n`. Impossible-depth cells have zero probability and can be removed
+when assembling the countable partition. The theorem uses the existing fixed
+subtree event factorization, projects to root steps, and applies native finite
+product measure extensionality. It neither rebuilds independent branching nor
+uses the older front-N-slots selected process. There is no full-capacity,
+nonempty offspring, finite offspring, normalization, or moment premise.
+Zero-probability cells are retained as zero restricted measures, without division.
+
+The deterministic observation `Population.selectedOffspringCountingMeasure`
+uses the **existing** totalized first-N selector on *all* optional offspring
+in a parent batch. `update p x` may be any measurable real update, not necessarily
+addition or the potential used to sort the marks. The common single-step law is
+
+```
+(pi L.sorted).map (selectedOffspringCountingMeasure N update)
+  = (pi L.raw).map (selectedOffspringCountingMeasure N update).
+```
+
+It follows from complete mark-point-measure preservation and the already proved
+capped-threshold count theorem. The only domain assumption is finite mass below
+every updated real threshold, a.s. for each of the finitely many active parents.
+This derives lawful selection on both sides, for arbitrary label tie orders.
+The raw and ordered slot types may differ; marks may coincide; empty and
+under-capacity selections and countably infinite offspring are included. No
+boundary normalization or exponential moment is needed in this theorem.
+The existing finite-Laplace result is one sufficient source of finite sublevels
+for the additive original-model use, not a necessary premise of this owner.
+
+`StepLaw.selectedOffspringCountingMeasure_jointLaw` retains a random past state
+`x` and permits jointly measurable updates `update x p mark`. The past law `ρ`
+is arbitrary, including a nonnormalized cell restriction. The sublevel assumption
+is only for `ρ`-a.e. state, rather than every possible state. Native product
+integration derives this joint identity from the fixed-state theorem. It does
+not assume the desired output law as an input. Its proof is not duplicated.
+The sample-dependent measurability theorem similarly subsumes the fixed-update
+measurability proof. The optional Dirac-sum cardinality formula is now shared by
+integer-valuedness and selection, removing the previous internal duplicate count
+calculation.
+
+**Not yet proved:** these are not the full raw/sorted actual trajectory laws.
+The next obligations are (1) identify the actual successor's finite position
+measure with the batch observation using parent/child address extension and
+position recursion; (2) identify transitions at equal position observations via
+finite parent re-enumeration, preserving repeated positions; (3) perform finite
+prefix induction and native product-path measure extensionality. In particular,
+equality of the address-valued population-cell laws is neither true nor required.
+The common state must retain population size/multiplicity; the zero endpoint of
+an empty population alone cannot determine its transition. No physical-law speed
+corollary is claimed before that chain is completed. The prior affine trajectory
+law and centered speed theorem are unchanged.
+
+Ownership: the batch observation is deterministic/measurable mathematics under
+`Combinatorics/BranchingWalk/Population`; law invariance belongs to the existing
+`StepLaw` ordering owner; actual selected-process freshness belongs to its process
+owner. All local summation and domain helpers are private. The seven direct
+ordering modules are peer interfaces of one object, so no additional layer or
+`Lemmas` grouping is needed. No thesis source, PDF, dependency or main branch
+is modified.
+
+Verification for this stage: the final serial required report
+`.lake/offspring-transition-required-serial/report.json` has all six actual
+return codes 0: tooling (67 tests, 22.35 s wall/19.90 s child CPU), production
+build (12,427 tasks, 25.39/36.14 s), visualizers (1.97/1.92 s), regressions
+(all 193 including the new joint-law and empty-population cases, 195.78/393.63 s),
+imports (5.18/3.73 s), and style (1,988 modules, 3.59/3.24 s). The independent
+literature report `.lake/offspring-transition-literature/report.json` has
+return code 0, all 17 entries passing, 312.19 s wall/551.88 s child CPU.
+The pinned toolchain is Lean 4.36.0-rc2 and Mathlib
+`26573066084e6e2aa8526ea358bc43b66d96f970`. Nine new declarations are registered
+for explicit axiom audit; only `propext`, `Classical.choice` and `Quot.sound`
+occur. `git diff --check` passes.
+
+A prior concurrent required build reported a missing
+`Cloud/Order/SliceDominatingMap.olean` while the independent literature process
+was also building shared dependencies. The serial required rerun above passed
+without changing any Lean source after that attempt. The failed/cancelled
+attempts are not counted as successful verification. The completed serial run,
+not the existence of cached products, is the required-check evidence.
