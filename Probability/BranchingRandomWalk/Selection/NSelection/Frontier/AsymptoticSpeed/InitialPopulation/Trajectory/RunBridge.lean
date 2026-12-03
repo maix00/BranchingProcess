@@ -397,7 +397,7 @@ private lemma rankedPosition_succ_eq_transition
     intro a
     exact firstNBy_orderKey_thresholdCounts_eq_of_bijectivePartnerSets
       valueLeft valueRight candidatesLeft candidatesRight selectedLeft selectedRight
-      hselectedLeft hselectedRight hcardLeft hcardRight
+      hselectedLeft hselectedRight
       (rankedChildAddress N n initial field) backward
       hforward hbackward hbackwardForward hforwardBackward hvalue a
   have hrankValues := valueAtRankBy_eq_of_thresholdCounts

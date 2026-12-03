@@ -660,3 +660,137 @@ results and the refactored equal-value corollary; only `propext`,
 `Classical.choice` and `Quot.sound` occur (the displacement/position algebra
 uses only `propext` and `Quot.sound`). `git diff --check` passed. No frozen
 thesis/PDF, dependency or main-branch changes were made.
+
+
+## Capped counts and the actual remaining trajectory interface (2026-12-03)
+
+The raw/sorted selected-trajectory equality is **not closed by this stage**.
+No raw-model speed entry or almost-sure/L¹ transfer is advertised from the
+single-step results below.
+
+The exact common single-step observation is now proved in the existing
+first-N framework. If `S` satisfies `IsFirstNBy N value candidates S`, then
+
+`((S.filter (value ≤ a)).card : ℕ∞) = min N {q ∈ candidates | value q ≤ a}.encard`.
+
+The proof includes finite and infinite threshold sets, without a countability,
+finite-sublevel, nonempty or full-capacity assumption. Consequently equal
+**capped** candidate threshold counts determine selected counts even when
+uncapped masses differ. In particular two finite zero-position candidates and
+infinitely many zero-position candidates have the same first-two measure.
+The two label spaces, their orders and their tie-breaking conventions may differ.
+
+`MeasureTheory/Selection/NSelection/CountingMeasure.lean` uses Mathlib's
+`Measure.ext_of_Iic` to identify the entire selected real counting measure.
+`selectedCountingMeasure` observes the already-existing totalized first-N
+selector by a finite Dirac sum. Its measurability uses the existing measurable
+selector, the countable finite-set partition, and native measurable Dirac sums.
+`selectedCountingMeasure_map_eq` identifies the law of this observation under
+a measurable fresh-batch change when lawful candidate sets have equal capped
+threshold counts a.e. It does not assume equality of output measures or laws.
+No probability/finiteness hypothesis on the input measure is required.
+
+The new results are complete reusable deterministic/measure-theoretic objects,
+so they stay outside `Lemmas`. The finite-threshold proof and the auxiliary
+finite-Dirac-sum measurability proof are private in their single owners.
+
+Existing proof reuse is substantive: the approximately hundred-line proof of
+`firstNBy_orderKey_thresholdCounts_eq_of_bijectivePartnerSets` has been replaced
+by a candidate-threshold subtype equivalence and the general capped-count
+formula. Its two exact-cardinality premises have been removed. Its actual
+`InitialPopulation/Trajectory/RunBridge.lean` caller no longer passes them.
+The bridge still uses full cardinality elsewhere to represent its state as
+`Fin N → ℝ`; that condition has not been silently removed from the whole theorem.
+
+### Existing fresh-law infrastructure and the precise obstacle
+
+`Selection/PopulationBatch.lean` already proves
+`selectedPopulationRankBatch_hasLaw_generationEnvironment` for the actual
+root-indexed field, using the native fresh selected-root sampling machinery.
+This result does **not** require rebuilding independence or a tree-address
+permutation. `InitialPopulation/Trajectory/RunBridge.lean` already identifies
+the actual trajectory with the fixed-size ranked run when all those ranked
+batches are good and every selected population has cardinality N.
+
+However, `selectedPopulationRankRoot` currently branches on `population.card = N`.
+In the other branch it sends **every** rank to the predetermined address
+`(i, List.replicate n 0)`, rather than keeping the actual surviving ranks and
+filling only missing ranks. That totalization correctly preserves depth and
+injectivity and therefore its i.i.d. batch law; it does not provide the actual
+active parents for a smaller population.
+
+Also `Limit/InfiniteOffspring/Repair.lean` defines a repairable batch by finite
+negative-exponential weights and one or more children per parent. A bad batch
+is replaced by one zero-displacement child per parent. That interface is
+appropriate for its nonextinct full-capacity model but cannot stand for the
+requested process with empty offspring. For example, from one root at position
+1 under the deterministically empty offspring law, the actual first endpoint
+is 0 by the existing empty-population convention; the repaired run instead
+retains a zero-displacement child and stays at 1. This is a counterexample to
+using that repaired run as an arbitrary-law actual process, not a counterexample
+to equality of the two **actual** raw/sorted laws (both actual processes die).
+
+One possible connection would retain the true active ranks when
+the population has size k≤N, fill only absent ranks with distinct unused/fresh
+addresses, and observe the state by its size and optional ranked positions (or
+its finite position measure). Reuse the existing selected-root depth,
+measurability and i.i.d.-batch law, rather than building a parallel i.i.d. theory.
+The new capped-count/common-transition criterion then compares raw and locally
+sorted offspring at that same observed state. A conditional-step/finite-prefix
+law induction must still connect these transition observations to the whole
+actual path law. No new process has been introduced with that missing identity
+as an assumption, and no nonempty/full-capacity restriction has been added to
+the desired general path-law goal.
+
+The preserved source-proof regressions remain separate. This stage replaces a
+generic matching proof and weakens a generic dependency; it does not change a
+reference's stochastic proof route. No thesis source or PDF is modified.
+
+
+A potentially shorter route is already supported by the existing abstract
+finite-population branching machinery. In
+`Genealogy/Exploration/Abstract/StoppedPopulation/CellFactorization.lean`,
+`abstractStoppedPopulation_cell_factorization` accepts an arbitrary adapted
+finite population with the required depth property. At a deterministic time,
+apply it directly to `RootIndexed.selectedPopulationTotalized`, split by its
+finite population cell and then by the finite spatial-rank permutation within
+that cell. This supplies the actual active k roots and the k-fold fresh product
+law, including k=0, without extending a deficient rank set to N fake parents.
+The conditional finite-prefix/path-law induction and its canonical variable-size
+position observation still need to be assembled; no such result is claimed here.
+
+Do not directly substitute the concrete
+`selectedPopulation_cell_factorization` or
+`selectedPopulation_stoppedSubtrees_factorization` from
+`Genealogy/Exploration/Selected/CellBranching/` for this adapter without checking
+their process. Those declarations concern the older `selectedPopulation`,
+which first inspects N slots per parent. That is different from the full
+`RootIndexed.selectedPopulationTotalized` on an unsorted raw field. Their
+common abstract branching proof can be reused; the concrete finite-prefix
+process must not be silently identified with the desired full process.
+This finding supersedes treating a change to the fixed-N sampler as mandatory.
+It also avoids rebuilding random-cardinality branching or i.i.d. independence.
+
+The first raw/sorted BRW path-law target should retain a.e. finite real
+sublevels, or another explicit hypothesis guaranteeing legality of **both**
+global child candidate sets, without adding nonempty offspring. The existing
+finite-Laplace bridge supplies finite sublevels at any negative exponent.
+For general infinite ties, a legal single-parent enumeration alone does not
+justify discarding the global totalized selector's admissibility test. The
+new capped-count results deliberately retain that test in their transition-law
+criterion. They do not claim that an invalid selector represents a physical
+first-N transition merely because its input counting measure is known.
+
+Verification: all six stages of `.lake/selection-countmeasure-required/report.json`
+returned exit 0: 67 tooling tests, the 12,421-task production build, visualizers,
+all 192 Lean regressions with their registered axiom inventories, imports and
+Mathlib style on 1,985 production modules. The separate literature report also
+returned exit 0 and all 17 preserved proof entries passed. Eight declarations
+(the seven new public results and the weakened matching theorem) are audited
+explicitly by `SelectionCountingMeasure.lean`; only `propext`,
+`Classical.choice` and `Quot.sound` occur. Regressions include infinite equal
+values, a below-capacity selection, an empty candidate set, and a nontrivial
+fresh-coordinate swap under an arbitrary possibly asymmetric input measure.
+`git diff --check` passed. No thesis source, PDF, dependency pin or main branch
+was modified. This verification does not upgrade the open full trajectory-law
+statement to a completed theorem.

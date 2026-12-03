@@ -6,7 +6,7 @@ Authors: WANG Yiyang
 
 module
 
-public import Combinatorics.Selection.NSelection.Mechanism.Infinite.Basic
+public import Combinatorics.Selection.NSelection.Mechanism.Infinite.ThresholdCount
 public import Combinatorics.Selection.NSelection.Mechanism.Finite.AtRank
 /-!
 # Equal-rank matching
@@ -54,7 +54,8 @@ label types, and each has an order-key map.
   `matchByRankOrSelf_partnerOrderKey_le` gives the threshold-count order-key bound.
 - `Combinatorics.Selection.NSelection.firstNBy_orderKey_thresholdCounts_eq_of_bijectivePartnerSets`:
   an order-key-preserving bijection between two available-partner sets identifies the
-  threshold counts of their first-$N$ selections.
+  threshold counts of their first-$N$ selections, including selections smaller
+  than capacity and empty populations.
 
 The existence results from finite Hall matching are in
 `NSelection/Matching/SelectedPopulation.lean`.
@@ -453,7 +454,6 @@ theorem firstNBy_orderKey_thresholdCounts_eq_of_bijectivePartnerSets
       N partnerOrderKeyLeft availablePartnersLeft selectedPartnersLeft)
     (hselectedRight : Combinatorics.Selection.NSelection.IsFirstNBy
       N partnerOrderKeyRight availablePartnersRight selectedPartnersRight)
-    (hcardLeft : selectedPartnersLeft.card = N) (hcardRight : selectedPartnersRight.card = N)
     (forward : κ → ι) (backward : ι → κ)
     (hforward : ∀ q ∈ availablePartnersRight, forward q ∈ availablePartnersLeft)
     (hbackward : ∀ p ∈ availablePartnersLeft, backward p ∈ availablePartnersRight)
@@ -463,110 +463,18 @@ theorem firstNBy_orderKey_thresholdCounts_eq_of_bijectivePartnerSets
     (a : OrderKey) :
     (selectedPartnersLeft.filter fun p => partnerOrderKeyLeft p ≤ a).card =
       (selectedPartnersRight.filter fun q => partnerOrderKeyRight q ≤ a).card := by
-  let mappedRight := selectedPartnersRight.image forward
-  have hforwardInjective : Set.InjOn forward (↑selectedPartnersRight : Set κ) := by
-    intro q hq r hr hqr
-    calc
-      q = backward (forward q) := (hforwardBackward q (hselectedRight.subset hq)).symm
-      _ = backward (forward r) := congrArg backward hqr
-      _ = r := hforwardBackward r (hselectedRight.subset hr)
-  have hmappedRightSubset : (↑mappedRight : Set ι) ⊆ availablePartnersLeft := by
-    intro p hp
-    obtain ⟨q, hq, rfl⟩ := Finset.mem_image.mp hp
-    exact hforward q (hselectedRight.subset hq)
-  have hmappedRightCard : mappedRight.card = N := by
-    rw [Finset.card_image_iff.mpr hforwardInjective, hcardRight]
-  have hrightFilterImage :
-      (mappedRight.filter fun p => partnerOrderKeyLeft p ≤ a) =
-        (selectedPartnersRight.filter fun q => partnerOrderKeyRight q ≤ a).image forward := by
-    ext p
-    constructor
-    · intro hp
-      rcases Finset.mem_filter.mp hp with ⟨hpimage, hpOrderKey⟩
-      rcases Finset.mem_image.mp hpimage with ⟨q, hq, rfl⟩
-      apply Finset.mem_image.mpr
-      refine ⟨q, Finset.mem_filter.mpr ⟨hq, ?_⟩, rfl⟩
-      simpa [horderKey q (hselectedRight.subset hq)] using hpOrderKey
-    · intro hp
-      rcases Finset.mem_image.mp hp with ⟨q, hqfilter, rfl⟩
-      rcases Finset.mem_filter.mp hqfilter with ⟨hq, hqOrderKey⟩
-      apply Finset.mem_filter.mpr
-      refine ⟨Finset.mem_image.mpr ⟨q, hq, rfl⟩, ?_⟩
-      simpa [horderKey q (hselectedRight.subset hq)] using hqOrderKey
-  have hrightFilterCard :
-      (mappedRight.filter fun p => partnerOrderKeyLeft p ≤ a).card =
-        (selectedPartnersRight.filter fun q => partnerOrderKeyRight q ≤ a).card := by
-    have hinj : Set.InjOn forward
-        (↑(selectedPartnersRight.filter fun q => partnerOrderKeyRight q ≤ a) : Set κ) := by
-      intro q hq r hr hqr
-      exact hforwardInjective (Finset.mem_filter.mp hq).1
-        (Finset.mem_filter.mp hr).1 hqr
-    rw [hrightFilterImage, Finset.card_image_iff.mpr hinj]
-  have hrightLe :
-      (selectedPartnersRight.filter fun q => partnerOrderKeyRight q ≤ a).card ≤
-        (selectedPartnersLeft.filter fun p => partnerOrderKeyLeft p ≤ a).card := by
-    calc
-      _ = (mappedRight.filter fun p => partnerOrderKeyLeft p ≤ a).card := hrightFilterCard.symm
-      _ ≤ (selectedPartnersLeft.filter fun p => partnerOrderKeyLeft p ≤ a).card := by
-        exact Combinatorics.Selection.NSelection.filter_card_le_filter_of_isFirstNBy
-          N partnerOrderKeyLeft availablePartnersLeft selectedPartnersLeft mappedRight hselectedLeft
-          hmappedRightSubset (by simpa only [hmappedRightCard] using Nat.le_refl N) a
-  have hpartnerOrderKeyBackward : ∀ p ∈ availablePartnersLeft,
-      partnerOrderKeyRight (backward p) = partnerOrderKeyLeft p := by
-    intro p hp
-    have hback := hbackward p hp
-    calc
-      partnerOrderKeyRight (backward p) = partnerOrderKeyLeft (forward (backward p)) :=
-        (horderKey (backward p) hback).symm
-      _ = partnerOrderKeyLeft p := congrArg partnerOrderKeyLeft (hbackwardForward p hp)
-  let mappedLeft := selectedPartnersLeft.image backward
-  have hbackwardInjective : Set.InjOn backward (↑selectedPartnersLeft : Set ι) := by
-    intro p hp q hq hpq
-    calc
-      p = forward (backward p) := (hbackwardForward p (hselectedLeft.subset hp)).symm
-      _ = forward (backward q) := congrArg forward hpq
-      _ = q := hbackwardForward q (hselectedLeft.subset hq)
-  have hmappedLeftSubset : (↑mappedLeft : Set κ) ⊆ availablePartnersRight := by
-    intro q hq
-    obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hq
-    exact hbackward p (hselectedLeft.subset hp)
-  have hmappedLeftCard : mappedLeft.card = N := by
-    rw [Finset.card_image_iff.mpr hbackwardInjective, hcardLeft]
-  have hleftFilterImage :
-      (mappedLeft.filter fun q => partnerOrderKeyRight q ≤ a) =
-        (selectedPartnersLeft.filter fun p => partnerOrderKeyLeft p ≤ a).image backward := by
-    ext q
-    constructor
-    · intro hq
-      rcases Finset.mem_filter.mp hq with ⟨hqimage, hqOrderKey⟩
-      rcases Finset.mem_image.mp hqimage with ⟨p, hp, rfl⟩
-      apply Finset.mem_image.mpr
-      refine ⟨p, Finset.mem_filter.mpr ⟨hp, ?_⟩, rfl⟩
-      simpa [hpartnerOrderKeyBackward p (hselectedLeft.subset hp)] using hqOrderKey
-    · intro hq
-      rcases Finset.mem_image.mp hq with ⟨p, hpfilter, rfl⟩
-      rcases Finset.mem_filter.mp hpfilter with ⟨hp, hpOrderKey⟩
-      apply Finset.mem_filter.mpr
-      refine ⟨Finset.mem_image.mpr ⟨p, hp, rfl⟩, ?_⟩
-      simpa [hpartnerOrderKeyBackward p (hselectedLeft.subset hp)] using hpOrderKey
-  have hleftFilterCard :
-      (mappedLeft.filter fun q => partnerOrderKeyRight q ≤ a).card =
-        (selectedPartnersLeft.filter fun p => partnerOrderKeyLeft p ≤ a).card := by
-    have hinj : Set.InjOn backward
-        (↑(selectedPartnersLeft.filter fun p => partnerOrderKeyLeft p ≤ a) : Set ι) := by
-      intro p hp q hq hpq
-      exact hbackwardInjective (Finset.mem_filter.mp hp).1
-        (Finset.mem_filter.mp hq).1 hpq
-    rw [hleftFilterImage, Finset.card_image_iff.mpr hinj]
-  have hleftLe :
-      (selectedPartnersLeft.filter fun p => partnerOrderKeyLeft p ≤ a).card ≤
-        (selectedPartnersRight.filter fun q => partnerOrderKeyRight q ≤ a).card := by
-    calc
-      _ = (mappedLeft.filter fun q => partnerOrderKeyRight q ≤ a).card := hleftFilterCard.symm
-      _ ≤ (selectedPartnersRight.filter fun q => partnerOrderKeyRight q ≤ a).card := by
-        exact Combinatorics.Selection.NSelection.filter_card_le_filter_of_isFirstNBy
-          N partnerOrderKeyRight availablePartnersRight selectedPartnersRight mappedLeft hselectedRight
-          hmappedLeftSubset (by simpa only [hmappedLeftCard] using Nat.le_refl N) a
-  exact Nat.le_antisymm hleftLe hrightLe
+  apply hselectedLeft.filter_card_eq_of_cappedThresholdCounts hselectedRight
+  intro threshold
+  let e : {q // q ∈ availablePartnersRight ∧ partnerOrderKeyRight q ≤ threshold} ≃
+      {p // p ∈ availablePartnersLeft ∧ partnerOrderKeyLeft p ≤ threshold} :=
+    { toFun := fun q => ⟨forward q, hforward q q.property.1,
+        by simpa only [horderKey q q.property.1] using q.property.2⟩
+      invFun := fun p => ⟨backward p, hbackward p p.property.1, by
+        have h := horderKey (backward p) (hbackward p p.property.1)
+        rw [hbackwardForward p p.property.1] at h
+        exact h ▸ p.property.2⟩
+      left_inv := fun q => Subtype.ext (hforwardBackward q q.property.1)
+      right_inv := fun p => Subtype.ext (hbackwardForward p p.property.1) }
+  exact congrArg (min (N : ℕ∞)) (Set.encard_congr e).symm
 
 end Combinatorics.Selection.NSelection

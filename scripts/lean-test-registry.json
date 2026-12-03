@@ -2535,6 +2535,19 @@
         "ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationEndpointWithParameter_affine",
         "ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_affine"
       ]
+    },
+    "BranchingProcessTest/Branching/SelectionCountingMeasure.lean": {
+      "category": "required",
+      "declarations": [
+        "Combinatorics.Selection.NSelection.IsFirstNBy.encard_filter_eq_min",
+        "Combinatorics.Selection.NSelection.IsFirstNBy.filter_card_eq_of_cappedThresholdCounts",
+        "Combinatorics.Selection.NSelection.IsFirstNBy.countingMeasure_eq_of_cappedThresholdCounts",
+        "Combinatorics.Selection.NSelection.selectedCountingMeasure",
+        "Combinatorics.Selection.NSelection.measurable_selectedCountingMeasure",
+        "Combinatorics.Selection.NSelection.selectedCountingMeasure_eq_of_cappedThresholdCounts",
+        "Combinatorics.Selection.NSelection.selectedCountingMeasure_map_eq",
+        "Combinatorics.Selection.NSelection.firstNBy_orderKey_thresholdCounts_eq_of_bijectivePartnerSets"
+      ]
     }
   }
 }
