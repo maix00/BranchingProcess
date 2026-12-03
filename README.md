@@ -26,7 +26,7 @@ import layering and style. They require neither Node, a website nor simulation.
 | Spine change of measure | General local bias, harmonic specializations, tree density and path many-to-one |
 | Selection | Measurable legal-domain sorting, population coupling, actual trajectory laws and affine covariance |
 | Random walks / Lévy processes | IID/kernel paths, functional limits, finite-variance and stable small deviations |
-| N-selection limits | Existing centered weak-moment endpoint L¹ and speed theorems; noncentered assembly is not claimed by this split |
+| N-selection limits | Original raw-law endpoint L¹ limits for 0≤a≤1 and fixed-N speed a.s./L¹ with the precise log⁻² correction, under positive affine normalization, centered finite positive spine variance, weak reproductive tail and leftmost positive first moment |
 
 Source-faithful reproductions and registration packages belong to the separate
 BranchingProcessResearch project; numerical experiments to BranchingProcessSim;

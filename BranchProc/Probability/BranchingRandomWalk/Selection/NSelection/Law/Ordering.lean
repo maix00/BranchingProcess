@@ -7,6 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.Observation.PathLaw
+public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Support
 
 namespace BranchProc
 
@@ -40,17 +41,6 @@ open _root_.ProbabilityTheory
 open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
 
-private theorem sorted_leftFinite {ι κ : Type*} [Countable ι] [Countable κ] [LT κ]
-    (L : StepLaw ι κ ℝ) (hfinite : ∀ᵐ ξ ∂L.raw, ξ.IsLeftLocallyFinite) :
-    ∀ᵐ ξ ∂L.sorted, ξ.IsLeftLocallyFinite := by
-  rw [StepLaw.sorted, ae_map_iff L.ordering.measurable_ordered.aemeasurable
-    (Step.measurableSet_isLeftLocallyFinite (ι := κ))]
-  filter_upwards [L.ae_domain, hfinite] with ξ hdom hξ
-  apply (Step.isLeftLocallyFinite_iff_pointMeasure_Iic_lt_top _).mpr
-  intro a
-  rw [L.sorted_pointMeasure ξ hdom]
-  exact (Step.isLeftLocallyFinite_iff_pointMeasure_Iic_lt_top _).mp hξ a
-
 /-- Local sorting preserves the joint law of all generations and all ordered
 positions of the actual selected process, under only left local finiteness. -/
 theorem selectedPopulationPositionsByRank_law_sorted
@@ -67,7 +57,7 @@ theorem selectedPopulationPositionsByRank_law_sorted
         (fun field n => fun i : Fin N => selectedPopulationPositionsByRank N roots initial n field i.val) := by
   let _ : LinearOrder Root := LinearOrder.lift'
     (fun r : Root => (r, ([] : List ι))) (fun _ _ h => congrArg Prod.fst h)
-  rw [selectedPopulationPositionsByRank_law L.sorted (sorted_leftFinite L hfinite) N roots hroots initial,
+  rw [selectedPopulationPositionsByRank_law L.sorted (L.sorted_ae_isLeftLocallyFinite hfinite) N roots hroots initial,
     selectedPopulationPositionsByRank_law L.raw hfinite N roots hroots initial]
   simp only [transitionKernel_sorted N L hfinite]
 

@@ -45,7 +45,7 @@ In particular:
   in the detailed conventions; do not expose proof support through umbrella APIs.
 
 [ARCHITECTURE.md](ARCHITECTURE.md) records current owners.
-[FORMALIZATION_CHECKLIST.md](FORMALIZATION_CHECKLIST.md) indexes principal theorem
+Research’s `FORMALIZATION_CHECKLIST.md` indexes principal theorem
 status, assumptions, proof entries and remaining obligations. Neither code size
 nor successful compilation alone establishes source correspondence.
 

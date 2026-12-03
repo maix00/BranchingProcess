@@ -20,6 +20,10 @@ namespace BranchProc
 In `MeasureTheory`:
 
 * `HasVanishingQuadraticTail μ f` means `x² μ{f > x} → 0` as `x → ∞`.
+* `BranchProc.MeasureTheory.hasVanishingQuadraticTail_congr_ae` preserves the
+  condition under equality almost everywhere.
+* `BranchProc.MeasureTheory.hasVanishingQuadraticTail_smul_iff` preserves it
+  under multiplication of the measure by a finite positive constant.
 * `HasVanishingQuadraticTail.scale_threshold` gives
   `x² μ{f > c x} → 0` for every `c > 0`.
 * `hasVanishingQuadraticTail_max_const_iff` preserves tails when clipping below any constant.
@@ -45,7 +49,7 @@ namespace MeasureTheory
 open _root_.MeasureTheory
 
 open _root_.Filter
-open scoped _root_.Topology
+open scoped _root_.Topology _root_.ENNReal
 
 /-- A strict upper tail which is little-o of the inverse squared threshold. -/
 def HasVanishingQuadraticTail {Ω : Type*} [MeasurableSpace Ω]
@@ -54,6 +58,31 @@ def HasVanishingQuadraticTail {Ω : Type*} [MeasurableSpace Ω]
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   {f g : Ω → ℝ}
+
+/-- Null-set changes of the observation leave every upper-tail probability unchanged. -/
+theorem hasVanishingQuadraticTail_congr_ae (h : f =ᵐ[μ] g) :
+    HasVanishingQuadraticTail μ f ↔ HasVanishingQuadraticTail μ g := by
+  apply tendsto_congr
+  intro x
+  have he : μ {ω | x < f ω} = μ {ω | x < g ω} :=
+    measure_congr (h.mono fun ω hω => by simp only [Set.mem_ofPred_eq, hω])
+  exact congrArg (fun z : ℝ≥0∞ => x ^ 2 * z.toReal) he
+
+/-- Finite positive rescaling changes tail probabilities by only a fixed factor. -/
+theorem hasVanishingQuadraticTail_smul_iff (c : ℝ≥0∞) (hc : c ≠ 0) (hctop : c ≠ ∞) :
+    HasVanishingQuadraticTail (c • μ) f ↔ HasVanishingQuadraticTail μ f := by
+  have hr : c.toReal ≠ 0 := (ENNReal.toReal_pos hc hctop).ne'
+  have he (x : ℝ) : x ^ 2 * (c • μ).real {ω | x < f ω} =
+      c.toReal * (x ^ 2 * μ.real {ω | x < f ω}) := by
+    rw [measureReal_ennreal_smul_apply]
+    ring
+  unfold HasVanishingQuadraticTail
+  constructor
+  · intro h
+    have ht := h.const_mul c.toReal⁻¹
+    simpa only [he, ← mul_assoc, inv_mul_cancel₀ hr, one_mul, mul_zero] using ht
+  · intro h
+    simpa only [he, mul_zero] using h.const_mul c.toReal
 
 theorem HasVanishingQuadraticTail.scale_threshold
     (hf : HasVanishingQuadraticTail μ f) {c : ℝ} (hc : 0 < c) :

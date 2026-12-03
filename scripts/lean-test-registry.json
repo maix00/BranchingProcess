@@ -2408,7 +2408,20 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_affine",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_ae_nonempty",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationEndpointWithParameter_ae_affine",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_affine_of_nonempty"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_affine_of_nonempty",
+        "BranchProc.Combinatorics.Branching.Potential.affine",
+        "BranchProc.Combinatorics.Branching.Potential.affine_apply",
+        "BranchProc.Combinatorics.Branching.Step.IsOrderedBy.affine",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.affine",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.affine_sorted",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.affine_sortedPotentialImage",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.affine_leftmostPositivePart_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.affine_hasLeftmostFirstMoment",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.sorted_ae_isLeftLocallyFinite",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_affine_sorted",
+        "BranchProc.Combinatorics.Branching.realizedPotentialWeight_affine",
+        "BranchProc.Combinatorics.Branching.totalPotentialWeight_affine",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.hasBoundaryNormalization_affine_logLaplace"
       ]
     },
     "BranchingProcessTest/Branching/SelectionCountingMeasure.lean": {
@@ -2490,6 +2503,21 @@
         "BranchProc.Combinatorics.Selection.NSelection.valueAtRankBy?_getD_zero",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationEndpointWithParameter_eq_rankZero",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_sorted"
+      ]
+    },
+    "BranchingProcessTest/Branching/NoncenteredEndpointSpeed.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.MeasureTheory.hasVanishingQuadraticTail_congr_ae",
+        "BranchProc.MeasureTheory.hasVanishingQuadraticTail_smul_iff",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedFamilyChildLaw_affine",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedPotentialLaw_affine",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.normalized_tiltedPotentialLaw_isProbability",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedPotentialLaw_affine_logLaplace",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSpinalWeight_affine",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.hasSpinalWeightTail_affine_iff",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_eLpNorm_one_countableRootEndpointMinimum_sub_linear_drift",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.exists_speed_with_drift_logSq_limit"
       ]
     }
   }
