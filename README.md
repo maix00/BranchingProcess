@@ -26,13 +26,17 @@ import layering and style. They require neither Node, a website nor simulation.
 | Spine change of measure | General local bias, harmonic specializations, tree density and path many-to-one |
 | Selection | Measurable legal-domain sorting, population coupling, actual trajectory laws and affine covariance |
 | Random walks / Lévy processes | IID/kernel paths, functional limits, finite-variance and stable small deviations |
-| N-selection limits | Original raw-law endpoint L¹ limits for 0≤a≤1 and fixed-N speed a.s./L¹ with the precise log⁻² correction, under positive affine normalization, centered finite positive spine variance, weak reproductive tail and leftmost positive first moment |
+| N-selection limits | Original raw-law leftmost-particle-position L¹ limits for 0≤a≤1 and fixed-N speed a.s./L¹ with the precise log⁻² correction, under positive affine normalization, centered finite positive spine variance, weak reproductive tail and leftmost positive first moment |
 
-Source-faithful reproductions and registration packages belong to the separate
-BranchingProcessResearch project; numerical experiments to BranchingProcessSim;
-website/rendering to BranchingProcessWeb. The public site keeps its existing
+Source-faithful reproductions and independent verification belong to
+[BranchingProcessResearch](https://github.com/maix00/BranchingProcessResearch);
+numerical experiments to [BranchingProcessSim](https://github.com/maix00/BranchingProcessSim);
+website/rendering to [BranchingProcessWeb](https://github.com/maix00/BranchingProcessWeb). The public site keeps its existing
 canonical URL, https://maix00.github.io/BranchingProcess/.
 
 Complete mathematical proofs remain in this repository. Literature reproductions,
 website and simulation sources are separately maintained; no Palomar registration
 is planned.
+
+Source chronology, AI proof-generation contributions and the limits of known
+attribution are recorded in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
