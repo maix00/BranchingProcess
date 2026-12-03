@@ -48,6 +48,58 @@ example (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ] :
   simpa only [sub_eq_add_neg, show (2 : ℝ) * 4 = 8 by norm_num] using
     RootIndexed.endpointTrajectoryLaw_affine 1 3 μ (fun _ => 4) 2 (-6) (by norm_num)
 
+-- The only present child need not occupy slot zero. This law is not
+-- boundary-normalized: the general affine transport requires no such condition.
+private def secondSlotStep : Step ℕ ℝ := fun i => if i = 1 then some (-2) else none
+
+private theorem secondSlot_leftFinite : secondSlotStep.IsLeftLocallyFinite := by
+  intro a
+  apply (Set.finite_singleton (1 : ℕ)).subset
+  intro i hi
+  have hs : i = 1 := by simpa [secondSlotStep, survive] using hi.1
+  exact Set.mem_singleton_iff.mpr hs
+
+private theorem secondSlot_ae_leftFinite :
+    ∀ᵐ ξ ∂Measure.dirac secondSlotStep, ξ.IsLeftLocallyFinite := by
+  filter_upwards [ae_eq_dirac (id : Step ℕ ℝ → Step ℕ ℝ)] with ξ hξ
+  change ξ = secondSlotStep at hξ
+  simpa only [hξ] using secondSlot_leftFinite
+
+private theorem secondSlot_nonempty : (Measure.dirac secondSlotStep) nonemptySupport = 1 :=
+  Measure.dirac_apply_of_mem ⟨1, -2, by simp [secondSlotStep]⟩
+
+-- The same probability-one event supports every initial vector, at every
+-- generation; in particular the initial size may exceed selection capacity.
+example : ∀ᵐ field ∂finiteRootStepFieldLaw (Measure.dirac secondSlotStep) 3,
+    ∀ (initial : Fin 3 → ℝ) n,
+      (RootIndexed.selectedPopulationTotalized 1 Finset.univ initial id id n field).Nonempty :=
+  RootIndexed.selectedPopulationTotalized_ae_nonempty
+    (Measure.dirac secondSlotStep) secondSlot_ae_leftFinite secondSlot_nonempty
+    1 (by decide) Finset.univ (by simp)
+
+-- Linear drift is retained without an extinction indicator on this genuine
+-- nonempty process, despite missing slot zero and an under-capacity initial state.
+example :
+    (finiteRootStepFieldLaw ((Measure.dirac secondSlotStep).map
+        (Step.map (fun x => 2 * x - 6))) 1).map
+        (fun field n => RootIndexed.selectedPopulationEndpointWithParameter 1 3 n
+          ((fun _ => (8 : ℝ)), field)) =
+      (finiteRootStepFieldLaw (Measure.dirac secondSlotStep) 1).map
+        (fun field n => 2 * RootIndexed.selectedPopulationEndpointWithParameter 1 3 n
+          ((fun _ => (4 : ℝ)), field) + (n : ℝ) * (-6)) := by
+  simpa only [sub_eq_add_neg, show (2 : ℝ) * 4 = 8 by norm_num] using
+    RootIndexed.endpointTrajectoryLaw_affine_of_nonempty 1 3 (by decide) (by decide)
+      (Measure.dirac secondSlotStep) secondSlot_ae_leftFinite secondSlot_nonempty
+      (fun _ => 4) 2 (-6) (by norm_num)
+
+example : ∀ᵐ field ∂finiteRootStepFieldLaw (Measure.dirac secondSlotStep) 1,
+    ∀ (initial : Fin 1 → ℝ) (a b : ℝ), 0 < a → ∀ n,
+      RootIndexed.selectedPopulationEndpointWithParameter 1 3 n
+          ((fun r => a * initial r), fun r => (field r).map (fun x => a * x + b)) =
+        a * RootIndexed.selectedPopulationEndpointWithParameter 1 3 n (initial, field) + (n : ℝ) * b :=
+  RootIndexed.selectedPopulationEndpointWithParameter_ae_affine 1 3 (by decide) (by decide)
+    (Measure.dirac secondSlotStep) secondSlot_ae_leftFinite secondSlot_nonempty
+
 #print axioms Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_congr_key
 #print axioms Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_congr_value
 #print axioms Combinatorics.Branching.displaceWith_affine
@@ -56,5 +108,9 @@ example (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ] :
 #print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_map
 #print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationEndpointWithParameter_affine
 #print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_affine
+
+#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_ae_nonempty
+#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationEndpointWithParameter_ae_affine
+#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_affine_of_nonempty
 
 end BranchingProcessTest.AffineSelectedProcess

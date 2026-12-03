@@ -10,6 +10,7 @@ public import Probability.BranchingRandomWalk.Population.Processes.Selected.Affi
 public import Probability.BranchingRandomWalk.Population.Processes.Selected.Map
 public import Probability.BranchingRandomWalk.Population.Processes.Selected.ParameterizedRootIndexed
 public import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.Basic
+public import Probability.BranchingRandomWalk.Selection.NSelection.Law.Nonempty
 
 /-!
 # Actual selected endpoints under affine increment changes
@@ -20,6 +21,12 @@ public import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.Basic
   the actual process with roots `a * initial` and increments `a * x + b` is
   `a * endpoint + n * b` whenever its generation-n population is nonempty,
   and zero otherwise, consistently with the existing endpoint definition.
+- `RootIndexed.selectedPopulationEndpointWithParameter_ae_affine`: with
+  nonempty offspring, finite left sublevels and positive root count/capacity,
+  the actual affine endpoint identity holds at all generations, simultaneously
+  for every initial vector and positive affine map, on one probability-one event.
+- `RootIndexed.endpointTrajectoryLaw_affine_of_nonempty`: the same full
+  trajectory-law covariance has no extinction indicator under these hypotheses.
 - `RootIndexed.endpointTrajectoryLaw_affine`: the full endpoint trajectory law
   under the mapped offspring law is the corresponding pushforward of the
   original actual trajectory, including its empty-population indicator.
@@ -84,8 +91,7 @@ theorem selectedPopulationEndpointWithParameter_affine
 
 /-- Full trajectory-law covariance for the actual finite-root selected process. -/
 theorem endpointTrajectoryLaw_affine
-    (m N : ℕ) [MeasurableSpace (RootIndexed.TreeNode (Fin m) ℕ)]
-    [Countable (RootIndexed.TreeNode (Fin m) ℕ)]
+    (m N : ℕ)
     [DecidableEq (RootIndexed.TreeNode (Fin m) ℕ)]
     [LinearOrder (RootIndexed.TreeNode (Fin m) ℕ)]
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
@@ -97,6 +103,7 @@ theorem endpointTrajectoryLaw_affine
         (fun field n => if (selectedPopulationWithParameter m N n (initial, field)).Nonempty
           then a * selectedPopulationEndpointWithParameter m N n (initial, field) + (n : ℝ) * b
           else 0) := by
+  let _ : MeasurableSpace (RootIndexed.TreeNode (Fin m) ℕ) := ⊤
   have hf : Measurable (fun x : ℝ => a * x + b) := by fun_prop
   have hm : Measurable (fun field : RootIndexed.StepField (Fin m) ℕ ℝ =>
       fun r => (field r).map (fun x => a * x + b)) :=
@@ -112,5 +119,55 @@ theorem endpointTrajectoryLaw_affine
   congr 1
   funext field n
   exact selectedPopulationEndpointWithParameter_affine m N n initial a b ha field
+
+/-- On the nonextinct actual process, positive affine changes give a linear
+endpoint identity at every generation on one probability-one event. -/
+theorem selectedPopulationEndpointWithParameter_ae_affine
+    (m N : ℕ) (hm : 0 < m) (hN : 0 < N)
+    [DecidableEq (RootIndexed.TreeNode (Fin m) ℕ)]
+    [LinearOrder (RootIndexed.TreeNode (Fin m) ℕ)]
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hfinite : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
+    (hnonempty : μ nonemptySupport = 1) :
+    ∀ᵐ field ∂finiteRootStepFieldLaw μ m,
+      ∀ (initial : Fin m → ℝ) (a b : ℝ), 0 < a → ∀ n,
+      selectedPopulationEndpointWithParameter m N n
+          ((fun r => a * initial r), fun r => (field r).map (fun x => a * x + b)) =
+        a * selectedPopulationEndpointWithParameter m N n (initial, field) + (n : ℝ) * b := by
+  have hroots : (Finset.univ : Finset (Fin m)).Nonempty :=
+    Finset.univ_nonempty_iff.mpr ⟨⟨0, hm⟩⟩
+  filter_upwards [selectedPopulationTotalized_ae_nonempty μ hfinite hnonempty
+    N hN Finset.univ hroots] with field hf
+  intro initial a b ha n
+  rw [selectedPopulationEndpointWithParameter_affine m N n initial a b ha field]
+  have hn : (selectedPopulationWithParameter m N n (initial, field)).Nonempty := hf initial n
+  exact ite_eq_left hn
+
+/-- Under nonempty offspring, the actual complete endpoint-law covariance
+has its usual linear form. Left local finiteness suffices for valid selection;
+no boundary, exponential-moment or full-capacity initial-state premise is used. -/
+theorem endpointTrajectoryLaw_affine_of_nonempty
+    (m N : ℕ) (hm : 0 < m) (hN : 0 < N)
+    [DecidableEq (RootIndexed.TreeNode (Fin m) ℕ)]
+    [LinearOrder (RootIndexed.TreeNode (Fin m) ℕ)]
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hfinite : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
+    (hnonempty : μ nonemptySupport = 1)
+    (initial : Fin m → ℝ) (a b : ℝ) (ha : 0 < a) :
+    (finiteRootStepFieldLaw (μ.map (Step.map (fun x => a * x + b))) m).map
+        (fun field n => selectedPopulationEndpointWithParameter m N n
+          ((fun r => a * initial r), field)) =
+      (finiteRootStepFieldLaw μ m).map
+        (fun field n => a * selectedPopulationEndpointWithParameter m N n (initial, field) +
+          (n : ℝ) * b) := by
+  rw [endpointTrajectoryLaw_affine m N μ initial a b ha]
+  apply Measure.map_congr
+  have hroots : (Finset.univ : Finset (Fin m)).Nonempty :=
+    Finset.univ_nonempty_iff.mpr ⟨⟨0, hm⟩⟩
+  filter_upwards [selectedPopulationTotalized_ae_nonempty μ hfinite hnonempty
+    N hN Finset.univ hroots] with field hf
+  funext n
+  have hn : (selectedPopulationWithParameter m N n (initial, field)).Nonempty := hf initial n
+  exact ite_eq_left hn
 
 end ProbabilityTheory.BranchingRandomWalk.RootIndexed

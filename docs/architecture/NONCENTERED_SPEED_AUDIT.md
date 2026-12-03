@@ -1067,3 +1067,74 @@ All 17 advisory literature entries passed independently; the literature step
 took 126.01 s wall. Reports and compiler logs remain under the ignored `.lake/`
 directories named above. Counts do not establish cache hit rates. No thesis
 source, PDF, dependency pin, mathematical namespace or BranchProc prefix is changed.
+
+
+## Nonextinction and the ordinary affine endpoint law (2026-12-03)
+
+`Selection/NSelection/Law/Nonempty.lean` now proves
+`RootIndexed.selectedPopulationTotalized_ae_nonempty` for a probability raw law
+with a.s. finite physical left sublevels and μ(nonemptySupport)=1. Positive
+capacity and a nonempty finite initial root family suffice, even if the initial
+family exceeds capacity. The probability-one event works **simultaneously for
+every initial position vector** and all generations. The proof lifts the two
+one-step support properties to the countable field and uses the existing
+first-N nonempty-candidate theorem. It never prescribes child slot zero,
+normalization, supercriticality or an integrability assumption.
+
+The existing `Law/Affine.lean` general covariance retains the zero extinction
+convention, so it remains valid without survival assumptions. Its public law
+signature no longer asks callers for a measurable structure or countability
+instance on finite-root tree nodes: these are internal, canonical proof data.
+The new `selectedPopulationEndpointWithParameter_ae_affine` derives the exact
+identity on the nonextinct actual process,
+
+\[
+ M_n^{aX+b,\,a x}=aM_n^{X,\,x}+nb,
+\]
+
+on one probability-one event, for all initial vectors, all a>0, all b, and all n.
+`endpointTrajectoryLaw_affine_of_nonempty` gives the complete corresponding
+pushforward trajectory law with no extinction indicator. Both derive from the
+existing generic affine covariance. They add no branching-process recursion
+or inverse-defined endpoint. A regression uses a law whose only present child
+is in slot one, so slot zero is absent; it also exercises an initial family
+larger than capacity. Existing extinction counterexamples remain in the same
+regression, explaining why the indicator cannot be discarded without a
+nonextinction premise.
+
+This removes the affine-indicator obligation from the full actual-law
+checkpoint above. The raw-to-normalized weak-tail/first-moment/spine hypotheses
+and final noncentered L¹/speed assembly are still open. After validating and
+saving this checkpoint, work on the old module paths will stop for Palomar's
+single BranchProc migration window; no migration is performed in this branch.
+
+
+### Validation and migration handoff
+
+The unchanged Lean sources passed serial full required and independent
+literature checks:
+`python3 scripts/check.py --scope full --output-dir .lake/affine-nonempty-required`
+and then
+`python3 scripts/check.py --scope literature --output-dir .lake/affine-nonempty-literature`.
+Lean `v4.36.0-rc2`, Mathlib `26573066084e6e2aa8526ea358bc43b66d96f970`,
+two jobs and two Lean threads were unchanged.
+
+All required steps exited zero: 67 tooling tests (23.72 s wall, 20.93 s child CPU),
+12,445 production build jobs (6.09 s wall, 3.43 s CPU), visualizer validation
+(2.01 s wall, 1.91 s CPU), 193 regressions with exact axiom audits
+(212.69 s wall, 423.12 s CPU), import boundaries (5.68 s wall, 4.02 s CPU),
+and style on 1,997 modules (3.93 s wall, 3.56 s CPU).
+Required total wall time was 254.32 s. The affine regression now checks
+11 reviewed declarations; the axiom allowlist is unchanged. All 17 independent
+literature entries passed (74.93 s wall). Reports/logs stay ignored under the
+named `.lake/` directories; no cache-hit assertion is inferred from job counts.
+
+This is the requested clean migration checkpoint. Further writes to the old
+module paths stop here, pending the coordinator's verified BranchProc baseline.
+The noncentered raw-model L¹ and speed objective remains incomplete. Resume with
+the weak-tail/spinal-moment/leftmost-first-moment transport and final limit
+assembly, reusing the now-proved actual raw/sorted and affine path laws.
+Do not reinterpret the mark potential β(X−v*) as an absolute-position map:
+it is applied to each increment, yielding β(Mₙ−v* n), while root positions
+are scaled by β. No derivative or neighborhood exponential-moment premise
+has been added. The frozen dissertation/PDFs and main are untouched.
