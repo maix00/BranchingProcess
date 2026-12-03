@@ -107,3 +107,6 @@ example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
 
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube.eventually_closedIntervalProbability_le_exp_of_stableDomain
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_corridorLogRate_of_stableDomain
+
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_transitionBlockProbability_ge_of_pathLawLimit
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_transitionBlockLowerBound_of_stableDomain

@@ -25,6 +25,12 @@ namespace BranchProc
 
 ## Public declarations
 
+- `BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_transitionBlockLowerBound_of_stableDomain`:
+  derives uniform marked transitions from the core centered at `s` to the
+  core centered at `t` inside `(l,u)`. The lower bound is
+  `exp((C/((u-l-8ε)/2)^α-δ)r^α)/2`, where `B_(bₙ)/aₙ→r`.
+  The stable path law and endpoint-window masses are derived, not assumed.
+
 - `BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_corridorClockBlockLowerBound_of_stableDomain`:
   derives the original source clock constant `d>0` and return products for
   `⌊Aκν(aₙ)⌋` blocks, with exponent `(C/R^α−δ)dA`; neither the norming
@@ -63,6 +69,66 @@ open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Sta
 open scoped _root_.Topology _root_.ENNReal
 
 set_option backward.isDefEq.respectTransparency false
+
+/-- Uniform marked transitions between different cores, obtained directly
+from scalar stable attraction. The terminal core may be anywhere strictly
+inside the inset corridor. This is the local transition needed for the
+initial and terminal blocks of Mallein v2 Lemma 2.6, (2.8). -/
+theorem exists_transitionBlockLowerBound_of_stableDomain
+    (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
+    {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
+    (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
+    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
+    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered (ν.map Prod.fst) B)
+    (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
+    ∃ P : ProbabilityMeasure (CadlagPath unitInterval ℝ),
+      IsStableClockProcessLaw α μ unitInterval.clock (P : Measure _) ∧
+      ∃ C : ℝ, HasStableProcessEscapeRate α μ (P : Measure _) C ∧
+        ∀ (lower upper sourceCenter targetCenter ε : ℝ), 0 < ε →
+          lower - sourceCenter + 4 * ε < 0 →
+          0 < upper - sourceCenter - 4 * ε →
+          (∀ i ∈ Finset.Icc (-3 : ℤ) 3,
+            lower - sourceCenter + 4 * ε <
+                targetCenter - sourceCenter + ((i : ℝ) - 1) * ε ∧
+              targetCenter - sourceCenter + ((i : ℝ) + 1) * ε <
+                upper - sourceCenter - 4 * ε) →
+          ∀ δ > 0, ∃ r₀ : ℝ, 0 < r₀ ∧ ∀ r > r₀,
+            ∀ (scale : ℕ → ℝ) (blockLength : ℕ → ℕ),
+            (∀ᶠ n in atTop, 0 < scale n) → Tendsto blockLength atTop atTop →
+            Tendsto (fun n => B (blockLength n) / scale n) atTop (𝓝 r) →
+            ∀ (threshold : ℕ → ℝ),
+            Tendsto (fun n => (blockLength n : ℝ) * ν.real {z | threshold n < z.2})
+              atTop (𝓝 0) →
+            ∀ᶠ n in atTop, ∀ x ∈ Set.Icc ((sourceCenter - 3 * ε) * scale n)
+                ((sourceCenter + 3 * ε) * scale n),
+              ENNReal.ofReal (Real.exp
+                ((C / (((upper - lower - 8 * ε) / 2) ^ α) - δ) * r ^ α) / 2) ≤
+                iidSequenceLaw ν
+                  (corridorEndpointEvent (lower * scale n) (upper * scale n) 0
+                    (threshold n) (blockLength n) x
+                    (Set.Icc ((targetCenter - 3 * ε) * scale n)
+                      ((targetCenter + 3 * ε) * scale n))) := by
+  obtain ⟨P, hP, hconv⟩ := exists_stableClockProcessLaw_of_stableDomain
+    hDOA hStable hα₂ hcenter
+  let hX := iidUnitPathBlockProcess_isStableLevyProcess hP
+  obtain ⟨C, hEscape⟩ := hP.hasStableProcessEscapeRate_of_isStableLevyProcess hX hcdf
+  refine ⟨P, hP, C, hEscape, ?_⟩
+  intro lower upper sourceCenter targetCenter ε hε hlower hupper hwindows δ hδ
+  have hmasses := eventually_scaledStableIntervalEndpointWindowsProbability_ge_exp
+    hEscape hX hcdf hlower hupper hε hδ hwindows
+  have hwidth : (upper - sourceCenter - 4 * ε -
+      (lower - sourceCenter + 4 * ε)) / 2 = (upper - lower - 8 * ε) / 2 := by ring
+  rw [hwidth] at hmasses
+  obtain ⟨r₀, hr₀⟩ := eventually_atTop.1 hmasses
+  refine ⟨max r₀ 1, lt_of_lt_of_le zero_lt_one (le_max_right _ _), ?_⟩
+  intro r hr scale blockLength hscale hblock hratio threshold herror
+  have hbelow := hr₀ r (le_trans (le_max_left _ _) hr.le)
+  have hlimit := FunctionalLimit.tendstoInDistribution_normalizedStepBlockPathLaw_of_baseLimit
+    (normalization := B) (spatialScale := scale) (blockLength := blockLength)
+    hconv.tendsto hblock hscale (hblock.eventually hDOA.eventually_scale_pos) hratio
+  exact eventually_transitionBlockProbability_ge_of_pathLawLimit ν scale blockLength
+    id hlimit hscale (hblock.eventually_gt_atTop 0) hε (Real.exp_pos _)
+    hlower hupper (by simpa only [Measure.map_id] using hbelow) threshold herror
 
 /-- Mallein v2 Lemma 2.6's horizontal block mechanism, from actual scalar
 attraction rather than assumed tightness or assumed functional convergence.
