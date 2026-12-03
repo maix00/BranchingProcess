@@ -146,21 +146,12 @@ theorem tendsto_inv_rpow_mul_log
   have hwithin : Tendsto (fun c : ℝ => r / c) atTop
       (nhdsWithin 0 (Set.Ioi 0)) :=
     tendsto_nhdsWithin_iff.mpr ⟨hzero, hpos⟩
-  have hcomp := h.tendsto.comp hwithin
-  have hquot : Tendsto (fun c : ℝ =>
-      ((r / c) ^ α *
-        Real.log ((P (stableProcessCenteredCorridor (r / c))).toReal)) /
-          r ^ α) atTop (𝓝 (C / r ^ α)) := by
-    simpa using hcomp.div_const (r ^ α)
-  apply hquot.congr'
-  filter_upwards [eventually_gt_atTop (0 : ℝ)] with c hc
-  have hrc : (r / c) ^ α = r ^ α / c ^ α :=
-    Real.div_rpow hr.le hc.le α
-  have hcInv : (c⁻¹) ^ α = (c ^ α)⁻¹ := Real.inv_rpow hc.le α
-  rw [hrc, hcInv]
-  have hrpow : r ^ α ≠ 0 := (Real.rpow_pos_of_pos hr α).ne'
-  have hcpow : c ^ α ≠ 0 := (Real.rpow_pos_of_pos hc α).ne'
-  field_simp
+  have hratio : Tendsto (fun c : ℝ => c⁻¹ / (r / c)) atTop (nhds r⁻¹) := by
+    apply tendsto_const_nhds.congr'
+    filter_upwards [eventually_gt_atTop (0 : ℝ)] with c hc
+    field_simp [hc.ne', hr.ne']
+  simpa only [Real.inv_rpow hr.le, div_eq_mul_inv, mul_comm] using
+    h.2.tendsto_mul_log_of_radius_ratio hwithin hratio (inv_pos.2 hr)
 
 end HasStableCenteredCorridorEscapeRate
 

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "reference": {
+    "key": "BigginsKyprianou2004",
+    "authors": [
+      "J. D. Biggins",
+      "A. E. Kyprianou"
+    ],
+    "title": "Measure change in multitype branching",
+    "journal": "Advances in Applied Probability",
+    "volume": 36,
+    "year": 2004,
+    "doi": "10.1239/aap/1086957585",
+    "results": [
+      "Lemma 14.1, pp. 577–578",
+      "Lemma 14.3, pp. 578–579"
+    ],
+    "recovery_revision": "44520e4e",
+    "published_recovery_revision": "2f27a923987d95595a30a897063a59f6c39b5119",
+    "replacement_production_entries": [
+      "Probability.BranchingProcess.Spine.LocalBias.StoppingLine.ManyToOne",
+      "Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Martingale"
+    ]
+  },
+  "entries": [
+    {
+      "module": "LiteratureProofTest.BigginsKyprianou2004.LineMass",
+      "source_correspondence": "Historical harmonic generation-payoff summation, unique ray/line intersection, frozen-mass recursion, martingale and convergence. Original mass objects and local helpers retained; not delegated to general replacements. Source conservation semantics checked; the historical density-based recursion is not claimed to be the literal conditional-reproduction calculation in Lemma 14.3.",
+      "source_review_status": "lemmas_14_1_and_14_3_checked_historical_argument_retained"
+    }
+  ]
+}

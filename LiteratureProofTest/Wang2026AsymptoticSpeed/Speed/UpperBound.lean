@@ -9,7 +9,7 @@ module
 public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.BlockComparison
 public import Combinatorics.UlamHarris.Order
 import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
-import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.RestartMean
+import LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.RestartMean
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.Lemmas.ContinuationMean
 
 /-!

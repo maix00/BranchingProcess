@@ -8,7 +8,7 @@ module
 
 public import Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Independence
 public import Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Range
-public import Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Partition.LowerCores
+public import Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Partition.Scaling
 public import Probability.Process.Stable.FiniteDimensional
 public import Probability.Process.Stable.Levy
 public import Probability.Process.Stable.PathLaw.Basic
@@ -28,9 +28,6 @@ wider full stable tube using the fixed-time no-jump result.
 
 ## Public declarations
 
-- For a partition cell of length $\ell_i$, commonPartitionCellSpatialScale
-  is $\ell_i^{-1/\alpha}$, and normalizedCommonPartitionCellPath is
-  $f\mapsto\ell_i^{-1/\alpha}(f\circ\phi_i-f(t_i))$.
 - Under a stable clock path law, each normalized cell has the unit-time
   stable increment specification and the corresponding finite-dimensional
   law.
@@ -48,33 +45,6 @@ open scoped NNReal
 
 namespace ProbabilityTheory
 
-
-/-- Stable time-space normalization for one partition cell. -/
-noncomputable def commonPartitionCellSpatialScale (α : ℝ)
-    (upper lower : StepBoundary)
-    (i : Fin ((StepBoundary.commonKnots upper lower).card - 1)) : ℝ :=
-  commonPartitionCellLength upper lower i ^ (-(1 / α))
-
-/-- The stable spatial normalization of a common partition cell is positive,
-for every real stable index. -/
-theorem commonPartitionCellSpatialScale_pos (α : ℝ)
-    (upper lower : StepBoundary)
-    (i : Fin ((StepBoundary.commonKnots upper lower).card - 1)) :
-    0 < commonPartitionCellSpatialScale α upper lower i := by
-  exact Real.rpow_pos_of_pos (commonPartitionCellLength_pos upper lower i) _
-
-/-- A common boundary cell, translated to its left endpoint and normalized
-to unit stable time. -/
-noncomputable def normalizedCommonPartitionCellPath
-    {α : ℝ} (upper lower : StepBoundary)
-    (i : Fin ((StepBoundary.commonKnots upper lower).card - 1)) :
-    RationalCoordinate.UnitInterval → CadlagPath unitInterval ℝ → ℝ := by
-  let left := StepBoundary.commonPartitionGrid upper lower i.val
-  let scale := commonPartitionCellSpatialScale α upper lower i
-  let φ : RationalCoordinate.UnitInterval → unitInterval := fun q =>
-    StepBoundary.commonPartitionCellTime upper lower i.val
-      (RationalCoordinate.toUnitInterval q)
-  exact fun q f => scale * (f (φ q) - f left)
 
 /-- On each positive-length cell of the common finite partition, the
 translated and normalized coordinate path has the unit stable clock. -/

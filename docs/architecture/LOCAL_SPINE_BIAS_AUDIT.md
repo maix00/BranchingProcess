@@ -109,3 +109,54 @@ inventory includes the generic construction-to-formula chain and the
 harmonic corollaries. The existing spine-density and BRW tests continue to
 cover zero-weight return branches, finite-generation density, first-entry,
 and the auxiliary IID path-law identification.
+
+## Arbitrary exponential parameters and native normalization (2026-11-30)
+
+The supplied *Branching random walk* lecture notes (Fudan University, Fall
+2023), Chapter II, p. 25, Exercise 5, ask for the spine log-Laplace shift
+`ψ(β+t)-ψ(β)`. The author is not identified in the supplied copy. This is an
+exponential-measure identity, not a result requiring supercriticality,
+nonextinction, an offspring second moment, or a fixed exponent of one.
+Lyons, *A Simple Path to Biggins' Martingale Convergence for Branching Random
+Walk* (1997), pp. 217–222, author version of 20 April 2012,
+<https://rdlyons.pages.iu.edu/pdf/biggins3.pdf>, likewise allows an arbitrary
+real bias parameter in the local offspring change of measure.
+
+Reviewed pinned Mathlib `2657306608`: `Measure.tilted`,
+`integral_exp_tilted`, `tilted_tilted`, `withDensity_smul`,
+`Measure.lintegral_bind`, and `mgf_pos'`. Official upstream documentation:
+<https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Tilted.html>.
+Normalized tilts already exist upstream; no replacement normalized measure
+is introduced. `ProbabilityTheory.cgf_tilted` supplies the missing logarithmic
+consequence for arbitrary bias and observation, with only integrability of
+the two exponentials actually used. The zero measure is also allowed. In
+particular the base measure may have infinite mass. The exercise's `β` and
+`β+t` formula is checked as a specialization, without a second public proof.
+
+The enumeration-free owner `Probability.RandomMeasure.ExponentialTilt`
+proves the stronger extended-integral identity
+`exp(η y) dν_θ(y) = dν_(θ+η)(y)`, without finite-mass or moment assumptions.
+The former compensation identity now follows by `η=-θ`.
+`tiltedLaw_eq_weightedImage_bind` identifies the law with exponential
+weighting of the native mean measure `law.bind id` followed by the potential
+map. `tilted_tiltedLaw_zero` connects its normalization to Mathlib's
+`Measure.tilted`, including Mathlib's zero convention when the exponential
+is not integrable. Taking real logarithms, unlike the extended-integral
+identity, requires the stated integrability conditions; a zero base measure is handled
+by Mathlib's zero conventions.
+
+Existing `tiltedFamilyChildLaw_isProbability`,
+`tiltedPotentialLaw_isProbability`, `tiltedMarkedPotentialLaw_isProbability`,
+`pointMeasure_hasNormalization`, and `pointMeasure_tiltedLaw_isProbability`
+now accept any real exponent with unit expected exponential weight. The
+boundary-case exponent `-1` remains an inferred specialization at existing
+call sites, not an alias or a separate proof. No tree law or general
+state-kernel hypothesis is changed. The regression includes a deterministic
+child at position 7 and exponent zero, so it does not accidentally rely on
+boundary normalization. All new mathematical identities are independently
+reusable and remain outside `Lemmas`; no proof-only helper module is needed.
+
+This implements the exponential-shift exercise and weakens the affected
+normalization interfaces. It does not certify all results in the notes:
+Biggins' martingale convergence criterion, Seneta–Heyde normalization, and
+the unrestricted BRW minimum-speed theorem are separate obligations.

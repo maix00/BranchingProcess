@@ -19,6 +19,9 @@ It is independent of a particular probability or path-space application.
 
 - `Measure.innerMeasure μ s` is
   $\mu_*(s)=\sup\{\mu(t):t\subseteq s,\ t\text{ measurable}\}$.
+- `innerMeasure_mono_ae` and `innerMeasure_congr`: a.e. inclusion and
+  equality imply the corresponding inner-measure comparison/equality for
+  arbitrary sets, without measure completeness or finiteness.
 - `innerMeasure_mono` proves $s\subseteq t\Rightarrow\mu_*(s)\le\mu_*(t)$;
   `le_innerMeasure_of_measurable` and `innerMeasure_le_measure` give
   $\mu(s)\le\mu_*(s)\le\mu(s)$ when $s$ is measurable.
@@ -80,6 +83,33 @@ theorem innerMeasure_eq_measure_of_nullMeasurableSet
     μ.innerMeasure s = μ s := by
   apply le_antisymm (innerMeasure_le_measure μ s)
   exact measure_le_innerMeasure_of_nullMeasurableSet_subset μ hs subset_rfl
+
+/-- Almost-everywhere inclusion suffices for monotonicity of inner measure,
+without completeness, finiteness or measurability of either set. -/
+theorem innerMeasure_mono_ae (μ : Measure Ω) {s t : Set Ω} (hst : s ≤ᵐ[μ] t) :
+    μ.innerMeasure s ≤ μ.innerMeasure t := by
+  unfold innerMeasure
+  refine iSup_le fun u => ?_
+  have heq : u.1 =ᵐ[μ] u.1 ∩ t := by
+    filter_upwards [hst] with ω hω
+    simp only [Set.mem_inter_iff]
+    exact ⟨fun hu => ⟨hu, hω (u.2.2 hu)⟩, fun hu => hu.1⟩
+  have hnull : NullMeasurableSet (u.1 ∩ t) μ := u.2.1.nullMeasurableSet.congr heq
+  have hle := measure_le_innerMeasure_of_nullMeasurableSet_subset μ hnull
+    (Set.inter_subset_right : u.1 ∩ t ⊆ t)
+  exact (measure_congr heq).trans_le hle
+
+/-- Sets equal almost everywhere have equal inner measure, even if neither
+set is measurable and the underlying measure is not complete. -/
+theorem innerMeasure_congr (μ : Measure Ω) {s t : Set Ω} (hst : s =ᵐ[μ] t) :
+    μ.innerMeasure s = μ.innerMeasure t := by
+  apply le_antisymm
+  · apply innerMeasure_mono_ae
+    filter_upwards [hst] with ω hω
+    exact hω.mp
+  · apply innerMeasure_mono_ae
+    filter_upwards [hst] with ω hω
+    exact hω.mpr
 
 end MeasureTheory.Measure
 

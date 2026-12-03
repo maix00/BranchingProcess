@@ -8,10 +8,9 @@ open scoped Topology
 
 -- Public contract regression: the speed formula accepts the original weak
 -- reproductive tail and leftmost first moment. No finite cross weight or
--- logarithmic square moment is supplied, including after offspring ordering.
+-- logarithmic square moment or separate supercriticality assumption is supplied,
+-- including after offspring ordering.
 example (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
-    (hsuper : ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw.IsSupercritical
-      (⟨L.raw, inferInstance⟩ : ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw ℕ ℝ))
     (hnonempty : L.raw nonemptySupport = 1)
     (hboundary : HasBoundaryNormalization L.potential L.raw)
     (htail : HasSpinalWeightTail L.potential L.raw)
@@ -23,7 +22,7 @@ example (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
       Tendsto (fun N : ℕ => Real.log (N : ℝ) ^ 2 * speed N) atTop
         (𝓝 ((Real.pi ^ 2 / 2) * σ ^ 2)) := by
   obtain ⟨speed, _, hlimit⟩ := exists_speed_with_logSq_limit L
-    hsuper hnonempty hboundary htail hfirst hσ hspine
+    hnonempty hboundary htail hfirst hσ hspine
   exact ⟨speed, hlimit⟩
 
 #print axioms ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_tiltedFamilyChildLaw_otherWeight

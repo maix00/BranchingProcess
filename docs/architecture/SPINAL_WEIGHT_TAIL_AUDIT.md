@@ -118,14 +118,14 @@ Each public result is a complete reusable measure, tail, bias or corridor
 statement. Single-module tactical helpers are private. No model-specific
 unfinished theorem is promoted by placing its conclusion in an assumption.
 
-## Current completed boundary (2026-11-26)
+## Completed boundary at 2026-11-26 (extended below on 2026-12-01)
 
 Both principal strengthened conclusions in `audit-20261124.txt` are now
 proved: equation (6), the positive-initial-exponent endpoint `L¹` limit for
 `0<a≤1`, and equation (7), the speed limit. `Sequence/FiniteVariance.lean`
 gives the two-sided polynomial endpoint tail and convergence in probability
 under the original weak reproductive tail, without any leftmost-child moment.
-`Sequence/FirstMoment.lean` adds only `E[Y⁺]<∞` to obtain
+The former `Sequence/FirstMoment.lean` (now `Sequence/FirstMoment/Basic.lean`) adds only `E[Y⁺]<∞` to obtain
 `‖M_(⌊N^a⌋,N)(H_N)/log N-(-a+π²σ²t/2)‖₁→0` and the expectation limit.
 The horizon is any sequence with `H_N/log³N→t>0`; no supercriticality is
 needed for these positive-start endpoint results. Boundary normalization,
@@ -965,3 +965,154 @@ its exclusive remaining-horizon proof support. It calls the archived endpoint
 L2/two-stage chain. Its two former required regression modules are excluded
 from the blocking runner; the shared reset and moment foundations stay in
 production. The first-moment historical variant remains separately labeled.
+
+
+## Single-root weak-moment endpoint and assumption audit (2026-12-01)
+
+The Chinese dissertation sources and all PDFs are frozen. This section records
+Lean results and a mathematical audit; no manuscript change is made.
+
+### Exact statement and existing interfaces
+
+`EndpointDeviation/Endpoint/Sequence/FirstMoment/Basic.lean` now gives, for
+**every `0≤a≤1`**, `N_n→∞`, `H_n/log³N_n→t>0`, and the actual endpoint
+from `⌊N_n^a⌋` roots at zero on the existing countable-root field law,
+
+`E |M_(H_n)/logN_n − (−a + π²σ²t/2)| → 0`.
+
+Its public hypotheses are exactly `IsProbabilityMeasure L.raw`,
+`L.raw nonemptySupport=1`, `HasBoundaryNormalization L.potential L.raw`,
+`HasSpinalWeightTail L.potential L.raw`, `HasLeftmostFirstMoment L`,
+`σ>0`, and `IsCenteredSecondMoment` of the existing sorted-potential-image
+spine with parameter `σ²`, together with the displayed exponent and scale
+conditions. The single-root entry has one root explicitly, not an initial
+root count changed during the argument. Expectation convergence is a
+consequence of the same `L¹` theorem. These are endpoint statements, not
+convergence of a path supremum or an assertion of pathwise uniformity.
+
+The uniform deterministic **upper mean** on `H_n−i`, `i≤T_n=o(log³N_n)`,
+is owned publicly by `FirstMoment/HorizonWindow.lean`. Its contrary-sequence
+proof uses the common positive-start upper mean. This bound is supplied to
+the already proved fresh-root stopped continuation identity. It is not an
+unproved assertion about an endpoint evaluated at a dependent random horizon.
+The speed upper bound now calls the actual single-root expectation limit.
+
+### Source assumptions 1, 2 and 3, item by item
+
+The frozen dissertation `contents/introduction/main-results.tex` defines:
+
+| Source assumption | Actual content | Status for this endpoint result |
+| --- | --- | --- |
+| 1 | `ψ(0)>0`, equivalently `E[#Ξ]>1`, allowing infinite expectation | No separate public premise. Let `ν` be the normalized spine. Cancellation gives `E[#Ξ]=E_ν exp X`, and strict Jensen gives `E_ν exp X>1` when `E_ν X=0` and `X` is not a.s. zero. The positive finite spinal second moment supplies precisely that nondegeneracy. |
+| 2 | `P(#Ξ=0)=0`, equivalently at least one child a.s. | Retained. With one root and `p=P(#Ξ=0)>0`, every selected population is empty at every positive generation on the first-reproduction extinction event. For the library's totalized endpoint `M_H=0` there, `E|M_H/logN−ct|≥p ct` when `H>0`; `ct>0` rules out the claimed unconditional limit. Conditioning on survival would change the theorem. |
+| 3 | `ψ(1)=0`, equivalently `E∑exp(−Ξ_i)=1` | Retained as the exact normalization of the specified spine and reference frame. It supplies a probability spine, the original exponential negative-endpoint bound, and finite negative part of the leftmost child. Removing it without an affine/tilt change does not preserve the displayed formula. No normalization theorem for a changed model is claimed here. |
+
+`Spine.isSupercritical_of_centered_nonzero_spine` proves the first row for
+arbitrary measurable mark spaces and measurable potentials. It requires only
+integrability, centering and nonzero spine, not a second moment or nonempty
+reproduction. The positive-second-moment corollary specializes it without an
+extra integrability premise: a strictly positive specified Bochner square
+integral is nonzero and therefore implies square integrability; native `L²`
+implies `L¹`. The proof uses Mathlib's strict Jensen theorem and the existing
+reverse exponential tilt. The exponential expectation may be infinite.
+Supercriticality is also removed as a separate premise from the main weak-tail
+speed formula and its upper-bound entry, with the same derivation reused.
+
+Assumptions 4–5 are the centered nondegenerate finite-variance spinal setting
+of the `log³N` time scale and coefficient `π²σ²/2`. Positive variance is
+explicit in these Lean signatures; deleting assumption 1 while silently using
+its earlier nondegeneracy consequence would not be a valid weakening. No
+necessity claim for every degenerate model is made. In particular the repository's
+`IsCenteredSecondMoment` is a Bochner-integral predicate: replacing `σ>0` by
+`σ≥0` alone would allow an undefined square integral totalized to zero, and
+would not prove finite variance in the zero case.
+
+### Remaining tail and moment assumptions
+
+* Source cross-child assumption 6, leftmost fourth moment 8, and positive
+  leftmost exponential moment 9 are absent from the new endpoint theorem.
+  Family marks retain their joint dependence; no independence is added.
+* The retained reproductive assumption is Mallein (2015), Theorem 1.1,
+  condition (1.9), arXiv:1503.03762v2, reflected to leftmost selection and finite
+  variance. The source text and numbering were checked in the
+  [author version](https://www.math.univ-toulouse.fr/~bmallein/publications/brwalphaspine.pdf),
+  pp. 2–3; publication metadata is Theory Probab. Appl. 62 (2018), 295–318,
+  [DOI](https://doi.org/10.1137/S0040585X97T988611).
+  The already proved equivalent total-weight-tail form may be used under finite
+  spinal variance. No claim that it is necessary for this endpoint limit, or
+  that it can already be deleted, is justified by the present argument.
+* Source assumption 7 is exactly the positive-part first moment of the
+  ordered leftmost displacement (paper `Ξ₁`, Lean slot zero). Its negative
+  part is already integrable from assumption 3; no full absolute first moment
+  is added as an independent condition.
+* `Examples.exists_boundaryLaw_spinalWeightTail_not_integrable_leftmost` is
+  strengthened to expose that both offspring displacements agree and every
+  displacement is at least `−1`. It still has normalized nonempty binary
+  reproduction, a centered positive finite spinal variance, the weak tail,
+  and an infinite positive leftmost first moment. Its two child slots are indexed
+  by `Fin 2`; embedding them into `ℕ` preserves these properties and gives the
+  countable-slot model used by the endpoint interface. For this witness any
+  positive finite-horizon endpoint obeys `M_H≥Y_root−(H−1)`: subsequent steps
+  cannot each move left by more than one. Thus its positive endpoint mean is
+  infinite for every such horizon. This last path implication is the explicit
+  mathematical consequence of the formalized bounded-below witness, not a
+  claim that weak tails imply the missing raw moment. It rules out deleting
+  the first-moment hypothesis uniformly over the stated class.
+
+### Restart budget and proof reuse
+
+Choose `η=ε/6`. The existing binary-cutoff success/clock theorem selects
+`M,ρ,p,α` with `0<α<1`, `Mα/logρ<η`, and a fixed success probability `p>0`.
+It preserves the original trial duration `d_n=⌊α logN_n/logρ⌋+2` and resets
+exactly `⌊N_n^α⌋` particles. Set `δ=η/(M+1)` and `K_n=⌊δ logN_n⌋`.
+The pre-existing geometric-moment clock supplies `T_n=O(logN_n)` and some
+polynomial failure exponent `b>0`; its constants may depend on `η`, which is
+fixed before `n→∞`.
+
+The actual first-success entry mean is bounded by
+
+`E[Y⁺]/(p₀p) + M K_n + M d_n`.
+
+Here the first term is independent of `n` once the cutoff is chosen,
+`M K_n≤η logN_n`, and `M d_n≤η logN_n+2M`. Absorb the constant terms into
+`η logN_n` by taking the sequence limit; the entry contribution is at most
+`3η logN_n`. The same stopped continuation has upper mean at most
+`(ct+η)logN_n`, uniformly in every deterministic remaining horizon. The
+existing first-moment deadline truncation gives failure contribution
+`o(logN_n)`, eventually at most `η logN_n`. Hence
+
+`E[M_(H_n)]/logN_n ≤ ct+5η ≤ ct+ε`.
+
+The lower polynomial tail and `E exp(−M_H)≤1` close `L¹` convergence through
+the native generic criterion. `FirstMoment/Lemmas/FromMean.lean` contains the
+shared endpoint-specific field transport and closure for every `0≤a≤1`;
+`Lemmas/PositiveMean.lean` and `Lemmas/SingleRootMean.lean` contain only the
+respective source-specific mean assemblies. Principal results and the reusable
+horizon-window estimate remain outside `Lemmas/`. No new random law, root
+selection process, local bias or endpoint definition is introduced. The former
+public constant-budget `Limit/RestartMean.lean` is removed; its independent
+historical proof is preserved in `LiteratureProofTest/.../Speed/RestartMean.lean`.
+No old-path shim or name alias remains.
+
+### Next priorities after this endpoint result
+
+Subsequent stopping-line work has completed the 14.3–14.4 limit/sampling
+assertions, canonical simple-line truncation and weighted-dissection equivalence.
+The current remaining priorities are recorded in `OPTIONAL_LINE_MANY_TO_ONE_AUDIT.md`;
+the list below retains this endpoint stage’s original dependency order.
+
+1. Stop-line Lemmas 14.3–14.4: identify truncated-mass limits under explicit
+   expectation preservation, then derive line-indexed optional sampling from
+   the completed finite-generation conditional formula. These directly use the
+   already implemented general-state density and optional-line strong branching.
+2. Kyprianou (2000): match the chosen line-information convention, spine
+   entrance time and increasing-line convergence to those conditional and limit
+   results; do not introduce another stopping-line object.
+3. Mogul'skii Theorem 4: audit its exact source version, topology and stable
+   hypotheses before extending the existing Theorems 1–3 entries.
+4. Strong conditioned-walk survival asymptotics: keep the required renewal
+   normalization distinct from the already proved polynomial survival bounds.
+5. Historical theorem identifiers: reconcile display numbers and source versions
+   before asserting a new theorem under an old work-package name.
+
+None of these is used as an unproved input to the single-root endpoint result.

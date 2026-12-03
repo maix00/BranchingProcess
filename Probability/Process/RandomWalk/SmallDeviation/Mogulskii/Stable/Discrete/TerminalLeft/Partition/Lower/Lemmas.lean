@@ -8,7 +8,7 @@ module
 
 import all Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Lemmas.TerminalLeft.Partition.LowerProbability
 import Probability.Process.RandomWalk.Path.Skorokhod.TerminalLeft.Partition.CellBounds
-import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Partition.Lower.Geometry
+import Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Partition.Return
 import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.Endpoint.BandTransfer.Lower.CellBridge
 
 /-!

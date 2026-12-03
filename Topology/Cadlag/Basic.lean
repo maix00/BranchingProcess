@@ -6,7 +6,7 @@ Authors: WANG Yiyang
 
 module
 
-public import Mathlib.Topology.Order.Cadlag
+public import Topology.Order.RightContinuous
 
 /-!
 # The type of càdlàg paths
@@ -50,12 +50,7 @@ theorem IsCadlag.comp_monotone_continuous
     {f : S → E} (hf : IsCadlag f) {ψ : T → S}
     (hψ : Monotone ψ) (hψc : Continuous ψ) :
     IsCadlag (f ∘ ψ) where
-  isRightContinuous := by
-    intro x
-    rw [continuousWithinAt_Ioi_iff_Ici]
-    refine ContinuousWithinAt.comp (t := Set.Ici (ψ x)) ?_
-      hψc.continuousWithinAt fun y hy => hψ hy
-    exact continuousWithinAt_Ioi_iff_Ici.1 (hf.isRightContinuous (ψ x))
+  isRightContinuous := hf.isRightContinuous.comp_monotone_continuous hψ hψc
   tendsto_nhdsLT x := by
     by_cases h : ∃ y, y < x ∧ ψ y = ψ x
     · obtain ⟨y, hyx, hy⟩ := h

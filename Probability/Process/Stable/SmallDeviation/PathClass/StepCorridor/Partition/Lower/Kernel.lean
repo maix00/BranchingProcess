@@ -6,7 +6,7 @@ Authors: WANG Yiyang
 
 module
 
-public import Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Partition.LowerCores
+public import Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Partition.Return
 public import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Partition.Core.Stable
 public import Probability.Process.Stable.SmallDeviation.EscapeRate.Endpoint
 
@@ -37,17 +37,6 @@ open scoped NNReal Topology
 namespace ProbabilityTheory
 
 open Skorokhod.PathClass.StepCorridor
-
-/-- A normalized cell path, multiplied by a positive scale, belongs to a
-fixed open corridor with a left-open, right-closed terminal window. -/
-noncomputable def scaledNormalizedCellIocReturnEvent
-    {α : ℝ} (upper lower : StepBoundary)
-    (i : Fin ((StepBoundary.commonKnots upper lower).card - 1))
-    (scale lo hi coreLo coreHi : ℝ) : Set (CadlagPath unitInterval ℝ) :=
-  (fun f q => scale *
-    normalizedCommonPartitionCellPath (α := α) upper lower i q f) ⁻¹'
-      Skorokhod.rationalCoordinateCorridorIocReturnWithMargin
-        lo hi coreLo coreHi
 
 /-- The scaled normalized-cell event has the corresponding unit-time
 stable-process probability. The path-law comparison uses all rational

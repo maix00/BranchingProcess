@@ -98,7 +98,8 @@ theorem ae_treeKernel_unique_spine {S ι : Type*} [MeasurableSpace S]
         rw [reproductionKernel_distinguished Q B hB.measurableSet_domain]
         apply (ae_map_iff (Step.distinguishChild_measurable (P := B.domain.Mem) hP).aemeasurable
           (hR.preimage (measurable_const.prodMk measurable_id))).mpr
-        filter_upwards [ae_familyChildKernel_eligible Q B hB a.1 a.2] with p hp
+        filter_upwards [ae_familyChildKernel_eligible Q B hB.measurableSet_domain
+          hB.measurable_density a.1 (hB.supported a.1 a.2)] with p hp
         obtain ⟨t, ht, htD⟩ := hp
         have hu := Step.distinguishChild_unique B.domain.Mem
           p.1 p.2 ht htD

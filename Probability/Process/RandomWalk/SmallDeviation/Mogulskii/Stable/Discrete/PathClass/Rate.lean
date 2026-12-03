@@ -159,7 +159,7 @@ theorem probabilityRateDenominator_tendsto_atBot
   let rate : ℕ → ℝ := stableSmallDeviationRate α ν scale
   have hrateZero : Tendsto rate atTop (𝓝 0) :=
     tendsto_stableSmallDeviationRate_zero_of_slowVariation
-      hscale.stableNorming hscale.scale_tendsto_atTop
+      hscale.stableNorming.2.1 hscale.stableNorming.2.2 hscale.scale_tendsto_atTop
       hscale.scale_div_normalization_tendsto_zero hα hα₂ hslow
   have hratePos : ∀ᶠ n : ℕ in atTop, 0 < rate n :=
     stableSmallDeviationRate_pos_eventually hscale hslow

@@ -1,0 +1,116 @@
+/-
+Copyright (c) 2026 WANG Yiyang. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: WANG Yiyang
+-/
+
+module
+
+public import Probability.BranchingRandomWalk.Population.Processes.Selected.Affine
+public import Probability.BranchingRandomWalk.Population.Processes.Selected.Map
+public import Probability.BranchingRandomWalk.Population.Processes.Selected.ParameterizedRootIndexed
+public import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.Basic
+
+/-!
+# Actual selected endpoints under affine increment changes
+
+## Public declarations
+
+- `RootIndexed.selectedPopulationEndpointWithParameter_affine`: the endpoint of
+  the actual process with roots `a * initial` and increments `a * x + b` is
+  `a * endpoint + n * b` whenever its generation-n population is nonempty,
+  and zero otherwise, consistently with the existing endpoint definition.
+- `RootIndexed.endpointTrajectoryLaw_affine`: the full endpoint trajectory law
+  under the mapped offspring law is the corresponding pushforward of the
+  original actual trajectory, including its empty-population indicator.
+
+Both processes use the original selected-population recursion, not a newly
+inverse-defined endpoint. No offspring-ordering, moment or normalization
+assumption is used. This mark map preserves slots; it is not a local sorting
+permutation or a claim about recursively relabeled descendant trees.
+-/
+
+@[expose] public section
+
+namespace ProbabilityTheory.BranchingRandomWalk.RootIndexed
+
+open MeasureTheory Combinatorics.Branching Combinatorics.UlamHarris
+
+/-- Exact endpoint covariance, with the existing zero convention on extinction. -/
+theorem selectedPopulationEndpointWithParameter_affine
+    (m N n : ℕ) [DecidableEq (RootIndexed.TreeNode (Fin m) ℕ)]
+    [LinearOrder (RootIndexed.TreeNode (Fin m) ℕ)]
+    (initial : Fin m → ℝ) (a b : ℝ) (ha : 0 < a)
+    (field : RootIndexed.StepField (Fin m) ℕ ℝ) :
+    selectedPopulationEndpointWithParameter m N n
+        ((fun r => a * initial r), fun r => (field r).map (fun x => a * x + b)) =
+      if (selectedPopulationWithParameter m N n (initial, field)).Nonempty then
+        a * selectedPopulationEndpointWithParameter m N n (initial, field) + (n : ℝ) * b
+      else 0 := by
+  classical
+  have hpop : selectedPopulationWithParameter m N n
+        ((fun r => a * initial r), fun r => (field r).map (fun x => a * x + b)) =
+      selectedPopulationWithParameter m N n (initial, field) := by
+    unfold selectedPopulationWithParameter
+    rw [selectedPopulationTotalized_map]
+    exact selectedPopulationTotalized_affine N Finset.univ initial id a b ha field n
+  unfold selectedPopulationEndpointWithParameter
+  simp only [hpop]
+  split_ifs with hne
+  · have hvalues (p) (hp : p ∈ selectedPopulationWithParameter m N n (initial, field)) :
+        observedPositionAtGeneration (fun r => a * initial r) id id n
+            (fun r => (field r).map (fun x => a * x + b)) p =
+          a * observedPositionAtGeneration initial id id n field p + (n : ℝ) * b := by
+      have hd := selectedPopulationTotalized_depth N Finset.univ initial id id n field p hp
+      have hs := selectedPopulationTotalized_surviveAlong N Finset.univ initial id id n field p hp
+      simp only [observedPositionAtGeneration, positionAtGeneration, hd, ite_true, id_eq]
+      have hm : position (fun r => a * initial r) id
+            (fun r => (field r).map (fun x => a * x + b)) p.1 p.2 =
+          position (fun r => a * initial r) (fun x => a * x + b) field p.1 p.2 := by
+        simp [position, RootIndexed.displace, displaceWith, StepField.map_map]
+      rw [hm]
+      simpa only [hd, id_eq] using position_affine initial id a b field p hs
+    let g : ℝ → ℝ := fun x => a * x + (n : ℝ) * b
+    have hmin (x y : ℝ) : g (min x y) = min (g x) (g y) := by
+      rcases le_total x y with h | h
+      · rw [min_eq_left h, min_eq_left (by dsimp [g]; nlinarith)]
+      · rw [min_eq_right h, min_eq_right (by dsimp [g]; nlinarith)]
+    calc
+      _ = (selectedPopulationWithParameter m N n (initial, field)).inf' hne
+          (g ∘ observedPositionAtGeneration initial id id n field) :=
+        Finset.inf'_congr hne rfl hvalues
+      _ = _ := (Finset.apply_inf'_eq_inf'_comp hne g hmin).symm
+  · rfl
+
+/-- Full trajectory-law covariance for the actual finite-root selected process. -/
+theorem endpointTrajectoryLaw_affine
+    (m N : ℕ) [MeasurableSpace (RootIndexed.TreeNode (Fin m) ℕ)]
+    [Countable (RootIndexed.TreeNode (Fin m) ℕ)]
+    [DecidableEq (RootIndexed.TreeNode (Fin m) ℕ)]
+    [LinearOrder (RootIndexed.TreeNode (Fin m) ℕ)]
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (initial : Fin m → ℝ) (a b : ℝ) (ha : 0 < a) :
+    (finiteRootStepFieldLaw (μ.map (Step.map (fun x => a * x + b))) m).map
+        (fun field n => selectedPopulationEndpointWithParameter m N n
+          ((fun r => a * initial r), field)) =
+      (finiteRootStepFieldLaw μ m).map
+        (fun field n => if (selectedPopulationWithParameter m N n (initial, field)).Nonempty
+          then a * selectedPopulationEndpointWithParameter m N n (initial, field) + (n : ℝ) * b
+          else 0) := by
+  have hf : Measurable (fun x : ℝ => a * x + b) := by fun_prop
+  have hm : Measurable (fun field : RootIndexed.StepField (Fin m) ℕ ℝ =>
+      fun r => (field r).map (fun x => a * x + b)) :=
+    Measurable.of_eval fun r => (StepField.map_measurable hf).comp (measurable_pi_apply r)
+  have he : Measurable (fun field : RootIndexed.StepField (Fin m) ℕ ℝ => fun n =>
+      selectedPopulationEndpointWithParameter m N n ((fun r => a * initial r), field)) :=
+    Measurable.of_eval fun n => (measurable_selectedPopulationEndpointWithParameter m N n).comp
+      (measurable_const.prodMk measurable_id)
+  have hfield := RootIndexed.stepFieldLaw_mapMarks (Root := Fin m) μ
+    (fun x => a * x + b) hf
+  change (RootIndexed.stepFieldLaw _).map _ = (RootIndexed.stepFieldLaw μ).map _
+  rw [← hfield, Measure.map_map he hm]
+  congr 1
+  funext field n
+  exact selectedPopulationEndpointWithParameter_affine m N n initial a b ha field
+
+end ProbabilityTheory.BranchingRandomWalk.RootIndexed

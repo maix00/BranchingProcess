@@ -26,6 +26,10 @@ In `ProbabilityTheory.Tree`:
 * `IsOptionalLine.measurableSet_subset`: under the same assumptions,
   `{ω | ℓ ⊆ L ω} ∈ past ℓ`.
 
+* `IsOptionalLine.measurable_censored_subset`: a stopped-measurable payoff
+  censored to a fixed default off `{ℓ ⊆ L}` is measurable in `past ℓ`, for
+  any measurable target space and countable deterministic line `ℓ`.
+
 There is no finite-depth bound, countable-range condition on `L`, or hypothesis
 that generation truncations of `L` are optional. Countability is imposed only
 on the tested deterministic cut. Initial and reproduction information are
@@ -199,6 +203,34 @@ theorem IsOptionalLine.measurableSet_inter_subset
     · exact fun hω => ⟨hω.1.1, hω.2⟩
   rw [heq]
   exact (hA.2 ℓ hℓ).inter (h.measurableSet_subset hmono hℓ hcount)
+
+/-- A stopped-observable payoff, censored off a specified countable cut, is
+observable in that deterministic cut's past. No probability law or regularity
+of the target measurable space is required. -/
+theorem IsOptionalLine.measurable_censored_subset {Y : Type*} [MeasurableSpace Y]
+    (h : IsOptionalLine past L)
+    (hmono : ∀ {a b}, RootIndexed.IsLine a → RootIndexed.IsLine b →
+      RootIndexed.Line.Precedes a b → past a ≤ past b)
+    {ℓ : Set (RootIndexed.TreeNode Root α)} (hℓ : RootIndexed.IsLine ℓ)
+    (hcount : ℓ.Countable) {f : Ω → Y} (hf : Measurable[h.measurableSpace] f)
+    (default : Y) :
+    Measurable[past ℓ] (fun ω => if ℓ ⊆ L ω then f ω else default) := by
+  intro A hA
+  have hm := h.measurableSet_inter_subset hmono hℓ hcount (hf hA)
+  have hE := h.measurableSet_subset hmono hℓ hcount
+  by_cases hd : default ∈ A
+  · have heq : (fun ω => if ℓ ⊆ L ω then f ω else default) ⁻¹' A =
+        (f ⁻¹' A ∩ {ω | ℓ ⊆ L ω}) ∪ {ω | ℓ ⊆ L ω}ᶜ := by
+      ext ω
+      by_cases hω : ℓ ⊆ L ω <;> simp [hω, hd]
+    rw [heq]
+    exact hm.union hE.compl
+  · have heq : (fun ω => if ℓ ⊆ L ω then f ω else default) ⁻¹' A =
+        f ⁻¹' A ∩ {ω | ℓ ⊆ L ω} := by
+      ext ω
+      by_cases hω : ℓ ⊆ L ω <;> simp [hω, hd]
+    rw [heq]
+    exact hm
 
 end ProbabilityTheory.Tree
 

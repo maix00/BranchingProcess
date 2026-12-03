@@ -7,11 +7,18 @@ Authors: WANG Yiyang
 module
 
 public import Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Partition.LowerCores
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Topology.Algebra.Order.Field
 
 /-!
 # Finite lower-corridor geometry for step boundaries
 
 ## Public declarations
+
+- `Skorokhod.PathClass.StepCorridor.tendsto_scaledCore_innerPartitionRate`:
+  contracting incoming core radii to zero removes their loss from the finite
+  reciprocal-power width sum. This is deterministic finite-partition geometry.
+
 
 Let $t_i$ be the common partition knots,
 $a_i=L.rightTrace(t_i)$, and $b_i=U.rightTrace(t_i)$. Under
@@ -27,9 +34,11 @@ $c_i+r_i,c_{i+1}+r_{i+1}<h_i<b_i$.
   every knot, for any prescribed $\eta>0$.
 -/
 
-open MeasureTheory
+open MeasureTheory Filter
 
 @[expose] public section
+
+open scoped Topology
 
 namespace Skorokhod.PathClass.StepCorridor
 
@@ -257,6 +266,100 @@ theorem exists_commonPartitionLowerGeometry_small
   exact ⟨center, radius, innerLower, innerUpper, hcenter0, hradius0, hstep',
     hsmall, hradiusNonneg, hcores, hgeometry⟩
 
+
+/-- As the incoming endpoint-core radii are uniformly contracted to zero,
+the finite sum of the fixed-inner-corridor cell rates converges to the rate
+with the uncontracted inner widths. -/
+theorem tendsto_scaledCore_innerPartitionRate
+    {α C : ℝ} (upper lower : StepBoundary)
+    (center radius : Fin (StepBoundary.commonKnots upper lower).card → ℝ)
+    (innerLower innerUpper :
+      Fin ((StepBoundary.commonKnots upper lower).card - 1) → ℝ)
+    (hradiusNonneg : ∀ j : Fin (StepBoundary.commonKnots upper lower).card,
+      0 ≤ radius j)
+    (hgeometry : ∀ i : Fin ((StepBoundary.commonKnots upper lower).card - 1),
+      lower.rightTrace (StepBoundary.commonPartitionGrid upper lower i.val) <
+          innerLower i ∧
+        innerLower i <
+          center (commonPartitionCellLeftKnotIndex upper lower i) -
+            radius (commonPartitionCellLeftKnotIndex upper lower i) ∧
+        innerLower i <
+          center (commonPartitionCellRightKnotIndex upper lower i) -
+            radius (commonPartitionCellRightKnotIndex upper lower i) ∧
+        center (commonPartitionCellLeftKnotIndex upper lower i) +
+            radius (commonPartitionCellLeftKnotIndex upper lower i) <
+          innerUpper i ∧
+        center (commonPartitionCellRightKnotIndex upper lower i) +
+            radius (commonPartitionCellRightKnotIndex upper lower i) <
+          innerUpper i ∧
+        innerUpper i <
+          upper.rightTrace (StepBoundary.commonPartitionGrid upper lower i.val)) :
+    Tendsto (fun θ : ℝ =>
+      ∑ i : Fin ((StepBoundary.commonKnots upper lower).card - 1),
+        C * commonPartitionCellLength upper lower i /
+          (((innerUpper i - innerLower i -
+            2 * θ * radius (commonPartitionCellLeftKnotIndex upper lower i)) / 2) ^ α))
+      (𝓝[>] (0 : ℝ))
+      (𝓝 (∑ i : Fin ((StepBoundary.commonKnots upper lower).card - 1),
+        C * commonPartitionCellLength upper lower i /
+          (((innerUpper i - innerLower i) / 2) ^ α))) := by
+  have hterm (i : Fin ((StepBoundary.commonKnots upper lower).card - 1)) :
+      Tendsto (fun θ : ℝ =>
+        C * commonPartitionCellLength upper lower i /
+          (((innerUpper i - innerLower i -
+            2 * θ * radius (commonPartitionCellLeftKnotIndex upper lower i)) / 2) ^ α))
+        (𝓝[>] (0 : ℝ))
+        (𝓝 (C * commonPartitionCellLength upper lower i /
+          (((innerUpper i - innerLower i) / 2) ^ α))) := by
+    let i₀ := commonPartitionCellLeftKnotIndex upper lower i
+    let width := (innerUpper i - innerLower i) / 2
+    let r := radius i₀
+    have hwidth : 0 < width := by
+      have hlow := (hgeometry i).2.1
+      have hhigh := (hgeometry i).2.2.2.1
+      dsimp [width]
+      have hr := hradiusNonneg i₀
+      linarith
+    have hid : Tendsto (fun θ : ℝ => θ) (𝓝[>] (0 : ℝ)) (𝓝 0) :=
+      tendsto_id.mono_left nhdsWithin_le_nhds
+    have hlinear : Tendsto (fun θ : ℝ => width - θ * r)
+        (𝓝[>] (0 : ℝ)) (𝓝 width) := by
+      simpa [sub_zero] using
+        (tendsto_const_nhds.sub (hid.mul_const r) :
+          Tendsto (fun θ : ℝ => width - θ * r)
+            (𝓝[>] (0 : ℝ)) (𝓝 (width - 0 * r)))
+    have hpow :=
+      (Real.continuousAt_rpow_const width α (Or.inl (ne_of_gt hwidth))).tendsto.comp hlinear
+    have hpowPos : 0 < width ^ α := Real.rpow_pos_of_pos hwidth α
+    have hquotient : Tendsto
+        (fun θ : ℝ =>
+          (C * commonPartitionCellLength upper lower i) / (width - θ * r) ^ α)
+        (𝓝[>] (0 : ℝ))
+        (𝓝 ((C * commonPartitionCellLength upper lower i) / width ^ α)) :=
+      tendsto_const_nhds.div hpow (ne_of_gt hpowPos)
+    have hwidthEq (θ : ℝ) :
+        (innerUpper i - innerLower i -
+          2 * θ * radius (commonPartitionCellLeftKnotIndex upper lower i)) / 2 =
+        width - θ * r := by
+      dsimp [width, r, i₀]
+      ring
+    have hfunctionEq :
+        (fun θ : ℝ =>
+          C * commonPartitionCellLength upper lower i /
+            (((innerUpper i - innerLower i -
+              2 * θ * radius (commonPartitionCellLeftKnotIndex upper lower i)) / 2) ^ α)) =
+        fun θ => C * commonPartitionCellLength upper lower i /
+          (width - θ * r) ^ α := by
+      funext θ
+      rw [hwidthEq]
+    rw [hfunctionEq]
+    simpa [width] using hquotient
+  have hsum := tendsto_finsetSum
+    (Finset.univ : Finset (Fin ((StepBoundary.commonKnots upper lower).card - 1)))
+    (by
+      intro i hi
+      exact hterm i)
+  simpa using hsum
 
 end Skorokhod.PathClass.StepCorridor
 

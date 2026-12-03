@@ -16,6 +16,9 @@ import Mathlib.Topology.Algebra.Monoid
 
 ## Public declarations
 
+* `ProbabilityTheory.eventually_log_bounds_of_liminf_limsup`: positive finite
+  lower/upper bounds on liminf/limsup yield eventual log bounds with any
+  fixed multiplicative slack greater than one.
 * `ProbabilityTheory.eventually_probabilityRate_ge_finiteProductRate`:
   for an ENNReal-valued probability sequence $p_n\le1$, if
   $r_nm_i(n)\to c_i$ and $\prod_i \exp(a_i m_i(n))\le p_n$ eventually,
@@ -38,6 +41,49 @@ open Filter MeasureTheory
 open scoped ENNReal NNReal Topology
 
 namespace ProbabilityTheory
+
+/-- Finite positive liminf/limsup bounds give eventual
+logarithmic comparisons with any fixed multiplicative slack `c>1`.
+The values need not be at most one; eventual finiteness suffices. -/
+theorem eventually_log_bounds_of_liminf_limsup
+    {ι : Type*} {l : Filter ι} {p : ι → ℝ≥0∞} {lower upper : ℝ≥0∞}
+    (hlower : 0 < lower) (hlowerTop : lower ≠ ⊤)
+    (hupper : 0 < upper) (hupperTop : upper ≠ ⊤)
+    (hfinite : ∀ᶠ i in l, p i ≠ ⊤)
+    (hlo : lower ≤ l.liminf p) (hup : l.limsup p ≤ upper)
+    {c : ℝ} (hc : 1 < c) :
+    ∀ᶠ i in l, 0 < p i ∧
+      Real.log lower.toReal - Real.log c ≤ Real.log (p i).toReal ∧
+      Real.log (p i).toReal ≤ Real.log upper.toReal + Real.log c := by
+  have hc0 : 0 < c := lt_trans zero_lt_one hc
+  have hl : 0 < lower.toReal := ENNReal.toReal_pos hlower.ne' hlowerTop
+  have hu : 0 < upper.toReal := ENNReal.toReal_pos hupper.ne' hupperTop
+  have hsmall : ENNReal.ofReal (lower.toReal / c) < lower := by
+    calc
+      ENNReal.ofReal (lower.toReal / c) < ENNReal.ofReal lower.toReal :=
+        (ENNReal.ofReal_lt_ofReal_iff hl).2 ((div_lt_iff₀ hc0).2 (by nlinarith))
+      _ = lower := ENNReal.ofReal_toReal hlowerTop
+  have hlarge : upper < ENNReal.ofReal (upper.toReal * c) := by
+    calc
+      upper = ENNReal.ofReal upper.toReal := (ENNReal.ofReal_toReal hupperTop).symm
+      _ < ENNReal.ofReal (upper.toReal * c) :=
+        (ENNReal.ofReal_lt_ofReal_iff (mul_pos hu hc0)).2 (by nlinarith)
+  have hlo' := eventually_lt_of_lt_liminf (hsmall.trans_le hlo)
+  have hup' := eventually_lt_of_limsup_lt (hup.trans_lt hlarge)
+  filter_upwards [hlo', hup', hfinite] with i hiLo hiUp hiFinite
+  have hrealLo : lower.toReal / c < (p i).toReal := by
+    have ht := (ENNReal.toReal_lt_toReal ENNReal.ofReal_ne_top hiFinite).2 hiLo
+    simpa only [ENNReal.toReal_ofReal (div_pos hl hc0).le] using ht
+  have hrealUp : (p i).toReal ≤ upper.toReal * c := by
+    have ht := (ENNReal.toReal_lt_toReal hiFinite ENNReal.ofReal_ne_top).2 hiUp
+    have ht' : (p i).toReal < upper.toReal * c := by
+      simpa only [ENNReal.toReal_ofReal (mul_pos hu hc0).le] using ht
+    exact ht'.le
+  have hpi : 0 < (p i).toReal := lt_trans (div_pos hl hc0) hrealLo
+  refine ⟨(ENNReal.toReal_pos_iff.1 hpi).1, ?_, ?_⟩
+  · simpa only [Real.log_div hl.ne' hc0.ne'] using
+      Real.log_le_log (div_pos hl hc0) hrealLo.le
+  · simpa only [Real.log_mul hu.ne' hc0.ne'] using Real.log_le_log hpi hrealUp
 
 /-- An eventual power bound on probabilities gives the corresponding upper
 bound on any normalized logarithmic limsup when the normalization times the

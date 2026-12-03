@@ -12,6 +12,8 @@ public import Probability.BranchingProcess.Offspring.Count
 public import Probability.Distributions.Moments.Real
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
+import Probability.MeasureTheory.Moments.ExponentialMoment
+import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Tactic
 
 /-!
@@ -45,6 +47,13 @@ Thus, when `\widetilde μ` has a centered finite second moment `σ²`, its real
 second-moment parameter is strictly positive as well.
 
 ## Public declarations
+
+* `isSupercritical_of_centered_positive_spineSecondMoment` derives the same
+  conclusion from any strictly positive centered second-moment parameter.
+* `isSupercritical_of_centered_nonzero_spine` proves the converse structural
+  implication: an integrable centered nonzero spine forces `E[#Ξ]>1`, for
+  arbitrary measurable marks and potentials, without nonempty offspring.
+
 
 `expectedPointMass_eq_one_of_zero_tiltedSecondMoment` shows that boundary
 normalization together with
@@ -193,6 +202,65 @@ theorem spine_secondMoment_pos_of_normalized_supercritical
     hspineMoment hsquare
     (spine_lintegral_secondMoment_pos_of_normalized_supercritical
       μ hnormalized hsupercritical)
+
+/-- A centered nondegenerate normalized spine forces supercritical offspring,
+without a nonempty-offspring assumption or any positive exponential moment.
+The cancellation identity gives `E[#Ξ]=E_spine[exp X]>1`; the strict inequality
+is Mathlib's strict Jensen inequality, allowing an infinite right-hand side. -/
+theorem isSupercritical_of_centered_nonzero_spine
+    {ι X : Type*} [Countable ι] [MeasurableSpace X]
+    (μ : ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw ι X)
+    (φ : Potential X) (hnormalized : HasBoundaryNormalization φ (μ : Measure (Step ι X)))
+    (hint : Integrable (fun x : ℝ => x)
+      (tiltedPotentialLaw φ (-1) (μ : Measure (Step ι X))))
+    (hcenter : (∫ x, x ∂tiltedPotentialLaw φ (-1) (μ : Measure (Step ι X))) = 0)
+    (hnonzero : ¬∀ᵐ x ∂tiltedPotentialLaw φ (-1) (μ : Measure (Step ι X)), x = 0) :
+    μ.IsSupercritical := by
+  let ν := tiltedPotentialLaw φ (-1) (μ : Measure (Step ι X))
+  let := tiltedPotentialLaw_isProbability φ (μ : Measure (Step ι X)) hnormalized
+  have hstrict := ProbabilityTheory.one_lt_lintegral_exp_of_centered_not_ae_zero
+    ν id hint hcenter hnonzero
+  have hcancel := RandomMeasure.lintegral_tiltedLaw_cancel φ.measurable_toFun (-1)
+    ((μ.pointMeasureLaw : ProbabilityMeasure (Measure X)) : Measure (Measure X))
+    (f := fun _ : ℝ => (1 : ℝ≥0∞)) measurable_const
+  rw [ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw.pointMeasureLaw_toMeasure,
+    pointMeasure_tiltedLaw_eq_tiltedPotentialLaw] at hcancel
+  simp only [neg_neg, one_mul, mul_one, lintegral_one] at hcancel
+  change 1 < μ.expectedChildCount
+  rw [expectedChildCount_eq_lintegral_pointMeasureLaw_totalMass]
+  rw [ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw.pointMeasureLaw_toMeasure]
+  rw [← hcancel]
+  exact hstrict
+
+/-- A positive centered spinal second moment is enough for supercriticality.
+Positivity makes the Bochner square integral nonzero, which supplies square
+integrability; strict Jensen is invoked through the nonzero-spine theorem.
+No nonempty-offspring assumption is used. -/
+theorem isSupercritical_of_centered_positive_spineSecondMoment
+    {ι X : Type*} [Countable ι] [MeasurableSpace X]
+    (μ : ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw ι X)
+    (φ : Potential X) (hnormalized : HasBoundaryNormalization φ (μ : Measure (Step ι X)))
+    {v : ℝ} (hv : 0 < v)
+    (hspine : ProbabilityTheory.IsCenteredSecondMoment
+      (tiltedPotentialLaw φ (-1) (μ : Measure (Step ι X))) v) :
+    μ.IsSupercritical := by
+  let ν := tiltedPotentialLaw φ (-1) (μ : Measure (Step ι X))
+  let := tiltedPotentialLaw_isProbability φ (μ : Measure (Step ι X)) hnormalized
+  have hs : Integrable (fun x : ℝ => x ^ 2) ν := by
+    apply Integrable.of_integral_ne_zero
+    rw [hspine.2]
+    exact hv.ne'
+  have hi : Integrable (fun x : ℝ => x) ν :=
+    ((memLp_two_iff_integrable_sq (by fun_prop)).2 hs).integrable (by norm_num)
+  have hnonzero : ¬∀ᵐ x ∂ν, x = 0 := by
+    intro hz
+    have he : (∫ x, x ^ 2 ∂ν) = 0 := by
+      apply integral_eq_zero_of_ae
+      filter_upwards [hz] with x hx
+      simp [hx]
+    rw [hspine.2] at he
+    exact hv.ne' he
+  exact isSupercritical_of_centered_nonzero_spine μ φ hnormalized hi hspine.1 hnonzero
 
 end ProbabilityTheory.BranchingRandomWalk.Spine
 

@@ -9,6 +9,7 @@ module
 public import Mathlib.Probability.HasLaw
 public import Probability.Process.Levy.Basic
 public import Probability.Process.Levy.FiniteDimensional
+public import Probability.Process.IndepIncrements.Law
 public import Probability.Process.Path.Representation.Cadlag
 public import Topology.Order.UnitInterval.Time
 
@@ -22,8 +23,16 @@ public import Topology.Order.UnitInterval.Time
   \[t\longmapsto X_{Tt},\qquad 0\le t\le1.\]
   It is constructed from the process coordinates and the almost-surely
   càdlàg path realization.
+- `ProbabilityTheory.IsLevyProcess.ae_unitIntervalPath_eq` identifies the
+  canonical realization with the original path simultaneously at every time,
+  for every fixed nonnegative real horizon, including zero.
 - `ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_finite_eval_hasLaw`
   proves the joint-law identity for every finite family of evaluation times.
+- `ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_indepIncrements`:
+  the canonical coordinate process has independent increments at all fixed
+  horizons; no stable-law assumption is required.
+- `ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_ae_start_eq_zero`:
+  the canonical horizon path starts at zero a.s., including at zero horizon.
 - `ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_smul` identifies the
   law of $t\mapsto qX_{Tt}$ as the pushforward of the law of $t\mapsto X_{Tt}$
   by the path map $f\mapsto qf$.
@@ -58,6 +67,20 @@ noncomputable def unitIntervalPathLaw
       (fun _ => h.aemeasurable_eval _),
     inferInstance⟩
 
+/-- At almost every sample, the canonical horizon realization equals the
+original process at all unit-interval times simultaneously. -/
+theorem ae_unitIntervalPath_eq (h : IsLevyProcess X P) (T : ℝ≥0) :
+    ∀ᵐ ω ∂P, ∀ t : unitInterval,
+      Process.Path.Cadlag.pathMap (fun t ω => X (T * unitInterval.toNNReal t) ω) ω t =
+        X (T * unitInterval.toNNReal t) ω := by
+  filter_upwards [h.ae_cadlag] with ω hω
+  have hc : IsCadlag (fun t : unitInterval => X (T * unitInterval.toNNReal t) ω) :=
+    hω.comp_monotone_continuous
+      (fun _ _ hst => mul_le_mul_of_nonneg_left hst T.property)
+      (continuous_const.mul unitInterval.toNNReal_continuous)
+  rw [Process.Path.Cadlag.pathMap_eq_of_cadlag _ ω hc]
+  exact fun _ => rfl
+
 /-- Every finite vector of evaluations under the canonical path law has the
 joint distribution of the corresponding process coordinates. -/
 theorem unitIntervalPathLaw_finite_eval_hasLaw
@@ -79,26 +102,10 @@ theorem unitIntervalPathLaw_finite_eval_hasLaw
     apply Process.Path.Cadlag.hasLaw_pathMap
     intro t
     exact h.aemeasurable_eval _
-  have hcadlag : ∀ᵐ ω ∂P, IsCadlag (fun t : unitInterval => process t ω) := by
-    let timeChange : unitInterval → ℝ≥0 :=
-      fun t => horizon * unitInterval.toNNReal t
-    have htimeMonotone : Monotone timeChange := by
-      intro s t hst
-      exact mul_le_mul_of_nonneg_left hst horizon.2
-    have htimeContinuous : Continuous timeChange := by
-      exact continuous_const.mul unitInterval.toNNReal_continuous
-    filter_upwards [h.ae_cadlag] with ω hω
-    exact hω.comp_monotone_continuous htimeMonotone htimeContinuous
-  have heach (i : Fin n) :
-      (fun ω => Process.Path.Cadlag.pathMap process ω (times i)) =ᵐ[P]
-        fun ω => process (times i) ω :=
-    Process.Path.Cadlag.pathMap_ae_eval_eq process
-      hcadlag (times i)
   have heval : (fun ω i => Process.Path.Cadlag.pathMap process ω (times i)) =ᵐ[P]
       fun ω i => process (times i) ω := by
-    filter_upwards [ae_all_iff.mpr heach] with ω hω
-    funext i
-    exact hω i
+    filter_upwards [h.ae_unitIntervalPath_eq horizon] with ω hω
+    exact funext fun i => hω (times i)
   have hevaluationLaw : HasLaw evaluate
       ((h.unitIntervalPathLaw horizon : Measure (CadlagPath unitInterval ℝ)).map
         evaluate)
@@ -110,6 +117,34 @@ theorem unitIntervalPathLaw_finite_eval_hasLaw
         evaluate) P := by
     simpa only [Function.comp_def, evaluate] using hevaluationLaw.comp hpath
   simpa [process] using hprocessLaw.congr heval.symm
+
+/-- The existing canonical path law starts at zero almost surely, even at
+zero horizon. -/
+theorem unitIntervalPathLaw_ae_start_eq_zero (h : IsLevyProcess X P) (T : ℝ≥0) :
+    ∀ᵐ f ∂(h.unitIntervalPathLaw T : Measure (CadlagPath unitInterval ℝ)), f ⊥ = 0 := by
+  change ∀ᵐ f ∂P.map (Process.Path.Cadlag.pathMap
+    (fun t ω => X (T * unitInterval.toNNReal t) ω)), f ⊥ = 0
+  apply (ae_map_iff (Process.Path.Cadlag.aemeasurable_pathMap _
+    (fun _ => h.aemeasurable_eval _))
+    (measurableSet_eq_fun (Skorokhod.measurable_apply ⊥) measurable_const)).2
+  filter_upwards [h.ae_unitIntervalPath_eq T, h.ae_start_eq_zero] with ω hp hz
+  simpa only [hp, show unitInterval.toNNReal (⊥ : unitInterval) = 0 from rfl,
+    mul_zero] using hz
+
+/-- The canonical coordinate process under the existing horizon law has
+independent increments. No stable-law hypothesis is needed. -/
+theorem unitIntervalPathLaw_indepIncrements (h : IsLevyProcess X P) (T : ℝ≥0) :
+    HasIndepIncrements (fun t (f : CadlagPath unitInterval ℝ) => f t)
+      (h.unitIntervalPathLaw T : Measure (CadlagPath unitInterval ℝ)) := by
+  let clock (t : unitInterval) := T * unitInterval.toNNReal t
+  have hm : Monotone clock := fun _ _ ht =>
+    mul_le_mul_of_nonneg_left ht T.property
+  have hp : HasLaw (Process.Path.Cadlag.pathMap (fun t ω => X (clock t) ω))
+      (h.unitIntervalPathLaw T : Measure (CadlagPath unitInterval ℝ)) P :=
+    Process.Path.Cadlag.hasLaw_pathMap _ (fun _ => h.aemeasurable_eval _)
+  exact (h.indepIncrements.comp_time clock hm).of_hasLaw_observation hp
+    (fun t (f : CadlagPath unitInterval ℝ) => f t) Skorokhod.measurable_apply
+    (fun t => (h.ae_unitIntervalPath_eq T).mono fun _ hω => hω t)
 
 /-- Viewing the time-rescaled process `t ↦ X (horizon * t)` on the unit
 interval gives the same path law as viewing `X` up to time `horizon`. -/

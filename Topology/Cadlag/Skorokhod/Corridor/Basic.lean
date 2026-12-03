@@ -24,6 +24,8 @@ public import Topology.ContinuousMap.Corridor
   and measurable in `J₁` path space.
 - `Skorokhod.rangeInClosedInterval lower upper`: paths satisfying
   `lower ≤ f t ≤ upper` for every `t`.
+- `Skorokhod.rangeInClosedInterval_subset_rangeInOpenInterval`: a closed corridor
+  lies inside every strictly wider open corridor.
 - `Skorokhod.mem_rangeInClosedInterval_iff`: membership is equivalent to the
   pointwise closed-interval bounds.
 - `Skorokhod.isClosed_rangeInClosedInterval` and
@@ -109,6 +111,19 @@ theorem mem_rangeInClosedInterval_iff
     path ∈ rangeInClosedInterval lower upper ↔
       ∀ t, lower ≤ path t ∧ path t ≤ upper :=
   Iff.rfl
+
+/-- A closed corridor lies uniformly inside any strictly wider interval. -/
+theorem rangeInClosedInterval_subset_rangeInOpenInterval
+    {lower upper widerLower widerUpper : ℝ}
+    (hlower : widerLower < lower) (hupper : upper < widerUpper) :
+    rangeInClosedInterval lower upper ⊆ rangeInOpenInterval widerLower widerUpper := by
+  intro f hf
+  refine ⟨min (lower - widerLower) (widerUpper - upper),
+    lt_min (sub_pos.2 hlower) (sub_pos.2 hupper), fun t => ?_⟩
+  have ht := hf t
+  constructor
+  · linarith [min_le_left (lower - widerLower) (widerUpper - upper)]
+  · linarith [min_le_right (lower - widerLower) (widerUpper - upper)]
 
 /-- Pointwise membership in a closed interval is a closed event for the
 Skorokhod `J₁` topology. -/

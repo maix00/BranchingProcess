@@ -13,7 +13,7 @@ import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.En
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.FirstStage.Cutoff
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.Population.RestartedWindow
 import Probability.BranchingRandomWalk.Spine.Tube.Corridor.PairBound
-import Analysis.Asymptotics.Sequence.ExponentialSum
+import Analysis.Asymptotics.Sequence.Exponential.Sum
 
 import all Analysis.Asymptotics.Sequence.CubicScale
 /-!

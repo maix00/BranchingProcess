@@ -9,9 +9,8 @@ module
 public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.BlockComparison
 public import Combinatorics.UlamHarris.Order
 import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
-import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.RestartMean
+import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FirstMoment.SingleRoot
 import MeasureTheory.Integral.MeasurePreserving
-import all Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Lemmas.ContinuationMean
 
 public import Probability.BranchingRandomWalk.Assumptions.SpinalWeightTail
 
@@ -50,8 +49,6 @@ following Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with
 Infinite Offspring* (Fudan University, 2026), Appendix A.3, Theorem 1.2′. -/
 public theorem eventually_logSq_mul_speed_lt_of_firstMoment
     (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
-    (hsuper : ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw.IsSupercritical
-      (⟨L.raw, inferInstance⟩ : ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw ℕ ℝ))
     (hnonempty : L.raw nonemptySupport = 1)
     (hboundary : HasBoundaryNormalization L.potential L.raw)
     (htail : HasSpinalWeightTail L.potential L.raw)
@@ -83,32 +80,23 @@ public theorem eventually_logSq_mul_speed_lt_of_firstMoment
   have hH : Tendsto (fun n => (H n : ℝ) / Real.log (N n : ℝ) ^ 3) atTop (𝓝 t) :=
     logarithmicHorizon_div_logCube_tendsto hN ht
   let μ := L.sortedPotentialImage
-  have hremaining (a : ℝ) (ha : 0 < a) (ha1 : a < 1) (T : ℕ → ℕ)
-      (hT : Tendsto (fun n => (T n : ℝ) / Real.log (N n : ℝ) ^ 3) atTop (𝓝 0)) :
-      ∀ᶠ n in atTop, ∀ i ≤ T n,
-        (∫ field, firstNSelectedEndpointMinimum ⌊(N n : ℝ) ^ a⌋₊ (N n) (H n - i) field
-             ∂finiteRootStepFieldLaw μ ⌊(N n : ℝ) ^ a⌋₊) ≤
-          (c * t + 1) * Real.log (N n : ℝ) := by
-    have hmean := eventually_endpointMean_sub_horizon_le_of_firstMoment L hnonempty hboundary htail hfirst
-      hsigma hspine ha ha1 ht one_pos hN hH hT
-    filter_upwards [hmean, eventually_gt_atTop (0 : ℕ)] with n hn hpos i hi
-    have hlog : 0 < Real.log (N n : ℝ) :=
-      Real.log_pos (by exact_mod_cast Nat.succ_lt_succ hpos)
-    let m := ⌊(N n : ℝ) ^ a⌋₊
-    have hone : 1 ≤ (N n : ℝ) := by exact_mod_cast Nat.succ_pos n
-    have hm : 0 < m := Nat.floor_pos.mpr (Real.one_le_rpow hone ha.le)
-    let F := firstNSelectedEndpointMinimum m (N n) (H n - i)
-    have hI : Integrable F (finiteRootStepFieldLaw μ m) :=
-      finiteRootStepFieldLaw_integrable_firstNSelectedEndpointMinimum m (N n) (H n - i)
-        hm (Nat.succ_pos n) L hboundary hnonempty hfirst
-    have hcomp := (RootIndexed.StepField.measurePreserving_first μ m).integral_comp_of_integrable hI
-    have h := hn i hi
-    change (∫ field, F (RootIndexed.StepField.first m field) / Real.log (N n : ℝ)
-        ∂RootIndexed.stepFieldLaw (Root := ℕ) μ) ≤ -a + c * t + 1 at h
-    rw [integral_div, hcomp] at h
-    exact (div_le_iff₀ hlog).mp (h.trans (by linarith))
-  have hup := eventually_singleRootEndpointMean_div_log_le_of_remainingMean
-    L hsuper hnonempty hboundary hfirst hc ht hN hH hremaining
+  have hmean := tendsto_integral_singleRootEndpointMinimum_div_of_spinalWeightTail L
+    hnonempty hboundary htail hfirst hsigma hspine ht hN hH
+  have hup : ∀ᶠ n in atTop,
+      (∫ field, firstNSelectedEndpointMinimum 1 (N n) (H n) field
+        ∂finiteRootStepFieldLaw μ 1) / Real.log (N n : ℝ) ≤ c * t + 6 := by
+    have hm := hmean.eventually (Iio_mem_nhds (show
+      (Real.pi ^ 2 / 2) * sigma ^ 2 * t < c * t + 6 by dsimp [c]; linarith))
+    filter_upwards [hm] with n hn
+    have hi := finiteRootStepFieldLaw_integrable_firstNSelectedEndpointMinimum 1 (N n) (H n)
+      (by norm_num) (Nat.succ_pos n) L hboundary hnonempty hfirst
+    have htransport := (RootIndexed.StepField.measurePreserving_first μ 1).integral_comp_of_integrable hi
+    rw [integral_div] at hn
+    change (∫ field, firstNSelectedEndpointMinimum 1 (N n) (H n)
+      (RootIndexed.StepField.first 1 field) ∂RootIndexed.stepFieldLaw μ) /
+      Real.log (N n : ℝ) < c * t + 6 at hn
+    rw [htransport] at hn
+    exact hn.le
   suffices hs : ∀ᶠ n : ℕ in atTop, Real.log (N n : ℝ) ^ 2 * speed (N n) < r by
     obtain ⟨k, hk⟩ := eventually_atTop.mp hs
     refine eventually_atTop.mpr ⟨k + 1, ?_⟩

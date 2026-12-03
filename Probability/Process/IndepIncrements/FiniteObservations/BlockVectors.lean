@@ -29,6 +29,8 @@ import Probability.Process.IndepIncrements.Disjoint
   (i ∈ [b,c) ↦ X (t (i+1))-X (t b))`, assuming a.e.-measurability of the
   grid coordinates.
 
+The state space is an additive commutative group with measurable subtraction;
+no topology, scalar multiplication, completeness or separability is required.
 For a finite increment vector `v` indexed by `S`, let
 `B_S(i)=\sum_{j\in S,\ j\le i}v_j`. Disjoint increment blocks give
 independent partial-sum paths and, for consecutive intervals, independent
@@ -53,25 +55,28 @@ open MeasureTheory
 
 /-- Partial sums of a finite increment vector, ordered by its natural-number
 grid indices. The index set need not be an interval. -/
-noncomputable def finiteBlockPartialSums (S : Finset ℕ) (v : S → ℝ) : S → ℝ :=
+noncomputable def finiteBlockPartialSums {E : Type*} [AddCommMonoid E]
+    (S : Finset ℕ) (v : S → E) : S → E :=
   fun i => ∑ j ∈ (Finset.univ : Finset S).filter (fun j => j.val ≤ i.val), v j
 
-private lemma measurable_finiteBlockPartialSums (S : Finset ℕ) :
-    Measurable (finiteBlockPartialSums S) := by
+private lemma measurable_finiteBlockPartialSums {E : Type*} [AddCommMonoid E]
+    [MeasurableSpace E] [MeasurableAdd₂ E] (S : Finset ℕ) :
+    Measurable (finiteBlockPartialSums (E := E) S) := by
   rw [measurable_pi_iff]
   intro i
   exact Finset.measurable_sum _ (fun j _ => measurable_pi_apply j)
 
 /-- Telescoping elementary increments across a contiguous block. -/
-private lemma sum_Ico_consecutive_sub (f : ℕ → ℝ) (a b : ℕ) (hab : a ≤ b) :
+private lemma sum_Ico_consecutive_sub {E : Type*} [AddCommGroup E]
+    (f : ℕ → E) (a b : ℕ) (hab : a ≤ b) :
     ∑ i ∈ Finset.Ico a b, (f (i + 1) - f i) = f b - f a := by
   rw [Finset.sum_Ico_eq_sub _ hab]
   simp only [Finset.sum_range_sub]
-  ring
+  abel
 
 /-- At a selected grid index, the finite block partial-sum vector recovers
 the process displacement from the first block endpoint. -/
-private lemma finiteBlockPartialSums_Ico_eq_sub (f : ℕ → ℝ)
+private lemma finiteBlockPartialSums_Ico_eq_sub {E : Type*} [AddCommGroup E] (f : ℕ → E)
     (a b : ℕ) (i : Finset.Ico a b) :
     finiteBlockPartialSums (Finset.Ico a b)
       (fun j => f (j.val + 1) - f j.val) i = f (i.val + 1) - f a := by
@@ -101,8 +106,9 @@ private lemma finiteBlockPartialSums_Ico_eq_sub (f : ℕ → ℝ)
 /-- The partial-sum paths over two disjoint finite collections of elementary
 grid intervals are independent as vectors, not merely coordinatewise. -/
 theorem HasIndepIncrements.indepFun_finiteBlockPartialSums
-    {Ω Time : Type*} [MeasurableSpace Ω] [Preorder Time]
-    {X : Time → Ω → ℝ} {P : Measure Ω}
+    {Ω Time E : Type*} [MeasurableSpace Ω] [Preorder Time]
+    [AddCommGroup E] [MeasurableSpace E] [MeasurableSub₂ E]
+    {X : Time → Ω → E} {P : Measure Ω}
     (hX : HasIndepIncrements X P) (t : ℕ → Time) (ht : Monotone t)
     (hXt : ∀ i, AEMeasurable (X (t i)) P)
     (S T : Finset ℕ) (hST : Disjoint S T) :
@@ -110,6 +116,10 @@ theorem HasIndepIncrements.indepFun_finiteBlockPartialSums
       (fun i => X (t (i.val + 1)) ω - X (t i.val) ω)) ⟂ᵢ[P]
     (fun ω => finiteBlockPartialSums T
       (fun i => X (t (i.val + 1)) ω - X (t i.val) ω)) := by
+  let : MeasurableAdd₂ E := ⟨by
+    have hm : Measurable (fun p : E × E => p.1 - (0 - p.2)) :=
+      measurable_fst.sub (measurable_const.sub measurable_snd)
+    simpa only [zero_sub, sub_neg_eq_add] using hm⟩
   exact (hX.indepFun_increment_vectors t ht hXt S T hST).comp
     (measurable_finiteBlockPartialSums S)
     (measurable_finiteBlockPartialSums T)
@@ -118,8 +128,9 @@ theorem HasIndepIncrements.indepFun_finiteBlockPartialSums
 left endpoint of the second block may coincide with the right endpoint of
 the first. -/
 theorem HasIndepIncrements.indepFun_adjacentBlockPartialSums
-    {Ω Time : Type*} [MeasurableSpace Ω] [Preorder Time]
-    {X : Time → Ω → ℝ} {P : Measure Ω}
+    {Ω Time E : Type*} [MeasurableSpace Ω] [Preorder Time]
+    [AddCommGroup E] [MeasurableSpace E] [MeasurableSub₂ E]
+    {X : Time → Ω → E} {P : Measure Ω}
     (hX : HasIndepIncrements X P) (t : ℕ → Time) (ht : Monotone t)
     (hXt : ∀ i, AEMeasurable (X (t i)) P) (a b c : ℕ) :
     (fun ω => finiteBlockPartialSums (Finset.Ico a b)
@@ -135,8 +146,9 @@ theorem HasIndepIncrements.indepFun_adjacentBlockPartialSums
 /-- On consecutive finite blocks, the vectors of actual positions relative
 to each block's initial position are independent. -/
 theorem HasIndepIncrements.indepFun_adjacentBlockPositionVectors
-    {Ω Time : Type*} [MeasurableSpace Ω] [Preorder Time]
-    {X : Time → Ω → ℝ} {P : Measure Ω}
+    {Ω Time E : Type*} [MeasurableSpace Ω] [Preorder Time]
+    [AddCommGroup E] [MeasurableSpace E] [MeasurableSub₂ E]
+    {X : Time → Ω → E} {P : Measure Ω}
     (hX : HasIndepIncrements X P) (t : ℕ → Time) (ht : Monotone t)
     (hXt : ∀ i, AEMeasurable (X (t i)) P) (a b c : ℕ) :
     (fun ω (i : Finset.Ico a b) => X (t (i.val + 1)) ω - X (t a) ω) ⟂ᵢ[P]

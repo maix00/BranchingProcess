@@ -140,7 +140,7 @@ theorem exists_eventually_iidSequenceLaw_endpointCorridor_lowerBound_of_centered
   have hslow := hDOA.stableSlowVariation_two_isSlowlyVarying_of_gaussian
   have htight :=
     RandomWalk.FunctionalLimit.Normal.isTightMeasureSet_range_normalizedStepPathLaw_of_gaussian
-      hDOA hnormalizationPos
+      hDOA
   have hstableGaussian : IsStrictlyAlphaStable 2 (gaussianReal 0 1) :=
     isStrictlyAlphaStable_gaussianReal_zero (v := 1) (by norm_num)
   have hcdf : 0 < cdf (gaussianReal 0 1) 0 ∧

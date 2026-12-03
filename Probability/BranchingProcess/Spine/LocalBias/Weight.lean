@@ -23,6 +23,10 @@ In `ProbabilityTheory.BranchingProcess.Spine.LocalBias`:
 * `addressWeight B n z H` is the product of these weights along address `z`,
   with `W₀=1`; `measurable_addressWeight` proves finite-history measurability.
 
+* `totalWeight B n H = ∑' z, addressWeight B n z H` is the density
+  after forgetting the selected address; `measurable_totalWeight` proves
+  measurability for countable child indices.
+
 These are the products of local Radon--Nikodym factors in Zhan Shi,
 *Branching Random Walks* (2015), Theorem 4.3, (4.12)–(4.13),
 DOI 10.1007/978-3-319-25372-5, allowing dependence on the full child family.
@@ -72,5 +76,16 @@ noncomputable def addressWeight {S ι : Type*} (B : LocalBias S ι) :
             (Unit × (Fin k.1 → ι)) → Option S =>
           (x ⟨n, by simp⟩ ((), Fin.init z),
             fun j => x ⟨n + 1, by simp⟩ ((), Fin.snoc (Fin.init z) j))) from by fun_prop))
+
+/-- Sum the address densities after forgetting the distinguished child. -/
+noncomputable def totalWeight {S ι : Type*} (B : LocalBias S ι) (n : ℕ)
+    (x : Π k : Iic n, (Unit × (Fin k.1 → ι)) → Option S) : ℝ≥0∞ :=
+  ∑' z : Fin n → ι, addressWeight B n z x
+
+@[fun_prop] theorem measurable_totalWeight {S ι : Type*} [MeasurableSpace S] [Countable ι]
+    (B : LocalBias S ι) (hD : MeasurableSet B.domain)
+    (hr : ∀ i, Measurable (Function.uncurry (fun s ξ => B.density s ξ i)))
+    (n : ℕ) : Measurable (totalWeight B n) :=
+  Measurable.tsum (fun z => measurable_addressWeight B hD hr n z)
 
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias

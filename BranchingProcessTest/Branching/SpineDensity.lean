@@ -1,6 +1,8 @@
+import Probability.BranchingProcess.Spine.Tree.Density.AdaptedPayoff
 import Probability.BranchingProcess.Spine.Tree.Density.Conditional
 import Probability.BranchingProcess.Spine.Tree.Density.Martingale
 import Probability.BranchingProcess.Spine.StoppingLine.ManyToOne
+import Probability.BranchingProcess.Spine.StoppingLine.Martingale
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching Finset
 open scoped ENNReal
@@ -68,12 +70,12 @@ example (n : ℕ) (z : Fin n → Bool) :
     let P := BranchingProcess.Spine.treeKernel offspring (h := weight)
       (by fun_prop) harmonic (some (Sum.inr ⟨false, by simp [weight]⟩))
     P⁻[(fun t => if (t (List.ofFn z)).any Sum.isRight = true then 1 else 0) |
-      MeasurableSpace.comap (BranchingProcess.Spine.untypedHistory (h := weight) n)
+      MeasurableSpace.comap (BranchingProcess.Spine.untypedHistory Subtype.val n)
         inferInstance] =ᵐ[P]
       fun t => BranchingProcess.Spine.addressWeight weight n z
-        (BranchingProcess.Spine.untypedHistory n t) /
+        (BranchingProcess.Spine.untypedHistory Subtype.val n t) /
         BranchingProcess.Spine.totalWeight weight n
-          (BranchingProcess.Spine.untypedHistory n t) :=
+          (BranchingProcess.Spine.untypedHistory Subtype.val n t) :=
   BranchingProcess.Spine.condLExp_treeKernel_fixedAddress offspring (by fun_prop) harmonic
     ⟨false, by simp [weight]⟩ n z
 
@@ -89,7 +91,7 @@ example : ∀ᵐ t ∂BranchingProcess.Spine.treeKernel offspring (h := weight)
     ⟨false, by simp [weight]⟩ false
 
 -- The same general martingale permits ordinary zero-weight branches and return
--- to positive weight; it is derived from the empty stopped-line construction.
+-- to positive weight; it specializes the general local-bias density martingale.
 example : Martingale
     (fun n t => (BranchingProcess.Spine.totalWeight weight n
       (BranchingProcess.State.treeHistory n t)).toReal)
@@ -100,20 +102,24 @@ example : Martingale
 
 -- Stopping at this non-covering line gives no ancestral weight after the
 -- zero-weight first child, even though its terminal state has weight one.
-example : BranchingProcess.Spine.StoppingLine.mass weight
+example : BranchingProcess.Spine.LocalBias.StoppingLine.mass (BranchingProcess.Spine.LocalBias.ofWeight weight)
     (fun _ => {((), [true, false])}) originalTree = 0 := by
   have hp : Fin.init ([true, false].get) (0 : Fin 1) = true := by decide
-  simp [BranchingProcess.Spine.StoppingLine.mass, BranchingProcess.Spine.addressWeight_succ, BranchingProcess.Spine.addressWeight_zero,
+  simp only [BranchingProcess.Spine.LocalBias.StoppingLine.mass,
+    Set.mem_singleton_iff, Prod.mk.injEq, true_and, tsum_ite_eq]
+  change BranchingProcess.Spine.addressWeight weight 2 [true, false].get
+    (BranchingProcess.State.treeHistory 2 originalTree) = 0
+  simp [BranchingProcess.Spine.addressWeight_succ, BranchingProcess.Spine.addressWeight_zero,
     BranchingProcess.State.treeHistory, originalTree, weight, hp]
 
 -- Missing entrance cannot be treated as expectation preservation: the empty
 -- line has mass zero, while every frozen generation still has expectation one.
-example : (∫⁻ t, BranchingProcess.Spine.StoppingLine.mass weight (fun _ => ∅) t
+example : (∫⁻ t, BranchingProcess.Spine.LocalBias.StoppingLine.mass (BranchingProcess.Spine.LocalBias.ofWeight weight) (fun _ => ∅) t
     ∂BranchingProcess.State.treeKernel offspring (some false)) = 0 := by
-  simp [BranchingProcess.Spine.StoppingLine.mass]
+  simp [BranchingProcess.Spine.LocalBias.StoppingLine.mass]
 
 example (n : ℕ) :
-    (∫ t, BranchingProcess.Spine.StoppingLine.truncatedMass weight (fun _ => ∅) n t
+    (∫ t, BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass (BranchingProcess.Spine.LocalBias.ofWeight weight) (fun _ => ∅) n t
       ∂BranchingProcess.State.treeKernel offspring (some false)) = 1 := by
   have hL : ProbabilityTheory.Tree.IsRandomLine
       (fun _ : List Bool → Option Bool => (∅ : Set (Unit × List Bool))) :=
@@ -125,10 +131,10 @@ example (n : ℕ) :
 -- no common stopping generation or coverage condition is introduced.
 example :
     let L := fun _ : List Bool → Option Bool => {((), [true, false])}
-    (∫⁻ t, BranchingProcess.Spine.StoppingLine.mass weight L t
+    (∫⁻ t, BranchingProcess.Spine.LocalBias.StoppingLine.mass (BranchingProcess.Spine.LocalBias.ofWeight weight) L t
       ∂BranchingProcess.State.treeKernel offspring (some false)) =
       (BranchingProcess.Spine.treeKernel offspring (h := weight) (by fun_prop) harmonic
-        (some (Sum.inr ⟨false, by simp [weight]⟩))) (BranchingProcess.Spine.StoppingLine.spineHit L) := by
+        (some (Sum.inr ⟨false, by simp [weight]⟩))) (BranchingProcess.Spine.LocalBias.StoppingLine.spineHit (bias := BranchingProcess.Spine.LocalBias.ofWeight weight) L) := by
   have hL : ProbabilityTheory.Tree.IsRandomLine
       (fun _ : List Bool → Option Bool => {((), [true, false])}) :=
     ProbabilityTheory.Tree.IsRandomLine.const IsAntichain.singleton
@@ -169,7 +175,7 @@ end SpineDensityExamples
 #print axioms ProbabilityTheory.BranchingProcess.Spine.condLExp_treeKernel_spinePrefix
 
 #print axioms ProbabilityTheory.BranchingProcess.Spine.lintegral_generationPayoff_eq
-#print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.mass_truncate
+#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_truncate
 #print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.lintegral_mass_eq
 #print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.lintegral_mass_le_one
 #print axioms ProbabilityTheory.BranchingProcess.Spine.StoppingLine.martingale_truncatedMass

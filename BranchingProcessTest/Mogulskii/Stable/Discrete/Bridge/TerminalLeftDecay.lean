@@ -2,7 +2,7 @@ module
 
 import all Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.Bridge.Lemmas.TerminalLeftDecay
 #print axioms
-  ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.tendsto_stableSmallDeviationRate_zero_of_slowVariation
+  ProbabilityTheory.tendsto_stableSmallDeviationRate_zero_of_slowVariation
 #print axioms
   ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.tendsto_sourceEndpointCorridor_toReal_zero_of_strictStableDomain_slowVariation
 #print axioms

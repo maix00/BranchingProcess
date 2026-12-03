@@ -10,29 +10,23 @@ public import MeasureTheory.MeasurableSpace.CadlagPath.PathClass.StepCorridor.Nu
 public import Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Transfer
 public import Probability.Process.Stable.SmallDeviation.EscapeRate.Corridor
 
+public import Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Constant
+
 /-!
 # Stable small-deviation rate for constant `M₂` corridors
 
 ## Public declarations
 
-- `ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability.constantCorridorEvent`:
-  \(f(0)=0\) and \(\ell<f(t)<u\) for every \(t\in[0,1]\).
-- `ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability.corridorSet_constant_eq`:
-  identifies this event with the constant-boundary corridor set.
-- `ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability.ContinuousAdmissibleStepCorridor.constantBounds`:
-  constructs an admissible `M₂` corridor when \(\ell<0<u\).
-- `ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability.ContinuousAdmissibleStepCorridor.constantBounds_toSet`:
-  identifies the constructed corridor's path set with the pointwise event.
-- `ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability.scaledConstantCorridorEvent`:
-  defines the corridor with boundaries \(a\ell\) and \(au\).
-- `ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability.scaledConstantCorridorEvent_eq_toSet`:
-  identifies that event with the corresponding admissible `M₂` set for \(a>0\).
 - `ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability.nullMeasurableSet_scaledConstantCorridorEvent`:
   proves null-measurability under every finite path measure.
 - `ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability.exists_tendsto_log_scaledConstantCorridorEvent`:
   for the stable path law, some \(C<0\) satisfies
   \(a^\alpha\log\mathbb P(f(0)=0,\;a\ell<f(t)<au\ \forall t)
   \to ((u-\ell)/2)^{-\alpha}C\) as \(a\downarrow0\).
+
+Deterministic corridor definitions and comparisons are owned by
+`Skorokhod.PathClass.StepCorridor` in
+`Topology.Cadlag.Skorokhod.PathClass.StepCorridor.Constant`.
 
 The pointwise-strict corridor event need not be open in `J₁`: a càdlàg
 path can approach a boundary through a left limit without attaining it.  For
@@ -49,54 +43,6 @@ open scoped ENNReal NNReal Topology
 @[expose] public section
 
 namespace ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
-
-/-- The exact pointwise-strict corridor between finite constant boundaries,
-with the pinned-zero starting condition. -/
-def constantCorridorEvent (lower upper : ℝ) : Set (CadlagPath unitInterval ℝ) :=
-  {f | f ⊥ = 0 ∧ ∀ t, lower < f t ∧ f t < upper}
-
-theorem corridorSet_constant_eq (lower upper : ℝ) :
-    corridorSet (StepBoundary.constant (upper : EReal))
-      (StepBoundary.constant (lower : EReal)) = constantCorridorEvent lower upper := by
-  ext f
-  simp [corridorSet, constantCorridorEvent, StepBoundary.eval_constant]
-
-/-- The constant corridor is an `M₂` corridor whenever it contains the
-origin.  The constant zero path witnesses continuous admissibility. -/
-def ContinuousAdmissibleStepCorridor.constantBounds {lower upper : ℝ}
-    (hlower : lower < 0) (hupper : 0 < upper) : ContinuousAdmissibleStepCorridor where
-  upper := StepBoundary.constant (upper : EReal)
-  lower := StepBoundary.constant (lower : EReal)
-  hasContinuousAdmissiblePath := by
-    let f : C(unitInterval, ℝ) := ContinuousMap.const unitInterval 0
-    refine ⟨f, rfl, ?_⟩
-    rw [corridorSet_constant_eq]
-    constructor
-    · rfl
-    · intro t
-      simp only [f, ContinuousMap.const_apply, Skorokhod.ofContinuousMap_apply]
-      exact ⟨hlower, hupper⟩
-
-@[simp]
-theorem ContinuousAdmissibleStepCorridor.constantBounds_toSet {lower upper : ℝ}
-    (hlower : lower < 0) (hupper : 0 < upper) :
-    (ContinuousAdmissibleStepCorridor.constantBounds hlower hupper).toSet =
-      constantCorridorEvent lower upper := by
-  simp [ContinuousAdmissibleStepCorridor.toSet, FiniteStepCorridor.toSet, ContinuousAdmissibleStepCorridor.constantBounds,
-    corridorSet_constant_eq]
-
-/-- The exact event obtained by shrinking a fixed constant corridor by the
-positive factor `a`. -/
-def scaledConstantCorridorEvent (a lower upper : ℝ) :
-    Set (CadlagPath unitInterval ℝ) :=
-  constantCorridorEvent (a * lower) (a * upper)
-
-theorem scaledConstantCorridorEvent_eq_toSet
-    {a lower upper : ℝ} (ha : 0 < a) (hlower : lower < 0) (hupper : 0 < upper) :
-    scaledConstantCorridorEvent a lower upper =
-      (ContinuousAdmissibleStepCorridor.constantBounds (mul_neg_of_pos_of_neg ha hlower)
-        (mul_pos ha hupper)).toSet := by
-  simp [scaledConstantCorridorEvent, ContinuousAdmissibleStepCorridor.constantBounds_toSet]
 
 /-- At each positive scale, the exact constant corridor is the path-class
 `M₂` event and inherits its null-measurability under finite path laws. -/
@@ -156,36 +102,6 @@ private lemma measure_rangeInOpenInterval_eq_fullSegmentCorridorEvent
 
 /-! The exact event is between a smaller open corridor and a slightly
 expanded open corridor. -/
-
-private lemma rangeInOpenInterval_subset_pointwiseCorridor
-    {lo hi lower upper : ℝ}
-    (hlo : lo < lower) (hhi : upper < hi) :
-    Skorokhod.rangeInOpenInterval lower upper ⊆
-      {f : CadlagPath unitInterval ℝ | ∀ t, lo < f t ∧ f t < hi} := by
-  intro f hf
-  obtain ⟨margin, hmargin, hpath⟩ := hf
-  intro t
-  refine ⟨?_, ?_⟩
-  · obtain ⟨hlo', _⟩ := hpath t
-    linarith
-  · obtain ⟨_, hhi'⟩ := hpath t
-    linarith
-
-private lemma constantCorridorEvent_subset_rangeInOpenInterval
-    {lower upper lo hi : ℝ}
-    (hlo : lo < lower) (hhi : upper < hi) :
-    constantCorridorEvent lower upper ⊆
-      Skorokhod.rangeInOpenInterval lo hi := by
-  intro f hf
-  rcases hf with ⟨_, hpath⟩
-  let margin : ℝ := min (lower - lo) (hi - upper) / 2
-  have hmargin : 0 < margin := by
-    dsimp [margin]
-    exact half_pos (lt_min (sub_pos.mpr hlo) (sub_pos.mpr hhi))
-  refine ⟨margin, hmargin, fun t => ?_⟩
-  obtain ⟨hl, hu⟩ := hpath t
-  constructor <;> dsimp [margin] <;> have hm := min_le_left (lower - lo) (hi - upper) <;>
-    have hm' := min_le_right (lower - lo) (hi - upper) <;> linarith
 
 private lemma measure_rangeInOpenInterval_le_constantCorridorEvent
     {α : ℝ} {μ : Measure ℝ}

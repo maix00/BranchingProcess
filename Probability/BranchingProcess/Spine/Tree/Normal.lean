@@ -7,8 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import Probability.BranchingProcess.Spine.Tree.Construction
-public import Probability.BranchingProcess.State.Map
-public import Probability.BranchingProcess.State.BranchingProperty
+public import Probability.BranchingProcess.Spine.LocalBias.Tree.Normal
 
 /-!
 # Complete descendant-tree laws of normal particles
@@ -30,8 +29,8 @@ These give the original-law assertion for nonspinal descendant trees used
 in Zhan Shi, *Branching Random Walks* (2015), §4.5, proof of Theorem 4.3
 immediately before (4.12),
 [author lecture notes](https://igor-kortchemski.perso.math.cnrs.fr/MAP575/docs/brw.pdf).
-They are derived from the general state-kernel factor theorem and the normal
-reproduction identity, rather than a separate normal-tree construction.
+These specialize `LocalBias.Tree.Normal`; the independent historical harmonic
+route is retained under `LiteratureProofTest.Shi2015.NormalTrees`.
 -/
 
 @[expose] public section
@@ -51,10 +50,8 @@ theorem treeKernel_normal (Q : Kernel S (Step ι S)) [IsMarkovKernel Q]
       (∫⁻ ξ, ∑' i, (ξ i).elim 0 h ∂Q s) = h s) (s : Option S) :
     treeKernel Q hh harmonic (s.map Sum.inl) =
       (State.treeKernel Q s).map (fun t u => (t u).map Sum.inl) := by
-  let : IsMarkovKernel (reproductionKernel Q h) :=
-    reproductionKernel_isMarkovKernel Q hh harmonic
-  exact (State.treeKernel_map Q (reproductionKernel Q h) Sum.inl measurable_inl
-    (fun a => (reproductionKernel_normal Q h a).symm) s).symm
+  exact LocalBias.treeKernel_normal Q (LocalBias.ofWeight h)
+    (LocalBias.ofWeight_isAdmissible Q hh harmonic) s
 
 /-- Forgetting normal roles gives exactly the original complete subtree law. -/
 theorem treeKernel_normal_map (Q : Kernel S (Step ι S)) [IsMarkovKernel Q]
@@ -63,21 +60,8 @@ theorem treeKernel_normal_map (Q : Kernel S (Step ι S)) [IsMarkovKernel Q]
       (∫⁻ ξ, ∑' i, (ξ i).elim 0 h ∂Q s) = h s) (s : Option S) :
     (treeKernel Q hh harmonic (s.map Sum.inl)).map
       (fun t u => (t u).map (Sum.elim id Subtype.val)) = State.treeKernel Q s := by
-  rw [treeKernel_normal Q hh harmonic s]
-  have hmap : Measurable (fun t : List ι → Option (S ⊕ {s // h s ≠ 0 ∧ h s ≠ ∞}) =>
-      fun u => (t u).map (Sum.elim id Subtype.val)) :=
-    Step.map_measurable (measurable_id.sumElim measurable_subtype_coe)
-  have hinl : Measurable (fun t : List ι → Option S =>
-      fun u => (t u).map (Sum.inl : S → S ⊕ {s // h s ≠ 0 ∧ h s ≠ ∞})) :=
-    Step.map_measurable measurable_inl
-  rw [Measure.map_map hmap hinl]
-  have he : ((fun t : List ι → Option (S ⊕ {s // h s ≠ 0 ∧ h s ≠ ∞}) =>
-      fun u => (t u).map (Sum.elim id Subtype.val)) ∘
-      (fun t : List ι → Option S => fun u => (t u).map Sum.inl)) = id := by
-    funext t u
-    change ((t u).map Sum.inl).map (Sum.elim id Subtype.val) = t u
-    cases t u <;> rfl
-  rw [he, Measure.map_id]
+  exact LocalBias.treeKernel_normal_map Q (LocalBias.ofWeight h)
+    (LocalBias.ofWeight_isAdmissible Q hh harmonic) s
 
 /-- Normal descendant trees are conditionally independent original trees at their current states. -/
 theorem traj_normalDescendantTrees {Root J : Type*}
@@ -100,33 +84,8 @@ theorem traj_normalDescendantTrees {Root J : Type*}
         (x (a + u.length) ((roots j).1, Fin.append (roots j).2 u.get)).map
           (Sum.elim id Subtype.val))) =
       Measure.infinitePi (fun j => State.treeKernel Q (states j)) := by
-  let := reproductionKernel_isMarkovKernel Q hh harmonic
-  have hforget : Measurable
-      (Sum.elim id (Subtype.val : {s // h s ≠ 0 ∧ h s ≠ ∞} → S)) :=
-    measurable_id.sumElim measurable_subtype_coe
-  have hmap : Measurable
-      (fun trees : J → List ι → Option (S ⊕ {s // h s ≠ 0 ∧ h s ≠ ∞}) =>
-        fun j u => (trees j u).map (Sum.elim id Subtype.val)) := by
-    have hopt := measurable_option_map hforget
-    fun_prop
-  have ht := congrArg (fun μ => μ.map
-    (fun trees : J → List ι → Option (S ⊕ {s // h s ≠ 0 ∧ h s ≠ ∞}) =>
-      fun j u => (trees j u).map (Sum.elim id Subtype.val)))
-    (State.traj_descendantTrees (reproductionKernel Q h) a history roots hinj)
-  rw [Measure.map_map hmap (by fun_prop)] at ht
-  calc
-    _ = (Measure.infinitePi (fun j =>
-        State.treeKernel (reproductionKernel Q h) (history ⟨a, by simp⟩ (roots j)))).map
-        (fun trees j u => (trees j u).map (Sum.elim id Subtype.val)) := ht
-    _ = Measure.infinitePi (fun j =>
-        (State.treeKernel (reproductionKernel Q h) (history ⟨a, by simp⟩ (roots j))).map
-          (fun t u => (t u).map (Sum.elim id Subtype.val))) :=
-      Measure.infinitePi_map_pi _ (fun _ => Step.map_measurable hforget)
-    _ = _ := by
-      congr 1
-      funext j
-      rw [hstates j]
-      exact treeKernel_normal_map Q hh harmonic (states j)
+  exact LocalBias.traj_normalDescendantTrees Q (LocalBias.ofWeight h)
+    (LocalBias.ofWeight_isAdmissible Q hh harmonic) a history roots hinj states hstates
 
 end ProbabilityTheory.BranchingProcess.Spine
 

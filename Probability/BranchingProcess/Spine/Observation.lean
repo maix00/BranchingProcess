@@ -24,6 +24,8 @@ In `ProbabilityTheory.BranchingProcess.Spine`:
   one coordinate carries the distinguished state `s`.
 * `measurable_distinguishedState` proves measurability for countable index
   spaces and arbitrary measurable ordinary and distinguished states.
+* `distinguishedIndex`, `distinguishedIndex_eq`, and `measurable_distinguishedIndex`
+  read the unique distinguished coordinate, independently of its state.
 * `measurableSet_unique_distinguished` proves measurability of the event
   `∃! i, xᵢ` has the distinguished tag.
 
@@ -147,6 +149,31 @@ theorem measurableSet_unique_distinguished {I S T : Type*} [Countable I]
       exact (measurable_option_elim d (measurable_const.sumElim measurable_id)).comp
         (measurable_pi_apply i)
   exact hm.comp (measurable_id.prodMk hs)
+
+/-- Read the unique distinguished coordinate, with a default otherwise. -/
+noncomputable def distinguishedIndex {I S T : Type*} (d : I)
+    (x : I → Option (S ⊕ T)) : I :=
+  distinguishedState d (fun i => (x i).map
+    (Sum.map (fun _ : S => ()) (fun _ : T => i)))
+
+/-- The coordinate observation recovers the actual distinguished index. -/
+theorem distinguishedIndex_eq {I S T : Type*} (d : I)
+    (x : I → Option (S ⊕ T)) (i : I) (s : T)
+    (hi : x i = some (Sum.inr s))
+    (ho : ∀ j, j ≠ i → (x j).any Sum.isRight ≠ true) :
+    distinguishedIndex d x = i := by
+  apply distinguishedState_eq d _ i i (by simp [hi])
+  intro j hji
+  simpa only [Option.any_map, Sum.isRight_map] using ho j hji
+
+@[fun_prop]
+theorem measurable_distinguishedIndex {I S T : Type*} [Countable I]
+    [MeasurableSpace I] [MeasurableSpace S] [MeasurableSpace T] (d : I) :
+    Measurable (distinguishedIndex (S := S) (T := T) d) := by
+  apply (measurable_distinguishedState d).comp
+  exact measurable_pi_iff.mpr fun i =>
+    (measurable_option_map (measurable_const.sumMap measurable_const)).comp
+      (measurable_pi_apply i)
 
 /-- Nodes carrying a distinguished state, rather than an absent or normal state. -/
 def distinguishedNodes {ι S T : Type*} (t : List ι → Option (S ⊕ T)) : Set (List ι) :=

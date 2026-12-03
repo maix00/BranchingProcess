@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "reference": {
+    "key": "Shi2015",
+    "author": "Zhan Shi",
+    "title": "Branching Random Walks",
+    "series": "Lecture Notes in Mathematics 2151",
+    "publisher": "Springer",
+    "year": 2015,
+    "doi": "10.1007/978-3-319-25372-5",
+    "results": [
+      "Chapter 4, Theorem 4.4(i), equation (4.9), pp. 34–35",
+      "Chapter 4, selected-child construction after equation (4.8), pp. 33–34",
+      "Theorem 4.4(ii), equation (4.10), pp. 35, 38–39",
+      "Chapter 4, §4.5, proof of Theorem 4.3 before equation (4.12)"
+    ],
+    "recovery_revision": "f2e7516ae1fb2560871a637a2dceb44977715082",
+    "replacement_production_entries": [
+      "Probability.BranchingProcess.Spine.LocalBias.Density.Conditional",
+      "Probability.BranchingProcess.Spine.Family.Marginals",
+      "Probability.BranchingProcess.Spine.LocalBias.StateChain.PathLaw",
+      "Probability.BranchingProcess.Spine.LocalBias.Tree.Normal"
+    ]
+  },
+  "entries": [
+    {
+      "module": "LiteratureProofTest.Shi2015.ConditionalSpine",
+      "source_correspondence": "Harmonic finite-history and fixed-address RN densities, density cancellation, conditional expectation, positive finite total weight, and conversion to the realized prefix. Deterministic erasure notation updated; conditional argument preserved, not delegated to its general replacement.",
+      "source_review_status": "book_pages_34_35_and_equation_4_9_checked"
+    },
+    {
+      "module": "LiteratureProofTest.Shi2015.FamilySelection",
+      "source_correspondence": "Preserved historical harmonic support proof through the selected-state Doob marginal, unit mass and map/comap support transfer. The source construction asserts selected-child positivity; literal correspondence of every historical Doob step is not claimed.",
+      "source_review_status": "book_construction_semantics_checked_historical_argument"
+    },
+    {
+      "module": "LiteratureProofTest.Shi2015.StatePath",
+      "recovery_revision": "4cd1eb6dc95a20baaf89ba581d7ca54fe1063938",
+      "source_checkout_revision": "3c27c695f1ea7eab898688c162aaad7eb6f32727",
+      "source_correspondence": "Preserved harmonic full-path argument through the previous Doob-marginal offspring observation, unique distinguished-generation projection, and native trajectory-map law. Local support retained privately. Book finite-history formula is separately provided by production many-to-one; literal line-by-line correspondence of this historical full-path implementation is not claimed.",
+      "source_review_status": "book_and_BRW_path_law_checked_historical_argument_retained"
+    },
+    {
+      "module": "LiteratureProofTest.Shi2015.NormalTrees",
+      "recovery_revision": "3efb80907",
+      "source_checkout_revision": "e48b8c5bcd851bc18b44f9e5557945e03837cbb9",
+      "source_correspondence": "Preserved the harmonic normal-root complete-tree factorization, role erasure and conditional normal-descendant product argument. Production specializes the corresponding local-bias results; this advisory proof does not call them. Shi §4.5 states ordinary independent reproduction off the spine before the fixed-address induction. No correction or additional input.",
+      "source_review_status": "book_theorem_4_3_normal_tree_construction_checked_historical_argument_retained"
+    }
+  ]
+}

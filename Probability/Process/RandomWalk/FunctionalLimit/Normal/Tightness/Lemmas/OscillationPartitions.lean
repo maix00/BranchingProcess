@@ -45,7 +45,7 @@ lemma exists_eventually_oscillationPartitions_bound_of_gaussian
     {ν : Measure ℝ} [IsProbabilityMeasure ν]
     {normalization : ℕ → ℝ} (h : IsInDomainOfAttractionAlong ν
       (gaussianReal 0 1) normalization (fun _ => 0))
-    (hnormalization : ∀ n, 0 < n → 0 < normalization n)
+
     {η : ℝ≥0∞} (hη : 0 < η) (hηone : η < 1) :
     ∃ gap oscillationTolerance : ℕ → ℝ,
       (∀ m, 0 < gap m) ∧ (∀ m, 0 < oscillationTolerance m) ∧
@@ -58,18 +58,16 @@ lemma exists_eventually_oscillationPartitions_bound_of_gaussian
   have hcoefficient : ∀ {ε : ℝ}, 0 < ε → 0 < coefficient ε := by
     intro ε hε
     exact gaussianOscillationBlockCoefficient_pos hε
-  have hscale : ∀ᶠ n : ℕ in atTop, 0 < normalization n := by
-    filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
-    exact hnormalization n hn
+  have hscale : ∀ᶠ n : ℕ in atTop, 0 < normalization n := h.eventually_scale_pos
   apply ProbabilityTheory.RandomWalk.FunctionalLimit.exists_eventually_oscillationPartitions_bound_of_localEstimates
     hscale coefficient hcoefficient 0 (by norm_num)
   · intro ε endpointDelta blockFraction width hε hEndpoint hBlock hsmall hwidth hwidthLower hratio
     exact eventually_measure_not_hasDoubleExcursionBound_le_of_gaussian
-      h hnormalization (by norm_num : 0 < (1 : ℝ)) hε hEndpoint hBlock.le
+      h (by norm_num : 0 < (1 : ℝ)) hε hEndpoint hBlock.le
       width hwidth hwidthLower hratio
   · intro ε endpointDelta blockFraction width hε hEndpoint hBlock hsmall hwidth hwidthLower hratio
     exact eventually_measure_not_hasEndpointOscillationBound_le_of_gaussian
-      h hnormalization (by norm_num : 0 < (1 : ℝ)) hε hEndpoint hBlock.le
+      h (by norm_num : 0 < (1 : ℝ)) hε hEndpoint hBlock.le
       width hwidthLower hratio
   · exact hη
   · exact hηone

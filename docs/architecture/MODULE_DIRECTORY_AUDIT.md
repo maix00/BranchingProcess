@@ -29289,3 +29289,72 @@ with only the two construction-specific finite-history assembly steps.
 Reusable structural observations are in `Tree/Observation/Path`. The former
 harmonic-only `Tree/Density/Lemmas` files are removed; the harmonic entries
 and BRW model adapters use the single local-density construction and proof.
+
+
+## Actual Lévy inverse-time logarithmic rate (2026-12-02)
+
+`Probability/Process/Levy/DomainOfAttraction/Corridor` now has three direct
+public modules (`FixedWidth`, `InverseTime`, `LogarithmicRate`) and one
+`Lemmas/` grouping. Its `LogarithmicRate/` support contains only the
+constant-specific fixed-width comparison and slow source-rate assembly;
+reusable scalar log comparisons and radius transport stay under
+`Probability/MeasureTheory/Asymptotics`. The actual source (44) rate is the
+public entry, not its stable-reference-only predecessor. The latter
+`Mogulskii/Lemmas/Theorem4/Scale/EscapeRate` module has been removed; its
+original direct proof is retained as an advisory literature regression.
+
+`Probability/Distributions/Stable/Attraction/Norming/Asymptotics/SmallScale`
+owns the existing Potter small-scale proof, now for locally finite measures
+and without full-prefix positivity. Discrete and continuous callers use that
+one implementation; no old-name alias remains. Current source correspondence
+and unresolved full Theorem 4 obligations are recorded in
+[the proof-route audit](../MOGULSKII_PROCESS_THEOREM_4_PROOF_ROUTE.md).
+
+
+## Full-horizon independent-increment corridor blocks (2026-12-02)
+
+`Probability/Process/IndepIncrements/Corridor` has three peer public entries:
+`Blocks` for upper products, `Concatenation` for adjacent-event factorization,
+and `EndpointBlocks` for covering lower products. The five-bin helper partition
+and its elementary gluing facts are private in the lower-entry module; no
+additional `Lemmas/` grouping or public helper alias is introduced. The
+complete finite-bin recurrence has independent reusable meaning and remains
+outside `Lemmas/`, under `UniformBlocks/Probability/Return`.
+
+The seven-window deterministic definitions have their own path-event owner
+`Path/Skorokhod/Corridor/EndpointBlocks`, rather than being defined in an
+independent-increment or stable-law namespace. The three replaced stable
+modules are removed and all callers/imports updated. Independent source
+recoveries preserve the previous proofs in the literature-test category.
+
+## Canonical range/window transfers (2026-12-02)
+
+The real càdlàg `scalePath` continuous mapping calculation moved from the
+private corridor proof to `ConvergenceInDistribution/CadlagPath/Scaling`.
+The old private body was removed and its existing caller uses the new owner.
+`Levy/PathLaw/Range` identifies range and endpoint events using the existing
+canonical realization. It is separate from stable attraction. `Corridor/InverseTime`
+now owns the common scaled-law limit; `BlockEvents` derives the genuinely
+open endpoint lower bound and widened range upper bound. `Stable/.../PathLaw/Endpoint`
+derives an open-window escape rate from existing half-open rates using inner
+and outer windows. Each new file is a mathematical peer interface; none is
+a proof-specific bin or parameter-selection lemma. The single-file horizon
+evaluation helper remains private. No directory gains a duplicate `Lemmas`
+grouping, stem conflict, or more than eight direct Lean files. The actual
+slow-selector and full-horizon constant obligations remain explicit in the
+checklist and proof-route audit.
+
+## Full-horizon centered constant (2026-12-02)
+
+The sole `Corridor/Lemmas/LogarithmicRate` grouping now has five direct
+support files: `FixedComparison`, `Diagonal`, `BlockComparison`, `BlockRates`
+and `Horizon`. The new support statements encode the principal rate theorem's
+seven windows, conditional reference positivity, slow scale and covering
+counts; they are not separate public abstractions. The attained-minimum
+helper stays private in `Horizon`. All production proofs share the existing
+extended slow selector and call the native finite-minimum and existing
+probability-product APIs. The public full-horizon theorem stays in
+`Corridor/LogarithmicRate` beside the earlier slow-block construction. No
+new foundational theme, compatibility alias, repeated law construction or
+parallel selector is introduced. Original right-continuous-model/path-class
+obligations remain explicit in the checklist and proof-route audit.

@@ -71,12 +71,9 @@ theorem eventually_measure_normalizedStep_linearBall_pos
   have hDOA : IsInDomainOfAttractionAlong ν (gaussianReal 0 1)
       normalization (fun _ => 0) := by
     simpa [normalization, hsecondMoment] using hDOA'
-  have hnormalization : ∀ n, 0 < n → 0 < normalization n := by
-    intro n hn
-    exact Real.sqrt_pos.2 (by exact_mod_cast hn)
   have hpathLimit :=
     RandomWalk.FunctionalLimit.Normal.tendsto_normalizedStepPathLaw_of_gaussian
-      hDOA hnormalization hP
+      hDOA hP
   have hballOpen : IsOpen (Metric.ball (Skorokhod.linearPath slope) radius) :=
     Metric.isOpen_ball
   have hport := ProbabilityMeasure.le_liminf_measure_open_of_tendsto

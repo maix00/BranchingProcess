@@ -38,7 +38,7 @@ example {α : ℝ} {ν : Measure ℝ} {τ K : ℝ} {a : ℕ → ℝ}
 #print axioms ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.tendsto_stableBlockLength_div_stableScaleTime
 #print axioms ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.tendsto_stableScaleTime_div_nat_mul_stableBlockCount
 #print axioms
-  ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.tendsto_stableSmallDeviationRate_zero_of_slowVariation
+  ProbabilityTheory.tendsto_stableSmallDeviationRate_zero_of_slowVariation
 
 example {α : ℝ} {ν : Measure ℝ}
     (hL : Asymptotics.IsSlowlyVaryingAtTop

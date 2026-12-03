@@ -124,8 +124,10 @@ theorem lintegral_treeKernel_fixedChild_subtrees {S ι : Type*} [MeasurableSpace
         A (Step.distinguishChild (fun s => h s ≠ 0 ∧ h s ≠ ∞) p.1 i) else 0)
         ∂biasedFamilyChild Q h s := by
       apply lintegral_congr_ae
-      filter_upwards [ae_biasedFamilyChild_eligible Q hh s.1 s.2.1 s.2.2
-        (harmonic s.1 s.2.1 s.2.2)] with p hp
+      filter_upwards [ae_biasedFamilyChild_eligible Q hh s.1
+        ((ae_lt_top (Measurable.tsum (fun i =>
+          (measurable_option_elim 0 hh).comp (measurable_pi_apply i)))
+          ((harmonic s.1 s.2.1 s.2.2).trans_ne s.2.2)).mono (fun _ ht => ht.ne))] with p hp
       obtain ⟨t, ht, hz, hfin⟩ := hp
       by_cases hi : p.2 = i
       · rw [← hi, Step.distinguishChild_selected _ _ _ ht ⟨hz, hfin⟩]

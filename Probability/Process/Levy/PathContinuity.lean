@@ -22,6 +22,9 @@ import Probability.Process.Levy.FiniteDimensional
 - `ProbabilityTheory.IsLevyProcess.tendstoInDistribution_eval_nhdsGT`:
   for every $s\ge0$, the law of $X_t$ converges to the law of $X_s$ as
   $t\downarrow s$.
+- `ProbabilityTheory.IsLevyProcess.ae_continuousAt`: at every fixed
+  nonnegative deterministic time `t`, `X` is a.s. continuous at `t`; no common
+  null set over all real `t` is asserted.
 - `ProbabilityTheory.IsLevyProcess.ae_leftLim_eq_eval`: for each fixed
   $t>0$, an almost surely càdlàg process with stationary increments satisfies
   \[
@@ -162,6 +165,25 @@ theorem IsLevyProcess.ae_leftLim_eq_eval
   filter_upwards [hae_zero] with ω hω
   dsimp [jump] at hω
   exact (sub_eq_zero.mp hω).symm
+
+/-- A Lévy process is almost surely continuous at each fixed deterministic
+nonnegative time. The exceptional set may depend on that time. -/
+theorem IsLevyProcess.ae_continuousAt
+    (h : IsLevyProcess X P) (t : ℝ≥0) :
+    ∀ᵐ ω ∂P, ContinuousAt (fun s => X s ω) t := by
+  by_cases ht : t = 0
+  · subst t
+    filter_upwards [h.ae_cadlag] with ω hω
+    have hc := continuousWithinAt_Ioi_iff_Ici.1 (hω.isRightContinuous 0)
+    have hz : Set.Ici (0 : ℝ≥0) = Set.univ := Set.eq_univ_of_forall fun s => by
+      change (0 : ℝ) ≤ (s : ℝ)
+      exact s.property
+    rwa [hz, continuousWithinAt_univ] at hc
+  · filter_upwards [h.ae_cadlag, h.ae_leftLim_eq_eval t (pos_iff_ne_zero.2 ht)] with ω hc hj
+    apply continuousAt_iff_continuous_left'_right'.2
+    refine ⟨?_, hc.isRightContinuous t⟩
+    change Tendsto (fun s => X s ω) (𝓝[<] t) (𝓝 (X t ω))
+    simpa only [hj] using hc.tendsto_nhdsLT_leftLim t
 
 end ProbabilityTheory
 

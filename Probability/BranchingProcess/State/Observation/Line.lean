@@ -8,6 +8,7 @@ module
 
 public import Probability.BranchingProcess.State.Observation.Basic
 public import Probability.Process.Tree.Line.Information.Boundary
+public import Probability.Process.Tree.Line.Information.Observations
 public import Mathlib.Data.List.Basic
 
 /-!
@@ -18,6 +19,10 @@ public import Mathlib.Data.List.Basic
 In `ProbabilityTheory.BranchingProcess.State`, put
 `initial = σ(rootStates)` and `coordinate u = σ(offspringStates u)`.
 
+* `offspringStates_measurable_piLE` locates own reproduction at generation
+  `|u|+1`, not at birth generation `|u|`.
+* `ancestralOffspringInformation_le_piLE` bounds inclusive ancestral life
+  observations by that next-generation information.
 * `stateAt_measurable_ancestralPast` proves that `X_u` is measurable in the
   initial information and strict ancestors' reproduction observations.
 * `descendantTree_measurable_linePast` proves that a complete subtree
@@ -101,6 +106,7 @@ theorem descendantTree_measurable_linePast
     exact False.elim (hu (heq ▸ hw))
   exact (stateAt_measurable_ancestralPast (S := S) (u.1, u.2 ++ v)).mono hinfo le_rfl
 
+
 /-- The reproduction-based line information recovers the canonical generation filtration. -/
 theorem linePast_generation_eq_piLE (n : ℕ) :
     Tree.linePast initialInformation reproductionInformation
@@ -158,6 +164,38 @@ theorem linePast_generation_eq_piLE (n : ℕ) :
       funext x
       exact stateAt_ofFn x k.1 p
     rwa [heq] at hm
+
+/-- A parent's complete offspring is observable one generation after its birth.
+This is the location of its own reproduction component of a life record. -/
+theorem offspringStates_measurable_piLE (u : RootIndexed.TreeNode Root α) :
+    Measurable[Filtration.piLE (X := fun k : ℕ => (Root × (Fin k → α)) → Option S)
+      (u.2.length + 1)] (offspringStates (S := S) u) := by
+  let F := Filtration.piLE (X := fun k : ℕ => (Root × (Fin k → α)) → Option S)
+  have hp : Measurable[F (u.2.length + 1)] (frestrictLe (u.2.length + 1)) := by
+    rw [Filtration.piLE_eq_comap_frestrictLe]
+    exact Measurable.of_comap_le le_rfl
+  let : MeasurableSpace (Π k : ℕ, (Root × (Fin k → α)) → Option S) := F (u.2.length+1)
+  change Measurable (offspringStates (S := S) u)
+  apply measurable_pi_iff.mpr
+  intro i
+  have hi : (u.2 ++ [i]).length ≤ u.2.length + 1 := by simp
+  have h := (measurable_pi_apply (u.1, (u.2 ++ [i]).get)).comp
+    ((measurable_pi_apply (⟨(u.2 ++ [i]).length, mem_Iic.mpr hi⟩ : Iic (u.2.length+1))).comp hp)
+  exact h
+
+/-- Inclusive ancestral reproduction observations include the current family;
+they are bounded by generation `|u|+1`. Birth-state information remains covered
+by `stateAt_measurable_ancestralPast` and does not incur this extra generation. -/
+theorem ancestralOffspringInformation_le_piLE (u : RootIndexed.TreeNode Root α) :
+    Tree.ancestralStateInformation initialInformation
+      (fun v => offspringStates (S := S) v) u ≤
+      Filtration.piLE (X := fun k : ℕ => (Root × (Fin k → α)) → Option S) (u.2.length+1) := by
+  let F := Filtration.piLE (X := fun k : ℕ => (Root × (Fin k → α)) → Option S)
+  refine sup_le ?_ (iSup_le fun v => iSup_le fun hv => ?_)
+  · rw [← linePast_generation_eq_piLE (Root := Root) (α := α) (S := S)]
+    exact le_sup_left
+  · exact ((offspringStates_measurable_piLE (S := S) v).mono
+      (F.mono (Nat.add_le_add_right hv.2.length_le 1)) le_rfl).comap_le
 
 /-- The generic optional-line boundary theorem applies to the actual inherited
 states of the canonical generation process, on arbitrary measurable state spaces. -/

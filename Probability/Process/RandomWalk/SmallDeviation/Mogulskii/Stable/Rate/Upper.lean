@@ -332,7 +332,7 @@ theorem limsup_stableSmallDeviationRate_mul_log_openHorizontalTubeProbability_le
     congr 1
     rw [stableBlockArgument, stableScaleTime, mul_div_assoc]
   have hnorm := IsStableMogulskiiScale.stableNorming hscale
-  have hnormRatioBase := hnorm.tendsto_floorBlock_normalization_div_scale
+  have hnormRatioBase := tendsto_floorBlock_normalization_div_scale hnorm.2.1 hnorm.2.2
     hα hα₂ hslow (IsStableMogulskiiScale.scale_tendsto_atTop hscale) hconstant
   have hnormRatio : Tendsto
       (fun n => normalization (stableBlockLength α ν (c ^ α) scale n) /
@@ -449,7 +449,7 @@ theorem limsup_stableSmallDeviationRate_mul_log_partialSumRangeOscillationLTProb
     congr 1
     rw [stableBlockArgument, stableScaleTime, mul_div_assoc]
   have hnorm := IsStableMogulskiiScale.stableNorming hscale
-  have hnormRatioBase := hnorm.tendsto_floorBlock_normalization_div_scale
+  have hnormRatioBase := tendsto_floorBlock_normalization_div_scale hnorm.2.1 hnorm.2.2
     hα hα₂ hslow (IsStableMogulskiiScale.scale_tendsto_atTop hscale) hconstant
   have hnormRatio : Tendsto
       (fun n => normalization (stableBlockLength α ν (c ^ α) scale n) /

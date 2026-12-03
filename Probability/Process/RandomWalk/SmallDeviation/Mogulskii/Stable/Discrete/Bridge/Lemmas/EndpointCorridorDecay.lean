@@ -110,7 +110,7 @@ lemma tendsto_sourceEndpointCorridor_toReal_zero_of_strictStableDomain_slowVaria
   have hrate : Tendsto (stableSmallDeviationRate α ν wideScale)
       atTop (𝓝 0) :=
     tendsto_stableSmallDeviationRate_zero_of_slowVariation
-      hnorm hwideTop hwideDiv hα hα₂.le hslow
+      hnorm.2.1 hnorm.2.2 hwideTop hwideDiv hα hα₂.le hslow
   have hwideSlowPos : ∀ᶠ n in atTop,
       0 < stableSlowVariation α ν (wideScale n) :=
     hwideTop.eventually hslow.eventually_pos

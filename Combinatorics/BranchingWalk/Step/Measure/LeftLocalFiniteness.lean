@@ -7,6 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import Combinatorics.BranchingWalk.Step.Measure.ExponentialWeight
+public import Combinatorics.BranchingWalk.Step.Measure.PointMeasure
 import Mathlib.MeasureTheory.MeasurableSpace.NCard
 
 /-!
@@ -16,6 +17,8 @@ import Mathlib.MeasureTheory.MeasurableSpace.NCard
 
 - `Step.IsLeftLocallyFinite` means that $\#\{i:\xi_i\le x\}<\infty$ for every
   real $x$, counting surviving child slots.
+- `Step.isLeftLocallyFinite_iff_pointMeasure_Iic_lt_top` identifies this
+  slot-count condition with finite point-measure mass on every left half-line.
 - `Step.measurableSet_isLeftLocallyFinite` makes this a measurable event on
   the space of steps with countable child slots.
 - `Step.isLeftLocallyFinite_of_totalPotentialWeight_ne_top` proves that
@@ -32,6 +35,18 @@ namespace Combinatorics.Branching
 /-- Every left half-line contains only finitely many surviving child slots. -/
 def Step.IsLeftLocallyFinite {ι : Type*} (ξ : Step ι ℝ) : Prop :=
   ∀ x : ℝ, {i : ι | survive ξ i ∧ value' ξ i ≤ x}.Finite
+
+/-- Slot-count and point-measure formulations of finite left sublevels agree,
+including repeated displacements and absent slots. -/
+theorem Step.isLeftLocallyFinite_iff_pointMeasure_Iic_lt_top {ι : Type*} (ξ : Step ι ℝ) :
+    ξ.IsLeftLocallyFinite ↔ ∀ a, stepPointMeasure ξ (Set.Iic a) < ∞ := by
+  have hset a : {i | ∃ x, x ∈ Set.Iic a ∧ ξ i = some x} =
+      {i | survive ξ i ∧ value' ξ i ≤ a} := by
+    ext i
+    cases h : ξ i <;> simp [h, survive, value']
+  simp only [stepPointMeasure_eq_iOptionDiracSum,
+    Measure.iOptionDiracSum_apply_eq_encard _ measurableSet_Iic, hset,
+    ENat.toENNReal_lt_top, Set.encard_lt_top_iff, Step.IsLeftLocallyFinite]
 
 theorem Step.measurableSet_isLeftLocallyFinite {ι : Type*} [Countable ι] :
     MeasurableSet {ξ : Step ι ℝ | ξ.IsLeftLocallyFinite} := by

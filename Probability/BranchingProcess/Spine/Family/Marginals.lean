@@ -20,12 +20,14 @@ In `ProbabilityTheory.BranchingProcess.Spine`:
 * `biasedFamily_eq_withDensity` identifies its density with
   `(∑_i h(ξ_i))/h(s)` relative to the original family law.
 * `ae_biasedFamily_totalWeight` proves `0 < ∑_i h(ξ_i) < ∞` almost surely
-  under the biased family, making the conditional selection weights meaningful.
+  under the biased family, assuming only almost-sure finiteness of the total
+  under the original family law. No harmonic identity or finite mean is needed.
 * `spineChildKernel Q h` is the selected-state marginal, discarding absent slots.
 * `spineChildKernel_eq_doobTransform` states that it equals the Doob transform
   of `meanChildKernel Q`.
 * `ae_biasedFamilyChild_eligible` proves that the chosen child is present and
-  has finite positive weight, under the mean-harmonic identity at an eligible parent.
+  has finite positive weight, using only almost-sure finite total child weight.
+  It specializes the general local-bias support theorem, without normalization.
 
 These are the two marginals of one joint construction, rather than independent
 biased laws. They give the general-state form of Zhan Shi, *Branching Random
@@ -74,8 +76,8 @@ theorem biasedFamily_eq_withDensity (Q : Kernel S (Step ι S)) [IsSFiniteKernel 
 
 /-- Normalized conditional child weights have finite nonzero total, almost surely. -/
 theorem ae_biasedFamily_totalWeight (Q : Kernel S (Step ι S)) [IsSFiniteKernel Q]
-    {h : S → ℝ≥0∞} (hh : Measurable h) (s : S) (htop : h s ≠ ∞)
-    (harmonic : (∫⁻ ξ, ∑' i, (ξ i).elim 0 h ∂Q s) = h s) :
+    {h : S → ℝ≥0∞} (hh : Measurable h) (s : S)
+    (hfinite : ∀ᵐ ξ ∂Q s, (∑' i, (ξ i).elim 0 h) ≠ ∞) :
     ∀ᵐ ξ ∂biasedFamily Q h s,
       (∑' i, (ξ i).elim 0 h) ≠ 0 ∧ (∑' i, (ξ i).elim 0 h) ≠ ∞ := by
   let T (ξ : Step ι S) := ∑' i, (ξ i).elim 0 h
@@ -85,9 +87,6 @@ theorem ae_biasedFamily_totalWeight (Q : Kernel S (Step ι S)) [IsSFiniteKernel 
   have hd : Measurable (Function.uncurry (fun s (ξ : Step ι S) => T ξ / h s)) :=
     (hT.comp measurable_snd).div (hh.comp measurable_fst)
   rw [Kernel.withDensity_apply Q hd]
-  have hfinite : ∀ᵐ ξ ∂Q s, T ξ ≠ ∞ := by
-    filter_upwards [ae_lt_top hT (harmonic.trans_ne htop)] with ξ hξ
-    exact hξ.ne
   apply (ae_withDensity_iff (hT.div_const (h s))).mpr
   filter_upwards [hfinite] with ξ hξ hdensity
   refine ⟨?_, hξ⟩
@@ -150,36 +149,26 @@ theorem spineChildKernel_eq_doobTransform [MeasurableSingletonClass ι]
 theorem ae_biasedFamilyChild_eligible [MeasurableSingletonClass ι]
     (Q : Kernel S (Step ι S)) [IsSFiniteKernel Q]
     {h : S → ℝ≥0∞} (hh : Measurable h) (s : S)
-    (hzero : h s ≠ 0) (htop : h s ≠ ∞)
-    (harmonic : (∫⁻ ξ, ∑' i, (ξ i).elim 0 h ∂Q s) = h s) :
+    (hfinite : ∀ᵐ ξ ∂Q s, (∑' i, (ξ i).elim 0 h) ≠ ∞) :
     ∀ᵐ p ∂biasedFamilyChild Q h s,
       ∃ t, p.1 p.2 = some t ∧ h t ≠ 0 ∧ h t ≠ ∞ := by
-  let C : Set S := {t | h t ≠ 0 ∧ h t ≠ ∞}
-  have hC : MeasurableSet C :=
-    (hh (MeasurableSet.singleton 0).compl).inter (hh (MeasurableSet.singleton ∞).compl)
-  have hmean : (∫⁻ t, h t ∂meanChildKernel Q s) = h s :=
-    (lintegral_meanChildKernel Q hh s).trans harmonic
-  let : IsProbabilityMeasure (biasedFamilyChild Q h s) :=
-    biasedFamilyChild_isProbabilityMeasure Q hh s hzero htop harmonic
-  let : IsProbabilityMeasure ((meanChildKernel Q).doobTransform h s) :=
-    Kernel.doobTransform_isProbabilityMeasure _ hh s hzero htop hmean
-  have hgood : (meanChildKernel Q).doobTransform h s C = 1 := by
-    apply (mem_ae_iff_prob_eq_one hC).mp
-    exact (Kernel.ae_doobTransform_weight_ne_zero _ hh s).and
-      (Kernel.ae_doobTransform_weight_ne_top _ hh s (hmean.trans_ne htop))
-  have heval : Measurable (fun p : Step ι S × ι => p.1 p.2) :=
-    measurable_from_prod_countable_left (fun i => measurable_pi_apply i)
-  have hsC := measurableSet_option_some_image hC
-  have hmass : (biasedFamilyChild Q h s) ((fun p => p.1 p.2) ⁻¹' (some '' C)) = 1 := by
-    rw [← Kernel.map_apply' _ heval s hsC,
-      ← Kernel.comapRight_apply' _ measurableEmbedding_option_some s hC]
-    change spineChildKernel Q h s C = 1
-    rw [spineChildKernel_eq_doobTransform Q hh]
-    exact hgood
-  have hA := (mem_ae_iff_prob_eq_one (hsC.preimage heval)).mpr hmass
-  filter_upwards [hA] with p hp
-  obtain ⟨t, ht, he⟩ := hp
-  exact ⟨t, he.symm, ht⟩
+  apply LocalBias.ae_familyChildKernel_eligible Q (LocalBias.ofWeight h)
+    ((hh (MeasurableSet.singleton 0).compl).inter
+      (hh (MeasurableSet.singleton ∞).compl))
+    (fun i => ((measurable_option_elim 0 hh).comp
+      ((measurable_pi_apply i).comp measurable_snd)).div (hh.comp measurable_fst)) s
+  filter_upwards [hfinite] with ξ hξ
+  intro i hi
+  change (ξ i).elim 0 h / h s ≠ 0 at hi
+  cases he : ξ i with
+  | none => simp [he] at hi
+  | some t =>
+    refine ⟨t, rfl, ?_, ?_⟩
+    · intro hz
+      exact hi (by simp [he, hz])
+    · have hle := le_tsum (fun j => (ξ j).elim 0 h) i
+      simp only [he, Option.elim_some] at hle
+      exact ne_top_of_le_ne_top hξ hle
 
 end ProbabilityTheory.BranchingProcess.Spine
 

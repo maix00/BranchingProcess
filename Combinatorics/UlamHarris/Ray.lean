@@ -9,6 +9,7 @@ module
 public import Combinatorics.UlamHarris.Basic
 public import Mathlib.Logic.Function.Iterate
 public import Mathlib.Data.List.Induction
+public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.Set.Basic
 
 /-!
@@ -21,6 +22,7 @@ In `Combinatorics.UlamHarris`:
 * `lineagePrefix f n` is the address `[f 0, …, f (n-1)]`;
   `lineagePrefix_zero`, `lineagePrefix_succ`, and `length_lineagePrefix`
   give its empty prefix, one-step extension, and length `n`.
+* `lineagePrefix_eq_ofFn` identifies the prefix with its native finite tuple.
 * `lineagePrefix_prefix` states `n ≤ m → lineagePrefix f n <+: lineagePrefix f m`.
 * `IsRay C f` means `∀ n, lineagePrefix f n ∈ C`: all prefixes of the
   infinite child-index sequence `f` belong to the node set `C`.
@@ -58,6 +60,15 @@ def lineagePrefix (lineage : ℕ → α) (n : ℕ) : TreeNode α :=
   induction n with
   | zero => rfl
   | succ n ih => simp [ih]
+
+/-- The recursive address and the native finite-tuple address coincide. -/
+theorem lineagePrefix_eq_ofFn (f : ℕ → α) (n : ℕ) :
+    lineagePrefix f n = List.ofFn (fun i : Fin n => f i) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [lineagePrefix_succ, List.ofFn_succ', ih, List.concat_eq_append]
+    rfl
 
 theorem lineagePrefix_prefix (f : ℕ → α) {n m : ℕ} (hnm : n ≤ m) :
     lineagePrefix f n <+: lineagePrefix f m := by
