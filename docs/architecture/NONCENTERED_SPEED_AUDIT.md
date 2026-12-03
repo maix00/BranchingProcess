@@ -2,18 +2,25 @@
 
 Audit: 2026-12-03, baseline `30304e74a81c45d244c441af2ce6c2d6688b9961`;
 Mathlib `26573066084e6e2aa8526ea358bc43b66d96f970`.
-**Status: the reusable lower-finite ranked construction is now proved; the old
-ordering-law interface still awaits migration before affine speed transport.**
-The centered weak-moment speed declaration is proved conditionally on `StepLaw`,
-but its current global ordering data cannot exist for identity or positive
-affine potentials on all countable real configurations. The physical-law speed
-statement below is not yet a nonvacuous public Lean result. The initial audit added a
-required counterexample regression; the follow-up adds the measurable ranked
-constructor and its proofs, not a speed proof.
+**Current status (2026-12-03): the single ordering-law interface is repaired.**
+`MeasurableStepOrdering` now carries a measurable legal domain and requires
+orderedness, child coverage and point-measure preservation only there.
+`StepLaw` requires that domain a.e. under its raw law. `StepLaw.ranked` supplies
+an actual law instance on lower-finite keys, with no finite-weight assumption
+beyond a.e. legality. The original finite-Laplace bridge supplies that premise
+when available. All affected production callers use this same interface.
+Coordinatewise forest-law transport is proved, but whole-tree lineage
+relabeling and affine covariance of the actual selected process still remain
+before the physical noncentered speed theorem. No such theorem is claimed by
+an inverse definition of a numerical endpoint.
 
-## First blocker: global sorting is impossible on the declared domain
+The following earlier sections preserve the audit chronology; references to
+the globally quantified interface describe the baseline before this repair.
+The latest implementation and verification scope is recorded at the end.
 
-`MeasurableStepOrdering` in `Step/Ordering/Realization.lean` requires
+## Historical blocker: global sorting was impossible on the declared domain
+
+The baseline `MeasurableStepOrdering` in `Step/Ordering/Realization.lean` required
 `isOrderedBy`, `covers` and point-measure preservation for **every** raw step,
 including configurations outside the support of `StepLaw.raw`. For real
 identity potential, the step ξ(n)=some(−n) cannot be covered by a nondecreasing
@@ -475,3 +482,69 @@ modules. The four printed declarations in the new regression use only
 `propext`, `Classical.choice` and `Quot.sound`. `git diff --check` passed.
 No source-specific proof was replaced; unchanged advisory literature proofs
 were not rerun. Thesis sources, PDFs and dependency pins were not modified.
+
+
+## Single legal-domain StepLaw migration (2026-12-03)
+
+The former global fields have been replaced in place, not retained as a second
+interface. `MeasurableStepOrdering` stores `domain`, its measurability, and
+orderedness, coverage and point-measure preservation on that domain.
+`StepLaw.ae_domain` supplies raw-law a.e. legality. The complete ranked map is
+still measurable on all configurations and returns the empty step off its
+lower-finite domain. Its raw probability law need not exclude invalid inputs
+pointwise; it only assigns them zero measure.
+
+`MeasurableStepOrdering.ranked` and `StepLaw.ranked` reuse `Step.ranked` and its
+existing full-coverage, orderedness, measurability and counting-measure proofs.
+The law constructor accepts a.e. lower-finite keys directly; finite negative
+exponential expectation is sufficient, not required. The regression constructs
+an actual probability-law instance for infinitely many coincident real marks,
+whose total exponential weight is infinite. It also checks the invalid
+decreasing input is sent to the empty fallback by that same instance. The
+old obstruction tests now reject only a purported full-space legal domain,
+not the corrected structure itself.
+
+Existing pointwise `StepLaw` invariants now take an explicit domain-membership
+proof. Integrated child counts, nonemptiness probabilities, normalization,
+cross weights and the joint spine/total-weight law instead use
+`lintegral_congr_ae`, `measure_congr` or `measure_mono_ae` on the full-measure
+domain. In particular the supercritical selected-split probability has been
+migrated; no caller silently treats null invalid configurations as valid.
+The arbitrary-measure ordered-law statement uses a.e. set congruence, not a
+finite-measure lemma and not a newly added finiteness premise.
+
+`StepLaw.field_ae_domain` applies the existing countable-coordinate full-measure
+field theorem. `StepLaw.field_map_ordering` uses Mathlib's
+`Measure.infinitePi_map_pi` twice: for the product over roots and then for the
+product over fixed addresses. It identifies the coordinatewise field pushforward
+when the raw and ordered slot type is the same, without countability of roots
+or addresses. These maps act at fixed addresses. They do not purport to transport
+the old descendant attached to a raw slot to its new ordered-slot address.
+That random whole-tree relabeling and the selected-process affine covariance
+remain explicit next steps; the raw physical speed theorem was not reproved.
+
+The separate `StepPresentation.IsMeasurablyOrderable` remains an existence
+property for a specified measurable random function, with pointwise conclusions
+at all its samples. Its composition theorem now explicitly requires that
+function to take its values in the rule's legal domain. It is neither a second
+raw-law interface nor an assumption that all raw configurations can be sorted.
+No new `Lemmas` directory or compatibility alias is introduced. All new reusable
+constructions stay with their existing ordering owners.
+
+Candidate future route only, not a claimed proof: Shi's general unselected
+linear speed lower bound may use first-moment Chernoff and Borel–Cantelli;
+the upper bound may use bounded-family/bounded-displacement truncations,
+supercritical surviving subtrees and upward conditional-expectation convergence.
+The uniform comparison of truncated variational speeds and the survival
+amplification need their own proof. They were not pursued in this migration.
+
+Verification: full required checks in `.lake/step-law-domain-required/report.json`
+returned exit 0 for all six steps: 67 tooling tests, the 12,407-task production
+build, visualizers, all 190 Lean regressions and their registered axiom audits,
+import boundaries, and Mathlib style on 1,978 production modules. The separate
+advisory `.lake/step-law-domain-literature/report.json` also returned exit 0;
+all 17 source-proof entries passed, including the preserved endpoint and speed
+proofs. All four new public constructions/theorems are explicitly registered
+and audited with only `propext`, `Classical.choice` and `Quot.sound`.
+`git diff --check` passed. No thesis source, PDF, dependency pin or main branch
+was modified. No old-path or old-interface compatibility aliases were added.

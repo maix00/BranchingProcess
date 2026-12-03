@@ -1,4 +1,4 @@
-import Combinatorics.BranchingWalk.Step.Ordering.Ranked
+import Probability.BranchingRandomWalk.Step.Ordering.Law
 import Mathlib.Tactic.Linarith
 
 open Combinatorics.Branching Combinatorics.Selection.NSelection
@@ -85,6 +85,32 @@ example {X : Type*} [MeasurableSpace X] (φ : Potential X) (ξ : Step ℕ X)
     (hbad : ¬ IsLowerFiniteBy (ξ.potentialValue' φ) (support ξ)) :
     ξ.ranked φ = fun _ => none := funext (Step.ranked_eq_none_of_not_lowerFinite φ ξ hbad)
 
+-- A nonempty probability-law instance for the physical identity potential.
+-- This infinite repeated-mark family does not have finite exponential weight.
+private noncomputable def constantLaw :
+    ProbabilityTheory.BranchingRandomWalk.StepLaw ℕ ℕ ℝ :=
+  ProbabilityTheory.BranchingRandomWalk.StepLaw.ranked realPotential
+    (Measure.dirac constantStep)
+    ((ae_dirac_iff
+      (ProbabilityTheory.BranchingRandomWalk.MeasurableStepOrdering.ranked
+        realPotential).measurableSet_domain).2 constantStep_lowerFinite)
+
+example : IsProbabilityMeasure constantLaw.raw := by
+  change IsProbabilityMeasure (Measure.dirac constantStep)
+  infer_instance
+
+example (n : ℕ) : constantLaw.ordering descendingStep n = none :=
+  Step.ranked_eq_none_of_not_lowerFinite realPotential descendingStep
+    descendingStep_not_lowerFinite n
+
+example (n : ℕ) : constantLaw.ordering constantStep n = some 7 := by
+  change constantStep.ranked realPotential n = some 7
+  -- Read the constant mark at whichever old slot has this output rank.
+  obtain ⟨j, hj⟩ := Option.ne_none_iff_exists'.mp
+    (enumerateBy_ne_none_of_infinite _ constantStep_lowerFinite
+      (by simpa [constantStep, support, survive] using Set.infinite_univ) n)
+  simp [Step.ranked, hj, constantStep]
+
 end BranchingProcessTest.RankedStepOrdering
 
 #print axioms Combinatorics.Selection.NSelection.IsFirstNBy.rankBy_eq_ncard
@@ -110,3 +136,6 @@ end BranchingProcessTest.RankedStepOrdering
 #print axioms Combinatorics.Branching.Step.ranked_eq_none_iff
 #print axioms Combinatorics.Branching.Step.ranked_eq_none_iff_of_finite
 #print axioms Combinatorics.Branching.Step.ranked_pointMeasure
+
+#print axioms ProbabilityTheory.BranchingRandomWalk.MeasurableStepOrdering.ranked
+#print axioms ProbabilityTheory.BranchingRandomWalk.StepLaw.ranked

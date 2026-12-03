@@ -12,19 +12,19 @@ the offending configuration need not have positive probability. -/
 theorem no_global_ordering_of_unbounded_potential
     {X : Type*} [MeasurableSpace X] (φ : Potential X)
     (hbelow : ∀ a : ℝ, ∃ x : X, φ x < a) :
-    ¬Nonempty (MeasurableStepOrdering ℕ ℕ X φ) := by
+    ¬∃ R : MeasurableStepOrdering ℕ ℕ X φ, R.domain = Set.univ := by
   classical
-  rintro ⟨R⟩
+  rintro ⟨R, hdomain⟩
   let mark : ℕ → X := fun n => Classical.choose (hbelow (-(n : ℝ)))
   have hmark (n : ℕ) : φ (mark n) < -(n : ℝ) :=
     Classical.choose_spec (hbelow (-(n : ℝ)))
   let ξ : Step ℕ X := fun n => some (mark n)
   let a : ℝ := value' ((R ξ).map φ) 0
   obtain ⟨n, hn⟩ := exists_nat_gt (-a)
-  obtain ⟨j, hj⟩ := R.covers ξ n (mark n) rfl
+  obtain ⟨j, hj⟩ := R.covers ξ (by rw [hdomain]; trivial) n (mark n) rfl
   have hs : survive ((R ξ).map φ) j := by
     simp [Step.map, hj, survive]
-  have hm := orderedSteps_value_mono ((R ξ).map φ) (R.isOrderedBy ξ) (Nat.zero_le j) hs
+  have hm := orderedSteps_value_mono ((R ξ).map φ) (R.isOrderedBy ξ (by rw [hdomain]; trivial)) (Nat.zero_le j) hs
   have ha : a ≤ φ (mark n) := by
     simpa [a, Step.map, hj, value'] using hm
   have := hmark n
@@ -32,7 +32,7 @@ theorem no_global_ordering_of_unbounded_potential
 
 /-- The identity potential used for physical real displacements has this obstruction. -/
 theorem no_real_ordering :
-    ¬Nonempty (MeasurableStepOrdering ℕ ℕ ℝ realPotential) := by
+    ¬∃ R : MeasurableStepOrdering ℕ ℕ ℝ realPotential, R.domain = Set.univ := by
   apply no_global_ordering_of_unbounded_potential
   intro a
   exact ⟨a - 1, by simp only [realPotential, id_eq]; linarith⟩
@@ -41,7 +41,7 @@ theorem no_real_ordering :
 theorem no_affine_ordering (θ v : ℝ) (hθ : 0 < θ) :
     let φ : Potential ℝ := ⟨fun x => θ * (x - v),
       measurable_const.mul (measurable_id.sub_const v)⟩
-    ¬Nonempty (MeasurableStepOrdering ℕ ℕ ℝ φ) := by
+    ¬∃ R : MeasurableStepOrdering ℕ ℕ ℝ φ, R.domain = Set.univ := by
   apply no_global_ordering_of_unbounded_potential
   intro a
   refine ⟨(a - 1) / θ + v, ?_⟩

@@ -7,7 +7,8 @@ Authors: WANG Yiyang
 module
 
 public import Probability.BranchingRandomWalk.Step.Field.Basic
-public import Probability.BranchingRandomWalk.Step.Ordering.Realization
+public import Probability.BranchingRandomWalk.Step.Ordering.Law
+public import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.Basic
 public import Probability.BranchingRandomWalk.Tree.Filtration
 
 /-!
@@ -24,6 +25,11 @@ subtrees under the nodewise slot permutations is a separate tree-level
 construction.
 
 ## Public declarations
+
+* `StepLaw.field_ae_domain` lifts the legal domain to all countably many roots
+  and addresses. `StepLaw.field_map_ordering` identifies the coordinatewise
+  ordered product-field law using Mathlib infinite-product pushforwards.
+  This law identity does not relabel genealogical addresses.
 
 * `StepField.IsMeasurablyOrderable` requires every node's random step to admit
   a measurable ordered realization with the same slot type and potential.
@@ -217,5 +223,40 @@ theorem MeasurableStepOrdering.firstFrontier_measurable
       (fun field => R.first? (field u)) at h
     simpa [hu] using h
   · simp [MeasurableStepOrdering.firstFrontier, hu]
+
+/-- The legal ordering domain holds at every raw forest address almost surely. -/
+theorem StepLaw.field_ae_domain
+    {Root ι κ X : Type*} [Countable Root] [Countable ι]
+    [MeasurableSpace X] [LT κ] (L : StepLaw ι κ X) [IsProbabilityMeasure L.raw] :
+    ∀ᵐ field ∂RootIndexed.stepFieldLaw (Root := Root) L.raw,
+      ∀ r u, field r u ∈ L.ordering.domain := by
+  apply RootIndexed.stepFieldLaw_ae_all_of_measure_one L.ordering.measurableSet_domain
+  simpa using (ae_mem_iff_measure_eq
+    L.ordering.measurableSet_domain.nullMeasurableSet).mp L.ae_domain
+
+/-- Applying the local ordering at each fixed address pushes the independent
+raw field law to the ordered field law. This is a coordinatewise law identity,
+not a relabeling of descendant addresses. -/
+theorem StepLaw.field_map_ordering
+    {Root α X : Type*} [MeasurableSpace X] [LT α]
+    (L : StepLaw α α X) [IsProbabilityMeasure L.raw] :
+    (RootIndexed.stepFieldLaw (Root := Root) L.raw).map
+        (fun field r u => L.ordering (field r u)) =
+      RootIndexed.stepFieldLaw (Root := Root) L.sorted := by
+  unfold RootIndexed.stepFieldLaw ProbabilityTheory.BranchingProcess.offspringFieldLaw
+    StepLaw.sorted
+  rw [Measure.infinitePi_map_pi
+    (μ := fun _ : Root => Measure.infinitePi
+      (fun _ : TreeNode α => L.raw))
+    (f := fun (_ : Root) (field : Combinatorics.Branching.StepField α X) u =>
+      L.ordering (field u))
+    (hf := fun _ => Measurable.of_eval fun u =>
+      L.ordering.measurable_ordered.comp (measurable_pi_apply u))]
+  congr 1
+  funext r
+  exact Measure.infinitePi_map_pi
+    (μ := fun _ : TreeNode α => L.raw)
+    (f := fun _ : TreeNode α => L.ordering.ordered)
+    (hf := fun _ => L.ordering.measurable_ordered)
 
 end ProbabilityTheory.BranchingRandomWalk

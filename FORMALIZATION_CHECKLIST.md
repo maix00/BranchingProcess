@@ -9,16 +9,14 @@ Moving an unresolved item to that snapshot does not discharge it.
 
 ## Selected branching-random-walk endpoint and speed theorems
 
-**Model-instantiation blocker:** the endpoint/speed entries using `StepLaw`
-are checked conditional declarations. The current globally quantified
-`MeasurableStepOrdering` cannot exist for identity or positive affine potentials
-on all countable real configurations. This obstruction is proved in
-`BranchingProcessTest/Branching/StepOrderingDomain.lean`; see the
-[domain and affine-transport audit](docs/architecture/NONCENTERED_SPEED_AUDIT.md).
-The new ranked ordering construct is proved on the lower-finite domain, with
-measurability and full point-measure preservation. `StepLaw` still needs the
-single-interface migration before those declarations can be counted
-as nonvacuous theorems about the usual raw real-displacement model.
+**Model-instantiation status:** the single `MeasurableStepOrdering` now carries
+a measurable legal domain; all correctness holds there, and `StepLaw` requires
+that domain μ-a.e. `StepLaw.ranked` gives a concrete instance from a.e.
+lower-finite keys, in particular from finite Laplace expectation. Its
+coordinatewise field law and simultaneous raw-field domain are proved. The
+[domain and affine-transport audit](docs/architecture/NONCENTERED_SPEED_AUDIT.md)
+keeps the remaining whole-tree/selected-process affine covariance separate;
+the physical noncentered speed formula is not claimed from this local repair.
 
 Paths below are relative to `Probability/BranchingRandomWalk/Selection/NSelection/`.
 Write $c=\pi^2\sigma^2/2$, $L_n=\log N_n$ and $H_n/L_n^3\to t>0$.
@@ -31,7 +29,7 @@ Write $c=\pi^2\sigma^2/2$, $L_n=\log N_n$ and $H_n/L_n^3\to t>0$.
 | Theorem 1.2: speed existence | Supercriticality, nonempty offspring, boundary normalization and leftmost first moment (the logarithmic formula derives supercriticality from its stronger nondegenerate spinal hypotheses) | Proved: `Frontier/AsymptoticSpeed/InitialPopulation/Speed/CapacityHit.lean` | Almost-sure and $L^1$ speed for every deterministic nonempty initial cloud of size at most capacity. |
 | Theorem 1.2: logarithmic speed | Centered positive finite spinal variance, boundary/nonempty assumptions, leftmost first moment and weak spinal tail (supercriticality derived); $L_N^2v_N\to c$ | Proved: `Frontier/AsymptoticSpeed/Limit/Speed.lean` | Original fourth-moment/Cauchy–Schwarz route: `LiteratureProofTest/Wang2026AsymptoticSpeed/Speed/FourthMoment.lean`. Historical first-moment variant is separately labeled, not identified with every line of the dissertation. |
 | Mallein weak-tail endpoint strengthening, arXiv:1503.03762v2, condition (1.9) | $0<a\le1$ has polynomial tails and probability convergence; **all $0\le a\le1$ have $L^1$ and expectation convergence** under nonempty normalized offspring, weak reproductive tail, centered positive finite spinal variance and the leftmost positive first moment | Proved: `EndpointDeviation/Endpoint/Sequence/FiniteVariance.lean`, `FirstMoment/Basic.lean` | Actual cutoff and MRCA estimates are in `docs/architecture/SPINAL_WEIGHT_TAIL_AUDIT.md`; no finite cross weight or separate supercriticality is imposed. |
-| Noncentered physical-law speed | **Open ordering-domain repair and transport interface, not a new moment strengthening:** for given θ>0 and v*, normalized Y=θ(X−v*) should yield `(log N)²(v_N−v*)→π²σ_Y²/(2θ)` with a.s./L¹ original-process speed. The centered core is proved, but actual selected-population, initial-cloud and law covariance are not yet connected. No extra neighborhood exponential moment or ψ differentiability belongs in the base statement. | [Physical-law assumptions, available owners and three-stage transport plan](docs/architecture/NONCENTERED_SPEED_AUDIT.md) | No inverse-defined numerical endpoint is counted as the actual original model. |
+| Noncentered physical-law speed | **Open affine process/law transport, not a new moment strengthening:** for given θ>0 and v*, normalized Y=θ(X−v*) should yield `(log N)²(v_N−v*)→π²σ_Y²/(2θ)` with a.s./L¹ original-process speed. The centered core is proved, but actual selected-population, initial-cloud and law covariance are not yet connected. No extra neighborhood exponential moment or ψ differentiability belongs in the base statement. | [Physical-law assumptions, available owners and three-stage transport plan](docs/architecture/NONCENTERED_SPEED_AUDIT.md) | No inverse-defined numerical endpoint is counted as the actual original model. |
 | Strictness and independence examples | Weak tail with infinite cross weight; weak tail with infinite raw leftmost first moment; weak tail with infinite spinal mark square | Proved: `Probability/BranchingRandomWalk/Examples/SpinalWeight.lean`, `LeftmostMoment.lean`, `SpinalMarkMoment.lean` | Three different examples; one does not establish the other independence claims. |
 
 WANG Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite
@@ -82,7 +80,7 @@ The entry is `Probability/Process/RandomWalk/SmallDeviation/Mogulskii/Theorems.l
 
 | Result family | Current status / essential scope | Owner / evidence |
 | --- | --- | --- |
-| Measurable complete offspring ordering | **Proved:** native totalized first-N prefixes produce a measurable rank enumeration on every lower-finite potential/old-slot domain, unique full raw-slot coverage, no gaps, finite termination, and complete point-measure preservation including repeated marks. Off-domain output is empty. Arbitrary measurable marks; no law, moment, nonempty or extra selection hypothesis. Finite expected exponential weight at any negative parameter supplies the domain a.e.; no normalization is needed, and finite weight lifts to every countably indexed field coordinate. The globally quantified old `StepLaw` interface is unchanged. | `Combinatorics/Selection/NSelection/Enumeration.lean`, `MeasureTheory/Selection/NSelection/Enumeration.lean`, `Combinatorics/BranchingWalk/Step/Ordering/Ranked.lean`; regression `BranchingProcessTest/Branching/RankedStepOrdering.lean` |
+| Measurable complete offspring ordering | **Proved:** native totalized first-N prefixes produce a measurable rank enumeration on every lower-finite potential/old-slot domain, unique full raw-slot coverage, no gaps, finite termination, and complete point-measure preservation including repeated marks. Off-domain output is empty. Arbitrary measurable marks; no law, moment, nonempty or extra selection hypothesis. Finite expected exponential weight at any negative parameter supplies the domain a.e.; no normalization is needed, and finite weight lifts to every countably indexed field coordinate. The single `StepLaw` interface now uses a measurable full-measure legal domain and has the canonical ranked constructor; simultaneous field-domain validity and coordinatewise field-law transport are proved. | `Combinatorics/Selection/NSelection/Enumeration.lean`, `MeasureTheory/Selection/NSelection/Enumeration.lean`, `Combinatorics/BranchingWalk/Step/Ordering/Ranked.lean`; regression `BranchingProcessTest/Branching/RankedStepOrdering.lean` |
 | General state-update branching | Constructed generation and tree laws, deterministic/stopped-generation conditional descendant laws; the state-space and countable-address assumptions stay explicit | `Probability/BranchingProcess/State/`; historical dependency/source comparison in the architecture audit snapshot |
 | Strong branching at optional lines, including multiple roots | Canonical discrete state-tree result under its displayed line, information, frontier and integrability assumptions; no blanket claim for every published stopping-line convention | `Probability/BranchingProcess/State/StrongBranching.lean`; `Probability/Process/Tree/Line/` owns information conditions |
 | Doob iteration and finite-path law | General kernel transform, iterated transitions, path density and positive-state restriction | `Probability/Kernel/DoobTransform/`; spine realizations call these owners |

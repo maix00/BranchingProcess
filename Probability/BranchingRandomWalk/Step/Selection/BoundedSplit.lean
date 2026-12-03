@@ -104,8 +104,9 @@ theorem exists_positive_selectedSplit
     Offspring.measure_pos_childCount_ge_two_of_expectedChildCount_gt_one
       L.raw hmean
   apply lt_of_lt_of_le hraw
-  apply measure_mono
-  intro ξ hξ
+  apply measure_mono_ae
+  filter_upwards [L.ae_domain] with ξ hvalid
+  intro hξ
   change 2 ≤ ξ.childCount at hξ
   have hcountCast :
       ((L.ordering ξ).childCount : ℝ≥0∞) =
@@ -115,7 +116,7 @@ theorem exists_positive_selectedSplit
           stepPointMeasure (L.ordering ξ) Set.univ :=
         (stepPointMeasure_univ _).symm
       _ = stepPointMeasure ξ Set.univ := congrArg
-        (fun m : Measure X => m Set.univ) (L.sorted_pointMeasure ξ)
+        (fun m : Measure X => m Set.univ) (L.sorted_pointMeasure ξ hvalid)
       _ = (ξ.childCount : ℝ≥0∞) := stepPointMeasure_univ _
   have hcount : (L.ordering ξ).childCount = ξ.childCount := by
     exact_mod_cast hcountCast

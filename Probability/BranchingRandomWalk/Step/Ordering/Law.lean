@@ -19,13 +19,16 @@ import Probability.RandomMeasure.ExponentialTilt
 
 A raw child law is never assumed to use ordered slots. A `StepLaw` stores an
 abstract mark law, a measurable real potential, and deterministic measurable
-code that lists every realized child increasingly by that potential. Indexed
+code whose legal domain has full raw-law measure and which lists every child
+there increasingly by that potential. Indexed
 variables are read only after applying this code.
 
 ## Public declarations
 
 * `StepLaw` packages the raw child law, its real-valued potential, and the
-  deterministic measurable ordering rule. `StepLaw.sorted` pushes the raw
+  deterministic measurable ordering rule and its a.e. legal-domain proof.
+  `StepLaw.ranked` instantiates this single interface from any raw law supported
+  a.e. on lower-finite keys. `StepLaw.sorted` pushes the raw
   law to ordered child slots; `StepLaw.sortedPotentialImage` then maps every
   child mark through the potential. The two corresponding
   `isProbabilityMeasure` instances preserve probability laws.
@@ -35,8 +38,8 @@ variables are read only after applying this code.
   coordinate maps measurable.
 * `StepLaw.sorted_orderedBy` states that the ordered law assigns its full mass
   to steps ordered by the potential, and `StepLaw.sorted_pointMeasure` gives
-  pointwise equality of child point measures. `StepLaw.nonempty_ordering_iff`
-  preserves nonemptiness pointwise; `sorted_nonemptySupport` transfers its
+  equality of child point measures on the legal domain. `StepLaw.nonempty_ordering_iff`
+  preserves nonemptiness on that domain; `sorted_nonemptySupport` transfers its
   probability through the ordered law. The real-valued image satisfies
   `sortedPotentialImage_nonemptySupport` and
   `sortedPotentialImage_orderedBy`.
@@ -69,6 +72,19 @@ structure StepLaw (ι κ X : Type*) [MeasurableSpace X] [LT κ] where
   potential : Potential X
   raw : Measure (Combinatorics.Branching.Step ι X)
   ordering : MeasurableStepOrdering ι κ X potential
+  ae_domain : ∀ᵐ ξ ∂raw, ξ ∈ ordering.domain
+
+/-- A raw law supported almost surely on lower-finite potential/old-slot keys
+has its canonical complete rank ordering. Finite exponential expectation is one
+sufficient source of this premise, not an additional requirement. -/
+noncomputable def StepLaw.ranked {X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ℕ X))
+    (h : ∀ᵐ ξ ∂μ, Combinatorics.Selection.NSelection.IsLowerFiniteBy
+      (ξ.potentialValue' φ) (support ξ)) : StepLaw ℕ ℕ X where
+  potential := φ
+  raw := μ
+  ordering := MeasurableStepOrdering.ranked φ
+  ae_domain := h
 
 noncomputable def StepLaw.sorted {ι κ X : Type*} [MeasurableSpace X] [LT κ]
     (L : StepLaw ι κ X) : Measure (Combinatorics.Branching.Step κ X) :=
@@ -126,17 +142,15 @@ theorem StepLaw.sorted_orderedBy
       {ξ : Combinatorics.Branching.Step κ X | ξ.IsOrderedBy L.potential}) :
     L.sorted {ξ | ξ.IsOrderedBy L.potential} = L.raw Set.univ := by
   rw [StepLaw.sorted, Measure.map_apply L.ordering.measurable_ordered hmeas]
-  have hpre : L.ordering ⁻¹' {ξ | ξ.IsOrderedBy L.potential} = Set.univ := by
-    ext ξ
-    simp only [Set.mem_preimage, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
-    exact L.ordering.isOrderedBy ξ
-  rw [hpre]
+  apply measure_congr
+  filter_upwards [L.ae_domain] with ξ hξ
+  exact iff_of_true (L.ordering.isOrderedBy ξ hξ) (Set.mem_univ ξ)
 
 theorem StepLaw.sorted_pointMeasure
     {ι κ X : Type*} [MeasurableSpace X] [LT κ]
-    (L : StepLaw ι κ X) (ξ : Combinatorics.Branching.Step ι X) :
+    (L : StepLaw ι κ X) (ξ : Combinatorics.Branching.Step ι X) (hξ : ξ ∈ L.ordering.domain) :
     stepPointMeasure (L.ordering ξ) = stepPointMeasure ξ :=
-  L.ordering.pointMeasure_ordered ξ
+  L.ordering.pointMeasure_ordered ξ hξ
 
 private theorem measurable_ennreal_childCount
     {α Y : Type*} [Countable α] [MeasurableSpace Y] :
@@ -158,13 +172,13 @@ theorem StepLaw.lintegral_childCount_sortedPotentialImage
   rw [StepLaw.sorted, lintegral_map
     (f := fun ξ : Step κ X => (ξ.childCount : ℝ≥0∞)) measurable_ennreal_childCount
     L.ordering.measurable_ordered]
-  apply lintegral_congr
-  intro ξ
-  rw [← stepPointMeasure_univ, L.sorted_pointMeasure ξ, stepPointMeasure_univ]
+  apply lintegral_congr_ae
+  filter_upwards [L.ae_domain] with ξ hξ
+  rw [← stepPointMeasure_univ, L.sorted_pointMeasure ξ hξ, stepPointMeasure_univ]
 
 theorem StepLaw.nonempty_ordering_iff
     {ι κ X : Type*} [MeasurableSpace X] [LT κ]
-    (L : StepLaw ι κ X) (ξ : Combinatorics.Branching.Step ι X) :
+    (L : StepLaw ι κ X) (ξ : Combinatorics.Branching.Step ι X) (hξ : ξ ∈ L.ordering.domain) :
     L.ordering ξ ∈ nonemptySupport ↔ ξ ∈ nonemptySupport := by
   constructor
   · intro hord
@@ -172,10 +186,10 @@ theorem StepLaw.nonempty_ordering_iff
     have hzero : stepPointMeasure ξ = 0 :=
       (stepPointMeasure_eq_zero_iff ξ).2 hraw
     have hordzero : stepPointMeasure (L.ordering ξ) = 0 := by
-      rw [L.sorted_pointMeasure ξ, hzero]
+      rw [L.sorted_pointMeasure ξ hξ, hzero]
     exact (stepPointMeasure_eq_zero_iff (L.ordering ξ)).1 hordzero hord
   · rintro ⟨j, y, hj⟩
-    obtain ⟨i, hi⟩ := L.ordering.covers ξ j y hj
+    obtain ⟨i, hi⟩ := L.ordering.covers ξ hξ j y hj
     exact ⟨i, y, hi⟩
 
 theorem StepLaw.sorted_nonemptySupport
@@ -184,9 +198,9 @@ theorem StepLaw.sorted_nonemptySupport
     L.sorted nonemptySupport = L.raw nonemptySupport := by
   rw [StepLaw.sorted, Measure.map_apply L.ordering.measurable_ordered
     nonemptySupport_measurable]
-  congr 1
-  ext ξ
-  exact L.nonempty_ordering_iff ξ
+  apply measure_congr
+  filter_upwards [L.ae_domain] with ξ hξ
+  exact L.nonempty_ordering_iff ξ hξ
 
 theorem StepLaw.sortedPotentialImage_nonemptySupport
     {ι κ X : Type*} [MeasurableSpace X] [Countable κ] [LT κ]
@@ -235,22 +249,22 @@ theorem Step.totalPotentialWeight_map
 theorem StepLaw.pointMeasureFunctional_ordering
     {ι κ X Y : Type*} [MeasurableSpace X] [LT κ]
     (L : StepLaw ι κ X) (F : Measure X → Y)
-    (ξ : Combinatorics.Branching.Step ι X) :
+    (ξ : Combinatorics.Branching.Step ι X) (hξ : ξ ∈ L.ordering.domain) :
     F (stepPointMeasure (L.ordering ξ)) = F (stepPointMeasure ξ) := by
-  rw [L.sorted_pointMeasure ξ]
+  rw [L.sorted_pointMeasure ξ hξ]
 
 theorem StepLaw.totalChildWeight_ordering
     {ι κ : Type*} [LT κ] (L : StepLaw ι κ ℝ)
-    (ξ : Combinatorics.Branching.Step ι ℝ) :
+    (ξ : Combinatorics.Branching.Step ι ℝ) (hξ : ξ ∈ L.ordering.domain) :
     totalChildWeight (L.ordering ξ) = totalChildWeight ξ := by
   rw [← lintegral_stepPointMeasure_exp (L.ordering ξ),
-    ← lintegral_stepPointMeasure_exp ξ, L.sorted_pointMeasure ξ]
+    ← lintegral_stepPointMeasure_exp ξ, L.sorted_pointMeasure ξ hξ]
 
 /-- The complete exponential potential weight is invariant under the
 ordering rule because the rule preserves the child's point measure. -/
 theorem StepLaw.totalPotentialWeight_ordering
     {ι κ X : Type*} [MeasurableSpace X] [LT κ]
-    (L : StepLaw ι κ X) (ξ : Combinatorics.Branching.Step ι X) :
+    (L : StepLaw ι κ X) (ξ : Combinatorics.Branching.Step ι X) (hξ : ξ ∈ L.ordering.domain) :
     totalPotentialWeight L.potential (-1) (L.ordering ξ) =
       totalPotentialWeight L.potential (-1) ξ := by
   calc
@@ -262,7 +276,7 @@ theorem StepLaw.totalPotentialWeight_ordering
           (L.ordering ξ) (f := fun _ => (1 : ENNReal)) measurable_const).symm
     _ = ∫⁻ x, ProbabilityTheory.RandomMeasure.exponentialWeight
           L.potential (-1) x ∂stepPointMeasure ξ := by
-      rw [L.sorted_pointMeasure ξ]
+      rw [L.sorted_pointMeasure ξ hξ]
     _ = totalPotentialWeight L.potential (-1) ξ := by
       simpa [totalPotentialWeight] using
         (lintegral_stepPointMeasure_potential L.potential (-1) ξ
@@ -283,9 +297,9 @@ theorem StepLaw.sorted_hasBoundaryNormalization
     (∫⁻ ξ, totalPotentialWeight L.potential (-1)
         (L.ordering ξ) ∂L.raw) =
       ∫⁻ ξ, totalPotentialWeight L.potential (-1) ξ ∂L.raw := by
-        apply lintegral_congr
-        intro ξ
-        exact L.totalPotentialWeight_ordering ξ
+        apply lintegral_congr_ae
+        filter_upwards [L.ae_domain] with ξ hξ
+        exact L.totalPotentialWeight_ordering ξ hξ
     _ = 1 := h
 
 /-- Projecting the ordered offspring law through its potential preserves the
@@ -338,7 +352,7 @@ private lemma totalPotentialWeight_sq_eq_diagonal_add_cross
 
 private lemma StepLaw.diagonalWeight_ordering
     {ι κ X : Type*} [MeasurableSpace X] [LT κ] (L : StepLaw ι κ X)
-    (ξ : Step ι X) :
+    (ξ : Step ι X) (hξ : ξ ∈ L.ordering.domain) :
     totalPotentialWeight L.potential (-2) (L.ordering ξ) =
       totalPotentialWeight L.potential (-2) ξ := by
   calc
@@ -348,7 +362,7 @@ private lemma StepLaw.diagonalWeight_ordering
             (lintegral_stepPointMeasure_potential L.potential (-2) (L.ordering ξ)
               (f := fun _ => (1 : ENNReal)) measurable_const).symm
     _ = ∫⁻ x, ProbabilityTheory.RandomMeasure.exponentialWeight L.potential (-2) x
-        ∂stepPointMeasure ξ := by rw [L.sorted_pointMeasure ξ]
+        ∂stepPointMeasure ξ := by rw [L.sorted_pointMeasure ξ hξ]
     _ = _ := by
       simpa [totalPotentialWeight] using
         (lintegral_stepPointMeasure_potential L.potential (-2) ξ
@@ -382,10 +396,11 @@ theorem StepLaw.sortedPotentialImage_hasFiniteCrossWeight
   rw [StepLaw.sorted, lintegral_map (crossPotentialWeight_measurable L.potential (-1))
     L.ordering.measurable_ordered]
   refine (lintegral_congr_ae ?_).trans_ne hcross
-  filter_upwards [hboundary.ae_totalPotentialWeight_ne_top L.potential L.raw] with ξ hfinite
+  filter_upwards [hboundary.ae_totalPotentialWeight_ne_top L.potential L.raw,
+    L.ae_domain] with ξ hfinite hξ
   have hraw := totalPotentialWeight_sq_eq_diagonal_add_cross L.potential ξ
   have hordered := totalPotentialWeight_sq_eq_diagonal_add_cross L.potential (L.ordering ξ)
-  rw [L.totalPotentialWeight_ordering ξ, L.diagonalWeight_ordering ξ] at hordered
+  rw [L.totalPotentialWeight_ordering ξ hξ, L.diagonalWeight_ordering ξ hξ] at hordered
   have hdiag : totalPotentialWeight L.potential (-2) ξ ≠ ∞ := by
     intro htop
     apply ENNReal.pow_ne_top hfinite

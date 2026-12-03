@@ -1,5 +1,5 @@
 import Probability.BranchingRandomWalk.Step.Field.FiniteWeight
-import Combinatorics.BranchingWalk.Step.Ordering.Ranked
+import Probability.BranchingRandomWalk.Step.Ordering.Field
 import Mathlib.Tactic.Linarith
 
 open MeasureTheory Combinatorics.Branching ProbabilityTheory.BranchingRandomWalk
@@ -25,9 +25,27 @@ example {Root X : Type*} [Countable Root] [MeasurableSpace X]
       ∀ r u, totalPotentialWeight φ (-β) (field r u) ≠ ∞ :=
   RootIndexed.stepFieldLaw_all_finitePotentialWeight φ μ (-β) h
 
+-- Actual single StepLaw construction from finite Laplace expectation, and
+-- simultaneous lawfulness at every root/address of its raw forest.
+example {Root X : Type*} [Countable Root] [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ℕ X)) [IsProbabilityMeasure μ]
+    (β : ℝ) (hβ : 0 < β)
+    (h : (∫⁻ ξ, totalPotentialWeight φ (-β) ξ ∂μ) ≠ ∞) :
+    let L := StepLaw.ranked φ μ
+      (ae_lowerFinite_of_finite_exponentialWeight φ μ (by linarith) h)
+    ∀ᵐ field ∂RootIndexed.stepFieldLaw (Root := Root) μ,
+      ∀ r u, field r u ∈ L.ordering.domain := by
+  let L := StepLaw.ranked φ μ
+    (ae_lowerFinite_of_finite_exponentialWeight φ μ (by linarith) h)
+  haveI : IsProbabilityMeasure L.raw := ‹IsProbabilityMeasure μ›
+  exact L.field_ae_domain
+
 #print axioms ProbabilityTheory.BranchingRandomWalk.ae_totalPotentialWeight_ne_top
 #print axioms ProbabilityTheory.BranchingRandomWalk.ae_lowerFinite_of_finite_exponentialWeight
 #print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.stepFieldLaw_all_finitePotentialWeight
 #print axioms Combinatorics.Branching.finite_realized_children_potential_below
 
 end BranchingProcessTest.FiniteWeightDomain
+
+#print axioms ProbabilityTheory.BranchingRandomWalk.StepLaw.field_ae_domain
+#print axioms ProbabilityTheory.BranchingRandomWalk.StepLaw.field_map_ordering

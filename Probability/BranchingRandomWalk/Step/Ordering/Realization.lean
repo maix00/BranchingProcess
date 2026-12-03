@@ -10,13 +10,18 @@ public import Probability.BranchingRandomWalk.Step.Presentation.Basic
 public import Probability.BranchingRandomWalk.Step.PointMeasure.Basic
 public import Combinatorics.BranchingWalk.Step.Ordering.MeasureInvariance
 public import Combinatorics.BranchingWalk.Step.Ordering.ByPotential
+public import Combinatorics.BranchingWalk.Step.Ordering.Ranked
+
+import MeasureTheory.Selection.NSelection.Admissible
+import MeasureTheory.Selection.NSelection.ByValue
 
 /-!
 # Measurable ordering of a random branching step
 
 The raw random input is realized as an optional-slot step. A measurably
-orderable random step admits a measurable ordered realization that contains
-every raw child and preserves the complete point measure. The ordered
+orderable random step admits a measurable ordered realization. A deterministic
+rule carries a measurable legal domain: orderedness, child coverage and complete
+point-measure preservation are required on that domain only. The ordered
 realization still has the ordinary deterministic `Step ι X` type;
 `orderedSteps` is its property, not a wrapper type.
 
@@ -25,7 +30,7 @@ leftmost displacement. Pointwise existence of an ordering is insufficient:
 the ordered realization itself must be measurable.
 
 This module only orders one step at a time. Its `covers` field and point
-measure identity do not identify which raw slot supplies an ordered slot when
+measure identity on the domain do not identify which raw slot supplies an ordered slot when
 marks coincide, so they are not a lineage transport. The deterministic
 combinatorial transport is
 `Combinatorics.Branching.StepField.orderingAddress` and
@@ -51,13 +56,16 @@ O&:\operatorname{Step}(\iota,X)\to\operatorname{Step}(\kappa,X),\\
   &=\operatorname{stepPointMeasure}(\xi).
 \end{aligned}\]
 
-The map \(O\) is measurable and \(O(\xi)\) is ordered by \(\phi\).
+These identities and orderedness hold for \(\xi\) in the legal domain.
+The map \(O\) is measurable on the whole raw space; the canonical ranked
+rule returns the empty step outside its lower-finite domain.
 
 ## Public declarations
 
 * `MeasurableStepOrdering` is a measurable map from raw steps to ordered
-  steps, with pointwise orderedness, coverage of every raw child, and equality
-  of the raw and ordered child point measures. `MeasurableStepOrdering.first?`
+  steps with a measurable legal domain; orderedness, child coverage and equality
+  of point measures hold there. `MeasurableStepOrdering.ranked` constructs it
+  from the complete lower-finite rank enumeration. `MeasurableStepOrdering.first?`
   reads its least-slot displacement, and `first?_measurable` proves the
   resulting `Option X`-valued map measurable.
 * `StepPresentation.IsMeasurablyOrderable` expresses the same realization
@@ -96,9 +104,11 @@ structure MeasurableStepOrdering
   ordered : Combinatorics.Branching.Step ι X →
     Combinatorics.Branching.Step κ X
   measurable_ordered : Measurable ordered
-  isOrderedBy : ∀ ξ, (ordered ξ).IsOrderedBy φ
-  covers : ∀ ξ j y, ξ j = some y → ∃ i, ordered ξ i = some y
-  pointMeasure_ordered : ∀ ξ,
+  domain : Set (Combinatorics.Branching.Step ι X)
+  measurableSet_domain : MeasurableSet domain
+  isOrderedBy : ∀ ξ, ξ ∈ domain → (ordered ξ).IsOrderedBy φ
+  covers : ∀ ξ, ξ ∈ domain → ∀ j y, ξ j = some y → ∃ i, ordered ξ i = some y
+  pointMeasure_ordered : ∀ ξ, ξ ∈ domain →
     stepPointMeasure (ordered ξ) = stepPointMeasure ξ
 
 instance {ι κ X : Type*} [MeasurableSpace X] [LT κ] {φ : Potential X} :
@@ -106,6 +116,30 @@ instance {ι κ X : Type*} [MeasurableSpace X] [LT κ] {φ : Potential X} :
       (fun _ => Combinatorics.Branching.Step ι X →
         Combinatorics.Branching.Step κ X) :=
   ⟨MeasurableStepOrdering.ordered⟩
+
+/-- Complete measurable rank ordering on the lower-finite key domain.
+Invalid configurations return the empty step. -/
+noncomputable def MeasurableStepOrdering.ranked
+    {X : Type*} [MeasurableSpace X] (φ : Potential X) :
+    MeasurableStepOrdering ℕ ℕ X φ where
+  ordered := Step.ranked φ
+  measurable_ordered := Step.ranked_measurable φ
+  isOrderedBy := fun ξ _ => Step.ranked_isOrderedBy φ ξ
+  domain := {ξ | Combinatorics.Selection.NSelection.IsLowerFiniteBy
+    (ξ.potentialValue' φ) (support ξ)}
+  measurableSet_domain := by
+    apply Combinatorics.Selection.NSelection.measurableSet_lowerFiniteDomain
+      (fun ξ : Step ℕ X => ξ.potentialValue' φ) support
+    · rw [measurable_set_iff]
+      intro p
+      exact measurableSet_setOfPred.mp (survive_measurableSet p)
+    · exact Combinatorics.Selection.NSelection.measurable_valueKey_lt _
+        (Step.potentialValue'_measurable φ)
+  covers := by
+    intro ξ hξ j y hj
+    obtain ⟨i, hi, _⟩ := Step.ranked_covers φ ξ hξ hj
+    exact ⟨i, hi.2⟩
+  pointMeasure_ordered := Step.ranked_pointMeasure φ
 
 /-- The optional first selected child selected by a deterministic measurable ordering
 rule. -/
@@ -136,16 +170,17 @@ def StepPresentation.IsMeasurablyOrderable
     ∀ ω, stepPointMeasure (T ω) = S.pointMeasure ω
 
 /-- A deterministic measurable ordering rule supplies a measurable ordering
-of every random step by composition. This stronger route preserves the fact
+of a random step taking values in its domain, by composition. This route preserves the fact
 that the ordered observation at a node reads only that node's mark. -/
 theorem MeasurableStepOrdering.random_isMeasurablyOrderable
     {Ω ι κ X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
     [LT κ] {φ : Potential X} (R : MeasurableStepOrdering ι κ X φ)
-    (S : StepPresentation Ω ι X) : S.IsMeasurablyOrderable κ φ := by
+    (S : StepPresentation Ω ι X) (hS : ∀ ω, S ω ∈ R.domain) :
+    S.IsMeasurablyOrderable κ φ := by
   refine ⟨fun ω => R (S ω), R.measurable_ordered.comp S.measurable_toFun,
-    fun ω => R.isOrderedBy (S ω), ?_, fun ω => R.pointMeasure_ordered (S ω)⟩
+    fun ω => R.isOrderedBy (S ω) (hS ω), ?_, fun ω => R.pointMeasure_ordered (S ω) (hS ω)⟩
   intro ω j y hj
-  exact R.covers (S ω) j y hj
+  exact R.covers (S ω) (hS ω) j y hj
 
 /-- An already measurably realized ordered input supplies its own ordering. -/
 theorem StepPresentation.isMeasurablyOrderable_of_isOrdered

@@ -107,17 +107,18 @@ path laws; its endpoint and first-entry formulas are corollaries of
 [`Density/PathPayoff`](Probability/BranchingProcess/Spine/Tree/Density/PathPayoff.lean),
 with no parallel branching-expectation induction.
 
-The selected-BRW endpoint and speed entries above are checked conditional
-statements on `StepLaw`. Its current ordering interface requires a covering
-monotone enumeration for every raw step. A [checked counterexample](BranchingProcessTest/Branching/StepOrderingDomain.lean)
-shows that such data cannot exist for identity or positive affine potentials
-on all countable real steps. The measurable ranked constructor above now supplies complete ordering on the
-lower-finite domain, but `StepLaw` has not yet been migrated to use it. Thus
-these speed/endpoint entries do not yet instantiate the usual raw real-displacement
-model. The [speed audit](docs/architecture/NONCENTERED_SPEED_AUDIT.md)
-records the required ordering-domain repair, followed by actual selected-process
-and law transport under `Y=θ(X−v*)`. The general state-kernel branching and
-stopping-line results do not use this `StepLaw` interface.
+The selected-BRW endpoint and speed entries above use the single `StepLaw`
+interface: its measurable ordering has a legal domain of full raw-law measure.
+[`StepLaw.ranked`](Probability/BranchingRandomWalk/Step/Ordering/Law.lean)
+instantiates it from a.e. lower-finite potential/old-slot keys; a finite Laplace
+expectation at any positive parameter supplies that sorting condition without
+normalization. Child-count, point-measure, exponential-weight and spine-law
+transport use this same domain. Coordinatewise ordering also pushes the raw
+independent field law to the ordered field law. This does not itself relabel
+whole-tree descendants or prove affine covariance of the selected process.
+The [speed audit](docs/architecture/NONCENTERED_SPEED_AUDIT.md) records that
+remaining original-model transport under `Y=θ(X−v*)`. Sorting assumptions,
+fixed-N speed assumptions and critical-correction assumptions remain distinct.
 
 The conditional endpoint and speed declarations follow Theorems 1.1 and 1.2
 (including the first-moment formulation) in Wang Yiyang, *Asymptotic Speed of the N-Branching
