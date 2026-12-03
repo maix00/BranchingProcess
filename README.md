@@ -37,10 +37,12 @@ Complete mathematical proofs remain in this repository. Literature reproductions
 website and simulation sources are separately maintained; no Palomar registration
 is planned.
 
-Horizontal marked stable corridors have the sharp exponential lower rate
-`exp(D Hₙ/κν(aₙ)) ≤ P(survival through Hₙ)` for every
-`D < d C / ((upper−lower)/2)^α`, with the raw clock d and original stable
-escape constant C derived from scalar attraction. The current entry covers
-α<2 with its explicit index-one centering; displacement and mark may be
-correlated. See [StableLower](BranchProc/Probability/Process/RandomWalk/SmallDeviation/Marked/StableLower.lean)
-for all scale and tail hypotheses.
+Horizontal marked stable corridors have eventually positive probability pₙ
+and the full-horizon rate `κν(aₙ) log(pₙ)/Hₙ → d C/((upper−lower)/2)^α`.
+The raw clock d and the original stable escape constant C are derived from
+scalar attraction. The current entry covers α<2 with explicit index-one
+centering; displacement and mark may be correlated. See
+[StableRate](BranchProc/Probability/Process/RandomWalk/SmallDeviation/Marked/StableRate.lean)
+for all scale and tail hypotheses. The unmarked
+[upper bound](BranchProc/Probability/Process/RandomWalk/SmallDeviation/HorizontalTube/StableUpper.lean)
+is uniform over all initial positions and needs no mark-tail hypothesis.

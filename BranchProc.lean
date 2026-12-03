@@ -1447,11 +1447,13 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Horizonta
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Kernel.BlockIteration
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Kernel.DiffusiveReturnLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Scaling
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.StableUpper
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Basic
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.FiniteVarianceLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.PathLawLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableBlocks
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableLower
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableRate
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.FiniteVariance
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.ExplicitRate
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.TerminalLeft.Basic

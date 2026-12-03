@@ -31,3 +31,11 @@ The accepted source checkpoint is 497cf64de4239d2ddaf485d01b95cab12ea90ab4.
 It derives the sharp width coefficient from the existing clock-block theorem,
 using fixed block parameters, margin limits and uniqueness of path laws and
 escape constants. It exports no new probability model or parallel inverse.
+
+`HorizontalTube/StableUpper.lean` reuses the existing arbitrary-block
+Mogul'skii upper estimate at the original source clock; closed intervals
+are controlled uniformly over initial positions without mark conditions.
+`Marked/StableRate.lean` identifies the canonical marginal path law and
+combines this upper bound with `StableLower`, proving positivity before
+the logarithmic limit. It introduces neither a second path law nor a
+parallel independent-block/Portmanteau proof.

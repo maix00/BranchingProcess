@@ -6,6 +6,8 @@ public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.P
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLimit.Block
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableBlocks
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableLower
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableRate
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.StableUpper
 
 open BranchProc BranchProc.ProbabilityTheory
 open BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable
@@ -61,6 +63,35 @@ example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     (by simpa using hD) scale threshold horizon hscale hH hsmall htail
   simpa using h
 
+-- Matching bounds give an actual logarithmic limit, not merely a lower rate.
+example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
+    {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
+    (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
+    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
+    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered (ν.map Prod.fst) B)
+    (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
+    ∃ d : ℝ, 0 < d ∧ ∃ C : ℝ, C < 0 ∧
+      ∀ (scale threshold : ℕ → ℝ) (horizon : ℕ → ℕ),
+        Tendsto scale atTop atTop → (∀ᶠ n in atTop, 0 < horizon n) →
+        Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) /
+          (horizon n : ℝ)) atTop (𝓝 0) →
+        Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) *
+          ν.real {z | threshold n < z.2}) atTop (𝓝 0) →
+        Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) /
+          (horizon n : ℝ) * Real.log ((iidSequenceLaw ν
+            (RandomWalk.SmallDeviation.Marked.corridorEvent
+              (-scale n) (scale n) 0 (threshold n) (horizon n) 0)).toReal))
+          atTop (𝓝 (d * C)) := by
+  obtain ⟨d, hd, _, P, _, C, hEscape, hrate⟩ :=
+    RandomWalk.SmallDeviation.Marked.exists_corridorLogRate_of_stableDomain
+      ν hDOA hStable hα₂ hcenter hcdf
+  refine ⟨d, hd, C, hEscape.negative, ?_⟩
+  intro scale threshold horizon hscale hH hsmall htail
+  have h := hrate (-1) 1 (by norm_num) (by norm_num)
+    scale threshold horizon hscale hH hsmall htail
+  norm_num at h
+  exact h.2
+
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.tendstoInDistribution_normalizedStepBlockPathLaw_of_baseLimit
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.isTightMeasureSet_range_normalizedStepPathLaw_of_stableDomain
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_stableClockProcessLaw_of_stableDomain
@@ -73,3 +104,6 @@ example (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_corridorClockBlockLowerBound_of_stableDomain
 
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_corridorLowerRate_of_stableDomain
+
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube.eventually_closedIntervalProbability_le_exp_of_stableDomain
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_corridorLogRate_of_stableDomain
