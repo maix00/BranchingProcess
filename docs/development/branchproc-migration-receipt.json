@@ -329,6 +329,22 @@
     ".lake/branchproc-palomar-comparator.log": "fddf75e0e9868884077ed5341bf48ecfbc7ab6d57cc7c436df06acbfeabbb1d9",
     ".lake/branchproc-palomar-axioms.log": "0df39b9c82afdef019919a97db91985b8a66288ee79ce704dbb0f18f79126da7",
     ".lake/branchproc-accepted-required.log": "02460d1232b951de295ced4a8968fb09de854de261a365c9ece3c95cceded781",
-    ".lake/branchproc-accepted-literature.log": "0d9971e017ea2cf96f93519ad93029fd454399a8b3a8a797ac67c9ccf5b18390"
+    ".lake/branchproc-accepted-literature.log": "0d9971e017ea2cf96f93519ad93029fd454399a8b3a8a797ac67c9ccf5b18390",
+    ".lake/branchproc-actionlint-before.log": "c3f73cd8e3902273ac92ccea329975eff8ca2e59f31080cb606f929680ff196f",
+    ".lake/branchproc-actionlint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".lake/branchproc-final-tooling.log": "45c14af009c6c1023bddb680a047f718f948c2976238c7087adc12b0a07ba617"
+  },
+  "post_publication_workflow_fix": {
+    "reason": "GitHub rejected the advisory YAML before creating jobs: empty checkout with block after submodule removal.",
+    "files": [
+      ".github/workflows/literature-proofs.yml",
+      "scripts/test_ci_workspace_cache.py"
+    ],
+    "actionlint_returncode": 0,
+    "tooling_returncode": 0,
+    "tooling_tests": 83,
+    "mathematical_sources_changed": false,
+    "remote_pr": "https://github.com/maix00/BranchingProcess/pull/19",
+    "remote_ci": "pending for corrected workflow"
   }
 }

@@ -19,7 +19,6 @@ jobs:
       LEAN_NUM_THREADS: 2
     steps:
       - uses: actions/checkout@v4
-        with:
       - name: Prepare pinned Lean workspace
         id: workspace
         uses: ./.github/actions/prepare-lean

@@ -273,3 +273,10 @@ Keep the frozen thesis-root checkout untouched: do not switch that root to a
 standalone library commit or copy its old Vendor-based Lake configuration back.
 Main publication uses protected PR checks, without force push or changed branch
 protection.
+
+Publication is tracked in [PR #19](https://github.com/maix00/BranchingProcess/pull/19).
+The first remote advisory run was rejected before job creation because its
+checkout retained an empty `with:` after submodule removal. Removing that empty
+block passed native `actionlint` across all workflows and all 83 tooling tests;
+no Lean source or mathematical interface changed. Remote CI for the corrected
+workflow must be observed separately from the successful local receipt.

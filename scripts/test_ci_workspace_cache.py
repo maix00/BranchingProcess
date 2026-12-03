@@ -70,6 +70,8 @@ class WorkspaceCacheTests(unittest.TestCase):
         self.assertIn('run: lake env true', action)
         for file in ['build.yml', 'literature-proofs.yml', 'pages.yml']:
             source = (ROOT / '.github/workflows' / file).read_text()
+            self.assertNotRegex(source, r'with:[ \t]*\n[ \t]*- ',
+                                'checkout must not retain an empty with block')
             self.assertNotIn('submodules: recursive', source)
             self.assertNotIn('Vendor/', source)
             self.assertLess(source.index('name: Prepare pinned Lean workspace'),
