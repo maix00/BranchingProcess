@@ -177,7 +177,7 @@ theorem mem_ofRestartedRealPositionSets_of_path
       let parentRelative := RootIndexed.relativePositionAtGeneration
         initialPosition d (restartAnchor cutoff (k + 1)) k p sample
       have hstep := finite_realized_children_potential_below
-        (φ := potential) (sample p.1 p.2) hpweight (a - parentRelative)
+        (φ := potential) (sample p.1 p.2) (by norm_num) hpweight (a - parentRelative)
       apply hstep.subset
       intro j hj
       refine ⟨hj.1, ?_⟩

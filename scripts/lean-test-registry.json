@@ -2509,6 +2509,15 @@
         "Combinatorics.Branching.Step.ranked_eq_none_iff_of_finite",
         "Combinatorics.Branching.Step.ranked_pointMeasure"
       ]
+    },
+    "BranchingProcessTest/Branching/FiniteWeightDomain.lean": {
+      "category": "required",
+      "declarations": [
+        "ProbabilityTheory.BranchingRandomWalk.ae_totalPotentialWeight_ne_top",
+        "ProbabilityTheory.BranchingRandomWalk.ae_lowerFinite_of_finite_exponentialWeight",
+        "ProbabilityTheory.BranchingRandomWalk.RootIndexed.stepFieldLaw_all_finitePotentialWeight",
+        "Combinatorics.Branching.finite_realized_children_potential_below"
+      ]
     }
   }
 }

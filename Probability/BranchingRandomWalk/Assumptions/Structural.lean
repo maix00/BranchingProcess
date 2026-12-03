@@ -6,7 +6,7 @@ Authors: WANG Yiyang
 
 module
 
-public import Combinatorics.BranchingWalk.Step.Measure.ExponentialWeight
+public import Probability.BranchingRandomWalk.Step.Ordering.Domain
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 
 /-!
@@ -57,9 +57,7 @@ theorem HasBoundaryNormalization.ae_totalPotentialWeight_ne_top
       (∫⁻ ξ, totalPotentialWeight φ (-1) ξ ∂μ) ≠ ∞ := by
     rw [h]
     exact ENNReal.one_ne_top
-  filter_upwards [ae_lt_top
-    (totalPotentialWeight_measurable φ (-1)) hintegral] with ξ hξ
-  exact hξ.ne
+  exact BranchingRandomWalk.ae_totalPotentialWeight_ne_top φ μ (-1) hintegral
 
 /-- Boundary normalization makes the negative-exponential offspring weight
 an integrable real-valued observable after taking `ENNReal.toReal`. This is

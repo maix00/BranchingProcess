@@ -389,3 +389,89 @@ registered for axiom inspection and use only `propext`, `Classical.choice`,
 and `Quot.sound`. `git diff --check` passed. No reference proof was replaced,
 so unchanged advisory literature proofs were not rerun. No dependency pin,
 existing `StepLaw` declaration, thesis source or PDF was changed.
+
+
+## Finite Laplace expectation and the legal domain (2026-12-03)
+
+The deterministic sorting owner has no normalization hypothesis. The existing
+`finite_realized_children_potential_below` is now proved for every exponent
+`θ < 0`, not only `-1`: if `Wθ = Σ exp(θ φ(mark))` is finite, then every
+potential sublevel is finite because each present slot below `R` contributes
+at least `exp(θ R) > 0`. Its existing population/path callers specialize this
+one proof at `θ = -1`.
+
+`Step/Ordering/Domain.lean` supplies the probability-law bridge:
+finite `∫ Wθ dμ` implies `Wθ < ∞` μ-a.e. and hence lower-finite
+potential/old-slot keys μ-a.e. Neither `μ` being a probability measure nor
+nonempty offspring is needed. `HasBoundaryNormalization` now derives its
+finiteness conclusion from this general theorem. The existing field theorem
+also accepts arbitrary `θ` and finite expectation instead of normalization;
+its product-law argument is unchanged. The regression composes the domain
+with `Step.ranked_pointMeasure` for arbitrary measurable marks and measures.
+These reusable statements stay outside `Lemmas`; there is no new ordering-law
+interface and no migration of the impossible global `StepLaw` premise yet.
+
+For original real displacements put `θ = -β`, `β > 0`. A finite real
+`ψ(β) = log E Σ exp(-β X)` supplies this finite exponential expectation;
+no equation `ψ(β) = 0` is needed. The Lean premise uses the nonnegative
+extended integral directly: defining `ψ` by first applying `ENNReal.toReal`
+to an infinite expectation would incorrectly turn that infinity into zero.
+An empty offspring law still has a valid sorting domain although its logarithm
+is `-∞`. Conversely finite exponential weight is sufficient, not necessary
+for lower-finite keys (the existing infinite repeated-mark regression shows
+this).
+
+### Source correspondence and next public-entry boundary
+
+Zhan Shi, *Branching Random Walks*, Lecture Notes in Mathematics 2151 (2015),
+§1.4, Theorem 1.3, printed pp. 7–9, equations (1.5)–(1.6), states the ordinary
+**unselected** BRW result: if `ψ(0) > 0` and `ψ(β) < ∞` for some `β > 0`,
+then on nonextinction `min V_n / n → -inf_{s>0} ψ(s)/s` a.s.
+The author manuscript is available at
+<https://igor-kortchemski.perso.math.cnrs.fr/MAP575/docs/brw.pdf>.
+The displayed proof restricts to nonempty offspring and finite offspring
+mean; it uses the many-to-one formula, Liggett's subadditive result, and
+supercritical embedded block descendants. Its stated full generality requires
+the associated truncation/survival reductions. This audit does not claim those
+reductions have been implemented merely from the restricted displayed proof.
+The attached `BRW.pdf` begins “Fudan University, Fall 2023”; the cached source
+text does not identify its author. It is not attributed to Élie Aïdékon without
+further bibliographic evidence.
+
+Keep these four statements separate:
+
+1. Finite `ψ(β)` supplies a.e. legal sorting, as just proved.
+2. Shi Theorem 1.3 concerns the unselected BRW on survival, not finite-N
+   speed or a log-squared correction.
+3. Finite-N a.s./L¹ speed and the large-N linear limit require separate source
+   checks and original-law interfaces. Finite `ψ(β)` alone does not imply
+   an integrable finite-N speed. For example, let every parent have two
+   children at the same nonnegative displacement `Z`, with `E Z = ∞` and
+   independent families. Then `E Σ exp(-β X) ≤ 2` for all `β > 0`, but
+   for `N = 1` the position is the sum of i.i.d. copies of `Z` and its speed
+   diverges to infinity by applying the strong law to `Z ∧ A` for each `A`.
+   Also, a positive empty-family probability makes a fixed finite-N system
+   eventually extinct: each generation has conditional extinction probability
+   at least `P(empty)^N`. Neither issue is resolved by a finite Laplace value.
+4. The critical correction requires the stronger tangent normalization and
+   centering for `Y = β(X-v*)`, positive finite spine variance, the precise weak
+   tail condition and leftmost positive first moment. Only after those
+   conditions and affine process-law transport are proved can the centered
+   core yield `v_N = v* + π² σY²/(2β (log N)²) + o((log N)^(-2))`.
+   Differentiability formulas for `ψ` are separate corollaries, not implicit
+   additional assumptions of the base statement.
+
+The next interface repair remains law-a.e. sorting correctness with measurable
+empty fallback, reusing `Step.ranked`, before raw-law affine selected-process
+transport. The current round neither strengthens linear-speed assumptions to
+critical ones nor claims the physical speed theorem from the old global
+ordering premise.
+
+Verification: `python3 scripts/check.py --scope full --output-dir
+.lake/finite-laplace-domain-required` completed with exit 0 for all six steps:
+67 tooling tests, the 12,407-task build, visualizers, all 190 Lean regressions
+and their registered axiom audits, imports, and Mathlib style on 1,978 production
+modules. The four printed declarations in the new regression use only
+`propext`, `Classical.choice` and `Quot.sound`. `git diff --check` passed.
+No source-specific proof was replaced; unchanged advisory literature proofs
+were not rerun. Thesis sources, PDFs and dependency pins were not modified.
