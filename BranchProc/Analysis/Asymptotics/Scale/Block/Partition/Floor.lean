@@ -29,6 +29,7 @@ In `Asymptotics.FloorPartition`:
   and `blockStart_eq_cut` give their endpoints and exact total duration.
 * `dist_grid_le_of_mem_cell`: every positive observation in cell j lies
   within 1/m of j/m, including the last step of that cell.
+* `dist_grid_le_of_cut`: the rounded left endpoint has error at most 1/n.
 * `tendsto_length_div_nat`: at fixed m>0, every cell length divided by n
   tends to 1/m. The existing general floor-segment limit is reused.
 
@@ -117,6 +118,28 @@ theorem dist_grid_le_of_mem_cell {m n : ℕ} (hm : 0 < m) (hn : 0 < n)
       rw [abs_of_nonneg (sub_nonneg.mpr hlow)]
       have heq : ((j + 1 : ℕ) : ℝ) / m - (j : ℝ) / m = 1 / (m : ℝ) := by push_cast; ring
       linarith
+
+/-- The rounded left cut differs from its nominal grid point by at most 1/n. -/
+theorem dist_grid_le_of_cut (m : ℕ) {n : ℕ} (hn : 0 < n) (j : ℕ) :
+    dist (Set.projIcc 0 1 zero_le_one ((cut m n j : ℝ) / n))
+      (Set.projIcc 0 1 zero_le_one ((j : ℝ) / m)) ≤ 1 / (n : ℝ) := by
+  have hnR : 0 < (n : ℝ) := by exact_mod_cast hn
+  have hnonneg : 0 ≤ (n : ℝ) * ((j : ℝ) / m) := by positivity
+  have hlo : (cut m n j : ℝ) ≤ (n : ℝ) * ((j : ℝ) / m) := by
+    exact Nat.floor_le hnonneg
+  have hhi : (n : ℝ) * ((j : ℝ) / m) < (cut m n j : ℝ) + 1 :=
+    Nat.lt_floor_add_one _
+  have hle : (cut m n j : ℝ) / n ≤ (j : ℝ) / m :=
+    (div_le_iff₀ hnR).2 (by simpa only [mul_comm] using hlo)
+  have herror : |(cut m n j : ℝ) / n - (j : ℝ) / m| ≤ 1 / (n : ℝ) := by
+    rw [abs_of_nonpos (sub_nonpos.mpr hle)]
+    apply (le_div_iff₀ hnR).2
+    have heq : -((cut m n j : ℝ) / n - (j : ℝ) / m) * n =
+        (n : ℝ) * ((j : ℝ) / m) - cut m n j := by field_simp; ring
+    rw [heq]
+    linarith
+  rw [Subtype.dist_eq, Real.dist_eq]
+  exact (Set.abs_projIcc_sub_projIcc zero_le_one).trans herror
 
 end Asymptotics.FloorPartition
 end

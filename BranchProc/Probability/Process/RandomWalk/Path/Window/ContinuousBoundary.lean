@@ -18,7 +18,7 @@ namespace BranchProc
 
 In `ProbabilityTheory.RandomWalk`:
 
-* `closedGridCorridorEvent` is `f(j/n)≤x+S_j/a_n≤g(j/n)` for all 0≤j≤n.
+* `closedGridCorridorEvent` accepts arbitrary deterministic boundary functions and is `f(j/n)≤x+S_j/a_n≤g(j/n)` for all 0≤j≤n.
 * `measurableSet_closedGridCorridorEvent` proves its measurability.
 * `initial_mem_of_mem_closedGridCorridorEvent` recovers x∈[f(0),g(0)].
 * `eventually_closedGrid_subset_enlargedPath` compares every initial y
@@ -38,7 +38,7 @@ open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
 open scoped _root_.Topology
 
 /-- Full closed grid, with normalized initial position x. -/
-def closedGridCorridorEvent (lower upper : C(unitInterval, ℝ))
+def closedGridCorridorEvent (lower upper : unitInterval → ℝ)
     (scale : ℕ → ℝ) (n : ℕ) (initial : ℝ) : Set (ℕ → ℝ) :=
   {increment | ∀ j : Fin (n + 1),
     lower (Set.projIcc 0 1 zero_le_one ((j : ℝ) / n)) ≤
@@ -46,7 +46,7 @@ def closedGridCorridorEvent (lower upper : C(unitInterval, ℝ))
     initial + (scale n)⁻¹ * AdditivePath.displacement j increment ≤
       upper (Set.projIcc 0 1 zero_le_one ((j : ℝ) / n))}
 
-theorem measurableSet_closedGridCorridorEvent (lower upper : C(unitInterval, ℝ))
+theorem measurableSet_closedGridCorridorEvent (lower upper : unitInterval → ℝ)
     (scale : ℕ → ℝ) (n : ℕ) (initial : ℝ) :
     MeasurableSet (closedGridCorridorEvent lower upper scale n initial) := by
   have hp (j : ℕ) : Measurable (fun increment : ℕ → ℝ =>
@@ -58,7 +58,7 @@ theorem measurableSet_closedGridCorridorEvent (lower upper : C(unitInterval, ℝ
         (measurableSet_le (hp j) measurable_const)
 
 theorem initial_mem_of_mem_closedGridCorridorEvent
-    {lower upper : C(unitInterval, ℝ)} {scale : ℕ → ℝ} {n : ℕ}
+    {lower upper : unitInterval → ℝ} {scale : ℕ → ℝ} {n : ℕ}
     {initial : ℝ} {increment : ℕ → ℝ}
     (h : increment ∈ closedGridCorridorEvent lower upper scale n initial) :
     initial ∈ Set.Icc (lower ⊥) (upper ⊥) := by

@@ -2629,7 +2629,12 @@
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.exists_closedGridCorridorLowerRate_of_stableDomain",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_closedGridProbability_le_exp_of_stableDomain",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.exists_sup_closedGridLogRate_of_stableDomain",
-        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measure_continuousCorridorEvent_le_closedGrid"
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measure_continuousCorridorEvent_le_closedGrid",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Range.eventually_rangeProbability_le_exp_of_stableDomain",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Partition.eventually_closedCellsProbability_le_exp_of_stableDomain",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_variableClosedGridProbability_le_exp_of_stableDomain",
+        "BranchProc.ContinuousMap.eventually_uniformCorridor_outer_sections",
+        "BranchProc.Asymptotics.FloorPartition.dist_grid_le_of_cut"
       ]
     }
   }

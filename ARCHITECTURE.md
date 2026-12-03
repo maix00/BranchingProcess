@@ -32,8 +32,9 @@ It derives the sharp width coefficient from the existing clock-block theorem,
 using fixed block parameters, margin limits and uniqueness of path laws and
 escape constants. It exports no new probability model or parallel inverse.
 
-`HorizontalTube/StableUpper.lean` reuses the existing arbitrary-block
-Mogul'skii upper estimate at the original source clock; closed intervals
+`StableRangeUpper.lean` owns the translation-invariant arbitrary-block
+range upper estimate at the original source clock.
+`HorizontalTube/StableUpper.lean` derives its closed-corridor comparison from it; closed intervals
 are controlled uniformly over initial positions without mark conditions.
 `Marked/StableRate.lean` identifies the canonical marginal path law and
 combines this upper bound with `StableLower`, proving positivity before
@@ -70,7 +71,7 @@ The finite sum uses native interval integration through Integral/Interval/Unifor
 constant-width energy perturbations reuse the existing continuous-boundary energy
 owner. None of these independently reusable facts is hidden in Lemmas.
 
-The unmarked upper comparison uses the native path-class rate. The existing
+The unmarked upper comparison uses the shared variable-horizon range products. The existing
 raw-source normalization now retains its proved clock, and the finite-corridor
 construction retains the scaled stable-law witness instead of discarding it.
 A fixed-constant corollary identifies any given original escape witness by
@@ -100,3 +101,19 @@ subtree laws, MRCA expansion, child continuations and selection. The relative
 exponential-weight identity belongs to deterministic Step/Measure. Its sibling
 budget corollary is for the original reproductive law, with no assumed second
 moment or selected-law normalization.
+
+## Variable-horizon upper comparisons
+
+`SmallDeviation/StablePartitionUpper.lean` combines disjoint range blocks for
+finite closed cells of arbitrary lengths, with no limiting ratio assumption.
+`Mogulskii/Stable/Discrete/FromIncrementLaw/Path/VariableUpper.lean` uses these
+products and native uniform-grid energy sums for continuous limiting boundaries
+and arbitrary outer-approximating boundary functions. It keeps actual endpoints
+and the constant spatial scale at the selected horizon, rather than reading
+`scale (horizon n)`. The old fixed-grid uniform upper is a special case; its
+finite-initial-cover proof is retained independently in Research's UniformStart.
+The generic finite-grid event accepts arbitrary deterministic boundary functions.
+Continuity is required only for the limiting energy comparison, not finite-grid
+measurability. Endpoint rounding is owned by FloorPartition; the uniform outer
+cell geometry belongs to ContinuousMap/Corridor/Partition. These reusable
+mathematical statements do not belong under Lemmas.

@@ -20,6 +20,10 @@ namespace BranchProc
 
 ## Public declarations
 
+* `ContinuousMap.eventually_uniformCorridor_outer_sections` gives
+  f(grid_j)−ε≤f(t) and g(t)≤g(grid_j)+ε when dist(t,grid_j)≤2/m,
+  for every sufficiently fine grid; no separation or differentiability is needed.
+
 * `ContinuousMap.exists_uniformCorridor_partition_margin`: a strictly
   separated continuous corridor and a compact initial interval inside its
   initial section admit a positive ε₀. Every 0<ε<ε₀ gives, on sufficiently
@@ -138,6 +142,28 @@ theorem exists_uniformCorridor_partition_margin
     rw [Real.dist_eq] at hlow hupp
     exact ⟨by linarith [(abs_lt.mp hlow).2, hx.1],
       by linarith [(abs_lt.mp hupp).1, hx.2]⟩
+
+/-- Uniformly fine sample cells give outer bounds for both continuous boundaries. -/
+theorem eventually_uniformCorridor_outer_sections (lower upper : C(unitInterval, ℝ))
+    {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ m : ℕ in atTop, 0 < m ∧ ∀ j : ℕ, ∀ t : unitInterval,
+      dist t (Set.projIcc 0 1 zero_le_one ((j : ℝ) / m)) ≤ 2 / (m : ℝ) →
+      lower (Set.projIcc 0 1 zero_le_one ((j : ℝ) / m)) - ε ≤ lower t ∧
+        upper t ≤ upper (Set.projIcc 0 1 zero_le_one ((j : ℝ) / m)) + ε := by
+  obtain ⟨δL, hδL, hL⟩ := (Metric.uniformContinuous_iff.mp
+    (CompactSpace.uniformContinuous_of_continuous lower.continuous)) ε hε
+  obtain ⟨δU, hδU, hU⟩ := (Metric.uniformContinuous_iff.mp
+    (CompactSpace.uniformContinuous_of_continuous upper.continuous)) ε hε
+  have hsmall : Tendsto (fun m : ℕ => (2 : ℝ) / m) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
+  filter_upwards [eventually_gt_atTop (0 : ℕ),
+    hsmall.eventually (gt_mem_nhds (lt_min hδL hδU))] with m hm hmesh
+  refine ⟨hm, ?_⟩
+  intro j t ht
+  have hl := hL (lt_of_le_of_lt ht (hmesh.trans_le (min_le_left _ _)))
+  have hu := hU (lt_of_le_of_lt ht (hmesh.trans_le (min_le_right _ _)))
+  rw [Real.dist_eq] at hl hu
+  exact ⟨by linarith [(abs_lt.mp hl).1], by linarith [(abs_lt.mp hu).2]⟩
 
 end ContinuousMap
 end

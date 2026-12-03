@@ -48,7 +48,6 @@ private lemma eventually_continuousCorridor_probability_le_exp
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α d C : ℝ} {B scale : ℕ → ℝ}
     {R : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure R]
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     (hd : 0 < d)
     (hclock : Tendsto (fun n : ℕ => stableScaleTime α (ν.map Prod.fst) (B n) / (n : ℝ))
       atTop (𝓝 d)) (hEscape : HasStableProcessEscapeRate α μ R C)
@@ -60,7 +59,7 @@ private lemma eventually_continuousCorridor_probability_le_exp
       iidSequenceLaw ν (continuousCorridorEvent lower upper scale threshold n initial) ≤
         ENNReal.ofReal (Real.exp (D * (n : ℝ) /
           stableScaleTime α (ν.map Prod.fst) (scale n))) := by
-  have h := eventually_closedGridProbability_le_exp_of_stableDomain hsmall hStable hDOA hcdf
+  have h := eventually_closedGridProbability_le_exp_of_stableDomain hsmall hDOA
     hd hclock hEscape lower upper hw hD
   filter_upwards [h] with n hn
   exact (measure_continuousCorridorEvent_le_closedGrid ν lower upper scale threshold n initial).trans
@@ -114,7 +113,7 @@ theorem exists_continuousCorridorLogRate_of_stableDomain
   have hUpperBound : ∀ D > L, ∀ᶠ n : ℕ in atTop,
       probability n ≤ ENNReal.ofReal (Real.exp (D / (κ n / (n : ℝ)))) := by
     intro D hD
-    have h := eventually_continuousCorridor_probability_le_exp ν hDOA hStable hcdf hd hclock
+    have h := eventually_continuousCorridor_probability_le_exp ν hDOA hd hclock
       hEscape lower upper hw left D hD hsmall threshold
     filter_upwards [h] with n hn
     refine (iInf_le _ (⟨left, le_rfl, hlr⟩ : Set.Icc left right)).trans ?_

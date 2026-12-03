@@ -6,6 +6,7 @@ Authors: WANG Yiyang
 
 module
 
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.VariableUpper
 public import BranchProc.Probability.Process.RandomWalk.Path.Window.ContinuousBoundary
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.ContinuousBoundary
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.ClosedGrid
@@ -32,9 +33,11 @@ namespace BranchProc
   initial section contain zero is needed: its midpoint supplies the lower bound.
   Lower and upper estimates share the same escape witness.
 
-This is the finite-initial-cover proof of B. Mallein,
+The variable-horizon range-partition theorem supplies the public upper bound.
+The original finite-initial-cover proof of B. Mallein,
 *N-branching random walk with α-stable spine*, arXiv:1503.03762v2,
-Corollary 2.5, p.5 (published Corollary 2.1, p.372). A finite cover of
+Corollary 2.5, p.5 (published Corollary 2.1, p.372), is independently retained
+in Research. In that proof a finite cover of
 [f(0),g(0)] and enlarged unmarked corridors give the upper bound; starts
 outside that interval give the empty event. The original escape constant
 C (halfwidth one) and raw clock d are retained, rather than identified
@@ -54,9 +57,8 @@ theorem eventually_closedGridProbability_le_exp_of_stableDomain
     {α d C : ℝ} {normalization scale : ℕ → ℝ}
     {R : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure R]
     (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
-    (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
-    (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) (hd : 0 < d)
+    (hd : 0 < d)
     (hclock : Tendsto (fun n : ℕ => stableScaleTime α ν (normalization n) / (n : ℝ))
       atTop (𝓝 d)) (hEscape : HasStableProcessEscapeRate α μ R C)
     (lower upper : C(unitInterval, ℝ)) (hw : ∀ t, lower t < upper t)
@@ -64,81 +66,14 @@ theorem eventually_closedGridProbability_le_exp_of_stableDomain
     ∀ᶠ n : ℕ in atTop, ∀ initial : ℝ,
       iidSequenceLaw ν (closedGridCorridorEvent lower upper scale n initial) ≤
         ENNReal.ofReal (Real.exp (D * (n : ℝ) / stableScaleTime α ν (scale n))) := by
-  classical
-  let K := d * C * 2 ^ α
-  have hc : ContinuousAt (fun ε : ℝ => K * continuousBoundaryRealEnergy α lower
-      (upper + ContinuousMap.const unitInterval (4 * ε))) 0 := by
-    have h := (continuousAt_continuousBoundaryRealEnergy_shift α lower upper hw).comp_of_eq
-      (show ContinuousAt (fun ε : ℝ => 4 * ε) 0 by fun_prop) (by ring : 4 * (0 : ℝ) = 0)
-    exact h.const_mul K
-  have hnear : ∀ᶠ ε : ℝ in 𝓝 0, K * continuousBoundaryRealEnergy α lower
-      (upper + ContinuousMap.const unitInterval (4 * ε)) < D :=
-    hc.tendsto.eventually (gt_mem_nhds (by simpa [K] using hD))
-  obtain ⟨ε, hε, hεD⟩ := hnear.exists_gt
-  let I := Set.Icc (lower ⊥) (upper ⊥)
-  let U (s : I) := Set.Ioo ((s : ℝ) - ε) ((s : ℝ) + ε)
-  obtain ⟨centers, hcover⟩ := isCompact_Icc.elim_finite_subcover U
-    (fun _ => isOpen_Ioo) (by
-      intro y hy
-      exact Set.mem_iUnion.mpr ⟨⟨y, hy⟩, by constructor <;> dsimp [U] <;> linarith⟩)
-  have hκ : Tendsto (fun n => stableScaleTime α ν (scale n)) atTop atTop :=
-    (stableScaleTime_tendsto_atTop_of_stableSlowVariation hStable.alpha_pos hStable.alpha_le_two
-      (hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable
-        (hDOA.isStrictlyAlphaStable_of_zeroCenter hStable))).comp hsmall.tendsto_atTop
-  have hlocal (s : I) : ∀ᶠ n : ℕ in atTop,
-      ∀ initial ∈ U s, iidSequenceLaw ν (closedGridCorridorEvent lower upper scale n initial) ≤
-        ENNReal.ofReal (Real.exp (D * (n : ℝ) / stableScaleTime α ν (scale n))) := by
-    let l := lower - ContinuousMap.const unitInterval ((s : ℝ) + 2 * ε)
-    let u := upper - ContinuousMap.const unitInterval ((s : ℝ) - 2 * ε)
-    have hwidth : ∀ t, l t < u t := by intro t; dsimp [l, u]; linarith [hw t]
-    have hl : l ⊥ < 0 := by dsimp [l]; linarith [s.property.1]
-    have hu : 0 < u ⊥ := by dsimp [u]; linarith [s.property.2]
-    have hE : continuousBoundaryRealEnergy α l u = continuousBoundaryRealEnergy α lower
-        (upper + ContinuousMap.const unitInterval (4 * ε)) := by
-      unfold continuousBoundaryRealEnergy continuousBoundaryDensity
-      congr 1
-      funext t
-      dsimp [l, u]
-      congr 1
-      ring
-    have hRate := continuousBoundary_logRate_of_stableDomain hsmall hStable hDOA hcdf
-      hd hclock hEscape l u hwidth hl hu
-    have hupper := hRate.2.eventually (gt_mem_nhds (by simpa only [hE, K] using hεD))
-    have hcomparison := eventually_closedGrid_subset_enlargedPath lower upper hε scale
-    filter_upwards [hupper, hcomparison, hRate.1, hκ.eventually_gt_atTop 0,
-      eventually_gt_atTop (0 : ℕ)] with n hn hcomp hp hk hnpos
-    intro initial hi
-    let p := iidSequenceLaw ν {increment : ℕ → ℝ |
-      terminalLeftNormalizedStepCadlagPathIcc scale n increment ∈ relativeContinuousBoundaryCorridorSet l u}
-    have hr : 0 < stableScaleTime α ν (scale n) / (n : ℝ) :=
-      div_pos hk (by exact_mod_cast hnpos)
-    have hlog : Real.log p.toReal ≤ D * (n : ℝ) / stableScaleTime α ν (scale n) := by
-      have hmul : Real.log p.toReal * (stableScaleTime α ν (scale n) / (n : ℝ)) ≤ D := by
-        change stableScaleTime α ν (scale n) / (n : ℝ) * Real.log p.toReal < D at hn
-        nlinarith
-      have h := (le_div_iff₀ hr).2 hmul
-      simpa only [div_div_eq_mul_div] using h
-    have hreal := (Real.log_le_iff_le_exp hp).1 hlog
-    have hpn : p ≠ ⊤ := measure_ne_top _ _
-    have hdistance : |initial - (s : ℝ)| < ε := by
-      rw [abs_lt]
-      constructor <;> dsimp [U] at hi <;> linarith [hi.1, hi.2]
-    refine (measure_mono (hcomp s initial hdistance)).trans ?_
-    change p ≤ ENNReal.ofReal (Real.exp (D * (n : ℝ) / stableScaleTime α ν (scale n)))
-    rw [← ENNReal.ofReal_toReal hpn]
-    exact ENNReal.ofReal_le_ofReal hreal
-  have hcommon := centers.eventually_all.2 (fun s _ => hlocal s)
-  filter_upwards [hcommon] with n hn
-  intro initial
-  by_cases hi : initial ∈ I
-  · obtain ⟨s, hs, hsi⟩ := Set.mem_iUnion₂.mp (hcover hi)
-    exact hn s hs initial hsi
-  · have he : closedGridCorridorEvent lower upper scale n initial = ∅ := by
-      apply Set.eq_empty_iff_forall_notMem.mpr
-      intro increment h
-      exact hi (initial_mem_of_mem_closedGridCorridorEvent h)
-    rw [he, measure_empty]
-    exact bot_le
+  have hStable := hEscape.isStableClockProcessLaw.strictlyStable.isAlphaStable
+  have h := eventually_variableClosedGridProbability_le_exp_of_stableDomain ν hDOA hEscape hd
+    hclock lower upper hw (fun _ => lower) (fun _ => upper)
+    (fun ε hε => Eventually.of_forall (fun n t => by linarith))
+    (fun ε hε => Eventually.of_forall (fun n t => by linarith)) hD
+    scale id hsmall.tendsto_atTop (eventually_gt_atTop (0 : ℕ))
+    (tendsto_stableScaleTime_div_of_smallDeviationScale hsmall hStable hDOA)
+  exact h
 
 /-- Mallein v2 Corollary 2.5, with a derived raw-clock constant and the actual full grid. -/
 theorem exists_sup_closedGridLogRate_of_stableDomain
@@ -185,7 +120,7 @@ theorem exists_sup_closedGridLogRate_of_stableDomain
   have hUpperBound : ∀ D > L, ∀ᶠ n : ℕ in atTop,
       probability n ≤ ENNReal.ofReal (Real.exp (D / (κ n / (n : ℝ)))) := by
     intro D hD
-    have h := eventually_closedGridProbability_le_exp_of_stableDomain hsmall hStable hDOA hcdf
+    have h := eventually_closedGridProbability_le_exp_of_stableDomain hsmall hDOA
       hd hclock hEscape lower upper hw hD
     filter_upwards [h] with n hn
     apply iSup_le

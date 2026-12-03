@@ -1460,6 +1460,9 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Horizonta
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Kernel.BlockIteration
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Kernel.DiffusiveReturnLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Scaling
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.StableRangeUpper
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.StablePartitionUpper
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.VariableUpper
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.StableUpper
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Basic
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.FiniteVarianceLower
