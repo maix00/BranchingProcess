@@ -39,7 +39,7 @@ $x\mapsto d^{1/\alpha}x$, and the centering sequence is preserved.
 
 - `BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_source_stable_norming`:
   from attraction along an arbitrary normalization and a positive finite
-  raw-clock limit, obtain a reindexed
+  raw-clock limit, retain that limit and obtain a reindexed
   normalization with unit stable time constant and the corresponding rescaled
   limiting law.
 
@@ -75,6 +75,8 @@ theorem IsInDomainOfAttractionAlong.exists_source_stable_norming
       Tendsto (fun n : ℕ => stableScaleTime α ν (normalization n) / (n : ℝ))
         atTop (nhds d)) :
     ∃ d : ℝ, 0 < d ∧
+      Tendsto (fun n : ℕ => stableScaleTime α ν (normalization n) / (n : ℝ))
+        atTop (nhds d) ∧
       ∃ m : ℕ → ℕ,
         (∀ n, 0 < m n) ∧
         Tendsto (fun n => (m n : ℝ) / (n : ℝ)) atTop (nhds d⁻¹) ∧
@@ -193,7 +195,7 @@ theorem IsInDomainOfAttractionAlong.exists_source_stable_norming
       (limit.map fun x => d ^ (1 / α) * x) inferInstance hmap
       sourceNormalization center := by
     simpa only [Function.comp_def] using hdoa
-  exact ⟨d, hd, m, hmPos, hmratio, sourceNormalization, hnorm, hsourceEq,
+  exact ⟨d, hd, htimeD, m, hmPos, hmratio, sourceNormalization, hnorm, hsourceEq,
     hratioStableSource, hmap, hstable, hdoa'⟩
 
 

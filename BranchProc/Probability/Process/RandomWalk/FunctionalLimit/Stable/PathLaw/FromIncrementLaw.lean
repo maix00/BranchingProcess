@@ -146,7 +146,7 @@ theorem exists_stableClockProcessLaw_of_stableDomain
       tendsto_normalizedStepPathLaw_of_zeroCenter_stableDomain_of_tight hDOA hP htight
   · have hα₂ : α < 2 := lt_of_le_of_ne hStable.alpha_le_two htwo
     have hStrict := hDOA.isStrictlyAlphaStable_of_zeroCenter hStable
-    obtain ⟨d, hd, m, hm, hmratio, B, hnorm, heq, hratio, hmap, hStableB, hDOAB⟩ :=
+    obtain ⟨d, hd, _hclock, m, hm, hmratio, B, hnorm, heq, hratio, hmap, hStableB, hDOAB⟩ :=
       hDOA.exists_source_stable_norming hStable
         (hDOA.exists_pos_tendsto_stableScaleTime_div_of_zeroCenter hStable)
     let q : ℝ := d ^ (1 / α)

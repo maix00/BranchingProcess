@@ -58,3 +58,24 @@ the remaining direct Marked files are peer horizontal/functional interfaces,
 with existing support in the single Lemmas directory. The Killed subject
 has four direct modules and keeps its additive, rather than generic-kernel,
 ownership.
+
+## Continuous marked corridors
+
+Marked/Moving/StableRate is the principal full-grid logarithmic entry.
+ContinuousLower follows the finite actual-event product and derives its local
+probability bounds from StableEndpointLower. Its deterministic cell/core
+geometry is owned by Topology/ContinuousMap/Corridor/Partition; integer cuts,
+exact totals and limiting durations by Asymptotics/Scale/Block/Partition/Floor.
+The finite sum uses native interval integration through Integral/Interval/UniformGrid;
+constant-width energy perturbations reuse the existing continuous-boundary energy
+owner. None of these independently reusable facts is hidden in Lemmas.
+
+The unmarked upper comparison uses the native path-class rate. The existing
+raw-source normalization now retains its proved clock, and the finite-corridor
+construction retains the scaled stable-law witness instead of discarding it.
+A fixed-constant corollary identifies any given original escape witness by
+spatial scaling, path-law uniqueness and uniqueness of limits. This is shared
+by the continuous unmarked rate and marked squeeze, avoiding an unjustified
+identification of two existential constants or a second probability proof.
+Horizontal arbitrary-horizon windows remain foundational and also cover horizons
+not treated by the curved n-step entry; the latter derives from them, not conversely.

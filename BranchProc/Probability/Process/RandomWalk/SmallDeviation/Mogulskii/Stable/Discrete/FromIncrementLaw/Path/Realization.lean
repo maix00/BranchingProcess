@@ -132,14 +132,17 @@ noncomputable def sourceIidRelativePathClassRate_of_rawSource
   let hsource := exists_source_finiteCorridorUnion_rates_of_rawSource
     hsmall hStable hDOA hcdf hα₀
   let d : ℝ := Classical.choose hsource
-  have hsourceD := Classical.choose_spec hsource
-  let Csource : ℝ := Classical.choose hsourceD
-  have hsourceFields := Classical.choose_spec hsourceD
+  have hsourceQ := Classical.choose_spec hsource
+  have hsourceC := Classical.choose_spec hsourceQ
+  let Csource : ℝ := Classical.choose hsourceC
+  have hsourceFields := Classical.choose_spec hsourceC
   have hd : 0 < d := hsourceFields.1
-  have hCsource : Csource < 0 := hsourceFields.2.1
+  have hsourceP := Classical.choose_spec hsourceFields.2.2.2.2
+  have hsourceRest := Classical.choose_spec hsourceP
+  have hCsource : Csource < 0 := hsourceRest.2.1
   have hdenominator : Tendsto (probabilityRateDenominator α ν scale) atTop atBot :=
-    hsourceFields.2.2.1
-  have hFiniteCorridorRate := hsourceFields.2.2.2
+    hsourceRest.2.2.1
+  have hFiniteCorridorRate := hsourceRest.2.2.2
   have hdCsource : d * Csource < 0 := mul_neg_of_pos_of_neg hd hCsource
   have hκ : 0 < smallDeviationEnergyCoefficient α (d * Csource) :=
     smallDeviationEnergyCoefficient_pos hdCsource

@@ -82,7 +82,7 @@ theorem exists_shortBlock_constants_of_attraction
           (iidSequenceLaw ν) (blockPrefixExceedance 0 (length n) (ε * normalization n)) ≤
             ENNReal.ofReal (C * δ) := by
   have hα₀ := hlimit.alpha_pos
-  obtain ⟨d, hd, m, hmpos, hmratio, scale, hnorm, hscaleEq, hratio, hprob, hstable, hattract⟩ :=
+  obtain ⟨d, hd, _hclock, m, hmpos, hmratio, scale, hnorm, hscaleEq, hratio, hprob, hstable, hattract⟩ :=
     hDOA.exists_source_stable_norming hlimit
       (hDOA.exists_pos_tendsto_stableScaleTime_div_of_zeroCenter hlimit)
   let := hprob

@@ -2589,7 +2589,30 @@
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measurableSet_movingCorridorEndpointEvent",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.pow_movingMarkedStep_apply",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measure_corridorEndpointEvent_le_movingMarkedStep",
-        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.prod_le_measure_movingCorridorEndpointEvent"
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.prod_le_measure_movingCorridorEndpointEvent",
+        "BranchProc.MeasureTheory.tendsto_uniformGrid_average",
+        "BranchProc.ContinuousMap.exists_uniformCorridor_partition_margin",
+        "BranchProc.Skorokhod.PathClass.StepCorridor.continuousAt_continuousBoundaryRealEnergy_shift",
+        "BranchProc.ProbabilityTheory.RandomWalk.terminalLeftNormalizedStepCadlagPathIcc_exists_nearby_grid",
+        "BranchProc.ProbabilityTheory.RandomWalk.eventually_terminalLeft_between_of_closedGrid",
+        "BranchProc.Asymptotics.FloorPartition.cut_zero",
+        "BranchProc.Asymptotics.FloorPartition.monotone_cut",
+        "BranchProc.Asymptotics.FloorPartition.cut_last",
+        "BranchProc.Asymptotics.FloorPartition.blockStart_eq_cut",
+        "BranchProc.Asymptotics.FloorPartition.tendsto_length_div_nat",
+        "BranchProc.Asymptotics.FloorPartition.dist_grid_le_of_mem_cell",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measurableSet_continuousCorridorEvent",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.movingCorridorEndpointEvent_subset_continuousCorridorEvent",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_measure_continuousCorridorEvent_le_enlargedPath",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_partitionLowerBound_of_stableDomain",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_continuousCorridorLowerRate_of_stableDomain",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_continuousCorridorLogRate_of_stableDomain",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.source_finiteCorridorUnion_rates_of_rawSource",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.continuousBoundary_logRate_of_stableDomain",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.tendsto_stableScaleTime_div_of_smallDeviationScale",
+        "BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_source_stable_norming",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.exists_source_reindexed_mogulskii_data",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.exists_source_finiteCorridorUnion_rates_of_rawSource"
       ]
     }
   }

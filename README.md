@@ -55,8 +55,11 @@ and κν(aₙ)/Hₙ→0 suffice, with the cutoff kept separate. See
 for all scale and tail hypotheses. The unmarked
 [upper bound](BranchProc/Probability/Process/RandomWalk/SmallDeviation/HorizontalTube/StableUpper.lean)
 is uniform over all initial positions and needs no mark-tail hypothesis.
-The [moving-corridor partition bound](BranchProc/Probability/Process/RandomWalk/SmallDeviation/Marked/Moving/Partition.lean)
-identifies the actual joint-IID path probability with the clocked killed
-kernel, and multiplies uniform horizontal cell-window bounds through a finite
-partition, preserving the common mark cutoff. The continuous moving-boundary
-energy limit is not yet included in that marked result.
+[Continuous marked corridors](BranchProc/Probability/Process/RandomWalk/SmallDeviation/Marked/Moving/StableRate.lean)
+have the full-grid rate `κν(aₙ) log(infₓ pₙ(x))/n → d C 2^α ∫(g−f)^(-α)`,
+uniformly over any compact initial interval strictly inside the initial section.
+The event includes generations 0 through n and all n joint marks; every block
+uses the same cutoff. The proof retains only raw stable attraction, the
+small-deviation scale and the explicit mark-tail condition, without additional
+increment moments. The original stable-law constant and raw clock are identified
+across the marked lower and unmarked upper arguments.
