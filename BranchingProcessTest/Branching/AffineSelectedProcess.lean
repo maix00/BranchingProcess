@@ -1,6 +1,8 @@
 module
 
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Affine
+public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Affine
+public import BranchProc.Probability.BranchingRandomWalk.Assumptions.Normalization
 public import BranchProc.Combinatorics.UlamHarris.Order
 public import Mathlib.Tactic.NormNum
 
@@ -106,6 +108,46 @@ example : ∀ᵐ field ∂finiteRootStepFieldLaw (Measure.dirac secondSlotStep) 
   RootIndexed.selectedPopulationEndpointWithParameter_ae_affine 1 3 (by decide) (by decide)
     (Measure.dirac secondSlotStep) secondSlot_ae_leftFinite secondSlot_nonempty
 
+-- Re-observation retains the raw law and the complete ordering, even for a
+-- zero slope; no probability normalization or reproduction hypothesis is used.
+example (L : StepLaw ℕ ℕ ℝ) : (L.affine 0 7 (by norm_num)).sorted = L.sorted :=
+  L.affine_sorted 0 7 (by norm_num)
+
+example (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
+    (hfirst : HasLeftmostFirstMoment L) (a b : ℝ) (ha : 0 ≤ a) :
+    HasLeftmostFirstMoment (L.affine a b ha) :=
+  L.affine_hasLeftmostFirstMoment hfirst a b ha
+
+-- An absent slot remains zero; it must not be replaced by the shift 7.
+example (L : StepLaw ℕ ℕ ℝ) (ξ : Step ℕ ℝ) (h : L.ordering ξ 0 = none) :
+    (L.affine 2 7 (by norm_num)).displacement 0 ξ = 0 := by
+  simp [StepLaw.displacement, StepLaw.affine, Step.potentialValue', Step.potentialAt?, h]
+
+-- The normalized complete path really comes from the original raw law, not
+-- from the first N unsorted slots or an assumed samplewise address permutation.
+example (m N : ℕ) (hm : 0 < m) (hcapacity : m ≤ N)
+    (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
+    (hfinite : ∀ᵐ ξ ∂L.raw, ξ.IsLeftLocallyFinite)
+    (hnonempty : L.raw nonemptySupport = 1) (initial : Fin m → ℝ)
+    (beta v : ℝ) (hbeta : 0 < beta) :
+    (finiteRootStepFieldLaw (L.sorted.map (Step.map (fun x => beta * x + (-beta * v)))) m).map
+        (fun field n => RootIndexed.selectedPopulationEndpointWithParameter m N n
+          ((fun r => beta * initial r), field)) =
+      (finiteRootStepFieldLaw L.raw m).map (fun field n =>
+        beta * RootIndexed.selectedPopulationEndpointWithParameter m N n
+          (initial, field) + (n : ℝ) * (-beta * v)) :=
+  RootIndexed.endpointTrajectoryLaw_affine_sorted m N hm hcapacity L hfinite hnonempty
+    initial beta (-beta * v) hbeta
+
+-- A single finite positive Laplace quantity normalizes the increment law;
+-- there is no input ψ(beta) = 0, differentiation or neighboring moment.
+example (μ : Measure (Step ℕ ℝ)) (beta : ℝ)
+    (hpos : 0 < ∫⁻ ξ, totalPotentialWeight realPotential (-beta) ξ ∂μ)
+    (hfinite : (∫⁻ ξ, totalPotentialWeight realPotential (-beta) ξ ∂μ) ≠ ∞) :
+    HasBoundaryNormalization (realPotential.affine beta
+      (Real.log (∫⁻ ξ, totalPotentialWeight realPotential (-beta) ξ ∂μ).toReal)) μ :=
+  hasBoundaryNormalization_affine_logLaplace realPotential μ beta hpos hfinite
+
 #print axioms BranchProc.Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_congr_key
 #print axioms BranchProc.Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_congr_value
 #print axioms BranchProc.Combinatorics.Branching.displaceWith_affine
@@ -118,5 +160,20 @@ example : ∀ᵐ field ∂finiteRootStepFieldLaw (Measure.dirac secondSlotStep) 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_ae_nonempty
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationEndpointWithParameter_ae_affine
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_affine_of_nonempty
+
+#print axioms BranchProc.Combinatorics.Branching.Potential.affine
+#print axioms BranchProc.Combinatorics.Branching.Potential.affine_apply
+#print axioms BranchProc.Combinatorics.Branching.Step.IsOrderedBy.affine
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.affine
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.affine_sorted
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.affine_sortedPotentialImage
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.affine_leftmostPositivePart_le
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.affine_hasLeftmostFirstMoment
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.sorted_ae_isLeftLocallyFinite
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_affine_sorted
+
+#print axioms BranchProc.Combinatorics.Branching.realizedPotentialWeight_affine
+#print axioms BranchProc.Combinatorics.Branching.totalPotentialWeight_affine
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.hasBoundaryNormalization_affine_logLaplace
 
 end BranchingProcessTest.AffineSelectedProcess

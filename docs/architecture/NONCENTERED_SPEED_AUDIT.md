@@ -1138,3 +1138,82 @@ Do not reinterpret the mark potential β(X−v*) as an absolute-position map:
 it is applied to each increment, yielding β(Mₙ−v* n), while root positions
 are scaled by β. No derivative or neighborhood exponential-moment premise
 has been added. The frozen dissertation/PDFs and main are untouched.
+
+
+## BranchProc continuation: actual affine law and raw normalization (2026-12-03)
+
+The Lean subtree was synchronized exactly to verified preflight
+`41ef393d613335e8247b0b9981b4b5a243f573e2`, tree
+`91a65314f5374375c43b5f2ecbdbf0095326c70a`, without changing thesis sources
+or PDFs. Local dependency caches were checked against every pinned Git revision;
+Mathlib remains `26573066084e6e2aa8526ea358bc43b66d96f970` and BrownianMotion
+`baaa2468da869e15e1654cbe416e55a5dc9d08b5`. Former local Vendor checkouts were
+preserved under ignored `.lake/pre-migration-vendor`, not deleted or republished.
+The actual downstream `Law/Affine` module compiled under the new prefix.
+
+### Completed mathematics and ownership
+
+- `StepLaw.affine` preserves the raw offspring law, legal domain, complete
+  ordering and multiplicities, changing only the scalar observation to `a φ+b`
+  for `a≥0`. Its sorted scalar law is the original scalar law mapped by that
+  affine step map, including absence. It is not a second stochastic process.
+- `affine_hasLeftmostFirstMoment` uses
+  `(a x+b)⁺≤a x⁺+|b|` on present slots, and zero on absent slots. A finite
+  raw measure suffices; there is no extra negative-part or higher-moment input.
+- The formerly private proof of almost-sure physical left local finiteness
+  after sorting is now the independently reusable
+  `StepLaw.sorted_ae_isLeftLocallyFinite` in `Step/Ordering/Support`; its old
+  implementation was removed. The actual trajectory-law proof calls it.
+- `RootIndexed.endpointTrajectoryLaw_affine_sorted` composes the existing full
+  raw/sorted trajectory law with the full affine law. Its left side is the
+  actual process under `L.sorted.map (Step.map (a·+b))`, with roots `a initial`;
+  its right side is the law of `a M_n+n b` under `L.raw`. Nonempty roots,
+  nonempty reproduction, positive slope and the initial capacity bound are
+  explicit. The finite auxiliary batch order is chosen in the proof, not
+  required from callers. No samplewise old-address tree relabeling is assumed.
+- `totalPotentialWeight_affine` is valid even at infinite total weight and gives
+  `W_(aφ+b)(θ)=exp(θb) W_φ(θa)`. Consequently, for
+  `Φ=∫W_φ(-β)dμ∈(0,∞)`, `hasBoundaryNormalization_affine_logLaplace` proves
+  normalization of `βφ+log Φ`. No sign of β is needed for this algebraic fact;
+  positive β is needed separately for physical left-selection order.
+
+### Exact remaining obligation
+
+The original-model endpoint L¹ and speed theorems are still open. The new law
+bridge and first-moment/normalization results must be instantiated with an
+internally constructed real-coordinate ordering. The actual normalized tilted
+intensity and its centered second moment/weak family tail must be identified
+with the raw `Q_β` formulation; then transport the already proved centered
+endpoint and speed conclusions, retaining the time-dependent drift and the
+factor `1/β`. An affine identity alone is not the requested limit theorem.
+The generalized result does not become novel merely by this change of variables.
+Jaffuel (2012), §1 p. 990 supplies the affine mathematical route; the centered
+Wang proof and Mallein weak-tail input retain their own provenance and human
+versus AI formalization/review status. No registry submission was made.
+
+
+This checkpoint's new Lean constructions, proof terms and interface design were
+AI-assisted. Their elementary affine algebra is not presented as a new BRW
+mathematical result. The centered restart/two-stage proof is attributed to
+WANG Yiyang's human thesis route and guidance; the weaker-tail model inputs are
+attributed to the cited Mallein work. Neither local compilation nor this record
+asserts independent human review of every new proof or official Palomar acceptance.
+
+
+### Verification of the BranchProc affine checkpoint
+
+The focused affine regression compiled with 24 explicitly reviewed axiom
+reports. Full checks (`python3 scripts/check.py --scope full --output-dir
+.lake/noncentered-affine-final-required`) exited 0: 83 tooling tests, all
+12,453 production build tasks, 193 required Lean regressions and exact axiom
+audits, static component/page and visualizer checks, import boundaries and
+style over 2,001 owned modules. Total wall time was 240.34s;
+per-step wall/child-CPU timings are retained in the ignored report directory.
+The subsequent serial literature scope (`.lake/noncentered-affine-final-literature`)
+exited 0 with all 17 entries; its proof step took 85.57s
+wall / 96.38s child CPU. The pinned toolchain is
+`leanprover/lean4:v4.36.0-rc2`. No Lean source changed during those final checks.
+One earlier full-check invocation was deliberately stopped before final public
+entry imports were frozen; only the final successful invocations above are
+acceptance evidence. Neither remote CI nor final noncentered limits are claimed
+by these local verification results.

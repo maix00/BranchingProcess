@@ -151,6 +151,7 @@ public import BranchProc.Combinatorics.BranchingWalk.Step.Ordering.Sibling.Close
 public import BranchProc.Combinatorics.BranchingWalk.Step.Ordering.Sibling.Rank
 public import BranchProc.Combinatorics.BranchingWalk.Step.Ordering.SlotOrder
 public import BranchProc.Combinatorics.BranchingWalk.Step.Potential
+public import BranchProc.Combinatorics.BranchingWalk.Step.Potential.Affine
 public import BranchProc.Combinatorics.BranchingWalk.Step.Relation
 public import BranchProc.Combinatorics.BranchingWalk.Step.Selection.Family
 public import BranchProc.Combinatorics.BranchingWalk.Step.Selection.Finite
@@ -459,6 +460,7 @@ public import BranchProc.Probability.BranchingProcess.State.StrongBranching
 public import BranchProc.Probability.BranchingProcess.State.Support
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.CrossWeight
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.Moments
+public import BranchProc.Probability.BranchingRandomWalk.Assumptions.Normalization
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.SpinalWeightTail
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.Structural
 public import BranchProc.Probability.BranchingRandomWalk.BranchingProperty
@@ -768,6 +770,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Step.Field.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Step.Field.FiniteWeight
 public import BranchProc.Probability.BranchingRandomWalk.Step.Field.Update
 public import BranchProc.Probability.BranchingRandomWalk.Step.Law.MultiRoot
+public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Affine
 public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Domain
 public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Field
 public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Law
