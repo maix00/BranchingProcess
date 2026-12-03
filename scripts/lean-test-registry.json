@@ -709,7 +709,16 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathGenerationChildMeanOffDiagonal_selectFamily_le",
         "BranchProc.Combinatorics.Branching.totalPotentialWeight_eq_relative_exp_mul",
         "BranchProc.Combinatorics.Branching.totalPotentialWeight_le_of_relative_log_le",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Barrier.eventually_measure_survival_le_exp_of_critical_scale"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Barrier.eventually_measure_survival_le_exp_of_critical_scale",
+        "BranchProc.Combinatorics.Branching.Potential.ext",
+        "BranchProc.Combinatorics.Branching.Step.potentialValue'_map",
+        "BranchProc.Combinatorics.Branching.realizedPotentialWeight_map",
+        "BranchProc.Combinatorics.Branching.totalPotentialWeight_map",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSpinalWeight_measurable_fixedSlot",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSpinalWeight_map",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSpinalWeight_map_add",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_markedPathCount_stateTree",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.map_relativeMarkedPathCount_law"
       ]
     },
     "BranchingProcessTest/Branching/SpineDensity.lean": {
@@ -822,7 +831,12 @@
         "BranchProc.ProbabilityTheory.BranchingProcess.State.map_stateTree_offspringFieldLaw",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Exploration.State.condExp_selectedTrees",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Exploration.State.condExp_stoppedTrees",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Exploration.State.condExp_stoppedTrees_on_finite"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Exploration.State.condExp_stoppedTrees_on_finite",
+        "BranchProc.ProbabilityTheory.BranchingProcess.State.measurable_tree_apply",
+        "BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathCount",
+        "BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathCount_measurable",
+        "BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathCount_stateTree",
+        "BranchProc.ProbabilityTheory.BranchingProcess.State.map_markedPathCount_offspringFieldLaw"
       ]
     },
     "BranchingProcessTest/Branching/Step/Selection/BoundedSplit.lean": {

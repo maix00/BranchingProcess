@@ -141,6 +141,7 @@ public import BranchProc.Combinatorics.BranchingWalk.Step.Map
 public import BranchProc.Combinatorics.BranchingWalk.Step.Measurability
 public import BranchProc.Combinatorics.BranchingWalk.Step.Measure.ExponentialWeight
 public import BranchProc.Combinatorics.BranchingWalk.Step.Measure.LeftLocalFiniteness
+public import BranchProc.Combinatorics.BranchingWalk.Step.Measure.Map
 public import BranchProc.Combinatorics.BranchingWalk.Step.Measure.PointMeasure
 public import BranchProc.Combinatorics.BranchingWalk.Step.Ordering.ByPotential
 public import BranchProc.Combinatorics.BranchingWalk.Step.Ordering.MeasureInvariance
@@ -458,6 +459,7 @@ public import BranchProc.Probability.BranchingProcess.State.Observation.Compleme
 public import BranchProc.Probability.BranchingProcess.State.Observation.FirstEntrance
 public import BranchProc.Probability.BranchingProcess.State.Observation.History
 public import BranchProc.Probability.BranchingProcess.State.Observation.Line
+public import BranchProc.Probability.BranchingProcess.State.Observation.MarkedPaths
 public import BranchProc.Probability.BranchingProcess.State.Observation.Truncation
 public import BranchProc.Probability.BranchingProcess.State.StrongBranching
 public import BranchProc.Probability.BranchingProcess.State.Support
@@ -711,6 +713,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.La
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.SelectedPopulation
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Transition
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.PathLaw
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedPaths
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.StateKernel
 public import BranchProc.Probability.BranchingRandomWalk.Spine.FirstPassage
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Generation
@@ -751,6 +754,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.Law
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.Marked
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.OrderDualLaw
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.Replicated
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.RelativeWeight
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.Slot
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.Truncation
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.Critical.ExpectedPopulation

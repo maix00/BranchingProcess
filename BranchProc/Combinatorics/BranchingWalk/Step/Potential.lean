@@ -38,6 +38,7 @@ absence in the optional form; its zero-defaulted form and path sum are:
 =\sum_{k=1}^{n}\phi(x_k)\quad\text{if }\phi\text{ is additive}.
 \]
 
+- `Potential.ext` gives equality from pointwise equality.
 - `Potential X` packages a measurable function `X → ℝ` and coerces to that
   function; `Potential.comp` pulls it back along a measurable map, with
   `Potential.comp_apply` giving
@@ -72,6 +73,14 @@ structure Potential (X : Type*) [MeasurableSpace X] where
 
 instance {X : Type*} [MeasurableSpace X] : CoeFun (Potential X) (fun _ => X → ℝ) :=
   ⟨Potential.toFun⟩
+
+/-- Measurable potentials are determined by their scalar values. -/
+@[ext] theorem Potential.ext {X : Type*} [MeasurableSpace X]
+    {φ ψ : Potential X} (h : ∀ x, φ x = ψ x) : φ = ψ := by
+  cases φ
+  cases ψ
+  congr
+  exact funext h
 
 /-- Pull a real-valued potential back along a measurable interpretation of
 raw marks. This separates the edge mark space from the additive or geometric

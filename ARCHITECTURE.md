@@ -156,3 +156,21 @@ The primitive implicit positive root is specified by
 `θ=K w^(−α)−w/(α+1)`, K=−d C 2^α for the actual clock and reference
 escape law. Neither a second inverse-function probability model nor an
 unproved equality with the printed limiting-law normalization is introduced.
+
+## Marked counts and normal subtree laws
+
+`BranchingProcess/State/Observation/MarkedPaths.lean` observes ancestral states
+and arbitrary fixed-slot measurable family marks on the existing state tree.
+Its raw-field count identity and complete distributional transport use the
+canonical tree kernel, with no finite-family or moment premise. Generation
+coordinate measurability is shared with the existing history observations.
+
+`BranchingRandomWalk/Spine/Tilted/RelativeWeight.lean` owns the relative
+reproductive score independently of quadratic-tail assumptions; existing tail
+and affine callers reuse these declarations, without aliases.
+`Spine/Additive/MarkedPaths.lean` transfers the actual relative-mark count to
+the additive state kernel under almost surely finite exponential family weight.
+Normalization implies this premise but is not required by the bridge itself.
+The canonical optional-line normal-subtree theorem remains the sole conditional
+law interface. This observation bridge does not yet prove Mallein v2 Lemma 3.4's
+conditional second-moment bound or its marked entrance estimate.

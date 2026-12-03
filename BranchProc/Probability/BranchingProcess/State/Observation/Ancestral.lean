@@ -48,19 +48,10 @@ theorem measurable_ancestralHistory (d : S) (n : ℕ) (u : List ι) :
     Measurable[treeFiltration u.length] (ancestralHistory d n u) := by
   let m := treeFiltration (S := S) (ι := ι) u.length
   let : MeasurableSpace (List ι → Option S) := m
-  change Measurable (ancestralHistory d n u)
   apply measurable_pi_iff.mpr
   intro k
-  have hH : Measurable
-      (treeHistory (S := S) (ι := ι) u.length) := Measurable.of_comap_le le_rfl
-  have hm : Measurable
-      (fun t : List ι → Option S => t (u.take k)) := by
-    have he := (measurable_pi_apply ((), (u.take k).get)).comp
-      ((measurable_pi_apply
-        (⟨(u.take k).length, mem_Iic.mpr (by simp)⟩ : Iic u.length)).comp hH)
-    change Measurable (fun t : List ι → Option S => treeHistory u.length t
-      ⟨(u.take k).length, mem_Iic.mpr (by simp)⟩ ((), (u.take k).get)) at he
-    simpa only [treeHistory, List.ofFn_get] using he
+  have hm := measurable_tree_apply (S := S) (n := u.length) (u.take k)
+    (by simp only [List.length_take]; omega)
   have hget : Measurable (fun o : Option S => o.getD d) := by
     have he : (fun o : Option S => o.getD d) = (fun o => o.elim d id) := by
       funext o

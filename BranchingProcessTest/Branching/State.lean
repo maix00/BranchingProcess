@@ -1,5 +1,7 @@
 module
 
+public import BranchProc.Probability.BranchingProcess.State.Observation.MarkedPaths
+
 public import BranchProc.Probability.Independence.ConditionalIntegral
 
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.Abstract.State
@@ -14,6 +16,7 @@ open BranchProc
 
 open _root_.BranchProc.Combinatorics.Branching
 open _root_.MeasureTheory
+open scoped _root_.ENNReal _root_.Classical
 
 -- Nonadditive updates retain their chronological order.
 example : stateAlong (fun (s e : Bool) => if e then !s else true)
@@ -124,3 +127,44 @@ example {α Mark S : Type*} [MeasurableSpace Mark] [MeasurableSpace S]
         (ProbabilityTheory.BranchingProcess.offspringStateKernel F hF
           (ProbabilityTheory.Kernel.const S μ)) (some s) :=
   ProbabilityTheory.BranchingProcess.State.map_stateTree_offspringFieldLaw μ F hF s
+
+-- A complete marked count is measurable in generation n, even for an
+-- uncountable state/mark space and without a measurable index-space instance.
+example {ι S M : Type*} [Countable ι] [MeasurableSpace S] [MeasurableSpace M]
+    (d : S) (mark : Step ι S × ι → M)
+    (hm : ∀ i, Measurable (fun ξ : Step ι S => mark (ξ, i))) (n : ℕ)
+    {F : (Fin (n + 1) → S) × (Fin n → M) → ℝ≥0∞} (hF : Measurable F) :
+    Measurable[BranchProc.ProbabilityTheory.BranchingProcess.State.treeFiltration n]
+      (BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathCount d mark n F) :=
+  BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathCount_measurable d mark hm n hF
+
+-- The distributional bridge is general-state, not an additive or finite-family
+-- theorem; it identifies the complete count law rather than only its mean.
+example {ι E S M : Type*} [Countable ι] [MeasurableSpace E]
+    [MeasurableSpace S] [MeasurableSpace M]
+    (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (update : S → E → S) (hu : Measurable (Function.uncurry update))
+    (s d : S) (mark : Step ι S × ι → M)
+    (hm : ∀ i, Measurable (fun ξ : Step ι S => mark (ξ, i))) (n : ℕ)
+    {F : (Fin (n + 1) → S) × (Fin n → M) → ℝ≥0∞} (hF : Measurable F) :
+    (BranchProc.ProbabilityTheory.BranchingProcess.offspringFieldLaw μ).map (fun field =>
+      ∑' z : Fin n → ι, if surviveAlong field [] (List.ofFn z) then
+        F ((fun j => stateAlong update field s [] ((List.ofFn z).take j)),
+          fun j => mark ((field ((List.ofFn z).take j)).map
+            (update (stateAlong update field s [] ((List.ofFn z).take j))), z j)) else 0) =
+      (BranchProc.ProbabilityTheory.BranchingProcess.State.treeKernel
+        (BranchProc.ProbabilityTheory.BranchingProcess.offspringStateKernel update hu
+          (_root_.ProbabilityTheory.Kernel.const S μ)) (some s)).map
+        (BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathCount d mark n F) :=
+    BranchProc.ProbabilityTheory.BranchingProcess.State.map_markedPathCount_offspringFieldLaw
+      μ update hu s d mark hm n hF
+
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.measurable_tree_apply
+
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathCount
+
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathCount_measurable
+
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathCount_stateTree
+
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.map_markedPathCount_offspringFieldLaw

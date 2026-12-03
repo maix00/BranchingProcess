@@ -16,9 +16,6 @@ namespace BranchProc
 
 ## Public declarations
 
-- `BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSpinalWeight_affine`:
-  for a present child of a finite-weight family,
-  `log W_(aφ+b) + (aφ(child)+b) = log W_φ(-a) + aφ(child)`.
 - `BranchProc.ProbabilityTheory.BranchingRandomWalk.hasSpinalWeightTail_affine_iff`:
   the weak reproductive tail for `aφ+b` is exactly the tail of
   `log W_φ(-a)+aφ(child)` under the original joint tilt at `-a`, when its
@@ -41,25 +38,6 @@ open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
 open _root_.BranchProc.Combinatorics.Branching
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 open scoped _root_.ENNReal
-
-/-- The affine shift cancels in the relative family/child observation. -/
-theorem relativeSpinalWeight_affine {ι X : Type*} [MeasurableSpace X]
-    (φ : Potential X) (a b : ℝ) (p : Step ι X × ι)
-    (hfinite : totalPotentialWeight φ (-a) p.1 ≠ ∞) (hs : survive p.1 p.2) :
-    relativeSpinalWeight (φ.affine a b) p =
-      Real.log (totalPotentialWeight φ (-a) p.1).toReal +
-        a * p.1.potentialValue' φ p.2 := by
-  have hzero : totalPotentialWeight φ (-a) p.1 ≠ 0 :=
-    totalPotentialWeight_ne_zero_of_nonempty φ (-a) p.1 ⟨p.2, hs⟩
-  have hr : 0 < (totalPotentialWeight φ (-a) p.1).toReal :=
-    ENNReal.toReal_pos hzero hfinite
-  obtain ⟨x, hx⟩ := hs
-  simp only [relativeSpinalWeight, logTotalPotentialWeight, totalPotentialWeight_affine,
-    neg_one_mul, ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.exp_nonneg _),
-    Real.log_mul (Real.exp_ne_zero _) hr.ne', Real.log_exp,
-    Step.potentialValue', Step.potentialAt?, hx, Option.map_some, Option.getD_some,
-    Potential.affine_apply]
-  ring
 
 /-- The original joint tilt suffices for the reproductive condition; its finite
 positive scalar normalization leaves the vanishing quadratic tail unchanged. -/

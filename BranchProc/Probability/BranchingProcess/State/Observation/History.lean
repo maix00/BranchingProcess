@@ -23,6 +23,7 @@ In `ProbabilityTheory.BranchingProcess.State`:
 * `treeHistory_restrict` identifies a shorter history with the native restriction
   of a longer one: `H_m = restrict H_n` when `m ≤ n`.
 * `treeFiltration` is the native filtration `F_n = σ(treeHistory n)`.
+* `measurable_tree_apply` reads any node u with |u|≤n from F_n.
 * `treeFiltration_apply` gives its defining sigma algebra.
 * `iSup_treeFiltration` proves that all finite histories generate the complete
   tree's product sigma algebra, without countability of the child indices.
@@ -71,6 +72,17 @@ def treeFiltration : Filtration ℕ (inferInstance : MeasurableSpace (List ι �
 theorem treeFiltration_apply (n : ℕ) : treeFiltration (S := S) (ι := ι) n =
     MeasurableSpace.comap (treeHistory n) inferInstance := rfl
 
+/-- A coordinate at depth at most n is observable in the existing generation history. -/
+theorem measurable_tree_apply {n : ℕ} (u : List ι) (hu : u.length ≤ n) :
+    Measurable[treeFiltration (S := S) (ι := ι) n] (fun t => t u) := by
+  let m := treeFiltration (S := S) (ι := ι) n
+  let : MeasurableSpace (List ι → Option S) := m
+  have hH : Measurable (treeHistory (S := S) (ι := ι) n) :=
+    Measurable.of_comap_le le_rfl
+  have he := (measurable_pi_apply ((),u.get)).comp
+    ((measurable_pi_apply (⟨u.length, Finset.mem_Iic.mpr hu⟩ : Finset.Iic n)).comp hH)
+  simpa only [treeHistory, List.ofFn_get, Function.comp_def] using he
+
 set_option backward.isDefEq.respectTransparency false in
 /-- Every coordinate of a complete state tree occurs in a finite history. -/
 theorem iSup_treeFiltration :
@@ -81,15 +93,7 @@ theorem iSup_treeFiltration :
       (id : (List ι → Option S) → (List ι → Option S)) := by
     refine @measurable_pi_iff _ _ _ (⨆ n, treeFiltration (S := S) (ι := ι) n) _ _ |>.mpr ?_
     intro u
-    have hH : Measurable[treeFiltration (S := S) (ι := ι) u.length]
-        (treeHistory u.length) := Measurable.of_comap_le le_rfl
-    have he := (measurable_pi_apply ((), u.get)).comp
-      ((measurable_pi_apply (⟨u.length, mem_Iic.mpr le_rfl⟩ : Iic u.length)).comp hH)
-    have hu : Measurable[treeFiltration (S := S) (ι := ι) u.length]
-        (fun t : List ι → Option S => t u) := by
-      change Measurable[treeFiltration (S := S) (ι := ι) u.length]
-        (fun t : List ι → Option S => t (List.ofFn u.get)) at he
-      simpa only [List.ofFn_get] using he
+    have hu := measurable_tree_apply (S := S) u (le_refl u.length)
     exact hu.mono (le_iSup _ u.length) le_rfl
   simpa only [MeasurableSpace.comap_id] using hid.comap_le
 

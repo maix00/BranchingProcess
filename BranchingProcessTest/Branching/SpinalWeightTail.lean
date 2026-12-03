@@ -1,5 +1,7 @@
 module
 
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedPaths
+
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.StableUpper
 
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Crossing
@@ -249,3 +251,45 @@ example : ∃ μ : Measure (Step ℕ ℝ), IsProbabilityMeasure μ ∧
 #print axioms BranchProc.Combinatorics.Branching.totalPotentialWeight_le_of_relative_log_le
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Barrier.eventually_measure_survival_le_exp_of_critical_scale
+
+-- No finite cross moment, tail condition, finite family or injective potential
+-- is required to carry the actual marked-count law into the state-tree model.
+example {ι E : Type*} [Countable ι] [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ) (x d : ℝ) (n : ℕ)
+    {F : (Fin (n + 1) → ℝ) × (Fin n → ℝ) → ℝ≥0∞} (hF : Measurable F) :
+    (BranchingProcess.offspringFieldLaw μ).map (fun field =>
+      ∑' z : Fin n → ι, if surviveAlong field [] (List.ofFn z) then
+        F ((fun j => stateAlong (fun y e => y + φ e) field x [] ((List.ofFn z).take j)),
+          fun j => relativeSpinalWeight φ (field ((List.ofFn z).take j), z j)) else 0) =
+      (BranchingProcess.State.treeKernel (Spine.Additive.offspringKernel φ μ) (some x)).map
+        (BranchingProcess.State.markedPathCount d
+          (relativeSpinalWeight (ι := ι) realPotential) n F) :=
+    Spine.Additive.map_relativeMarkedPathCount_law φ μ
+      (hb.ae_totalPotentialWeight_ne_top φ μ) x d n hF
+
+-- Realized finite weight is needed for cancellation through ENNReal.toReal;
+-- the probabilistic bridge derives it a.e. instead of assuming it globally.
+example {E : Type*} [MeasurableSpace E] (φ : Potential E) (x : ℝ)
+    (ξ : Step ℕ E) (i : ℕ) (hf : totalPotentialWeight φ (-1) ξ ≠ ∞)
+    (hi : survive ξ i) :
+    relativeSpinalWeight realPotential (ξ.map (fun e => x + φ e), i) =
+      relativeSpinalWeight φ (ξ, i) := relativeSpinalWeight_map_add φ x ξ i hf hi
+
+#print axioms BranchProc.Combinatorics.Branching.Potential.ext
+
+#print axioms BranchProc.Combinatorics.Branching.Step.potentialValue'_map
+
+#print axioms BranchProc.Combinatorics.Branching.realizedPotentialWeight_map
+
+#print axioms BranchProc.Combinatorics.Branching.totalPotentialWeight_map
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSpinalWeight_measurable_fixedSlot
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSpinalWeight_map
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSpinalWeight_map_add
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_markedPathCount_stateTree
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.map_relativeMarkedPathCount_law
