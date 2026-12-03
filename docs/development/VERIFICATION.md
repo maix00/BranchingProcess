@@ -7,7 +7,7 @@ The single front door is `python3 scripts/check.py`.
 | Change | Command / scope |
 | --- | --- |
 | Local proof-body change | Default affected checks; reverse imports select dependent production modules and required tests. |
-| Explicit subject, clean tree | `python3 scripts/check.py --module Analysis.Asymptotics.Sequence.CubicScale` selects that owner and its current dependent modules/tests. |
+| Explicit subject, clean tree | `python3 scripts/check.py --module BranchProc.Analysis.Asymptotics.Sequence.CubicScale` selects that owner and its current dependent modules/tests. |
 | Public signatures/objects, imports, module visibility, dependency or check infrastructure | Full required checks. The conservative detector escalates automatically; use `--public-api` or `--dependency-boundary` for semantic changes the source comparison cannot recognize. |
 | Integrating main | `python3 scripts/check.py --merge-main`; CI also detects pushes to main and PRs targeting main. |
 | Preserved source argument | `python3 scripts/check.py --scope literature`; separate advisory workflow, never a dependency of required checks. |

@@ -26,7 +26,7 @@
     {
       "id": "walk-of-increments",
       "title": "Walk.ofIncrements",
-      "declaration": "Combinatorics.Branching.Walk.ofIncrements",
+      "declaration": "BranchProc.Combinatorics.Branching.Walk.ofIncrements",
       "topics": [
         "construction-and-recursion"
       ],
@@ -35,7 +35,7 @@
     {
       "id": "walk-position",
       "title": "Walk.position_lineNode",
-      "declaration": "Combinatorics.Branching.Walk.position_lineNode",
+      "declaration": "BranchProc.Combinatorics.Branching.Walk.position_lineNode",
       "topics": [
         "construction-and-recursion",
         "order-and-selection"
@@ -45,7 +45,7 @@
     {
       "id": "surviving-particles",
       "title": "survivingParticlesAt",
-      "declaration": "Combinatorics.Branching.survivingParticlesAt",
+      "declaration": "BranchProc.Combinatorics.Branching.survivingParticlesAt",
       "topics": [
         "construction-and-recursion"
       ],
@@ -54,7 +54,7 @@
     {
       "id": "finite-step-corridor",
       "title": "FiniteStepCorridor",
-      "declaration": "Skorokhod.PathClass.StepCorridor.FiniteStepCorridor",
+      "declaration": "BranchProc.Skorokhod.PathClass.StepCorridor.FiniteStepCorridor",
       "topics": [
         "path-constraints-and-tails",
         "construction-and-recursion"
@@ -64,7 +64,7 @@
     {
       "id": "step-corridor-class",
       "title": "isStepCorridor_corridorSet",
-      "declaration": "Skorokhod.PathClass.StepCorridor.isStepCorridor_corridorSet",
+      "declaration": "BranchProc.Skorokhod.PathClass.StepCorridor.isStepCorridor_corridorSet",
       "topics": [
         "path-constraints-and-tails"
       ],
@@ -73,7 +73,7 @@
     {
       "id": "continuous-admissible-energy",
       "title": "ContinuousAdmissibleStepCorridor.energy",
-      "declaration": "Skorokhod.PathClass.StepCorridor.ContinuousAdmissibleStepCorridor.energy",
+      "declaration": "BranchProc.Skorokhod.PathClass.StepCorridor.ContinuousAdmissibleStepCorridor.energy",
       "topics": [
         "path-constraints-and-tails",
         "convergence-and-integrability"

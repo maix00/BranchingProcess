@@ -69,7 +69,7 @@ This is a consequence of the definitions, not attributed as a numbered
 result of that reference. Neither a branching law nor exhaustion of rays is
 assumed. The regression uses a later-line event supported on the later
 pasting cell. The general strong branching property at optional lines has its separate
-owner in `Probability/BranchingProcess/State/StrongBranching.lean`.
+owner in `BranchProc/Probability/BranchingProcess/State/StrongBranching.lean`.
 
 ## Pinned Mathlib review and direct reuse
 
@@ -91,7 +91,7 @@ Official documentation:
 [measurable equivalences](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/MeasurableSpace/Embedding.html),
 [projective-limit uniqueness](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Constructions/Projective.html).
 
-The removed public `Probability/Kernel/IonescuTulcea/PartialTraj.lean`
+The removed public `BranchProc/Probability/Kernel/IonescuTulcea/PartialTraj.lean`
 wrapper is not restored. A private proof step specializes the native
 composition identities to the existing branching generation kernel.
 The removed generic countable-evaluation/unique-value interfaces are not
@@ -200,7 +200,7 @@ total mass. No standard-Borel, countable-space or branching assumption is added.
 The static result is independently stronger: for any sigma-finite `μ,ν,ρ`
 with `μ≪ρ` and `ν≪ρ`, the set where `(dν/dρ)/(dμ/dρ)=∞` supports exactly
 `ν.singularPart μ`. This belongs in
-`MeasureTheory/Measure/Decomposition/DensityRatio.lean`, namespace
+`BranchProc/MeasureTheory/Measure/Decomposition/DensityRatio.lean`, namespace
 `MeasureTheory.Measure`, not under a probabilistic model. It reuses native
 `rnDeriv_eq_div`, `rnDeriv_mul_rnDeriv'`, `singularPart_eq_restrict`, and
 `rnDeriv_add_singularPart`. Their current official interface was compared
@@ -251,7 +251,7 @@ for its absence, rather than assumptions silently supplied to the decomposition.
 Reviewed the pinned Mathlib `2657306608` APIs `trim_comap_apply`,
 `map_trim_comap`, `setLIntegral_map`, `rnDeriv_withDensity`,
 `Martingale.congr` and `uniformIntegrable_congr_ae`. The observation-density
-transport needs no finiteness and belongs in `MeasureTheory/Measure/WithDensity`.
+transport needs no finiteness and belongs in `BranchProc/MeasureTheory/Measure/WithDensity`.
 The finite histories generate the complete tree product sigma algebra for
 arbitrary child indices, so that deterministic property belongs in
 `State/Observation/History`; countability is only retained where the branching
@@ -599,7 +599,7 @@ hypotheses and was not substituted.
 
 The new independent owners are:
 
-* `Probability/MeasureTheory/IdentDistrib`: on a finite measure space,
+* `BranchProc/Probability/MeasureTheory/IdentDistrib`: on a finite measure space,
   equally distributed real f,g with integrable difference satisfy
   E(f−g)=0, even if neither mean exists. Common clipping is 1-Lipschitz,
   so native dominated convergence uses |f−g|. Finiteness is retained:
@@ -702,9 +702,9 @@ removal or necessity has not been asserted. Lyons' corrected p. 2 remark
 also separates this infinite projected-moment boundary in the necessity proof.
 
 The native-tool audit found `measure_limsup_eq_one` in Mathlib's
-`Probability/BorelCantelli` and the finite-moment upper tail-sum bound in
-`Probability/StrongLaw`. The missing opposite bound is now
-`MeasureTheory.lintegral_ofReal_le_mul_tsum_tail`, valid for arbitrary
+`BranchProc/Probability/BorelCantelli` and the finite-moment upper tail-sum bound in
+`BranchProc/Probability/StrongLaw`. The missing opposite bound is now
+`BranchProc.MeasureTheory.lintegral_ofReal_le_mul_tsum_tail`, valid for arbitrary
 measures: count the integers n<f/c to bound f⁺ by c times their count,
 then use native Tonelli and indicator integrals. Its infinite-integral
 consequence supplies the divergent tail sum. `HasLaw` transports the native
@@ -753,13 +753,13 @@ entry at the empty line, whose expected mass is zero, checking that no
 mean-preservation premise entered silently.
 
 Ownership review: the three peer deterministic exponential rate comparisons
-are now `Analysis/Asymptotics/Sequence/Exponential/{Sum,Series,Growth}`. All
+are now `BranchProc/Analysis/Asymptotics/Sequence/Exponential/{Sum,Series,Growth}`. All
 imports, including the preserved literature caller, use the new paths; names
 and old proof bodies are unchanged, and no path alias is kept. This leaves
 eight direct files at Sequence rather than eleven. The IID, general integral-moment,
 homogeneous and line-limit owners have respectively five, two, seven and
 five direct files. The tail-counting integral bound belongs to the general
-MeasureTheory/Integral/Moments owner because no probability or finiteness
+BranchProc/MeasureTheory/Integral/Moments owner because no probability or finiteness
 assumption on the measure is used. All complete reusable results remain outside Lemmas;
 single-file assembly helpers remain private. The existing native Lévy
 upward adapter in ConditionalExpectation/Interchange is exposed and reused,
@@ -784,7 +784,7 @@ Independent advisory `python3 scripts/check.py --scope literature --output-dir
 proofs in 64.36 s, including the caller whose exponential-sum import moved.
 
 Final ownership validation: the tail integral tool was moved to
-`MeasureTheory/Integral/Moments/TailSum.lean`, with no old-path alias.
+`BranchProc/MeasureTheory/Integral/Moments/TailSum.lean`, with no old-path alias.
 `python3 scripts/check.py --public-api --output-dir
 .lake/infinite-family-line-owner-final` again passed all 12,159 production
 tasks, 170 required regressions, axioms, import boundaries and native style.

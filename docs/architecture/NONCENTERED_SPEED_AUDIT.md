@@ -80,9 +80,9 @@ bound is not required for the repair. Exact existing owners are:
 | Existing result | Role in the repair |
 | --- | --- |
 | `HasBoundaryNormalization.ae_totalPotentialWeight_ne_top`, `Assumptions/Structural.lean` | Derives one-step a.s. finite Wφ from the normalization itself. |
-| `finite_realized_children_potential_below`, `Combinatorics/BranchingWalk/Step/Measure/ExponentialWeight.lean` | Finite Wφ implies finitely many present slots with φ(Xᵢ)≤b, for every b. For physical X≤a take b=θ(a−v*). |
-| `isLowerFiniteBy_of_level_finite`, `Combinatorics/Selection/NSelection/Mechanism/Infinite/Basic.lean` | Converts these finite levels into finite predecessor sets for the value/old-slot lexicographic key; the original natural slot breaks ties without merging equal marks. |
-| `measurableSet_lowerFiniteDomain`, `MeasureTheory/Selection/NSelection/Admissible.lean` | Supplies the measurable domain D of lower-finite candidate keys from measurable presence and pairwise key comparisons. |
+| `finite_realized_children_potential_below`, `BranchProc/Combinatorics/BranchingWalk/Step/Measure/ExponentialWeight.lean` | Finite Wφ implies finitely many present slots with φ(Xᵢ)≤b, for every b. For physical X≤a take b=θ(a−v*). |
+| `isLowerFiniteBy_of_level_finite`, `BranchProc/Combinatorics/Selection/NSelection/Mechanism/Infinite/Basic.lean` | Converts these finite levels into finite predecessor sets for the value/old-slot lexicographic key; the original natural slot breaks ties without merging equal marks. |
+| `measurableSet_lowerFiniteDomain`, `BranchProc/MeasureTheory/Selection/NSelection/Admissible.lean` | Supplies the measurable domain D of lower-finite candidate keys from measurable presence and pairwise key comparisons. |
 | `selectFirstNFromSetTotalized` and `measurable_selectFirstNFromSetTotalized` | Already supply measurable finite prefixes, with an empty fallback off D. The fallback need not cover bad configurations. |
 | `RootIndexed.stepFieldLaw_all_finitePotentialWeight`, `Step/Field/FiniteWeight.lean` | The entire countable root/address field lies in the sufficient finite-weight domain simultaneously a.s. Nonempty support transfers separately by `stepFieldLaw_ae_all_of_measure_one`. |
 | `RootIndexed.stepFieldLaw_mapMarks`, `Genealogy/RootIndexed/Law/Basic.lean` | Already proves the complete independent-field pushforward under a measurable mark map. Reuse it for affine increments; do not rebuild a product law. |
@@ -100,7 +100,7 @@ The implemented constructor reads the rank-n child from the totalized
 first-(n+1) prefix, with `none` when that rank is absent. Its proved
 `mem_prefix_iff_enumerateBy` identifies every finite first-N prefix with the
 returned labels at ranks below N. Existing finite `particleAtRankBy`, measurable rank/optional-lookup
-fibres in `MeasureTheory/Selection/NSelection/AtRank.lean`, and measurable
+fibres in `BranchProc/MeasureTheory/Selection/NSelection/AtRank.lean`, and measurable
 finite-prefix selection supply the building blocks. Prove on D that these
 prefixes are nested, exhaust every candidate (its predecessor count is finite),
 and give a bijection with present old slots. That bijection gives full
@@ -194,8 +194,8 @@ higher leftmost moment or separate supercriticality is to be inserted.
 ## What is already proved and what still needs transport
 
 The principal core is
-`ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.exists_speed_with_logSq_limit`
-in `Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/Limit/Speed.lean`.
+`BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.exists_speed_with_logSq_limit`
+in `BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/Limit/Speed.lean`.
 It assumes `StepLaw ℕ ℕ ℝ`, raw-law probability, nonempty offspring,
 `HasBoundaryNormalization`, `HasSpinalWeightTail`, `HasLeftmostFirstMoment`,
 and positive centered finite spinal variance of the sorted potential image.
@@ -233,13 +233,13 @@ initial positions. No such extension is claimed here.
 
 - `Potential` is an arbitrary measurable scalar observation. It can represent
   x ↦ θ(x−v*) immediately. In contrast, `AdditivePotential.map_displace` in
-  `Combinatorics/BranchingWalk/Basic/Position/DisplacementMap.lean` requires an
+  `BranchProc/Combinatorics/BranchingWalk/Basic/Position/DisplacementMap.lean` requires an
   additive homomorphism and cannot be applied to this affine increment map.
 - `Step.map` and `StepPresentation.map_indexedLaw` already implement mark maps
   and their one-step law pushforwards. Reuse them. `StepLaw` stores raw law,
   potential and a measurable ordering; there is no checked complete affine
   selected-process/law transport entry among the inspected owners.
-- `IsFirstNBy.image` in `Combinatorics/Selection/NSelection/Mechanism/Infinite/Basic.lean`
+- `IsFirstNBy.image` in `BranchProc/Combinatorics/Selection/NSelection/Mechanism/Infinite/Basic.lean`
   transfers a selected segment under a strict-key-order-preserving injection.
   With the identity address map it supplies the needed order argument.
   `selectFirstNFromSetTotalized_congr_value` only handles equal keys, so it
@@ -349,7 +349,7 @@ these checks. Chinese thesis sources, PDFs and main remain untouched.
 The follow-up after `37e44c95` adds three subject-level modules without moving
 existing files or adding a probability-law interface:
 
-- `Combinatorics/Selection/NSelection/Enumeration.lean` defines `enumerateBy`
+- `BranchProc/Combinatorics/Selection/NSelection/Enumeration.lean` defines `enumerateBy`
   by native finite totalized first-(n+1) selection followed by optional rank
   lookup. Its exact some-fibre counts complete-set strict predecessors. Finite
   prefixes agree with the original first-N selector. Coverage is unique for
@@ -358,13 +358,13 @@ existing files or adding a probability-law interface:
   have every rank. `enumerateBy_tsum` reindexes arbitrary topological additive
   commutative monoid sums over original candidate labels; no summability premise
   is needed for this bijective reindexing.
-- `MeasureTheory/Selection/NSelection/Enumeration.lean` proves optional-label
+- `BranchProc/MeasureTheory/Selection/NSelection/Enumeration.lean` proves optional-label
   measurability from the existing measurable finite prefixes and rank fibres.
   Labels are countable, with measurable singletons; ordered values need only
   measurable pairwise key comparisons. No samplewise choice of an infinite
   enumeration is used. Classical finite choices in native selectors have
   unique mathematical specifications and proved measurability.
-- `Combinatorics/BranchingWalk/Step/Ordering/Ranked.lean` defines `Step.ranked`
+- `BranchProc/Combinatorics/BranchingWalk/Step/Ordering/Ranked.lean` defines `Step.ranked`
   for natural old slots and an arbitrary measurable mark space, using the
   existing `Potential`. Sorted output is always ordered, including the empty
   off-domain fallback. On the lower-finite domain every old present slot
@@ -681,7 +681,7 @@ uncapped masses differ. In particular two finite zero-position candidates and
 infinitely many zero-position candidates have the same first-two measure.
 The two label spaces, their orders and their tie-breaking conventions may differ.
 
-`MeasureTheory/Selection/NSelection/CountingMeasure.lean` uses Mathlib's
+`BranchProc/MeasureTheory/Selection/NSelection/CountingMeasure.lean` uses Mathlib's
 `Measure.ext_of_Iic` to identify the entire selected real counting measure.
 `selectedCountingMeasure` observes the already-existing totalized first-N
 selector by a finite Dirac sum. Its measurability uses the existing measurable
@@ -863,7 +863,7 @@ corollary is claimed before that chain is completed. The prior affine trajectory
 law and centered speed theorem are unchanged.
 
 Ownership: the batch observation is deterministic/measurable mathematics under
-`Combinatorics/BranchingWalk/Population`; law invariance belongs to the existing
+`BranchProc/Combinatorics/BranchingWalk/Population`; law invariance belongs to the existing
 `StepLaw` ordering owner; actual selected-process freshness belongs to its process
 owner. All local summation and domain helpers are private. The seven direct
 ordering modules are peer interfaces of one object, so no additional layer or

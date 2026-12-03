@@ -127,7 +127,7 @@ Reviewed pinned Mathlib `2657306608`: `Measure.tilted`,
 `Measure.lintegral_bind`, and `mgf_pos'`. Official upstream documentation:
 <https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Tilted.html>.
 Normalized tilts already exist upstream; no replacement normalized measure
-is introduced. `ProbabilityTheory.cgf_tilted` supplies the missing logarithmic
+is introduced. `BranchProc.ProbabilityTheory.cgf_tilted` supplies the missing logarithmic
 consequence for arbitrary bias and observation, with only integrability of
 the two exponentials actually used. The zero measure is also allowed. In
 particular the base measure may have infinite mass. The exercise's `β` and

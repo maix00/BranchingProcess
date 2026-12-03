@@ -1,6 +1,6 @@
 # Coordinated BranchProc module-root migration
 
-Status: plan only, 2026-12-03. Main integration was accepted through
+Status: implementation and verification in progress, 2026-12-03. Main integration was accepted through
 [PR #18](https://github.com/maix00/BranchingProcess/pull/18), merge commit
 `8ae10892936c1ec8d12a3a76bc6c06a318cbade1`, tree
 `863d088f2ea304fe62e53ece2ac18c143da80641`. Its required build and independent
@@ -19,11 +19,14 @@ the active thesis-root `codex/noncentered-model-laws` branch, but not main. Thei
 mixed thesis/library history is not interchangeable with the standalone main
 history; retaining these references does not claim unmerged Lean results.
 
-Do not move production files until the original mathematical workstream has saved
-its next checkpoint and the integration coordinator has confirmed the common
-base. It has active uncommitted proof work after `3f10255f2`; integrating that
-checkpoint alone does not authorize rewriting its current imports. One
-workstream owns the mechanical migration.
+The coordinator confirmed the frozen source checkpoint `3eadb77a3` and
+standalone preflight `97d4032389372c47a025a7cba4b34a890ea6668b`; their Lean trees
+match. The proof owner stopped writing old paths. The preparation branch merged
+that checkpoint as `9d0943b3`, retained the fixed public Git dependencies and
+module-system conversions, and passed the pre-move production, test-library and
+literature-library builds. `cff5af78` saves the mechanical move, not an accepted
+release. The single migration owner is completing the checks below before
+handoff. No frozen thesis source or PDF is part of this work.
 
 The repository and Lake package remain `BranchingProcess`. Move the eight
 production roots Algebra, Analysis, Combinatorics, LinearAlgebra, MeasureTheory,
@@ -199,3 +202,15 @@ Map registry names only by the declaration they reference: upstream names and
 test-local fixtures do not receive the production prefix. The CLI `main` is an
 explicit external-name exception required by `lean --run`; it is not a library
 mathematical entry.
+
+## Live sources versus immutable documentation snapshots
+
+The six live API visualizer records follow the new module/source/declaration
+map and are checked against the current library. Readable-proof bundles under
+`docs/proofs/` instead carry an immutable commit, source text, hashes, source
+anchors and a successful CI link; their pages explicitly identify that older
+preflight version. Keep those fields together. Prefixing only their paths or
+declaration names would create false source links and mismatched provenance.
+Likewise retain the versioned simulation/tool distribution's original SHA and
+installation instructions. These historical JSON/text records are not Lean
+compatibility modules or parallel public interfaces.

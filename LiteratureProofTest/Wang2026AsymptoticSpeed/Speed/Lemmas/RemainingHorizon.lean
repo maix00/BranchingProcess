@@ -48,7 +48,7 @@ namespace LiteratureProofTest.Wang2026AsymptoticSpeed.Speed
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
-open _root_.BranchProc.LiteratureProofTest.Wang2026AsymptoticSpeed
+open _root_.LiteratureProofTest.Wang2026AsymptoticSpeed
 
 open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine

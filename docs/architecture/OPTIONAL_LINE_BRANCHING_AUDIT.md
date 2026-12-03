@@ -77,7 +77,7 @@ and native stopping-time and conditional-expectation source were checked.
 The proof tests optionality against the existing `Line.firstEntrance` of a
 union of the test cut with individual strict prefixes. It does not introduce
 another cut or truncation definition. The reusable deterministic identity
-`Line.precedes_firstEntrance_iff` is owned by `Combinatorics/UlamHarris/Line/FirstEntrance.lean`.
+`Line.precedes_firstEntrance_iff` is owned by `BranchProc/Combinatorics/UlamHarris/Line/FirstEntrance.lean`.
 Single-module support proofs stay private in their owner; no cross-module
 implementation lemmas or unnecessary `Lemmas/` directory are introduced.
 
@@ -114,7 +114,7 @@ ordinary and strong branching laws, proved from its actual generation-path law.
   theorem splits off one coordinate of the native infinite product kernel.
 * `State/Descendants/Products.lean` proves ordinary branching at arbitrary
   deterministic finite antichains, including mixed depths. It uses
-  `MeasureTheory.condExp_finsetProd_of_complement`; sibling birth states may be
+  `BranchProc.MeasureTheory.condExp_finsetProd_of_complement`; sibling birth states may be
   correlated under the offspring kernel.
 * `State/StrongBranching.lean` is the public optional-line entry. Localization
   proves the product identity on `{ell subset L}`, including samples with empty

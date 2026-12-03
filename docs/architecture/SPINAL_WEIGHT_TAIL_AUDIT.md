@@ -37,7 +37,7 @@ measure-level operations used here. The official module documentation and
 the pinned source were compared; no conditional-probability or independent
 mark construction is added.
 
-Existing `Probability/Sequence/IID/Basic.lean` owns the IID law, coordinate
+Existing `BranchProc/Probability/Sequence/IID/Basic.lean` owns the IID law, coordinate
 laws and finite union bound. Tests use that law on a *joint* displacement/mark
 space. Dependence within one increment is preserved.
 
@@ -51,20 +51,20 @@ maintain an independent second scalar tilt or a second branching-tree law.
 
 ## Completed results and owners
 
-* `MeasureTheory/Measure/Tails/Quadratic.lean` owns the condition
+* `BranchProc/MeasureTheory/Measure/Tails/Quadratic.lean` owns the condition
   `Tail₂(f): x² μ{f > x} → 0`, pushforward invariance, positive rescaling of
   thresholds, clipping below a constant, addition, finite-second-moment
   sufficiency, and `Tail₂(f+g) ↔ Tail₂(f)` if `g²` is integrable.
   The two observations can be dependent and the measure is finite.
-* `Probability/Sequence/Maximal/QuadraticTail.lean` proves a maximal-mark
+* `BranchProc/Probability/Sequence/Maximal/QuadraticTail.lean` proves a maximal-mark
   bound using only common marginal laws, with no independence. If
   `Lₙ → ∞`, `mₙ ≤ C Lₙ²` eventually and `α > 0`, then
   `P(∃j<mₙ, Bⱼ>αLₙ) → 0`. For every `p>0`, eventually and uniformly over
   *all* events `A` with `P(A)≥p`, the probability of `A` with all marks
   accepted is at least `p/2`. This is the local diffusion-block step.
-* `Combinatorics/BranchingWalk/Step/Measure/ExponentialWeight.lean` owns the
+* `BranchProc/Combinatorics/BranchingWalk/Step/Measure/ExponentialWeight.lean` owns the
   deterministic log-total-weight observable and `crossPotentialWeight ≤ W²`.
-* `Probability/BranchingRandomWalk/Spine/Tilted/FamilyChild.lean` owns
+* `BranchProc/Probability/BranchingRandomWalk/Spine/Tilted/FamilyChild.lean` owns
   the joint bias, exact weighted and compensated integrals, present-child
   support, the family marginal `μ.withDensity W`, and normalization.
 * `BranchingProcess/Spine/LocalBias/ManyToOne.lean` proves
@@ -87,11 +87,11 @@ maintain an independent second scalar tilt or a second branching-tree law.
   cancelling the exponential factors; its dedicated state-tree representation
   proof has been removed. General state-tree spine results remain available
   for state-dependent branching kernels.
-* `Combinatorics/UlamHarris/Mark/Path.lean` defines only the deterministic
-  record `(field(z|j),zⱼ)`. `Probability/Process/Tree/Path/WeightedRecords.lean`
+* `BranchProc/Combinatorics/UlamHarris/Mark/Path.lean` defines only the deterministic
+  record `(field(z|j),zⱼ)`. `BranchProc/Probability/Process/Tree/Path/WeightedRecords.lean`
   integrates these records in an independent address field using injective
   ancestral-coordinate reindexing. These owners carry no BRW survival model.
-* `MeasureTheory/Measure/Pi/WeightedPairs.lean` expands a finite product of
+* `BranchProc/MeasureTheory/Measure/Pi/WeightedPairs.lean` expands a finite product of
   countably weighted marked measures. It uses native product-measure
   uniqueness, integration and pushforward APIs rather than adding a new
   product measure or recursive branching-law construction.
@@ -222,7 +222,7 @@ Complete-record validation on 2026-11-25:
 
 ## Long-horizon marks and actual cutoff MRCA (2026-11-25)
 
-`Probability/Process/RandomWalk/SmallDeviation/Marked/FiniteVarianceLower.lean`
+`BranchProc/Probability/Process/RandomWalk/SmallDeviation/Marked/FiniteVarianceLower.lean`
 proves, for the original IID **joint** law of `(X,B)`,
 
 `exp(-d Hₙ/Lₙ²) ≤ P(-Lₙ/2 ≤ S_k-ck/Lₙ² ≤ Lₙ/2 (1≤k≤Hₙ), Bⱼ≤αLₙ (j<Hₙ))`
@@ -244,13 +244,13 @@ finite-variance endpoint-window theorem, including the `c/L²` drift; no local
 return estimate is assumed in the final finite-variance theorem. Increasing
 the fixed diffusion-block constant absorbs the blockwise factor `1/2`.
 The general rounded block-count limit belongs in
-`Analysis/Asymptotics/Scale/Block/Count.lean` and has no probability dependency.
+`BranchProc/Analysis/Asymptotics/Scale/Block/Count.lean` and has no probability dependency.
 The fixed seven-band geometry and parameter assembly are under
 `Marked/Lemmas/`; each is specific proof support, not a reusable public API.
 
 Whole-family selection uses the existing optional Step representation:
 `Step.selectFamily A ξ = ξ` on `A` and is the all-absent family otherwise.
-`Combinatorics/BranchingWalk/Selection/Family/Path.lean` proves that surviving
+`BranchProc/Combinatorics/BranchingWalk/Selection/Family/Path.lean` proves that surviving
 paths are precisely original surviving paths with `field(u|j)∈A` at every
 **strict** ancestor. All retained displacements are identical, for arbitrary
 mark maps into an additive monoid. `Spine/Path/FamilySelection.lean` transports
@@ -380,7 +380,7 @@ no new generic list-summation module is introduced. Ordinary
 unit mark, using native coordinatewise IID pushforward. The weighted formula
 then follows by terminal exponential cancellation. The old independent
 scalar-record transport proof and private reindex/measurability helpers have
-been removed. The existing general `Fin.measurable_partialSum` supplies finite
+been removed. The existing general `BranchProc.Fin.measurable_partialSum` supplies finite
 history measurability in the selected-count proof.
 
 `Tube/Corridor/FirstMoment/FamilySelection.lean` connects the original weak
@@ -489,7 +489,7 @@ provide `tendsto_rpow_neg_atTop`, real-power subtraction and quotient
 limits. They do not state the combined normalized-power implication
 `L→∞`, `H/L^q→t≠0`, `p<q` ⇒ `L^p/H→0`. Its reusable version allows
 any filter, real exponents and signed `H`, and belongs in
-`Analysis/Asymptotics/Scale/Power/Basic.lean`. The existing intermediate-block
+`BranchProc/Analysis/Asymptotics/Scale/Power/Basic.lean`. The existing intermediate-block
 power-ratio helper now derives from it instead of maintaining another
 negative-power proof. Cubic-scale integer-horizon facts remain private to
 the corridor proof chain. Existing logarithmic power-bound limits are used
@@ -769,7 +769,7 @@ The speed-local uniform horizon proof now calls this public expectation theorem.
 
 The old `Limit/Lemmas/FailureExpectation.lean` is removed. Its useful content
 is generalized, rather than copied, in
-`MeasureTheory/Integral/Convergence/ExceptionalEvent.lean`: a finite measure,
+`BranchProc/MeasureTheory/Integral/Convergence/ExceptionalEvent.lean`: a finite measure,
 an arbitrary filter and scale `L_i→∞`, and a real polynomial envelope
 `‖Y_i‖₂≤C L_i^r` suffice for `∫_(A_i)Y_i/L_i→0` when
 `μ(A_i)≤exp(-b L_i)`, `b>0`. Probability normalization, the logarithmic
@@ -803,7 +803,7 @@ in the audit, using native geometric laws. The independent positive-leftmost-fir
 proved by `Examples/SpinalMarkMoment.lean`, as detailed below.
 
 The option-valued coordinate representation lacked a measurable-singleton
-instance. `MeasureTheory/MeasurableSpace/Option.lean` now derives that instance
+instance. `BranchProc/MeasureTheory/MeasurableSpace/Option.lean` now derives that instance
 from the existing measurable sets `{none}` and `some '' {x}`; no alternate
 option measurable space is introduced. The countable family-image support
 calculation in the example then uses native `ae_map_mem_range`.
@@ -815,7 +815,7 @@ Existing public declarations and private proof helpers retain their roles.
 There are no compatibility files or aliases. The sequence directory has eight
 direct files, the upper-tail directory has four, and the generic moment
 criterion has one file under `Convergence/FirstMoment/`. The finite-measure
-exceptional-event result belongs under `MeasureTheory/Integral/Convergence/`.
+exceptional-event result belongs under `BranchProc/MeasureTheory/Integral/Convergence/`.
 No LaTeX edit is included.
 
 Validation of this closure batch: the full Lake build completed successfully
@@ -895,7 +895,7 @@ are now formalized, alongside the already completed principal conclusions
 endpoint generalizations previously recorded as outside those conclusions.
 
 The reusable measure-level example is owned by
-`MeasureTheory/Measure/Tails/Examples.lean`. With
+`BranchProc/MeasureTheory/Measure/Tails/Examples.lean`. With
 `u_n=4^(-n)/(n+1)` and `b_n=u_n-u_(n+1)`, native Dirac sums give a probability
 measure `ν` with `ν[n,∞)=u_n`. For `X(n)=2^n`, dyadic thresholds give
 `x²ν{X>x}→0`. Meanwhile `b_n≥(3/4)u_n`, so the second-moment series dominates

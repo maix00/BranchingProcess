@@ -170,7 +170,7 @@ Write `A_n=∑_(k<n) generationMass_k.toReal`, `S_n=W_(L∧n).toReal`, and
 line, `FiniteGeneration.condLExp_totalWeight` gives `E S_n=1`. For a
 random generation-observable line this instead follows from its existing native
 martingale, with no optionality premise. Both limiting entries use the **same**
-`MeasureTheory.tendsto_eLpNorm_one_of_lower_approximation`, which assumes an
+`BranchProc.MeasureTheory.tendsto_eLpNorm_one_of_lower_approximation`, which assumes an
 arbitrary measure, integrable `X_n,Y`, a common nonnegative lower approximation
 `A_n→Y`, and convergence of their means. Its proof is
 
@@ -178,7 +178,7 @@ arbitrary measure, integrable `X_n,Y`, a common nonnegative lower approximation
 
 with native dominated convergence for `A_n`. Neither monotonicity nor a
 probability measure is imposed by this analytic theorem. It belongs to
-`MeasureTheory/Integral/Convergence/LowerApproximation.lean`, outside probability
+`BranchProc/MeasureTheory/Integral/Convergence/LowerApproximation.lean`, outside probability
 and branching layers. No duplicate Scheffé
 argument is maintained at either branching entry. Generation a.s. identification
 then uses native uniqueness of limits in measure; closing the martingale uses
@@ -350,7 +350,7 @@ nonnegative density martingale already has its convergence tools.
 
 The proof follows §14.2, p. 579: two conditional Fatou inequalities imply
 `v≤u` and `E[u∣G∞]≤v`; integrating the latter and combining gives `u=v` a.s.
-`MeasureTheory.ae_eq_limits_of_condExp_exchange` owns this argument outside the
+`BranchProc.MeasureTheory.ae_eq_limits_of_condExp_exchange` owns this argument outside the
 tree model. `condExp_map_comp` transports the existing tree-law conditional
 identity to the native generation path filtration; it applies to any measurable
 observation, without invertibility or standard Borel assumptions. Neither
@@ -563,7 +563,7 @@ and singularity criteria; it does not introduce a false reciprocal martingale.
 
 ### Completed growth and summability inputs
 
-`Probability/Sequence/Growth.lean` proves
+`BranchProc/Probability/Sequence/Growth.lean` proves
 `ae_eventually_abs_le_mul_nat_of_identDistrib`: for identically distributed
 integrable `X_n`, `|X_n|≤εn` eventually a.s., for each fixed `ε>0`. The proof
 uses Mathlib's `tsum_prob_mem_Ioi_lt_top` on `|X_0|/ε`, transfers the tail
@@ -573,7 +573,7 @@ Independence is unnecessary. Applying this to `max(log |Y_n|,0)` yields
 moment is required; the amplitudes themselves need not be integrable.
 
 The deterministic owner
-`Analysis/Asymptotics/Sequence/ExponentialSeries.lean` proves summability of
+`BranchProc/Analysis/Asymptotics/Sequence/ExponentialSeries.lean` proves summability of
 `exp(S_n)Y_n` from `S_n/n→a`, eventual `|Y_n|≤exp(bn)` and `a+b<0`. It compares
 with Mathlib's summable exponential series, without a ratio-test or positivity
 assumption on amplitudes. The probability owner composes it with the growth
@@ -915,7 +915,7 @@ renamed formerly private one-child product step is now the public
 
 ### Placement and verification scope
 
-Deterministic ray exits remain in `Combinatorics/UlamHarris/Line/RayBoundary`;
+Deterministic ray exits remain in `BranchProc/Combinatorics/UlamHarris/Line/RayBoundary`;
 weight observations and deterministic mass identities are in
 `Spine/LocalBias/Weight/Immigration`; actual-law identities and UI criteria are
 in `Density/{Immigration,UniformIntegrability}`. These are complete reusable

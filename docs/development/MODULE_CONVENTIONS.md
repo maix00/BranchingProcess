@@ -4,10 +4,10 @@ This is normative detail linked from CONTRIBUTING, not a historical audit.
 
 ## Package, module roots and owned declarations
 
-The Lake package remains `BranchingProcess`. The coordinated module-root
-migration targets `BranchProc` and its eight mathematical subtrees, with a
-`BranchProc.lean` entry. Apply that move only after the shared proof checkpoint;
-see [the migration plan](BRANCHPROC_MODULE_MIGRATION.md).
+The Lake package remains `BranchingProcess`. Production modules live under `BranchProc/` and its eight mathematical subtrees,
+with `BranchProc.lean` as the public entry. Tests and literature proofs retain
+their separate module roots. See [the migration record](BRANCHPROC_MODULE_MIGRATION.md)
+for the source/declaration mappings and acceptance evidence.
 
 Library-added public mathematical declarations use the `BranchProc` namespace
 prefix, including extensions currently located in natural Mathlib namespaces.

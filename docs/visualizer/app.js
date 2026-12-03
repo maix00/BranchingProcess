@@ -35,7 +35,7 @@ const esc = (value) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("
 const icon = (name, className = "") => `<span class="icon ${className}">${icons[name] || icons.info}</span>`;
 const objectById = (id) => manifest.objects.find((item) => item.id === id) || manifest.objects[0];
 const demoById = (id) => manifest.demos.find((item) => item.id === id) || manifest.demos[0];
-const sourceUrl = (item) => `${manifest.site.repository}/blob/main/${item.source}`;
+const sourceUrl = (item) => `${manifest.site.repository}/blob/${manifest.site.sourceRevision}/${item.source}`;
 
 function navigate(page, values = {}) {
   state.page = page;

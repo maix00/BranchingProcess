@@ -1848,7 +1848,7 @@
         "BranchProc.Asymptotics.IsSlowlyVaryingAtTop.of_tendsto_pos",
         "BranchProc.Asymptotics.IsRegularlyVaryingAtTop.tendsto_intervalIntegral_div_mul_of_antitone",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.tendsto_stableBlockNorming_div_scale_of_slowVariation_limit",
-        "_root_.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.IsStableMogulskiiScale.tendsto_stableSmallDeviationRate_zero_of_slowVariation_limit",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.IsStableMogulskiiScale.tendsto_stableSmallDeviationRate_zero_of_slowVariation_limit",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.tendsto_stableScaleTime_div_nat_mul_stableBlockCount_of_slowVariation_limit",
         "BranchProc.ProbabilityTheory.tendsto_stableSlowVariation_of_layercake_and_tail",
         "BranchProc.ProbabilityTheory.tendsto_truncatedSecondMoment_scale_of_layercake_and_tail",
