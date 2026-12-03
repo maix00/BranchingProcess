@@ -1,14 +1,16 @@
 module
 
-public import Probability.Process.Tree.Line.Examples.LifeInformation
-public import Probability.BranchingProcess.State.Observation.Line
-public import Probability.Process.Tree.Line.Ancestral
-public import Probability.Process.Tree.Line.Pasting
-public import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.State
+public import BranchProc.Probability.Process.Tree.Line.Examples.LifeInformation
+public import BranchProc.Probability.BranchingProcess.State.Observation.Line
+public import BranchProc.Probability.Process.Tree.Line.Ancestral
+public import BranchProc.Probability.Process.Tree.Line.Pasting
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.State
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory Combinatorics.UlamHarris ProbabilityTheory.Tree
+open _root_.MeasureTheory _root_.BranchProc.Combinatorics.UlamHarris _root_.BranchProc.ProbabilityTheory.Tree
 
 namespace RandomLineExamples
 
@@ -245,26 +247,26 @@ example (u : Node) : ancestralStateInformation ⊥ stateObservation u ≤
       (fun b => markedOffspring b v.1 v.2) inferInstance) u :=
   ancestralStateInformation_le_ancestralPast ⊥ _ stateObservation stateObservation_measurable u
 
-#print axioms ProbabilityTheory.Tree.ancestralStateInformation_le_ancestralPast
-#print axioms ProbabilityTheory.Tree.linePast_observation_equiv
-#print axioms ProbabilityTheory.Tree.linePast_observation_map_le
-#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.state_measurable_ancestralPast
+#print axioms BranchProc.ProbabilityTheory.Tree.ancestralStateInformation_le_ancestralPast
+#print axioms BranchProc.ProbabilityTheory.Tree.linePast_observation_equiv
+#print axioms BranchProc.ProbabilityTheory.Tree.linePast_observation_map_le
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.state_measurable_ancestralPast
 #print axioms RandomLineExamples.not_optional_after_erasing
-#print axioms ProbabilityTheory.Tree.linePast_generation_eq_generatedByCoordinates
-#print axioms ProbabilityTheory.Tree.IsOptionalLine.measurableSpace_mono
-#print axioms ProbabilityTheory.Tree.IsRandomLine.isOptionalLine_of_ancestral_mem
-#print axioms ProbabilityTheory.Tree.isOptionalLine_ite_of_precedes
+#print axioms BranchProc.ProbabilityTheory.Tree.linePast_generation_eq_generatedByCoordinates
+#print axioms BranchProc.ProbabilityTheory.Tree.IsOptionalLine.measurableSpace_mono
+#print axioms BranchProc.ProbabilityTheory.Tree.IsRandomLine.isOptionalLine_of_ancestral_mem
+#print axioms BranchProc.ProbabilityTheory.Tree.isOptionalLine_ite_of_precedes
 #print axioms RandomLineExamples.optional_globalLine
 #print axioms RandomLineExamples.not_ancestral_globalLine
 #print axioms RandomLineExamples.ancestral_rightLine
 
 end RandomLineExamples
 
-#print axioms ProbabilityTheory.Tree.ancestralStateInformation_eq_ancestralPast_sup
-#print axioms ProbabilityTheory.Tree.IsRandomLine.isOptionalLine_of_ancestralState_mem
-#print axioms ProbabilityTheory.Tree.exists_ancestral_life_line_not_optional
-#print axioms ProbabilityTheory.BranchingProcess.State.offspringStates_measurable_piLE
-#print axioms ProbabilityTheory.BranchingProcess.State.ancestralOffspringInformation_le_piLE
+#print axioms BranchProc.ProbabilityTheory.Tree.ancestralStateInformation_eq_ancestralPast_sup
+#print axioms BranchProc.ProbabilityTheory.Tree.IsRandomLine.isOptionalLine_of_ancestralState_mem
+#print axioms BranchProc.ProbabilityTheory.Tree.exists_ancestral_life_line_not_optional
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.offspringStates_measurable_piLE
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.ancestralOffspringInformation_le_piLE
 
 -- The same optional predicate is obtained from inclusive ancestral birth states;
 -- own reproduction is not substituted for these state observations.

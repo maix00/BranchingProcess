@@ -1,11 +1,13 @@
 module
 
-public import Probability.Process.RandomWalk.Path.Skorokhod.TerminalLeft.Basic
+public import BranchProc.Probability.Process.RandomWalk.Path.Skorokhod.TerminalLeft.Basic
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory
-open ProbabilityTheory.RandomWalk
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
 
 example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {ν : Measure ℝ}
     {coordinate : ℕ → Ω → ℝ}
@@ -34,5 +36,5 @@ example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {ν : Measure ℝ}
   measure_terminalLeftNormalizedStepCadlagPathIcc_preimage_eq_of_iid
     hindep hmeasurable hlaw scale n hG
 
-#print axioms ProbabilityTheory.RandomWalk.hasLaw_terminalLeftNormalizedStepCadlagPathIcc_of_iid
-#print axioms ProbabilityTheory.RandomWalk.measure_terminalLeftNormalizedStepCadlagPathIcc_preimage_eq_of_iid
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.hasLaw_terminalLeftNormalizedStepCadlagPathIcc_of_iid
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_terminalLeftNormalizedStepCadlagPathIcc_preimage_eq_of_iid

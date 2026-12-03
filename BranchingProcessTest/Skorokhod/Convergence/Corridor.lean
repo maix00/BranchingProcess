@@ -6,11 +6,13 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.Levy.PathLaw.Corridor
+public import BranchProc.Probability.Process.Levy.PathLaw.Corridor
+
+open BranchProc
 
 @[expose] public section
 
-open Filter MeasureTheory Skorokhod
+open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Skorokhod
 open scoped Topology
 
 set_option backward.isDefEq.respectTransparency false
@@ -70,10 +72,10 @@ example : Tendsto (fun c : ℝ => diracProba (scalePath c (linearPath 1)))
     simp
   simpa only [heq] using h.continuousAt.tendsto (x := (1 : ℝ))
 
-#print axioms Skorokhod.mem_rangeInOpenInterval_scalePath_iff
-#print axioms Skorokhod.mem_rangeInClosedInterval_scalePath_iff
-#print axioms MeasureTheory.ProbabilityMeasure.corridor_probability_bounds_of_tendsto_scale
-#print axioms MeasureTheory.ProbabilityMeasure.tendsto_measure_corridor_of_tendsto_scale
-#print axioms ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_rangeInOpenInterval
-#print axioms ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_tendsto_pathLaw
-#print axioms ProbabilityTheory.IsLevyProcess.tendsto_measure_corridor_of_tendsto_pathLaw
+#print axioms BranchProc.Skorokhod.mem_rangeInOpenInterval_scalePath_iff
+#print axioms BranchProc.Skorokhod.mem_rangeInClosedInterval_scalePath_iff
+#print axioms BranchProc.MeasureTheory.ProbabilityMeasure.corridor_probability_bounds_of_tendsto_scale
+#print axioms BranchProc.MeasureTheory.ProbabilityMeasure.tendsto_measure_corridor_of_tendsto_scale
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_rangeInOpenInterval
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.corridor_probability_bounds_of_tendsto_pathLaw
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.tendsto_measure_corridor_of_tendsto_pathLaw

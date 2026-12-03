@@ -6,14 +6,16 @@ Authors: WANG Yiyang
 
 module
 
-import all Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.PositiveMoment.Lemmas.TwoLineages
+import all BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.PositiveMoment.Lemmas.TwoLineages
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.Theorem
-import Probability.BranchingRandomWalk.Assumptions.Moments
+import BranchProc.Probability.BranchingRandomWalk.Assumptions.Moments
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.Lemmas.FailureExpectation
 
-import MeasureTheory.Integral.MeasurePreserving
-import Combinatorics.UlamHarris.Order
+import BranchProc.MeasureTheory.Integral.MeasurePreserving
+import BranchProc.Combinatorics.UlamHarris.Order
 import Mathlib.MeasureTheory.Function.L2Space
+
+open BranchProc
 
 /-!
 # Upper expectation of the centered continuation
@@ -34,17 +36,17 @@ import Mathlib.MeasureTheory.Function.L2Space
   control the tail integral under the leftmost first-moment assumption.
 -/
 
-open MeasureTheory Filter ProbabilityTheory
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.Filter _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open scoped Topology ENNReal
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed.Speed
 
-open ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 
 
-open Combinatorics.Branching Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
-open ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 
 set_option maxHeartbeats 1200000 in
 lemma eventually_endpointMean_div_log_le_of_firstMoment
@@ -111,7 +113,7 @@ lemma eventually_endpointMean_div_log_le_of_firstMoment
     have hintY : Integrable (fun ω => (Y n ω)^2) P := hpres.integrable_comp_of_integrable hint
     refine ⟨(memLp_two_iff_integrable_sq
       ((hFm n).max measurable_const).aestronglyMeasurable).2 hintY, ?_⟩
-    have hident := hpres.integral_comp_of_integrable hint
+    have hident := BranchProc.MeasureTheory.MeasurePreserving.integral_comp_of_integrable (hφ := hpres) hint
     change (∫ ω, (Y n ω)^2 ∂P) = _ at hident
     rw [hident]
     exact (Real.sqrt_le_sqrt hbound).trans_eq (Real.sqrt_sq (by positivity))

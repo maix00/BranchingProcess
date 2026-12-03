@@ -1,11 +1,13 @@
 module
 
-public import Probability.Process.Stable.SmallDeviation.ShiftedCorridor
+public import BranchProc.Probability.Process.Stable.SmallDeviation.ShiftedCorridor
+
+open BranchProc
 
 @[expose] public section
 
 #check ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_corridor_ratio_of_cdf
 #check ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_corridor_ratio_of_measure_Iio_zero
 
-#print axioms ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_corridor_ratio_of_cdf
-#print axioms ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_corridor_ratio_of_measure_Iio_zero
+#print axioms BranchProc.ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_corridor_ratio_of_cdf
+#print axioms BranchProc.ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_corridor_ratio_of_measure_Iio_zero

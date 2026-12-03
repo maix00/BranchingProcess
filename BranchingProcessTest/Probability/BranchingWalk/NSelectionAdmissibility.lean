@@ -1,8 +1,10 @@
 module
 
-public import MeasureTheory.Selection.NSelection.Totalized
+public import BranchProc.MeasureTheory.Selection.NSelection.Totalized
 public import Mathlib.Basic.Real.Basic
-public import Combinatorics.BranchingWalk.Step.Basic
+public import BranchProc.Combinatorics.BranchingWalk.Step.Basic
+
+open BranchProc
 
 @[expose] public section
 
@@ -13,8 +15,8 @@ The negative integer positions have no leftmost particle, while the usual
 natural-number order is an infinite population with a valid first-N segment.
 -/
 
-open _root_.Combinatorics.Selection.NSelection
-open Combinatorics.Branching
+open _root_.BranchProc.Combinatorics.Selection.NSelection
+open _root_.BranchProc.Combinatorics.Branching
 
 def negNatOffspring : Combinatorics.Branching.Step ℕ ℝ :=
   fun j => some (-(j : ℝ))

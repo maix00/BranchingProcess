@@ -6,16 +6,18 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.MeasureTheory.FiniteProduct
-public import Probability.Process.Levy.PathLaw.Partition.Range
-public import Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Lower
-public import Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Scaling
+public import BranchProc.Probability.MeasureTheory.FiniteProduct
+public import BranchProc.Probability.Process.Levy.PathLaw.Partition.Range
+public import BranchProc.Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Lower
+public import BranchProc.Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Scaling
 
-public import Probability.Process.Levy.DomainOfAttraction.Partition.Energy
+public import BranchProc.Probability.Process.Levy.DomainOfAttraction.Partition.Energy
+
+open BranchProc
 
 @[expose] public section
 
-open Filter MeasureTheory ProbabilityTheory Skorokhod.PathClass.StepCorridor
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Skorokhod.PathClass.StepCorridor
 open scoped Topology NNReal ENNReal
 
 /- Actual source law, strict knot constraints, extended boundaries and native
@@ -87,15 +89,15 @@ example
   exact h.tendsto_corridorLog_eq_energyRate ν μ hν hY hDOA hcenter hinverse
     hscale hsmall hcdf hRange c
 
-#print axioms ProbabilityTheory.eventually_mul_log_measure_ge_sum_of_product_le
-#print axioms ProbabilityTheory.HasIndepIncrements.iIndepFun_scaledNormalizedCommonPartitionCellPaths
-#print axioms ProbabilityTheory.HasIndepIncrements.measure_scalePath_preimage_corridorSet_ge_coreReturnProduct
-#print axioms ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_cellIocReturn
-#print axioms ProbabilityTheory.IsLevyProcess.cellIocReturn_logRate_of_stable_attraction
-#print axioms ProbabilityTheory.IsLevyProcess.eventually_corridorLog_ge_energyRate
-#print axioms ProbabilityTheory.HasIndepIncrements.measure_set_le_pow_rangeBlocks
-#print axioms ProbabilityTheory.IsLevyProcess.measure_range_le_pow_rangeBlocks
-#print axioms ProbabilityTheory.IsLevyProcess.identDistrib_cellIncrements
-#print axioms ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_cellRange_le
-#print axioms ProbabilityTheory.IsLevyProcess.eventually_corridorLog_le_energyRate
-#print axioms ProbabilityTheory.IsLevyProcess.tendsto_corridorLog_eq_energyRate
+#print axioms BranchProc.ProbabilityTheory.eventually_mul_log_measure_ge_sum_of_product_le
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.iIndepFun_scaledNormalizedCommonPartitionCellPaths
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.measure_scalePath_preimage_corridorSet_ge_coreReturnProduct
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_cellIocReturn
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.cellIocReturn_logRate_of_stable_attraction
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.eventually_corridorLog_ge_energyRate
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.measure_set_le_pow_rangeBlocks
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.measure_range_le_pow_rangeBlocks
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.identDistrib_cellIncrements
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_cellRange_le
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.eventually_corridorLog_le_energyRate
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.tendsto_corridorLog_eq_energyRate

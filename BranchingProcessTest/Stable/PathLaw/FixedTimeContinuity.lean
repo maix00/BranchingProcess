@@ -6,7 +6,9 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.Levy.PathContinuity
+public import BranchProc.Probability.Process.Levy.PathContinuity
+
+open BranchProc
 
 @[expose] public section
 
@@ -14,4 +16,4 @@ public import Probability.Process.Levy.PathContinuity
 # Fixed-time continuity of stable Lévy paths
 -/
 
-#print axioms ProbabilityTheory.IsLevyProcess.ae_leftLim_eq_eval
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.ae_leftLim_eq_eval

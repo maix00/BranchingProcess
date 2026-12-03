@@ -1,10 +1,12 @@
 module
 
-public import Analysis.Asymptotics.Scale.Basic
+public import BranchProc.Analysis.Asymptotics.Scale.Basic
+
+open BranchProc
 
 @[expose] public section
 
-open Filter
+open _root_.Filter
 open scoped Topology
 
 example {scale normalization normalization' : ℕ → ℝ}

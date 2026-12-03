@@ -7,12 +7,14 @@ Authors: WANG Yiyang
 module
 
 public import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Failure.Bound
-public import Probability.BranchingRandomWalk.Assumptions.CrossWeight
-public import Probability.Distributions.Moments.Real
+public import BranchProc.Probability.BranchingRandomWalk.Assumptions.CrossWeight
+public import BranchProc.Probability.Distributions.Moments.Real
 public import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.FirstStage.Cutoff
-import Probability.BranchingRandomWalk.Spine.Tube.Corridor.Critical.Survival
+import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.Critical.Survival
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Lemmas.RootCount
-import all Analysis.Asymptotics.Sequence.CubicScale
+import all BranchProc.Analysis.Asymptotics.Sequence.CubicScale
+
+open BranchProc
 
 /-!
 # Terminal survival in the second-stage critical corridor
@@ -31,24 +33,24 @@ This is the terminal survival estimate of Wang Yiyang,
 The one-root estimate is Lemma 3.7, equation (3.8).
 -/
 
-open Filter MeasureTheory
+open _root_.Filter _root_.MeasureTheory
 open scoped ENNReal Topology
 
 @[expose] public section
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
-open Asymptotics
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
+open _root_.Asymptotics _root_.BranchProc.Asymptotics
 
-open Combinatorics.Branching Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingProcess (offspringFieldLaw)
+open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess (offspringFieldLaw)
 open ProbabilityTheory.BranchingRandomWalk.RootIndexed
-open ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 
 /-- Terminal survival for the variable root count and horizon in Wang Yiyang,
 *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*

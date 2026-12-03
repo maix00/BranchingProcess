@@ -5,12 +5,14 @@ Authors: WANG Yiyang
 -/
 
 module
-public import Probability.BranchingProcess.GaltonWatson.Generation
-public import Probability.BranchingProcess.Offspring.FieldLaw
-public import Probability.BranchingProcess.Offspring.PointMeasure
-public import Probability.BranchingRandomWalk.Genealogy.GaltonWatson
-public import Combinatorics.BranchingWalk.StepField
+public import BranchProc.Probability.BranchingProcess.GaltonWatson.Generation
+public import BranchProc.Probability.BranchingProcess.Offspring.FieldLaw
+public import BranchProc.Probability.BranchingProcess.Offspring.PointMeasure
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.GaltonWatson
+public import BranchProc.Combinatorics.BranchingWalk.StepField
 public import Mathlib.Probability.Independence.InfinitePi
+
+open BranchProc
 
 @[expose] public section
 
@@ -24,7 +26,7 @@ allows an all-absent offspring configuration, and inherits the shared
 generation-size observation.
 -/
 
-open MeasureTheory ProbabilityTheory
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open scoped ENNReal
 
 private def emptyConfiguration : Combinatorics.Branching.Step Unit PUnit.{1} :=
@@ -185,7 +187,7 @@ example {ι Mark : Type*} [MeasurableSpace Mark]
   Combinatorics.Branching.stepPointMeasure_univ ξ
 
 #print axioms
-  Combinatorics.Branching.BranchingWalk.generationSize_one_eq_childCount
+  BranchProc.Combinatorics.Branching.BranchingWalk.generationSize_one_eq_childCount
 
 #print axioms
-  ProbabilityTheory.BranchingProcess.GaltonWatson.generationSize_one_law
+  BranchProc.ProbabilityTheory.BranchingProcess.GaltonWatson.generationSize_one_law

@@ -1,13 +1,15 @@
 module
 
-public import Probability.Process.RandomWalk.Path.Skorokhod.Oscillation.Partition
+public import BranchProc.Probability.Process.RandomWalk.Path.Skorokhod.Oscillation.Partition
+
+open BranchProc
 
 @[expose] public section
 
 #print axioms
-  ProbabilityTheory.RandomWalk.normalizedStepCadlagPathIcc_oscillationBoundedOnStepPartition
+  BranchProc.ProbabilityTheory.RandomWalk.normalizedStepCadlagPathIcc_oscillationBoundedOnStepPartition
 #print axioms
-  ProbabilityTheory.RandomWalk.exists_pos_uniform_admitsOscillationPartition_normalizedStepPath
+  BranchProc.ProbabilityTheory.RandomWalk.exists_pos_uniform_admitsOscillationPartition_normalizedStepPath
 
 example (scale : ℕ → ℝ) (n : ℕ) (hn : 0 < n) (increment : ℕ → ℝ) :
     Skorokhod.OscillationBoundedOnPartition

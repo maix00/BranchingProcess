@@ -1,10 +1,12 @@
 module
 
-public import Probability.BranchingProcess.Spine.LocalBias.Density.UniformIntegrability
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Density.UniformIntegrability
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory Combinatorics.UlamHarris
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.UlamHarris
 open scoped ENNReal
 
 namespace SpinalImmigrationExamples
@@ -59,7 +61,7 @@ example {S : Type*} (B : BranchingProcess.Spine.LocalBias S Unit)
   simp
 
 section MeanOne
-open BranchingProcess.Spine.LocalBias Filter
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias _root_.Filter
 open scoped Topology
 variable {S α : Type*} [MeasurableSpace S] [MeasurableSpace α]
   [Countable α] [MeasurableSingletonClass α]
@@ -89,44 +91,44 @@ end MeanOne
 
 end SpinalImmigrationExamples
 
-#print axioms ProbabilityTheory.BranchingProcess.State.mem_firstEntranceLine_state
-#print axioms ProbabilityTheory.BranchingProcess.State.isOptionalLine_firstEntranceLine
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurableSet_domain_comap
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_density_comap
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.stepWeight_comap
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_comap
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.totalWeight_comap
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_totalWeight_le_one
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.isOptionalLine_normalEntranceLine
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_normalSubtree
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_immigrationSubtree
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_immigrationContinuation_le
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_immigrationAddressContinuation_le
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_totalWeight_le_immigrationMass
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.mem_firstEntranceLine_state
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.isOptionalLine_firstEntranceLine
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurableSet_domain_comap
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_density_comap
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.stepWeight_comap
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_comap
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.totalWeight_comap
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_totalWeight_le_one
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.isOptionalLine_normalEntranceLine
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_normalSubtree
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_immigrationSubtree
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_immigrationContinuation_le
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_immigrationAddressContinuation_le
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_totalWeight_le_immigrationMass
 
-#print axioms Combinatorics.UlamHarris.lineagePrefix_eq_ofFn
-#print axioms Combinatorics.UlamHarris.RootIndexed.Line.isLine_rayBoundary
-#print axioms Combinatorics.UlamHarris.RootIndexed.Line.mem_rayBoundary_iff
-#print axioms Combinatorics.UlamHarris.RootIndexed.Line.descendantClosure_rayBoundary
-#print axioms Combinatorics.UlamHarris.RootIndexed.Line.tsum_generation_rayBoundary
-#print axioms MeasureTheory.ae_ne_top_of_condLExp_ne_top
-#print axioms MeasureTheory.ae_liminf_ne_top_of_condLExp_le
-#print axioms MeasureTheory.condLExp_map_comp
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_biasedTree_addressWeight_supported
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_tree_snoc
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_tree_prefix_ne_zero
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.sum_spineLogIncrement
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_spineWeight
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_spineFamilyWeight
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.mass_truncate_rayBoundary
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.mass_truncate_normal_eq_rayBoundary
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_immigrationMass_eq_spineSiblingSum
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_immigrationMass_le_spineFamilySum
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_spineWeights_finite
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_spineWeight_ne_zero
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_spineFamilyWeight_ne_top
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_of_spineSeries
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_of_negative_spineSlope
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_of_negative_spineMean
+#print axioms BranchProc.Combinatorics.UlamHarris.lineagePrefix_eq_ofFn
+#print axioms BranchProc.Combinatorics.UlamHarris.RootIndexed.Line.isLine_rayBoundary
+#print axioms BranchProc.Combinatorics.UlamHarris.RootIndexed.Line.mem_rayBoundary_iff
+#print axioms BranchProc.Combinatorics.UlamHarris.RootIndexed.Line.descendantClosure_rayBoundary
+#print axioms BranchProc.Combinatorics.UlamHarris.RootIndexed.Line.tsum_generation_rayBoundary
+#print axioms BranchProc.MeasureTheory.ae_ne_top_of_condLExp_ne_top
+#print axioms BranchProc.MeasureTheory.ae_liminf_ne_top_of_condLExp_le
+#print axioms BranchProc.MeasureTheory.condLExp_map_comp
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_biasedTree_addressWeight_supported
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_tree_snoc
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_tree_prefix_ne_zero
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.sum_spineLogIncrement
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_spineWeight
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_spineFamilyWeight
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.mass_truncate_rayBoundary
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.mass_truncate_normal_eq_rayBoundary
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_immigrationMass_eq_spineSiblingSum
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_immigrationMass_le_spineFamilySum
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_spineWeights_finite
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_spineWeight_ne_zero
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_spineFamilyWeight_ne_top
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_of_spineSeries
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_of_negative_spineSlope
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_of_negative_spineMean
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_spineLogIncrement_eq_log_stepWeight
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_spineLogIncrement_eq_log_stepWeight

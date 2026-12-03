@@ -6,13 +6,15 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FiniteVariance
-public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.PositiveMoment.FirstMoment
-public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.PositiveMoment.Sequence
-public import Probability.MeasureTheory.Convergence.SecondMoment.FromPolynomialTails
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FiniteVariance
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.PositiveMoment.FirstMoment
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.PositiveMoment.Sequence
+public import BranchProc.Probability.MeasureTheory.Convergence.SecondMoment.FromPolynomialTails
 public import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.Theorem
-public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Roots.Monotonicity
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Roots.Monotonicity
 public import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SingleRoot.Bound
+
+open BranchProc
 
 @[expose] public section
 
@@ -63,19 +65,19 @@ endpoint modules. This is the final moment argument of Wang Yiyang,
 (Fudan University, 2026), Chapter 4, proof of Theorem 1.1.
 -/
 
-open Filter MeasureTheory
+open _root_.Filter _root_.MeasureTheory
 open scoped ENNReal Topology
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
 
-open Combinatorics.Branching Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 
 /-- Moment step in the proof of Theorem 1.1, Chapter 4 of Wang Yiyang,
 *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*

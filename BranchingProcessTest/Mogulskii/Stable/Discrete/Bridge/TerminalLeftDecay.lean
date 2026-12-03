@@ -1,9 +1,11 @@
 module
 
-import all Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.Bridge.Lemmas.TerminalLeftDecay
+import all BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.Bridge.Lemmas.TerminalLeftDecay
+
+open BranchProc
 #print axioms
-  ProbabilityTheory.tendsto_stableSmallDeviationRate_zero_of_slowVariation
+  BranchProc.ProbabilityTheory.tendsto_stableSmallDeviationRate_zero_of_slowVariation
 #print axioms
-  ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.tendsto_sourceEndpointCorridor_toReal_zero_of_strictStableDomain_slowVariation
+  BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.tendsto_sourceEndpointCorridor_toReal_zero_of_strictStableDomain_slowVariation
 #print axioms
-  ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_source_equation34_log_ratio_lower_of_stableDomain_slowVariation
+  BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_source_equation34_log_ratio_lower_of_stableDomain_slowVariation

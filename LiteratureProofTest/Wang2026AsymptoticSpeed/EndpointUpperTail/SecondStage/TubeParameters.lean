@@ -22,9 +22,9 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 @[expose] public section
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
+open _root_.LiteratureProofTest _root_.LiteratureProofTest.Wang2026AsymptoticSpeed
 
 
-open Asymptotics
 
 /-- The slope of the second-stage affine tube. -/
 noncomputable def positiveASecondStageSlope

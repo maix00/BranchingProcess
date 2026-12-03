@@ -1,16 +1,18 @@
 module
 
-public import Topology.Cadlag.Skorokhod.Evaluation.Integral
+public import BranchProc.Topology.Cadlag.Skorokhod.Evaluation.Integral
 
-public import MeasureTheory.MeasurableSpace.CadlagPath.Basic
-public import Topology.Cadlag.Jump
+public import BranchProc.MeasureTheory.MeasurableSpace.CadlagPath.Basic
+public import BranchProc.Topology.Cadlag.Jump
+
+open BranchProc
 
 @[expose] public section
 
-#print axioms IsCadlag.countable_discontinuitySet
-#print axioms Skorokhod.measurable_apply
-#print axioms Skorokhod.continuousAt_integralAlongTimeChange
-#print axioms Skorokhod.instSeparableSpaceCadlagPath
-#print axioms Skorokhod.instIsCompletelyMetrizableSpaceCadlagPath
-#print axioms Skorokhod.measurableEmbedding_rationalEvaluation
-#print axioms Skorokhod.borel_eq_comap_rationalEvaluation
+#print axioms BranchProc.IsCadlag.countable_discontinuitySet
+#print axioms BranchProc.Skorokhod.measurable_apply
+#print axioms BranchProc.Skorokhod.continuousAt_integralAlongTimeChange
+#print axioms BranchProc.Skorokhod.instSeparableSpaceCadlagPath
+#print axioms BranchProc.Skorokhod.instIsCompletelyMetrizableSpaceCadlagPath
+#print axioms BranchProc.Skorokhod.measurableEmbedding_rationalEvaluation
+#print axioms BranchProc.Skorokhod.borel_eq_comap_rationalEvaluation

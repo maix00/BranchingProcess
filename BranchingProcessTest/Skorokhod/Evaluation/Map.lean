@@ -1,6 +1,8 @@
 module
 
-public import Topology.Cadlag.Skorokhod.Evaluation.Basic
+public import BranchProc.Topology.Cadlag.Skorokhod.Evaluation.Basic
+
+open BranchProc
 
 @[expose] public section
 
@@ -9,4 +11,4 @@ example {E : Type*} [MetricSpace E] (f : CadlagPath unitInterval E)
     ContinuousAt (fun g : CadlagPath unitInterval E => g t) f :=
   Skorokhod.continuousAt_apply_of_continuousAt f t hf
 
-#print axioms Skorokhod.continuousAt_apply_of_continuousAt
+#print axioms BranchProc.Skorokhod.continuousAt_apply_of_continuousAt

@@ -1,10 +1,12 @@
 module
 
-public import Probability.Distributions.DomainOfAttraction.CharacteristicFunction
+public import BranchProc.Probability.Distributions.DomainOfAttraction.CharacteristicFunction
+
+open BranchProc
 
 @[expose] public section
 
-open Filter MeasureTheory ProbabilityTheory
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open scoped Topology
 
 example (ν : Measure ℝ) [IsProbabilityMeasure ν]

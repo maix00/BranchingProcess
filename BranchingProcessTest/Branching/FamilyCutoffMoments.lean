@@ -1,15 +1,17 @@
 module
 
-public import Analysis.Asymptotics.Scale.Power.Basic
-public import Probability.Process.RandomWalk.SmallDeviation.DriftedTube.Event
-public import Probability.BranchingRandomWalk.Spine.Tube.Corridor.FamilySelection
-public import Probability.BranchingRandomWalk.Spine.Path.ManyToOne.Identity
+public import BranchProc.Analysis.Asymptotics.Scale.Power.Basic
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.DriftedTube.Event
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.FamilySelection
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.ManyToOne.Identity
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory Combinatorics.Branching Filter
-open ProbabilityTheory.BranchingRandomWalk ProbabilityTheory.BranchingRandomWalk.Spine
-open ProbabilityTheory.RandomWalk
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching _root_.Filter
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
 open scoped ENNReal Topology Classical
 
 -- The rejected family at the child is inspected only when the child
@@ -80,16 +82,16 @@ example {X : Type*} [MeasurableSpace X]
   have hp := (ENNReal.ofReal_pos.mpr (Real.exp_pos _)).trans_le hn
   simpa [κ, div_eq_mul_inv, mul_comm] using hp
 
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.pathGeneration_eq_tsum_fin
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.pathManyToOne_selectFamily
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.pathManyToOneCore
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.weightedPathManyToOneCore
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.pathManyToOne
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.weightedPathManyToOne
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.eventually_lintegral_pathGeneration_affineCorridor_cutoff_ge_of_finiteVariance
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.eventually_measure_hasPathHistoryIn_affineCorridor_cutoff_ge_of_finiteVariance
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathGeneration_eq_tsum_fin
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathManyToOne_selectFamily
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathManyToOneCore
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.weightedPathManyToOneCore
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathManyToOne
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.weightedPathManyToOne
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.eventually_lintegral_pathGeneration_affineCorridor_cutoff_ge_of_finiteVariance
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.eventually_measure_hasPathHistoryIn_affineCorridor_cutoff_ge_of_finiteVariance
 
-#print axioms Asymptotics.tendsto_rpow_div_of_ratio_limit
-#print axioms ProbabilityTheory.RandomWalk.SmallDeviation.DriftedTube.affineCorridorPrefix_history_subset_driftedTubeEvent
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.eventually_exp_le_measure_hasPathHistoryIn_affineCorridor_cutoff_of_cubicScale
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.exists_lintegral_sum_pathGeneration_affineCorridorPrefix_selectFamily_le_exp_of_finiteVariance
+#print axioms BranchProc.Asymptotics.tendsto_rpow_div_of_ratio_limit
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.DriftedTube.affineCorridorPrefix_history_subset_driftedTubeEvent
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.eventually_exp_le_measure_hasPathHistoryIn_affineCorridor_cutoff_of_cubicScale
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.exists_lintegral_sum_pathGeneration_affineCorridorPrefix_selectFamily_le_exp_of_finiteVariance

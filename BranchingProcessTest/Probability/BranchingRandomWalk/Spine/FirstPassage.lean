@@ -7,7 +7,9 @@ Authors: WANG Yiyang
 module
 
 
-import Probability.BranchingRandomWalk.Spine.FirstPassage
+import BranchProc.Probability.BranchingRandomWalk.Spine.FirstPassage
+
+open BranchProc
 
 /-!
 # Axiom audit for the raw `a = 1` endpoint sublevel input
@@ -18,10 +20,10 @@ no-large-drop estimate or the selected-population transfer in (4.16).
 -/
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Spine.measure_hasNoLargeDropEndpointBelow_le_exp_mul_spineProbability
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.measure_hasNoLargeDropEndpointBelow_le_exp_mul_spineProbability
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Spine.measure_hasEndpointBelow_le_exp
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.measure_hasEndpointBelow_le_exp
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Spine.measure_hasEndpointBelowByHorizon_le_sum_exp
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.measure_hasEndpointBelowByHorizon_le_sum_exp

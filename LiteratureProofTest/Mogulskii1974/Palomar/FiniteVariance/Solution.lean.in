@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 module
-public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Normal.ContinuousBoundary
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Normal.ContinuousBoundary
 public import Mathlib.Probability.Independence.InfinitePi
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -13,7 +13,9 @@ public import Mathlib.MeasureTheory.Constructions.UnitInterval
 public import Mathlib.Topology.UnitInterval
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Algebra.Order.Floor.Ring
-open Filter MeasureTheory
+
+open BranchProc
+open _root_.Filter _root_.MeasureTheory
 open scoped Topology BigOperators
 namespace MogulskiiFiniteVariance
 /-- Continuous-corridor specialization of Mogul'skii (1974), Theorem 3.

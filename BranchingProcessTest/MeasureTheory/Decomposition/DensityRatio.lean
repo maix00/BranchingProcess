@@ -1,10 +1,12 @@
 module
 
-public import MeasureTheory.Measure.Decomposition.DensityRatio
+public import BranchProc.MeasureTheory.Measure.Decomposition.DensityRatio
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
 open scoped ENNReal
 
 -- The static decomposition is sigma-finite, not restricted to finite or
@@ -16,5 +18,5 @@ example {Ω : Type*} [MeasurableSpace Ω] (μ ν ρ : Measure Ω)
       ν.restrict {ω | ν.rnDeriv ρ ω / μ.rnDeriv ρ ω = ∞} = ν :=
   Measure.withDensity_add_restrict_densityRatio hμ hν
 
-#print axioms MeasureTheory.Measure.singularPart_eq_restrict_densityRatio
-#print axioms MeasureTheory.Measure.withDensity_add_restrict_densityRatio
+#print axioms BranchProc.MeasureTheory.Measure.singularPart_eq_restrict_densityRatio
+#print axioms BranchProc.MeasureTheory.Measure.withDensity_add_restrict_densityRatio

@@ -1,11 +1,13 @@
 module
 
-public import MeasureTheory.Measure.CadlagPath.FiniteDimensional.Dense
-public import Probability.ConvergenceInDistribution.CadlagPath.FiniteDimensional
+public import BranchProc.MeasureTheory.Measure.CadlagPath.FiniteDimensional.Dense
+public import BranchProc.Probability.ConvergenceInDistribution.CadlagPath.FiniteDimensional
+
+open BranchProc
 
 @[expose] public section
 
-#print axioms MeasureTheory.CadlagPath.measurableEmbedding_denseEvaluation
-#print axioms MeasureTheory.CadlagPath.measure_map_finiteEvaluation_eq_of_gridEvaluation_eq
-#print axioms MeasureTheory.CadlagPath.measure_eq_of_map_finiteDenseEvaluation_eq
-#print axioms ProbabilityTheory.CadlagPath.ProbabilityMeasure.tendsto_of_tight_of_finiteGridEvaluation
+#print axioms BranchProc.MeasureTheory.CadlagPath.measurableEmbedding_denseEvaluation
+#print axioms BranchProc.MeasureTheory.CadlagPath.measure_map_finiteEvaluation_eq_of_gridEvaluation_eq
+#print axioms BranchProc.MeasureTheory.CadlagPath.measure_eq_of_map_finiteDenseEvaluation_eq
+#print axioms BranchProc.ProbabilityTheory.CadlagPath.ProbabilityMeasure.tendsto_of_tight_of_finiteGridEvaluation

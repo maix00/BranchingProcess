@@ -6,9 +6,11 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.BranchingProcess.Spine.Tree.Construction
-public import Probability.BranchingProcess.State.Map
-public import Probability.BranchingProcess.State.BranchingProperty
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Construction
+public import BranchProc.Probability.BranchingProcess.State.Map
+public import BranchProc.Probability.BranchingProcess.State.BranchingProperty
+
+open BranchProc
 
 /-!
 # Historical harmonic proof of normal descendant-tree laws
@@ -46,9 +48,9 @@ reproduction identity, rather than a separate normal-tree construction.
 
 namespace LiteratureProofTest.Shi2015.NormalTrees
 
-open ProbabilityTheory.BranchingProcess ProbabilityTheory.BranchingProcess.Spine
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine
 
-open ProbabilityTheory MeasureTheory Combinatorics.Branching
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching
 open scoped ENNReal
 
 variable {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]

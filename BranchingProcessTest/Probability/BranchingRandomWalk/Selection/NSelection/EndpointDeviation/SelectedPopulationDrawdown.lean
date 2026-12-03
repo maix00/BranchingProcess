@@ -6,7 +6,9 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Drawdown.Population
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Drawdown.Population
+
+open BranchProc
 
 @[expose] public section
 /-!
@@ -17,19 +19,19 @@ generation.  It does not include the large-drawdown union term in (4.16).
 -/
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.firstNSelectedPopulation_measurable
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.firstNSelectedPopulation_measurable
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.measurableSet_firstNSelectedNoLargeDropEndpointBelow
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.measurableSet_firstNSelectedNoLargeDropEndpointBelow
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.firstNSelectedPopulation_depth
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.firstNSelectedPopulation_depth
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.firstNSelectedPopulation_surviveAlong
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.firstNSelectedPopulation_surviveAlong
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.firstNSelectedNoLargeDropEndpointBelow_subset_roots
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.firstNSelectedNoLargeDropEndpointBelow_subset_roots
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.measure_firstNSelectedNoLargeDropEndpointBelow_le
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.measure_firstNSelectedNoLargeDropEndpointBelow_le

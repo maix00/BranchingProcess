@@ -6,10 +6,12 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.BranchingProcess.Spine.Tree.Observation
-public import Probability.BranchingProcess.Spine.StateChain
-public import Probability.Process.Markov.Trajectory
-public import Probability.Kernel.IonescuTulcea.Map
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Observation
+public import BranchProc.Probability.BranchingProcess.Spine.StateChain
+public import BranchProc.Probability.Process.Markov.Trajectory
+public import BranchProc.Probability.Kernel.IonescuTulcea.Map
+
+open BranchProc
 
 @[expose] public section
 
@@ -46,8 +48,8 @@ is not asserted to be a literal transcription of each line of Shi's proof.
 -/
 
 namespace LiteratureProofTest.Shi2015
-open ProbabilityTheory ProbabilityTheory.BranchingProcess ProbabilityTheory.BranchingProcess.Spine
-open MeasureTheory Combinatorics.Branching Combinatorics.UlamHarris Finset Preorder
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.ProbabilityTheory.BranchingProcess _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris _root_.Finset _root_.Preorder
 open scoped ENNReal
 variable {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]
   [Countable ι] [MeasurableSingletonClass ι]

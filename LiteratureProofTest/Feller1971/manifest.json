@@ -11,7 +11,7 @@
     "identifier": "ISBN:978-0-471-25709-7",
     "recovery_revision": "b5eb386ae1940c7ba97fe9e72b29ddee076705c3",
     "replacement_production_entries": [
-      "Probability.Process.RandomWalk.FunctionalLimit.Normal.BlockTail"
+      "BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Normal.BlockTail"
     ]
   },
   "entries": [

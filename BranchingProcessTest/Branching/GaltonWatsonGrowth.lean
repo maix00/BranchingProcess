@@ -5,11 +5,13 @@ Authors: WANG Yiyang
 -/
 
 module
-public import Probability.MeasureTheory.Moments.SecondMomentGrowth
-public import Probability.MeasureTheory.Moments.PaleyZygmund
-public import Probability.BranchingProcess.GaltonWatson.BoundedGrowth
+public import BranchProc.Probability.MeasureTheory.Moments.SecondMomentGrowth
+public import BranchProc.Probability.MeasureTheory.Moments.PaleyZygmund
+public import BranchProc.Probability.BranchingProcess.GaltonWatson.BoundedGrowth
 public import Mathlib.Probability.Distributions.Bernoulli
 public import Mathlib.Topology.UnitInterval
+
+open BranchProc
 
 @[expose] public section
 
@@ -24,10 +26,11 @@ available in the Galton--Watson API.
 
 noncomputable section
 
-open MeasureTheory ProbabilityTheory unitInterval
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.unitInterval
 open scoped ENNReal
 
 namespace ProbabilityTheory.BranchingProcess.GaltonWatson
+open _root_.ProbabilityTheory
 
 def pThreeQuarters : I := ⟨3 / 4, by constructor <;> norm_num⟩
 

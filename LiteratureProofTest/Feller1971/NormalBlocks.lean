@@ -6,14 +6,16 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Distributions.DomainOfAttraction.Basic
-public import Probability.Distributions.Stable.Gaussian.Basic
-public import Probability.Process.RandomWalk.Path.Truncation.Normalized
+public import BranchProc.Probability.Distributions.DomainOfAttraction.Basic
+public import BranchProc.Probability.Distributions.Stable.Gaussian.Basic
+public import BranchProc.Probability.Process.RandomWalk.Path.Truncation.Normalized
 
-import Probability.Distributions.Moments.Truncated.TailIntegral
-import Probability.Distributions.Stable.Attraction.Normal.Centering
-import Probability.Distributions.Stable.Attraction.Normal.QuadraticTail
-import Probability.Distributions.Stable.Attraction.Normal.Norming
+import BranchProc.Probability.Distributions.Moments.Truncated.TailIntegral
+import BranchProc.Probability.Distributions.Stable.Attraction.Normal.Centering
+import BranchProc.Probability.Distributions.Stable.Attraction.Normal.QuadraticTail
+import BranchProc.Probability.Distributions.Stable.Attraction.Normal.Norming
+
+open BranchProc
 
 /-!
 This preserves the implementation at root revision
@@ -44,7 +46,7 @@ multiplier, and $m_\nu(x)$ the truncated increment mean.
 
 -/
 
-open Filter MeasureTheory ProbabilityTheory ProbabilityTheory.RandomWalk
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.ProbabilityTheory.RandomWalk
 
 @[expose] public section
 

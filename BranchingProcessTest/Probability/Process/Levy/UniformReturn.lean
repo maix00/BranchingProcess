@@ -1,9 +1,11 @@
 module
 
-import Probability.Process.Levy.DomainOfAttraction.Corridor.EndpointComparison
-import MeasureTheory.Measure.InnerMeasure
+import BranchProc.Probability.Process.Levy.DomainOfAttraction.Corridor.EndpointComparison
+import BranchProc.MeasureTheory.Measure.InnerMeasure
 
-open Filter MeasureTheory ProbabilityTheory Set Skorokhod
+open BranchProc
+
+open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Set Skorokhod
 open scoped Topology NNReal ENNReal
 
 /- A concrete compact core includes positive and negative starts. A single
@@ -105,14 +107,14 @@ example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure
     {X : ℝ≥0 → Ω → ℝ} (h : IsLevyProcess X P)
     (lower upper l u : ℝ) {p : ℝ≥0∞}
     (hp : p ≤ P (fullSegmentCorridorReturnEvent X 0 (3 / 2) lower upper l u)) :
-    p ≤ P.innerMeasure (fullSegmentCorridorReturnEvent X 0 (3 / 2) lower upper l u) := by
-  exact hp.trans (P.measure_le_innerMeasure_of_nullMeasurableSet_subset
+    p ≤ BranchProc.MeasureTheory.Measure.innerMeasure (μ := P) (fullSegmentCorridorReturnEvent X 0 (3 / 2) lower upper l u) := by
+  exact hp.trans (BranchProc.MeasureTheory.Measure.measure_le_innerMeasure_of_nullMeasurableSet_subset (μ := P)
     (nullMeasurableSet_fullSegmentCorridorReturnEvent P X 0 (3 / 2) lower upper l u
       (fun _ => h.aemeasurable_eval _) h.ae_cadlag) subset_rfl)
 
-#print axioms Asymptotics.tendsto_mul_log_iInf
-#print axioms ProbabilityTheory.IsStableLevyProcess.exists_jointCorridorEscapeRate
-#print axioms ProbabilityTheory.IsLevyProcess.exists_slow_uniformReturn_log_lower
+#print axioms BranchProc.Asymptotics.tendsto_mul_log_iInf
+#print axioms BranchProc.ProbabilityTheory.IsStableLevyProcess.exists_jointCorridorEscapeRate
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.exists_slow_uniformReturn_log_lower
 
 /- The same comparison controls all real horizons exceeding the steering time, with one cardinality
 constant and a steering cost tending to zero at the full-horizon log scale. -/
@@ -156,4 +158,4 @@ example
   obtain ⟨time, ht, hs, _, p, hp, hz, N, hN, hb⟩ := hh
   exact ⟨time, ht, hs, p, hp, hz, N, hN, hb⟩
 
-#print axioms ProbabilityTheory.IsLevyProcess.exists_slow_endpoint_comparison
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.exists_slow_endpoint_comparison

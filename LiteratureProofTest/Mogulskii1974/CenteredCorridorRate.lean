@@ -6,10 +6,12 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Scale.SlowMultiplier
-public import Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Basic
-public import Analysis.Asymptotics.Scale.Block.Length
-public import Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Inverse
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Scale.SlowMultiplier
+public import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Basic
+public import BranchProc.Analysis.Asymptotics.Scale.Block.Length
+public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Inverse
+
+open BranchProc
 
 /-!
 # Recovered centered-corridor scaling and reference block rate
@@ -29,8 +31,8 @@ probability comparison needed in (42).
 
 @[expose] public section
 
-open Filter MeasureTheory ProbabilityTheory
-open ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
 open scoped Topology
 
 namespace LiteratureProofTest.Mogulskii1974.CenteredCorridorRate

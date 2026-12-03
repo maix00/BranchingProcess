@@ -6,7 +6,9 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.BranchingProcess.Spine.Family.Marginals
+public import BranchProc.Probability.BranchingProcess.Spine.Family.Marginals
+
+open BranchProc
 
 @[expose] public section
 
@@ -33,8 +35,8 @@ not claim that every Doob-marginal step is literally printed in the book.
 -/
 
 namespace LiteratureProofTest.Shi2015
-open ProbabilityTheory ProbabilityTheory.BranchingProcess ProbabilityTheory.BranchingProcess.Spine
-open MeasureTheory Combinatorics.Branching
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.ProbabilityTheory.BranchingProcess _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching
 open scoped ENNReal
 
 variable {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι] [Countable ι]
@@ -54,9 +56,9 @@ theorem ae_biasedFamilyChild_eligible [MeasurableSingletonClass ι]
     (lintegral_meanChildKernel Q hh s).trans harmonic
   let : IsProbabilityMeasure (biasedFamilyChild Q h s) :=
     biasedFamilyChild_isProbabilityMeasure Q hh s hzero htop harmonic
-  let : IsProbabilityMeasure ((meanChildKernel Q).doobTransform h s) :=
+  let : IsProbabilityMeasure (BranchProc.ProbabilityTheory.Kernel.doobTransform (K := (meanChildKernel Q)) h s) :=
     Kernel.doobTransform_isProbabilityMeasure _ hh s hzero htop hmean
-  have hgood : (meanChildKernel Q).doobTransform h s C = 1 := by
+  have hgood : BranchProc.ProbabilityTheory.Kernel.doobTransform (K := (meanChildKernel Q)) h s C = 1 := by
     apply (mem_ae_iff_prob_eq_one hC).mp
     exact (Kernel.ae_doobTransform_weight_ne_zero _ hh s).and
       (Kernel.ae_doobTransform_weight_ne_top _ hh s (hmean.trans_ne htop))

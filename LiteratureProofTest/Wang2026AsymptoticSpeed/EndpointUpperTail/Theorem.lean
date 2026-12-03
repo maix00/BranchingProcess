@@ -6,14 +6,16 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Minimum.CountableRoots
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Minimum.CountableRoots
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Capacity.Bound
-public import Probability.BranchingRandomWalk.Assumptions.CrossWeight
-public import Probability.Distributions.Moments.Real
+public import BranchProc.Probability.BranchingRandomWalk.Assumptions.CrossWeight
+public import BranchProc.Probability.Distributions.Moments.Real
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Failure.Critical
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Lemmas.Population.Embedding
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Lemmas.Parameters
-import all Analysis.Asymptotics.Sequence.CubicScale
+import all BranchProc.Analysis.Asymptotics.Sequence.CubicScale
+
+open BranchProc
 
 /-!
 # Endpoint upper tail with a positive initial exponent
@@ -33,21 +35,21 @@ Offspring* (Fudan University, 2026), Chapter 4, proof of Theorem 1.1.
 
 @[expose] public section
 
-open Filter MeasureTheory
+open _root_.Filter _root_.MeasureTheory
 open scoped ENNReal Topology
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
-open Asymptotics
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
+open _root_.Asymptotics _root_.BranchProc.Asymptotics
 
-open Combinatorics.Branching Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk.RootIndexed
-open ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 
 /-- The case $0<a<1$ of the upper-tail estimate in Wang Yiyang's
 *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*

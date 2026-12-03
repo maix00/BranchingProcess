@@ -6,11 +6,13 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.BlockComparison
-public import Combinatorics.UlamHarris.Order
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.BlockComparison
+public import BranchProc.Combinatorics.UlamHarris.Order
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
 import LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.RestartMean
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.Lemmas.ContinuationMean
+
+open BranchProc
 
 /-!
 # Upper asymptotic bound for the speed of N-selection
@@ -27,19 +29,19 @@ N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
 Chapter 4, §4.3.
 -/
 
-open Asymptotics MeasureTheory ProbabilityTheory Filter
+open _root_.Asymptotics _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Filter
 open scoped Topology ENNReal
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed.Speed
 
-open ProbabilityTheory.BranchingRandomWalk
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
 
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
 
-open Combinatorics.Branching Combinatorics.UlamHarris
-open EndpointDeviation ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 
 noncomputable local instance (m : ℕ) : LinearOrder (RootIndexed.TreeNode (Fin m) ℕ) :=
   RootIndexed.addressLinearOrder (Fin m) ℕ
@@ -97,7 +99,7 @@ public theorem eventually_logSq_mul_speed_lt_of_firstMoment
     have hI : Integrable F (finiteRootStepFieldLaw μ m) :=
       finiteRootStepFieldLaw_integrable_firstNSelectedEndpointMinimum m (N n) (H n - i)
         hm (Nat.succ_pos n) L hboundary hnonempty hfirst
-    have hcomp := (RootIndexed.StepField.measurePreserving_first μ m).integral_comp_of_integrable hI
+    have hcomp := BranchProc.MeasureTheory.MeasurePreserving.integral_comp_of_integrable (hφ := (RootIndexed.StepField.measurePreserving_first μ m)) hI
     have h := hn i hi
     change (∫ field, F (RootIndexed.StepField.first m field) / Real.log (N n : ℝ)
         ∂RootIndexed.stepFieldLaw (Root := ℕ) μ) ≤ -a + c * t + 1 at h

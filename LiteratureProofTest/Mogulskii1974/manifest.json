@@ -11,15 +11,15 @@
     "identifier": "DOI:10.1137/1119081",
     "recovery_revision": "b5eb386ae1940c7ba97fe9e72b29ddee076705c3",
     "replacement_production_entries": [
-      "Probability.Process.Levy.Maximal.ShortTime",
-      "Probability.Process.IndepIncrements.Maximal.ShortTime",
-      "Probability.Process.Levy.DomainOfAttraction.Gaussian.ShortTime",
-      "Probability.MeasureTheory.Asymptotics.SmallDeviation",
-      "Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate",
-      "Probability.Process.IndepIncrements.Corridor.Concatenation",
-      "Probability.Process.IndepIncrements.Corridor.Blocks",
-      "Probability.Process.IndepIncrements.Corridor.EndpointBlocks",
-      "Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Probability.Return"
+      "BranchProc.Probability.Process.Levy.Maximal.ShortTime",
+      "BranchProc.Probability.Process.IndepIncrements.Maximal.ShortTime",
+      "BranchProc.Probability.Process.Levy.DomainOfAttraction.Gaussian.ShortTime",
+      "BranchProc.Probability.MeasureTheory.Asymptotics.SmallDeviation",
+      "BranchProc.Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate",
+      "BranchProc.Probability.Process.IndepIncrements.Corridor.Concatenation",
+      "BranchProc.Probability.Process.IndepIncrements.Corridor.Blocks",
+      "BranchProc.Probability.Process.IndepIncrements.Corridor.EndpointBlocks",
+      "BranchProc.Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Probability.Return"
     ]
   },
   "entries": [

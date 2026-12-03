@@ -8,11 +8,13 @@ module
 
 public import Mathlib.Tactic.NormNum
 
-public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.Parameters
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.Parameters
+
+open BranchProc
 
 @[expose] public section
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.exists_endpoint_deviation_parameters
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.exists_endpoint_deviation_parameters
 
 example : ∃ b d c epsilon : ℝ,
     1 < b ∧ 0 < d ∧ d < 2 ∧

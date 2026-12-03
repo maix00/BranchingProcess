@@ -6,12 +6,14 @@ Authors: WANG Yiyang
 
 module
 
-import Probability.BranchingRandomWalk.Assumptions.Moments
-import Probability.BranchingRandomWalk.Step.Selection.BoundedSplit
-import Probability.Sequence.IID.GeometricReward.Definitions
-import Probability.Sequence.IID.GeometricReward.FirstMoment
-import Probability.BranchingProcess.Offspring.Count
+import BranchProc.Probability.BranchingRandomWalk.Assumptions.Moments
+import BranchProc.Probability.BranchingRandomWalk.Step.Selection.BoundedSplit
+import BranchProc.Probability.Sequence.IID.GeometricReward.Definitions
+import BranchProc.Probability.Sequence.IID.GeometricReward.FirstMoment
+import BranchProc.Probability.BranchingProcess.Offspring.Count
 import Mathlib.Probability.Independence.Basic
+
+open BranchProc
 
 /-!
 # First-moment position cost before a bounded selected split
@@ -50,15 +52,15 @@ one-step first moment divided by \(p\):
   first moment divided by that probability.
 -/
 
-open MeasureTheory ProbabilityTheory
-open ProbabilityTheory.BranchingRandomWalk
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 open scoped BigOperators
 
 namespace BranchingProcessTest.GeometricSplitReward
 
-open ProbabilityTheory.BranchingRandomWalk.Step.Selection
-open Combinatorics.Branching
-open ProbabilityTheory.BranchingProcess
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Step.Selection
+open _root_.BranchProc.Combinatorics.Branching
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess
 
 /-- In an iid sequence of branching steps, the expected total positive
 leftmost displacement accumulated over failed-trial generations, up to the

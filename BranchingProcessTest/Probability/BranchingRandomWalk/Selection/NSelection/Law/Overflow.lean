@@ -1,14 +1,16 @@
 module
 
-public import Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Overflow
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Overflow
+
+open BranchProc
 
 @[expose] public section
 
 -- The stopped endpoint comparison has no FiniteSlices or boundary-normalization
 -- hypothesis, for deterministic as well as jointly random initial positions.
-open MeasureTheory ProbabilityTheory Combinatorics.Branching Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
 
 example
     {Root α : Type*} [Countable α]

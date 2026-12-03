@@ -1,11 +1,13 @@
 module
 
-public import Analysis.Fourier.CosineTauberian.Mellin
-public import Analysis.Fourier.CosineTauberian.RegularVariation
+public import BranchProc.Analysis.Fourier.CosineTauberian.Mellin
+public import BranchProc.Analysis.Fourier.CosineTauberian.RegularVariation
+
+open BranchProc
 
 @[expose] public section
 
-open Analysis.Fourier.CosineTauberian
+open _root_.BranchProc.Analysis.Fourier.CosineTauberian
 
 example {α : ℝ} (hα₀ : 0 < α) (hα₂ : α < 2) :
     0 < cosineTauberianMellinMoment α :=
@@ -19,11 +21,11 @@ example {α : ℝ} (hα₀ : 0 < α) (hα₂ : α < 2) :
       1 / (α * (2 - α) * (3 - α) * cosineTauberianCosineMoment α) :=
   cosineTauberianConstant_eq hα₀ hα₂
 
-#print axioms Analysis.Fourier.CosineTauberian.integrableOn_cosineTauberianMellinWeight
-#print axioms Analysis.Fourier.CosineTauberian.integrableOn_rpow_mul_abs_cosineTauberianKernel
-#print axioms Analysis.Fourier.CosineTauberian.tendsto_integral_ratio_mul_cosineTauberianKernel
-#print axioms Analysis.Fourier.CosineTauberian.cosineTauberianMellinMoment_mul_cosineMoment_eq_profileGapMoment
-#print axioms Analysis.Fourier.CosineTauberian.integral_cosineTauberianProfileGapWeight
-#print axioms Analysis.Fourier.CosineTauberian.cosineTauberianMellinMoment_pos
-#print axioms Analysis.Fourier.CosineTauberian.cosineTauberianConstant_eq
-#print axioms Analysis.Fourier.CosineTauberian.cosineTauberianConstant_pos
+#print axioms BranchProc.Analysis.Fourier.CosineTauberian.integrableOn_cosineTauberianMellinWeight
+#print axioms BranchProc.Analysis.Fourier.CosineTauberian.integrableOn_rpow_mul_abs_cosineTauberianKernel
+#print axioms BranchProc.Analysis.Fourier.CosineTauberian.tendsto_integral_ratio_mul_cosineTauberianKernel
+#print axioms BranchProc.Analysis.Fourier.CosineTauberian.cosineTauberianMellinMoment_mul_cosineMoment_eq_profileGapMoment
+#print axioms BranchProc.Analysis.Fourier.CosineTauberian.integral_cosineTauberianProfileGapWeight
+#print axioms BranchProc.Analysis.Fourier.CosineTauberian.cosineTauberianMellinMoment_pos
+#print axioms BranchProc.Analysis.Fourier.CosineTauberian.cosineTauberianConstant_eq
+#print axioms BranchProc.Analysis.Fourier.CosineTauberian.cosineTauberianConstant_pos

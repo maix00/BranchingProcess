@@ -6,15 +6,17 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.RandomWalk.FunctionalLimit.Stable.FiniteDimensional
-public import Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.EndpointGrid
+public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.FiniteDimensional
+public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.EndpointGrid
+
+open BranchProc
 
 @[expose] public section
 
-#print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendstoInDistribution_endpoints_of_stableClock
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendstoInDistribution_endpoints_of_stableClock
 
-#print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendstoInDistribution_endpoints_of_stableNorming
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendstoInDistribution_endpoints_of_stableNorming
 
-#print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendstoInDistribution_normalizedStepPath_finiteGrid_floor_of_stableDomain
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendstoInDistribution_normalizedStepPath_finiteGrid_floor_of_stableDomain
 
-#print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendstoInDistribution_normalizedStepPath_finiteGrid_floor_of_zeroCenter
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendstoInDistribution_normalizedStepPath_finiteGrid_floor_of_zeroCenter

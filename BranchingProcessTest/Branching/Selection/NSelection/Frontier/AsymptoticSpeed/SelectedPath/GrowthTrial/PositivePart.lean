@@ -1,6 +1,8 @@
 module
 
-import all Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Lemmas.PositivePart
+import all BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Lemmas.PositivePart
+
+open BranchProc
 
 /-!
 # Axiom audit for the selected-path BRW population positive-part estimate
@@ -11,16 +13,16 @@ law for the marks sampled at the adaptive selected path vertices.
 -/
 
 #print axioms
-  Combinatorics.Branching.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.potentialValue'_continuationSlot_le_cutoff_add_firstSelectedSlotPositive
+  BranchProc.Combinatorics.Branching.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.potentialValue'_continuationSlot_le_cutoff_add_firstSelectedSlotPositive
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Lemmas.potential_eq_sum_edges
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Lemmas.potential_eq_sum_edges
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Lemmas.positivePart_le_cutoff_add_firstSelectedChildSum
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Lemmas.positivePart_le_cutoff_add_firstSelectedChildSum
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Population.slice_contains_selectedPath
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Population.slice_contains_selectedPath
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Lemmas.minPosition_positivePart_le
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Lemmas.minPosition_positivePart_le

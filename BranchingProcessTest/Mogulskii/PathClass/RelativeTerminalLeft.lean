@@ -1,8 +1,10 @@
 module
 
-public import Probability.Process.Path.PathClass.StepCorridor.Probability.Rate.Relative
-public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.TerminalLeft.PathClass.Relative
-public import Topology.Cadlag.Skorokhod.Path.TerminalLeft
+public import BranchProc.Probability.Process.Path.PathClass.StepCorridor.Probability.Rate.Relative
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.TerminalLeft.PathClass.Relative
+public import BranchProc.Topology.Cadlag.Skorokhod.Path.TerminalLeft
+
+open BranchProc
 
 @[expose] public section
 
@@ -14,12 +16,12 @@ strict unit corridor gives a relatively approximable target for the source
 path-class rate interface.
 -/
 
-open MeasureTheory
-open ProbabilityTheory
-open ProbabilityTheory.RandomWalk
-open ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
-open Skorokhod
-open Skorokhod.PathClass.StepCorridor
+open _root_.MeasureTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
+open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
+open _root_.BranchProc.Skorokhod
+open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
 open ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
 open scoped NNReal
 
@@ -116,8 +118,8 @@ end SourceRateApplication
 
 #check ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.existsUnique_inner_outer_log_probability_ratio_of_hasRelativeVanishingEnergyGapApproximation_of_sourceDiscreteStepCorridorRates
 
-#print axioms Skorokhod.terminalLeftPath_eq_self_of_mem_space
-#print axioms Skorokhod.terminalLeftPath_idempotent
-#print axioms ProbabilityTheory.IsStableClockProcessLaw.spatialScale
-#print axioms ProbabilityTheory.HasStableProcessEscapeRate.spatialScale
-#print axioms ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.existsUnique_inner_outer_log_probability_ratio_of_hasRelativeVanishingEnergyGapApproximation_of_sourceDiscreteStepCorridorRates
+#print axioms BranchProc.Skorokhod.terminalLeftPath_eq_self_of_mem_space
+#print axioms BranchProc.Skorokhod.terminalLeftPath_idempotent
+#print axioms BranchProc.ProbabilityTheory.IsStableClockProcessLaw.spatialScale
+#print axioms BranchProc.ProbabilityTheory.HasStableProcessEscapeRate.spatialScale
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.existsUnique_inner_outer_log_probability_ratio_of_hasRelativeVanishingEnergyGapApproximation_of_sourceDiscreteStepCorridorRates

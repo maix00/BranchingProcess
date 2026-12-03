@@ -6,12 +6,14 @@ Authors: WANG Yiyang
 
 module
 
-public import Topology.Cadlag.Skorokhod.TimeChange.Breakpoint
+public import BranchProc.Topology.Cadlag.Skorokhod.TimeChange.Breakpoint
+
+open BranchProc
 
 @[expose] public section
 
-#print axioms Skorokhod.TimeChange.linearBreakpoint
-#print axioms Skorokhod.TimeChange.linearBreakpoint_distortion_le_abs
+#print axioms BranchProc.Skorokhod.TimeChange.linearBreakpoint
+#print axioms BranchProc.Skorokhod.TimeChange.linearBreakpoint_distortion_le_abs
 
 example (target source : ℝ) (htarget : 0 < target) (htarget_one : target < 1)
     (hsource : 0 < source) (hsource_one : source < 1) :

@@ -1,17 +1,20 @@
 module
 
-public import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.Filtration
-public import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.Measurability
-public import Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.AddressFiltration.PastFuture
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.Filtration
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.Measurability
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.AddressFiltration.PastFuture
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory
-open Combinatorics.UlamHarris Combinatorics.Branching
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.Combinatorics.UlamHarris _root_.BranchProc.Combinatorics.Branching
 
 namespace ProbabilityTheory.BranchingRandomWalk
+open _root_.ProbabilityTheory
 
-open ProbabilityTheory.BranchingProcess (offspringFieldLaw offspringFieldLaw_coordinate offspringFieldLaw_independent offspringFieldLaw_mapMarks)
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess (offspringFieldLaw offspringFieldLaw_coordinate offspringFieldLaw_independent offspringFieldLaw_mapMarks)
 
 example {m : ℕ} {X : Type*} [MeasurableSpace X] (n : ℕ) :
     multiRootStepGenerationSpace (m := m) (X := X) n =

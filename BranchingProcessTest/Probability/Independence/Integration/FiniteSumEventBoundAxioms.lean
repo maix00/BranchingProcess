@@ -6,7 +6,9 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Independence.Integration.Basic
+public import BranchProc.Probability.Independence.Integration.Basic
+
+open BranchProc
 
 @[expose] public section
 
@@ -14,4 +16,4 @@ public import Probability.Independence.Integration.Basic
 # Axiom audit for the finite-sum event expectation bound
 -/
 
-#print axioms ProbabilityTheory.integral_const_add_finset_abs_mul_indicator_le
+#print axioms BranchProc.ProbabilityTheory.integral_const_add_finset_abs_mul_indicator_le

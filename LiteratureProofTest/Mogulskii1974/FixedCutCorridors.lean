@@ -6,17 +6,19 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.Stable.SmallDeviation.Blocks.Upper.ArbitraryHorizon
+public import BranchProc.Probability.Process.Stable.SmallDeviation.Blocks.Upper.ArbitraryHorizon
 
 public import Mathlib.Probability.Independence.Basic
-public import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Basic
-public import Probability.Process.Stable.Levy
-public import Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Gluing
-public import Probability.Process.Path.Skorokhod.Corridor.RationalCoordinate
-public import Probability.Process.Path.Skorokhod.Corridor.Segment
-import Probability.Process.Path.Skorokhod.Corridor.SegmentStationarity
-import Probability.Process.IndepIncrements.FiniteObservations.DisjointPaths
-import Probability.Process.Stable.FiniteDimensional
+public import BranchProc.Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Basic
+public import BranchProc.Probability.Process.Stable.Levy
+public import BranchProc.Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Gluing
+public import BranchProc.Probability.Process.Path.Skorokhod.Corridor.RationalCoordinate
+public import BranchProc.Probability.Process.Path.Skorokhod.Corridor.Segment
+import BranchProc.Probability.Process.Path.Skorokhod.Corridor.SegmentStationarity
+import BranchProc.Probability.Process.IndepIncrements.FiniteObservations.DisjointPaths
+import BranchProc.Probability.Process.Stable.FiniteDimensional
+
+open BranchProc
 
 /-!
 # Recovered stable fixed-cut corridor proof
@@ -47,9 +49,9 @@ full-path corridor events. The independence calculation itself is private.
 
 namespace LiteratureProofTest.Mogulskii1974.FixedCutCorridors
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
-open MeasureTheory
+open _root_.MeasureTheory
 open scoped NNReal
 
 /-- Independence of the entrance segment from its translated continuation,
@@ -62,7 +64,7 @@ private theorem indepFun_entranceAndContinuation
     (cut remaining : ℝ≥0) :
     (fun ω q => X (cut * RationalCoordinate.toNNReal q) ω - X 0 ω) ⟂ᵢ[P]
     (fun ω q => X (cut + remaining * RationalCoordinate.toNNReal q) ω - X cut ω) := by
-  apply h.increments.indepIncrements.indepFun_adjacentPaths
+  apply BranchProc.ProbabilityTheory.HasIndepIncrements.indepFun_adjacentPaths (hX := h.increments.indepIncrements)
     (fun t => h.increments.aemeasurable_eval t)
     0 cut (cut + remaining)
     (fun q => cut * RationalCoordinate.toNNReal q)
@@ -262,7 +264,7 @@ theorem measure_fullCorridor_ge_entrance_mul_fullCorridor
       P (fullSegmentCorridorEvent X 0 (cut + remaining) lower upper) := by
   have hshort := measure_fullCorridor_ge_entrance_mul_continuation h
     cut remaining hcut hremaining lower upper endpointLower endpointUpper
-  rw [← h.toIsLevyProcess.indepIncrements.measure_fullSegmentCorridor_shift
+  rw [← BranchProc.ProbabilityTheory.HasIndepIncrements.measure_fullSegmentCorridor_shift (hindep := h.toIsLevyProcess.indepIncrements)
     h.toIsLevyProcess.stationaryIncrements h.toIsLevyProcess.ae_cadlag
     cut remaining
     (lower - endpointLower) (upper - endpointUpper)] at hshort

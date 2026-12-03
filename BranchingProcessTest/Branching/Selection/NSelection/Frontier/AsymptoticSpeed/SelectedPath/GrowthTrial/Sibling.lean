@@ -1,9 +1,11 @@
 module
 
-public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Sibling
-public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Recursive
-public import Probability.BranchingRandomWalk.Population.Processes.StepSelection.SplitTime.Finite
-public import Probability.BranchingRandomWalk.Step.Selection.BoundedSplit
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Sibling
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Recursive
+public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.StepSelection.SplitTime.Finite
+public import BranchProc.Probability.BranchingRandomWalk.Step.Selection.BoundedSplit
+
+open BranchProc
 
 @[expose] public section
 
@@ -17,31 +19,31 @@ domain past at the observable split completion.
 -/
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.siblingField_factorization
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.siblingField_factorization
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.selectedPopulationFirstSplitSubtrees_measurable
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.selectedPopulationFirstSplitSubtrees_measurable
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.selectedPopulationFirstSplitSubtrees_map_eq_product
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.selectedPopulationFirstSplitSubtrees_map_eq_product
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.recursiveFailure_measurable
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.recursiveFailure_measurable
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.measure_recursiveFailure_succ
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.measure_recursiveFailure_succ
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.measure_recursiveFailure_eq_pow
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.measure_recursiveFailure_eq_pow
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Step.Selection.exists_positive_selectedSplit
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Step.Selection.exists_positive_selectedSplit
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Step.Selection.exists_nat_cutoff_positive_boundedSelectedSplit
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Step.Selection.exists_nat_cutoff_positive_boundedSelectedSplit
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.SplitTime.selectedPopulationSplitCompletion_ae_finite_of_nonempty_and_split_pos
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.SplitTime.selectedPopulationSplitCompletion_ae_finite_of_nonempty_and_split_pos
 
 /-! The concrete first-or-below-potential selector receives the nonempty-offspring and
 supercriticality assumptions separately. Its positive split mass is provided
@@ -50,8 +52,8 @@ theorem for the actual ordered offspring law. -/
 
 section ConcreteFiniteSplit
 
-open MeasureTheory ProbabilityTheory
-open Combinatorics.Branching
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.Combinatorics.Branching
 
 variable {ι α X : Type*} [MeasurableSpace X] [Countable ι]
   [Countable α] [MeasurableSpace α] [MeasurableSingletonClass α]

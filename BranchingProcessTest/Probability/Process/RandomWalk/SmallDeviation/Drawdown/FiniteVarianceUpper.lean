@@ -6,9 +6,11 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.RandomWalk.SmallDeviation.Drawdown.FiniteVarianceUpper.Theorems
-public import Analysis.Asymptotics.Scale.Block.Length
-public import Probability.Process.RandomWalk.Path.Block.Oscillation
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Drawdown.FiniteVarianceUpper.Theorems
+public import BranchProc.Analysis.Asymptotics.Scale.Block.Length
+public import BranchProc.Probability.Process.RandomWalk.Path.Block.Oscillation
+
+open BranchProc
 
 @[expose] public section
 
@@ -25,13 +27,13 @@ number of complete blocks under a divergent horizon-to-block ratio.
 -/
 
 #print axioms
-  ProbabilityTheory.RandomWalk.SmallDeviation.Drawdown.additivePath_le_threshold_add_delta_of_noLargeDrop
+  BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Drawdown.additivePath_le_threshold_add_delta_of_noLargeDrop
 
 #print axioms
-  ProbabilityTheory.RandomWalk.blockOscillationEvent_of_additiveSegment
+  BranchProc.ProbabilityTheory.RandomWalk.blockOscillationEvent_of_additiveSegment
 
 #print axioms
-  Asymptotics.tendsto_nat_div_floorBlockLength_atTop_of_horizonRatio
+  BranchProc.Asymptotics.tendsto_nat_div_floorBlockLength_atTop_of_horizonRatio
 
 #print axioms
-  ProbabilityTheory.RandomWalk.SmallDeviation.Drawdown.measureReal_noLargeDropEndpointBelowEvent_le_exp_of_finiteVariance
+  BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Drawdown.measureReal_noLargeDropEndpointBelowEvent_le_exp_of_finiteVariance

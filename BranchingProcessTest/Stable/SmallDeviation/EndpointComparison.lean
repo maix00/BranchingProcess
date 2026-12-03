@@ -1,10 +1,12 @@
 module
 
-public import Probability.Process.Stable.SmallDeviation.EndpointComparison
+public import BranchProc.Probability.Process.Stable.SmallDeviation.EndpointComparison
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory Filter
+open _root_.MeasureTheory _root_.Filter
 open scoped NNReal Topology
 
 #check
@@ -42,6 +44,6 @@ example {Ω : Type*} [MeasurableSpace Ω]
   exact h.eventually_centeredCorridorProbability_le_endpointCorridor_mul_of_cdf
     hcdf c b ε hc hcb hb hε
 
-#print axioms ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_corridor_div_endpointCorridor_of_cdf
+#print axioms BranchProc.ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_corridor_div_endpointCorridor_of_cdf
 #print axioms
-  ProbabilityTheory.IsStableLevyProcess.eventually_centeredCorridorProbability_le_endpointCorridor_mul_of_cdf
+  BranchProc.ProbabilityTheory.IsStableLevyProcess.eventually_centeredCorridorProbability_le_endpointCorridor_mul_of_cdf

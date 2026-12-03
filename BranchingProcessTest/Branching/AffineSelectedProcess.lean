@@ -1,13 +1,15 @@
 module
 
-public import Probability.BranchingRandomWalk.Selection.NSelection.Law.Affine
-public import Combinatorics.UlamHarris.Order
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Affine
+public import BranchProc.Combinatorics.UlamHarris.Order
 public import Mathlib.Tactic.NormNum
+
+open BranchProc
 
 @[expose] public section
 
-open Combinatorics.Branching Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk MeasureTheory
+open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk _root_.MeasureTheory
 open scoped ENNReal
 
 namespace BranchingProcessTest.AffineSelectedProcess
@@ -104,17 +106,17 @@ example : ∀ᵐ field ∂finiteRootStepFieldLaw (Measure.dirac secondSlotStep) 
   RootIndexed.selectedPopulationEndpointWithParameter_ae_affine 1 3 (by decide) (by decide)
     (Measure.dirac secondSlotStep) secondSlot_ae_leftFinite secondSlot_nonempty
 
-#print axioms Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_congr_key
-#print axioms Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_congr_value
-#print axioms Combinatorics.Branching.displaceWith_affine
-#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.position_affine
-#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_affine
-#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_map
-#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationEndpointWithParameter_affine
-#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_affine
+#print axioms BranchProc.Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_congr_key
+#print axioms BranchProc.Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_congr_value
+#print axioms BranchProc.Combinatorics.Branching.displaceWith_affine
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.position_affine
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_affine
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_map
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationEndpointWithParameter_affine
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_affine
 
-#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_ae_nonempty
-#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationEndpointWithParameter_ae_affine
-#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_affine_of_nonempty
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_ae_nonempty
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationEndpointWithParameter_ae_affine
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_affine_of_nonempty
 
 end BranchingProcessTest.AffineSelectedProcess

@@ -6,7 +6,9 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.MeasureTheory.Convergence.SecondMoment.FromPolynomialTails
+public import BranchProc.Probability.MeasureTheory.Convergence.SecondMoment.FromPolynomialTails
+
+open BranchProc
 
 @[expose] public section
 
@@ -14,4 +16,4 @@ public import Probability.MeasureTheory.Convergence.SecondMoment.FromPolynomialT
 # Axiom audit for polynomial-tail second-moment convergence
 -/
 
-#print axioms ProbabilityTheory.tendsto_integral_sq_of_polynomial_tails_log_fourth_moment
+#print axioms BranchProc.ProbabilityTheory.tendsto_integral_sq_of_polynomial_tails_log_fourth_moment

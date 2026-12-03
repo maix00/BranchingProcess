@@ -1,25 +1,27 @@
 module
 
-public import Probability.BranchingRandomWalk.Assumptions.SpinalWeightTail
-public import Probability.BranchingRandomWalk.Examples.SpinalWeight
-public import Probability.BranchingRandomWalk.Examples.LeftmostMoment
-public import Probability.BranchingRandomWalk.Examples.SpinalMarkMoment
-public import MeasureTheory.Measure.Tails.Examples
-public import Probability.BranchingRandomWalk.Spine.Tilted.Marked
-public import Probability.BranchingRandomWalk.Spine.Path.ManyToOne.Marked
-public import Probability.BranchingRandomWalk.Spine.Tilted.FamilyCutoff
-public import Probability.BranchingRandomWalk.Spine.Tube.Corridor.SecondMoment.FiniteVariance
-public import Probability.Sequence.Maximal.QuadraticTail
-public import Probability.Sequence.IID.Basic
-public import Probability.BranchingProcess.Spine.LocalBias.Path
+public import BranchProc.Probability.BranchingRandomWalk.Assumptions.SpinalWeightTail
+public import BranchProc.Probability.BranchingRandomWalk.Examples.SpinalWeight
+public import BranchProc.Probability.BranchingRandomWalk.Examples.LeftmostMoment
+public import BranchProc.Probability.BranchingRandomWalk.Examples.SpinalMarkMoment
+public import BranchProc.MeasureTheory.Measure.Tails.Examples
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.Marked
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.ManyToOne.Marked
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.FamilyCutoff
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.SecondMoment.FiniteVariance
+public import BranchProc.Probability.Sequence.Maximal.QuadraticTail
+public import BranchProc.Probability.Sequence.IID.Basic
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Path
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory
-open ProbabilityTheory.BranchingRandomWalk
-open ProbabilityTheory.BranchingRandomWalk.Spine
-open Combinatorics.Branching
-open Filter
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.Combinatorics.Branching
+open _root_.Filter
 open scoped ENNReal Topology Classical
 
 -- Perfectly correlated displacement and mark: the joint law is supported
@@ -140,51 +142,51 @@ example (μ : Measure (Step Empty ℝ)) [IsProbabilityMeasure μ] :
       ∂BranchingProcess.offspringFieldLaw μ) = 1 := by
   simp [surviveAlong]
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_generationPayoff_eq
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_pathPayoff_eq
-#print axioms MeasureTheory.HasVanishingQuadraticTail.scale_threshold
-#print axioms MeasureTheory.hasVanishingQuadraticTail_map_iff
-#print axioms MeasureTheory.hasVanishingQuadraticTail_max_const_iff
-#print axioms MeasureTheory.HasVanishingQuadraticTail.mono
-#print axioms MeasureTheory.HasVanishingQuadraticTail.add
-#print axioms MeasureTheory.hasVanishingQuadraticTail_abs_of_integrable_sq
-#print axioms MeasureTheory.hasVanishingQuadraticTail_add_iff_of_integrable_sq
-#print axioms ProbabilityTheory.measureReal_exists_lt_le_of_hasLaw
-#print axioms ProbabilityTheory.tendsto_measureReal_exists_lt_of_vanishingQuadraticTail
-#print axioms ProbabilityTheory.eventually_measureReal_inter_marks_ge
-#print axioms Combinatorics.Branching.crossPotentialWeight_le_totalPotentialWeight_sq
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_tiltedFamilyChildLaw
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_tiltedFamilyChildLaw_cancel
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.ae_tiltedFamilyChildLaw_survive
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.tiltedFamilyChildLaw_fst
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.tiltedFamilyChildLaw_apply_univ
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.tiltedFamilyChildLaw_isProbability
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.tiltedPotentialLaw_eq_sum
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.tiltedFamilyChildLaw_map_potential
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_tiltedPotentialLaw_cancel
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.tiltedMarkedPotentialLaw_fst
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.tiltedMarkedPotentialLaw_isProbability
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_tiltedMarkedPotentialLaw
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_tiltedMarkedPotentialLaw_cancel
-#print axioms ProbabilityTheory.BranchingRandomWalk.relativeSpinalWeight_nonneg
-#print axioms ProbabilityTheory.BranchingRandomWalk.ae_relativeSpinalWeight_nonneg
-#print axioms ProbabilityTheory.BranchingRandomWalk.hasSpinalWeightTail_iff_totalWeightTail
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_crossPotentialWeight_on_totalWeight_le
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_crossPotentialWeight_on_totalWeight_le_of_boundary
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.tiltedFamilyChildLaw_restrict_family
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.exists_lintegral_pathGeneration_affineCorridor_sq_le_crossWeight_mul_exp_sum_of_finiteVariance
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.exists_lintegral_pathGeneration_affineCorridor_sq_le_exp_sum_of_finiteVariance
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_generationPayoff_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_pathPayoff_eq
+#print axioms BranchProc.MeasureTheory.HasVanishingQuadraticTail.scale_threshold
+#print axioms BranchProc.MeasureTheory.hasVanishingQuadraticTail_map_iff
+#print axioms BranchProc.MeasureTheory.hasVanishingQuadraticTail_max_const_iff
+#print axioms BranchProc.MeasureTheory.HasVanishingQuadraticTail.mono
+#print axioms BranchProc.MeasureTheory.HasVanishingQuadraticTail.add
+#print axioms BranchProc.MeasureTheory.hasVanishingQuadraticTail_abs_of_integrable_sq
+#print axioms BranchProc.MeasureTheory.hasVanishingQuadraticTail_add_iff_of_integrable_sq
+#print axioms BranchProc.ProbabilityTheory.measureReal_exists_lt_le_of_hasLaw
+#print axioms BranchProc.ProbabilityTheory.tendsto_measureReal_exists_lt_of_vanishingQuadraticTail
+#print axioms BranchProc.ProbabilityTheory.eventually_measureReal_inter_marks_ge
+#print axioms BranchProc.Combinatorics.Branching.crossPotentialWeight_le_totalPotentialWeight_sq
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_tiltedFamilyChildLaw
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_tiltedFamilyChildLaw_cancel
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.ae_tiltedFamilyChildLaw_survive
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedFamilyChildLaw_fst
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedFamilyChildLaw_apply_univ
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedFamilyChildLaw_isProbability
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedPotentialLaw_eq_sum
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedFamilyChildLaw_map_potential
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_tiltedPotentialLaw_cancel
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedMarkedPotentialLaw_fst
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedMarkedPotentialLaw_isProbability
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_tiltedMarkedPotentialLaw
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_tiltedMarkedPotentialLaw_cancel
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSpinalWeight_nonneg
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.ae_relativeSpinalWeight_nonneg
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.hasSpinalWeightTail_iff_totalWeightTail
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_crossPotentialWeight_on_totalWeight_le
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_crossPotentialWeight_on_totalWeight_le_of_boundary
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedFamilyChildLaw_restrict_family
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.exists_lintegral_pathGeneration_affineCorridor_sq_le_crossWeight_mul_exp_sum_of_finiteVariance
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.exists_lintegral_pathGeneration_affineCorridor_sq_le_exp_sum_of_finiteVariance
 
-#print axioms MeasureTheory.Measure.pi_sum_map_withDensity
-#print axioms MeasureTheory.Measure.lintegral_pi_sum_map_withDensity
-#print axioms ProbabilityTheory.Tree.measurable_pathRecords
-#print axioms ProbabilityTheory.Tree.lintegral_sum_weighted_pathRecords
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.familyPathManyToOne
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.markedPathManyToOne
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.pathHistory_eq_finitePrefix_records
+#print axioms BranchProc.MeasureTheory.Measure.pi_sum_map_withDensity
+#print axioms BranchProc.MeasureTheory.Measure.lintegral_pi_sum_map_withDensity
+#print axioms BranchProc.ProbabilityTheory.Tree.measurable_pathRecords
+#print axioms BranchProc.ProbabilityTheory.Tree.lintegral_sum_weighted_pathRecords
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.familyPathManyToOne
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.markedPathManyToOne
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathHistory_eq_finitePrefix_records
 
-#print axioms ProbabilityTheory.BranchingRandomWalk.Examples.exists_boundaryLaw_spinalWeightTail_not_finiteCrossWeight
-#print axioms MeasureTheory.optionMeasurableSingletonClass
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Examples.exists_boundaryLaw_spinalWeightTail_not_finiteCrossWeight
+#print axioms BranchProc.MeasureTheory.optionMeasurableSingletonClass
 
 -- Fixed finite arity controls the relative reproductive mark independently
 -- of every displacement moment, without boundary normalization.
@@ -193,10 +195,10 @@ example (ν : Measure ℝ) {m : ℕ} (hm : 0 < m) :
       (ν.map (fun x : ℝ => fun _ : Fin m => some x)) :=
   hasSpinalWeightTail_map_replicated ν hm
 
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.tiltedPotentialLaw_map_replicated
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.relativeSpinalWeight_replicated
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.hasSpinalWeightTail_map_replicated
-#print axioms ProbabilityTheory.BranchingRandomWalk.Examples.exists_boundaryLaw_spinalWeightTail_not_integrable_leftmost
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedPotentialLaw_map_replicated
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.relativeSpinalWeight_replicated
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.hasSpinalWeightTail_map_replicated
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Examples.exists_boundaryLaw_spinalWeightTail_not_integrable_leftmost
 
 
 -- The counterexample is an actual original reproduction law, with finite
@@ -217,5 +219,5 @@ example : ∃ μ : Measure (Step ℕ ℝ), IsProbabilityMeasure μ ∧
   rw [hinf] at he
   exact ENNReal.ofReal_ne_top he
 
-#print axioms MeasureTheory.exists_probabilityMeasure_nat_vanishingQuadraticTail_infinite_secondMoment
-#print axioms ProbabilityTheory.BranchingRandomWalk.Examples.exists_boundaryLaw_spinalWeightTail_infinite_mark_secondMoment
+#print axioms BranchProc.MeasureTheory.exists_probabilityMeasure_nat_vanishingQuadraticTail_infinite_secondMoment
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Examples.exists_boundaryLaw_spinalWeightTail_infinite_mark_secondMoment

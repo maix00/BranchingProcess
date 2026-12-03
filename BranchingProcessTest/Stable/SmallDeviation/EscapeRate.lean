@@ -1,15 +1,17 @@
 module
 
-public import Probability.Process.Stable.Corridor.Law
+public import BranchProc.Probability.Process.Stable.Corridor.Law
 
-public import Probability.Process.Stable.SmallDeviation.EscapeRate.Basic
-public import Probability.Process.Stable.SmallDeviation.EscapeRate.Corridor
-public import Probability.Process.Stable.SmallDeviation.EscapeRate.Endpoint
-public import Probability.Process.Stable.SmallDeviation.EscapeRate.Law
+public import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.Basic
+public import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.Corridor
+public import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.Endpoint
+public import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.Law
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory Filter
+open _root_.MeasureTheory _root_.Filter
 open scoped NNReal Topology
 
 section Applications
@@ -100,12 +102,12 @@ end Applications
 #check ProbabilityTheory.IsStableLevyProcess.rationalRangeProbability_eq_of_same_law
 #check ProbabilityTheory.IsStableLevyProcess.escapeRate_constant_eq_of_same_law
 
-#print axioms ProbabilityTheory.IsStableLevyProcess.exists_rationalRange_escape_rate
-#print axioms ProbabilityTheory.IsStableLevyProcess.exists_centeredCorridor_escape_rate
-#print axioms ProbabilityTheory.IsStableLevyProcess.exists_shiftedCorridor_escape_rate
-#print axioms ProbabilityTheory.IsStableLevyProcess.exists_shiftedEndpointCorridor_escape_rate
-#print axioms ProbabilityTheory.IsStableLevyProcess.tendsto_log_shiftedCorridor_div_log_range
+#print axioms BranchProc.ProbabilityTheory.IsStableLevyProcess.exists_rationalRange_escape_rate
+#print axioms BranchProc.ProbabilityTheory.IsStableLevyProcess.exists_centeredCorridor_escape_rate
+#print axioms BranchProc.ProbabilityTheory.IsStableLevyProcess.exists_shiftedCorridor_escape_rate
+#print axioms BranchProc.ProbabilityTheory.IsStableLevyProcess.exists_shiftedEndpointCorridor_escape_rate
+#print axioms BranchProc.ProbabilityTheory.IsStableLevyProcess.tendsto_log_shiftedCorridor_div_log_range
 #print axioms
-  ProbabilityTheory.IsStableLevyProcess.tendsto_log_shiftedEndpointCorridor_div_log_shiftedCorridor
-#print axioms ProbabilityTheory.IsStableLevyProcess.rationalRangeProbability_eq_of_same_law
-#print axioms ProbabilityTheory.IsStableLevyProcess.escapeRate_constant_eq_of_same_law
+  BranchProc.ProbabilityTheory.IsStableLevyProcess.tendsto_log_shiftedEndpointCorridor_div_log_shiftedCorridor
+#print axioms BranchProc.ProbabilityTheory.IsStableLevyProcess.rationalRangeProbability_eq_of_same_law
+#print axioms BranchProc.ProbabilityTheory.IsStableLevyProcess.escapeRate_constant_eq_of_same_law

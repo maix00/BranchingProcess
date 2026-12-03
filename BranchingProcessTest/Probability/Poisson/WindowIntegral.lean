@@ -1,6 +1,8 @@
 module
 
-public import Probability.RandomMeasure.Poisson.Integration.WindowIntegral
+public import BranchProc.Probability.RandomMeasure.Poisson.Integration.WindowIntegral
+
+open BranchProc
 
 @[expose] public section
 

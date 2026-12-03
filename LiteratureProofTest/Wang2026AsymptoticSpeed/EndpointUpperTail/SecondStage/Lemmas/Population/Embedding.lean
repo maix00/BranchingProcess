@@ -6,19 +6,21 @@ Authors: WANG Yiyang
 
 module
 
-import Probability.BranchingRandomWalk.Population.Processes.Causal.Path.Window
-import Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Coupling
+import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Path.Window
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Coupling
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.Population.RestartedWindow
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Tube
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Population
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Minimum.Basic
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Drawdown.Large
-import Probability.BranchingRandomWalk.Spine.Path.Decomposition.Branching
-import Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.Position
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Minimum.Basic
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Drawdown.Large
+import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Decomposition.Branching
+import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.Position
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.TubeParameters
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Lemmas.Parameters
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Scale.Basic
-import Probability.Process.Path.Restart.Basic
+import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Scale.Basic
+import BranchProc.Probability.Process.Path.Restart.Basic
+
+open BranchProc
 
 /-!
 # Second-stage corridor paths in the restarted selected BRW population
@@ -71,25 +73,25 @@ coupling for the restarted selected BRW population to obtain
 up to a null set.
 -/
 
-open MeasureTheory
+open _root_.MeasureTheory
 open scoped ENNReal BigOperators
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
-open Asymptotics
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
+open _root_.Asymptotics
 
-open Combinatorics.Branching
-open Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk
-open ProbabilityTheory.BranchingRandomWalk.Coupling
-open ProbabilityTheory.BranchingRandomWalk.RootIndexed
-open ProbabilityTheory.BranchingRandomWalk.Spine
-open ProbabilityTheory.RandomWalk
+open _root_.BranchProc.Combinatorics.Branching
+open _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
 open ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
-open ProbabilityTheory.Process.Path
+open _root_.BranchProc.ProbabilityTheory.Process.Path
 
 /-- If a retained particle at the restart generation has a surviving subtree
 path in the second-stage affine corridor, the concatenated path is retained

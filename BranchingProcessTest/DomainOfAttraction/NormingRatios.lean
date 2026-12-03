@@ -1,11 +1,13 @@
 module
 
-public import MeasureTheory.Measure.CharacteristicFunction.Convergence
-public import Probability.Distributions.Stable.Attraction.NormingRatios.RegularVariation
+public import BranchProc.MeasureTheory.Measure.CharacteristicFunction.Convergence
+public import BranchProc.Probability.Distributions.Stable.Attraction.NormingRatios.RegularVariation
+
+open BranchProc
 
 @[expose] public section
 
-open Filter MeasureTheory ProbabilityTheory
+open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open scoped Topology
 
 example {μ : ℕ → Measure ℝ} {μLimit : Measure ℝ}
@@ -38,9 +40,9 @@ example {α : ℝ} {ν limit : Measure ℝ} [IsProbabilityMeasure ν]
       (𝓝[>] (0 : ℝ)) (nhds (s ^ α)) :=
   h.tendsto_normDefect_ratio_nhdsGT_zero hstable s hs
 
-#print axioms MeasureTheory.tendstoUniformlyOn_charFun_of_tendsto
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_norming_ratio
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_norming_succ_ratio
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_scale_atTop
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.exists_tendstoUniformlyOn_normDefect
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_normDefect_ratio_nhdsGT_zero
+#print axioms BranchProc.MeasureTheory.tendstoUniformlyOn_charFun_of_tendsto
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_norming_ratio
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_norming_succ_ratio
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_scale_atTop
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_tendstoUniformlyOn_normDefect
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_normDefect_ratio_nhdsGT_zero

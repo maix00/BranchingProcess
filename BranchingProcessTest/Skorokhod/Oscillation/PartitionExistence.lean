@@ -6,18 +6,20 @@ Authors: WANG Yiyang
 
 module
 
-public import Topology.Cadlag.Skorokhod.Oscillation.Partition.Existence
+public import BranchProc.Topology.Cadlag.Skorokhod.Oscillation.Partition.Existence
+
+open BranchProc
 
 @[expose] public section
 
 open scoped ENNReal
 
-#print axioms Skorokhod.IsCadlag.exists_oscillation_partition
-#print axioms Skorokhod.CadlagPath.exists_admits_oscillation_partition
-#print axioms Skorokhod.uniformEDist_ne_top
-#print axioms Skorokhod.j1EDist_ne_top
-#print axioms Skorokhod.OscillationPartition.uniformEDist_stepApproximation_le
-#print axioms Skorokhod.OscillationPartition.j1EDist_stepApproximation_le
+#print axioms BranchProc.Skorokhod.IsCadlag.exists_oscillation_partition
+#print axioms BranchProc.Skorokhod.CadlagPath.exists_admits_oscillation_partition
+#print axioms BranchProc.Skorokhod.uniformEDist_ne_top
+#print axioms BranchProc.Skorokhod.j1EDist_ne_top
+#print axioms BranchProc.Skorokhod.OscillationPartition.uniformEDist_stepApproximation_le
+#print axioms BranchProc.Skorokhod.OscillationPartition.j1EDist_stepApproximation_le
 
 private inductive PseudoTarget where
   | first

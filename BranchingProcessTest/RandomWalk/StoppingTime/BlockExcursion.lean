@@ -6,12 +6,14 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.RandomWalk.Path.Block.Law.FirstCrossing
+public import BranchProc.Probability.Process.RandomWalk.Path.Block.Law.FirstCrossing
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory
-open ProbabilityTheory.RandomWalk
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
 
 example (ν : Measure ℝ) [IsProbabilityMeasure ν]
     (τ : (ℕ → ℝ) → WithTop ℕ)
@@ -35,13 +37,13 @@ example (ν : Measure ℝ) [IsProbabilityMeasure ν]
       symm
       exact measure_blockPrefixExceedance_translate_eq ν start 0 length threshold
 
-#print axioms ProbabilityTheory.RandomWalk.measure_stoppingTimeCell_inter_blockPrefixExceedance_eq_mul
-#print axioms ProbabilityTheory.RandomWalk.measure_blockPrefixExceedanceAfter_le
-#print axioms ProbabilityTheory.iidSequenceLaw_measure_stoppingTimeCell_inter_blockEvent_eq_mul
-#print axioms ProbabilityTheory.iidSequenceLaw_measure_boundedStoppingTime_iidBlockEventAfter_eq_mul
-#print axioms ProbabilityTheory.RandomWalk.firstPrefixExceedanceTime_isStoppingTime
-#print axioms ProbabilityTheory.RandomWalk.measure_inter_boundedStoppingTime_blockPrefixExceedanceAfter_eq_mul
-#print axioms ProbabilityTheory.RandomWalk.measure_firstPrefixExceedance_and_postCrossingBlockPrefixExceedance_eq_mul
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_stoppingTimeCell_inter_blockPrefixExceedance_eq_mul
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_blockPrefixExceedanceAfter_le
+#print axioms BranchProc.ProbabilityTheory.iidSequenceLaw_measure_stoppingTimeCell_inter_blockEvent_eq_mul
+#print axioms BranchProc.ProbabilityTheory.iidSequenceLaw_measure_boundedStoppingTime_iidBlockEventAfter_eq_mul
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.firstPrefixExceedanceTime_isStoppingTime
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_inter_boundedStoppingTime_blockPrefixExceedanceAfter_eq_mul
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_firstPrefixExceedance_and_postCrossingBlockPrefixExceedance_eq_mul
 
 example (threshold : ℝ) :
     IsStoppingTime (sequencePrefixFiltration (E := ℝ))

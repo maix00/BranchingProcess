@@ -1,7 +1,9 @@
 module
 
 public import Mathlib.Basic.Real.Basic
-public import Algebra.Order.BigOperators.WeightedSum
+public import BranchProc.Algebra.Order.BigOperators.WeightedSum
+
+open BranchProc
 
 @[expose] public section
 

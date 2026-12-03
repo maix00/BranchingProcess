@@ -1,10 +1,12 @@
 module
 
-public import Analysis.Fourier.PositiveDefinite
+public import BranchProc.Analysis.Fourier.PositiveDefinite
+
+open BranchProc
 
 @[expose] public section
 
-open Complex ComplexConjugate
+open _root_.Complex _root_.ComplexConjugate
 
 example (φ ψ : ℝ → ℂ) (hφ : IsPositiveDefinite φ) (hψ : IsPositiveDefinite ψ) :
     IsPositiveDefinite (fun x => φ x * ψ x) :=
@@ -45,6 +47,6 @@ example (x : ℝ) :
     IsPositiveDefinite (fun ξ : ℝ => Complex.exp (↑x * ↑ξ * I)) :=
   by simpa using IsPositiveDefinite.exp_ofReal_mul x
 
-#print axioms IsPositiveDefinite.mul
-#print axioms IsPositiveDefinite.exp_neg_ofReal_mul
-#print axioms IsPositiveDefinite.exp_ofReal_mul
+#print axioms BranchProc.IsPositiveDefinite.mul
+#print axioms BranchProc.IsPositiveDefinite.exp_neg_ofReal_mul
+#print axioms BranchProc.IsPositiveDefinite.exp_ofReal_mul

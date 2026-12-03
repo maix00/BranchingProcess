@@ -1,10 +1,12 @@
 module
 
 public import LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.RestartSecondMoment
-public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.SpeedLowerBound
-import all Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Lemmas.LowerBound
-public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.SpeedLowerBound
+import all BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Lemmas.LowerBound
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.Lemmas.RemainingHorizon
+
+open BranchProc
 
 @[expose] public section
 
@@ -31,17 +33,17 @@ are imported from their owning modules; only their strong-hypothesis assembly
 is local to this regression.
 -/
 
-open MeasureTheory ProbabilityTheory Filter
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Filter
 open scoped Topology ENNReal
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.FourthMoment
 
-open ProbabilityTheory.BranchingRandomWalk
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
 
-open Combinatorics.Branching Combinatorics.UlamHarris
-open EndpointDeviation ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 open Combinatorics.Branching.Step.FiniteSelection
 open ProbabilityTheory.BranchingRandomWalk.Coupling
 open SelectedPath SelectedPath.GrowthTrial
@@ -106,7 +108,7 @@ private lemma eventually_upper_via_secondMoment
     have hI : Integrable F (finiteRootStepFieldLaw μ m) :=
       finiteRootStepFieldLaw_integrable_firstNSelectedEndpointMinimum m (N n) (H n - i)
         hm (Nat.succ_pos n) L hboundary hnonempty hfirst
-    have hcomp := (RootIndexed.StepField.measurePreserving_first μ m).integral_comp_of_integrable hI
+    have hcomp := BranchProc.MeasureTheory.MeasurePreserving.integral_comp_of_integrable (hφ := (RootIndexed.StepField.measurePreserving_first μ m)) hI
     have h := hn i hi
     change (∫ field, F (RootIndexed.StepField.first m field) / Real.log (N n : ℝ)
         ∂RootIndexed.stepFieldLaw (Root := ℕ) μ) ≤ -a + c * t + 1 at h

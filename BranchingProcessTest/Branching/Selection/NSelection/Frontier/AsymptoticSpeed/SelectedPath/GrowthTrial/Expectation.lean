@@ -1,6 +1,8 @@
 module
 
-import all Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Lemmas.Expectation
+import all BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Lemmas.Expectation
+
+open BranchProc
 
 /-!
 # Axiom audit for the integrated causal selected-path bound
@@ -11,4 +13,4 @@ selected path and does not identify it with the retrospectively restarted endpoi
 -/
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Lemmas.integral_positivePart_le
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Lemmas.integral_positivePart_le

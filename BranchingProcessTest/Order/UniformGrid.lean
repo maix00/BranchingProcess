@@ -2,11 +2,13 @@ module
 
 public import Mathlib.Algebra.Order.Field.Rat
 
-public import Order.Interval.UniformGrid
+public import BranchProc.Order.Interval.UniformGrid
+
+open BranchProc
 
 @[expose] public section
 
-open UniformGrid
+open _root_.BranchProc.UniformGrid
 
 noncomputable def rationalUnitGrid : UniformGrid ℚ :=
   UniformGrid.unit (K := ℚ) 4 (by decide)

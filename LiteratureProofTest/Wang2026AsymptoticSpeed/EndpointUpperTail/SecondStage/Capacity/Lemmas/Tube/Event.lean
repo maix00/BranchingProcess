@@ -7,8 +7,10 @@ Authors: WANG Yiyang
 module
 
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.Population.RestartedWindow
-import Probability.Process.RandomWalk.Path.Restart.Basic
-import Probability.Process.Path.Restart.Basic
+import BranchProc.Probability.Process.RandomWalk.Path.Restart.Basic
+import BranchProc.Probability.Process.Path.Restart.Basic
+
+open BranchProc
 
 /-!
 # Internal tube events for the restarted second stage
@@ -42,12 +44,12 @@ section
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
 
-open ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory
 
 open Asymptotics
 
-open ProbabilityTheory.RandomWalk
-open ProbabilityTheory.Process.Path
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
+open _root_.BranchProc.ProbabilityTheory.Process.Path
 
 /-- The relative-generation interval used for the restarted second-stage
 tube in Proposition 3.1, equation (4.15), of Elie Aïdékon and Yueyun Hu,

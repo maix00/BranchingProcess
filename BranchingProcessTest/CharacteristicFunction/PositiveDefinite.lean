@@ -1,11 +1,13 @@
 module
 
-public import MeasureTheory.Measure.CharacteristicFunction.PositiveDefinite
+public import BranchProc.MeasureTheory.Measure.CharacteristicFunction.PositiveDefinite
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory Complex ComplexConjugate
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.Complex _root_.ComplexConjugate
 open scoped InnerProductSpace
 
 example (μ : ProbabilityMeasure ℝ) {n : ℕ} (ξ : Fin n → ℝ) (c : Fin n → ℂ) :
@@ -34,5 +36,5 @@ example (x ξ : ℝ) :
     charFun (Measure.dirac x) ξ = Complex.exp ((ξ : ℂ) * (x : ℂ) * I) := by
   simp
 
-#print axioms MeasureTheory.ProbabilityMeasure.charFun_sum_eq_integral_normSq
-#print axioms MeasureTheory.ProbabilityMeasure.isPositiveDefinite_charFun
+#print axioms BranchProc.MeasureTheory.ProbabilityMeasure.charFun_sum_eq_integral_normSq
+#print axioms BranchProc.MeasureTheory.ProbabilityMeasure.isPositiveDefinite_charFun

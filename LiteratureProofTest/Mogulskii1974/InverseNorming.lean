@@ -6,10 +6,12 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Distributions.Stable.Attraction.Norming.Basic
-public import Analysis.Asymptotics.Scale.Block.Length
-public import Analysis.Asymptotics.RegularVariation.AsymptoticInverse
-import Probability.Distributions.Moments.Truncated.RegularVariation
+public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Basic
+public import BranchProc.Analysis.Asymptotics.Scale.Block.Length
+public import BranchProc.Analysis.Asymptotics.RegularVariation.AsymptoticInverse
+import BranchProc.Probability.Distributions.Moments.Truncated.RegularVariation
+
+open BranchProc
 
 /-!
 # Recovered direct inverse-norming route
@@ -51,13 +53,13 @@ length `m_n=⌊cκ_ν(a_n)⌋` satisfies
 - More generally, if integer block lengths `mₙ → ∞` satisfy `mₙ / κν(aₙ) → c > 0`, then `B_{mₙ} / aₙ → c^(1/α)`.
 -/
 
-open Filter MeasureTheory
+open _root_.Filter _root_.MeasureTheory
 
 @[expose] public section
 
 namespace LiteratureProofTest.Mogulskii1974.InverseNorming
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
 /-- If the increment law's truncated-moment factor `L*ν` is slowly varying,
 then its characteristic time scale `κν(u) = u^α / L*ν(u)` is regularly

@@ -6,12 +6,14 @@ Authors: WANG Yiyang
 
 module
 
-public import MeasureTheory.Measure.CadlagPath.Tightness
+public import BranchProc.MeasureTheory.Measure.CadlagPath.Tightness
+
+open BranchProc
 
 @[expose] public section
 
-#print axioms Skorokhod.isClosed_rangeIn
-#print axioms Skorokhod.measurableSet_admitsOscillationPartitionSequence
-#print axioms MeasureTheory.isTightMeasureSet_of_compactRange_and_oscillationPartitions
+#print axioms BranchProc.Skorokhod.isClosed_rangeIn
+#print axioms BranchProc.Skorokhod.measurableSet_admitsOscillationPartitionSequence
+#print axioms BranchProc.MeasureTheory.isTightMeasureSet_of_compactRange_and_oscillationPartitions
 #print axioms
-  MeasureTheory.isTightMeasureSet_range_of_eventually_compactRange_and_oscillationPartitions
+  BranchProc.MeasureTheory.isTightMeasureSet_range_of_eventually_compactRange_and_oscillationPartitions

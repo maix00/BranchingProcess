@@ -1,14 +1,16 @@
 module
 
-public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Path.Realization
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Path.Realization
+
+open BranchProc
 
 @[expose] public section
 
-open Filter MeasureTheory ProbabilityTheory
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
-open ProbabilityTheory.RandomWalk
-open ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
-open Skorokhod.PathClass.StepCorridor
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
+open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
+open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
 open scoped ENNReal Topology
 
 example {Ω : Type*} [MeasurableSpace Ω]
@@ -33,4 +35,4 @@ example {Ω : Type*} [MeasurableSpace Ω]
   existsUnique_inner_outer_log_probability_ratio_of_hasVanishingEnergyGapApproximation_of_iid
     P hg hκ hindep hmeasurable hlaw scale hcanonicalFiniteUnionRate hG
 
-#print axioms ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.existsUnique_inner_outer_log_probability_ratio_of_hasVanishingEnergyGapApproximation_of_iid
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.existsUnique_inner_outer_log_probability_ratio_of_hasVanishingEnergyGapApproximation_of_iid

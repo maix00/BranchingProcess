@@ -6,12 +6,14 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.Levy.DomainOfAttraction.PathLaw
-public import Probability.Process.Levy.DomainOfAttraction.ShortTime
+public import BranchProc.Probability.Process.Levy.DomainOfAttraction.PathLaw
+public import BranchProc.Probability.Process.Levy.DomainOfAttraction.ShortTime
+
+open BranchProc
 
 @[expose] public section
 
-open Filter MeasureTheory ProbabilityTheory
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open scoped Topology NNReal ENNReal
 
 /-!
@@ -88,18 +90,18 @@ example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure
   h.exists_shortMaximum_constants_of_attraction ν μ hν hμ hDOA (by norm_num)
     (fun _ => hcenter) hε
 
-#print axioms ProbabilityTheory.Process.Path.Cadlag.ae_tendsto_smul_eval_of_bounded_times
-#print axioms ProbabilityTheory.HasStationaryIncrements.tendstoInMeasure_smul_increment_of_bounded_duration
-#print axioms ProbabilityTheory.HasStationaryIncrements.tendstoInDistribution_smul_eval_add_of_bounded_duration
-#print axioms ProbabilityTheory.IsLevyProcess.tendstoInDistribution_normalized_eval_mul_nat_of_stable_attraction
-#print axioms ProbabilityTheory.IsLevyProcess.tendsto_normalizedPathLaw_of_stable_attraction_of_tight
+#print axioms BranchProc.ProbabilityTheory.Process.Path.Cadlag.ae_tendsto_smul_eval_of_bounded_times
+#print axioms BranchProc.ProbabilityTheory.HasStationaryIncrements.tendstoInMeasure_smul_increment_of_bounded_duration
+#print axioms BranchProc.ProbabilityTheory.HasStationaryIncrements.tendstoInDistribution_smul_eval_add_of_bounded_duration
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.tendstoInDistribution_normalized_eval_mul_nat_of_stable_attraction
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.tendsto_normalizedPathLaw_of_stable_attraction_of_tight
 
-#print axioms ProbabilityTheory.HasStationaryIncrements.eventually_uniform_measure_smul_increment_le
-#print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_eventually_shortBlock_bound_of_attraction
-#print axioms ProbabilityTheory.IsLevyProcess.exists_eventually_uniform_shortIncrement_bound_of_attraction
-#print axioms ProbabilityTheory.IsLevyProcess.exists_eventually_uniform_shortMaximum_bound_of_attraction
+#print axioms BranchProc.ProbabilityTheory.HasStationaryIncrements.eventually_uniform_measure_smul_increment_le
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_eventually_shortBlock_bound_of_attraction
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.exists_eventually_uniform_shortIncrement_bound_of_attraction
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.exists_eventually_uniform_shortMaximum_bound_of_attraction
 
-#print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_shortBlock_constants_of_attraction
-#print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_localOscillation_constants_of_attraction
-#print axioms ProbabilityTheory.IsLevyProcess.exists_shortIncrement_constants_of_attraction
-#print axioms ProbabilityTheory.IsLevyProcess.exists_shortMaximum_constants_of_attraction
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_shortBlock_constants_of_attraction
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.exists_localOscillation_constants_of_attraction
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.exists_shortIncrement_constants_of_attraction
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.exists_shortMaximum_constants_of_attraction

@@ -16,10 +16,10 @@
     ],
     "recovery_revision": "f2e7516ae1fb2560871a637a2dceb44977715082",
     "replacement_production_entries": [
-      "Probability.BranchingProcess.Spine.LocalBias.Density.Conditional",
-      "Probability.BranchingProcess.Spine.Family.Marginals",
-      "Probability.BranchingProcess.Spine.LocalBias.StateChain.PathLaw",
-      "Probability.BranchingProcess.Spine.LocalBias.Tree.Normal"
+      "BranchProc.Probability.BranchingProcess.Spine.LocalBias.Density.Conditional",
+      "BranchProc.Probability.BranchingProcess.Spine.Family.Marginals",
+      "BranchProc.Probability.BranchingProcess.Spine.LocalBias.StateChain.PathLaw",
+      "BranchProc.Probability.BranchingProcess.Spine.LocalBias.Tree.Normal"
     ]
   },
   "entries": [

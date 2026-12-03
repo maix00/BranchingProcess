@@ -1,10 +1,12 @@
 module
 
-public import Probability.Process.HittingTime.Declarations
+public import BranchProc.Probability.Process.HittingTime.Declarations
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory
+open _root_.MeasureTheory
 
 #check ProbabilityTheory.firstDeclaredSuccess
 #check ProbabilityTheory.firstDeclaredSuccess_le_iff

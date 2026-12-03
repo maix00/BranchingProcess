@@ -6,7 +6,9 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.BranchingRandomWalk.Population.Processes.Causal.Basic
+public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Basic
+
+open BranchProc
 /-!
 # Population threshold for the second-stage roots
 
@@ -32,19 +34,19 @@ constructor and its measurable, injective-family interface are in
 specialization in `Roots/Lemmas/AllAvoid.lean`.
 -/
 
-open Filter MeasureTheory ProbabilityTheory
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open scoped ENNReal Topology
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
-open Asymptotics
+open _root_.Asymptotics
 
 open Combinatorics.Branching
-open Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk
-open ProbabilityTheory.BranchingRandomWalk.RootIndexed
+open _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
 
 @[expose] public section
 

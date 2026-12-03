@@ -10,7 +10,9 @@ import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Lemmas.Population.Transfer
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Tube
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Roots.Selection
-import Probability.BranchingRandomWalk.Selection.NSelection.Admissible.Real
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Admissible.Real
+
+open BranchProc
 /-!
 # Decomposing terminal selected-population emptiness
 
@@ -44,21 +46,21 @@ This turns the pathwise embedding into a probability decomposition that can
 be combined with the predictable-root estimate.
 -/
 
-open Filter MeasureTheory ProbabilityTheory
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open scoped ENNReal Topology
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
 open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
-open Asymptotics
+open _root_.Asymptotics
 
-open Combinatorics.Branching
-open Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk
-open ProbabilityTheory.BranchingRandomWalk.RootIndexed
-open ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.Combinatorics.Branching
+open _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 
 /-- On the event that the first selected BRW slice has at least K particles,
 terminal extinction forces all selected descendant fields to miss the

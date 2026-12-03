@@ -1,23 +1,25 @@
 module
 
-public import Probability.BranchingProcess.Spine.LocalBias.Density.AddressGrowth
-public import Probability.BranchingProcess.Spine.LocalBias.Density.Limit
-public import Probability.BranchingProcess.Spine.LocalBias.Density.Conditional
-public import Probability.BranchingProcess.Spine.LocalBias.Path
-public import Probability.BranchingProcess.Spine.LocalBias.StateChain.PathLaw
-public import Probability.BranchingProcess.Spine.LocalBias.Normalization
-public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.ManyToOne
-public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Martingale
-public import Probability.BranchingProcess.Spine.Tree.Density.PathPayoff
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Density.AddressGrowth
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Density.Limit
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Density.Conditional
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Path
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.StateChain.PathLaw
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Normalization
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.StoppingLine.ManyToOne
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Martingale
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Density.PathPayoff
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory Combinatorics.Branching
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching
 open scoped ENNReal
 
 namespace LocalSpineBiasExamples
 
-open BranchingProcess.Spine
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine
 
 def familyDependent : LocalBias Unit Bool where
   domain := Set.univ
@@ -280,69 +282,69 @@ example (μ : Measure (Step Bool Unit)) [IsProbabilityMeasure μ]
 
 end LocalSpineBiasExamples
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.familyChildKernel_mass
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_familyChildKernel_eligible
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.normalizedWeight_isAdmissible
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_unique_spine
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_treeKernel_fixedAddress
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_adaptedPayoff_eq
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_pathPayoff_eq
-#print axioms ProbabilityTheory.BranchingProcess.Spine.lintegral_adaptedPayoff_eq
-#print axioms ProbabilityTheory.BranchingProcess.Spine.lintegral_pathPayoff_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.familyChildKernel_mass
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_familyChildKernel_eligible
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.normalizedWeight_isAdmissible
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_unique_spine
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_treeKernel_fixedAddress
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_adaptedPayoff_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_pathPayoff_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.lintegral_adaptedPayoff_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.lintegral_pathPayoff_eq
 
-#print axioms ProbabilityTheory.BranchingProcess.State.iSup_treeFiltration
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.totalWeight
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_totalWeight
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_finiteHistory
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_marginal_trim
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.rnDeriv_treeKernel_marginal_trim
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.martingale_totalWeight
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_tendsto_totalWeight
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_iff
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.withDensity_limsup_totalWeight_add_restrict
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.absolutelyContinuous_iff_lintegral_limsup_totalWeight_eq_one
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.mutuallySingular_iff_limsup_totalWeight_eq_zero
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.iSup_treeFiltration
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.totalWeight
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurable_totalWeight
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_finiteHistory
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_marginal_trim
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.rnDeriv_treeKernel_marginal_trim
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.martingale_totalWeight
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_tendsto_totalWeight
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.uniformIntegrable_totalWeight_iff
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.withDensity_limsup_totalWeight_add_restrict
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.absolutelyContinuous_iff_lintegral_limsup_totalWeight_eq_one
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.mutuallySingular_iff_limsup_totalWeight_eq_zero
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.untypedHistory
-#print axioms ProbabilityTheory.BranchingProcess.Spine.measurable_untypedHistory
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_spineRay
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_spinePrefix
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_fixedAddress_measure
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_totalWeight
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_treeKernel_fixedAddress
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_treeKernel_spinePrefix
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_totalWeight
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.untypedHistory
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.measurable_untypedHistory
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_spineRay
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_spinePrefix
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_fixedAddress_measure
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_totalWeight
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_treeKernel_fixedAddress
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.condLExp_treeKernel_spinePrefix
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_treeKernel_totalWeight
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.stateKernel
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.stateKernel_map
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.stateKernel_isMarkovKernel
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.reproductionKernel_distinguished_state
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_distinguished_state
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_statePath
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.statePath_isMarkovChain
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_pathKernel_unique_distinguished
-#print axioms ProbabilityTheory.BranchingProcess.Spine.eligibleStateKernel_eq_stateKernel
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.stateKernel
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.stateKernel_map
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.stateKernel_isMarkovKernel
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.reproductionKernel_distinguished_state
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.generationKernel_distinguished_state
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.treeKernel_statePath
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.statePath_isMarkovChain
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_pathKernel_unique_distinguished
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.eligibleStateKernel_eq_stateKernel
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_generationHistoryPayoff_eq
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_mass
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_eq_tsum_generation
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_truncate
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass_zero
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass_empty
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.spineHit
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurableSet_spineHit
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_linePayoff_eq
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_eq
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_le_one
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_eq_one_iff
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.martingale_truncatedMass
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_truncatedMass_eq
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.integral_truncatedMass
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncatedMass
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_generationHistoryPayoff_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_mass
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_eq_tsum_generation
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_truncate
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass_zero
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass_empty
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.spineHit
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurableSet_spineHit
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_linePayoff_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_le_one
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.lintegral_mass_eq_one_iff
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.martingale_truncatedMass
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_truncatedMass_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.integral_truncatedMass
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.ae_tendsto_truncatedMass
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.mutuallySingular_iff_limsup_totalWeight_eq_top
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_addressWeight_limsup_top
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.mutuallySingular_iff_limsup_totalWeight_eq_top
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_addressWeight_limsup_top
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_mul_tsum_stepWeight_le_totalWeight
-#print axioms ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_familyWeight_limsup_top
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.addressWeight_mul_tsum_stepWeight_le_totalWeight
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.ae_limsup_totalWeight_eq_zero_of_familyWeight_limsup_top

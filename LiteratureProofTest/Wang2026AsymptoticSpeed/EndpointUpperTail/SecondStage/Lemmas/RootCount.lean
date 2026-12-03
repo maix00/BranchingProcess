@@ -6,22 +6,24 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
 
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Population
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Roots.Population
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.Population.Lemmas.Embedding
-import Probability.BranchingRandomWalk.Spine.Tube.Corridor.Logarithmic.Survival
-import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.IndependentEventCount
+import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.Logarithmic.Survival
+import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.IndependentEventCount
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.FirstStage.Cutoff
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.Population.RestartedWindow
-public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
-import Analysis.Asymptotics.Power.FloorProduct
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
+import BranchProc.Analysis.Asymptotics.Power.FloorProduct
 
-import Probability.BranchingRandomWalk.Assumptions.CrossWeight
-import Probability.BranchingRandomWalk.Spine.Tilted.Law
-import Probability.Distributions.Moments.Real
-import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.Basic
+import BranchProc.Probability.BranchingRandomWalk.Assumptions.CrossWeight
+import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.Law
+import BranchProc.Probability.Distributions.Moments.Real
+import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.Basic
+
+open BranchProc
 
 /-!
 # First-stage lower bound for the selected root count
@@ -51,20 +53,20 @@ failure decomposition. The proof uses Lemma 3.8, equation (3.10), of Wang Yiyang
 (Fudan University, 2026), followed by the independent-root Chernoff estimate.
 -/
 
-open Filter MeasureTheory ProbabilityTheory
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open scoped ENNReal Topology
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed.SecondStage.Lemmas
 
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
 
-open Combinatorics.Branching
-open Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk
-open ProbabilityTheory.BranchingRandomWalk.RootIndexed
-open ProbabilityTheory.BranchingRandomWalk.Spine
-open ProbabilityTheory.RandomWalk
-open ProbabilityTheory.BranchingProcess (offspringFieldLaw)
+open _root_.BranchProc.Combinatorics.Branching
+open _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess (offspringFieldLaw)
 
 section
 

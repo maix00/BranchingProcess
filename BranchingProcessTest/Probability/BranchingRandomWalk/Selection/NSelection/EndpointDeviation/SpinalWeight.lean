@@ -1,17 +1,19 @@
 module
 
-public import Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Overflow
-public import Probability.BranchingRandomWalk.Spine.Tube.Corridor.FamilySelection
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Overflow
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.FamilySelection
 
-public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.UpperTail.SpinalWeight
-public import Probability.BranchingRandomWalk.Population.Processes.Causal.Path.Survival
-public import Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.FamilySelection
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.UpperTail.SpinalWeight
+public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Path.Survival
+public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.FamilySelection
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory Combinatorics.Branching Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk ProbabilityTheory.BranchingRandomWalk.Spine
-open ProbabilityTheory.Process.Path
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.ProbabilityTheory.Process.Path
 open scoped ENNReal Classical
 
 -- At horizon zero the initial root is the successful terminal particle.
@@ -48,10 +50,10 @@ example (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     ({0} : Set ℝ) (fun path hp => by simpa [C] using hp) 1 (by norm_num) le_rfl hprob
   simpa only [Nat.cast_one, neg_mul, one_mul, Set.mem_singleton_iff] using h
 
-#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.lintegral_size_le_sum_pathGeneration_restartedWindow
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.measure_hasPathHistoryIn_selectFamily_le
-#print axioms ProbabilityTheory.BranchingRandomWalk.Spine.eventually_exp_le_measure_hasPathHistoryIn_affineCorridor_of_cubicScale
-#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_measure_capacityEvent_compl_affine_selectFamily_le_exp_of_finiteVariance
-#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.measure_terminalPosition_avoidance_le_exp_of_pathSuccess
-#print axioms ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.measure_endpointMinimum_gt_le_terminalAvoidance_add_capacityFailure
-#print axioms ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.eventually_measure_endpointMinimum_gt_le_affineBudget_of_spinalWeightTail
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.lintegral_size_le_sum_pathGeneration_restartedWindow
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.measure_hasPathHistoryIn_selectFamily_le
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.eventually_exp_le_measure_hasPathHistoryIn_affineCorridor_of_cubicScale
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_measure_capacityEvent_compl_affine_selectFamily_le_exp_of_finiteVariance
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.measure_terminalPosition_avoidance_le_exp_of_pathSuccess
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.measure_endpointMinimum_gt_le_terminalAvoidance_add_capacityFailure
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.eventually_measure_endpointMinimum_gt_le_affineBudget_of_spinalWeightTail

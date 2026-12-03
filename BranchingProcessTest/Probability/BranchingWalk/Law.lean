@@ -1,7 +1,9 @@
 module
 
-public import Probability.BranchingRandomWalk.Law
+public import BranchProc.Probability.BranchingRandomWalk.Law
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+
+open BranchProc
 
 @[expose] public section
 
@@ -13,8 +15,8 @@ pushforward is a valid `WalkLaw`, showing why the general law type makes no
 i.i.d. or branching-property claim.
 -/
 
-open MeasureTheory
-open Combinatorics.UlamHarris Combinatorics.Branching
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory
+open _root_.BranchProc.Combinatorics.UlamHarris _root_.BranchProc.Combinatorics.Branching
 
 def sharedBoolWalk (b : Bool) : BranchingWalk PUnit Bool Unit :=
   RootIndexed.BranchingWalk.ofStepField (fun _ => ())

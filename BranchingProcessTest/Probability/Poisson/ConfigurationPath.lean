@@ -1,6 +1,8 @@
 module
 
-public import Probability.Process.Levy.Jump.PoissonConfiguration.Path
+public import BranchProc.Probability.Process.Levy.Jump.PoissonConfiguration.Path
+
+open BranchProc
 
 @[expose] public section
 

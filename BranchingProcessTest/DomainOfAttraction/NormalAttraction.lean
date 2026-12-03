@@ -1,12 +1,14 @@
 module
 
-public import Probability.Distributions.Stable.Attraction.Norming.SpecialCases.IndexTwo
-public import Probability.Distributions.Stable.Attraction.Normal.Basic
-public import Probability.Distributions.Stable.Attraction.Normal.CharacteristicTail
+public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.SpecialCases.IndexTwo
+public import BranchProc.Probability.Distributions.Stable.Attraction.Normal.Basic
+public import BranchProc.Probability.Distributions.Stable.Attraction.Normal.CharacteristicTail
+
+open BranchProc
 
 @[expose] public section
 
-open Filter MeasureTheory ProbabilityTheory
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open scoped Topology
 
 /-- Distributional attraction alone gives the Gaussian characteristic-defect
@@ -37,9 +39,9 @@ example (ν : Measure ℝ) [IsProbabilityMeasure ν]
       (fun n => Real.sqrt ((n : ℝ) * ∫ x : ℝ, x ^ 2 ∂ν)) :=
   isStableNorming_two_of_posSecondMoment ν hpositive
 
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.gaussian_defect_data
-#print axioms ProbabilityTheory.isStableNorming_two_of_posSecondMoment
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.gaussian_defect_data
+#print axioms BranchProc.ProbabilityTheory.isStableNorming_two_of_posSecondMoment
 #print axioms
-  ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_symmetrizedClosedAbsTail_div_normDefect_atTop_of_gaussian
+  BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_symmetrizedClosedAbsTail_div_normDefect_atTop_of_gaussian
 #print axioms
-  ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_closedAbsTail_div_normDefect_atTop_of_gaussian
+  BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_closedAbsTail_div_normDefect_atTop_of_gaussian

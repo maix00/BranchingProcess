@@ -6,12 +6,14 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.IndepIncrements.Maximal.RightContinuous
-public import Probability.Process.Path.Scaling.Cadlag
+public import BranchProc.Probability.Process.IndepIncrements.Maximal.RightContinuous
+public import BranchProc.Probability.Process.Path.Scaling.Cadlag
+
+open BranchProc
 
 @[expose] public section
 
-open Filter MeasureTheory ProbabilityTheory Set
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Set
 open scoped Topology NNReal ENNReal
 
 /-!
@@ -26,7 +28,7 @@ example : ∃ f : unitInterval → ℝ, IsCadlag f ∧
     (∀ t < ⊤, f t = 0) ∧ (∃ t, 1 < |f t|) := by
   classical
   refine ⟨fun t => if t = ⊤ then 2 else 0,
-    (continuous_const.isCadlag).updateTop 2, ?_, ?_⟩
+    BranchProc.IsCadlag.updateTop (hf := (continuous_const.isCadlag)) 2, ?_, ?_⟩
   · intro t ht
     simp [ne_of_lt ht]
   · exact ⟨⊤, by norm_num⟩
@@ -47,7 +49,7 @@ example {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (hgood : q ≤ P {ω | |X start ω - X start ω| ≤ b}) :
     q * P {ω | a + b < |X start ω - X start ω|} ≤
       P {ω | a < |X start ω - X start ω|} := by
-  have hz := h.measure_intervalMaximum_mul_le hmeas hright start 0
+  have hz := BranchProc.ProbabilityTheory.HasIndepIncrements.measure_intervalMaximum_mul_le (h := h) hmeas hright start 0
     (a := a) (b := b) (q := q) (by simpa using hgood)
   simpa using hz
 
@@ -63,7 +65,7 @@ example {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
       q ≤ P {ω | ‖X (start + length) ω - X t ω‖ ≤ b}) :
     q * P {ω | ∃ t ∈ Icc start (start + length), a + b < ‖X t ω - X start ω‖} ≤
       P {ω | a < ‖X (start + length) ω - X start ω‖} :=
-  h.measure_intervalMaximum_mul_le hmeas hright start length hgood
+  BranchProc.ProbabilityTheory.HasIndepIncrements.measure_intervalMaximum_mul_le (h := h) hmeas hright start length hgood
 
 example {ι : Type*} (P : Measure ℝ) {l : Filter ι}
     (times : ι → ℝ → ℝ≥0)
@@ -77,9 +79,9 @@ example {ι : Type*} (P : Measure ℝ) {l : Filter ι}
       (continuous_const.add (NNReal.continuous_coe.mul continuous_const)).isCadlag)
     htimes hfactors
 
-#print axioms ProbabilityTheory.measure_finiteMaximum_mul_le_of_indep_past
-#print axioms ProbabilityTheory.HasIndepIncrements.measure_finiteMaximum_mul_le
-#print axioms ProbabilityTheory.HasIndepIncrements.measure_countableMaximum_mul_le
-#print axioms ProbabilityTheory.HasIndepIncrements.measure_rightContinuousMaximum_mul_le
-#print axioms ProbabilityTheory.HasIndepIncrements.measure_intervalMaximum_mul_le
-#print axioms ProbabilityTheory.Process.Path.Cadlag.ae_tendsto_smul_eval_of_bounded_random_times
+#print axioms BranchProc.ProbabilityTheory.measure_finiteMaximum_mul_le_of_indep_past
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.measure_finiteMaximum_mul_le
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.measure_countableMaximum_mul_le
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.measure_rightContinuousMaximum_mul_le
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.measure_intervalMaximum_mul_le
+#print axioms BranchProc.ProbabilityTheory.Process.Path.Cadlag.ae_tendsto_smul_eval_of_bounded_random_times

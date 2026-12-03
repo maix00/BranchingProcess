@@ -11,7 +11,9 @@ import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondS
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Capacity.Lemmas.Tube.Event
 import all LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Lemmas.Parameters
 import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Population
-import Probability.Process.RandomWalk.SmallDeviation.DriftedTube.FiniteVarianceUpper.Basic
+import BranchProc.Probability.Process.RandomWalk.SmallDeviation.DriftedTube.FiniteVarianceUpper.Basic
+
+open BranchProc
 
 /-!
 # Population cap for the critical second-stage tube
@@ -31,22 +33,22 @@ Offspring* (Fudan University, 2026). The prefix estimate uses the
 same upper bound as Chapter 3, Lemma 3.7, equation (3.9).
 -/
 
-open MeasureTheory
+open _root_.MeasureTheory
 open scoped ENNReal BigOperators
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory
-open ProbabilityTheory.BranchingRandomWalk
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 
 open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
-open Asymptotics
+open _root_.Asymptotics
 
-open Combinatorics.Branching Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk.RootIndexed
-open ProbabilityTheory.BranchingRandomWalk.Spine
-open ProbabilityTheory.RandomWalk
-open ProbabilityTheory.RandomWalk.SmallDeviation.DriftedTube
+open _root_.BranchProc.Combinatorics.Branching Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
+open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.DriftedTube
 
 private lemma sum_fin_if_le_eq_add_mul (ell ellN : ℕ) (A B : ℝ≥0∞)
     (hell : ell ≤ ellN) :

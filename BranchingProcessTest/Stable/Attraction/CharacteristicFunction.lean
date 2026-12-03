@@ -1,12 +1,14 @@
 module
 
-public import MeasureTheory.Measure.CharacteristicFunction.Nondegenerate
+public import BranchProc.MeasureTheory.Measure.CharacteristicFunction.Nondegenerate
 
-public import Probability.Distributions.Stable.CharacteristicFunction.Modulus
+public import BranchProc.Probability.Distributions.Stable.CharacteristicFunction.Modulus
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
 example {α : ℝ} {μ : Measure ℝ} (h : IsAlphaStable α μ) :
     ∃ c : ℝ, 0 < c ∧
@@ -21,6 +23,6 @@ example {μ : Measure ℝ} (h : IsAlphaStable 1 μ) :
   intro t
   simpa using hchar t
 
-#print axioms MeasureTheory.exists_dirac_of_norm_charFun_eq_one
-#print axioms ProbabilityTheory.IsAlphaStable.norm_charFun_weightedSum
-#print axioms ProbabilityTheory.IsAlphaStable.exists_pos_norm_charFun_eq_exp
+#print axioms BranchProc.MeasureTheory.exists_dirac_of_norm_charFun_eq_one
+#print axioms BranchProc.ProbabilityTheory.IsAlphaStable.norm_charFun_weightedSum
+#print axioms BranchProc.ProbabilityTheory.IsAlphaStable.exists_pos_norm_charFun_eq_exp

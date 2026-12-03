@@ -6,7 +6,9 @@ Authors: WANG Yiyang
 
 module
 
-public import Analysis.Asymptotics.RegularVariation.Integral.Basic
+public import BranchProc.Analysis.Asymptotics.RegularVariation.Integral.Basic
+
+open BranchProc
 
 @[expose] public section
 
@@ -14,6 +16,6 @@ public import Analysis.Asymptotics.RegularVariation.Integral.Basic
 # Regular-variation integral asymptotics
 -/
 
-#print axioms Asymptotics.IsRegularlyVaryingAtTop.tendsto_intervalIntegral_div_mul_of_monotone
-#print axioms Asymptotics.IsRegularlyVaryingAtTop.tendsto_intervalIntegral_div_mul_of_antitone
-#print axioms Asymptotics.IsRegularlyVaryingAtTop.tendsto_integral_Ioi_div_mul_of_antitone
+#print axioms BranchProc.Asymptotics.IsRegularlyVaryingAtTop.tendsto_intervalIntegral_div_mul_of_monotone
+#print axioms BranchProc.Asymptotics.IsRegularlyVaryingAtTop.tendsto_intervalIntegral_div_mul_of_antitone
+#print axioms BranchProc.Asymptotics.IsRegularlyVaryingAtTop.tendsto_integral_Ioi_div_mul_of_antitone

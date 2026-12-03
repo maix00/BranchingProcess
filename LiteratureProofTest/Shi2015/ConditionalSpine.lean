@@ -6,8 +6,10 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.BranchingProcess.Spine.Tree.Density.FiniteGeneration
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Density.FiniteGeneration
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.RadonNikodym
+
+open BranchProc
 
 @[expose] public section
 
@@ -41,8 +43,8 @@ or alternative strategy is claimed.
 -/
 
 namespace LiteratureProofTest.Shi2015
-open ProbabilityTheory ProbabilityTheory.BranchingProcess ProbabilityTheory.BranchingProcess.Spine
-open Classical MeasureTheory Combinatorics.Branching Finset Preorder
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.ProbabilityTheory.BranchingProcess _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine
+open _root_.Classical _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Combinatorics.Branching _root_.Finset _root_.Preorder
 open scoped ENNReal
 
 /-- Shi Theorem 4.4(i), (4.9), conditioned on the full untyped finite tree. -/

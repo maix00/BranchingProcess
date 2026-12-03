@@ -1,8 +1,10 @@
 module
 
-public import Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Blocks.UpperBound
-public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Rate.Bounds.Upper
-public import Probability.Sequence.IID.Blocks.Consecutive
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Blocks.UpperBound
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Rate.Bounds.Upper
+public import BranchProc.Probability.Sequence.IID.Blocks.Consecutive
+
+open BranchProc
 
 @[expose] public section
 #check ProbabilityTheory.iidSequenceLaw_measure_forall_consecutiveBlockEvent
@@ -10,6 +12,6 @@ public import Probability.Sequence.IID.Blocks.Consecutive
 #check ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube.openHorizontalTubeProbability_le_pow_blockOscillationLT_of_blockCover
 #check ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube.openHorizontalTubeProbability_le_pow_blockOscillationLT_of_completeBlocks
 
-#print axioms ProbabilityTheory.iidSequenceLaw_measure_forall_consecutiveBlockEvent
-#print axioms ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube.openHorizontalTubeProbability_le_pow_blockOscillationLT_of_completeBlocks
-#print axioms ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.eventually_horizontalTubeProbability_le_pow_fixedCover_uniformOffset
+#print axioms BranchProc.ProbabilityTheory.iidSequenceLaw_measure_forall_consecutiveBlockEvent
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube.openHorizontalTubeProbability_le_pow_blockOscillationLT_of_completeBlocks
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.eventually_horizontalTubeProbability_le_pow_fixedCover_uniformOffset

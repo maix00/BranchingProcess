@@ -6,9 +6,11 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.Levy.DomainOfAttraction.RealTime
-public import Probability.Process.IndepIncrements.Maximal.RightContinuous
-public import Probability.Process.RandomWalk.FunctionalLimit.Stable.Tightness.Attraction
+public import BranchProc.Probability.Process.Levy.DomainOfAttraction.RealTime
+public import BranchProc.Probability.Process.IndepIncrements.Maximal.RightContinuous
+public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.Tightness.Attraction
+
+open BranchProc
 
 /-!
 This preserves the implementation at root revision
@@ -61,7 +63,7 @@ At index one the original sine-centering condition remains explicit.
 
 set_option backward.isDefEq.respectTransparency false
 
-open Filter MeasureTheory ProbabilityTheory ProbabilityTheory.RandomWalk Set
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.ProbabilityTheory.RandomWalk _root_.Set
 open scoped Topology NNReal ENNReal
 
 namespace LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions
@@ -270,7 +272,7 @@ theorem exists_shortMaximum_constants_of_attraction
       (1 / 2 : ℝ≥0∞) = 1 - 1 / 2 := by norm_num
       _ ≤ 1 - P goodᶜ := tsub_le_tsub_left (hbad.trans hζhalf) 1
       _ = P good := heq.symm
-  have hmax := h.indepIncrements.measure_intervalMaximum_mul_le h.aemeasurable_eval
+  have hmax := BranchProc.ProbabilityTheory.HasIndepIncrements.measure_intervalMaximum_mul_le (h := h.indepIncrements) h.aemeasurable_eval
     (h.ae_cadlag.mono fun _ hc => hc.isRightContinuous) s d (a := ε * normalization n / 2) (b := ε * normalization n / 2)
     (q := (1 / 2 : ℝ≥0∞)) hgood
   rw [add_halves] at hmax

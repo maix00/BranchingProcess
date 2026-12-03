@@ -1,7 +1,9 @@
 module
 
-public import Combinatorics.UlamHarris.Relation
-public import Combinatorics.UlamHarris.Tree.Graph.IsTree
+public import BranchProc.Combinatorics.UlamHarris.Relation
+public import BranchProc.Combinatorics.UlamHarris.Tree.Graph.IsTree
+
+open BranchProc
 
 @[expose] public section
 
@@ -12,7 +14,7 @@ These examples record the parent-to-child direction and the graph projection
 contract independently of any historical relation name.
 -/
 
-open Combinatorics.UlamHarris
+open _root_.BranchProc.Combinatorics.UlamHarris
 
 example {α : Type*} (parent : TreeNode α) (i : α) :
     TreeNode.IsChild parent (parent ++ [i]) :=

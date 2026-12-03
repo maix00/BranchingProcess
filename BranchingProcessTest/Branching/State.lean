@@ -1,17 +1,19 @@
 module
 
-public import Probability.Independence.ConditionalIntegral
+public import BranchProc.Probability.Independence.ConditionalIntegral
 
-public import Probability.BranchingRandomWalk.Genealogy.Exploration.Abstract.State
-public import Combinatorics.BranchingWalk.MarkedTree.State
-public import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.State
-public import Probability.BranchingProcess.Offspring.Kernel
-public import MeasureTheory.BranchingWalk.MarkedTree
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.Abstract.State
+public import BranchProc.Combinatorics.BranchingWalk.MarkedTree.State
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.State
+public import BranchProc.Probability.BranchingProcess.Offspring.Kernel
+public import BranchProc.MeasureTheory.BranchingWalk.MarkedTree
+
+open BranchProc
 
 @[expose] public section
 
-open Combinatorics.Branching
-open MeasureTheory
+open _root_.BranchProc.Combinatorics.Branching
+open _root_.MeasureTheory
 
 -- Nonadditive updates retain their chronological order.
 example : stateAlong (fun (s e : Bool) => if e then !s else true)
@@ -38,9 +40,9 @@ example {Root α Mark Position : Type*} [AddCommMonoid Position]
       ProbabilityTheory.BranchingRandomWalk.RootIndexed.position β.initial d β.step r u :=
   ProbabilityTheory.BranchingRandomWalk.RootIndexed.state_add_eq_position β d r u
 
-#print axioms Combinatorics.Branching.stateAlong_add
-#print axioms Combinatorics.Branching.RootIndexed.BranchingWalk.state_measurable
-#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.stateAlong_filtration_measurable
+#print axioms BranchProc.Combinatorics.Branching.stateAlong_add
+#print axioms BranchProc.Combinatorics.Branching.RootIndexed.BranchingWalk.state_measurable
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.stateAlong_filtration_measurable
 
 -- State-dependent families use the full indexed offspring kernel, not a mixture
 -- over parent states. Updating marks preserves the probability-kernel property.
@@ -51,9 +53,9 @@ example {ι Mark State : Type*} [MeasurableSpace Mark] [MeasurableSpace State]
     ProbabilityTheory.IsMarkovKernel
       (ProbabilityTheory.BranchingProcess.offspringStateKernel F hF Q) := inferInstance
 
-#print axioms ProbabilityTheory.BranchingProcess.offspringStateKernel_apply
-#print axioms ProbabilityTheory.BranchingProcess.branchingPointMeasureKernel_apply
-#print axioms Combinatorics.Branching.RootIndexed.BranchingWalk.stateMarkedTree_measurable
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.offspringStateKernel_apply
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.branchingPointMeasureKernel_apply
+#print axioms BranchProc.Combinatorics.Branching.RootIndexed.BranchingWalk.stateMarkedTree_measurable
 
 -- The affine update is jointly measurable and induces a probability kernel
 -- on complete state trees under any probability offspring-mark law.
@@ -91,14 +93,14 @@ example {α Mark State : Type*} (F : State → Mark → State)
     stateTree F (stateAlong F β s [] u) (fun w ↦ β (u ++ w)) v =
       stateTree F s β (u ++ v) := stateTree_subtree F s β u v hu
 
-#print axioms Combinatorics.Branching.stateTree_subtree
-#print axioms Combinatorics.Branching.stateTree_add
-#print axioms Combinatorics.Branching.stateTree_measurable
-#print axioms ProbabilityTheory.Indep.condExp_prod_ae_eq_integral_map
-#print axioms ProbabilityTheory.BranchingProcess.State.map_stateTree_offspringFieldLaw
-#print axioms ProbabilityTheory.BranchingRandomWalk.Exploration.State.condExp_selectedTrees
-#print axioms ProbabilityTheory.BranchingRandomWalk.Exploration.State.condExp_stoppedTrees
-#print axioms ProbabilityTheory.BranchingRandomWalk.Exploration.State.condExp_stoppedTrees_on_finite
+#print axioms BranchProc.Combinatorics.Branching.stateTree_subtree
+#print axioms BranchProc.Combinatorics.Branching.stateTree_add
+#print axioms BranchProc.Combinatorics.Branching.stateTree_measurable
+#print axioms BranchProc.ProbabilityTheory.Indep.condExp_prod_ae_eq_integral_map
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.map_stateTree_offspringFieldLaw
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Exploration.State.condExp_selectedTrees
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Exploration.State.condExp_stoppedTrees
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Exploration.State.condExp_stoppedTrees_on_finite
 
 -- Additive observations are definitionally instances of the common update
 -- recursion; this guards the dependency direction, including noncommutative monoids.

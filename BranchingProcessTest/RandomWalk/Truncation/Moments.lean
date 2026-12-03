@@ -1,11 +1,13 @@
 module
 
-public import Probability.Process.RandomWalk.Path.Truncation.Maximal.Basic
+public import BranchProc.Probability.Process.RandomWalk.Path.Truncation.Maximal.Basic
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory
-open ProbabilityTheory.RandomWalk
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
 open scoped NNReal
 
 example (ν : Measure ℝ) [IsProbabilityMeasure ν] (radius : ℝ) :
@@ -55,8 +57,8 @@ example (ν : Measure ℝ) [IsProbabilityMeasure ν]
   ProbabilityTheory.RandomWalk.measure_exists_block_exists_abs_ge_le_of_truncation_bounded
     ν hradius blocks length hgap
 
-#print axioms ProbabilityTheory.RandomWalk.integrable_truncatedIncrement_pow
-#print axioms ProbabilityTheory.RandomWalk.integrable_centeredTruncatedIncrement_pow_four
-#print axioms ProbabilityTheory.RandomWalk.integral_partialSum_pow_four_centeredTruncated_le
-#print axioms ProbabilityTheory.RandomWalk.maximal_ineq_pow_four_blockSum_centeredTruncated_bounded
-#print axioms ProbabilityTheory.RandomWalk.measure_exists_block_exists_abs_ge_le_of_truncation_bounded
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.integrable_truncatedIncrement_pow
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.integrable_centeredTruncatedIncrement_pow_four
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.integral_partialSum_pow_four_centeredTruncated_le
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.maximal_ineq_pow_four_blockSum_centeredTruncated_bounded
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_exists_block_exists_abs_ge_le_of_truncation_bounded

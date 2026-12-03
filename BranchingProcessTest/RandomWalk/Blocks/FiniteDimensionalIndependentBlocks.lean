@@ -1,12 +1,14 @@
 module
 
-public import Probability.Process.RandomWalk.FunctionalLimit.FiniteDimensional.IndependentBlocks
-public import Probability.Sequence.IID.Blocks.Consecutive
+public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.FiniteDimensional.IndependentBlocks
+public import BranchProc.Probability.Sequence.IID.Blocks.Consecutive
+
+open BranchProc
 
 @[expose] public section
 
-open Filter MeasureTheory ProbabilityTheory
-open ProbabilityTheory.RandomWalk.FunctionalLimit.FiniteDimensional
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.FiniteDimensional
 open scoped Topology
 
 example (ν : Measure ℝ) [IsProbabilityMeasure ν] :
@@ -122,7 +124,7 @@ example {ν limit : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure
   exact tendstoInDistribution_consecutiveBlockSums h blocks length spatialScale ratio
     (fun _ => c) hblock hspatial hratio hcenter
 
-#print axioms ProbabilityTheory.iIndepFun_variableConsecutiveBlockCoordinates
-#print axioms ProbabilityTheory.RandomWalk.iIndepFun_variableConsecutiveBlockSums
-#print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.FiniteDimensional.tendstoInDistribution_consecutiveBlockSums
-#print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.FiniteDimensional.tendstoInDistribution_consecutiveBlockEndpoints
+#print axioms BranchProc.ProbabilityTheory.iIndepFun_variableConsecutiveBlockCoordinates
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.iIndepFun_variableConsecutiveBlockSums
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.FiniteDimensional.tendstoInDistribution_consecutiveBlockSums
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.FiniteDimensional.tendstoInDistribution_consecutiveBlockEndpoints

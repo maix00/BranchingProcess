@@ -6,12 +6,14 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.Levy.DomainOfAttraction.Corridor.BlockEvents
-public import Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Endpoint
+public import BranchProc.Probability.Process.Levy.DomainOfAttraction.Corridor.BlockEvents
+public import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Endpoint
+
+open BranchProc
 
 @[expose] public section
 
-open Filter MeasureTheory ProbabilityTheory Skorokhod
+open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Skorokhod
 open scoped Topology NNReal
 
 /-!
@@ -117,16 +119,16 @@ example : let X (t : ℝ≥0) (_ : Unit) : ℝ := t
     have hx := hh.2.1
     norm_num [segmentIncrement] at hx
 
-#print axioms MeasureTheory.ProbabilityMeasure.tendsto_map_scalePath
-#print axioms ProbabilityTheory.IsLevyProcess.tendsto_scaledPathLaw_of_timeRatio
-#print axioms ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_oscillationInOpenTube
-#print axioms ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_scaled_oscillationInOpenTube
-#print axioms ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_rangeInOpenIntervalEndsIn
-#print axioms ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_scaled_rangeInOpenIntervalEndsIn
-#print axioms ProbabilityTheory.IsLevyProcess.endpoint_probability_liminf_of_timeRatio
-#print axioms ProbabilityTheory.IsLevyProcess.range_probability_limsup_of_timeRatio
-#print axioms ProbabilityTheory.IsStableClockProcessLaw.tendsto_inv_rpow_mul_log_openEndpoint
+#print axioms BranchProc.MeasureTheory.ProbabilityMeasure.tendsto_map_scalePath
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.tendsto_scaledPathLaw_of_timeRatio
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_oscillationInOpenTube
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_scaled_oscillationInOpenTube
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_rangeInOpenIntervalEndsIn
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.unitIntervalPathLaw_measure_scaled_rangeInOpenIntervalEndsIn
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.endpoint_probability_liminf_of_timeRatio
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.range_probability_limsup_of_timeRatio
+#print axioms BranchProc.ProbabilityTheory.IsStableClockProcessLaw.tendsto_inv_rpow_mul_log_openEndpoint
 
-#print axioms ProbabilityTheory.fullReturn_inter_small_terminalIncrement_subset_prefixReturn
-#print axioms ProbabilityTheory.mem_rationalHorizonTubeEvent_mono_horizon
-#print axioms IsRightContinuous.dist_le_of_dense
+#print axioms BranchProc.ProbabilityTheory.fullReturn_inter_small_terminalIncrement_subset_prefixReturn
+#print axioms BranchProc.ProbabilityTheory.mem_rationalHorizonTubeEvent_mono_horizon
+#print axioms BranchProc.IsRightContinuous.dist_le_of_dense

@@ -6,9 +6,11 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.Levy.DomainOfAttraction.Corridor.FixedWidth
-public import Probability.Distributions.Stable.Attraction.NormingRatios.SlowVariation
-public import Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Inverse
+public import BranchProc.Probability.Process.Levy.DomainOfAttraction.Corridor.FixedWidth
+public import BranchProc.Probability.Distributions.Stable.Attraction.NormingRatios.SlowVariation
+public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Inverse
+
+open BranchProc
 
 /-!
 # Recovered direct inverse-time corridor proof
@@ -48,7 +50,7 @@ separate obligations.
 
 set_option backward.isDefEq.respectTransparency false
 
-open Filter MeasureTheory Skorokhod ProbabilityTheory
+open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.BranchProc.Skorokhod _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open scoped Topology NNReal
 
 namespace LiteratureProofTest.Mogulskii1974.InverseTimeCorridor

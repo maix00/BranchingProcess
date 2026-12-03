@@ -6,11 +6,13 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.SelectedFamily
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.SelectedFamily
 public import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.TubeParameters
-public import Probability.BranchingRandomWalk.Assumptions.Structural
-public import Probability.BranchingRandomWalk.Spine.Path.ManyToOne.Event
-public import Probability.Process.RandomWalk.Path.Corridor.Affine
+public import BranchProc.Probability.BranchingRandomWalk.Assumptions.Structural
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.ManyToOne.Event
+public import BranchProc.Probability.Process.RandomWalk.Path.Corridor.Affine
+
+open BranchProc
 
 /-!
 # Second-stage tube and one-root failure events
@@ -32,16 +34,16 @@ The corridor is the relative tube in the proof of Wang Yiyang,
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
-open Asymptotics
+open _root_.Asymptotics
 
-open Combinatorics.Branching
+open _root_.BranchProc.Combinatorics.Branching
 open Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 open ProbabilityTheory.BranchingRandomWalk.RootIndexed
-open ProbabilityTheory.BranchingRandomWalk.Spine
-open ProbabilityTheory.RandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
 
 /-- The relative affine tube used for a second-stage descendant tree. -/
 noncomputable def positiveASecondStageCorridor

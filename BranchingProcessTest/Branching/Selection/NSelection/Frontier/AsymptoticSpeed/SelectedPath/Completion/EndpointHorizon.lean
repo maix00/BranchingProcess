@@ -1,6 +1,8 @@
 module
 
-public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.Horizon
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.Horizon
+
+open BranchProc
 
 @[expose] public section
 
@@ -9,7 +11,7 @@ public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.Asym
 -/
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.timePositionFreshField_jointLaw_on_finite
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.timePositionFreshField_jointLaw_on_finite
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.randomHorizonObservable_law_on_finite
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.randomHorizonObservable_law_on_finite

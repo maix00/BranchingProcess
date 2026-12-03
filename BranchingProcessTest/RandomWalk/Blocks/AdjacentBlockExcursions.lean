@@ -6,8 +6,10 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.RandomWalk.Path.Block.Law.Excursions
-public import Probability.Process.RandomWalk.Path.Truncation.AdjacentBlocks
+public import BranchProc.Probability.Process.RandomWalk.Path.Block.Law.Excursions
+public import BranchProc.Probability.Process.RandomWalk.Path.Truncation.AdjacentBlocks
+
+open BranchProc
 
 @[expose] public section
 
@@ -15,8 +17,8 @@ public import Probability.Process.RandomWalk.Path.Truncation.AdjacentBlocks
 # Independent adjacent increment-block excursion API checks
 -/
 
-open MeasureTheory ProbabilityTheory
-open ProbabilityTheory.RandomWalk
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
 
 example (ν : Measure ℝ) [IsProbabilityMeasure ν]
     (start length : ℕ) (leftThreshold rightThreshold : ℝ) :
@@ -142,14 +144,14 @@ example (ν : Measure ℝ) [IsProbabilityMeasure ν]
   measure_inter_adjacentBlockPrefixExceedance_le_sq_of_truncation_second_bounded
     ν length hlength hgap
 
-#print axioms ProbabilityTheory.RandomWalk.measure_inter_adjacentBlockPrefixExceedance_eq_mul
-#print axioms ProbabilityTheory.RandomWalk.measure_inter_adjacentBlockPrefixExceedance_eq_mul_of_lengths
-#print axioms ProbabilityTheory.RandomWalk.measure_blockPrefixExceedance_translate_eq
-#print axioms ProbabilityTheory.RandomWalk.measure_inter_adjacentBlockPrefixExceedance_le_mul_of_bounds
-#print axioms ProbabilityTheory.RandomWalk.measure_inter_adjacentBlockPrefixExceedance_le_mul_of_bounds_of_lengths
-#print axioms ProbabilityTheory.RandomWalk.measure_inter_adjacentBlockPrefixExceedance_le_sq_of_bound
-#print axioms ProbabilityTheory.RandomWalk.measure_iUnion_adjacentBlockPrefixExceedance_le_of_commonBound
-#print axioms ProbabilityTheory.RandomWalk.measure_iUnion_adjacentBlockPrefixExceedance_le_of_bounds
-#print axioms ProbabilityTheory.RandomWalk.eventually_measure_iUnion_adjacentBlockPrefixExceedance_le_of_eventually_bounds
-#print axioms ProbabilityTheory.RandomWalk.eventually_measure_inter_adjacentBlockPrefixExceedance_le_sq_of_oneBlockBound
-#print axioms ProbabilityTheory.RandomWalk.measure_inter_adjacentBlockPrefixExceedance_le_sq_of_truncation_second_bounded
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_inter_adjacentBlockPrefixExceedance_eq_mul
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_inter_adjacentBlockPrefixExceedance_eq_mul_of_lengths
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_blockPrefixExceedance_translate_eq
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_inter_adjacentBlockPrefixExceedance_le_mul_of_bounds
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_inter_adjacentBlockPrefixExceedance_le_mul_of_bounds_of_lengths
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_inter_adjacentBlockPrefixExceedance_le_sq_of_bound
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_iUnion_adjacentBlockPrefixExceedance_le_of_commonBound
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_iUnion_adjacentBlockPrefixExceedance_le_of_bounds
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.eventually_measure_iUnion_adjacentBlockPrefixExceedance_le_of_eventually_bounds
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.eventually_measure_inter_adjacentBlockPrefixExceedance_le_sq_of_oneBlockBound
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.measure_inter_adjacentBlockPrefixExceedance_le_sq_of_truncation_second_bounded

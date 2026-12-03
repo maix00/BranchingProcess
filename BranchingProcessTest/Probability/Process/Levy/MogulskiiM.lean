@@ -6,11 +6,13 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Theorems
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Theorems
+
+open BranchProc
 
 @[expose] public section
 
-open Filter MeasureTheory ProbabilityTheory Skorokhod Skorokhod.PathClass.StepCorridor
+open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Skorokhod _root_.BranchProc.Skorokhod.PathClass.StepCorridor
 open scoped Topology NNReal ENNReal
 
 /- Index two is included without a source finite-variance assumption. The
@@ -47,16 +49,16 @@ example
           ∃ hLimits : RelativeFiniteCorridorUnionEnergyLimits A,
             H = hLimits.commonEnergy ∧
             (0 < H ∧ H ≤ (A.inner 0).realEnergy) ∧
-            (∀ᶠ n : ℕ in atTop, 0 < (P.innerMeasure {ω | paths n ω ∈ G}).toReal) ∧
+            (∀ᶠ n : ℕ in atTop, 0 < (BranchProc.MeasureTheory.Measure.innerMeasure (μ := P) {ω | paths n ω ∈ G}).toReal) ∧
             (∀ᶠ n : ℕ in atTop, 0 < (P {ω | paths n ω ∈ G}).toReal) ∧
             Tendsto (fun n => stableScaleTime (2 : ℝ) (ν : Measure ℝ) (scale n) / (n : ℝ) *
-              Real.log (P.innerMeasure {ω | paths n ω ∈ G}).toReal)
+              Real.log (BranchProc.MeasureTheory.Measure.innerMeasure (μ := P) {ω | paths n ω ∈ G}).toReal)
               atTop (nhds (C * 2 ^ (2 : ℝ) * H)) ∧
             Tendsto (fun n => stableScaleTime (2 : ℝ) (ν : Measure ℝ) (scale n) / (n : ℝ) *
               Real.log (P {ω | paths n ω ∈ G}).toReal)
               atTop (nhds (C * 2 ^ (2 : ℝ) * H)) := by
-  exact h.approximableSet_innerOuterRate_of_stable_attraction hstationary hstart hright ν μ hν hY hDOA
+  exact BranchProc.ProbabilityTheory.HasIndepIncrements.approximableSet_innerOuterRate_of_stable_attraction (h := h) hstationary hstart hright ν μ hν hY hDOA
     (by intro hbad; norm_num at hbad) hinverse hscale hsmall hcdf hG
 
-#print axioms ProbabilityTheory.IsLevyProcess.finiteCorridorUnion_rate
-#print axioms ProbabilityTheory.HasIndepIncrements.approximableSet_innerOuterRate_of_stable_attraction
+#print axioms BranchProc.ProbabilityTheory.IsLevyProcess.finiteCorridorUnion_rate
+#print axioms BranchProc.ProbabilityTheory.HasIndepIncrements.approximableSet_innerOuterRate_of_stable_attraction

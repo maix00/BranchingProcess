@@ -1,11 +1,13 @@
 module
 
-public import Probability.Distributions.DomainOfAttraction.Block
-public import Algebra.BigOperators.AdditivePath.Basic
+public import BranchProc.Probability.Distributions.DomainOfAttraction.Block
+public import BranchProc.Algebra.BigOperators.AdditivePath.Basic
+
+open BranchProc
 
 @[expose] public section
 
-open Filter MeasureTheory ProbabilityTheory
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open scoped Topology BigOperators
 
 /-- The stable-domain block endpoint interface is directly callable with a
@@ -32,7 +34,7 @@ example {ν limit : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure
     hblock hspatial hratio hcenter
 
 #print axioms
-  ProbabilityTheory.IsInDomainOfAttractionAlong.tendstoInDistribution_partialSum_div
+  BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendstoInDistribution_partialSum_div
 
 example (n : ℕ) (increments : ℕ → ℝ) :
     AdditivePath.displacement n increments =

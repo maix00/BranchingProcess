@@ -6,9 +6,11 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.SpeedLowerBound
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.SpeedLowerBound
 public import LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.UpperBound
-import all Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Lemmas.LowerBound
+import all BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Lemmas.LowerBound
+
+open BranchProc
 
 @[expose] public section
 
@@ -27,19 +29,19 @@ This is the first-moment speed formula of Wang Yiyang, *Asymptotic Speed of the 
 Random Walk with Infinite Offspring* (Fudan University, 2026), Chapter 4.
 -/
 
-open Asymptotics MeasureTheory ProbabilityTheory Filter
+open _root_.Asymptotics _root_.BranchProc.Asymptotics _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Filter
 open scoped Topology ENNReal
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed.Speed
 
-open ProbabilityTheory.BranchingRandomWalk
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
 
-open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
 
-open Combinatorics.Branching Combinatorics.UlamHarris
-open EndpointDeviation ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
+open EndpointDeviation _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 
 noncomputable local instance (m : ℕ) : LinearOrder (RootIndexed.TreeNode (Fin m) ℕ) :=
   RootIndexed.addressLinearOrder (Fin m) ℕ

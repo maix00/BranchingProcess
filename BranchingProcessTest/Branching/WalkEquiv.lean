@@ -1,6 +1,8 @@
 module
 
-public import Combinatorics.BranchingWalk.Walk.Equiv
+public import BranchProc.Combinatorics.BranchingWalk.Walk.Equiv
+
+open BranchProc
 
 @[expose] public section
 
@@ -24,5 +26,5 @@ example {Mark Position : Type*} (data : Position × (ℕ → Option Mark)) :
       ((Combinatorics.Branching.Walk.equivInitialOptionalIncrements).symm data) = data := by
   exact Combinatorics.Branching.Walk.equivInitialOptionalIncrements.right_inv data
 
-#print axioms Combinatorics.Branching.Walk.nodeEquivNat
-#print axioms Combinatorics.Branching.Walk.equivInitialOptionalIncrements
+#print axioms BranchProc.Combinatorics.Branching.Walk.nodeEquivNat
+#print axioms BranchProc.Combinatorics.Branching.Walk.equivInitialOptionalIncrements

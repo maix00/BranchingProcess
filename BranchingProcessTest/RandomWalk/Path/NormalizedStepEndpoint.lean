@@ -6,7 +6,9 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.Endpoint
+public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.Endpoint
+
+open BranchProc
 
 @[expose] public section
 
@@ -18,7 +20,7 @@ weak/closed horizontal tubes with the corresponding terminal window.
 -/
 
 #print axioms
-  ProbabilityTheory.RandomWalk.measure_centeredSkorokhodCorridorEndsIn_le_liminf_strictTubeEndsIn_of_functionalLimit
+  BranchProc.ProbabilityTheory.RandomWalk.measure_centeredSkorokhodCorridorEndsIn_le_liminf_strictTubeEndsIn_of_functionalLimit
 
 #print axioms
-  ProbabilityTheory.RandomWalk.limsup_weakTubeEndsIn_le_measure_centeredSkorokhodCorridorEndsIn_of_functionalLimit
+  BranchProc.ProbabilityTheory.RandomWalk.limsup_weakTubeEndsIn_le_measure_centeredSkorokhodCorridorEndsIn_of_functionalLimit

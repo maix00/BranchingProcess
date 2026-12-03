@@ -1,10 +1,12 @@
 module
 
-public import Probability.Process.RandomWalk.FunctionalLimit.Normal.PathLimit.Basic
+public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Normal.PathLimit.Basic
+
+open BranchProc
 
 @[expose] public section
 
-#print axioms ProbabilityTheory.Process.Path.Cadlag.pathMap_ae_eval_eq
-#print axioms ProbabilityTheory.IsBrownianReal.isStableClockProcessLaw_cadlagunitIntervalProcessPathLaw
-#print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.Normal.tendsto_normalizedStepPathLaw_of_gaussian
-#print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.Normal.tendsto_normalizedStepPathLaw_of_gaussian_of_brownian
+#print axioms BranchProc.ProbabilityTheory.Process.Path.Cadlag.pathMap_ae_eval_eq
+#print axioms BranchProc.ProbabilityTheory.IsBrownianReal.isStableClockProcessLaw_cadlagunitIntervalProcessPathLaw
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Normal.tendsto_normalizedStepPathLaw_of_gaussian
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Normal.tendsto_normalizedStepPathLaw_of_gaussian_of_brownian

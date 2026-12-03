@@ -7,7 +7,9 @@ Authors: WANG Yiyang
 module
 
 public import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Roots.Population
-public import MeasureTheory.Selection.NSelection.AtRank
+public import BranchProc.MeasureTheory.Selection.NSelection.AtRank
+
+open BranchProc
 
 /-!
 # Predictable root selection from finite population slices
@@ -39,19 +41,19 @@ These properties let the proof condition on the past and use independent
 fresh descendant fields below the selected roots.
 -/
 
-open MeasureTheory
+open _root_.MeasureTheory
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory
 
 open Asymptotics
 
 open Combinatorics.Branching
-open Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk
-open ProbabilityTheory.BranchingRandomWalk.RootIndexed
-open _root_.Combinatorics.Selection.NSelection
+open _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
+open _root_.BranchProc.Combinatorics.Selection.NSelection
 
 @[expose] public section
 

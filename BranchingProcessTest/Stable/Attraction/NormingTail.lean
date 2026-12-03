@@ -6,9 +6,11 @@ Authors: WANG Yiyang
 
 module
 
-public import Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Tail
-public import Probability.Distributions.Stable.Attraction.Norming.Asymptotics.UniformTail
-public import Probability.Distributions.Stable.Attraction.NormingRatios.Tauberian
+public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Tail
+public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.UniformTail
+public import BranchProc.Probability.Distributions.Stable.Attraction.NormingRatios.Tauberian
+
+open BranchProc
 
 @[expose] public section
 
@@ -19,7 +21,7 @@ The examples compose the domain-of-attraction tail theorem with stable
 norming to obtain scale-level tail and truncated-moment limits.
 -/
 
-open Filter MeasureTheory ProbabilityTheory
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
 example {α : ℝ} {ν limit : Measure ℝ} [IsProbabilityMeasure ν]
     (hlimit : IsAlphaStable α limit) {normalization center : ℕ → ℝ}
@@ -59,7 +61,7 @@ example {α : ℝ} {ν limit : Measure ℝ} [IsProbabilityMeasure ν]
   exact hnorm.tendstoUniformlyOn_nat_mul_twoSidedTail_mul_of_regularlyVarying
     hα₀ hα₂ (h.isRegularlyVarying_twoSidedTail hlimit hα₀ hα₂) ha hab
 
-#print axioms ProbabilityTheory.IsStableNorming.tendsto_nat_mul_twoSidedTail_of_regularlyVarying
-#print axioms ProbabilityTheory.IsStableNorming.tendsto_nat_mul_twoSidedTail_mul_of_regularlyVarying
-#print axioms ProbabilityTheory.IsStableNorming.tendsto_nat_mul_truncatedSecondMoment_mul_div_sq
-#print axioms ProbabilityTheory.IsStableNorming.tendstoUniformlyOn_nat_mul_twoSidedTail_mul_of_regularlyVarying
+#print axioms BranchProc.ProbabilityTheory.IsStableNorming.tendsto_nat_mul_twoSidedTail_of_regularlyVarying
+#print axioms BranchProc.ProbabilityTheory.IsStableNorming.tendsto_nat_mul_twoSidedTail_mul_of_regularlyVarying
+#print axioms BranchProc.ProbabilityTheory.IsStableNorming.tendsto_nat_mul_truncatedSecondMoment_mul_div_sq
+#print axioms BranchProc.ProbabilityTheory.IsStableNorming.tendstoUniformlyOn_nat_mul_twoSidedTail_mul_of_regularlyVarying

@@ -1,8 +1,10 @@
 module
 
-public import Probability.Distributions.Moments.Truncated.RegularVariation
+public import BranchProc.Probability.Distributions.Moments.Truncated.RegularVariation
+
+open BranchProc
 
 @[expose] public section
 
-#print axioms ProbabilityTheory.tendsto_rescaledSecondTailRatio_of_slowVariation
-#print axioms ProbabilityTheory.tendsto_secondTailRatio_of_slowlyVarying_truncatedSecondMoment
+#print axioms BranchProc.ProbabilityTheory.tendsto_rescaledSecondTailRatio_of_slowVariation
+#print axioms BranchProc.ProbabilityTheory.tendsto_secondTailRatio_of_slowlyVarying_truncatedSecondMoment

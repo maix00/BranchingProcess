@@ -1,16 +1,18 @@
 module
 
-public import Probability.Kernel.DoobTransform.Composition
-public import Probability.BranchingProcess.Spine.Family.Conditional
-public import Probability.BranchingProcess.Spine.StateChain
-public import Probability.BranchingProcess.Spine.Tree.PathLaw
-public import Probability.BranchingProcess.Spine.Tree.Ray
-public import Probability.BranchingProcess.Spine.Tree.FirstGeneration
-public import Probability.BranchingProcess.Spine.Tree.Normal
+public import BranchProc.Probability.Kernel.DoobTransform.Composition
+public import BranchProc.Probability.BranchingProcess.Spine.Family.Conditional
+public import BranchProc.Probability.BranchingProcess.Spine.StateChain
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.PathLaw
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Ray
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.FirstGeneration
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Normal
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory Combinatorics.Branching
+open _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.BranchProc.Combinatorics.Branching
 open scoped ENNReal
 
 namespace SpinalBiasExamples
@@ -133,7 +135,7 @@ example : IsMarkovKernel
 
 -- Constant weight reduces the Doob transform to the original kernel.
 example (K : Kernel Bool Bool) [IsSFiniteKernel K] :
-    K.doobTransform (fun _ => 1) = K := by
+    BranchProc.ProbabilityTheory.Kernel.doobTransform (K := K) (fun _ => 1) = K := by
   simp [Kernel.doobTransform]
 
 -- Ordinary branches can later return to positive-weight states. They still
@@ -221,50 +223,50 @@ example (i : Bool) :
 
 end SpinalBiasExamples
 
-#print axioms ProbabilityTheory.Kernel.lintegral_doobTransform
-#print axioms ProbabilityTheory.Kernel.doobTransform_isProbabilityMeasure
-#print axioms ProbabilityTheory.Kernel.ae_doobTransform_weight_ne_top
-#print axioms ProbabilityTheory.BranchingProcess.lintegral_meanChildKernel
-#print axioms ProbabilityTheory.BranchingProcess.Spine.biasedFamilyChild_isProbabilityMeasure
-#print axioms ProbabilityTheory.BranchingProcess.Spine.spineChildKernel_eq_doobTransform
-#print axioms ProbabilityTheory.BranchingProcess.Spine.lintegral_biasedFamilyChild_eq_conditional
-#print axioms ProbabilityTheory.BranchingProcess.Spine.ae_biasedFamily_totalWeight
-#print axioms ProbabilityTheory.BranchingProcess.Spine.ae_biasedFamilyChild_eligible
-#print axioms ProbabilityTheory.BranchingProcess.Spine.reproductionKernel_distinguished_map
-#print axioms ProbabilityTheory.BranchingProcess.Spine.treeKernel_root
+#print axioms BranchProc.ProbabilityTheory.Kernel.lintegral_doobTransform
+#print axioms BranchProc.ProbabilityTheory.Kernel.doobTransform_isProbabilityMeasure
+#print axioms BranchProc.ProbabilityTheory.Kernel.ae_doobTransform_weight_ne_top
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.lintegral_meanChildKernel
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.biasedFamilyChild_isProbabilityMeasure
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.spineChildKernel_eq_doobTransform
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.lintegral_biasedFamilyChild_eq_conditional
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.ae_biasedFamily_totalWeight
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.ae_biasedFamilyChild_eligible
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.reproductionKernel_distinguished_map
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.treeKernel_root
 
-#print axioms Combinatorics.UlamHarris.existsUnique_isRay_of_unique_child
-#print axioms Combinatorics.UlamHarris.IsRay.eq_range_of_unique_child
-#print axioms ProbabilityTheory.BranchingProcess.State.generationKernel_childFamily
-#print axioms ProbabilityTheory.BranchingProcess.State.treeKernel_children
-#print axioms ProbabilityTheory.BranchingProcess.State.ae_treeKernel_reproduction
-#print axioms ProbabilityTheory.BranchingProcess.Spine.ae_treeKernel_unique_spine
-#print axioms ProbabilityTheory.BranchingProcess.Spine.treeKernel_firstFamily
+#print axioms BranchProc.Combinatorics.UlamHarris.existsUnique_isRay_of_unique_child
+#print axioms BranchProc.Combinatorics.UlamHarris.IsRay.eq_range_of_unique_child
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.generationKernel_childFamily
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.treeKernel_children
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.ae_treeKernel_reproduction
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.ae_treeKernel_unique_spine
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.treeKernel_firstFamily
 
-#print axioms ProbabilityTheory.Kernel.map_eq_trajMeasure
-#print axioms ProbabilityTheory.Kernel.map_trajMeasure
-#print axioms ProbabilityTheory.BranchingProcess.State.generationKernel_map
-#print axioms ProbabilityTheory.BranchingProcess.State.generationPathLaw_map
-#print axioms ProbabilityTheory.BranchingProcess.State.treeKernel_map
-#print axioms ProbabilityTheory.BranchingProcess.Spine.treeKernel_normal
-#print axioms ProbabilityTheory.BranchingProcess.Spine.treeKernel_normal_map
-#print axioms ProbabilityTheory.BranchingProcess.Spine.traj_normalDescendantTrees
-#print axioms ProbabilityTheory.BranchingProcess.Spine.lintegral_treeKernel_firstSpineChild
+#print axioms BranchProc.ProbabilityTheory.Kernel.map_eq_trajMeasure
+#print axioms BranchProc.ProbabilityTheory.Kernel.map_trajMeasure
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.generationKernel_map
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.generationPathLaw_map
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.treeKernel_map
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.treeKernel_normal
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.treeKernel_normal_map
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.traj_normalDescendantTrees
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.lintegral_treeKernel_firstSpineChild
 
-#print axioms ProbabilityTheory.Kernel.doobTransform_comp
-#print axioms ProbabilityTheory.Kernel.doobTransform_pow
-#print axioms ProbabilityTheory.Kernel.partialTraj_doobTransform
-#print axioms ProbabilityTheory.Kernel.doobTransformOnPositive_map
-#print axioms ProbabilityTheory.Kernel.doobTransformOnPositive_isMarkovKernel
-#print axioms ProbabilityTheory.isMarkovChain_traj_historyKernel
-#print axioms ProbabilityTheory.Kernel.traj_historyKernel_map_eval
-#print axioms ProbabilityTheory.BranchingProcess.Spine.partialTraj_spineChildKernel
+#print axioms BranchProc.ProbabilityTheory.Kernel.doobTransform_comp
+#print axioms BranchProc.ProbabilityTheory.Kernel.doobTransform_pow
+#print axioms BranchProc.ProbabilityTheory.Kernel.partialTraj_doobTransform
+#print axioms BranchProc.ProbabilityTheory.Kernel.doobTransformOnPositive_map
+#print axioms BranchProc.ProbabilityTheory.Kernel.doobTransformOnPositive_isMarkovKernel
+#print axioms BranchProc.ProbabilityTheory.isMarkovChain_traj_historyKernel
+#print axioms BranchProc.ProbabilityTheory.Kernel.traj_historyKernel_map_eval
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.partialTraj_spineChildKernel
 
-#print axioms ProbabilityTheory.BranchingProcess.Spine.distinguishedState_eq
-#print axioms ProbabilityTheory.BranchingProcess.Spine.measurable_distinguishedState
-#print axioms ProbabilityTheory.BranchingProcess.State.treeKernel_generations
-#print axioms ProbabilityTheory.BranchingProcess.Spine.reproductionKernel_distinguished_state
-#print axioms ProbabilityTheory.BranchingProcess.Spine.measurable_statePath
-#print axioms ProbabilityTheory.BranchingProcess.Spine.ae_treeKernel_statePath
-#print axioms ProbabilityTheory.BranchingProcess.Spine.treeKernel_statePath
-#print axioms ProbabilityTheory.BranchingProcess.Spine.statePath_isMarkovChain
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.distinguishedState_eq
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.measurable_distinguishedState
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.treeKernel_generations
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.reproductionKernel_distinguished_state
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.measurable_statePath
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.ae_treeKernel_statePath
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.treeKernel_statePath
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.statePath_isMarkovChain

@@ -1,11 +1,13 @@
 module
 
-public import Probability.Process.Tree.Line.Supremum
+public import BranchProc.Probability.Process.Tree.Line.Supremum
+
+open BranchProc
 
 @[expose] public section
 
-open Combinatorics.UlamHarris
-open ProbabilityTheory.Tree
+open _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.Tree
 
 namespace LineSupremumExamples
 
@@ -49,7 +51,7 @@ example {Ω I Root α : Type*} [MeasurableSpace Ω] [Countable I]
 
 end LineSupremumExamples
 
-#print axioms Combinatorics.UlamHarris.RootIndexed.Line.descendantClosure_supremum
-#print axioms ProbabilityTheory.Tree.IsRandomLine.supremum
-#print axioms ProbabilityTheory.Tree.IsOptionalLine.supremum
-#print axioms ProbabilityTheory.Tree.IsOptionalLine.measurableSpace_iSup_le_supremum
+#print axioms BranchProc.Combinatorics.UlamHarris.RootIndexed.Line.descendantClosure_supremum
+#print axioms BranchProc.ProbabilityTheory.Tree.IsRandomLine.supremum
+#print axioms BranchProc.ProbabilityTheory.Tree.IsOptionalLine.supremum
+#print axioms BranchProc.ProbabilityTheory.Tree.IsOptionalLine.measurableSpace_iSup_le_supremum

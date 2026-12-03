@@ -7,9 +7,11 @@ Authors: WANG Yiyang
 module
 
 public import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SecondStage.Roots.Population
-public import Probability.BranchingRandomWalk.Population.Processes.Selected.RootIndexed
-public import Probability.BranchingRandomWalk.Population.Processes.Causal.RelativePosition.Real
+public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.RootIndexed
+public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.RelativePosition.Real
 public import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.Population.RestartedWindow
+
+open BranchProc
 /-!
 # Restarted selected BRW population for the second stage
 
@@ -36,19 +38,19 @@ Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite
 Offspring*.
 -/
 
-open MeasureTheory ProbabilityTheory
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open scoped ENNReal
 
 namespace LiteratureProofTest.Wang2026AsymptoticSpeed
 
-open ProbabilityTheory
+open _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
-open Asymptotics
+open _root_.Asymptotics
 
 open Combinatorics.Branching
-open Combinatorics.UlamHarris
-open ProbabilityTheory.BranchingRandomWalk
-open ProbabilityTheory.BranchingRandomWalk.RootIndexed
+open _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
 
 @[expose] public section
 

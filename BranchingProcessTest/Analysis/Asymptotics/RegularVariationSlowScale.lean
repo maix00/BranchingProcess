@@ -1,12 +1,14 @@
 module
 
-import Analysis.Asymptotics.RegularVariation.SlowScale
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Scale.BlockLength
-import all Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Scale.SlowMultiplier
+import BranchProc.Analysis.Asymptotics.RegularVariation.SlowScale
+import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Scale.BlockLength
+import all BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Scale.SlowMultiplier
 
-open Filter ProbabilityTheory
-open MeasureTheory
-open ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
+open BranchProc
+
+open _root_.Filter _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.MeasureTheory
+open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii
 
 example {f : ℝ → ℝ} {ρ : ℝ} {x r : ℕ → ℝ}
     (hreg : Asymptotics.IsRegularlyVaryingAtTop f ρ)
@@ -45,7 +47,7 @@ example {α : ℝ} {ν : Measure ℝ} {b a : ℕ → ℝ} {P : ℕ → ℕ → P
   IsStableMogulskiiScale.exists_tendsto_slowStableScaleTime_multiplier_of_eventually
     hscale hslow hfixed
 
-#print axioms Asymptotics.IsRegularlyVaryingAtTop.exists_tendsto_slowScale
-#print axioms Asymptotics.IsRegularlyVaryingAtTop.exists_tendsto_slowScale_of_eventually
+#print axioms BranchProc.Asymptotics.IsRegularlyVaryingAtTop.exists_tendsto_slowScale
+#print axioms BranchProc.Asymptotics.IsRegularlyVaryingAtTop.exists_tendsto_slowScale_of_eventually
 #print axioms IsStableMogulskiiScale.exists_tendsto_slowStableScaleTime_multiplier
 #print axioms IsStableMogulskiiScale.exists_tendsto_slowStableScaleTime_multiplier_of_eventually

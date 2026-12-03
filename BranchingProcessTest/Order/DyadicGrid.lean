@@ -1,10 +1,12 @@
 module
 
-public import Topology.Order.DyadicUnitInterval
+public import BranchProc.Topology.Order.DyadicUnitInterval
+
+open BranchProc
 
 @[expose] public section
 
-open UniformGrid
+open _root_.BranchProc.UniformGrid
 
 example (k : ℕ) :
     UniformGrid.IsRefinement
@@ -15,7 +17,7 @@ example (k : ℕ) :
 example : Dense DyadicGrid.unitPoints :=
   DyadicGrid.dense_unitPoints
 
-#print axioms DyadicGrid.isRefinement_succ
-#print axioms DyadicGrid.point_lift
-#print axioms DyadicGrid.countable_unitPoints
-#print axioms DyadicGrid.dense_unitPoints
+#print axioms BranchProc.DyadicGrid.isRefinement_succ
+#print axioms BranchProc.DyadicGrid.point_lift
+#print axioms BranchProc.DyadicGrid.countable_unitPoints
+#print axioms BranchProc.DyadicGrid.dense_unitPoints

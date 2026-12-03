@@ -1,10 +1,12 @@
 module
 
-public import Probability.Distributions.Stable.Attraction.CharacteristicFunction
+public import BranchProc.Probability.Distributions.Stable.Attraction.CharacteristicFunction
+
+open BranchProc
 
 @[expose] public section
 
-open Filter MeasureTheory ProbabilityTheory
+open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open scoped Topology
 
 example (ν : Measure ℝ) [IsProbabilityMeasure ν] (n : ℕ) :
@@ -49,8 +51,8 @@ example {α : ℝ} {ν limit : Measure ℝ} [IsProbabilityMeasure ν]
         atTop (nhds (2 * c * |t| ^ α))) :=
   h.exists_pos_tendsto_log_norm_charFun_and_norm_defect hstable
 
-#print axioms ProbabilityTheory.iidSequenceLaw_charFun_sum
-#print axioms ProbabilityTheory.charFun_map_normalizedIidSum
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_charFun_normalizedIidSum
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_norm_charFun_oneStep_pow
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.exists_pos_tendsto_log_norm_charFun_and_norm_defect
+#print axioms BranchProc.ProbabilityTheory.iidSequenceLaw_charFun_sum
+#print axioms BranchProc.ProbabilityTheory.charFun_map_normalizedIidSum
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_charFun_normalizedIidSum
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_norm_charFun_oneStep_pow
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_pos_tendsto_log_norm_charFun_and_norm_defect

@@ -1,11 +1,13 @@
 module
 
-public import Probability.Process.RandomWalk.Path.Block.Oscillation
-public import Probability.Sequence.IID.Blocks.Consecutive
+public import BranchProc.Probability.Process.RandomWalk.Path.Block.Oscillation
+public import BranchProc.Probability.Sequence.IID.Blocks.Consecutive
+
+open BranchProc
 
 @[expose] public section
-open MeasureTheory ProbabilityTheory
-open ProbabilityTheory.RandomWalk
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory.RandomWalk
 open scoped BigOperators
 
 /-- A source-style finite partition may have unequal segment lengths and a
@@ -24,4 +26,4 @@ example (ν : Measure ℝ) [IsProbabilityMeasure ν] :
     (fun j => blockOscillationLTEvent (1 : ℝ) (j.val + 1))
     (by intro j; exact measurableSet_blockOscillationLTEvent 1 (j.val + 1))
 
-#print axioms ProbabilityTheory.iidSequenceLaw_measure_forall_variableConsecutiveBlockEvent
+#print axioms BranchProc.ProbabilityTheory.iidSequenceLaw_measure_forall_variableConsecutiveBlockEvent

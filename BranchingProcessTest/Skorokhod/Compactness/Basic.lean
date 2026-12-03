@@ -6,14 +6,16 @@ Authors: WANG Yiyang
 
 module
 
-public import Topology.Cadlag.Skorokhod.Compactness.Basic
+public import BranchProc.Topology.Cadlag.Skorokhod.Compactness.Basic
+
+open BranchProc
 
 @[expose] public section
 
-#print axioms Skorokhod.OscillationPartition.edist_stepPath_le
-#print axioms Skorokhod.OscillationPartition.continuous_stepPath
-#print axioms Skorokhod.OscillationPartition.isCompact_stepPath_image
-#print axioms CadlagPath.const
-#print axioms Skorokhod.j1EDist_const_right_eq_uniformEDist
-#print axioms Skorokhod.isBounded_pathRange_of_isCompact
-#print axioms Skorokhod.exists_uniform_admitsOscillationPartition_of_isCompact
+#print axioms BranchProc.Skorokhod.OscillationPartition.edist_stepPath_le
+#print axioms BranchProc.Skorokhod.OscillationPartition.continuous_stepPath
+#print axioms BranchProc.Skorokhod.OscillationPartition.isCompact_stepPath_image
+#print axioms BranchProc.CadlagPath.const
+#print axioms BranchProc.Skorokhod.j1EDist_const_right_eq_uniformEDist
+#print axioms BranchProc.Skorokhod.isBounded_pathRange_of_isCompact
+#print axioms BranchProc.Skorokhod.exists_uniform_admitsOscillationPartition_of_isCompact

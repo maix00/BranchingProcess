@@ -1,10 +1,12 @@
 module
 
-public import Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Transfer
+public import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Transfer
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory
+open _root_.MeasureTheory
 open scoped NNReal
 
 section
@@ -27,4 +29,4 @@ end
 #check ProbabilityTheory.IsStableClockProcessLaw.hasStableProcessEscapeRate_of_isStableLevyProcess
 
 #print axioms
-  ProbabilityTheory.IsStableClockProcessLaw.hasStableProcessEscapeRate_of_isStableLevyProcess
+  BranchProc.ProbabilityTheory.IsStableClockProcessLaw.hasStableProcessEscapeRate_of_isStableLevyProcess

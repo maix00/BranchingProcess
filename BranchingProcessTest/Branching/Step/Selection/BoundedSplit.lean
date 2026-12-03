@@ -1,6 +1,8 @@
 module
 
-public import Probability.BranchingRandomWalk.Step.Selection.BoundedSplit
+public import BranchProc.Probability.BranchingRandomWalk.Step.Selection.BoundedSplit
+
+open BranchProc
 
 @[expose] public section
 
@@ -15,10 +17,10 @@ the cutoff.
 -/
 
 #print axioms
-  Combinatorics.Branching.Step.FiniteSelection.firstOrBelowPotential_card_ge_two_iff_boundedSecond
+  BranchProc.Combinatorics.Branching.Step.FiniteSelection.firstOrBelowPotential_card_ge_two_iff_boundedSecond
 
 #print axioms
-  Combinatorics.Branching.Step.FiniteSelection.firstOrBelowPotential_edgePotentials_le_of_ordered
+  BranchProc.Combinatorics.Branching.Step.FiniteSelection.firstOrBelowPotential_edgePotentials_le_of_ordered
 
 #print axioms
-  ProbabilityTheory.BranchingRandomWalk.Step.Selection.firstOrBelowPotential_split_edgePotentials_le_sorted_ae
+  BranchProc.ProbabilityTheory.BranchingRandomWalk.Step.Selection.firstOrBelowPotential_split_edgePotentials_le_sorted_ae

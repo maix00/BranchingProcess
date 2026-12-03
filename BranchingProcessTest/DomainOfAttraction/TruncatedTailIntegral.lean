@@ -1,10 +1,12 @@
 module
 
-public import Probability.Distributions.Moments.Truncated.TailIntegral
+public import BranchProc.Probability.Distributions.Moments.Truncated.TailIntegral
+
+open BranchProc
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 open scoped Topology
 
 example (μ : Measure ℝ) [IsProbabilityMeasure μ] {α : ℝ}
@@ -37,7 +39,7 @@ example (μ : Measure ℝ) [IsProbabilityMeasure μ] {α : ℝ}
   truncatedSecondMomentFactor_isSlowlyVarying_of_integratedTruncatedSquareTail
     μ hα₀ hα₂ hIntegral
 
-#print axioms ProbabilityTheory.firstTailIntegral_twoSidedTail_eq_half_truncatedSquareTailIntegral
-#print axioms ProbabilityTheory.secondTailIntegral_twoSidedTail_eq_half_intervalIntegral_truncatedSquareTailIntegral
-#print axioms ProbabilityTheory.IsRegularlyVaryingAtTop.twoSidedTail_iff_integratedTruncatedSquareTail
-#print axioms ProbabilityTheory.truncatedSecondMomentFactor_isSlowlyVarying_of_integratedTruncatedSquareTail
+#print axioms BranchProc.ProbabilityTheory.firstTailIntegral_twoSidedTail_eq_half_truncatedSquareTailIntegral
+#print axioms BranchProc.ProbabilityTheory.secondTailIntegral_twoSidedTail_eq_half_intervalIntegral_truncatedSquareTailIntegral
+#print axioms BranchProc.ProbabilityTheory.IsRegularlyVaryingAtTop.twoSidedTail_iff_integratedTruncatedSquareTail
+#print axioms BranchProc.ProbabilityTheory.truncatedSecondMomentFactor_isSlowlyVarying_of_integratedTruncatedSquareTail

@@ -1,6 +1,8 @@
 module
 
-public import Probability.Distributions.Stable.Attraction.Norming.Rescaling.Compatibility
+public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Rescaling.Compatibility
+
+open BranchProc
 
 @[expose] public section
 
@@ -8,7 +10,7 @@ public import Probability.Distributions.Stable.Attraction.Norming.Rescaling.Comp
 to tails and truncated second moments. Intermediate positivity, Potter
 bounds, and the Mellin limit are proved internally, not supplied by callers. -/
 
-open Filter MeasureTheory
+open _root_.Filter _root_.MeasureTheory
 open scoped Topology
 
 example {α : ℝ} {ν limit : Measure ℝ} [IsProbabilityMeasure ν]
@@ -73,16 +75,16 @@ example {α : ℝ} {ν limit : Measure ℝ} [IsProbabilityMeasure ν]
             inferInstance hmap normalizedScale center :=
   h.exists_stableNorming_rescaling hstable hα₂
 
-#print axioms ProbabilityTheory.twoSidedTail_div_symmetrized_tendsto_half
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.isRegularlyVarying_symmetrizedCosineDefect
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.exists_potter_bound_symmetrizedCosineDefect
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.exists_potter_envelope_symmetrizedCosineDefect
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_secondTailIntegral_ratio
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.isRegularlyVarying_symmetrizedTwoSidedTail
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.isRegularlyVarying_twoSidedTail
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.isSlowlyVarying_stableSlowVariation
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_symmetrizedTail_div_cosineDefect
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_twoSidedTail_div_cosineDefect
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_truncatedSecondMoment_div_scaledCosineDefect
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.exists_pos_tendsto_stableScaleTime_div
-#print axioms ProbabilityTheory.IsInDomainOfAttractionAlong.exists_stableNorming_rescaling
+#print axioms BranchProc.ProbabilityTheory.twoSidedTail_div_symmetrized_tendsto_half
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.isRegularlyVarying_symmetrizedCosineDefect
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_potter_bound_symmetrizedCosineDefect
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_potter_envelope_symmetrizedCosineDefect
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_secondTailIntegral_ratio
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.isRegularlyVarying_symmetrizedTwoSidedTail
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.isRegularlyVarying_twoSidedTail
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.isSlowlyVarying_stableSlowVariation
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_symmetrizedTail_div_cosineDefect
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_twoSidedTail_div_cosineDefect
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.tendsto_truncatedSecondMoment_div_scaledCosineDefect
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_pos_tendsto_stableScaleTime_div
+#print axioms BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_stableNorming_rescaling
