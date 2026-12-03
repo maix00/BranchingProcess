@@ -168,3 +168,21 @@ example {ι E S M : Type*} [Countable ι] [MeasurableSpace E]
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathCount_stateTree
 
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.map_markedPathCount_offspringFieldLaw
+
+-- Complete ancestor families, as well as the endpoint birth state, are
+-- observed before that endpoint reproduces. No countability premise is used.
+example {Root α S : Type*} [MeasurableSpace S] (r : Root) (u : List α) :
+    Measurable[BranchProc.ProbabilityTheory.Tree.ancestralPast
+      (MeasurableSpace.comap (BranchProc.ProbabilityTheory.BranchingProcess.State.rootStates
+        (Root := Root) (α := α) (S := S)) inferInstance)
+      (fun v => MeasurableSpace.comap
+        (BranchProc.ProbabilityTheory.BranchingProcess.State.offspringStates (S := S) v)
+        inferInstance) (r,u)]
+      (fun x : Π n : ℕ, (Root × (Fin n → α)) → Option S =>
+        ((fun k : Fin (u.length + 1) =>
+          BranchProc.ProbabilityTheory.BranchingProcess.State.stateAt (r,u.take k) x),
+         (fun k : Fin u.length =>
+          BranchProc.ProbabilityTheory.BranchingProcess.State.offspringStates (r,u.take k) x))) :=
+  BranchProc.ProbabilityTheory.BranchingProcess.State.measurable_ancestralObservations r u
+
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.measurable_ancestralObservations

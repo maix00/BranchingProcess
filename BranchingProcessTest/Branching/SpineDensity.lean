@@ -1,5 +1,8 @@
 module
 
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Tree.Immigration.Observation
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Observation.Immigration
+
 public import BranchProc.Probability.BranchingProcess.Spine.Tree.Density.AdaptedPayoff
 public import BranchProc.Probability.BranchingProcess.Spine.Tree.Density.Conditional
 public import BranchProc.Probability.BranchingProcess.Spine.Tree.Density.Martingale
@@ -193,3 +196,13 @@ end SpineDensityExamples
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.StoppingLine.ae_truncatedMass_eq
 
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.lintegral_adaptedPayoff_eq
+
+-- These observations and the actual-count split do not assume admissibility,
+-- normalization, integrability, or finite offspring. The independent source
+-- regression instantiates the full-spine event with relative family cutoffs.
+#check BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurableSet_spinalAncestralEvent
+#check BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurableSet_exists_spinalAncestralEvent
+#check BranchProc.ProbabilityTheory.BranchingProcess.Spine.tsum_present_eq_normalSubtrees_add_spine
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurableSet_spinalAncestralEvent
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurableSet_exists_spinalAncestralEvent
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.tsum_present_eq_normalSubtrees_add_spine

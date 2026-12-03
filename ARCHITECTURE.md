@@ -174,3 +174,30 @@ Normalization implies this premise but is not required by the bridge itself.
 The canonical optional-line normal-subtree theorem remains the sole conditional
 law interface. This observation bridge does not yet prove Mallein v2 Lemma 3.4's
 conditional second-moment bound or its marked entrance estimate.
+
+## Full spinal events and actual count partitions
+
+`State.measurable_ancestralObservations` reads the endpoint's inherited state
+and all strict ancestors' complete families from its birth information.
+`LocalBias/Tree/Immigration/Observation.lean` uses the existing optional-line
+censoring theorem to place arbitrary full spinal ancestral events in the
+normal-immigration-line information. No new stopped-information interface,
+local admissibility or reproductive moment is needed for this observation.
+
+`Combinatorics/UlamHarris/Line/Sum.lean` owns nonnegative node-sum reindexing
+at a line, with an explicit unexited term for nonexhaustive cuts. Existing
+finite-depth mass support now reuses its covering case rather than maintaining
+a second append-map proof. `Spine/Tree/Observation/Immigration.lean` derives
+the actual present-generation payoff split into the spinal endpoint and
+first-normal descendant sums, under the exact distinguished-ray identification.
+The residual calculation uses endpoint presence; no extra prefix-presence or
+finite-family premise is imposed.
+
+`Spine/Additive/MarkedPaths.lean` identifies state-only payoffs with the existing
+raw BRW path count and removes dominated family restrictions before averaging.
+This mean comparison needs neither boundary normalization nor a.e. finite family
+weight. Research independently reconstructs the original cutoff-removal route
+and instantiates the conditional count law with its concrete full-spine event.
+The finite-generation spine-density/MRCA aggregate, marked entrance with floor
+rounding and terminal window, and the full Mallein v2 Lemma 3.4 lower bound
+remain separate open obligations.

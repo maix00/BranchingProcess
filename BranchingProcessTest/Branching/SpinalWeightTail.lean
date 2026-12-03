@@ -293,3 +293,20 @@ example {E : Type*} [MeasurableSpace E] (φ : Potential E) (x : ℝ)
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_markedPathCount_stateTree
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.map_relativeMarkedPathCount_law
+
+-- Dropping family restrictions before averaging does not need exponential
+-- normalization, finite family weight, or even measurability of the smaller
+-- payoff/mark; the larger state-path payoff is measurable.
+example {ι E M : Type*} [Countable ι] [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (x d : ℝ) (mark : Step ι ℝ × ι → M) (n : ℕ)
+    (F : (Fin (n + 1) → ℝ) × (Fin n → M) → ℝ≥0∞)
+    {G : (Fin (n + 1) → ℝ) → ℝ≥0∞} (hG : Measurable G)
+    (hFG : ∀ h m, F (h,m) ≤ G h) :
+    (∫⁻ t, BranchingProcess.State.markedPathCount d mark n F t
+      ∂BranchingProcess.State.treeKernel (Spine.Additive.offspringKernel φ μ) (some x)) ≤
+      ∫⁻ field, pathGeneration φ n G x field ∂BranchingProcess.offspringFieldLaw μ :=
+  Spine.Additive.lintegral_markedPathCount_le_pathGeneration φ μ x d mark n F hG hFG
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedPathCount_statePayoff
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedPathCount_le_pathGeneration

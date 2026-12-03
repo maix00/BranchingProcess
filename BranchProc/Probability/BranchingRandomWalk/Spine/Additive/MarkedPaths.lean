@@ -7,6 +7,7 @@ module
 public import BranchProc.Probability.BranchingProcess.State.Observation.MarkedPaths
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.StateKernel
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.RelativeWeight
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Decomposition.Generation
 namespace BranchProc
 /-!
 # Relative reproductive marks in the additive state realization
@@ -22,7 +23,14 @@ In `ProbabilityTheory.BranchingRandomWalk.Spine.Additive`:
 * `map_relativeMarkedPathCount_law` transfers the complete distribution of
   that count to the existing offspring-state kernel `y_i=x+φ(e_i)`.
 
-Only countable child slots, measurable raw marks, a probability offspring law,
+* `markedPathCount_statePayoff` recovers the existing BRW `pathGeneration`
+  when the payoff ignores the family marks, pointwise without probability premises.
+* `lintegral_markedPathCount_le_pathGeneration` removes reproductive restrictions
+  dominated by a measurable state-path payoff before ordinary-subtree averaging.
+  This comparison needs neither normalization nor finite realized weight.
+
+The relative-score law transport requires countable child slots, measurable raw marks,
+a probability offspring law,
 and almost surely finite realized exponential weight are required. In the
 normalized model the last premise follows from `E[∑ exp(−φ(e_i))]=1`; that
 equality itself is not required by the transport. Coordinate marginals give
@@ -98,5 +106,58 @@ theorem map_relativeMarkedPathCount_law {ι E : Type*} [Countable ι] [Measurabl
   exact hh.symm.trans (State.markedPathCount_stateTree
     (fun y e => y + φ e) x d (relativeSpinalWeight (ι := ι) realPotential) n F field)
 
+/-- Ignoring the family observations recovers the existing raw-field path count,
+without adding a parallel unmarked count. -/
+theorem markedPathCount_statePayoff {ι E M : Type*} [MeasurableSpace E]
+    (φ : Potential E) (x d : ℝ) (mark : Step ι ℝ × ι → M) (n : ℕ)
+    (G : (Fin (n + 1) → ℝ) → ℝ≥0∞) (field : StepField ι E) :
+    State.markedPathCount d mark n (fun p => G p.1)
+      (stateTree (fun y e => y + φ e) x field) = pathGeneration φ n G x field := by
+  rw [State.markedPathCount_stateTree,pathGeneration_eq_tsum_fin]
+  apply tsum_congr
+  intro z
+  split_ifs
+  · simp only [stateAlong_add]
+    rfl
+  · rfl
+
+/-- Dropping reproductive restrictions before ordinary-subtree averaging in
+B. Mallein, *N-branching random walk with α-stable spine*, arXiv:1503.03762v2,
+proof of Lemma 3.4, p.11. The smaller payoff and mark need not be measurable;
+the dominating state-path payoff is measurable. No normalization is used. -/
+theorem lintegral_markedPathCount_le_pathGeneration {ι E M : Type*} [Countable ι]
+    [MeasurableSpace E] (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (x d : ℝ) (mark : Step ι ℝ × ι → M) (n : ℕ)
+    (F : (Fin (n + 1) → ℝ) × (Fin n → M) → ℝ≥0∞)
+    {G : (Fin (n + 1) → ℝ) → ℝ≥0∞} (hG : Measurable G)
+    (hFG : ∀ h m, F (h,m) ≤ G h) :
+    (∫⁻ t, State.markedPathCount d mark n F t ∂State.treeKernel (offspringKernel φ μ) (some x)) ≤
+      ∫⁻ field, pathGeneration φ n G x field ∂offspringFieldLaw μ := by
+  have hle (t : List ι → Option ℝ) : State.markedPathCount d mark n F t ≤
+      State.markedPathCount d (fun _ : Step ι ℝ × ι => ()) n (fun p => G p.1) t := by
+    unfold State.markedPathCount
+    apply tsum_le_tsum
+    intro z
+    dsimp only
+    split_ifs
+    · apply hFG
+    · exact le_rfl
+  have hc : Measurable (State.markedPathCount d (fun _ : Step ι ℝ × ι => ()) n
+      (fun p => G p.1)) :=
+    (State.markedPathCount_measurable d _ (fun _ => measurable_const) n
+      (hG.comp measurable_fst)).mono (State.treeFiltration.le n) le_rfl
+  have ht : Measurable (stateTree (fun (y : ℝ) (e : E) => y + φ e) x :
+      StepField ι E → List ι → Option ℝ) :=
+    (stateTree_measurable (fun (y : ℝ) (e : E) => y + φ e)
+      (measurable_fst.add (φ.measurable_toFun.comp measurable_snd))).comp
+        (measurable_const.prodMk measurable_id)
+  calc
+    _ ≤ ∫⁻ t, State.markedPathCount d (fun _ : Step ι ℝ × ι => ()) n
+        (fun p => G p.1) t ∂State.treeKernel (offspringKernel φ μ) (some x) := lintegral_mono hle
+    _ = _ := by
+      rw [← map_stateTree_law φ μ x,lintegral_map hc ht]
+      apply lintegral_congr
+      intro field
+      exact markedPathCount_statePayoff φ x d (fun _ => ()) n G field
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 end

@@ -200,6 +200,7 @@ public import BranchProc.Combinatorics.UlamHarris.Line.FirstEntrance
 public import BranchProc.Combinatorics.UlamHarris.Line.Order
 public import BranchProc.Combinatorics.UlamHarris.Line.RayBoundary
 public import BranchProc.Combinatorics.UlamHarris.Line.Supremum
+public import BranchProc.Combinatorics.UlamHarris.Line.Sum
 public import BranchProc.Combinatorics.UlamHarris.Line.Truncation
 public import BranchProc.Combinatorics.UlamHarris.Mark.Path
 public import BranchProc.Combinatorics.UlamHarris.MarkedTree.Basic
@@ -414,6 +415,7 @@ public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Tree
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Tree.Family
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Tree.Generation
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Tree.Immigration
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Tree.Immigration.Observation
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Tree.Normal
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Weight
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Weight.Ancestral
@@ -440,6 +442,7 @@ public import BranchProc.Probability.BranchingProcess.Spine.Tree.Observation
 public import BranchProc.Probability.BranchingProcess.Spine.Tree.Observation.History
 public import BranchProc.Probability.BranchingProcess.Spine.Tree.Observation.Offspring
 public import BranchProc.Probability.BranchingProcess.Spine.Tree.Observation.Path
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Observation.Immigration
 public import BranchProc.Probability.BranchingProcess.Spine.Tree.PathLaw
 public import BranchProc.Probability.BranchingProcess.Spine.Tree.Ray
 public import BranchProc.Probability.BranchingProcess.State.BranchingProperty
