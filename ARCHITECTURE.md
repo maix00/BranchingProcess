@@ -249,3 +249,19 @@ its address summands with the existing markedPathCount, retaining whole-family
 observations. Its probability ratio uses native nonnegative Cauchy–Schwarz.
 The numerical ordinary-subtree/tube evaluation and marked entrance required
 for the full Mallein Lemma 3.4 are not certified by this integral bound alone.
+
+## Spinal second-moment interfaces
+
+`Spine/Path/SecondMoment/Immigration.lean` owns the numerical sum of
+first-normal-root exponential weights under exact sibling cutoffs. The actual
+canonical biased law supplies finite family weight and ancestor support; no
+additional family-moment premise is introduced. Its private finite-family and
+root-sum calculations are not exported as another family/count interface.
+
+The directory's nine direct modules were reviewed at this addition. They
+remain genuine peers: general expansion and prefix counts, subtree laws,
+child/family continuation bounds, actual spinal second moments and numerical
+immigration-root weights. The new entry belongs with the latter two rather
+than a new one-theorem directory or the generic state-support owner.
+Source-specific proof preservation and incomplete source-rate assembly stay
+in Research.

@@ -746,6 +746,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.MRCAExpansion
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Prefix
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Spinal
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Immigration
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.SubtreeLaws
 public import BranchProc.Probability.BranchingRandomWalk.Spine.PointMeasure.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Spine.PointMeasure.Endpoint

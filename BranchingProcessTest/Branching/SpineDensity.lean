@@ -1,4 +1,5 @@
 module
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Immigration
 
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.SecondMoment
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Spinal
@@ -212,3 +213,5 @@ end SpineDensityExamples
 
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_generationPayoff_sq_le_spinal_mrca
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_generationPayoff_sq_le_spinal_mrca
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_expWeight_sum_le
