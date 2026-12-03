@@ -51,6 +51,12 @@ The rank map and each fibre of the particle-at-rank selector are measurable:
 
 - `Combinatorics.Selection.NSelection.valueAtRankBy?_eq_of_countingMeasure`:
   a finite real counting measure determines the optional ranked observation.
+- `Combinatorics.Selection.NSelection.selectedValueAtRank?`: optional ordered
+  values of the existing first-N selector.
+- `Combinatorics.Selection.NSelection.selectedValueAtRank?_eq_of_countingMeasure`:
+  equal selected measures give equal optional values at every rank.
+- `Combinatorics.Selection.NSelection.measurable_selectedValueAtRank?`: these
+  observations are measurable for countable candidate labels.
 - `Combinatorics.Selection.NSelection.measurable_valueAtRankBy?`: optional
   observed values are measurable under the same actual-range conditions and
   measurable value coordinates.
@@ -343,5 +349,38 @@ theorem measurable_valueAtRankBy?
       hcandidateFiber hcandidateRange hkey k p.1).inter
         (hB.preimage (measurable_option_some.comp (hvalue p.1)))
 
+
+/-- Observe one ordered value of the existing totalized first-N selector.
+Missing ranks remain absent, including when the candidate domain is invalid. -/
+noncomputable def selectedValueAtRank?
+    {Ω ι Value : Type*} [LinearOrder ι] [LinearOrder Value]
+    (N : ℕ) (value : Ω → ι → Value) (candidates : Ω → Set ι) (ω : Ω) (k : ℕ) : Option Value :=
+  valueAtRankBy? (value ω) (selectFirstNFromSetTotalized N value candidates ω) k
+
+/-- The complete optional rank observation depends only on the selected
+counting measure, with all multiplicities retained. Capacities may differ. -/
+theorem selectedValueAtRank?_eq_of_countingMeasure
+    {Ω Ω' ι κ : Type*} [LinearOrder ι] [LinearOrder κ]
+    (N M : ℕ) (value : Ω → ι → ℝ) (other : Ω' → κ → ℝ)
+    (candidates : Ω → Set ι) (partners : Ω' → Set κ) (ω : Ω) (ω' : Ω')
+    (hmeasure : selectedCountingMeasure N value candidates ω =
+      selectedCountingMeasure M other partners ω') (k : ℕ) :
+    selectedValueAtRank? N value candidates ω k =
+      selectedValueAtRank? M other partners ω' k :=
+  valueAtRankBy?_eq_of_countingMeasure _ _ _ _ hmeasure k
+
+/-- Optional ordered values of the totalized first-N selector are measurable
+for countable labels, measurable candidates, values and key comparisons. -/
+theorem measurable_selectedValueAtRank?
+    {Ω ι Value : Type*} [MeasurableSpace Ω] [Countable ι]
+    [LinearOrder ι] [LinearOrder Value] [MeasurableSpace Value]
+    (N : ℕ) (value : Ω → ι → Value) (candidates : Ω → Set ι)
+    (hcandidates : Measurable candidates)
+    (hkey : ∀ p q, Measurable fun ω => valueKey (value ω) q < valueKey (value ω) p)
+    (hvalue : ∀ p, Measurable fun ω => value ω p) (k : ℕ) :
+    Measurable (fun ω => selectedValueAtRank? N value candidates ω k) := by
+  have hs := measurable_selectFirstNFromSetTotalized N value candidates hcandidates hkey
+  exact measurable_valueAtRankBy? value _ (fun s => hs (measurableSet_singleton s))
+    (Set.to_countable _) hkey hvalue k
 
 end Combinatorics.Selection.NSelection

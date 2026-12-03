@@ -9,11 +9,12 @@ orderedness, child coverage and point-measure preservation only there.
 an actual law instance on lower-finite keys, with no finite-weight assumption
 beyond a.e. legality. The original finite-Laplace bridge supplies that premise
 when available. All affected production callers use this same interface.
-Coordinatewise forest-law transport and affine covariance of the actual
-selected population and full endpoint trajectory law are proved. The remaining
-connection is the actual selected-trajectory law before versus after local
-offspring sorting; a full recursive tree relabeling is not presumed necessary. No such theorem is claimed by
-an inverse definition of a numerical endpoint.
+Coordinatewise forest-law transport, actual affine covariance and complete
+raw/sorted selected-position and endpoint trajectory laws are now proved.
+The latest checkpoint below identifies each actual process with the same native
+position-kernel trajectory. No recursive tree relabeling, same-old-address
+pathwise assertion or inverse-defined numerical endpoint is used. Remaining
+work concerns affine hypothesis and asymptotic transfer to the original model.
 
 The following earlier sections preserve the audit chronology; references to
 the globally quantified interface describe the baseline before this repair.
@@ -969,3 +970,171 @@ is unchanged. All 17 advisory literature entries passed; that independent
 step took 136.77 s wall. Local reports and compiler outputs are under the
 ignored `.lake/` directories above, not committed artifacts. No cache-hit
 claim follows from the task count.
+
+
+## Actual conditional transitions and full raw/sorted laws (2026-12-03)
+
+The formerly open selected-process law connection is now proved. For an
+initial finite family of size at most N, write Xₙ for its complete ordered
+position vector in `Fin N → Option ℝ`; absent ranks remain `none`.
+For a probability offspring law μ with μ-a.s. finite left sublevels, the actual
+pre-sampled process satisfies, for every generation-n past event A and every
+measurable B,
+
+\[
+ (P|_A)\circ X_{n+1}^{-1}(B)
+   =\int_A K_\mu(X_n,B)\,dP.
+\]
+
+`Selected/Observation/Transition.lean` proves this first on fixed population
+cells using the existing strong branching/fresh-batch law, then sums the
+countable partition of finite population values. Invalid cells are empty;
+valid cells have the required generation depth and cardinality. Totalized
+selection respects capacity also outside its lawful domain. The complete
+ordered observation is generation-measurable. No conditioning on a zero-mass
+cell, regular conditional distribution, nonempty-offspring or moment hypothesis
+is used.
+
+`Law/Transition.lean` defines Kμ using the existing native `Kernel.ofStep`
+and full-candidate selector, not a process recursion. For every finite active
+population with cardinality at most N, `transitionKernel_eq_activeBatch`
+identifies Kμ with the actual independent active-parent batch law. The proof
+embeds active parents by spatial rank. Its image is exactly the ranks below
+the current cardinality; extra coordinates have no observed offspring and
+integrate out by Mathlib's independent-product projection. Parent embedding
+invariance is the general result; the previous bijection theorem now derives
+from it. The original count and optional-rank observations share a single
+point-measure comparison and coordinate-measurability proof.
+
+`Selected/Observation/PathLaw.lean` applies the already existing
+`Kernel.eq_trajMeasure`; it does not reimplement finite-prefix induction.
+It proves the law of **all generations jointly**, not just separate marginals:
+
+\[
+ \mathcal L_P((X_n)_{n\ge0})
+   =\operatorname{trajMeasure}(\delta_{X_0},\operatorname{historyKernel}(K_\mu)).
+\]
+
+Initial root/address orders may resolve ties differently: equality of their
+position counting measures identifies initial ranked values. `Law/Ordering.lean`
+proves that a `StepLaw` raw law and sorted presentation have the same Kμ and
+therefore the same complete actual ordered-position law. The ordering potential
+need not equal physical position; only complete child-multiplicity preservation
+and raw physical left local finiteness are used. The raw/sorted theorem itself
+requires no root order beyond the existing node orders; an auxiliary root order
+is derived inside its proof.
+
+`selectedPopulationEndpointWithParameter_eq_rankZero` identifies the existing
+endpoint with rank zero and its existing zero extinction fallback. Consequently
+`endpointTrajectoryLaw_sorted` identifies the complete actual endpoint law for
+every m≤N, including m=N=0. Finite, extinct, under-capacity and infinite-offspring
+fixtures exercise the law interfaces. No altered endpoint, old-slot truncation,
+batch repair, or assumed trajectory-law equality occurs in this chain.
+
+This completes the mathematical probability-law gap identified at the original
+`30304e74` audit. It does **not** yet finish the requested noncentered public
+limit theorem. Next are the raw/affinely normalized weak-tail, spine-moment and
+leftmost-first-moment transfers, elimination of the affine extinction indicator
+under the actual nonempty law, and assembly of the existing centered L¹ endpoint
+and speed limits with drift v* and factor 1/θ. A fixed scaled-time endpoint L¹
+limit is distinct from an expected supremum over a time window; no path-uniform
+asymptotic is claimed merely from equality of complete path laws. The subsequent
+Mallein article/literature-proof stage remains separate and is not counted as
+completed here. Palomar's prefix migration and frozen thesis/PDFs remain untouched.
+
+
+### Validation of the full actual-law checkpoint
+
+The unchanged Lean sources passed the serial commands
+`python3 scripts/check.py --scope full --output-dir .lake/actual-position-law-required`
+and then
+`python3 scripts/check.py --scope literature --output-dir .lake/actual-position-law-literature`.
+Lean was `v4.36.0-rc2`, Mathlib was
+`26573066084e6e2aa8526ea358bc43b66d96f970`; jobs and Lean threads were both two.
+
+All required exits were zero: 67 tooling tests (23.67 s wall, 20.94 s child CPU),
+12,443 production build jobs (145.82 s wall, 306.93 s CPU), visualizer validation
+(2.42 s wall, 2.34 s CPU), 193 Lean regressions with exact axiom inventories
+(311.31 s wall, 618.75 s CPU), import boundaries (6.80 s wall, 5.13 s CPU),
+and style on 1,996 production modules (4.87 s wall, 4.51 s CPU).
+Required total wall time was 495.17 s. The expanded offspring-transition
+regression reviews 63 named declarations under the unchanged axiom allowlist.
+Its concrete cases include under-capacity unsorted reproduction, zero capacity,
+all-empty reproduction and genuinely infinite offspring. Both complete position
+and existing endpoint law interfaces are exercised.
+
+All 17 advisory literature entries passed independently; the literature step
+took 126.01 s wall. Reports and compiler logs remain under the ignored `.lake/`
+directories named above. Counts do not establish cache hit rates. No thesis
+source, PDF, dependency pin, mathematical namespace or BranchProc prefix is changed.
+
+
+## Nonextinction and the ordinary affine endpoint law (2026-12-03)
+
+`Selection/NSelection/Law/Nonempty.lean` now proves
+`RootIndexed.selectedPopulationTotalized_ae_nonempty` for a probability raw law
+with a.s. finite physical left sublevels and μ(nonemptySupport)=1. Positive
+capacity and a nonempty finite initial root family suffice, even if the initial
+family exceeds capacity. The probability-one event works **simultaneously for
+every initial position vector** and all generations. The proof lifts the two
+one-step support properties to the countable field and uses the existing
+first-N nonempty-candidate theorem. It never prescribes child slot zero,
+normalization, supercriticality or an integrability assumption.
+
+The existing `Law/Affine.lean` general covariance retains the zero extinction
+convention, so it remains valid without survival assumptions. Its public law
+signature no longer asks callers for a measurable structure or countability
+instance on finite-root tree nodes: these are internal, canonical proof data.
+The new `selectedPopulationEndpointWithParameter_ae_affine` derives the exact
+identity on the nonextinct actual process,
+
+\[
+ M_n^{aX+b,\,a x}=aM_n^{X,\,x}+nb,
+\]
+
+on one probability-one event, for all initial vectors, all a>0, all b, and all n.
+`endpointTrajectoryLaw_affine_of_nonempty` gives the complete corresponding
+pushforward trajectory law with no extinction indicator. Both derive from the
+existing generic affine covariance. They add no branching-process recursion
+or inverse-defined endpoint. A regression uses a law whose only present child
+is in slot one, so slot zero is absent; it also exercises an initial family
+larger than capacity. Existing extinction counterexamples remain in the same
+regression, explaining why the indicator cannot be discarded without a
+nonextinction premise.
+
+This removes the affine-indicator obligation from the full actual-law
+checkpoint above. The raw-to-normalized weak-tail/first-moment/spine hypotheses
+and final noncentered L¹/speed assembly are still open. After validating and
+saving this checkpoint, work on the old module paths will stop for Palomar's
+single BranchProc migration window; no migration is performed in this branch.
+
+
+### Validation and migration handoff
+
+The unchanged Lean sources passed serial full required and independent
+literature checks:
+`python3 scripts/check.py --scope full --output-dir .lake/affine-nonempty-required`
+and then
+`python3 scripts/check.py --scope literature --output-dir .lake/affine-nonempty-literature`.
+Lean `v4.36.0-rc2`, Mathlib `26573066084e6e2aa8526ea358bc43b66d96f970`,
+two jobs and two Lean threads were unchanged.
+
+All required steps exited zero: 67 tooling tests (23.72 s wall, 20.93 s child CPU),
+12,445 production build jobs (6.09 s wall, 3.43 s CPU), visualizer validation
+(2.01 s wall, 1.91 s CPU), 193 regressions with exact axiom audits
+(212.69 s wall, 423.12 s CPU), import boundaries (5.68 s wall, 4.02 s CPU),
+and style on 1,997 modules (3.93 s wall, 3.56 s CPU).
+Required total wall time was 254.32 s. The affine regression now checks
+11 reviewed declarations; the axiom allowlist is unchanged. All 17 independent
+literature entries passed (74.93 s wall). Reports/logs stay ignored under the
+named `.lake/` directories; no cache-hit assertion is inferred from job counts.
+
+This is the requested clean migration checkpoint. Further writes to the old
+module paths stop here, pending the coordinator's verified BranchProc baseline.
+The noncentered raw-model L¹ and speed objective remains incomplete. Resume with
+the weak-tail/spinal-moment/leftmost-first-moment transport and final limit
+assembly, reusing the now-proved actual raw/sorted and affine path laws.
+Do not reinterpret the mark potential β(X−v*) as an absolute-position map:
+it is applied to each increment, yielding β(Mₙ−v* n), while root positions
+are scaled by β. No derivative or neighborhood exponential-moment premise
+has been added. The frozen dissertation/PDFs and main are untouched.

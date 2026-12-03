@@ -22,6 +22,8 @@ public import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.Select
 - `selectedPopulationTotalized` and `selectedPopulation`: recursive
   root-indexed populations formed by retaining the first $N$ children at each
   generation, with and without totalized first-$N$ selection.
+- `selectedPopulationTotalized_card_le` bounds every generation by capacity
+  when the initial population has at most N roots.
 - `selectedPopulationTotalized_succ_spec`,
   `selectedPopulationTotalized_succ_subset`, `selectedPopulationTotalized_depth`,
   `selectedPopulationTotalized_root_mem`, and
@@ -94,6 +96,20 @@ noncomputable def selectedPopulationTotalized
         (observedPositionAtGeneration initial d φ (n + 1))
         (fun field => Combinatorics.Branching.Population.childrenAtGeneration n
           (selectedPopulationTotalized N roots initial d φ n field) field) ω
+
+/-- Every generation respects capacity when the initial population does.
+The empty fallback off the admissible domain also satisfies this bound. -/
+theorem selectedPopulationTotalized_card_le
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
+    [AddCommMonoid Position]
+    (N : ℕ) (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (φ : Position → Value) (hroots : roots.card ≤ N)
+    (n : ℕ) (field : StepField Root α Mark) :
+    (selectedPopulationTotalized N roots initial d φ n field).card ≤ N := by
+  cases n with
+  | zero => simpa only [selectedPopulationTotalized, initialPopulation_card] using hroots
+  | succ n => exact selectFirstNFromSetTotalized_card_le N _ _ field
 
 theorem selectedPopulationTotalized_succ_spec
     [DecidableEq (RootIndexed.TreeNode Root α)]
