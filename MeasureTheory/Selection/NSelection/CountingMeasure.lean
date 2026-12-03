@@ -23,6 +23,8 @@ import MeasureTheory.Selection.NSelection.ByValue
   counts give equal selected position counting measures. Labels may differ,
   ties retain multiplicity, and no nonempty or finite-family assumption is used.
   The selections themselves are finite, as required by first-N selection.
+- `IsFirstNBy.countingMeasure_eq_of_bijOn`: value-preserving candidate
+  bijections preserve the selected position measure, with multiplicity.
 - `selectedCountingMeasure` and `measurable_selectedCountingMeasure`: the
   existing totalized selector observed as a finite position measure.
 - `selectedCountingMeasure_eq_of_cappedThresholdCounts`: its equality on lawful domains.
@@ -63,18 +65,41 @@ theorem IsFirstNBy.countingMeasure_eq_of_cappedThresholdCounts
   intro a
   rw [sum_dirac_Iic, sum_dirac_Iic, hselected.filter_card_eq_of_cappedThresholdCounts hchosen hcounts a]
 
+/-- Relabeling candidates bijectively, while preserving their real values,
+preserves the selected position measure even when label tie orders differ. -/
+theorem IsFirstNBy.countingMeasure_eq_of_bijOn
+    {ι κ : Type*} [LinearOrder ι] [LinearOrder κ]
+    {N : ℕ} {value : ι → ℝ} {other : κ → ℝ}
+    {candidates : Set ι} {partners : Set κ} {selected : Finset ι} {chosen : Finset κ}
+    (hselected : IsFirstNBy N value candidates selected)
+    (hchosen : IsFirstNBy N other partners chosen)
+    (f : ι → κ) (hf : Set.BijOn f candidates partners)
+    (hvalue : ∀ q ∈ candidates, other (f q) = value q) :
+    (∑ q ∈ selected, Measure.dirac (value q)) =
+      ∑ q ∈ chosen, Measure.dirac (other q) := by
+  apply hselected.countingMeasure_eq_of_cappedThresholdCounts hchosen
+  intro a
+  congr 1
+  let A := {q | q ∈ candidates ∧ value q ≤ a}
+  let B := {q | q ∈ partners ∧ other q ≤ a}
+  have himage : f '' A = B := by
+    ext p
+    constructor
+    · rintro ⟨q, hq, rfl⟩
+      exact ⟨hf.mapsTo hq.1, (hvalue q hq.1).symm ▸ hq.2⟩
+    · intro hp
+      obtain ⟨q, hq, rfl⟩ := hf.surjOn hp.1
+      exact ⟨q, ⟨hq, (hvalue q hq) ▸ hp.2⟩, rfl⟩
+  change A.encard = B.encard
+  rw [← himage]
+  have hi : Set.InjOn f A := hf.injOn.mono (fun q (hq : q ∈ A) => hq.1)
+  exact hi.encard_image.symm
+
 /-- The finite position measure returned by the existing totalized selector.
 This is an observation of that selector, not another selection algorithm. -/
 noncomputable def selectedCountingMeasure {Ω ι : Type*} [LinearOrder ι]
     (N : ℕ) (value : Ω → ι → ℝ) (candidates : Ω → Set ι) (ω : Ω) : Measure ℝ :=
   ∑ q ∈ selectFirstNFromSetTotalized N value candidates ω, Measure.dirac (value ω q)
-
-private theorem measurable_finsetCountingMeasure {ι : Type*} [Countable ι] :
-    Measurable (fun p : Finset ι × (ι → ℝ) => ∑ q ∈ p.1, Measure.dirac (p.2 q)) := by
-  apply measurable_from_prod_countable_right
-  intro s
-  change Measurable (fun v : ι → ℝ => ∑ q ∈ s, Measure.dirac (v q))
-  exact Finset.measurable_sum s fun q _ => Measure.measurable_dirac.comp (measurable_pi_apply q)
 
 /-- Measurability of the position-multiplicity transition observation. -/
 theorem measurable_selectedCountingMeasure {Ω ι : Type*} [MeasurableSpace Ω]
@@ -84,7 +109,7 @@ theorem measurable_selectedCountingMeasure {Ω ι : Type*} [MeasurableSpace Ω]
     Measurable (selectedCountingMeasure N value candidates) := by
   have hs := measurable_selectFirstNFromSetTotalized N value candidates hcandidates
     (measurable_valueKey_lt value hvalue)
-  have h := measurable_finsetCountingMeasure.comp (hs.prodMk (Measurable.of_eval hvalue))
+  have h := Measure.measurable_finsetDiracSum.comp (hs.prodMk (Measurable.of_eval hvalue))
   convert h using 1
   rfl
 

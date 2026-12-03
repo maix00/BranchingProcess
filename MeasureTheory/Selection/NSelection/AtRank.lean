@@ -7,6 +7,8 @@ Authors: WANG Yiyang
 module
 
 public import MeasureTheory.Selection.NSelection.ByValue
+public import MeasureTheory.Selection.NSelection.CountingMeasure
+public import MeasureTheory.MeasurableSpace.Option
 public import Combinatorics.Selection.NSelection.Mechanism.Finite.AtRank
 
 /-!
@@ -47,6 +49,12 @@ The rank map and each fibre of the particle-at-rank selector are measurable:
 - `Combinatorics.Selection.NSelection.measurableSet_particleAtRankBy_randomRank_eq_none`:
   the corresponding `none` fibre is measurable under the same hypotheses.
 
+- `Combinatorics.Selection.NSelection.valueAtRankBy?_eq_of_countingMeasure`:
+  a finite real counting measure determines the optional ranked observation.
+- `Combinatorics.Selection.NSelection.measurable_valueAtRankBy?`: optional
+  observed values are measurable under the same actual-range conditions and
+  measurable value coordinates.
+
 The ambient candidate type need not be countable; the hypotheses concern
 only the actual range of the random finite candidate set.
 -/
@@ -54,6 +62,8 @@ only the actual range of the random finite candidate set.
 @[expose] public section
 
 namespace Combinatorics.Selection.NSelection
+
+open MeasureTheory
 
 open _root_.Combinatorics.Selection.NSelection
 
@@ -259,6 +269,79 @@ theorem measurableSet_particleAtRankBy_randomRank_eq_none
   exact hrankSet.inter
     (measurableSet_particleAtRankBy_eq_none value candidates
       hcandidateFiber hcandidateRange k)
+
+/-- A finite real point measure determines every optional ordered value,
+including its number of present ranks and all repeated values. -/
+theorem valueAtRankBy?_eq_of_countingMeasure
+    {κ : Type*} [LinearOrder ι] [LinearOrder κ]
+    (value : ι → ℝ) (other : κ → ℝ) (s : Finset ι) (t : Finset κ)
+    (hmeasure : (∑ p ∈ s, MeasureTheory.Measure.dirac (value p)) =
+      ∑ p ∈ t, MeasureTheory.Measure.dirac (other p)) (k : ℕ) :
+    valueAtRankBy? value s k = valueAtRankBy? other t k := by
+  classical
+  have hcard : s.card = t.card := by
+    have h := congrArg (fun μ : MeasureTheory.Measure ℝ => μ Set.univ) hmeasure
+    simpa using h
+  have hcounts a : (s.filter fun p => value p ≤ a).card =
+      (t.filter fun p => other p ≤ a).card := by
+    have h := congrArg (fun μ : MeasureTheory.Measure ℝ => μ (Set.Iic a)) hmeasure
+    simpa [MeasureTheory.Measure.dirac_apply' _ measurableSet_Iic,
+      Set.indicator_apply, Finset.sum_boole] using h
+  exact valueAtRankBy?_eq_of_thresholdCounts value other s t hcard hcounts k
+
+/-- Optional values at ranks are measurable. Only the countable actual range
+of the finite candidate set is required, not a countable ambient label space. -/
+theorem measurable_valueAtRankBy?
+    [LinearOrder ι] [LinearOrder Value] [MeasurableSpace Value]
+    (value : Ω → ι → Value) (candidates : Ω → Finset ι)
+    (hcandidateFiber : ∀ s, MeasurableSet {ω | candidates ω = s})
+    (hcandidateRange : (Set.range candidates).Countable)
+    (hkey : ∀ p q, Measurable fun ω => valueKey (value ω) q < valueKey (value ω) p)
+    (hvalue : ∀ p, Measurable fun ω => value ω p) (k : ℕ) :
+    Measurable (fun ω => valueAtRankBy? (value ω) (candidates ω) k) := by
+  classical
+  let A : Set ι := ⋃ s ∈ Set.range candidates, (↑s : Set ι)
+  have hA : A.Countable := hcandidateRange.biUnion (fun s _ => s.finite_toSet.countable)
+  let _ : Countable A := Set.countable_coe_iff.mpr hA
+  intro B hB
+  have heq : (fun ω => valueAtRankBy? (value ω) (candidates ω) k) ⁻¹' B =
+      (if none ∈ B then {ω | particleAtRankBy (value ω) (candidates ω) k = none} else ∅) ∪
+        ⋃ p : A, {ω | particleAtRankBy (value ω) (candidates ω) k = some p.1} ∩
+          {ω | some (value ω p.1) ∈ B} := by
+    ext ω
+    constructor
+    · intro h
+      cases hp : particleAtRankBy (value ω) (candidates ω) k with
+      | none =>
+          have hn : none ∈ B := by simpa [valueAtRankBy?, hp] using h
+          exact Or.inl (by simp only [hn, ite_true, Set.mem_ofPred_eq]; exact hp)
+      | some p =>
+          have hmem := (particleAtRankBy_eq_some_iff.mp hp).1
+          have hpA : p ∈ A := Set.mem_iUnion_of_mem (candidates ω)
+            (Set.mem_iUnion_of_mem (Set.mem_range_self ω) hmem)
+          exact Or.inr (Set.mem_iUnion.mpr ⟨⟨p, hpA⟩, hp,
+            by simpa [valueAtRankBy?, hp] using h⟩)
+    · intro h
+      rcases h with h | h
+      · by_cases hn : none ∈ B
+        · have hp : particleAtRankBy (value ω) (candidates ω) k = none := by
+            simpa only [hn, ite_true, Set.mem_ofPred_eq] using h
+          simpa [valueAtRankBy?, hp] using hn
+        · simp only [hn, ite_false, Set.mem_empty_iff_false] at h
+      · obtain ⟨p, hp, hv⟩ := Set.mem_iUnion.mp h
+        change particleAtRankBy (value ω) (candidates ω) k = some p.1 at hp
+        simpa [valueAtRankBy?, hp] using hv
+  rw [heq]
+  apply MeasurableSet.union
+  · split_ifs
+    · exact measurableSet_particleAtRankBy_eq_none value candidates
+        hcandidateFiber hcandidateRange k
+    · exact MeasurableSet.empty
+  · apply MeasurableSet.iUnion
+    intro p
+    exact (measurableSet_particleAtRankBy_eq_some value candidates
+      hcandidateFiber hcandidateRange hkey k p.1).inter
+        (hB.preimage (measurable_option_some.comp (hvalue p.1)))
 
 
 end Combinatorics.Selection.NSelection
