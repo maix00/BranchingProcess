@@ -1,5 +1,9 @@
-import Analysis.Fourier.CosineTauberian.Mellin
-import Analysis.Fourier.CosineTauberian.RegularVariation
+module
+
+public import Analysis.Fourier.CosineTauberian.Mellin
+public import Analysis.Fourier.CosineTauberian.RegularVariation
+
+@[expose] public section
 
 open Analysis.Fourier.CosineTauberian
 

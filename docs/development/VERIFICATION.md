@@ -110,7 +110,7 @@ workspace. Its embedded lean-action GitHub-cache save is disabled: with manual
 checks outside that action, its normal save would occur before those checks.
 The workflows explicitly save `./.lake` only after their own checks succeed.
 Required and advisory writers use distinct keys containing OS, architecture,
-toolchain/manifest fingerprints, both pinned submodule revisions and source SHA.
+toolchain/manifest fingerprints, both pinned Git dependency revisions and source SHA.
 The advisory runner can reuse a completed required snapshot for the same source,
 then its own prior snapshot or another compatible dependency seed, without waiting
 for an in-progress required job. Seeds do not certify current proofs: Lake checks
@@ -126,3 +126,14 @@ same mathematical verification scope under comparable cache conditions; a first
 run under new keys and a warm rerun are different workloads. The measured baseline
 and the bounded changes are recorded in
 [the import/cache audit](../architecture/audits/2026-11-27-IMPORT_GRAPH_AND_CI_CACHE.md).
+
+## Independent result verification
+
+Palomar projects live below their actual literature/source owner in
+`LiteratureProofTest/<CitationKey>/Palomar/`. Preparation templates use `.lean.in`
+until an independent project is materialized; deliberate Challenge holes never
+enter production or ordinary axiom regressions. The independent comparator,
+metadata schema and source-policy audit provide different evidence from daily
+library checks. Do not add a second mandatory full-library CI gate for each
+result. Record Linux-sandboxed verification separately from an unsandboxed local
+comparator diagnostic. Official registration is a separate authorized action.

@@ -1,7 +1,11 @@
-import Probability.RandomMeasure.ExponentialTilt
-import Probability.MeasureTheory.Moments.Tilted
-import Probability.BranchingRandomWalk.Spine.PointMeasure.Basic
-import Probability.BranchingRandomWalk.Spine.Tilted.Marked
+module
+
+public import Probability.RandomMeasure.ExponentialTilt
+public import Probability.MeasureTheory.Moments.Tilted
+public import Probability.BranchingRandomWalk.Spine.PointMeasure.Basic
+public import Probability.BranchingRandomWalk.Spine.Tilted.Marked
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching
 open scoped ENNReal

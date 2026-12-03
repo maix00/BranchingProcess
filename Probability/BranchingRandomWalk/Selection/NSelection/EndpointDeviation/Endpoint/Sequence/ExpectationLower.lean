@@ -4,10 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FiniteVariance
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.PositiveMoment.FirstMoment
-import MeasureTheory.Integral.MeasurePreserving
-import Probability.MeasureTheory.Convergence.TailExpectation
+module
+
+public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FiniteVariance
+public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.PositiveMoment.FirstMoment
+public import MeasureTheory.Integral.MeasurePreserving
+public import Probability.MeasureTheory.Convergence.TailExpectation
+
+@[expose] public section
 
 /-!
 # A lower limit for the mean selected endpoint

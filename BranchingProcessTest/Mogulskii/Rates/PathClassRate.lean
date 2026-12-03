@@ -1,5 +1,9 @@
-import Probability.Process.Path.PathClass.StepCorridor.Probability.Rate.Approximation
-import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.ConstantCorridorRate
+module
+
+public import Probability.Process.Path.PathClass.StepCorridor.Probability.Rate.Approximation
+public import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.ConstantCorridorRate
+
+@[expose] public section
 
 open ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
 open ProbabilityTheory.Process.Stable.SmallDeviation.PathClass.StepCorridor

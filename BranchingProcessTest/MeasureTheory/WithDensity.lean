@@ -1,4 +1,8 @@
-import MeasureTheory.Measure.WithDensity
+module
+
+public import MeasureTheory.Measure.WithDensity
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

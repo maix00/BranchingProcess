@@ -1,4 +1,8 @@
-import Probability.Distributions.DomainOfAttraction.CharacteristicFunction
+module
+
+public import Probability.Distributions.DomainOfAttraction.CharacteristicFunction
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory
 open scoped Topology

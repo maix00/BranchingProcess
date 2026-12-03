@@ -1,4 +1,8 @@
-import Probability.BranchingProcess.Spine.LocalBias.Density.UniformIntegrability
+module
+
+public import Probability.BranchingProcess.Spine.LocalBias.Density.UniformIntegrability
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Combinatorics.UlamHarris
 open scoped ENNReal

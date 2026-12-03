@@ -1,7 +1,13 @@
-import Probability.Process.Stable.SmallDeviation.EscapeRate.Basic
-import Probability.Process.Stable.SmallDeviation.EscapeRate.Corridor
-import Probability.Process.Stable.SmallDeviation.EscapeRate.Endpoint
-import Probability.Process.Stable.SmallDeviation.EscapeRate.Law
+module
+
+public import Probability.Process.Stable.Corridor.Law
+
+public import Probability.Process.Stable.SmallDeviation.EscapeRate.Basic
+public import Probability.Process.Stable.SmallDeviation.EscapeRate.Corridor
+public import Probability.Process.Stable.SmallDeviation.EscapeRate.Endpoint
+public import Probability.Process.Stable.SmallDeviation.EscapeRate.Law
+
+@[expose] public section
 
 open MeasureTheory Filter
 open scoped NNReal Topology

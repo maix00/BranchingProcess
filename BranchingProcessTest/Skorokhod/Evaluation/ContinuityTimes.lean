@@ -1,4 +1,8 @@
-import MeasureTheory.Measure.CadlagPath.ContinuityTimes
+module
+
+public import MeasureTheory.Measure.CadlagPath.ContinuityTimes
+
+@[expose] public section
 
 #print axioms MeasureTheory.CadlagPath.measurableSet_rationalSideSeparation
 #print axioms MeasureTheory.CadlagPath.rationalSideSeparation_iff_not_continuousAt

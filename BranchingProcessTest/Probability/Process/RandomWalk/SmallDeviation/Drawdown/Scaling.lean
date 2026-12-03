@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.RandomWalk.SmallDeviation.Drawdown.Scaling
+module
+
+public import Probability.Process.RandomWalk.SmallDeviation.Drawdown.Scaling
+
+@[expose] public section
 
 /-!
 # Axiom audit for drawdown-event scaling

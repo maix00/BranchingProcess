@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Topology.Cadlag.Skorokhod.TimeChange.FinitePartition.Homeomorph
+module
+
+public import Topology.Cadlag.Skorokhod.TimeChange.FinitePartition.Homeomorph
+
+@[expose] public section
 
 #print axioms Skorokhod.TimeChange.FinitePartition.ofMatchingPartitions
 #print axioms Skorokhod.TimeChange.FinitePartition.ofMatchingPartitions_distortion_le

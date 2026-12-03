@@ -1,10 +1,14 @@
-import Probability.Kernel.DoobTransform.Composition
-import Probability.BranchingProcess.Spine.Family.Conditional
-import Probability.BranchingProcess.Spine.StateChain
-import Probability.BranchingProcess.Spine.Tree.PathLaw
-import Probability.BranchingProcess.Spine.Tree.Ray
-import Probability.BranchingProcess.Spine.Tree.FirstGeneration
-import Probability.BranchingProcess.Spine.Tree.Normal
+module
+
+public import Probability.Kernel.DoobTransform.Composition
+public import Probability.BranchingProcess.Spine.Family.Conditional
+public import Probability.BranchingProcess.Spine.StateChain
+public import Probability.BranchingProcess.Spine.Tree.PathLaw
+public import Probability.BranchingProcess.Spine.Tree.Ray
+public import Probability.BranchingProcess.Spine.Tree.FirstGeneration
+public import Probability.BranchingProcess.Spine.Tree.Normal
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching
 open scoped ENNReal

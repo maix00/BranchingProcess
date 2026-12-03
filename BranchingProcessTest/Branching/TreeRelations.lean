@@ -1,5 +1,9 @@
-import Combinatorics.UlamHarris.Relation
-import Combinatorics.UlamHarris.Tree.Graph.IsTree
+module
+
+public import Combinatorics.UlamHarris.Relation
+public import Combinatorics.UlamHarris.Tree.Graph.IsTree
+
+@[expose] public section
 
 /-!
 # Address-level tree relation regression checks

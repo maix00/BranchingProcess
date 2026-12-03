@@ -4,7 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.Levy.DomainOfAttraction.Partition.Energy
+module
+
+public import Probability.MeasureTheory.FiniteProduct
+public import Probability.Process.Levy.PathLaw.Partition.Range
+public import Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Lower
+public import Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Scaling
+
+public import Probability.Process.Levy.DomainOfAttraction.Partition.Energy
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory Skorokhod.PathClass.StepCorridor
 open scoped Topology NNReal ENNReal

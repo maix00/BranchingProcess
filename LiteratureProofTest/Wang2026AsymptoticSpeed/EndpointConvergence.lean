@@ -4,13 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FiniteVariance
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.PositiveMoment.FirstMoment
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.PositiveMoment.Sequence
-import Probability.MeasureTheory.Convergence.SecondMoment.FromPolynomialTails
-import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.Theorem
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Roots.Monotonicity
-import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SingleRoot.Bound
+module
+
+public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.FiniteVariance
+public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.PositiveMoment.FirstMoment
+public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.PositiveMoment.Sequence
+public import Probability.MeasureTheory.Convergence.SecondMoment.FromPolynomialTails
+public import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.Theorem
+public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Roots.Monotonicity
+public import LiteratureProofTest.Wang2026AsymptoticSpeed.EndpointUpperTail.SingleRoot.Bound
+
+@[expose] public section
 
 /-!
 # Endpoint convergence from the upper-tail estimate

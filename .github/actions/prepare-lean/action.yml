@@ -38,8 +38,8 @@ runs:
       run: |
         set -euo pipefail
         case "$CACHE_CATEGORY" in required|advisory) ;; *) exit 2 ;; esac
-        cache_mathlib_rev=$(git -C Vendor/Mathlib rev-parse HEAD)
-        cache_brownian_rev=$(git -C Vendor/BrownianMotion rev-parse HEAD)
+        cache_mathlib_rev=$(python3 scripts/dependency-revision.py mathlib)
+        cache_brownian_rev=$(python3 scripts/dependency-revision.py BrownianMotion)
         cache_source_sha=${SOURCE_SHA:-$GITHUB_SHA}
         if ! [[ "$cache_source_sha" =~ ^[0-9a-f]{40}$ ]]; then
           echo "invalid source SHA for workspace cache: $cache_source_sha" >&2
@@ -58,7 +58,7 @@ runs:
           fi
           echo "$cache_required"
           # A compatible workspace may seed dependencies; Lake still validates
-          # source traces. New snapshots identify both pinned submodules.
+          # source traces. New snapshots identify both pinned Git dependencies.
           echo "$cache_seed"
           echo CACHE_KEYS
         } >> "$GITHUB_OUTPUT"
@@ -69,3 +69,6 @@ runs:
         path: ./.lake
         key: ${{ steps.keys.outputs.key }}
         restore-keys: ${{ steps.keys.outputs.restore-keys }}
+    - name: Materialize pinned Git dependencies
+      shell: bash
+      run: lake env true

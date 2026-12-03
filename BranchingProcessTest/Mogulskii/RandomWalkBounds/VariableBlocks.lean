@@ -1,5 +1,9 @@
-import Probability.Process.RandomWalk.Path.Block.Oscillation
-import Probability.Sequence.IID.Blocks.Consecutive
+module
+
+public import Probability.Process.RandomWalk.Path.Block.Oscillation
+public import Probability.Sequence.IID.Blocks.Consecutive
+
+@[expose] public section
 open MeasureTheory ProbabilityTheory
 open ProbabilityTheory.RandomWalk
 open scoped BigOperators

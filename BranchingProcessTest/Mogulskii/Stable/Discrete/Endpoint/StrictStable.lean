@@ -1,5 +1,9 @@
-import Probability.Distributions.Stable.Support.BoundedSupport
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.Endpoint.StrictStable
+module
+
+public import Probability.Distributions.Stable.Support.BoundedSupport
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.Endpoint.StrictStable
+
+@[expose] public section
 #print axioms ProbabilityTheory.IsStrictlyAlphaStable.measure_Icc_lt_one_of_lt_two
 #print axioms ProbabilityTheory.IsStrictlyAlphaStable.measure_map_rpow_Icc_lt_one_of_lt_two
 #print axioms ProbabilityTheory.IsStrictlyAlphaStable.measure_Ioi_pos_indexTwo

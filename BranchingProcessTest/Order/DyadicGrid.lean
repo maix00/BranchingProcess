@@ -1,4 +1,8 @@
-import Topology.Order.DyadicUnitInterval
+module
+
+public import Topology.Order.DyadicUnitInterval
+
+@[expose] public section
 
 open UniformGrid
 

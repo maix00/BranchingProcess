@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.BranchingRandomWalk.Spine.Variance
+module
+
+public import Probability.BranchingRandomWalk.Spine.Variance
+
+@[expose] public section
 
 #print axioms
   ProbabilityTheory.positive_realSecondMoment_of_positive_lintegral

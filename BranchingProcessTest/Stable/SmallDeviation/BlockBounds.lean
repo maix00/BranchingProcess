@@ -1,6 +1,10 @@
-import Probability.Process.IndepIncrements.Corridor.EndpointBlocks
-import Probability.Process.IndepIncrements.Corridor.Blocks
-import Probability.Process.Stable.SmallDeviation.Blocks.Upper.ArbitraryHorizon
+module
+
+public import Probability.Process.IndepIncrements.Corridor.EndpointBlocks
+public import Probability.Process.IndepIncrements.Corridor.Blocks
+public import Probability.Process.Stable.SmallDeviation.Blocks.Upper.ArbitraryHorizon
+
+@[expose] public section
 
 open MeasureTheory
 open scoped NNReal ENNReal

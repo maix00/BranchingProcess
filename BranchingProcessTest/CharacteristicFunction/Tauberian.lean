@@ -1,6 +1,10 @@
-import Probability.Distributions.CharacteristicFunction.Tauberian.SecondTail
-import Probability.Distributions.CharacteristicFunction.Tauberian.FrequencyAverage
-import Probability.Distributions.CharacteristicFunction.Tauberian.FrequencyAverageLimit
+module
+
+public import Probability.Distributions.CharacteristicFunction.Tauberian.SecondTail
+public import Probability.Distributions.CharacteristicFunction.Tauberian.FrequencyAverage
+public import Probability.Distributions.CharacteristicFunction.Tauberian.FrequencyAverageLimit
+
+@[expose] public section
 
 /-! Check exact tail inversion on general probability laws, including point
 masses. No density, symmetry, or nondegeneracy is part of this API. -/

@@ -1,4 +1,8 @@
-import Probability.Distributions.CharacteristicFunction.GaussianSmoothing
+module
+
+public import Probability.Distributions.CharacteristicFunction.GaussianSmoothing
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 

@@ -1,4 +1,8 @@
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Drawdown.Large
+module
+
+public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Drawdown.Large
+
+@[expose] public section
 /-!
 # Axiom audit for the selected-population large-drawdown estimate
 

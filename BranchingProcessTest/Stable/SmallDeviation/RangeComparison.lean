@@ -1,4 +1,8 @@
-import Probability.Process.Stable.SmallDeviation.RangeComparison
+module
+
+public import Probability.Process.Stable.SmallDeviation.RangeComparison
+
+@[expose] public section
 
 #check ProbabilityTheory.IsStableLevyProcess.eventually_one_le_log_corridor_div_log_range_of_cdf
 #check ProbabilityTheory.IsStableLevyProcess.eventually_one_le_log_corridor_div_log_range_of_measure_Iio_zero

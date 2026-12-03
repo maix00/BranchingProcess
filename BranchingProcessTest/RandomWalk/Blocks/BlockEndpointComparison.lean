@@ -1,7 +1,13 @@
-import Analysis.Asymptotics.Sequence.NegativeRatio
-import Probability.Process.RandomWalk.Path.Block.Corridor.Measure
-import Probability.Sequence.IID.Blocks.FiniteCover
-import Probability.Sequence.IID.Blocks.Prefix
+module
+
+public import MeasureTheory.OuterMeasure.Finite.Cover
+
+public import Analysis.Asymptotics.Sequence.NegativeRatio
+public import Probability.Process.RandomWalk.Path.Block.Corridor.Measure
+public import Probability.Sequence.IID.Blocks.FiniteCover
+public import Probability.Sequence.IID.Blocks.Prefix
+
+@[expose] public section
 
 #print axioms MeasureTheory.measure_mul_le_card_mul_of_finite_cover
 #print axioms ProbabilityTheory.iidSequenceLaw_measure_prefix_inter_block_eq_mul

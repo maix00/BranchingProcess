@@ -125,21 +125,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ needs.prepare.outputs.source-sha }}
-          submodules: recursive
           fetch-depth: 0
-
-      - name: Identify the pinned Mathlib revision
-        id: mathlib-revision
-        run: echo "sha=$(git -C Vendor/Mathlib rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
-      - name: Restore the pinned Mathlib build cache
-        id: mathlib-cache
-        uses: actions/cache/restore@v5
-        with:
-          path: Vendor/Mathlib/.lake/build
-          key: mathlib-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'Vendor/Mathlib/lean-toolchain') }}-${{ steps.mathlib-revision.outputs.sha }}
-          restore-keys: |
-            mathlib-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'Vendor/Mathlib/lean-toolchain') }}-
 
       - name: Prepare pinned Lean workspace
         id: workspace
@@ -147,6 +133,20 @@ jobs:
         with:
           category: required
           source-sha: ${{ needs.prepare.outputs.source-sha }}
+
+
+      - name: Identify the pinned Mathlib revision
+        id: mathlib-revision
+        run: echo "sha=$(git -C .lake/packages/mathlib rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the pinned Mathlib build cache
+        id: mathlib-cache
+        uses: actions/cache/restore@v5
+        with:
+          path: .lake/packages/mathlib/.lake/build
+          key: mathlib-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', '.lake/packages/mathlib/lean-toolchain') }}-${{ steps.mathlib-revision.outputs.sha }}
+          restore-keys: |
+            mathlib-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', '.lake/packages/mathlib/lean-toolchain') }}-
 
       - name: Run the complete required Lean checks
         id: checks
@@ -165,8 +165,8 @@ jobs:
         if: success() && steps.checks.outcome == 'success' && steps.mathlib-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v5
         with:
-          path: Vendor/Mathlib/.lake/build
-          key: mathlib-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'Vendor/Mathlib/lean-toolchain') }}-${{ steps.mathlib-revision.outputs.sha }}
+          path: .lake/packages/mathlib/.lake/build
+          key: mathlib-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', '.lake/packages/mathlib/lean-toolchain') }}-${{ steps.mathlib-revision.outputs.sha }}
 
   build:
     needs: [prepare, validate]

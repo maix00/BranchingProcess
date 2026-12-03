@@ -1,5 +1,11 @@
-import Probability.BranchingRandomWalk.Step.Ordering.Law
-import Mathlib.Tactic.Linarith
+module
+
+public import MeasureTheory.Selection.NSelection.Enumeration
+
+public import Probability.BranchingRandomWalk.Step.Ordering.Law
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 open Combinatorics.Branching Combinatorics.Selection.NSelection
 open MeasureTheory

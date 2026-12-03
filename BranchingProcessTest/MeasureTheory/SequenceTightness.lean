@@ -1,4 +1,8 @@
-import MeasureTheory.Measure.Tight.Sequence
+module
+
+public import MeasureTheory.Measure.Tight.Sequence
+
+@[expose] public section
 
 open MeasureTheory
 

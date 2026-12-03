@@ -3,11 +3,15 @@ Copyright (c) 2026 WANG Yiyang.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
-import Probability.MeasureTheory.Moments.SecondMomentGrowth
-import Probability.MeasureTheory.Moments.PaleyZygmund
-import Probability.BranchingProcess.GaltonWatson.BoundedGrowth
-import Mathlib.Probability.Distributions.Bernoulli
-import Mathlib.Topology.UnitInterval
+
+module
+public import Probability.MeasureTheory.Moments.SecondMomentGrowth
+public import Probability.MeasureTheory.Moments.PaleyZygmund
+public import Probability.BranchingProcess.GaltonWatson.BoundedGrowth
+public import Mathlib.Probability.Distributions.Bernoulli
+public import Mathlib.Topology.UnitInterval
+
+@[expose] public section
 
 /-!
 # Finite Galton--Watson growth checks
@@ -25,7 +29,7 @@ open scoped ENNReal
 
 namespace ProbabilityTheory.BranchingProcess.GaltonWatson
 
-private def pThreeQuarters : I := ⟨3 / 4, by constructor <;> norm_num⟩
+def pThreeQuarters : I := ⟨3 / 4, by constructor <;> norm_num⟩
 
 private lemma complement_probability_mass :
     (unitInterval.toNNReal (σ pThreeQuarters) : ℝ≥0∞) =

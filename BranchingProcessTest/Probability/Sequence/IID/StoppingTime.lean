@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Sequence.IID.Blocks.StoppingTime
+module
+
+public import Probability.Sequence.IID.Blocks.StoppingTime
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 

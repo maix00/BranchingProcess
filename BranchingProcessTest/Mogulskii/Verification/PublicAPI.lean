@@ -1,16 +1,20 @@
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Theorems
-import MeasureTheory.MeasurableSpace.CadlagPath.TerminalLeft
-import Topology.Cadlag.Skorokhod.Path.TerminalLeft
-import Probability.Process.RandomWalk.Path.Skorokhod.TerminalLeft.Basic
-import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Rate
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.PathClass.InnerOuter
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.TerminalLeft.PathClass.Rate
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.TerminalLeft.PathClass.Regimes
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.TerminalLeft.PathClass.InnerOuter
-import Probability.Process.Stable.SmallDeviation.EscapeRate.Gaussian
-import Probability.Process.Brownian.SmallDeviation.Range.EscapeConstant
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.TerminalLeft.Basic
-import Probability.Process.Stable.PathLaw.UnitInterval
+module
+
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Theorems
+public import MeasureTheory.MeasurableSpace.CadlagPath.TerminalLeft
+public import Topology.Cadlag.Skorokhod.Path.TerminalLeft
+public import Probability.Process.RandomWalk.Path.Skorokhod.TerminalLeft.Basic
+public import Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Rate
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.PathClass.InnerOuter
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.TerminalLeft.PathClass.Rate
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.TerminalLeft.PathClass.Regimes
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.TerminalLeft.PathClass.InnerOuter
+public import Probability.Process.Stable.SmallDeviation.EscapeRate.Gaussian
+public import Probability.Process.Brownian.SmallDeviation.Range.EscapeConstant
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.TerminalLeft.Basic
+public import Probability.Process.Stable.PathLaw.UnitInterval
+
+@[expose] public section
 
 /-!
 # Mogul'skii theorem API verification

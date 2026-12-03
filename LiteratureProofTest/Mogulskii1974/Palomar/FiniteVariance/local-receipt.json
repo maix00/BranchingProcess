@@ -15,17 +15,41 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "full_required_tooling": 1
+    "full_required_tooling": 0,
+    "full_required_checks": 0,
+    "required_lean_tests": 193,
+    "literature_checks": 0,
+    "literature_entries": 17,
+    "native_header_audit": 2228,
+    "metadata_v04_schema_errors": 0
   },
   "limits": [
-    "Official sandbox requires Linux; Docker daemon unavailable locally.",
-    "202 owned files need module/visibility migration.",
-    "CI cache tests still require deleted Vendor checkouts.",
-    "Noncentered research theorems are pending in the original mathematical workstream."
+    "Local Comparator used --inadvisably-no-sandbox; no official Linux sandbox run is claimed.",
+    "The formal noncentered research theorems and their independent adapters are pending in the mathematical workstream.",
+    "The coordinated BranchProc module/declaration migration has not been applied."
   ],
   "commands": [
     "python3 LiteratureProofTest/Mogulskii1974/Palomar/FiniteVariance/materialize.py",
     "lake -d .lake/palomar-candidate build Challenge Solution",
-    "cd .lake/palomar-candidate && lake comparator --config comparator.json --inadvisably-no-sandbox"
-  ]
+    "cd .lake/palomar-candidate && lake comparator --config comparator.json --inadvisably-no-sandbox",
+    "PYTHONDONTWRITEBYTECODE=1 python3 scripts/check.py --scope full --output-dir .lake/palomar-checkpoint-required",
+    "PYTHONDONTWRITEBYTECODE=1 python3 scripts/check.py --scope literature --output-dir .lake/palomar-checkpoint-literature",
+    "git ls-files '*.lean' | lake env lean --run scripts/parse_lean_imports.lean"
+  ],
+  "provenance": {
+    "canonical_mathlib_tree": "6af598a89f622a3e57de7d0006101917a643308d",
+    "brownian_upstream": "RemyDegenne/brownian-motion",
+    "brownian_upstream_parent": "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f",
+    "brownian_upstream_tree": "a2ee02b3a1c68ca34faf795aca65c6268d4f1ff6",
+    "fork_changed_files": [
+      "lake-manifest.json"
+    ]
+  },
+  "logs": [
+    ".lake/palomar-checkpoint-required/report.json",
+    ".lake/palomar-checkpoint-literature/report.json",
+    ".lake/palomar-after-port-comparator.log",
+    ".lake/palomar-source-header-audit.log"
+  ],
+  "schema_sha256": "d046400f3cbf235aa233bbb79817b6978fbbfbe53466953481546b3efde5a155"
 }

@@ -1,4 +1,8 @@
-import Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.Process
+module
+
+public import Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.Process
+
+@[expose] public section
 
 /-!
 # Source-derived stable process existence audit

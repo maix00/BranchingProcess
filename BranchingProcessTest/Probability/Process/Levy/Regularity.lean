@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.Levy.Regularity
+module
+
+public import Probability.Process.Levy.Regularity
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory
 open scoped Topology NNReal ENNReal

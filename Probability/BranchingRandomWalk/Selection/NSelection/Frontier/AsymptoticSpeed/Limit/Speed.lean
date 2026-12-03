@@ -4,11 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.SpeedLowerBound
-import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.SpeedUpperBound
-import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Lemmas.LowerBound
+module
 
-import Probability.BranchingRandomWalk.Assumptions.SpinalWeightTail
+public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.SpeedLowerBound
+public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.SpeedUpperBound
+import all Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Lemmas.LowerBound
+
+public import Probability.BranchingRandomWalk.Spine.Variance
+public import Probability.BranchingRandomWalk.Step.Ordering.Spine
+public import Probability.BranchingRandomWalk.Assumptions.SpinalWeightTail
+
+@[expose] public section
 
 /-!
 # The asymptotic speed of the N-branching random walk

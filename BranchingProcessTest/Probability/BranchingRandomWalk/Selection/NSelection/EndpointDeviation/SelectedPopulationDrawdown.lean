@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Drawdown.Population
+module
+
+public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Drawdown.Population
+
+@[expose] public section
 /-!
 # Axiom audit for the selected-population drawdown transfer
 

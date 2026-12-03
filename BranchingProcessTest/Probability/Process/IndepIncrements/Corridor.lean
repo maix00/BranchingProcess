@@ -4,9 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.IndepIncrements.Corridor.Blocks
-import Probability.Process.IndepIncrements.Corridor.EndpointBlocks
-import Probability.Process.IndepIncrements.Corridor.Concatenation
+module
+
+public import Probability.Process.IndepIncrements.Corridor.Blocks
+public import Probability.Process.IndepIncrements.Corridor.EndpointBlocks
+public import Probability.Process.IndepIncrements.Corridor.Concatenation
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped NNReal ENNReal

@@ -1,4 +1,9 @@
+module
+
 import Lean
+public import Lean.Elab.ParseImportsFast
+
+@[expose] public section
 
 /-!
 # Parse Lean import headers

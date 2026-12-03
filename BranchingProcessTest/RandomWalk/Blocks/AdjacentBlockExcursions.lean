@@ -4,8 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.RandomWalk.Path.Block.Law.Excursions
-import Probability.Process.RandomWalk.Path.Truncation.AdjacentBlocks
+module
+
+public import Probability.Process.RandomWalk.Path.Block.Law.Excursions
+public import Probability.Process.RandomWalk.Path.Truncation.AdjacentBlocks
+
+@[expose] public section
 
 /-!
 # Independent adjacent increment-block excursion API checks

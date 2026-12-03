@@ -1,6 +1,10 @@
-import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.Criterion
-import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.Escape
-import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.UniformIntegrability
+module
+
+public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.Criterion
+public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.Escape
+public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.UniformIntegrability
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching Combinatorics.UlamHarris Filter Preorder
 open scoped ENNReal Topology

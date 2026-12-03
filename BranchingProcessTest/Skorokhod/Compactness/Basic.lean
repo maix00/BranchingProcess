@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Topology.Cadlag.Skorokhod.Compactness.Basic
+module
+
+public import Topology.Cadlag.Skorokhod.Compactness.Basic
+
+@[expose] public section
 
 #print axioms Skorokhod.OscillationPartition.edist_stepPath_le
 #print axioms Skorokhod.OscillationPartition.continuous_stepPath

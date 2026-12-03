@@ -1,6 +1,10 @@
-import Combinatorics.UlamHarris.Line.Order
-import Combinatorics.UlamHarris.Tree.Defs
-import Combinatorics.BranchingWalk.Population.Line
+module
+
+public import Combinatorics.UlamHarris.Line.Order
+public import Combinatorics.UlamHarris.Tree.Defs
+public import Combinatorics.BranchingWalk.Population.Line
+
+@[expose] public section
 
 open Combinatorics.UlamHarris
 

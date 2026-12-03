@@ -1,8 +1,12 @@
-import Probability.Process.Tree.Line.Examples.LifeInformation
-import Probability.BranchingProcess.State.Observation.Line
-import Probability.Process.Tree.Line.Ancestral
-import Probability.Process.Tree.Line.Pasting
-import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.State
+module
+
+public import Probability.Process.Tree.Line.Examples.LifeInformation
+public import Probability.BranchingProcess.State.Observation.Line
+public import Probability.Process.Tree.Line.Ancestral
+public import Probability.Process.Tree.Line.Pasting
+public import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.State
+
+@[expose] public section
 
 open MeasureTheory Combinatorics.UlamHarris ProbabilityTheory.Tree
 

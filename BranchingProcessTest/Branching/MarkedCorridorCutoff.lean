@@ -1,7 +1,13 @@
-import Probability.Kernel.Survival.Return.NoiseRestriction
-import Probability.Process.RandomWalk.SmallDeviation.Marked.FiniteVarianceLower
-import Probability.BranchingRandomWalk.Spine.Tube.Corridor.SecondMoment.FamilySelection
-import Probability.BranchingRandomWalk.Spine.Tube.Corridor.SecondMoment.FiniteVariance
+module
+
+public import Analysis.Asymptotics.Scale.Block.Count
+
+public import Probability.Kernel.Survival.Return.NoiseRestriction
+public import Probability.Process.RandomWalk.SmallDeviation.Marked.FiniteVarianceLower
+public import Probability.BranchingRandomWalk.Spine.Tube.Corridor.SecondMoment.FamilySelection
+public import Probability.BranchingRandomWalk.Spine.Tube.Corridor.SecondMoment.FiniteVariance
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching Filter
 open ProbabilityTheory.BranchingRandomWalk

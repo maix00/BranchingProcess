@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Independence.Integration.Basic
+module
+
+public import Probability.Independence.Integration.Basic
+
+@[expose] public section
 
 /-!
 # Axiom audit for the finite-sum event expectation bound

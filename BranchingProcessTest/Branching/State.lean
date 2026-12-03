@@ -1,8 +1,14 @@
-import Probability.BranchingRandomWalk.Genealogy.Exploration.Abstract.State
-import Combinatorics.BranchingWalk.MarkedTree.State
-import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.State
-import Probability.BranchingProcess.Offspring.Kernel
-import MeasureTheory.BranchingWalk.MarkedTree
+module
+
+public import Probability.Independence.ConditionalIntegral
+
+public import Probability.BranchingRandomWalk.Genealogy.Exploration.Abstract.State
+public import Combinatorics.BranchingWalk.MarkedTree.State
+public import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.State
+public import Probability.BranchingProcess.Offspring.Kernel
+public import MeasureTheory.BranchingWalk.MarkedTree
+
+@[expose] public section
 
 open Combinatorics.Branching
 open MeasureTheory

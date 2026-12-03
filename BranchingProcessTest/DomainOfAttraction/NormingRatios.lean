@@ -1,5 +1,9 @@
-import MeasureTheory.Measure.CharacteristicFunction.Convergence
-import Probability.Distributions.Stable.Attraction.NormingRatios.RegularVariation
+module
+
+public import MeasureTheory.Measure.CharacteristicFunction.Convergence
+public import Probability.Distributions.Stable.Attraction.NormingRatios.RegularVariation
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory
 open scoped Topology

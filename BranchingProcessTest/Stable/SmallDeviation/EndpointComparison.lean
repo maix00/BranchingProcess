@@ -1,4 +1,8 @@
-import Probability.Process.Stable.SmallDeviation.EndpointComparison
+module
+
+public import Probability.Process.Stable.SmallDeviation.EndpointComparison
+
+@[expose] public section
 
 open MeasureTheory Filter
 open scoped NNReal Topology

@@ -1,6 +1,10 @@
-import Probability.BranchingRandomWalk.Step.Field.FiniteWeight
-import Probability.BranchingRandomWalk.Step.Ordering.Field
-import Mathlib.Tactic.Linarith
+module
+
+public import Probability.BranchingRandomWalk.Step.Field.FiniteWeight
+public import Probability.BranchingRandomWalk.Step.Ordering.Field
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 open MeasureTheory Combinatorics.Branching ProbabilityTheory.BranchingRandomWalk
 open scoped ENNReal

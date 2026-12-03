@@ -4,9 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Tail
-import Probability.Distributions.Stable.Attraction.Norming.Asymptotics.UniformTail
-import Probability.Distributions.Stable.Attraction.NormingRatios.Tauberian
+module
+
+public import Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Tail
+public import Probability.Distributions.Stable.Attraction.Norming.Asymptotics.UniformTail
+public import Probability.Distributions.Stable.Attraction.NormingRatios.Tauberian
+
+@[expose] public section
 
 /-!
 # Stable norming tail API checks

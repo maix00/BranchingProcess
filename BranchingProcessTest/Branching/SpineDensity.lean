@@ -1,8 +1,12 @@
-import Probability.BranchingProcess.Spine.Tree.Density.AdaptedPayoff
-import Probability.BranchingProcess.Spine.Tree.Density.Conditional
-import Probability.BranchingProcess.Spine.Tree.Density.Martingale
-import Probability.BranchingProcess.Spine.StoppingLine.ManyToOne
-import Probability.BranchingProcess.Spine.StoppingLine.Martingale
+module
+
+public import Probability.BranchingProcess.Spine.Tree.Density.AdaptedPayoff
+public import Probability.BranchingProcess.Spine.Tree.Density.Conditional
+public import Probability.BranchingProcess.Spine.Tree.Density.Martingale
+public import Probability.BranchingProcess.Spine.StoppingLine.ManyToOne
+public import Probability.BranchingProcess.Spine.StoppingLine.Martingale
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching Finset
 open scoped ENNReal

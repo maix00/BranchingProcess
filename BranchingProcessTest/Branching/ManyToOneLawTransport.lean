@@ -1,8 +1,12 @@
-import Probability.BranchingRandomWalk.Spine.Additive.PathLaw
-import Probability.BranchingProcess.Spine.Tree.Density.PathPayoff
-import Probability.BranchingRandomWalk.Spine.Path.ManyToOne.PointMeasure
-import Probability.BranchingRandomWalk.Spine.ManyToOne.GenerationManyToOne
-import Probability.BranchingRandomWalk.Spine.StoppingLine.FirstEntrance
+module
+
+public import Probability.BranchingRandomWalk.Spine.Additive.PathLaw
+public import Probability.BranchingProcess.Spine.Tree.Density.PathPayoff
+public import Probability.BranchingRandomWalk.Spine.Path.ManyToOne.PointMeasure
+public import Probability.BranchingRandomWalk.Spine.ManyToOne.GenerationManyToOne
+public import Probability.BranchingRandomWalk.Spine.StoppingLine.FirstEntrance
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching
 open scoped ENNReal

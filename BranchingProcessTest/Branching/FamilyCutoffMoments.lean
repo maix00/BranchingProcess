@@ -1,5 +1,11 @@
-import Probability.BranchingRandomWalk.Spine.Tube.Corridor.FamilySelection
-import Probability.BranchingRandomWalk.Spine.Path.ManyToOne.Identity
+module
+
+public import Analysis.Asymptotics.Scale.Power.Basic
+public import Probability.Process.RandomWalk.SmallDeviation.DriftedTube.Event
+public import Probability.BranchingRandomWalk.Spine.Tube.Corridor.FamilySelection
+public import Probability.BranchingRandomWalk.Spine.Path.ManyToOne.Identity
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching Filter
 open ProbabilityTheory.BranchingRandomWalk ProbabilityTheory.BranchingRandomWalk.Spine

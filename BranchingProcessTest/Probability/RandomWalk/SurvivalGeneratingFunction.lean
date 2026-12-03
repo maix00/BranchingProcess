@@ -1,4 +1,8 @@
-import Probability.Process.RandomWalk.Fluctuation.SparreAndersen.Survival.GeneratingFunction
+module
+
+public import Probability.Process.RandomWalk.Fluctuation.SparreAndersen.Survival.GeneratingFunction
+
+@[expose] public section
 
 open MeasureTheory
 

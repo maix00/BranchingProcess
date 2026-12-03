@@ -1,4 +1,8 @@
-import Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.Convergence
+module
+
+public import Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.Convergence
+
+@[expose] public section
 
 #print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendsto_normalizedStepPathLaw_of_stableDomain_of_tight
 #print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendsto_normalizedStepPathLaw_of_zeroCenter_stableDomain_of_tight

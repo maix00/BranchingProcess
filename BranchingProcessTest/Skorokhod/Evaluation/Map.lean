@@ -1,4 +1,8 @@
-import Topology.Cadlag.Skorokhod.Evaluation.Basic
+module
+
+public import Topology.Cadlag.Skorokhod.Evaluation.Basic
+
+@[expose] public section
 
 example {E : Type*} [MetricSpace E] (f : CadlagPath unitInterval E)
     (t : unitInterval) (hf : ContinuousAt f t) :

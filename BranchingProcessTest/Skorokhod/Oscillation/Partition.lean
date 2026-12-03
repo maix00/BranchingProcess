@@ -4,8 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Topology.Cadlag.Skorokhod.Oscillation.Partition.Finite
-import Topology.Cadlag.Skorokhod.Oscillation.Partition.Measurability
+module
+
+public import Topology.Cadlag.Skorokhod.Oscillation.Partition.Finite
+public import Topology.Cadlag.Skorokhod.Oscillation.Partition.Measurability
+
+@[expose] public section
 
 #print axioms Skorokhod.OscillationPartition.isCadlag_stepFunction
 #print axioms IsCadlag.updateTop

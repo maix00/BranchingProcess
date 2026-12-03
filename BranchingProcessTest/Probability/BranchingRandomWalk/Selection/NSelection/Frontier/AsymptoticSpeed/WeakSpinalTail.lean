@@ -1,5 +1,11 @@
-import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Speed
-import Probability.BranchingRandomWalk.Step.Ordering.Spine
+module
+
+public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.UpperTail.PositiveInitialExponent
+
+public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Speed
+public import Probability.BranchingRandomWalk.Step.Ordering.Spine
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Combinatorics.Branching
 open ProbabilityTheory.BranchingRandomWalk ProbabilityTheory.BranchingRandomWalk.Spine

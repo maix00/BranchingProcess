@@ -1,6 +1,10 @@
-import Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.EndpointWindow.PathLawTransfer
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.Endpoint.PathLaw
-import Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.EndpointWindow.Scale
+module
+
+public import Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.EndpointWindow.PathLawTransfer
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.Endpoint.PathLaw
+public import Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.EndpointWindow.Scale
+
+@[expose] public section
 #print axioms ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube.EndpointWindow.iidSequenceLaw_endpointWindowBlockEvent_scale
 #print axioms ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube.EndpointWindow.eventually_forall_endpointWindowReturnBlockProbability_ge_of_pathLawLimit
 #print axioms ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube.EndpointWindow.eventually_forall_endpointWindowBlockProbability_ge_of_pathLawLimit

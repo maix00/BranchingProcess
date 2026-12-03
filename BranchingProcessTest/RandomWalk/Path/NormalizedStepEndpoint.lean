@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.Endpoint
+module
+
+public import Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.Endpoint
+
+@[expose] public section
 
 /-!
 # Endpoint-window Portmanteau API checks

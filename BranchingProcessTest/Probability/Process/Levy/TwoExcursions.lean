@@ -4,8 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.IndepIncrements.TwoExcursions.Windows
-import Probability.Process.Levy.DomainOfAttraction.TwoExcursions
+module
+
+public import Probability.Process.IndepIncrements.TwoExcursions.Windows
+public import Probability.Process.Levy.DomainOfAttraction.TwoExcursions
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped ENNReal NNReal Topology

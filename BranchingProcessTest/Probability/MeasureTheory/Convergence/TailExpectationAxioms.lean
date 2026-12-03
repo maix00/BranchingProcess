@@ -1,4 +1,8 @@
-import Probability.MeasureTheory.Convergence.TailExpectation
+module
+
+public import Probability.MeasureTheory.Convergence.TailExpectation
+
+@[expose] public section
 
 
 #print axioms

@@ -4,8 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.IndepIncrements.Maximal.RightContinuous
-import Probability.Process.Path.Scaling.Cadlag
+module
+
+public import Probability.Process.IndepIncrements.Maximal.RightContinuous
+public import Probability.Process.Path.Scaling.Cadlag
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped Topology NNReal ENNReal

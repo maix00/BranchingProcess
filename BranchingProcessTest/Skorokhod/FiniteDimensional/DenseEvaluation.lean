@@ -1,5 +1,9 @@
-import MeasureTheory.Measure.CadlagPath.FiniteDimensional.Dense
-import Probability.ConvergenceInDistribution.CadlagPath.FiniteDimensional
+module
+
+public import MeasureTheory.Measure.CadlagPath.FiniteDimensional.Dense
+public import Probability.ConvergenceInDistribution.CadlagPath.FiniteDimensional
+
+@[expose] public section
 
 #print axioms MeasureTheory.CadlagPath.measurableEmbedding_denseEvaluation
 #print axioms MeasureTheory.CadlagPath.measure_map_finiteEvaluation_eq_of_gridEvaluation_eq

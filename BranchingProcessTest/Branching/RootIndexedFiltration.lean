@@ -1,6 +1,10 @@
-import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.Filtration
-import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.Measurability
-import Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.AddressFiltration.PastFuture
+module
+
+public import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.Filtration
+public import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.Measurability
+public import Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.AddressFiltration.PastFuture
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open Combinatorics.UlamHarris Combinatorics.Branching

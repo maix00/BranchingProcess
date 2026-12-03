@@ -1,5 +1,9 @@
-import Mathlib.Basic.Real.Basic
-import Algebra.Order.BigOperators.WeightedSum
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Algebra.Order.BigOperators.WeightedSum
+
+@[expose] public section
 
 open scoped BigOperators
 

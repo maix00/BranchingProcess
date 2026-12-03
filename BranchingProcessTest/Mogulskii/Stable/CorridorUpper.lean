@@ -1,7 +1,11 @@
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Corridor
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Rate.Upper
-import Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.Block
-import Probability.ConvergenceInDistribution.CadlagPath.RangeOscillation
+module
+
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Corridor
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Rate.Upper
+public import Probability.Process.RandomWalk.FunctionalLimit.NormalizedStep.Block
+public import Probability.ConvergenceInDistribution.CadlagPath.RangeOscillation
+
+@[expose] public section
 
 #print axioms ProbabilityTheory.RandomWalk.limsup_horizontalTubeProbability_le_of_normalizedStepBlockPathLimit
 #print axioms ProbabilityTheory.RandomWalk.exists_normalizedStepCadlagPathIcc_eq_scaledDisplacement

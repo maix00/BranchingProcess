@@ -4,8 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Topology.Cadlag.Skorokhod.Compactness.CompactRange
-import Topology.Cadlag.Skorokhod.Maps.Range
+module
+
+public import Topology.Cadlag.Skorokhod.Compactness.MovingPartition
+
+public import Topology.Cadlag.Skorokhod.Compactness.CompactRange
+public import Topology.Cadlag.Skorokhod.Maps.Range
+
+@[expose] public section
 
 #print axioms Skorokhod.IsSeparatedPartitionPoints.strictMono
 #print axioms Skorokhod.isClosed_setOf_isSeparatedPartitionPoints

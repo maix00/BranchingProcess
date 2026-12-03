@@ -4,8 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.Coordinates
-import Combinatorics.BranchingWalk.Selection.NSelection.Coupling.Step
+module
+
+public import Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.Coordinates
+public import Combinatorics.BranchingWalk.Selection.NSelection.Coupling.Step
+
+@[expose] public section
 
 /-!
 # Spatial coupling of iterated subtree populations

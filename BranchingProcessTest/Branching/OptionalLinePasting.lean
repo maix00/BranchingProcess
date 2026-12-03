@@ -1,4 +1,8 @@
-import Probability.Process.Tree.Line.Information.Pasting
+module
+
+public import Probability.Process.Tree.Line.Information.Pasting
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory.Tree Combinatorics.UlamHarris
 

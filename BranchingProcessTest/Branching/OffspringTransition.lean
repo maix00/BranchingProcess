@@ -1,6 +1,10 @@
-import Probability.BranchingRandomWalk.Step.Ordering.Selection
-import Probability.BranchingRandomWalk.Population.Processes.Selected.Transition
-import Mathlib.Tactic.FunProp
+module
+
+public import Probability.BranchingRandomWalk.Step.Ordering.Selection
+public import Probability.BranchingRandomWalk.Population.Processes.Selected.Transition
+public import Mathlib.Tactic.FunProp
+
+@[expose] public section
 
 open MeasureTheory Combinatorics.Branching Combinatorics.Selection.NSelection
 open Combinatorics.Branching.Population ProbabilityTheory.BranchingRandomWalk

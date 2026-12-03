@@ -167,7 +167,7 @@ Lean and dependencies are pinned in [`lean-toolchain`](lean-toolchain),
 [`lakefile.toml`](lakefile.toml) and [`lake-manifest.json`](lake-manifest.json).
 
 ```sh
-git submodule update --init --recursive
+lake env true  # materialize the exact Git dependencies in lake-manifest.json
 python3 scripts/check.py --scope full
 # After local proof edits:
 python3 scripts/check.py

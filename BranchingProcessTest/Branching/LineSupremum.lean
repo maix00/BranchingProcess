@@ -1,4 +1,8 @@
-import Probability.Process.Tree.Line.Supremum
+module
+
+public import Probability.Process.Tree.Line.Supremum
+
+@[expose] public section
 
 open Combinatorics.UlamHarris
 open ProbabilityTheory.Tree

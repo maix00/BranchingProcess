@@ -1,4 +1,8 @@
-import Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Overflow
+module
+
+public import Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Overflow
+
+@[expose] public section
 
 -- The stopped endpoint comparison has no FiniteSlices or boundary-normalization
 -- hypothesis, for deterministic as well as jointly random initial positions.

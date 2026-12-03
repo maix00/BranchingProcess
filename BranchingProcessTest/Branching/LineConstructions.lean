@@ -1,8 +1,12 @@
-import Probability.Process.Tree.Line.FirstEntrance
-import Probability.Process.Tree.Line.Truncation
-import Probability.Process.Tree.Line.PathHitting
-import Probability.Process.Tree.Line.Pasting
-import Probability.BranchingRandomWalk.Spine.StoppingLine.FirstEntrance
+module
+
+public import Probability.Process.Tree.Line.FirstEntrance
+public import Probability.Process.Tree.Line.Truncation
+public import Probability.Process.Tree.Line.PathHitting
+public import Probability.Process.Tree.Line.Pasting
+public import Probability.BranchingRandomWalk.Spine.StoppingLine.FirstEntrance
+
+@[expose] public section
 
 open MeasureTheory Combinatorics.UlamHarris ProbabilityTheory.Tree
 

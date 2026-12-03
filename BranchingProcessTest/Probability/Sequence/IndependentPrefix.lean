@@ -4,9 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Sequence.IID.Basic
-import Probability.Sequence.Filtration
-import Probability.Sequence.IndependentPrefix
+module
+
+public import Probability.Sequence.IID.Basic
+public import Probability.Sequence.Filtration
+public import Probability.Sequence.IndependentPrefix
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 

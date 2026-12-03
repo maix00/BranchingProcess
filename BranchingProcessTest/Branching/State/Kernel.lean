@@ -1,4 +1,8 @@
-import Probability.BranchingProcess.State.Descendants.Observed
+module
+
+public import Probability.BranchingProcess.State.Descendants.Observed
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching
 open ProbabilityTheory.BranchingProcess.State

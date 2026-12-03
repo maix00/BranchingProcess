@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import MeasureTheory.Measure.CadlagPath.Tightness
+module
+
+public import MeasureTheory.Measure.CadlagPath.Tightness
+
+@[expose] public section
 
 #print axioms Skorokhod.isClosed_rangeIn
 #print axioms Skorokhod.measurableSet_admitsOscillationPartitionSequence

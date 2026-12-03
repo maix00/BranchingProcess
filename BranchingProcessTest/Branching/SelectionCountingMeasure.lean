@@ -1,6 +1,10 @@
-import MeasureTheory.Selection.NSelection.CountingMeasure
-import Combinatorics.Selection.NSelection.Matching.ByRank
-import Mathlib.Tactic.FunProp
+module
+
+public import MeasureTheory.Selection.NSelection.CountingMeasure
+public import Combinatorics.Selection.NSelection.Matching.ByRank
+public import Mathlib.Tactic.FunProp
+
+@[expose] public section
 
 open MeasureTheory Combinatorics.Selection.NSelection
 

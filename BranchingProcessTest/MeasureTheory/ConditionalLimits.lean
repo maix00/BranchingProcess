@@ -1,5 +1,9 @@
-import MeasureTheory.Function.ConditionalExpectation.Interchange
-import MeasureTheory.Function.ConditionalExpectation.Map
+module
+
+public import MeasureTheory.Function.ConditionalExpectation.Interchange
+public import MeasureTheory.Function.ConditionalExpectation.Map
+
+@[expose] public section
 
 open MeasureTheory Filter
 open scoped Topology

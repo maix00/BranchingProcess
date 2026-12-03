@@ -1,4 +1,8 @@
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Basic
+module
+
+public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Basic
+
+@[expose] public section
 /-!
 # Axiom audit for the finite-horizon Aïdékon--Hu endpoint estimate
 

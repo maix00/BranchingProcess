@@ -1,6 +1,10 @@
-import Probability.Process.RandomWalk.Rademacher.Basic
-import Probability.Process.RandomWalk.Path.Basic
-import Probability.Process.RandomWalk.Rademacher.FiniteInterval.Range.Basic
+module
+
+public import Probability.Process.RandomWalk.Rademacher.Basic
+public import Probability.Process.RandomWalk.Path.Basic
+public import Probability.Process.RandomWalk.Rademacher.FiniteInterval.Range.Basic
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open ProbabilityTheory.RandomWalk.Rademacher.FiniteInterval

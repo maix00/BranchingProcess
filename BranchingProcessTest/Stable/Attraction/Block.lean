@@ -1,5 +1,9 @@
-import Probability.Distributions.DomainOfAttraction.Block
-import Algebra.BigOperators.AdditivePath.Basic
+module
+
+public import Probability.Distributions.DomainOfAttraction.Block
+public import Algebra.BigOperators.AdditivePath.Basic
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory
 open scoped Topology BigOperators

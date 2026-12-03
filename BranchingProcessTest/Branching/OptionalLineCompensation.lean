@@ -1,11 +1,17 @@
-import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.Increasing
-import Probability.BranchingProcess.Spine.StoppingLine.Dissection
-import Probability.BranchingProcess.State.Observation.Truncation
-import Probability.BranchingProcess.Spine.StoppingLine.Limit
-import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.FiniteGeneration
-import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Optional
-import Probability.Process.Tree.Line.Pasting
-import Mathlib.MeasureTheory.MeasurableSpace.Instances
+module
+
+public import Probability.BranchingProcess.Spine.LocalBias.Weight.Concatenation
+
+public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Limit.Increasing
+public import Probability.BranchingProcess.Spine.StoppingLine.Dissection
+public import Probability.BranchingProcess.State.Observation.Truncation
+public import Probability.BranchingProcess.Spine.StoppingLine.Limit
+public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.FiniteGeneration
+public import Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Optional
+public import Probability.Process.Tree.Line.Pasting
+public import Mathlib.MeasureTheory.MeasurableSpace.Instances
+
+@[expose] public section
 open Preorder Finset MeasureTheory ProbabilityTheory Combinatorics.UlamHarris Combinatorics.Branching
 open scoped ENNReal
 namespace OptionalSpinalCompensationExamples

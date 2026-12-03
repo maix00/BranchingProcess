@@ -1,4 +1,8 @@
-import Probability.Distributions.Stable.Gaussian.Basic
+module
+
+public import Probability.Distributions.Stable.Gaussian.Basic
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped NNReal

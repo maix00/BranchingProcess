@@ -1,4 +1,8 @@
-import Probability.BranchingRandomWalk.Walk.MeasurableEquiv
+module
+
+public import Probability.BranchingRandomWalk.Walk.MeasurableEquiv
+
+@[expose] public section
 
 #check ProbabilityTheory.BranchingRandomWalk.Walk.measurableEquivInitialOptionalIncrements
 #print axioms ProbabilityTheory.BranchingRandomWalk.Walk.measurableEquivInitialOptionalIncrements

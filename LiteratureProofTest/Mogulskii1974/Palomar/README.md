@@ -24,13 +24,19 @@ The preparation branch uses canonical Mathlib fixed at
 The BrownianMotion fork commit changes only its dependency manifest relative to
 `8fd8dc52830cdd07cf9cc8eadd533e284425fa6f`. The canonical Mathlib SHA is publicly
 retrievable; no Mathlib upgrade was made. Root Apache-2.0 LICENSE is present.
-The old `prepare.py` is the initial read-only export experiment, not a release
-packager or a way around whole-source checks.
+The initial export experiment has been removed; the root Lakefile/manifest
+are the single dependency interface. The fixture materializer only creates its
+independent local comparison project.
 
-Remaining release obligations: port the 202 missing module headers with correct
-visibility; migrate CI vendor paths before integrating the dependency layout;
-complete the original research Challenges and model-to-statement adapters;
-validate metadata schema and the Linux sandboxed comparator. Selecting a nested
+The 202 legacy module headers and their visibility/import dependencies have
+been migrated. All 2,228 tracked Lean sources passed the native header audit,
+line cap and symlink checks. Full required checks (193 tests), the 17 independent
+literature checks, and the fixture's v0.4 metadata schema validation passed.
+CI now materializes fixed Git dependencies before restoring their build caches.
+
+Remaining release obligations: complete the original-model research Challenges
+and their proved model adapters, coordinate the BranchProc root/declaration move,
+and obtain official Linux-sandboxed verification. Selecting a nested
 project or naming a thin wrapper does not exempt its substantive source from
 Palomar's whole-repository source requirements.
 

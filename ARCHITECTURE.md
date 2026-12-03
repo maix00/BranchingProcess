@@ -321,3 +321,22 @@ The additive and potential-displacement measurability proofs likewise invoke
 
 Update current responsibilities when ownership changes. Record historical reasons
 in an audit rather than appending another dated narrative to this file.
+
+## Dependency and public-entry migration
+
+The Palomar preparation branch replaces both Vendor gitlinks by public fixed Git
+requirements: canonical Mathlib and the compatible BrownianMotion fork, at the
+unchanged revisions in `lake-manifest.json`. Native Lake package checkouts live
+below `.lake/packages`; CI reads cache identities from the committed manifest
+before checkout. The coordinated `BranchProc` module/declaration migration is
+planned in [the module migration plan](docs/development/BRANCHPROC_MODULE_MIGRATION.md)
+and has not yet moved production files. The normative naming policy has one owner
+in the module conventions. Result verification projects remain with their
+bibliographic owners; they do not own duplicate production mathematics.
+
+The dependency provenance audit matched the canonical Mathlib commit's tree
+`6af598a89f622a3e57de7d0006101917a643308d` against the local pinned checkout.
+BrownianMotion's upstream parent `8fd8dc52830cdd07cf9cc8eadd533e284425fa6f`
+(tree `a2ee02b3a1c68ca34faf795aca65c6268d4f1ff6`) is publicly available in
+`RemyDegenne/brownian-motion`; its difference to the pinned fork commit is
+exactly `lake-manifest.json`, not Lean mathematics. License remains Apache-2.0.

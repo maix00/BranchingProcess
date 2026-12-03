@@ -1,5 +1,9 @@
-import Probability.BranchingRandomWalk.Walk.Path.Law
-import Probability.BranchingRandomWalk.Walk.Path.Scaling
+module
+
+public import Probability.BranchingRandomWalk.Walk.Path.Law
+public import Probability.BranchingRandomWalk.Walk.Path.Scaling
+
+@[expose] public section
 
 /-!
 # Tests for full random-walk path-law conversion

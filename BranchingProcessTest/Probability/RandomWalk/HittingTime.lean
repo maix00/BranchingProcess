@@ -1,4 +1,8 @@
-import Probability.Process.HittingTime.Declarations
+module
+
+public import Probability.Process.HittingTime.Declarations
+
+@[expose] public section
 
 open MeasureTheory
 

@@ -1,4 +1,10 @@
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Rate.Lower.Limit
+module
+
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.EscapeRateLowerBound
+
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Rate.Lower.Limit
+
+@[expose] public section
 
 #print axioms ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_openHorizontalTubeProbability_ge_exp_of_stableEscapeRate
 #print axioms ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.stableEscapeRate_liminf_lower

@@ -1,5 +1,11 @@
-import Probability.BranchingRandomWalk.Step.PointMeasure.Basic
-import Probability.BranchingRandomWalk.Step.PointMeasure.Process
+module
+
+import all MeasureTheory.Measure.Finite.OnFamily
+
+public import Probability.BranchingRandomWalk.Step.PointMeasure.Basic
+public import Probability.BranchingRandomWalk.Step.PointMeasure.Process
+
+@[expose] public section
 
 noncomputable section
 
@@ -66,4 +72,4 @@ private def noChildren : StepPresentation Unit Empty Empty where
   measurable_displace := by intro i; nomatch i
 
 example : ProbabilityTheory.PointProcess Unit Empty ∅ :=
-  noChildren.toPointProcess ∅ (by intro ω s hs; cases hs)
+  noChildren.toPointProcess ∅ (by intro ω; unfold MeasureTheory.IsFiniteOnFamily; intro s hs; cases hs)

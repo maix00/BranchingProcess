@@ -1,4 +1,8 @@
-import Probability.Process.RandomWalk.FunctionalLimit.Normal.PathLimit.Brownian
+module
+
+public import Probability.Process.RandomWalk.FunctionalLimit.Normal.PathLimit.Brownian
+
+@[expose] public section
 
 /-!
 # Brownian realization axiom checks

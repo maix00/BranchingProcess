@@ -1,6 +1,10 @@
-import Probability.BranchingRandomWalk.Selection.NSelection.Law.Affine
-import Combinatorics.UlamHarris.Order
-import Mathlib.Tactic.NormNum
+module
+
+public import Probability.BranchingRandomWalk.Selection.NSelection.Law.Affine
+public import Combinatorics.UlamHarris.Order
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 open Combinatorics.Branching Combinatorics.UlamHarris
 open ProbabilityTheory.BranchingRandomWalk MeasureTheory

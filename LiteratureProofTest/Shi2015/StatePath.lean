@@ -4,10 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.BranchingProcess.Spine.Tree.Observation
-import Probability.BranchingProcess.Spine.StateChain
-import Probability.Process.Markov.Trajectory
-import Probability.Kernel.IonescuTulcea.Map
+module
+
+public import Probability.BranchingProcess.Spine.Tree.Observation
+public import Probability.BranchingProcess.Spine.StateChain
+public import Probability.Process.Markov.Trajectory
+public import Probability.Kernel.IonescuTulcea.Map
+
+@[expose] public section
 
 /-!
 # Preserved harmonic state-path identification (advisory)

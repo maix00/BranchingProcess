@@ -1,4 +1,8 @@
-import Probability.Process.RandomWalk.Path.Skorokhod.Oscillation.Partition
+module
+
+public import Probability.Process.RandomWalk.Path.Skorokhod.Oscillation.Partition
+
+@[expose] public section
 
 #print axioms
   ProbabilityTheory.RandomWalk.normalizedStepCadlagPathIcc_oscillationBoundedOnStepPartition

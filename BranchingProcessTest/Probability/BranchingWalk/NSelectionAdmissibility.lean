@@ -1,6 +1,10 @@
-import MeasureTheory.Selection.NSelection.Totalized
-import Mathlib.Basic.Real.Basic
-import Combinatorics.BranchingWalk.Step.Basic
+module
+
+public import MeasureTheory.Selection.NSelection.Totalized
+public import Mathlib.Basic.Real.Basic
+public import Combinatorics.BranchingWalk.Step.Basic
+
+@[expose] public section
 
 /-!
 # Regression tests for infinite first-N selection

@@ -1,6 +1,13 @@
-import Order.Interval.RationalGrid.Basic
-import Order.Interval.RationalGrid.Interval
-import Order.Interval.RationalCoordinate.UnitInterval
+module
+
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Finset.Insert
+
+public import Order.Interval.RationalGrid.Basic
+public import Order.Interval.RationalGrid.Interval
+public import Order.Interval.RationalCoordinate.UnitInterval
+
+@[expose] public section
 
 open UniformGrid
 

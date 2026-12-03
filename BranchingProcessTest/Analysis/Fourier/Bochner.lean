@@ -1,4 +1,8 @@
-import Analysis.Fourier.Bochner.Theorem
+module
+
+public import Analysis.Fourier.Bochner.Theorem
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 

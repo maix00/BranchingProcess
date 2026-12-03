@@ -1,4 +1,8 @@
-import Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Coupling
+module
+
+public import Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Coupling
+
+@[expose] public section
 open Combinatorics.Branching
 open _root_.Combinatorics.Selection.NSelection
 open ProbabilityTheory.BranchingRandomWalk.Selection.NSelection

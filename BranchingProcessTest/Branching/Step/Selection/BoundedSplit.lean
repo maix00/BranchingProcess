@@ -1,4 +1,8 @@
-import Probability.BranchingRandomWalk.Step.Selection.BoundedSplit
+module
+
+public import Probability.BranchingRandomWalk.Step.Selection.BoundedSplit
+
+@[expose] public section
 
 /-!
 # Axiom audit for bounded edges at first-or-below-potential splits

@@ -4,8 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Sequence.IID.GeometricReward.FirstMoment
-import Probability.Sequence.IID.GeometricReward.ExponentialTransform
+module
+
+public import Probability.Sequence.IID.GeometricReward.FirstMoment
+public import Probability.Sequence.IID.GeometricReward.ExponentialTransform
+
+@[expose] public section
 
 /-!
 # Axiom audit for iid geometric-trial moment identities

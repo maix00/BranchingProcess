@@ -1,4 +1,10 @@
-import Probability.Distributions.Stable.CharacteristicFunction.Modulus
+module
+
+public import MeasureTheory.Measure.CharacteristicFunction.Nondegenerate
+
+public import Probability.Distributions.Stable.CharacteristicFunction.Modulus
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 

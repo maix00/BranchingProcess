@@ -1,4 +1,8 @@
-import Probability.Distributions.Moments.Truncated.TailIntegral
+module
+
+public import Probability.Distributions.Moments.Truncated.TailIntegral
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped Topology

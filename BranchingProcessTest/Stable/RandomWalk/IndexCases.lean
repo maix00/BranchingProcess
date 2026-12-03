@@ -1,4 +1,8 @@
-import Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLimit.RandomWalk
+module
+
+public import Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLimit.RandomWalk
+
+@[expose] public section
 
 #print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendsto_normalizedStepPathLaw_of_index_lt_one
 #print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendsto_normalizedStepPathLaw_of_index_one

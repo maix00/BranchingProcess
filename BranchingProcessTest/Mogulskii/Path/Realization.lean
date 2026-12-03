@@ -1,4 +1,8 @@
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Path.Realization
+module
+
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Path.Realization
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory
 open ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability

@@ -1,4 +1,8 @@
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.TerminalLeft.Basic
+module
+
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.TerminalLeft.Basic
+
+@[expose] public section
 
 /-!
 # Axiom audit for the Gaussian stable-process bridge

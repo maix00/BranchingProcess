@@ -1,4 +1,8 @@
-import Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.WalkGrid
+module
+
+public import Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.WalkGrid
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory
 open ProbabilityTheory.RandomWalk.FunctionalLimit.Stable

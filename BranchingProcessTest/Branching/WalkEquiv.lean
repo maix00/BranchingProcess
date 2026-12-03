@@ -1,4 +1,8 @@
-import Combinatorics.BranchingWalk.Walk.Equiv
+module
+
+public import Combinatorics.BranchingWalk.Walk.Equiv
+
+@[expose] public section
 
 /-!
 # Tests for the singleton-walk encoding

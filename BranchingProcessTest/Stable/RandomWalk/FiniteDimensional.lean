@@ -4,8 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.RandomWalk.FunctionalLimit.Stable.FiniteDimensional
-import Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.EndpointGrid
+module
+
+public import Probability.Process.RandomWalk.FunctionalLimit.Stable.FiniteDimensional
+public import Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.EndpointGrid
+
+@[expose] public section
 
 #print axioms ProbabilityTheory.RandomWalk.FunctionalLimit.Stable.tendstoInDistribution_endpoints_of_stableClock
 

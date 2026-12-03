@@ -1,4 +1,8 @@
-import Analysis.Fourier.PositiveDefinite
+module
+
+public import Analysis.Fourier.PositiveDefinite
+
+@[expose] public section
 
 open Complex ComplexConjugate
 

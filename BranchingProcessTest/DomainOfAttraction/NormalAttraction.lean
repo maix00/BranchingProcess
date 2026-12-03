@@ -1,6 +1,10 @@
-import Probability.Distributions.Stable.Attraction.Norming.SpecialCases.IndexTwo
-import Probability.Distributions.Stable.Attraction.Normal.Basic
-import Probability.Distributions.Stable.Attraction.Normal.CharacteristicTail
+module
+
+public import Probability.Distributions.Stable.Attraction.Norming.SpecialCases.IndexTwo
+public import Probability.Distributions.Stable.Attraction.Normal.Basic
+public import Probability.Distributions.Stable.Attraction.Normal.CharacteristicTail
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory
 open scoped Topology

@@ -1,5 +1,9 @@
-import Probability.BranchingRandomWalk.Law
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+module
+
+public import Probability.BranchingRandomWalk.Law
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+
+@[expose] public section
 
 /-!
 # Arbitrary branching-walk laws need not branch independently

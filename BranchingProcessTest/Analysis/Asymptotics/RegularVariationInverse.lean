@@ -1,4 +1,8 @@
-import Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Inverse
+module
+
+public import Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Inverse
+
+@[expose] public section
 
 open Filter MeasureTheory
 open scoped Topology

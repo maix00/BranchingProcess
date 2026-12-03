@@ -1,4 +1,8 @@
-import Probability.Sequence.IID.Law
+module
+
+public import Probability.Sequence.IID.Law
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 

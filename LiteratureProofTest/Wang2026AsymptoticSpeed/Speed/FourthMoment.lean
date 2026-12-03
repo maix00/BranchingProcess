@@ -1,8 +1,12 @@
-import LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.RestartSecondMoment
-import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.SpeedLowerBound
-import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Lemmas.LowerBound
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
-import LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.Lemmas.RemainingHorizon
+module
+
+public import LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.RestartSecondMoment
+public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.SpeedLowerBound
+import all Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Lemmas.LowerBound
+public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.LogarithmicScales
+import all LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.Lemmas.RemainingHorizon
+
+@[expose] public section
 
 /-!
 # Original fourth-moment proof of the speed limit
@@ -40,7 +44,7 @@ open Combinatorics.Branching Combinatorics.UlamHarris
 open EndpointDeviation ProbabilityTheory.BranchingRandomWalk.Spine
 open Combinatorics.Branching.Step.FiniteSelection
 open ProbabilityTheory.BranchingRandomWalk.Coupling
-open SelectedPath SelectedPath.GrowthTrial SelectedPath.Completion.Lemmas
+open SelectedPath SelectedPath.GrowthTrial
 
 local notation "Ωf" => RootIndexed.StepField (ℕ ⊕ ℕ) ℕ ℝ
 local notation "𝔽" => RootIndexed.stepFiltration (Root := ℕ ⊕ ℕ) (α := ℕ) (X := ℝ)

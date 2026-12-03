@@ -1,4 +1,8 @@
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.TerminalLeft.InnerOuter
+module
+
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.TerminalLeft.InnerOuter
+
+@[expose] public section
 
 #check ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.existsUnique_inner_outer_log_probability_ratio_of_hasVanishingEnergyGapApproximation_of_source_index_two_of_brownian_explicit
 #print axioms ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.existsUnique_inner_outer_log_probability_ratio_of_hasVanishingEnergyGapApproximation_of_source_index_two_of_brownian_explicit

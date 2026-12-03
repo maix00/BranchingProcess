@@ -1,4 +1,8 @@
-import Probability.Distributions.Stable.Attraction.Norming.Rescaling.Compatibility
+module
+
+public import Probability.Distributions.Stable.Attraction.Norming.Rescaling.Compatibility
+
+@[expose] public section
 
 /-! Public API checks for the inverse Tauberian chain from stable attraction
 to tails and truncated second moments. Intermediate positivity, Potter

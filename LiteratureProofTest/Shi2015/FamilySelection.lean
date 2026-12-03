@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.BranchingProcess.Spine.Family.Marginals
+module
+
+public import Probability.BranchingProcess.Spine.Family.Marginals
+
+@[expose] public section
 
 /-!
 # Preserved harmonic child-support argument (advisory)

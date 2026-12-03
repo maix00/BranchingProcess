@@ -1,4 +1,8 @@
-import Probability.Distributions.Moments.Truncated.RegularVariation
+module
+
+public import Probability.Distributions.Moments.Truncated.RegularVariation
+
+@[expose] public section
 
 #print axioms ProbabilityTheory.tendsto_rescaledSecondTailRatio_of_slowVariation
 #print axioms ProbabilityTheory.tendsto_secondTailRatio_of_slowlyVarying_truncatedSecondMoment

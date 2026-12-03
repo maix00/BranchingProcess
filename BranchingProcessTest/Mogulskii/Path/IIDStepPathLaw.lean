@@ -1,4 +1,8 @@
-import Probability.Process.RandomWalk.Path.Skorokhod.TerminalLeft.Basic
+module
+
+public import Probability.Process.RandomWalk.Path.Skorokhod.TerminalLeft.Basic
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open ProbabilityTheory.RandomWalk

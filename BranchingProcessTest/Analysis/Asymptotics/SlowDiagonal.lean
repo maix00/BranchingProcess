@@ -1,4 +1,9 @@
-import Analysis.Asymptotics.Sequence.SlowDiagonal
+module
+
+public import Order.Filter.SlowDiagonal
+public import Analysis.Asymptotics.Sequence.SlowDiagonal
+
+@[expose] public section
 
 open Filter
 

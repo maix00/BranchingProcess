@@ -1,4 +1,8 @@
-import MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Energy
+module
+
+public import MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Energy
+
+@[expose] public section
 
 open MeasureTheory
 open Skorokhod.PathClass.StepCorridor

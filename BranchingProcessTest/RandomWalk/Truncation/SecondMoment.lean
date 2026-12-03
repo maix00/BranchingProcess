@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.RandomWalk.Path.Truncation.Maximal.SecondMoment
+module
+
+public import Probability.Process.RandomWalk.Path.Truncation.Maximal.SecondMoment
+
+@[expose] public section
 
 /-!
 # Infinite-variance truncation estimate API checks

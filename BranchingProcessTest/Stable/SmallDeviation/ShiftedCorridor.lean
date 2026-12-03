@@ -1,4 +1,8 @@
-import Probability.Process.Stable.SmallDeviation.ShiftedCorridor
+module
+
+public import Probability.Process.Stable.SmallDeviation.ShiftedCorridor
+
+@[expose] public section
 
 #check ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_corridor_ratio_of_cdf
 #check ProbabilityTheory.IsStableLevyProcess.eventually_one_sub_le_log_corridor_ratio_of_measure_Iio_zero

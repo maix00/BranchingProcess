@@ -4,9 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.BranchingRandomWalk.Population.Processes.StepSelection.SplitSchedule.Field.Iteration
-import Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.Coupling
-import Probability.BranchingRandomWalk.Selection.Coupling.StepSelection
+module
+
+public import Probability.BranchingRandomWalk.Population.Processes.StepSelection.SplitSchedule.Field.Iteration
+public import Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.Coupling
+public import Probability.BranchingRandomWalk.Selection.Coupling.StepSelection
+
+@[expose] public section
 
 /-!
 # Spatial realization of an iterated split pool

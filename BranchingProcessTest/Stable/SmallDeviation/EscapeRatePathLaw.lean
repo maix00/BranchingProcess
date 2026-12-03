@@ -1,4 +1,8 @@
-import Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Transfer
+module
+
+public import Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Transfer
+
+@[expose] public section
 
 open MeasureTheory
 open scoped NNReal

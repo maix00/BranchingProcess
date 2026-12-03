@@ -1,4 +1,8 @@
-import Probability.Independence.Integration.IndependentUpperBound
+module
+
+public import Probability.Independence.Integration.IndependentUpperBound
+
+@[expose] public section
 
 /- Axiom audit for the independent-upper-bound endpoint expectation bound. -/
 #print axioms

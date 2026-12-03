@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.RandomWalk.Path.Truncation.Normalized
+module
+
+public import Probability.Process.RandomWalk.Path.Truncation.Normalized
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open ProbabilityTheory.RandomWalk

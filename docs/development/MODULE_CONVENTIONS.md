@@ -2,6 +2,27 @@
 
 This is normative detail linked from CONTRIBUTING, not a historical audit.
 
+## Package, module roots and owned declarations
+
+The Lake package remains `BranchingProcess`. The coordinated module-root
+migration targets `BranchProc` and its eight mathematical subtrees, with a
+`BranchProc.lean` entry. Apply that move only after the shared proof checkpoint;
+see [the migration plan](BRANCHPROC_MODULE_MIGRATION.md).
+
+Library-added public mathematical declarations use the `BranchProc` namespace
+prefix, including extensions currently located in natural Mathlib namespaces.
+An external interface that genuinely requires a particular fully qualified name
+is an explicit, documented exception; convenient dot notation alone does not
+justify an exception. Do not modify Mathlib or add compatibility aliases to evade
+this boundary. Existing declarations require a reviewed rename map, with all
+callers, dot notation, downstream imports and axiom records migrated together.
+The physical module map and mathematical declaration map are independent.
+
+All tracked Lean sources, including tests and tools, use `module`. Public
+interfaces explicitly export their mathematical imports; expose definition
+bodies when public computation or definitional equalities require it. Import
+proof support with `import all` rather than re-exporting it.
+
 ## Lean module headers and mathematical references
 
 Each Lean module docstring must begin with a list of its public theorem
@@ -70,11 +91,8 @@ belong to the entry module's exposed interface. Keep cross-file proof helpers
 in `Lemmas/` as ordinary `lemma` declarations, not `public lemma` or
 `theorem`. For files using Lean's `module` syntax, the direct proof caller
 should use `import all` for that helper module, never `public import`; this
-allows access to proof support without re-exporting it downstream. Legacy
-files without `module` syntax cannot use the `all` import modifier, and a
-module-syntax file cannot import a legacy module. Until that whole dependency
-chain is migrated together, keep both files in the legacy syntax and use plain
-`import` for the helper. Do not add `module` solely to obtain `import all`.
+allows access to proof support without re-exporting it downstream. Migrate a legacy dependency chain together and preserve its original public
+interface; do not leave a module-syntax caller depending on legacy syntax.
 If a result needs to be available as a public declaration, move it outside
 `Lemmas/` to its mathematical subject. A helper module may import earlier
 steps in its own proof chain; those imports do not make the earlier steps

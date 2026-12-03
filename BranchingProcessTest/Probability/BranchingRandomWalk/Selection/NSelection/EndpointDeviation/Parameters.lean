@@ -4,7 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.Parameters
+module
+
+public import Mathlib.Tactic.NormNum
+
+public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.Parameters
+
+@[expose] public section
 #print axioms
   ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.exists_endpoint_deviation_parameters
 

@@ -4,15 +4,19 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.BranchingRandomWalk.Genealogy.Exploration.IndependentSubtreeIntegration
-import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Lineage
-import Probability.BranchingRandomWalk.Population.Processes.StepSelection.SplitTime.Basic
-import Probability.BranchingRandomWalk.Population.Processes.StepSelection.SplitTime.BranchingProperty
-import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Basic
-import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Roots
-import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Lineage
-import Probability.BranchingRandomWalk.Genealogy.Exploration.Abstract.StoppingSubtreeVector.Factorization
-import Probability.Process.HittingTime.Examples.Lookahead
+module
+
+public import Probability.BranchingRandomWalk.Genealogy.Exploration.IndependentSubtreeIntegration
+public import Probability.BranchingRandomWalk.Genealogy.RootIndexed.Lineage
+public import Probability.BranchingRandomWalk.Population.Processes.StepSelection.SplitTime.Basic
+public import Probability.BranchingRandomWalk.Population.Processes.StepSelection.SplitTime.BranchingProperty
+public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Basic
+public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Roots
+public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Lineage
+public import Probability.BranchingRandomWalk.Genealogy.Exploration.Abstract.StoppingSubtreeVector.Factorization
+public import Probability.Process.HittingTime.Examples.Lookahead
+
+@[expose] public section
 
 /-!
 # Pre-sampled lineage API checks

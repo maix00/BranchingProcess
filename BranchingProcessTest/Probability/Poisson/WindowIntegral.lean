@@ -1,4 +1,8 @@
-import Probability.RandomMeasure.Poisson.Integration.WindowIntegral
+module
+
+public import Probability.RandomMeasure.Poisson.Integration.WindowIntegral
+
+@[expose] public section
 
 #check ProbabilityTheory.hasSum_pieceSum_poissonRandomMeasure
 #check ProbabilityTheory.integral_poissonRandomMeasure_eq_tsum_pieceSum

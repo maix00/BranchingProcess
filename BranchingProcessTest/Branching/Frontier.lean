@@ -1,5 +1,9 @@
-import Combinatorics.BranchingWalk.Selection.NSelection.Walk.Frontier
-import Mathlib.Data.EReal.Inv
+module
+
+public import Combinatorics.BranchingWalk.Selection.NSelection.Walk.Frontier
+public import Mathlib.Data.EReal.Inv
+
+@[expose] public section
 
 open Combinatorics.Branching
 

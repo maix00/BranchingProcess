@@ -1,4 +1,8 @@
-import Probability.Sequence.ExponentialSeries
+module
+
+public import Probability.Sequence.ExponentialSeries
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 open scoped Topology

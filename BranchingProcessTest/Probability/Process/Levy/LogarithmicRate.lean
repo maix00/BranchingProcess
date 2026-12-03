@@ -4,9 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate
-import Probability.MeasureTheory.Asymptotics.LogarithmicRate
-import Probability.Distributions.Gaussian.Interval
+module
+
+public import Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate
+public import Probability.MeasureTheory.Asymptotics.LogarithmicRate
+public import Probability.Distributions.Gaussian.Interval
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory
 open scoped Topology NNReal ENNReal

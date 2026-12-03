@@ -1,4 +1,8 @@
-import MeasureTheory.Measure.Decomposition.DensityRatio
+module
+
+public import MeasureTheory.Measure.Decomposition.DensityRatio
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

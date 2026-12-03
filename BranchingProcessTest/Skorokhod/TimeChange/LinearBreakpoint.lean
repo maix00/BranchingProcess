@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Topology.Cadlag.Skorokhod.TimeChange.Breakpoint
+module
+
+public import Topology.Cadlag.Skorokhod.TimeChange.Breakpoint
+
+@[expose] public section
 
 #print axioms Skorokhod.TimeChange.linearBreakpoint
 #print axioms Skorokhod.TimeChange.linearBreakpoint_distortion_le_abs

@@ -1,4 +1,8 @@
-import Probability.Process.RandomWalk.Path.Truncation.Maximal.Basic
+module
+
+public import Probability.Process.RandomWalk.Path.Truncation.Maximal.Basic
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open ProbabilityTheory.RandomWalk

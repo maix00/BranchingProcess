@@ -131,3 +131,14 @@ checks, and `--scope literature` for reference proofs. JSON reports retain the
 actual commit, dirty state, toolchain, commands, measured wall/child CPU times
 and exit status. Successful finite checks do not extend a theorem's hypotheses
 or close a different source-level obligation.
+
+## Independent result packaging
+
+The formal Palomar targets are the original-model noncentered L¹ endpoint and
+speed results, contingent on their actual public Lean theorems. The existing
+Mogulskii continuous-corridor comparator is a local pipeline fixture only. It does
+not certify the broader research statements or a pathwise/uniform-time limit.
+See `LiteratureProofTest/Wang2026AsymptoticSpeed/Palomar/README.md` for the precise
+pending adapter boundary; keep that boundary distinct from mathematical theorem
+completion. Fixed Git dependencies and module headers are packaging work, not
+stronger mathematical claims.

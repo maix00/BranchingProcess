@@ -4,9 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.RandomWalk.SmallDeviation.Drawdown.FiniteVarianceUpper.Theorems
-import Analysis.Asymptotics.Scale.Block.Length
-import Probability.Process.RandomWalk.Path.Block.Oscillation
+module
+
+public import Probability.Process.RandomWalk.SmallDeviation.Drawdown.FiniteVarianceUpper.Theorems
+public import Analysis.Asymptotics.Scale.Block.Length
+public import Probability.Process.RandomWalk.Path.Block.Oscillation
+
+@[expose] public section
 
 /-!
 # Axiom audit for drawdown and path-segment lemmas

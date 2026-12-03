@@ -1,5 +1,9 @@
-import Probability.RandomMeasure.Poisson.Integration.Integral
-import Probability.RandomMeasure.Poisson.Integration.Campbell
+module
+
+public import Probability.RandomMeasure.Poisson.Integration.Integral
+public import Probability.RandomMeasure.Poisson.Integration.Campbell
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

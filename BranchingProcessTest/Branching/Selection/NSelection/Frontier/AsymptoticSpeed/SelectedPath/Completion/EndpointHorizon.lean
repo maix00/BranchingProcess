@@ -1,4 +1,8 @@
-import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.Horizon
+module
+
+public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.Horizon
+
+@[expose] public section
 
 /-!
 # Axiom audit for the restart endpoint at a random horizon

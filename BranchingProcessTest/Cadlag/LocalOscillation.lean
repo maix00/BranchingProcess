@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Topology.Cadlag.Oscillation
+module
+
+public import Topology.Cadlag.Oscillation
+
+@[expose] public section
 
 example {T E : Type*} [LinearOrder T]
     [PseudoMetricSpace T] [PseudoMetricSpace E] {f : T → E}

@@ -20,24 +20,30 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
         with:
-          submodules: recursive
           fetch-depth: 0
+
+      - name: Prepare pinned Lean workspace
+        id: workspace
+        uses: ./.github/actions/prepare-lean
+        with:
+          category: required
+
 
       - name: Identify the pinned Mathlib revision
         id: mathlib-revision
-        run: echo "sha=$(git -C Vendor/Mathlib rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        run: echo "sha=$(git -C .lake/packages/mathlib rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       # The Mathlib cache service has no matching artifact set for this pinned source
       # tree. lean-action caches the root .lake directory, while this path belongs to
-      # the Mathlib submodule and needs its own stable cache.
+      # the Mathlib Git dependency and needs its own stable cache.
       - name: Restore the Mathlib build cache
         id: mathlib-build-cache
         uses: actions/cache/restore@v5
         with:
-          path: Vendor/Mathlib/.lake/build
-          key: mathlib-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'Vendor/Mathlib/lean-toolchain') }}-${{ steps.mathlib-revision.outputs.sha }}
+          path: .lake/packages/mathlib/.lake/build
+          key: mathlib-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', '.lake/packages/mathlib/lean-toolchain') }}-${{ steps.mathlib-revision.outputs.sha }}
           restore-keys: |
-            mathlib-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'Vendor/Mathlib/lean-toolchain') }}-
+            mathlib-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', '.lake/packages/mathlib/lean-toolchain') }}-
 
       # A pull_request run cannot restore a cache saved by a push to its head
       # branch. Transfer the build through a short-lived artifact from preflight.
@@ -51,7 +57,7 @@ jobs:
         uses: actions/github-script@v9
         with:
           script: |
-            const artifactName = `mathlib-build-${{ hashFiles('lean-toolchain', 'Vendor/Mathlib/lean-toolchain') }}-${{ steps.mathlib-revision.outputs.sha }}`;
+            const artifactName = `mathlib-build-${{ hashFiles('lean-toolchain', '.lake/packages/mathlib/lean-toolchain') }}-${{ steps.mathlib-revision.outputs.sha }}`;
             const owner = context.repo.owner;
             const repo = context.repo.repo;
             const repoFullName = `${owner}/${repo}`;
@@ -104,15 +110,9 @@ jobs:
       - name: Restore the Mathlib build files
         if: steps.mathlib-build-artifact.outputs.run-id != ''
         run: |
-          mkdir -p Vendor/Mathlib/.lake
+          mkdir -p .lake/packages/mathlib/.lake
           tar --zstd -xf "$RUNNER_TEMP/mathlib-build-artifact/mathlib-build.tar.zst" \
-            -C Vendor/Mathlib/.lake
-
-      - name: Prepare pinned Lean workspace
-        id: workspace
-        uses: ./.github/actions/prepare-lean
-        with:
-          category: required
+            -C .lake/packages/mathlib/.lake
 
       - name: Unified required checks
         id: checks
@@ -150,21 +150,21 @@ jobs:
         if: success() && steps.mathlib-build-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v5
         with:
-          path: Vendor/Mathlib/.lake/build
-          key: mathlib-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'Vendor/Mathlib/lean-toolchain') }}-${{ steps.mathlib-revision.outputs.sha }}
+          path: .lake/packages/mathlib/.lake/build
+          key: mathlib-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', '.lake/packages/mathlib/lean-toolchain') }}-${{ steps.mathlib-revision.outputs.sha }}
 
       - name: Package Mathlib build files for PR runs
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/preflight'
         run: |
           set -o pipefail
-          tar -cf - -C Vendor/Mathlib/.lake build \
+          tar -cf - -C .lake/packages/mathlib/.lake build \
             | zstd -T0 -3 -o "$RUNNER_TEMP/mathlib-build.tar.zst"
 
       - name: Upload the short-lived Mathlib build artifact
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/preflight'
         uses: actions/upload-artifact@v7
         with:
-          name: mathlib-build-${{ hashFiles('lean-toolchain', 'Vendor/Mathlib/lean-toolchain') }}-${{ steps.mathlib-revision.outputs.sha }}
+          name: mathlib-build-${{ hashFiles('lean-toolchain', '.lake/packages/mathlib/lean-toolchain') }}-${{ steps.mathlib-revision.outputs.sha }}
           path: ${{ runner.temp }}/mathlib-build.tar.zst
           if-no-files-found: error
           retention-days: 1

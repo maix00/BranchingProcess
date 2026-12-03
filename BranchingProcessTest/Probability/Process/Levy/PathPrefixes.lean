@@ -4,11 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.Levy.PathLaw.TerminalLeft
-import Probability.Process.Levy.Regularity
-import Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate
-import Topology.Order.FloorCadlag
-import Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Range
+module
+
+public import Mathlib.Data.Real.Basic
+
+public import Probability.Process.Levy.PathLaw.TerminalLeft
+public import Probability.Process.Levy.Regularity
+public import Probability.Process.Levy.DomainOfAttraction.Corridor.LogarithmicRate
+public import Topology.Order.FloorCadlag
+public import Probability.Process.Path.PathClass.StepCorridor.Probability.Partition.Range
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory Skorokhod Set
 open ProbabilityTheory.Process.Path.PathClass.StepCorridor.Probability
@@ -84,7 +90,7 @@ example : ∃ f : CadlagPath unitInterval ℝ, ∃ r : unitInterval,
     have hz : ⌊(u : ℝ)⌋₊ = 0 := Nat.floor_eq_zero.mpr hult
     change (0 : ℝ) = (⌊2 * ((1 / 2 : ℝ) * (u : ℝ))⌋₊ : ℝ)
     rw [show (2 : ℝ) * (1 / 2 * (u : ℝ)) = u by ring, hz]
-    rfl
+    norm_num
   have hb : (⊥ : unitInterval) < ⊤ := by norm_num [unitInterval]
   have hlim := leftLim_eq_of_tendsto
     (h := nhdsLT_neBot_of_exists_lt ⟨⊥, hb⟩) hleft

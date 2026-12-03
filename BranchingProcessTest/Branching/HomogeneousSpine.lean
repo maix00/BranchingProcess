@@ -1,7 +1,11 @@
-import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Survival
-import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Examples
-import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Convergence.Criterion
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Survival
+public import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Examples
+public import Probability.BranchingProcess.Spine.LocalBias.Homogeneous.Convergence.Criterion
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching
 open ProbabilityTheory.BranchingProcess.Spine

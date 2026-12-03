@@ -29,8 +29,9 @@ and the evidence used to verify them.
 Follow the normative [module, namespace and citation conventions](docs/development/MODULE_CONVENTIONS.md).
 In particular:
 
-- Namespaces describe mathematical objects and their actual owners; directories
-  alone do not create namespaces. Avoid redundant prefixes and compatibility names.
+- Public declarations follow the `BranchProc` ownership and exception policy in
+  the module conventions. Directories alone do not create namespaces; retain no
+  compatibility names.
 - Headers inventory exact public declarations and explain their mathematics with
   formulas. Cite the full work and exact source result, not “the paper” or “the
   thesis”; use displayed source numbering and never LaTeX source labels in Lean.
@@ -96,3 +97,8 @@ Do not describe conditional results as unconditional theorems. Keep dependency
 pins coherent; commit neither `.lake/` products nor generated check reports.
 
 Contributions are distributed under the Apache License 2.0; see [LICENSE](LICENSE).
+
+Palomar preparation follows the independent-result section of the verification
+guide. Keep mathematical source authorship distinct from formalization authorship,
+disclose AI assistance and actual review status, and preserve verifiable sources.
+A successful local build does not certify official registry acceptance.

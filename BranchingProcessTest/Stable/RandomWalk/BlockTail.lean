@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.RandomWalk.FunctionalLimit.Stable.Tightness.BlockTail
+module
+
+public import Probability.Process.RandomWalk.FunctionalLimit.Stable.Tightness.BlockTail
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory
 open ProbabilityTheory.RandomWalk

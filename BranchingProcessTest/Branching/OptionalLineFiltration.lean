@@ -1,8 +1,12 @@
-import Probability.Process.Tree.Line.ConditionalExpectation
-import Probability.Process.Tree.Line.Pasting
-import Probability.BranchingProcess.State.StrongBranching
-import Mathlib.MeasureTheory.MeasurableSpace.Instances
-import Mathlib.Probability.Martingale.Convergence
+module
+
+public import Probability.Process.Tree.Line.ConditionalExpectation
+public import Probability.Process.Tree.Line.Pasting
+public import Probability.BranchingProcess.State.StrongBranching
+public import Mathlib.MeasureTheory.MeasurableSpace.Instances
+public import Mathlib.Probability.Martingale.Convergence
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory ProbabilityTheory.Tree Combinatorics.UlamHarris Filter
 

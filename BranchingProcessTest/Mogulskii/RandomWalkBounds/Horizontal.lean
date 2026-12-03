@@ -1,6 +1,10 @@
-import Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Blocks.UpperBound
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Rate.Bounds.Upper
-import Probability.Sequence.IID.Blocks.Consecutive
+module
+
+public import Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Blocks.UpperBound
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Rate.Bounds.Upper
+public import Probability.Sequence.IID.Blocks.Consecutive
+
+@[expose] public section
 #check ProbabilityTheory.iidSequenceLaw_measure_forall_consecutiveBlockEvent
 #check ProbabilityTheory.RandomWalk.measurableSet_blockOscillationLTEvent
 #check ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube.openHorizontalTubeProbability_le_pow_blockOscillationLT_of_blockCover

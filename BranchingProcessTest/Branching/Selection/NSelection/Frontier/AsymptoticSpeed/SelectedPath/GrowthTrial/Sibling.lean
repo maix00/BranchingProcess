@@ -1,7 +1,11 @@
-import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Sibling
-import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Recursive
-import Probability.BranchingRandomWalk.Population.Processes.StepSelection.SplitTime.Finite
-import Probability.BranchingRandomWalk.Step.Selection.BoundedSplit
+module
+
+public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Sibling
+public import Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.Recursive
+public import Probability.BranchingRandomWalk.Population.Processes.StepSelection.SplitTime.Finite
+public import Probability.BranchingRandomWalk.Step.Selection.BoundedSplit
+
+@[expose] public section
 
 /-!
 # Selected-path sibling growth-trial API checks

@@ -1,4 +1,8 @@
-import MeasureTheory.Measure.Convolution.Power
+module
+
+public import MeasureTheory.Measure.Convolution.Power
+
+@[expose] public section
 
 open MeasureTheory
 

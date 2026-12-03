@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Analysis.Asymptotics.RegularVariation.Integral.Basic
+module
+
+public import Analysis.Asymptotics.RegularVariation.Integral.Basic
+
+@[expose] public section
 
 /-!
 # Regular-variation integral asymptotics

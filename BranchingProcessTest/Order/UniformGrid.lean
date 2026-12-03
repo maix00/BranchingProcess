@@ -1,4 +1,10 @@
-import Order.Interval.UniformGrid
+module
+
+public import Mathlib.Algebra.Order.Field.Rat
+
+public import Order.Interval.UniformGrid
+
+@[expose] public section
 
 open UniformGrid
 

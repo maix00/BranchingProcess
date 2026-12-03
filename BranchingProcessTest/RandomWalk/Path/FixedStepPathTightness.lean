@@ -1,4 +1,8 @@
-import Probability.Process.RandomWalk.Path.Skorokhod.Tightness
+module
+
+public import Probability.Process.RandomWalk.Path.Skorokhod.Tightness
+
+@[expose] public section
 
 open MeasureTheory
 

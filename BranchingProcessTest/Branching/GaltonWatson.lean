@@ -3,12 +3,16 @@ Copyright (c) 2026 WANG Yiyang.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
-import Probability.BranchingProcess.GaltonWatson.Generation
-import Probability.BranchingProcess.Offspring.FieldLaw
-import Probability.BranchingProcess.Offspring.PointMeasure
-import Probability.BranchingRandomWalk.Genealogy.GaltonWatson
-import Combinatorics.BranchingWalk.StepField
-import Mathlib.Probability.Independence.InfinitePi
+
+module
+public import Probability.BranchingProcess.GaltonWatson.Generation
+public import Probability.BranchingProcess.Offspring.FieldLaw
+public import Probability.BranchingProcess.Offspring.PointMeasure
+public import Probability.BranchingRandomWalk.Genealogy.GaltonWatson
+public import Combinatorics.BranchingWalk.StepField
+public import Mathlib.Probability.Independence.InfinitePi
+
+@[expose] public section
 
 noncomputable section
 

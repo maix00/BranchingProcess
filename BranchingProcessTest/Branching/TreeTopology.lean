@@ -1,6 +1,10 @@
-import Combinatorics.UlamHarris.Tree.Topology.Metric.Strictness
-import Combinatorics.UlamHarris.Tree.LocallyFinite.ExponentialMetric
-import Mathlib.Data.PNat.Basic
+module
+
+public import Combinatorics.UlamHarris.Tree.Topology.Metric.Strictness
+public import Combinatorics.UlamHarris.Tree.LocallyFinite.ExponentialMetric
+public import Mathlib.Data.PNat.Basic
+
+@[expose] public section
 
 namespace Combinatorics.UlamHarris
 open Combinatorics.UlamHarris.Tree

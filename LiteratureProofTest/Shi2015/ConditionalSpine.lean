@@ -4,8 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.BranchingProcess.Spine.Tree.Density.FiniteGeneration
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.RadonNikodym
+module
+
+public import Probability.BranchingProcess.Spine.Tree.Density.FiniteGeneration
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.RadonNikodym
+
+@[expose] public section
 
 /-!
 # Shi's harmonic conditional-spine argument (advisory)

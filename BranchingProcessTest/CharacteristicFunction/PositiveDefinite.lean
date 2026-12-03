@@ -1,5 +1,9 @@
-import MeasureTheory.Measure.CharacteristicFunction.PositiveDefinite
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import MeasureTheory.Measure.CharacteristicFunction.PositiveDefinite
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Complex ComplexConjugate
 open scoped InnerProductSpace

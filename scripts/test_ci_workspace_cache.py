@@ -60,8 +60,20 @@ class WorkspaceCacheTests(unittest.TestCase):
         source = ACTION.read_text()
         self.assertIn('use-github-cache: false', source)
         self.assertNotIn('actions/cache/save@', source)
-        self.assertIn('Vendor/Mathlib rev-parse HEAD', source)
-        self.assertIn('Vendor/BrownianMotion rev-parse HEAD', source)
+        self.assertIn('dependency-revision.py mathlib', source)
+        self.assertIn('dependency-revision.py BrownianMotion', source)
+
+    def test_git_dependency_checkouts_precede_separate_build_cache_restore(self):
+        action = ACTION.read_text()
+        self.assertLess(action.index('Restore completed workspace build'),
+                        action.index('Materialize pinned Git dependencies'))
+        self.assertIn('run: lake env true', action)
+        for file in ['build.yml', 'literature-proofs.yml', 'pages.yml']:
+            source = (ROOT / '.github/workflows' / file).read_text()
+            self.assertNotIn('submodules: recursive', source)
+            self.assertNotIn('Vendor/', source)
+            self.assertLess(source.index('name: Prepare pinned Lean workspace'),
+                            source.index('name: Identify the pinned Mathlib revision'))
 
     def test_workflows_save_verified_workspaces_after_their_checks(self):
         for file, check_name, category in [

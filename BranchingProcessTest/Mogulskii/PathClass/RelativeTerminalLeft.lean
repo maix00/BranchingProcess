@@ -1,6 +1,10 @@
-import Probability.Process.Path.PathClass.StepCorridor.Probability.Rate.Relative
-import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.TerminalLeft.PathClass.Relative
-import Topology.Cadlag.Skorokhod.Path.TerminalLeft
+module
+
+public import Probability.Process.Path.PathClass.StepCorridor.Probability.Rate.Relative
+public import Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.TerminalLeft.PathClass.Relative
+public import Topology.Cadlag.Skorokhod.Path.TerminalLeft
+
+@[expose] public section
 
 /-!
 # Relative terminal-left Mogul'skii path-class checks

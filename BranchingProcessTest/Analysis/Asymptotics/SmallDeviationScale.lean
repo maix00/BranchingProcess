@@ -1,4 +1,8 @@
-import Analysis.Asymptotics.Scale.Basic
+module
+
+public import Analysis.Asymptotics.Scale.Basic
+
+@[expose] public section
 
 open Filter
 open scoped Topology

@@ -1,6 +1,13 @@
-import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.UpperTail.SpinalWeight
-import Probability.BranchingRandomWalk.Population.Processes.Causal.Path.Survival
-import Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.FamilySelection
+module
+
+public import Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Overflow
+public import Probability.BranchingRandomWalk.Spine.Tube.Corridor.FamilySelection
+
+public import Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.UpperTail.SpinalWeight
+public import Probability.BranchingRandomWalk.Population.Processes.Causal.Path.Survival
+public import Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.FamilySelection
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Combinatorics.Branching Combinatorics.UlamHarris
 open ProbabilityTheory.BranchingRandomWalk ProbabilityTheory.BranchingRandomWalk.Spine

@@ -1,5 +1,9 @@
-import Probability.Process.RandomWalk.FunctionalLimit.FiniteDimensional.IndependentBlocks
-import Probability.Sequence.IID.Blocks.Consecutive
+module
+
+public import Probability.Process.RandomWalk.FunctionalLimit.FiniteDimensional.IndependentBlocks
+public import Probability.Sequence.IID.Blocks.Consecutive
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory
 open ProbabilityTheory.RandomWalk.FunctionalLimit.FiniteDimensional

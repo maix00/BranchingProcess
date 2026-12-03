@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 
-import Probability.Process.Levy.PathContinuity
+module
+
+public import Probability.Process.Levy.PathContinuity
+
+@[expose] public section
 
 /-!
 # Fixed-time continuity of stable Lévy paths

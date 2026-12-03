@@ -1,5 +1,9 @@
-import Probability.Process.HittingTime.ObservableCandidates
-import Probability.Process.Adapted.Recursion
+module
+
+public import Probability.Process.HittingTime.ObservableCandidates
+public import Probability.Process.Adapted.Recursion
+
+@[expose] public section
 
 open MeasureTheory
 
