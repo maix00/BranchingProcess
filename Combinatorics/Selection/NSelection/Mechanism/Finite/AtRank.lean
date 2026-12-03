@@ -42,6 +42,11 @@ the dynamic-value declarations below.
   `Combinatorics.Selection.NSelection.particleAtRankBy_eq_none_iff`,
   which states that it is `none` exactly when $|s|\le k$.
 
+- `Combinatorics.Selection.NSelection.valueAtRankBy?_getD_zero` identifies
+  rank zero with the finite minimum and the stated empty-population fallback.
+- `Combinatorics.Selection.NSelection.rankByEmbedding` embeds a finite population
+  into capacity indices. `mem_range_rankByEmbedding_iff` characterizes the
+  active range, and `valueAtRankBy?_rankByEmbedding` identifies its values.
 - `Combinatorics.Selection.NSelection.valueAtRankBy?` observes a rank as
   an optional value; `valueAtRankBy?_eq_none_iff` records absent ranks, and
   `valueAtRankBy?_eq_of_thresholdCounts` identifies entire ranked observations
@@ -270,6 +275,36 @@ private lemma valueAtRankBy_threshold_bounds
   · rw [hvalue]
     exact hleCard
 
+/-- Rank zero gives the minimum value, with the same fallback on an empty
+population. The value statement is independent of label tie order. -/
+theorem valueAtRankBy?_getD_zero
+    [LinearOrder ι] [LinearOrder Value] (value : ι → Value) (s : Finset ι) (fallback : Value) :
+    (valueAtRankBy? value s 0).getD fallback =
+      if hs : s.Nonempty then s.inf' hs value else fallback := by
+  classical
+  by_cases hs : s.Nonempty
+  · rw [dite_eq_left hs]
+    let r := valueAtRankBy value s fallback 0
+    have hb := valueAtRankBy_threshold_bounds value s fallback rfl (Finset.card_pos.mpr hs)
+    change r = s.inf' hs value
+    apply le_antisymm
+    · have hz : (s.filter fun p => value p < r) = ∅ :=
+        Finset.card_eq_zero.mp (Nat.eq_zero_of_le_zero hb.1)
+      apply Finset.le_inf'
+      intro p hp
+      apply le_of_not_gt
+      intro hlt
+      have hm : p ∈ s.filter (fun p => value p < r) := Finset.mem_filter.mpr ⟨hp, hlt⟩
+      simp [hz] at hm
+    · obtain ⟨p, hp⟩ := Finset.card_pos.mp (lt_of_lt_of_le (by decide : 0 < 1) hb.2)
+      have hp' := Finset.mem_filter.mp hp
+      exact (Finset.inf'_le value hp'.1).trans hp'.2
+  · rw [dite_eq_right hs]
+    have hn : valueAtRankBy? value s 0 = none :=
+      (valueAtRankBy?_eq_none_iff _ _ _).mpr (by simp [Finset.not_nonempty_iff_eq_empty.mp hs])
+    rw [hn]
+    rfl
+
 /-- Finite selections with the same counts below every value threshold have
 the same value at each rank, even when their tie-breaking label orders differ. -/
 theorem valueAtRankBy_eq_of_thresholdCounts
@@ -344,6 +379,42 @@ theorem valueAtRankBy_eq_of_thresholdCounts
             valueAtRankBy valueRight selectedRight fallbackRight i.val).card := hcountRight.symm
         _ ≤ i.val := hcountLeftLe
     omega
+/-- Embed a finite population into a capacity index by its value/label rank. -/
+noncomputable def rankByEmbedding
+    [LinearOrder ι] [LinearOrder Value] (value : ι → Value) (s : Finset ι)
+    {N : ℕ} (hcard : s.card ≤ N) : s ↪ Fin N where
+  toFun p := ⟨rankBy value s p, (rankBy_lt_card_of_mem value p.2).trans_le hcard⟩
+  inj' := fun p q h => Subtype.ext (rankBy_injOn value s p.2 q.2 (congrArg Fin.val h))
+
+/-- Precisely the ranks below the population size are active after embedding. -/
+theorem mem_range_rankByEmbedding_iff
+    [LinearOrder ι] [LinearOrder Value] (value : ι → Value) (s : Finset ι)
+    {N : ℕ} (hcard : s.card ≤ N) (i : Fin N) :
+    i ∈ Set.range (rankByEmbedding value s hcard) ↔ i.val < s.card := by
+  constructor
+  · rintro ⟨p, rfl⟩
+    exact rankBy_lt_card_of_mem value p.2
+  · intro hi
+    have hn : particleAtRankBy value s i.val ≠ none := by
+      intro h
+      have := particleAtRankBy_eq_none_iff.mp h
+      omega
+    obtain ⟨p, hp⟩ := Option.ne_none_iff_exists'.mp hn
+    obtain ⟨hps, hrank⟩ := particleAtRankBy_eq_some_iff.mp hp
+    exact ⟨⟨p, hps⟩, Fin.ext hrank⟩
+
+/-- The optional population vector records each active parent's value at
+its embedded rank. All other ranks are absent by the range characterization. -/
+theorem valueAtRankBy?_rankByEmbedding
+    [LinearOrder ι] [LinearOrder Value] (value : ι → Value) (s : Finset ι)
+    {N : ℕ} (hcard : s.card ≤ N) (p : s) :
+    valueAtRankBy? value s (rankByEmbedding value s hcard p).val = some (value p) := by
+  have h : particleAtRankBy value s (rankBy value s p) = some p.1 :=
+    particleAtRankBy_eq_some_iff.mpr ⟨p.2, rfl⟩
+  change Option.map value (particleAtRankBy value s (rankBy value s p)) = some (value p)
+  rw [h]
+  rfl
+
 /-- Equal finite sizes and threshold counts identify optional ranked values,
 including absent ranks and repeated values with different label tie orders. -/
 theorem valueAtRankBy?_eq_of_thresholdCounts

@@ -19,6 +19,8 @@ import Mathlib.MeasureTheory.MeasurableSpace.NCard
   real $x$, counting surviving child slots.
 - `Step.isLeftLocallyFinite_iff_pointMeasure_Iic_lt_top` identifies this
   slot-count condition with finite point-measure mass on every left half-line.
+- `Step.IsLeftLocallyFinite.map_add_left` preserves this condition under
+  translation of offspring positions.
 - `Step.measurableSet_isLeftLocallyFinite` makes this a measurable event on
   the space of steps with countable child slots.
 - `Step.isLeftLocallyFinite_of_totalPotentialWeight_ne_top` proves that
@@ -47,6 +49,20 @@ theorem Step.isLeftLocallyFinite_iff_pointMeasure_Iic_lt_top {ι : Type*} (ξ : 
   simp only [stepPointMeasure_eq_iOptionDiracSum,
     Measure.iOptionDiracSum_apply_eq_encard _ measurableSet_Iic, hset,
     ENat.toENNReal_lt_top, Set.encard_lt_top_iff, Step.IsLeftLocallyFinite]
+
+/-- Translating offspring positions preserves finiteness of every left sublevel. -/
+theorem Step.IsLeftLocallyFinite.map_add_left {ι : Type*} {ξ : Step ι ℝ}
+    (h : ξ.IsLeftLocallyFinite) (r : ℝ) : (ξ.map (fun x => r + x)).IsLeftLocallyFinite := by
+  rw [Step.isLeftLocallyFinite_iff_pointMeasure_Iic_lt_top]
+  intro a
+  have hm : Measurable (fun x : ℝ => r + x) := measurable_const.add measurable_id
+  rw [stepPointMeasure_map _ hm, Measure.map_apply hm measurableSet_Iic]
+  have heq : (fun x : ℝ => r + x) ⁻¹' Set.Iic a = Set.Iic (a - r) := by
+    ext x
+    simp only [Set.mem_preimage, Set.mem_Iic]
+    constructor <;> intro hx <;> linarith
+  rw [heq]
+  exact (Step.isLeftLocallyFinite_iff_pointMeasure_Iic_lt_top ξ).mp h _
 
 theorem Step.measurableSet_isLeftLocallyFinite {ι : Type*} [Countable ι] :
     MeasurableSet {ξ : Step ι ℝ | ξ.IsLeftLocallyFinite} := by

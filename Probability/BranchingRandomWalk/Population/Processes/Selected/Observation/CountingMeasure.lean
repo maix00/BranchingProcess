@@ -61,16 +61,8 @@ theorem selectedPopulationTotalized_countingMeasure_succ_on_cell
     simp only [update, Step.filterMap_some]
     change stepPointMeasure ((batch p).map
       (fun x => position initial id field p.1.1 p.1.2 + x)) (Set.Iic a) < ∞
-    have hu : Measurable (fun x : ℝ => position initial id field p.1.1 p.1.2 + x) :=
-      measurable_const.add measurable_id
-    rw [stepPointMeasure_map _ hu, Measure.map_apply hu measurableSet_Iic]
-    have heq : (fun x => position initial id field p.1.1 p.1.2 + x) ⁻¹' Set.Iic a =
-        Set.Iic (a - position initial id field p.1.1 p.1.2) := by
-      ext x
-      simp only [Set.mem_preimage, Set.mem_Iic]
-      constructor <;> intro h <;> linarith
-    rw [heq]
-    exact (Step.isLeftLocallyFinite_iff_pointMeasure_Iic_lt_top _).mp (hfinite p.1 p.2) _
+    exact (Step.isLeftLocallyFinite_iff_pointMeasure_Iic_lt_top _).mp
+      ((hfinite p.1 p.2).map_add_left (position initial id field p.1.1 p.1.2)) a
   have hbatchgood : IsLowerFiniteBy value candidates :=
     selectedOffspring_isLowerFiniteBy update batch hupdatefinite
   have hbatchspec := selectFirstNFromSetTotalized_spec N

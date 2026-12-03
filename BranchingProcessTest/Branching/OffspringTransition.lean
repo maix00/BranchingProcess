@@ -2,6 +2,7 @@ import Probability.BranchingRandomWalk.Step.Ordering.Selection
 import Probability.BranchingRandomWalk.Population.Processes.Selected.Transition
 import Probability.BranchingRandomWalk.Population.Processes.Selected.Observation.CountingMeasure
 import MeasureTheory.Selection.NSelection.AtRank
+import Probability.BranchingRandomWalk.Selection.NSelection.Law.Ordering
 import Mathlib.Tactic.FunProp
 
 open MeasureTheory Combinatorics.Branching Combinatorics.Selection.NSelection
@@ -124,6 +125,113 @@ example (k : ℕ) (hk : 2 ≤ k) :
     valueAtRankBy? (fun _ : Fin 2 => (0 : ℝ)) Finset.univ k = none :=
   (valueAtRankBy?_eq_none_iff _ _ _).2 (by simpa using hk)
 
+private theorem raw_leftFinite : Step.IsLeftLocallyFinite rawStep :=
+  fun _ => raw_support_finite.subset (fun _ h => h.1)
+
+private theorem rawLaw_leftFinite : ∀ᵐ ξ ∂rawLaw.raw, ξ.IsLeftLocallyFinite := by
+  rw [show rawLaw.raw = Measure.dirac rawStep by rfl]
+  filter_upwards [ae_eq_dirac (id : Step ℕ ℝ → Step ℕ ℝ)] with ξ hξ
+  change ξ = rawStep at hξ
+  simpa only [hξ] using raw_leftFinite
+
+-- One initial particle and capacity two: the entire actual trajectory law,
+-- rather than just full-capacity transitions, survives local sorting.
+example :
+    (RootIndexed.stepFieldLaw (Root := ℕ) rawLaw.sorted).map
+        (fun field n => fun i : Fin 2 =>
+          RootIndexed.selectedPopulationPositionsByRank 2 {0} (fun _ => 0) n field i.val) =
+      (RootIndexed.stepFieldLaw (Root := ℕ) rawLaw.raw).map
+        (fun field n => fun i : Fin 2 =>
+          RootIndexed.selectedPopulationPositionsByRank 2 {0} (fun _ => 0) n field i.val) :=
+  RootIndexed.selectedPopulationPositionsByRank_law_sorted rawLaw rawLaw_leftFinite
+    2 {0} (by simp) (fun _ => 0)
+
+-- Zero capacity with an empty initial population is part of the same law,
+-- with no repaired branch or nonempty-root premise.
+example :
+    (RootIndexed.stepFieldLaw (Root := ℕ) rawLaw.sorted).map
+        (fun field n => fun i : Fin 0 =>
+          RootIndexed.selectedPopulationPositionsByRank 0 ∅ (fun _ => 0) n field i.val) =
+      (RootIndexed.stepFieldLaw (Root := ℕ) rawLaw.raw).map
+        (fun field n => fun i : Fin 0 =>
+          RootIndexed.selectedPopulationPositionsByRank 0 ∅ (fun _ => 0) n field i.val) :=
+  RootIndexed.selectedPopulationPositionsByRank_law_sorted rawLaw rawLaw_leftFinite
+    0 ∅ (by simp) (fun _ => 0)
+
+-- Extinction is allowed: even the all-empty offspring law realizes the
+-- ordinary canonical kernel trajectory, with missing ranks retained.
+example :
+    (RootIndexed.stepFieldLaw (Root := ℕ) (Measure.dirac (fun _ : ℕ => (none : Option ℝ)))).map
+        (fun field n => fun i : Fin 2 =>
+          RootIndexed.selectedPopulationPositionsByRank 2 {0} (fun _ => 0) n field i.val) =
+      ProbabilityTheory.Kernel.trajMeasure
+        (Measure.dirac (fun i : Fin 2 => valueAtRankBy? (fun _ : ℕ => (0 : ℝ)) {0} i.val))
+        (ProbabilityTheory.Kernel.historyKernel
+          (Selection.NSelection.transitionKernel 2 (Measure.dirac (fun _ : ℕ => (none : Option ℝ))))) := by
+  apply RootIndexed.selectedPopulationPositionsByRank_law
+  · filter_upwards [ae_eq_dirac (id : Step ℕ ℝ → Step ℕ ℝ)] with ξ hξ
+    change ξ = (fun _ : ℕ => (none : Option ℝ)) at hξ
+    rw [hξ]
+    intro a
+    simp [survive, value']
+  · simp
+
+private def infiniteStep (i : ℕ) : Option ℝ := some (i : ℝ)
+
+private theorem infinite_leftFinite : Step.IsLeftLocallyFinite infiniteStep := by
+  intro a
+  obtain ⟨n, hn⟩ := exists_nat_gt a
+  apply (Set.finite_Iio n).subset
+  intro i hi
+  have hia : (i : ℝ) ≤ a := by simpa [infiniteStep, value'] using hi.2
+  exact_mod_cast hia.trans_lt hn
+
+private noncomputable def infiniteLaw : StepLaw ℕ ℕ ℝ :=
+  StepLaw.ranked realPotential (Measure.dirac infiniteStep) (by
+    filter_upwards [ae_eq_dirac (id : Step ℕ ℝ → Step ℕ ℝ)] with ξ hξ
+    change ξ = infiniteStep at hξ
+    rw [hξ]
+    apply isLowerFiniteBy_of_level_finite
+    intro a
+    simpa [Step.potentialValue', Step.potentialAt?, realPotential, support, survive,
+      infiniteStep, value'] using infinite_leftFinite a)
+
+private instance : IsProbabilityMeasure infiniteLaw.raw := by
+  change IsProbabilityMeasure (Measure.dirac infiniteStep)
+  infer_instance
+
+-- Infinitely many actual children are selected from all slots, never from
+-- a front-N truncation of the original presentation.
+example :
+    (RootIndexed.stepFieldLaw (Root := ℕ) infiniteLaw.sorted).map
+        (fun field n => fun i : Fin 2 =>
+          RootIndexed.selectedPopulationPositionsByRank 2 {0} (fun _ => 0) n field i.val) =
+      (RootIndexed.stepFieldLaw (Root := ℕ) infiniteLaw.raw).map
+        (fun field n => fun i : Fin 2 =>
+          RootIndexed.selectedPopulationPositionsByRank 2 {0} (fun _ => 0) n field i.val) := by
+  apply RootIndexed.selectedPopulationPositionsByRank_law_sorted
+  · rw [show infiniteLaw.raw = Measure.dirac infiniteStep by rfl]
+    filter_upwards [ae_eq_dirac (id : Step ℕ ℝ → Step ℕ ℝ)] with ξ hξ
+    change ξ = infiniteStep at hξ
+    simpa only [hξ] using infinite_leftFinite
+  · simp
+
+-- The existing scalar endpoint is a measurable projection of the actual
+-- position trajectory. Both a one-root initial state and zero capacity are covered.
+example (initial : Fin 1 → ℝ) :
+    (finiteRootStepFieldLaw rawLaw.sorted 1).map
+        (fun field n => RootIndexed.selectedPopulationEndpointWithParameter 1 2 n (initial, field)) =
+      (finiteRootStepFieldLaw rawLaw.raw 1).map
+        (fun field n => RootIndexed.selectedPopulationEndpointWithParameter 1 2 n (initial, field)) :=
+  RootIndexed.endpointTrajectoryLaw_sorted 1 2 rawLaw rawLaw_leftFinite (by decide) initial
+
+example :
+    (finiteRootStepFieldLaw rawLaw.sorted 0).map
+        (fun field n => RootIndexed.selectedPopulationEndpointWithParameter 0 0 n ((fun _ => 0), field)) =
+      (finiteRootStepFieldLaw rawLaw.raw 0).map
+        (fun field n => RootIndexed.selectedPopulationEndpointWithParameter 0 0 n ((fun _ => 0), field)) :=
+  RootIndexed.endpointTrajectoryLaw_sorted 0 0 rawLaw rawLaw_leftFinite le_rfl (fun _ => 0)
+
 #print axioms MeasureTheory.Measure.iOptionDiracSum_apply_eq_encard
 #print axioms Combinatorics.Selection.NSelection.isLowerFiniteBy_of_optionalPointMeasure
 #print axioms Combinatorics.Selection.NSelection.selectedCountingMeasure_eq_of_optionalPointMeasure
@@ -152,5 +260,43 @@ example (k : ℕ) (hk : 2 ≤ k) :
 #print axioms Combinatorics.Selection.NSelection.valueAtRankBy?_eq_of_countingMeasure
 #print axioms Combinatorics.Selection.NSelection.measurable_valueAtRankBy?
 #print axioms MeasureTheory.Measure.measurable_finsetDiracSum
+
+#print axioms MeasureTheory.Measure.map_prod_pair_eq_of_ae_map_eq
+#print axioms Combinatorics.Branching.Population.selectedOffspringCountingMeasure_embed
+#print axioms Combinatorics.Branching.Population.selectedOffspringPositions
+#print axioms Combinatorics.Branching.Population.selectedOffspringPositions_eq_of_countingMeasure
+#print axioms Combinatorics.Branching.Population.measurable_selectedOffspringPositions_with_update
+#print axioms Combinatorics.Branching.Population.measurable_selectedOffspringPositions
+#print axioms Combinatorics.Branching.Step.IsLeftLocallyFinite.map_add_left
+#print axioms Combinatorics.Selection.NSelection.rankByEmbedding
+#print axioms Combinatorics.Selection.NSelection.mem_range_rankByEmbedding_iff
+#print axioms Combinatorics.Selection.NSelection.valueAtRankBy?_rankByEmbedding
+#print axioms Combinatorics.Selection.NSelection.selectedValueAtRank?
+#print axioms Combinatorics.Selection.NSelection.selectedValueAtRank?_eq_of_countingMeasure
+#print axioms Combinatorics.Selection.NSelection.measurable_selectedValueAtRank?
+#print axioms Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_card_le
+#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_card_le
+#print axioms ProbabilityTheory.BranchingRandomWalk.StepLaw.selectedOffspringPositions_law
+#print axioms ProbabilityTheory.BranchingRandomWalk.StepLaw.selectedOffspringPositions_jointLaw
+#print axioms ProbabilityTheory.BranchingRandomWalk.selectedOffspringCountingMeasure_embed_law
+#print axioms ProbabilityTheory.BranchingRandomWalk.selectedOffspringPositions_embed_law
+#print axioms ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.transitionKernel
+#print axioms ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.transitionKernel_isMarkovKernel
+#print axioms ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.transitionKernel_apply
+#print axioms ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.transitionKernel_sorted
+#print axioms ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.transitionKernel_eq_activeBatch
+#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationPositionsByRank
+#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationPositionsByRank_zero
+#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationPositionsByRank_adapted
+#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationPositionsByRank_measurable
+#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationPositionsByRank_succ_on_cell
+#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationPositionsByRank_transition_on_cell
+#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationPositionsByRank_transition
+#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationPositionsByRank_law
+#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationPositionsByRank_law_sorted
+
+#print axioms Combinatorics.Selection.NSelection.valueAtRankBy?_getD_zero
+#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationEndpointWithParameter_eq_rankZero
+#print axioms ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_sorted
 
 end BranchingProcessTest.OffspringTransition

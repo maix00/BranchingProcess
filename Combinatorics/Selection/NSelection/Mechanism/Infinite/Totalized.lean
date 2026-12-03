@@ -32,6 +32,8 @@ q\in\operatorname{selectFirstNFromSetTotalized}(N,v,A,\omega)
 - `Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_spec`:
   on the lower-finite domain, the totalized selector satisfies
   `IsFirstNBy N`.
+- `Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_card_le`:
+  the selector has cardinality at most N on every input.
 - `Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_empty_of_not_lowerFinite`:
   outside the lower-finite domain, the selector equals `∅`.
 - `Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_congr_key`:
@@ -77,6 +79,16 @@ theorem selectFirstNFromSetTotalized_spec
   classical
   simp [selectFirstNFromSetTotalized, hgood,
     selectFirstNFromSet_spec]
+
+/-- The totalized selector never exceeds capacity, including off its lawful domain. -/
+theorem selectFirstNFromSetTotalized_card_le
+    [LinearOrder ι] [LinearOrder Value]
+    (N : ℕ) (value : Ω → ι → Value) (candidates : Ω → Set ι) (ω : Ω) :
+    (selectFirstNFromSetTotalized N value candidates ω).card ≤ N := by
+  classical
+  by_cases hgood : IsLowerFiniteBy (value ω) (candidates ω)
+  · exact (selectFirstNFromSetTotalized_spec N value candidates ω hgood).card_le
+  · simp [selectFirstNFromSetTotalized, hgood]
 
 theorem selectFirstNFromSetTotalized_empty_of_not_lowerFinite
     [LinearOrder ι] [LinearOrder Value]
