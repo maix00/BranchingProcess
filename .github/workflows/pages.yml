@@ -1,0 +1,29 @@
+# Install in Core only at the coordinated cutover, after the Web SHA is public.
+name: Publish the canonical BranchingProcess site
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    uses: maix00/BranchingProcessWeb/.github/workflows/build-pages-artifact.yml@7a285eb05573d814746173caa553bf532068ecc8
+    with:
+      source_revision: 7a285eb05573d814746173caa553bf532068ecc8
+    permissions:
+      contents: read
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the verified artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
