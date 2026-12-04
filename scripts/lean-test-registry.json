@@ -2705,7 +2705,8 @@
       "category": "required",
       "declarations": [
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.measure_exists_mem_subtree_le_lintegral_card",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_prefix_mem"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_prefix_mem",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_subtree_window_of_endpoint"
       ]
     },
     "BranchingProcessTest/Process/Path/SlopeWindow.lean": {

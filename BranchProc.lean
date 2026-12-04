@@ -584,6 +584,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Se
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.Observation.Ranked
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.Observation.Transition
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.ParameterizedRootIndexed
+public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.PathWindow
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.RootIndexed
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.Transition
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.StepSelection.Basic

@@ -1,7 +1,7 @@
 module
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.FinitePopulation
 
-public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.Ancestry
+public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.PathWindow
 
 open BranchProc.ProbabilityTheory.BranchingRandomWalk
 open BranchProc.Combinatorics.Branching BranchProc.Combinatorics.UlamHarris
@@ -40,3 +40,5 @@ example {Root α Mark Position Value : Type*}
     N roots initial d φ ω hp 0 (Nat.zero_le n)
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_prefix_mem
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_subtree_window_of_endpoint
