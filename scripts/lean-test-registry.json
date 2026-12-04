@@ -1316,7 +1316,9 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.eventually_countableRootEndpointMean_sub_horizon_le_of_spinalWeightTail",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_eLpNorm_one_singleRootEndpointMinimum_div_sub_of_spinalWeightTail",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_integral_singleRootEndpointMinimum_div_of_spinalWeightTail",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.isSupercritical_of_centered_positive_spineSecondMoment"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.isSupercritical_of_centered_positive_spineSecondMoment",
+        "BranchProc.ProbabilityTheory.integrable_max_neg_and_integral_le_log_of_lintegral_exp_neg_le",
+        "BranchProc.ProbabilityTheory.integrable_pow_four_max_neg_of_lintegral_exp_neg_le"
       ]
     },
     "BranchingProcessTest/Probability/BranchingRandomWalk/Selection/NSelection/EndpointDeviation/LargeDrawdown.lean": {

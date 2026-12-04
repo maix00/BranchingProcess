@@ -94,3 +94,17 @@ example (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.tendsto_integral_singleRootEndpointMinimum_div_of_spinalWeightTail
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.isSupercritical_of_centered_positive_spineSecondMoment
+
+-- Only a.e. measurability and the first exponential budget are used here;
+-- no second or fourth moment of X is a premise.
+example {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (X : Ω → ℝ) (hX : AEMeasurable X μ) {N : ℕ} (hN : 1 ≤ N)
+    (he : (∫⁻ ω, ENNReal.ofReal (Real.exp (-X ω)) ∂μ) ≤ N) :
+    Integrable (fun ω => max (-X ω) 0) μ ∧
+      (∫ ω, max (-X ω) 0 ∂μ) ≤ Real.log N+1 := by
+  apply integrable_max_neg_and_integral_le_log_of_lintegral_exp_neg_le μ X hX
+    (by exact_mod_cast hN)
+  simpa using he
+
+#print axioms BranchProc.ProbabilityTheory.integrable_max_neg_and_integral_le_log_of_lintegral_exp_neg_le
+#print axioms BranchProc.ProbabilityTheory.integrable_pow_four_max_neg_of_lintegral_exp_neg_le
