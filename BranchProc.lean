@@ -996,6 +996,7 @@ public import BranchProc.Probability.MeasureTheory.Convergence.SecondMoment.From
 public import BranchProc.Probability.MeasureTheory.Convergence.SecondMoment.FromTails
 public import BranchProc.Probability.MeasureTheory.Convergence.SecondMoment.FromVaryingTails
 public import BranchProc.Probability.MeasureTheory.Convergence.SecondMoment.Norm
+public import BranchProc.Probability.MeasureTheory.Convergence.PositiveTail
 public import BranchProc.Probability.MeasureTheory.Convergence.TailExpectation
 public import BranchProc.Probability.MeasureTheory.FiniteProduct
 public import BranchProc.Probability.MeasureTheory.IdentDistrib

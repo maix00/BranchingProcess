@@ -2716,6 +2716,12 @@
       "declarations": [
         "BranchProc.ProbabilityTheory.Process.Path.exists_window_above_slope"
       ]
+    },
+    "BranchingProcessTest/Probability/Sequence/PositiveTail.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.exists_eventually_measure_gt_pos_of_integral_gt"
+      ]
     }
   }
 }
