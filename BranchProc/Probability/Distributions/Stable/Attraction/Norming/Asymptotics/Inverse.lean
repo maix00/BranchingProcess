@@ -105,7 +105,7 @@ is slowly varying and the time scale has regular-variation index two. The
 proof uses Potter's bound for the monotone truncated second moment; it does
 not assume that `u ^ 2 / V(u)` is monotone. -/
 theorem stableScaleTime_tendsto_atTop_of_stableSlowVariation
-    {α : ℝ} {ν : Measure ℝ} [IsFiniteMeasure ν]
+    {α : ℝ} {ν : Measure ℝ} [IsLocallyFiniteMeasure ν]
     (hα₀ : 0 < α) (hα_le_two : α ≤ 2)
     (hslow : Asymptotics.IsSlowlyVaryingAtTop
       (stableSlowVariation α ν)) :

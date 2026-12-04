@@ -7,6 +7,8 @@ module
 
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Basic
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Inverse
+public import BranchProc.Analysis.Asymptotics.Scale.Inverse.Asymptotic
+import Mathlib.Topology.UniformSpace.UniformApproximation
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import BranchProc.Probability.Distributions.Moments.Truncated.RegularVariation
 
@@ -27,6 +29,9 @@ In `ProbabilityTheory.StableScaleTime`:
   increment-law factor and 0<α≤2, a ratio r of the critical clocks
   b_n κ(b_n)/(a_n κ(a_n)) gives b_n/a_n→r^(1/(α+1)). This is the
   regular-variation inversion in Mallein v2 Remark 3.2, p.8.
+
+* `exists_criticalScale_of_stableSlowVariation`: the actual large critical
+  sequence a_n exists, without monotonicity of the clock or exact-root assumptions.
 
 For the first two results there is no stable attraction or sign/range restriction on α,
 regular variation, probability normalization or original-increment moment
@@ -140,6 +145,79 @@ theorem tendsto_scale_div_of_criticalClock_ratio
   exact hV.tendsto_div_of_tendsto_powerQuotient_ratio (q := 3)
     (truncatedSecondMoment_isEventuallyMonotone ν) (by linarith)
     (by linarith) (Real.rpow_pos_of_pos hr _) ha hb (by simpa only [hpow] using hratio)
+
+/-- A genuine large critical scale exists; the construction uses the existing
+integer threshold inverse, not the infimum over all positive exact roots. -/
+theorem exists_criticalScale_of_stableSlowVariation
+    {ν : Measure ℝ} [IsLocallyFiniteMeasure ν] {α : ℝ}
+    (hα : 0 < α) (hα₂ : α ≤ 2)
+    (hslow : Asymptotics.IsSlowlyVaryingAtTop (stableSlowVariation α ν)) :
+    ∃ a : ℕ → ℝ, Tendsto a atTop atTop ∧
+      Tendsto (fun n => a n*stableScaleTime α ν (a n)/n) atTop (𝓝 1) := by
+  let V := truncatedSecondMoment ν
+  let f := fun n : ℕ => (n : ℝ)*stableScaleTime α ν n
+  have hnat : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
+  have hV := truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation hslow
+  let c := fun n : ℕ => ((n : ℝ)+1)/n
+  have hc : Tendsto c atTop (𝓝 1) := by
+    have h : Tendsto (fun n : ℕ => (1 : ℝ)+1/(n : ℝ)) atTop (𝓝 (1+0)) :=
+      tendsto_const_nhds.add (tendsto_const_nhds.div_atTop hnat)
+    simp only [add_zero] at h
+    apply h.congr'
+    filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
+    dsimp [c]
+    field_simp
+  have hcWithin : Tendsto c atTop (𝓝[Set.Icc (1/2 : ℝ) 2] (1 : ℝ)) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    refine ⟨hc,?_⟩
+    filter_upwards [hc.eventually (Ioo_mem_nhds (by norm_num : (1/2 : ℝ)<1)
+      (by norm_num : (1 : ℝ)<2))] with n hn
+    exact ⟨hn.1.le,hn.2.le⟩
+  have hU := (hV.tendstoUniformlyOn_ratio_of_eventuallyMonotone
+    (truncatedSecondMoment_isEventuallyMonotone ν) (by norm_num : (0 : ℝ)<1/2)
+    (by norm_num : (1/2 : ℝ)≤2)).seq_tendstoUniformlyOn (fun n : ℕ => (n : ℝ)) hnat
+  have hUV := hU.tendsto_comp (by fun_prop) hcWithin
+  have hstepV : Tendsto (fun n : ℕ => V ((n+1 : ℕ) : ℝ)/V n) atTop (𝓝 1) := by
+    simp only [Real.one_rpow] at hUV
+    apply hUV.congr'
+    filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
+    change V (c n*(n : ℝ))/V n=V ((n+1 : ℕ) : ℝ)/V n
+    have he : c n*(n : ℝ)=(n+1 : ℕ) := by dsimp [c]; push_cast; field_simp
+    rw [he]
+  have hstep : Tendsto (fun n => f (n+1)/f n) atTop (𝓝 1) := by
+    have h := (hc.rpow_const (Or.inl (by norm_num : (1 : ℝ)≠0)) (p := 3)).div hstepV one_ne_zero
+    simp only [Real.one_rpow,div_one] at h
+    apply h.congr'
+    filter_upwards [eventually_gt_atTop (0 : ℕ),hnat.eventually hV.eventually_pos]
+      with n hn hVn
+    have hnR : (0 : ℝ)<n := by exact_mod_cast hn
+    have hn1 : (0 : ℝ)<(n+1 : ℕ) := by positivity
+    have hVn1 : 0 < V ((n+1 : ℕ) : ℝ) := lt_of_lt_of_le hVn
+      (truncatedSecondMoment_mono ν hnR.le (by push_cast; linarith))
+    dsimp [f,c]
+    rw [stableScaleTime_eq_square_div_truncatedSecondMoment hnR hVn,
+      stableScaleTime_eq_square_div_truncatedSecondMoment hn1 hVn1]
+    simp only [Real.rpow_ofNat]
+    push_cast
+    field_simp
+    <;> ring
+  have hκ := (stableScaleTime_tendsto_atTop_of_stableSlowVariation hα hα₂ hslow).comp hnat
+  have hf : Tendsto f atTop atTop := by
+    apply tendsto_atTop.2
+    intro M
+    filter_upwards [hκ.eventually_ge_atTop 1,hnat.eventually_ge_atTop (max M 0)] with n hn hMn
+    have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+    change M ≤ (n : ℝ)*stableScaleTime α ν n
+    change 1 ≤ stableScaleTime α ν (n : ℝ) at hn
+    have hnM : M ≤ (n : ℝ) := (le_max_left M 0).trans hMn
+    nlinarith
+  let L := fun k => ⌊f k⌋₊
+  let a := fun n : ℕ => (Asymptotics.inverseScale L (n+1) : ℝ)
+  have hL : Tendsto L atTop atTop := tendsto_nat_floor_atTop.comp hf
+  refine ⟨a,?_,?_⟩
+  · exact tendsto_natCast_atTop_atTop.comp
+      ((Asymptotics.tendsto_inverseScale_atTop hL).comp (tendsto_add_atTop_nat 1))
+  · exact Asymptotics.tendsto_apply_inverseScale_floor_div hf hstep
 
 end ProbabilityTheory.StableScaleTime
 end

@@ -34,6 +34,7 @@ public import BranchProc.Analysis.Asymptotics.Scale.Block.Partition
 public import BranchProc.Analysis.Asymptotics.Scale.Block.Partition.Floor
 public import BranchProc.Analysis.Asymptotics.Scale.Block.Proportional
 public import BranchProc.Analysis.Asymptotics.Scale.CenteredInterval
+public import BranchProc.Analysis.Asymptotics.Scale.Inverse.Asymptotic
 public import BranchProc.Analysis.Asymptotics.Scale.Inverse.Basic
 public import BranchProc.Analysis.Asymptotics.Scale.Inverse.LevelMultiplicity
 public import BranchProc.Analysis.Asymptotics.Scale.Inverse.Superquadratic

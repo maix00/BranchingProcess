@@ -2696,7 +2696,9 @@
       "category": "required",
       "declarations": [
         "BranchProc.Asymptotics.tendsto_powerBalance_root",
-        "BranchProc.ProbabilityTheory.StableScaleTime.tendsto_scale_div_of_criticalClock_ratio"
+        "BranchProc.ProbabilityTheory.StableScaleTime.tendsto_scale_div_of_criticalClock_ratio",
+        "BranchProc.Asymptotics.tendsto_apply_inverseScale_floor_div",
+        "BranchProc.ProbabilityTheory.StableScaleTime.exists_criticalScale_of_stableSlowVariation"
       ]
     }
   }
