@@ -2730,7 +2730,8 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.displaceWith_measurable",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathHistory_measurable_generation",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.measure_hasPathHistoryIn_mul_subtree_le",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.selectedAlong_surviveAlong"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.selectedAlong_surviveAlong",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.population_take_mem"
       ]
     }
   }

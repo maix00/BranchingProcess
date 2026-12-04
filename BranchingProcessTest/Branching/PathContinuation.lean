@@ -26,3 +26,5 @@ example {α E : Type*} [MeasurableSpace E] (φ : Potential E)
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathHistory_measurable_generation
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.measure_hasPathHistoryIn_mul_subtree_le
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.selectedAlong_surviveAlong
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.population_take_mem
