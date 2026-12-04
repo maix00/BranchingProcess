@@ -2691,6 +2691,13 @@
         "BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.measure_Iio_pos_of_limit",
         "BranchProc.MeasureTheory.Measure.exists_negativeWindow_with_bounded_mark"
       ]
+    },
+    "BranchingProcessTest/Asymptotics/PowerBalance.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.Asymptotics.tendsto_powerBalance_root",
+        "BranchProc.ProbabilityTheory.StableScaleTime.tendsto_scale_div_of_criticalClock_ratio"
+      ]
     }
   }
 }

@@ -6,7 +6,9 @@ Authors: WANG Yiyang
 module
 
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Basic
+public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Inverse
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import BranchProc.Probability.Distributions.Moments.Truncated.RegularVariation
 
 namespace BranchProc
 
@@ -21,8 +23,12 @@ In `ProbabilityTheory.StableScaleTime`:
   and an eventual lower bound `b≤a_n κ_X(a_n)/n` with b>0 give a constant
   K>0 with `n≤K a_n³` eventually.
 * `tendsto_log_nat_div`: under the same hypotheses, `log(n)/a_n→0`.
+* `tendsto_scale_div_of_criticalClock_ratio`: under slow variation of the
+  increment-law factor and 0<α≤2, a ratio r of the critical clocks
+  b_n κ(b_n)/(a_n κ(a_n)) gives b_n/a_n→r^(1/(α+1)). This is the
+  regular-variation inversion in Mallein v2 Remark 3.2, p.8.
 
-There is no stable attraction, sign/range restriction on the parameter α,
+For the first two results there is no stable attraction or sign/range restriction on α,
 regular variation, probability normalization or original-increment moment
 assumption. The positive lower balance itself excludes zero truncated
 second moments everywhere. A fixed positive truncation and its monotonicity
@@ -105,6 +111,35 @@ theorem tendsto_log_nat_div
     norm_num only [Nat.cast_ofNat] at hlog
     exact div_le_div_of_nonneg_right hlog hs.le
 
+
+/-- The critical clock x κ(x) is inverted through the monotone truncated
+second moment, without assuming monotonicity of κ itself. -/
+theorem tendsto_scale_div_of_criticalClock_ratio
+    {ν : Measure ℝ} [IsLocallyFiniteMeasure ν] {α r : ℝ} {a b : ℕ → ℝ}
+    (hα : 0 < α) (hα₂ : α ≤ 2) (hr : 0 < r)
+    (hslow : Asymptotics.IsSlowlyVaryingAtTop (stableSlowVariation α ν))
+    (ha : Tendsto a atTop atTop) (hb : Tendsto b atTop atTop)
+    (hclock : Tendsto (fun n => b n*stableScaleTime α ν (b n) /
+      (a n*stableScaleTime α ν (a n))) atTop (𝓝 r)) :
+    Tendsto (fun n => b n/a n) atTop (𝓝 (r^(1/(α+1)))) := by
+  have hV := truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation hslow
+  have hratio : Tendsto (fun n =>
+      (b n)^((3 : ℝ))/truncatedSecondMoment ν (b n) /
+        ((a n)^((3 : ℝ))/truncatedSecondMoment ν (a n))) atTop (𝓝 r) := by
+    apply hclock.congr'
+    filter_upwards [ha.eventually_gt_atTop 0,hb.eventually_gt_atTop 0,
+      ha.eventually hV.eventually_pos,hb.eventually hV.eventually_pos] with n han hbn hVa hVb
+    rw [stableScaleTime_eq_square_div_truncatedSecondMoment han hVa,
+      stableScaleTime_eq_square_div_truncatedSecondMoment hbn hVb]
+    simp only [Real.rpow_ofNat]
+    field_simp
+  have hpow : (r^(1/(α+1)))^(3-(2-α))=r := by
+    rw [← Real.rpow_mul hr.le]
+    have he : 1/(α+1)*(3-(2-α))=1 := by field_simp [ne_of_gt (show 0 < α+1 by linarith)]; ring
+    rw [he,Real.rpow_one]
+  exact hV.tendsto_div_of_tendsto_powerQuotient_ratio (q := 3)
+    (truncatedSecondMoment_isEventuallyMonotone ν) (by linarith)
+    (by linarith) (Real.rpow_pos_of_pos hr _) ha hb (by simpa only [hpow] using hratio)
 
 end ProbabilityTheory.StableScaleTime
 end
