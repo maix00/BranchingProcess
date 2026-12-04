@@ -2733,6 +2733,17 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.selectedAlong_surviveAlong",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.population_take_mem"
       ]
+    },
+    "BranchingProcessTest/Probability/Sequence/IID/CycleSpeed.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.expectedCycleMean_le_limit_of_cycleLowerBound",
+        "BranchProc.ProbabilityTheory.limit_le_expectedCycleMean_of_cycleUpperBound",
+        "BranchProc.ProbabilityTheory.expectedCycleReward_div_meanDuration_le_limit",
+        "BranchProc.ProbabilityTheory.limit_le_expectedCycleReward_div_meanDuration",
+        "BranchProc.ProbabilityTheory.limit_le_expectedBlockMean_of_blockUpperBound",
+        "BranchProc.ProbabilityTheory.expectedBlockMean_le_limit_of_blockLowerBound"
+      ]
     }
   }
 }
