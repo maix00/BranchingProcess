@@ -169,3 +169,13 @@ These finite samples give the observed cost of these three checked proof
 files, not a guarantee for all proofs. No proof optimization or mathematical
 change was introduced to improve the measurements. The entire upgrade
 remains an isolated candidate; no main merge was performed.
+
+### Integration disposition
+
+The explicitly warmed alternating recheck shows wall-median increases of
+12.0%, 25.1% and 12.8% in these three files; child-CPU increases are 11.9%,
+23.8% and 12.9%. Compatibility, regression and axiom checks pass, but these
+measurements do not clear the performance gate. Keep this release upgrade
+as an isolated candidate until that cost has been investigated and reviewed.
+Do not merge it into main on the basis of compatibility alone. The accepted
+rc2 mathematical checkpoint and its original dependency pins remain unchanged.
