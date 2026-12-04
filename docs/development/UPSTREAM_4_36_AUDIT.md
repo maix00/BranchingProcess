@@ -142,3 +142,8 @@ universal performance guarantee or a clean-build speed comparison. The sole sour
 after upstream narrowed the imports of `Topology/Order/Cadlag.lean`. The
 uniform-limit proof body and mathematical signature are unchanged. Research must now pin the public
 Core commit below and verify its own sources.
+
+Research validation also completed, public commit `1fa98a67bc2414b951f2b7a64260fd61a6b7565a`.
+Its audit records the exact Core pin, full build, 51 fresh literature
+modules and named axiom checks, original-model interfaces and tooling. Both
+repositories remain on isolated branches; no main merge has been performed.
