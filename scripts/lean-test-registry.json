@@ -1576,7 +1576,17 @@
       "declarations": [
         "BranchProc.ProbabilityTheory.iidSequenceLaw_measure_stoppingTimeCell_inter_blockEvent_eq_mul",
         "BranchProc.ProbabilityTheory.iidSequenceLaw_measure_boundedStoppingTime_iidBlockEventAfter_eq_mul",
-        "BranchProc.ProbabilityTheory.iidSequenceLaw_measure_iidBlockEventAfter_le"
+        "BranchProc.ProbabilityTheory.iidSequenceLaw_measure_iidBlockEventAfter_le",
+        "BranchProc.ProbabilityTheory.indepFun_blockCoordinates_natAdd",
+        "BranchProc.ProbabilityTheory.iIndepFun_iterate_of_indepFun",
+        "BranchProc.ProbabilityTheory.identDistrib_iterate",
+        "BranchProc.ProbabilityTheory.measurable_natStoppingTime",
+        "BranchProc.ProbabilityTheory.measurable_stoppedShift",
+        "BranchProc.ProbabilityTheory.iidSequenceLaw_measure_stoppedShift_inter",
+        "BranchProc.ProbabilityTheory.iidSequenceLaw_map_stoppedShift",
+        "BranchProc.ProbabilityTheory.indepFun_stoppedMark_stoppedShift",
+        "BranchProc.ProbabilityTheory.iIndepFun_stoppedCycleMarks",
+        "BranchProc.ProbabilityTheory.identDistrib_stoppedCycleMark"
       ]
     },
     "BranchingProcessTest/Probability/Sequence/IndependentPrefix.lean": {

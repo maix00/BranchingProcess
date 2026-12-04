@@ -8,7 +8,7 @@ module
 
 public import BranchProc.Probability.Sequence.Block
 public import BranchProc.Probability.Sequence.Filtration
-public import BranchProc.Probability.Sequence.IID.Basic
+public import BranchProc.Probability.Sequence.IID.StoppingTime
 import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.Process.Stopping
 import BranchProc.Probability.Sequence.IID.Blocks.Consecutive
@@ -77,53 +77,25 @@ theorem iidSequenceLaw_measure_stoppingTimeCell_inter_blockEvent_eq_mul
       (iidSequenceLaw ν) {sequence | τ sequence = n} *
         (iidSequenceLaw ν)
           ((Combinatorics.Sequence.blockCoordinates 0 length) ⁻¹' event) := by
-  let past := Combinatorics.Sequence.blockCoordinates (E := E) 0 n
-  let future := Combinatorics.Sequence.blockCoordinates (E := E) n length
-  have hindep := indepFun_blockCoordinates_blockCoordinates ν 0 n length
-  have hpastEqPrefix : past = Combinatorics.Sequence.blockCoordinates 0 (E := E) n := by
-    funext sequence k
-    simp [past, Combinatorics.Sequence.blockCoordinates]
-  have hpastMeasurable : MeasurableSet[MeasurableSpace.comap past inferInstance]
+  have hcell : MeasurableSet[(isStoppingTime_const
+      (sequencePrefixFiltration (E := E)) n).measurableSpace]
       {sequence | τ sequence = n} := by
-    rw [hpastEqPrefix, ← sequencePrefixFiltration_eq_comap_blockCoordinates]
+    rw [IsStoppingTime.measurableSpace_const]
     exact hτ.measurableSet_eq n
-  obtain ⟨pastEvent, hpastEvent, hpastPreimage⟩ :=
-    (MeasurableSpace.measurableSet_comap).1 hpastMeasurable
-  have hfactor := hindep.measure_inter_preimage_eq_mul
-    pastEvent event hpastEvent hevent
-  have hfuturePreimage : future ⁻¹' event =
-      (Combinatorics.Sequence.blockCoordinates n length) ⁻¹' event := rfl
-  have hfutureProbability :
-      (iidSequenceLaw ν) ((Combinatorics.Sequence.blockCoordinates n length) ⁻¹' event) =
-        (iidSequenceLaw ν)
-          ((Combinatorics.Sequence.blockCoordinates 0 length) ⁻¹' event) := by
-    calc
-      _ = ((iidSequenceLaw ν).map
-          (Combinatorics.Sequence.blockCoordinates n length)) event :=
-        (Measure.map_apply (μ := iidSequenceLaw ν)
-          (measurable_blockCoordinates n length) hevent).symm
-      _ = ((iidSequenceLaw ν).map
-          (Combinatorics.Sequence.blockCoordinates 0 length)) event := by
-        rw [iidSequenceLaw_map_blockCoordinates]
-      _ = _ := (Measure.map_apply
-        (μ := iidSequenceLaw ν) (measurable_blockCoordinates 0 length) hevent)
-  have hcellFactor :
-      (iidSequenceLaw ν)
-          ({sequence | τ sequence = n} ∩
-            (Combinatorics.Sequence.blockCoordinates n length) ⁻¹' event) =
-        (iidSequenceLaw ν) {sequence | τ sequence = n} *
-          (iidSequenceLaw ν)
-            ((Combinatorics.Sequence.blockCoordinates n length) ⁻¹' event) := by
-    simpa only [past, future, Nat.zero_add, ← hpastPreimage, hfuturePreimage]
-      using hfactor
-  calc
-    _ = (iidSequenceLaw ν) {sequence | τ sequence = n} *
-        (iidSequenceLaw ν)
-          ((Combinatorics.Sequence.blockCoordinates n length) ⁻¹' event) := hcellFactor
-    _ = (iidSequenceLaw ν) {sequence | τ sequence = n} *
-        (iidSequenceLaw ν)
-          ((Combinatorics.Sequence.blockCoordinates 0 length) ⁻¹' event) := by
-            rw [hfutureProbability]
+  have h := iidSequenceLaw_measure_stoppedShift_inter ν (fun _ => n)
+    (isStoppingTime_const (sequencePrefixFiltration (E := E)) n)
+    {sequence | τ sequence = n}
+    ((Combinatorics.Sequence.blockCoordinates 0 length) ⁻¹' event) hcell
+    (hevent.preimage (measurable_blockCoordinates 0 length))
+  have hb : (fun sequence : ℕ → E => Combinatorics.Sequence.blockCoordinates 0 length
+      (fun k => sequence (n+k))) = Combinatorics.Sequence.blockCoordinates n length := by
+    funext sequence k
+    simp [Combinatorics.Sequence.blockCoordinates]
+  change iidSequenceLaw ν ({sequence | τ sequence = n} ∩
+    (fun sequence => Combinatorics.Sequence.blockCoordinates 0 length
+      (fun k => sequence (n+k))) ⁻¹' event) = _ at h
+  rw [hb] at h
+  exact h
 
 /-- On the event that a stopping time is bounded by `timeBound`, a measurable
 finite-block event after the stopping time has exactly its deterministic IID

@@ -949,6 +949,7 @@ public import BranchProc.Probability.Independence.FiniteEventCount
 public import BranchProc.Probability.Independence.FiniteFamily
 public import BranchProc.Probability.Independence.Integration.Basic
 public import BranchProc.Probability.Independence.Integration.IndependentUpperBound
+public import BranchProc.Probability.Independence.Iterate
 public import BranchProc.Probability.Independence.Law
 public import BranchProc.Probability.Independence.Moment.Fourth
 public import BranchProc.Probability.Independence.NullSections
@@ -1715,6 +1716,7 @@ public import BranchProc.Probability.Sequence.IID.GeometricReward.Definitions
 public import BranchProc.Probability.Sequence.IID.GeometricReward.ExponentialTransform
 public import BranchProc.Probability.Sequence.IID.GeometricReward.FirstMoment
 public import BranchProc.Probability.Sequence.IID.Law
+public import BranchProc.Probability.Sequence.IID.StoppingTime
 public import BranchProc.Probability.Sequence.IID.StrongLaw
 public import BranchProc.Probability.Sequence.IID.TailGrowth
 public import BranchProc.Probability.Sequence.IndependentPrefix

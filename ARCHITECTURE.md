@@ -265,3 +265,33 @@ immigration-root weights. The new entry belongs with the latter two rather
 than a new one-theorem directory or the generic state-support owner.
 Source-specific proof preservation and incomplete source-rate assembly stay
 in Research.
+
+## Stopped IID tails and regenerative marks
+
+`Probability/Sequence/IID/StoppingTime.lean` owns deletion of a finite stopping
+prefix under the canonical IID law. It uses native `IsStoppingTime.measurableSpace`:
+the entire future sequence has its original law and is independent of every
+stopped mark. Natural-valued times need no deterministic bound, topology or
+moment. `Blocks/StoppingTime` now derives its finite-cell factorization from
+this complete-tail result instead of maintaining a second coordinate proof.
+`Blocks/Consecutive` first proves finite-prefix/complete-tail independence;
+its existing consecutive finite-block result is an observation of that tail.
+
+`Probability/Independence/Iterate.lean` owns the separate deterministic-map
+criterion: a measure-preserving map theta and a measurable mark independent
+of theta give mutually independent marks mark(theta^k), all with the original
+mark law. Native finite-family independence, finite coordinate restrictions,
+measure pushforwards and measure-preserving iterates supply its proof. No
+independence of overlapping complete shifted states is claimed. Combining
+these two interfaces gives the full stopped-cycle mark IID theorem; actual
+BRW stopping and stopped-mark measurability remain model obligations in Research.
+
+Verification of the stopped-tail/iterate checkpoint: the pinned rc2 dependency
+closure is unchanged. `.lake/mallein-stopped-tail-final/report.json` records
+all full checks exiting zero: 12,583-job build, all 204 fresh required Lean
+modules with reviewed axiom reports, tooling, import boundaries and Mathlib
+style. Existing finite-block regression examples and their three reviewed
+axiom declarations are retained alongside the ten new audits. The full build
+and regression wall times were 145.85 s and 219.59 s respectively. The source
+BRW cycle application is independently validated in Research; this Core
+checkpoint alone is not a completed lower-speed theorem.
