@@ -517,6 +517,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.R
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedCoordinates
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.Coordinates
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.Coupling
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.FinitePopulation
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.FixedFamily
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.GenerationBatch
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.Iteration
@@ -573,6 +574,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Ca
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.RelativePosition.Real
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Restriction
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.Affine
+public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.Ancestry
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.Continuation
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.GenerationUpdate
@@ -1206,6 +1208,7 @@ public import BranchProc.Probability.Process.Path.Skorokhod.Corridor.UniformBloc
 public import BranchProc.Probability.Process.Path.Skorokhod.Corridor.UniformBlocks.Probability.Stationarity
 public import BranchProc.Probability.Process.Path.Skorokhod.Oscillation.ShortMaximum
 public import BranchProc.Probability.Process.Path.Skorokhod.RationalTime
+public import BranchProc.Probability.Process.Path.SlopeWindow
 public import BranchProc.Probability.Process.Path.TimeReversal.FiniteHorizon
 public import BranchProc.Probability.Process.Path.Transform.Continuous
 public import BranchProc.Probability.Process.RandomWalk.Fluctuation.FiniteVarianceSignLimit

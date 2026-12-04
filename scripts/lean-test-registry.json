@@ -2700,6 +2700,19 @@
         "BranchProc.Asymptotics.tendsto_apply_inverseScale_floor_div",
         "BranchProc.ProbabilityTheory.StableScaleTime.exists_criticalScale_of_stableSlowVariation"
       ]
+    },
+    "BranchingProcessTest/Branching/AdaptivePopulationTrials.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.measure_exists_mem_subtree_le_lintegral_card",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalized_prefix_mem"
+      ]
+    },
+    "BranchingProcessTest/Process/Path/SlopeWindow.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.Process.Path.exists_window_above_slope"
+      ]
     }
   }
 }
