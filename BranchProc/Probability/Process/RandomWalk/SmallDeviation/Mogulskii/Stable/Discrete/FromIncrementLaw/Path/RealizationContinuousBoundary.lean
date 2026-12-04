@@ -101,7 +101,8 @@ theorem exists_source_continuousBoundary_probability_rate_of_rawSource_of_iid
       hsmall hStable hDOA hcdf hα₀ lower upper hwidth
       hstartLower hstartUpper
   have hsequence : HasLaw (fun ω k => coordinate k ω)
-      (iidSequenceLaw ν) P := BranchProc.ProbabilityTheory.iIndepFun.hasLaw_iidSequenceLaw (hindep := hindep) hmeasurable hlaw
+      (iidSequenceLaw ν) P := _root_.ProbabilityTheory.iIndepFun.hasLaw_infinitePi hlaw hindep
+      (measurable_pi_iff.mpr hmeasurable).aemeasurable
   have hprobabilityEq (n : ℕ) :
       P {ω | terminalLeftNormalizedStepCadlagPathIcc scale n
           (fun k => coordinate k ω) ∈

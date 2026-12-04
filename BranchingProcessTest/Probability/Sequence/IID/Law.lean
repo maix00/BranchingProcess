@@ -14,7 +14,8 @@ example {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
     (hmeasurable : ∀ n, Measurable (coordinate n))
     (hlaw : ∀ n, HasLaw (coordinate n) ν P) :
     HasLaw (fun ω n => coordinate n ω) (iidSequenceLaw ν) P :=
-  BranchProc.ProbabilityTheory.iIndepFun.hasLaw_iidSequenceLaw (hindep := hindep) hmeasurable hlaw
+  _root_.ProbabilityTheory.iIndepFun.hasLaw_infinitePi hlaw hindep
+      (measurable_pi_iff.mpr hmeasurable).aemeasurable
 
 example {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
     {P : Measure Ω} {ν : Measure E} {coordinate : ℕ → Ω → E}
@@ -23,6 +24,5 @@ example {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
     (hlaw : ∀ n, HasLaw (coordinate n) ν P)
     (s : Set (ℕ → E)) (hs : MeasurableSet s) :
     P {ω | (fun n => coordinate n ω) ∈ s} = iidSequenceLaw ν s := by
-  exact (BranchProc.ProbabilityTheory.iIndepFun.hasLaw_iidSequenceLaw (hindep := hindep) hmeasurable hlaw).measure_eq hs
-
-#print axioms BranchProc.ProbabilityTheory.iIndepFun.hasLaw_iidSequenceLaw
+  exact (_root_.ProbabilityTheory.iIndepFun.hasLaw_infinitePi hlaw hindep
+      (measurable_pi_iff.mpr hmeasurable).aemeasurable).measure_eq hs

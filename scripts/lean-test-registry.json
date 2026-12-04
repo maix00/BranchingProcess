@@ -1567,9 +1567,7 @@
     },
     "BranchingProcessTest/Probability/Sequence/IID/Law.lean": {
       "category": "required",
-      "declarations": [
-        "BranchProc.ProbabilityTheory.iIndepFun.hasLaw_iidSequenceLaw"
-      ]
+      "declarations": []
     },
     "BranchingProcessTest/Probability/Sequence/IID/StoppingTime.lean": {
       "category": "required",
@@ -2753,6 +2751,19 @@
         "BranchProc.ProbabilityTheory.limit_le_expectedCycleReward_div_meanDuration",
         "BranchProc.ProbabilityTheory.limit_le_expectedBlockMean_of_blockUpperBound",
         "BranchProc.ProbabilityTheory.expectedBlockMean_le_limit_of_blockLowerBound"
+      ]
+    },
+    "BranchingProcessTest/Selection/InfiniteOffspringEnvelope.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.measurable_infiniteOffspringBatchSlotZeroNorm",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.integrable_infiniteOffspringBatchSlotZeroNorm",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.infiniteOffspringBatchSlotZeroNorm_sq_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.integrable_sq_infiniteOffspringBatchSlotZeroNorm",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.integral_sq_infiniteOffspringBatchSlotZeroNorm_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.integrable_sq_sum_infiniteOffspringBatchSlotZeroNorm",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.integral_sq_sum_infiniteOffspringBatchSlotZeroNorm_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.selectedPopulationRankRoots_image_eq_of_card"
       ]
     }
   }

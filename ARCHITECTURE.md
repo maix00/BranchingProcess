@@ -295,3 +295,28 @@ axiom declarations are retained alongside the ten new audits. The full build
 and regression wall times were 145.85 s and 219.59 s respectively. The source
 BRW cycle application is independently validated in Research; this Core
 checkpoint alone is not a completed lower-speed theorem.
+
+## Actual rank coverage and restart moment envelopes
+
+`Selection/PopulationBatch` now exposes the full rank-enumeration image theorem.
+It is the existing proof recovered from the private RunBridge helper; the
+three former helper uses call this single owner, with no compatibility alias.
+Research uses this coverage together with the exact ranked-batch law to identify
+true cycle failure with the original all-time selected-population event.
+
+`Selection/InfiniteOffspring/Envelope` owns measurable and moment facts for the
+existing `infiniteOffspringBatchSlotZeroNorm`. Its measurable and first-moment
+proofs moved from Kingman/Lemmas/ArrayBounds; existing Kingman clients import
+the mathematical owner. The run's envelope definition is unchanged. The square
+bound E[D_N^2]<=N E[Xi_0^2] and the horizon bound E[(sum_{t<H}D_N,t)^2]
+<=H^2*N E[Xi_0^2] use native finite-sum Cauchy–Schwarz and the existing coordinate
+marginal laws, with no cross moments or centering. The InfiniteOffspring transition/run/array/envelope interfaces remain peer
+mathematical modules rather than one theorem per directory. No source-specific restart is moved into Core.
+
+The declaration-by-declaration IID audit is
+`docs/architecture/IID_UPSTREAM_REUSE_AUDIT.md`. It distinguishes notation-only
+infinitePi wrappers from genuine tail/regeneration results, compares actual
+pinned and 4.36.0 sources, records use sites and deferred thin conveniences,
+and removes the exact HasLaw duplicate in favor of the weaker native joint
+AEMeasurable interface. The coordinatewise pushforward proof now directly uses
+native infinitePi_map_pi; it no longer reconstructs the same product law.

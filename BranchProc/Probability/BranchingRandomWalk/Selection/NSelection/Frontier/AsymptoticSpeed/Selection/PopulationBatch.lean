@@ -29,6 +29,8 @@ generation batches used by the finite-selection speed construction.
   breaking ties. `selectedPopulationRankRoot_depth` states that each chosen
   root is at its generation, and `selectedPopulationRankRoots_injective`
   states that different ranks give different roots.
+- `selectedPopulationRankRoots_image_eq_of_card` identifies the entire full
+  population with the image of its rank enumeration, preserving multiplicity.
 - `selectedPopulationRankRoot_mem_and_rank_of_card` states that when the
   selected population has cardinality $N$, the root of rank $i$ belongs to it
   and has dynamic rank $i$.
@@ -363,6 +365,23 @@ theorem selectedPopulationRankBatch_iIndepFun
   · intro n field
     exact selectedPopulationRankRoots_injective N n initial field
 
+/-- A full selected population is exactly the image of its rank enumeration. -/
+theorem selectedPopulationRankRoots_image_eq_of_card
+    (N n : ℕ) (initial : Fin N → ℝ)
+    [LinearOrder (RootIndexed.TreeNode (Fin N) ℕ)]
+    (field : RootIndexed.StepField (Fin N) ℕ ℝ)
+    (hcard : (RootIndexed.selectedPopulationTotalized N Finset.univ initial id id n field).card = N) :
+    Finset.univ.image (selectedPopulationRankRoots N initial n field) =
+      RootIndexed.selectedPopulationTotalized N Finset.univ initial id id n field := by
+  classical
+  apply Finset.eq_of_subset_of_card_le
+  · intro q hq
+    obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hq
+    exact (selectedPopulationRankRoot_mem_and_rank_of_card N n initial field i hcard).1
+  · rw [Finset.card_image_of_injective _
+      (selectedPopulationRankRoots_injective N n initial field)]
+    simpa using hcard.le
+
 /-- The offspring batches read from the spatially ranked population form an
 i.i.d. generation environment with the exact-`N` law. -/
 theorem selectedPopulationRankBatch_hasLaw_generationEnvironment
@@ -410,8 +429,8 @@ theorem selectedPopulationRankBatch_hasLaw_generationEnvironment
     simpa [P, chosen, generationBatchLaw] using
       (RootIndexed.selectedRootBatch_independent_and_law μ chosen
         hcount hfiber hdepth hinj n).2
-  have hsequence := ProbabilityTheory.iIndepFun.hasLaw_iidSequenceLaw
-    hindep hmeas hlaw
+  have hsequence := _root_.ProbabilityTheory.iIndepFun.hasLaw_infinitePi hlaw hindep
+    (measurable_pi_iff.mpr hmeas).aemeasurable
   simpa [generationEnvironmentLaw, generationBatchLaw,
     ProbabilityTheory.iidSequenceLaw] using hsequence
 
