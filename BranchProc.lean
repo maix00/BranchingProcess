@@ -946,6 +946,7 @@ public import BranchProc.Probability.Ergodic.Kingman.Theorem
 public import BranchProc.Probability.Ergodic.MaximalErgodic
 public import BranchProc.Probability.Independence.AdaptiveChoice
 public import BranchProc.Probability.Independence.ConditionalIntegral
+public import BranchProc.Probability.Independence.CountableChoice
 public import BranchProc.Probability.Independence.FiniteEventCount
 public import BranchProc.Probability.Independence.FiniteFamily
 public import BranchProc.Probability.Independence.Integration.Basic

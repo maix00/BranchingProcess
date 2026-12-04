@@ -1445,6 +1445,14 @@
         "BranchProc.ProbabilityTheory.integral_le_of_eventwise_upper_bound_of_independent_upper_bound_abs"
       ]
     },
+    "BranchingProcessTest/Probability/Independence/CountableChoice.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.map_countableChoice_restrict_of_indep",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.stepFieldLaw_predictableAddress_map_restrict",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.stepFieldLaw_predictableAddress_map_eq"
+      ]
+    },
     "BranchingProcessTest/Probability/MeasureTheory/Convergence/L2FromPolynomialTails.lean": {
       "category": "required",
       "declarations": [

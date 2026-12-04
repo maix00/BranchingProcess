@@ -6,43 +6,87 @@ Authors: WANG Yiyang
 
 module
 
-public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.Basic
-public import Mathlib.Probability.Independence.Basic
-
-namespace BranchProc
+public import BranchProc.Probability.Independence.CountableChoice
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.AddressFiltration.RootSubset
 
 /-!
-# Fresh-step law at a predictable genealogy address
+# Fresh-step laws at predictably selected addresses
 
 ## Public declarations
 
-- `BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.stepFieldLaw_predictableAddress_map_eq`:
-  under the product law of i.i.d. reproduction steps indexed by roots and
-  Ulam--Harris addresses, a generation-measurable choice of a root/address
-  at depth $n$ reads a step with the original one-step law.
+* `RootIndexed.stepFieldLaw_predictableAddress_map_restrict`: a countably
+  ranged address chosen using any inspected coordinate set has the original
+  step law on an observed event if its chosen addresses on that event are
+  uninspected. This includes inspecting complete other
+  roots while keeping the chosen reproduction coordinate fresh.
+* `RootIndexed.stepFieldLaw_predictableAddress_map_eq`: the fixed-generation
+  specialization, derived from the restricted-law theorem.
 
-For each fixed root/address coordinate, the reproduction step is independent
-of all coordinates at smaller address depths. Partitioning by the selected
-root/address and summing the resulting product probabilities gives the law
-identity. Countability is required only for the range of the selected
-root/address, which indexes this partition.
+The common proof is the model-independent countable-choice law. Neither
+statement requires moments or a state-space ordering.
 -/
-
-open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
 
 @[expose] public section
 
-namespace ProbabilityTheory.BranchingRandomWalk
-open _root_.ProbabilityTheory
+namespace BranchProc.ProbabilityTheory.BranchingRandomWalk
 
+open _root_.MeasureTheory _root_.ProbabilityTheory
 open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
 
-set_option maxHeartbeats 1000000 in
-/-- A generation-measurable choice of a root/address at depth `n` sees a
-fresh reproduction step with exactly the original law. -/
+/-- Predictable selection from uninspected coordinates preserves the step
+law on every event determined by the inspected coordinates. -/
+theorem RootIndexed.stepFieldLaw_predictableAddress_map_restrict
+    {Root α X : Type*} [MeasurableSpace X]
+    (μ : Measure (Step α X)) [IsProbabilityMeasure μ]
+    (inspected : Set (Root × TreeNode α))
+    (chosen : RootIndexed.StepField Root α X → Root × TreeNode α)
+    (hcount : (Set.range chosen).Countable)
+    (hfiber : ∀ p, MeasurableSet[RootIndexed.stepSpace (X := X) inspected]
+      {field | chosen field = p})
+    (A : Set (RootIndexed.StepField Root α X))
+    (hA : MeasurableSet[RootIndexed.stepSpace (X := X) inspected] A)
+    (hfresh : Disjoint inspected (chosen '' A)) :
+    ((RootIndexed.stepFieldLaw (Root := Root) μ).restrict A).map
+        (fun field => field (chosen field).1 (chosen field).2) =
+      RootIndexed.stepFieldLaw (Root := Root) μ A • μ := by
+  classical
+  let P := RootIndexed.stepFieldLaw (Root := Root) μ
+  let S := Set.range chosen
+  let : Countable S := hcount
+  let eval : S → RootIndexed.StepField Root α X → Step α X :=
+    fun p field => field p.1.1 p.1.2
+  have heval (p : S) : Measurable (eval p) :=
+    (measurable_pi_apply p.1.2).comp (measurable_pi_apply p.1.1)
+  let choose : RootIndexed.StepField Root α X → S :=
+    fun field => ⟨chosen field, Set.mem_range_self field⟩
+  have hind (p : S) (hused : p ∈ choose '' A) :
+      Indep (RootIndexed.stepSpace (X := X) inspected)
+      (MeasurableSpace.comap (eval p) inferInstance) P := by
+    have hpused : p.1 ∈ chosen '' A := by
+      obtain ⟨field, hfield, heq⟩ := hused
+      exact ⟨field, hfield, congrArg Subtype.val heq⟩
+    have hp : p.1 ∉ inspected := fun hi => Set.disjoint_left.mp hfresh hi hpused
+    have hi := RootIndexed.stepSpace_independent μ inspected {p.1}
+      (Set.disjoint_singleton_right.mpr hp)
+    change Indep (RootIndexed.stepSpace (X := X) inspected)
+      (RootIndexed.stepCoordinateSpace p.1) (RootIndexed.stepFieldLaw μ)
+    simpa only [RootIndexed.stepSpace, iSup_singleton] using hi
+  have hlaw (p : S) (_ : p ∈ choose '' A) : P.map (eval p) = μ :=
+    RootIndexed.stepFieldLaw_coordinate_marginal μ p.1.1 p.1.2
+  have hchoose (p : S) : MeasurableSet[RootIndexed.stepSpace (X := X) inspected]
+      {field | choose field = p} := by
+    rcases p with ⟨p, hp⟩
+    simpa only [choose, Subtype.mk.injEq] using hfiber p
+  exact map_countableChoice_restrict_of_indep
+    (RootIndexed.stepSpace (X := X) inspected) P μ (RootIndexed.stepSpace_le inspected) eval heval
+    choose (Set.to_countable _) hchoose A hA hind hlaw
+
+/-- A generation-measurable choice of an address at depth `n` reads a fresh
+step with the original law. This is the unrestricted-event specialization
+of the general inspected-coordinate theorem. -/
 theorem RootIndexed.stepFieldLaw_predictableAddress_map_eq
     {Root α X : Type*} [MeasurableSpace X] {n : ℕ}
-    (μ : Measure (Combinatorics.Branching.Step α X)) [IsProbabilityMeasure μ]
+    (μ : Measure (Step α X)) [IsProbabilityMeasure μ]
     (chosen : RootIndexed.StepField Root α X → Root × TreeNode α)
     (hfiber : ∀ p, MeasurableSet[
       RootIndexed.stepFiltration (Root := Root) (α := α) (X := X) n]
@@ -51,185 +95,22 @@ theorem RootIndexed.stepFieldLaw_predictableAddress_map_eq
     (hcount : (Set.range chosen).Countable) :
     (RootIndexed.stepFieldLaw (Root := Root) μ).map
       (fun field => field (chosen field).1 (chosen field).2) = μ := by
-  classical
-  let P := RootIndexed.stepFieldLaw (Root := Root) μ
-  have hcoord_le (p : Root × TreeNode α) :
-      RootIndexed.stepCoordinateSpace p ≤
-        (inferInstance : MeasurableSpace (RootIndexed.StepField Root α X)) := by
-    let hRoot : Measurable
-        (fun field : RootIndexed.StepField Root α X => field p.1) :=
-      measurable_pi_apply p.1
-    let hAddress : Measurable
-        (fun field : Combinatorics.Branching.StepField α X => field p.2) :=
-      measurable_pi_apply p.2
-    exact (hAddress.comp hRoot).comap_le
-  have hindepCoords : ProbabilityTheory.iIndep
-      (RootIndexed.stepCoordinateSpace (Root := Root) (α := α) (X := X)) P := by
-    simpa [P] using
-      RootIndexed.stepFieldLaw_coordinates_independent (Root := Root) μ
-  have hindepPast (p : Root × TreeNode α) (hp : p.2.length = n) :
-      ProbabilityTheory.Indep
-        (RootIndexed.stepGenerationSpace
-          (Root := Root) (α := α) (X := X) n)
-        (RootIndexed.stepCoordinateSpace p) P := by
-    have hdisj : Disjoint
-        {q : Root × TreeNode α | q.2.length < n} ({p} : Set (Root × TreeNode α)) := by
-      refine Set.disjoint_left.mpr ?_
-      intro q hq hqp
-      have hq' : q.2.length < n := hq
-      have hqp' : q = p := Set.mem_singleton_iff.mp hqp
-      rw [hqp'] at hq'
-      omega
-    have hindep := ProbabilityTheory.indep_iSup_of_disjoint
-      (m := RootIndexed.stepCoordinateSpace
-        (Root := Root) (α := α) (X := X)) (μ := P)
-      hcoord_le hindepCoords hdisj
-    rw [← RootIndexed.stepGenerationSpace_eq_coordinate_iSup
-      (Root := Root) (α := α) (X := X) n] at hindep
-    simpa only [iSup_singleton] using hindep
-
-  have hfiberFull (p : Root × TreeNode α) :
-      MeasurableSet {field | chosen field = p} :=
-    ((RootIndexed.stepFiltration
-      (Root := Root) (α := α) (X := X)).le n) _ (hfiber p)
-  have hfiberPast (p : Root × TreeNode α) :
-      MeasurableSet[RootIndexed.stepGenerationSpace
-        (Root := Root) (α := α) (X := X) n]
-        {field | chosen field = p} :=
-    hfiber p
-  have hmarkFiltration :
-      Measurable[RootIndexed.stepFiltration
-        (Root := Root) (α := α) (X := X) (n + 1)]
-        (fun field : RootIndexed.StepField Root α X =>
-          field (chosen field).1 (chosen field).2) := by
-    have hfiberSucc (p : Root × TreeNode α) : MeasurableSet[
-        RootIndexed.stepFiltration (Root := Root) (α := α) (X := X) (n + 1)]
-        {field | chosen field = p} :=
-      ((RootIndexed.stepFiltration
-        (Root := Root) (α := α) (X := X)).mono' (Nat.le_succ n)) _ (hfiber p)
-    have hdepth' : ∀ field, (chosen field).2.length < n + 1 := by
-      intro field
-      rw [hdepth field]
-      exact Nat.lt_succ_self n
-    exact RootIndexed.selectedStep_measurable chosen hfiberSucc hdepth' hcount
-  have hmarkMeas : Measurable
-      (fun field : RootIndexed.StepField Root α X =>
-        field (chosen field).1 (chosen field).2) :=
-    hmarkFiltration.mono
-      ((RootIndexed.stepFiltration
-        (Root := Root) (α := α) (X := X)).le (n + 1))
-      le_rfl
-
-  ext A hA
-  rw [Measure.map_apply hmarkMeas hA]
-  let fiber : (Root × TreeNode α) → Set (RootIndexed.StepField Root α X) :=
-    fun p => {field | chosen field = p} ∩
-      {field | field p.1 p.2 ∈ A}
-  have hfiberMeas (p : Root × TreeNode α) : MeasurableSet (fiber p) := by
-    have hcoordA : MeasurableSet[RootIndexed.stepCoordinateSpace p]
-        {field | field p.1 p.2 ∈ A} := by
-      rw [RootIndexed.stepCoordinateSpace,
-        MeasurableSpace.measurableSet_comap]
-      exact ⟨A, hA, rfl⟩
-    have hcoordAFull : MeasurableSet {field : RootIndexed.StepField Root α X |
-        field p.1 p.2 ∈ A} := by
-      let hRoot : Measurable
-          (fun field : RootIndexed.StepField Root α X => field p.1) :=
-        measurable_pi_apply p.1
-      let hAddress : Measurable
-          (fun field : Combinatorics.Branching.StepField α X => field p.2) :=
-        measurable_pi_apply p.2
-      exact (hAddress.comp hRoot) hA
-    exact (hfiberFull p).inter hcoordAFull
-  have hpairRange : Pairwise (fun p q : Set.range chosen =>
-      Disjoint (fiber p.1) (fiber q.1)) := by
-    intro p q hpq
+  let inspected : Set (Root × TreeNode α) := {p | p.2.length < n}
+  have hspace : RootIndexed.stepSpace (X := X) inspected =
+      RootIndexed.stepFiltration (Root := Root) (α := α) (X := X) n := by
+    exact (RootIndexed.stepGenerationSpace_eq_coordinate_iSup n).symm
+  have hfiber' (p) : MeasurableSet[RootIndexed.stepSpace (X := X) inspected]
+      {field | chosen field = p} := by
+    rw [hspace]
+    exact hfiber p
+  have hfresh : Disjoint inspected (Set.range chosen) := by
     refine Set.disjoint_left.mpr ?_
-    intro field hp hq
-    exact hpq (Subtype.ext ((hp.1.symm).trans hq.1))
-  have hunion : (⋃ p : Set.range chosen, fiber p.1) =
-      {field | field (chosen field).1 (chosen field).2 ∈ A} := by
-    ext field
-    simp only [Set.mem_iUnion, fiber, Set.mem_inter_iff, Set.mem_ofPred_eq]
-    constructor
-    · rintro ⟨p, hp, hAfield⟩
-      rw [hp]
-      exact hAfield
-    · intro hAfield
-      exact ⟨⟨chosen field, ⟨field, rfl⟩⟩, rfl, hAfield⟩
-  have hfiberMeasure (p : Root × TreeNode α) (hp : p.2.length = n) :
-      P (fiber p) = P {field | chosen field = p} * μ A := by
-    have hindep := (ProbabilityTheory.indep_iff_forall_indepSet P).mp
-      (hindepPast p hp) {field | chosen field = p}
-      {field | field p.1 p.2 ∈ A} (hfiberPast p) (by
-        rw [RootIndexed.stepCoordinateSpace,
-          MeasurableSpace.measurableSet_comap]
-        exact ⟨A, hA, rfl⟩)
-    have hfactor := hindep.measure_inter_eq_mul
-    have hmarginal : P {field | field p.1 p.2 ∈ A} = μ A := by
-      let hRoot : Measurable
-          (fun field : RootIndexed.StepField Root α X => field p.1) :=
-        measurable_pi_apply p.1
-      let hAddress : Measurable
-          (fun field : Combinatorics.Branching.StepField α X => field p.2) :=
-        measurable_pi_apply p.2
-      let eval : RootIndexed.StepField Root α X → Combinatorics.Branching.Step α X :=
-        fun field => field p.1 p.2
-      have heval : Measurable eval := hAddress.comp hRoot
-      change P (eval ⁻¹' A) = μ A
-      rw [← Measure.map_apply heval hA,
-        RootIndexed.stepFieldLaw_coordinate_marginal (Root := Root) (α := α) μ p.1 p.2]
-    simpa [fiber, hmarginal] using hfactor
+    rintro p hp ⟨field, rfl⟩
+    have hlt : (chosen field).2.length < n := hp
+    simp only [hdepth field, lt_self_iff_false] at hlt
+  have hi := RootIndexed.stepFieldLaw_predictableAddress_map_restrict
+    μ inspected chosen hcount hfiber' Set.univ MeasurableSet.univ
+    (by simpa only [Set.image_univ] using hfresh)
+  simpa only [Measure.restrict_univ, measure_univ, one_smul] using hi
 
-  letI : Countable (Set.range chosen) := hcount
-  have hchosenFibersPair : Pairwise (fun p q : Set.range chosen => Disjoint
-      {field : RootIndexed.StepField Root α X | chosen field = p.1}
-      {field | chosen field = q.1}) := by
-    intro p q hpq
-    refine Set.disjoint_left.mpr ?_
-    intro field hp hq
-    exact hpq (Subtype.ext (hp.symm.trans hq))
-  have hchosenFibersMeas (p : Set.range chosen) :
-      MeasurableSet {field : RootIndexed.StepField Root α X | chosen field = p.1} :=
-    hfiberFull p.1
-  have hchosenCover : (⋃ p : Set.range chosen,
-      {field : RootIndexed.StepField Root α X | chosen field = p.1}) = Set.univ := by
-    ext field
-    constructor
-    · intro _
-      exact Set.mem_univ field
-    · intro _
-      rw [Set.mem_iUnion]
-      refine ⟨⟨chosen field, ?_⟩, ?_⟩
-      · exact Set.mem_range_self field
-      · rfl
-  have hfiberTsum : (∑' p : Set.range chosen,
-      P {field | chosen field = p.1}) = 1 := by
-    calc
-      _ = P (⋃ p : Set.range chosen,
-          {field | chosen field = p.1}) := by
-            symm
-            exact measure_iUnion hchosenFibersPair hchosenFibersMeas
-      _ = 1 := by rw [hchosenCover, measure_univ]
-  have hsumFiber :
-      (∑' p : Set.range chosen, P (fiber p.1)) = μ A := by
-    rw [show (∑' p : Set.range chosen, P (fiber p.1)) =
-      ∑' p : Set.range chosen,
-        P {field | chosen field = p.1} * μ A by
-          apply tsum_congr
-          intro p
-          obtain ⟨field, hfield⟩ := p.2
-          have hpdepth : p.1.2.length = n := by
-            rw [← hfield]
-            exact hdepth field
-          exact hfiberMeasure p.1 hpdepth]
-    calc
-      _ = (∑' p : Set.range chosen,
-          P {field | chosen field = p.1}) * μ A := ENNReal.tsum_mul_right
-      _ = μ A := by rw [hfiberTsum]; simp
-  change P {field | field (chosen field).1 (chosen field).2 ∈ A} = μ A
-  rw [← hunion, measure_iUnion hpairRange (fun p => hfiberMeas p.1)]
-  exact hsumFiber
-
-
-end ProbabilityTheory.BranchingRandomWalk
+end BranchProc.ProbabilityTheory.BranchingRandomWalk
