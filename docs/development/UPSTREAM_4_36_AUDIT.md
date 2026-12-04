@@ -147,3 +147,25 @@ Research validation also completed, public commit `1fa98a67bc2414b951f2b7a64260f
 Its audit records the exact Core pin, full build, 51 fresh literature
 modules and named axiom checks, original-model interfaces and tooling. Both
 repositories remain on isolated branches; no main merge has been performed.
+
+### Alternating performance recheck
+
+The initial three-sample screen above had first-run wall outliers and
+version-order sensitivity (including a 1.342 wall ratio on PathContinuation).
+It is not sufficient evidence of a persistent regression. After *all* Core
+and Research checks and compilation had ended, each version was explicitly
+warmed twice for each file. Seven further samples per version alternate
+version order, with `LEAN_NUM_THREADS=2` throughout, no concurrent build and
+no LEAN_PATH override. Full wall/child-CPU samples and compiler logs are in
+`.lake/upstream-4-36-final/benchmark-alternating.json`.
+
+| Proof | rc2 wall median (s) | Release wall median (s) | Wall ratio | CPU ratio |
+| --- | ---: | ---: | ---: | ---: |
+| `BranchingProcessTest/Branching/PathContinuation.lean` | 1.659 | 1.859 | 1.120 | 1.119 |
+| `BranchProc/Probability/BranchingRandomWalk/Spine/Path/Continuation.lean` | 1.777 | 2.224 | 1.251 | 1.238 |
+| `BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/Law/Causal/Restarted/Threshold.lean` | 2.014 | 2.273 | 1.128 | 1.129 |
+
+These finite samples give the observed cost of these three checked proof
+files, not a guarantee for all proofs. No proof optimization or mathematical
+change was introduced to improve the measurements. The entire upgrade
+remains an isolated candidate; no main merge was performed.
