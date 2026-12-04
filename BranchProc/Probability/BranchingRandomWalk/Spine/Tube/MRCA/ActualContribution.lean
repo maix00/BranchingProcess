@@ -102,42 +102,6 @@ private lemma pathGenerationMRCAContribution_ifTest
   · simp [hp]
   · simp [hp, pathGenerationMRCAContribution_zeroTest]
 
-private lemma displaceWith_measurable_generation_actual
-    {X : Type*} [MeasurableSpace X]
-    (φ : Potential X) (n : ℕ) (v p : TreeNode ℕ)
-    (hvp : v.length + p.length ≤ n) :
-    Measurable[generationFiltration (M := Step ℕ X) n]
-      (fun ω : StepField ℕ X =>
-        Combinatorics.Branching.displaceWith φ ω v p) := by
-  let : MeasurableSpace (StepField ℕ X) := generationFiltration (M := Step ℕ X) n
-  have h := stateAlong_measurable
-    (fun (x : ℝ) (e : X) ↦ x + φ e)
-    (measurable_fst.add (φ.measurable_toFun.comp measurable_snd))
-    (fun ω : StepField ℕ X ↦ ω) (fun _ ↦ 0) v p measurable_const
-    (fun k hk ↦ (measurable_pi_apply (p[k])).comp
-      (mark_measurable_of_depth_lt (M := Step ℕ X) (v ++ p.take k) n (by
-        simp only [List.length_append, List.length_take]
-        omega)))
-  simpa only [stateAlong_add, zero_add] using h
-
-private lemma pathHistory_measurable_generation_actual
-    {X : Type*} [MeasurableSpace X]
-    (φ : Potential X) (n : ℕ) (x : ℝ) (u : TreeNode ℕ)
-    (hu : u.length ≤ n) :
-    Measurable[generationFiltration (M := Step ℕ X) n]
-      (fun ω : StepField ℕ X => pathHistory φ n x ω u) := by
-  letI : MeasurableSpace (StepField ℕ X) :=
-    generationFiltration (M := Step ℕ X) n
-  rw [measurable_pi_iff]
-  intro k
-  have htake : (u.take k).length ≤ n := by
-    have hlen : (u.take k).length ≤ k.val := by
-      simp [List.length_take]
-    omega
-  exact measurable_const.add
-    (displaceWith_measurable_generation_actual φ n [] (u.take k)
-      (by simpa using htake))
-
 private lemma pathGenerationTerm_measurable_generation_actual
     {X : Type*} [MeasurableSpace X]
     (φ : Potential X) (n : ℕ)
@@ -149,7 +113,7 @@ private lemma pathGenerationTerm_measurable_generation_actual
     generationFiltration (M := Step ℕ X) n
   by_cases hu : u.length = n
   · rw [pathGenerationTerm]
-    have hhistory := pathHistory_measurable_generation_actual φ n x u (by omega)
+    have hhistory := pathHistory_measurable_generation φ n x u
     have hvalue : Measurable (fun ω : StepField ℕ X =>
         F (pathHistory φ n x ω u)) := hF.comp hhistory
     have hsurvive : MeasurableSet
@@ -235,7 +199,7 @@ theorem lintegral_pathGenerationMRCAContribution_affineCorridor_eq
         ((fun _ : StepField ℕ X => initial) +
           fun ω => displaceWith φ ω [] u)
       exact measurable_const.add
-        (displaceWith_measurable_generation_actual φ m [] u (by simpa [hu]))
+        (displaceWith_measurable φ φ.measurable_toFun m [] u (by simp [hu]))
     · simp [position, hu]
   have hterm (u : TreeNode ℕ) (hu : u.length = m) (ω : StepField ℕ X) :
       pathGenerationSurvivingPrefixMRCAContribution φ m n globalTest

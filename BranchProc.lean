@@ -711,6 +711,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.La
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Continuation
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Coupling
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Overflow
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Threshold
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Stopping
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Trajectory
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.SelectedPopulation
@@ -733,6 +734,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.ManyToOne.Endpoin
 public import BranchProc.Probability.BranchingRandomWalk.Spine.ManyToOne.GenerationManyToOne
 public import BranchProc.Probability.BranchingRandomWalk.Spine.ManyToOne.ProductField
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Basic
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Continuation
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.StableUpper
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Crossing
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Decomposition.Branching

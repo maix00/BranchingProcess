@@ -596,7 +596,8 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.causalPopulationCoupling",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPositionCoupling",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPositionCoupledInjection_ae",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPositionCoupledInjectionOnRoots_ae"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPositionCoupledInjectionOnRoots_ae",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPosition_thresholdComparison_throughOverflow_ae"
       ]
     },
     "BranchingProcessTest/Branching/SpinalBias.lean": {
@@ -2721,6 +2722,15 @@
       "category": "required",
       "declarations": [
         "BranchProc.ProbabilityTheory.exists_eventually_measure_gt_pos_of_integral_gt"
+      ]
+    },
+    "BranchingProcessTest/Branching/PathContinuation.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.displaceWith_measurable",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathHistory_measurable_generation",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.measure_hasPathHistoryIn_mul_subtree_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.selectedAlong_surviveAlong"
       ]
     }
   }
