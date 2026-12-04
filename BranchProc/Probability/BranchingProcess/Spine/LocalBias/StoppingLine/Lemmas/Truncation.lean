@@ -7,6 +7,7 @@ Authors: WANG Yiyang
 module
 
 import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Weight.Concatenation
+import BranchProc.Combinatorics.UlamHarris.Line.Sum
 import BranchProc.Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Mass
 
 namespace BranchProc
@@ -91,23 +92,20 @@ private lemma total_cut (B : LocalBias S α) (n : ℕ) (t : List α → Option S
           (State.treeHistory (n-u.1.2.length) (fun v => t (u.1.2 ++ v))) := by
   let f (w : List α) : ℝ≥0∞ := if w.length = n then
     addressWeight B w.length w.get (State.treeHistory w.length t) else 0
-  let append (p : C × List α) := p.1.1.2 ++ p.2
-  have hinj : Function.Injective append := by
-    intro p q he
-    apply hC.appendAddresses_injective
-    exact Prod.ext (Subsingleton.elim _ _) he
-  have hs : Function.support f ⊆ Set.range append := by
-    intro w hw
-    have hn : w.length = n := by
+  have hcover' (w : Unit × List α) (hw : f w.2 ≠ 0) :
+      ∃ u ∈ C, RootIndexed.IsAncestor u w := by
+    have hn : w.2.length = n := by
       by_contra hne
-      exact hw (by simp [f, hne])
-    obtain ⟨u, hu, v, hv⟩ := hcover w hn
-    exact ⟨(⟨u, hu⟩, v), hv⟩
+      exact hw (by simp [f,hne])
+    obtain ⟨u, hu, hp⟩ := hcover w.2 hn
+    exact ⟨u,hu,Subsingleton.elim _ _,hp⟩
+  have ht := hC.tsum_descendants (fun w : Unit × List α => f w.2) hcover'
+  change (∑' w : Unit × List α, f w.2) = _ at ht
+  rw [tsum_prod (f := fun (_ : Unit) (w : List α) => f w)] at ht
+  simp only [tsum_fintype, Finset.univ_unique, Finset.sum_singleton] at ht
   rw [generation_sum]
   change (∑' w, f w) = _
-  rw [← hinj.tsum_eq hs]
-  dsimp only [append]
-  rw [tsum_prod (f := fun (u : C) (v : List α) => f (u.1.2 ++ v))]
+  rw [ht]
   apply tsum_congr
   intro u
   exact subtree_sum B n t u.1.2 (hdepth u.1 u.2)

@@ -36,6 +36,10 @@ of `-X` is at most `B`, then
   \(\mathbb E[e^{-X}]\le B\), then \(((-X)^+)^4\) is integrable and
   \(\mathbb E[((-X)^+)^4]\le2048(1+\log^4 B)\).
 
+- `BranchProc.ProbabilityTheory.integrable_max_neg_and_integral_le_log_of_lintegral_exp_neg_le`:
+  for B≥1 and an a.e. measurable X, E[exp(-X)]≤B implies
+  E[max(-X,0)]≤log B+1 and integrability.
+
 - `BranchProc.ProbabilityTheory.one_lt_lintegral_exp_of_centered_not_ae_zero`: an
   integrable centered nonzero real random variable satisfies `E[exp X]>1`,
   with an extended expectation and no exponential-integrability assumption.
@@ -52,6 +56,61 @@ open scoped _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory
+
+private theorem exp_neg_integrable_and_integral_le
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (X : Ω → ℝ)
+    (hX : AEMeasurable X μ) {B : ℝ} (hB : 0 ≤ B)
+    (hExp : (∫⁻ ω, ENNReal.ofReal (Real.exp (-X ω)) ∂μ) ≤ ENNReal.ofReal B) :
+    Integrable (fun ω => Real.exp (-X ω)) μ ∧
+      (∫ ω, Real.exp (-X ω) ∂μ) ≤ B := by
+  have hm : AEStronglyMeasurable (fun ω => Real.exp (-X ω)) μ :=
+    (hX.neg.exp).aestronglyMeasurable
+  have hi : Integrable (fun ω => Real.exp (-X ω)) μ :=
+    (lintegral_ofReal_ne_top_iff_integrable hm
+      (ae_of_all μ fun ω => Real.exp_nonneg _)).mp
+      (ne_of_lt (lt_of_le_of_lt hExp (ENNReal.ofReal_lt_top)))
+  refine ⟨hi,?_⟩
+  rw [← ofReal_integral_eq_lintegral_ofReal hi
+    (ae_of_all μ fun ω => Real.exp_nonneg _)] at hExp
+  exact (ENNReal.ofReal_le_ofReal_iff hB).mp hExp
+
+/-- Mallein, arXiv:1503.03762v2, the estimate following (2.4):
+a negative exponential moment B≥1 bounds the negative first moment by
+log B+1. The random variable need only be a.e. measurable. -/
+theorem integrable_max_neg_and_integral_le_log_of_lintegral_exp_neg_le
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (X : Ω → ℝ) (hX : AEMeasurable X μ) {B : ℝ} (hB : 1 ≤ B)
+    (hExp : (∫⁻ ω, ENNReal.ofReal (Real.exp (-X ω)) ∂μ) ≤ ENNReal.ofReal B) :
+    Integrable (fun ω => max (-X ω) 0) μ ∧
+      (∫ ω, max (-X ω) 0 ∂μ) ≤ Real.log B+1 := by
+  obtain ⟨heint,hebound⟩ := exp_neg_integrable_and_integral_le μ X hX (by linarith) hExp
+  let L := Real.log B
+  have hL : 0 ≤ L := Real.log_nonneg hB
+  have hp : 0 < B := by linarith
+  have hdom (ω : Ω) : max (-X ω) 0 ≤ L+Real.exp (-L)*Real.exp (-X ω) := by
+    by_cases h : -X ω ≤ L
+    · have hm : max (-X ω) 0 ≤ L := max_le h hL
+      have he := Real.exp_pos (-L)
+      have hf := Real.exp_pos (-X ω)
+      nlinarith
+    · have he := Real.add_one_le_exp (-X ω-L)
+      have hmul : Real.exp (-L)*Real.exp (-X ω)=Real.exp (-X ω-L) := by
+        rw [← Real.exp_add]; congr 1; ring
+      rw [hmul,max_eq_left (by linarith : 0 ≤ -X ω)]
+      linarith
+  have hg : Integrable (fun ω => L+Real.exp (-L)*Real.exp (-X ω)) μ :=
+    (integrable_const _).add (heint.const_mul _)
+  have hi : Integrable (fun ω => max (-X ω) 0) μ :=
+    hg.mono' (hX.neg.max aemeasurable_const).aestronglyMeasurable
+      (ae_of_all μ fun ω => by rw [Real.norm_eq_abs,abs_of_nonneg (le_max_right _ _)]; exact hdom ω)
+  refine ⟨hi,?_⟩
+  calc
+    _ ≤ ∫ ω, L+Real.exp (-L)*Real.exp (-X ω) ∂μ := integral_mono hi hg hdom
+    _ = L+Real.exp (-L)*(∫ ω, Real.exp (-X ω) ∂μ) := by
+      rw [integral_add (integrable_const _) (heint.const_mul _),integral_const,integral_const_mul]
+      simp
+    _ ≤ L+Real.exp (-L)*B := by gcongr
+    _ = _ := by simp [L,Real.exp_neg,Real.exp_log hp]; field_simp
 
 /-- A finite exponential moment of `-X` controls the fourth moment of its
 negative part. The hypothesis is stated using the nonnegative integral so
@@ -86,20 +145,8 @@ theorem integrable_pow_four_max_neg_of_lintegral_exp_neg_le
       dsimp [y]
       fun_prop)
 
-  have hExpMeas : Measurable (fun ω => Real.exp (-X ω)) := by fun_prop
-  have hExpLNeTop :
-      (∫⁻ ω, ENNReal.ofReal (Real.exp (-X ω)) ∂μ) ≠ ∞ := by
-    apply ne_of_lt (lt_of_le_of_lt hExp ?_)
-    simp
-  have hExpInt : Integrable (fun ω => Real.exp (-X ω)) μ :=
-    (MeasureTheory.lintegral_ofReal_ne_top_iff_integrable
-      hExpMeas.aestronglyMeasurable
-      (ae_of_all μ fun ω => Real.exp_nonneg _)).mp hExpLNeTop
-  have hExpBound : (∫ ω, Real.exp (-X ω) ∂μ) ≤ B := by
-    have hExpEq := ofReal_integral_eq_lintegral_ofReal hExpInt
-      (ae_of_all μ fun ω => Real.exp_nonneg _)
-    rw [← hExpEq] at hExp
-    exact (ENNReal.ofReal_le_ofReal_iff (by linarith)).mp hExp
+  obtain ⟨hExpInt,hExpBound⟩ := exp_neg_integrable_and_integral_le
+    μ X hX.aemeasurable (by linarith : 0 ≤ B) hExp
 
   have hOneAInt : Integrable oneA μ := by
     dsimp [oneA]

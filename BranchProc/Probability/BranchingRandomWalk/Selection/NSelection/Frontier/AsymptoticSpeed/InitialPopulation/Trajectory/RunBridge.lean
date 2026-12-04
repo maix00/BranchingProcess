@@ -67,23 +67,6 @@ private noncomputable def rankedRoots
     Fin N → RootIndexed.TreeNode (Fin N) ℕ :=
   selectedPopulationRankRoots N initial n field
 
-private lemma rankedRoots_image_eq_of_card
-    (N n : ℕ) (initial : Fin N → ℝ)
-    [LinearOrder (RootIndexed.TreeNode (Fin N) ℕ)]
-    (field : RootIndexed.StepField (Fin N) ℕ ℝ)
-    (hcard : (rankedPopulation N n initial field).card = N) :
-    Finset.univ.image (rankedRoots N n initial field) =
-      rankedPopulation N n initial field := by
-  apply Finset.eq_of_subset_of_card_le
-  · intro p hp
-    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hp
-    exact (selectedPopulationRankRoot_mem_and_rank_of_card N n initial field i
-      (by simpa [rankedPopulation] using hcard)).1
-  · rw [Finset.card_image_of_injective _
-      (by simpa [rankedRoots] using
-        selectedPopulationRankRoots_injective N n initial field)]
-    simpa [rankedPopulation] using hcard.le
-
 private noncomputable def rankedChildAddress
     (N n : ℕ) (initial : Fin N → ℝ)
     [LinearOrder (RootIndexed.TreeNode (Fin N) ℕ)]
@@ -121,7 +104,7 @@ private lemma rankedChildAddress_candidateImage
   let population := rankedPopulation N n initial field
   let batch := selectedRootBatch (selectedPopulationRankRoots N initial) n field
   have hroots : Finset.univ.image roots = population :=
-    rankedRoots_image_eq_of_card N n initial field hcard
+    selectedPopulationRankRoots_image_eq_of_card N n initial field hcard
   ext q
   constructor
   · rintro ⟨r, hr, rfl⟩
@@ -207,7 +190,7 @@ private lemma rankedPopulation_succ_card_of_good
   let candidates := Combinatorics.Branching.Population.childrenAtGeneration n population field
   let selected := rankedPopulation N (n + 1) initial field
   have hroots : Finset.univ.image roots = population :=
-    rankedRoots_image_eq_of_card N n initial field hcard
+    selectedPopulationRankRoots_image_eq_of_card N n initial field hcard
   have hweight : ∀ p ∈ population,
       totalPotentialWeight realPotential (-1) (field p.1 p.2) ≠ ∞ := by
     intro p hp
@@ -305,7 +288,7 @@ private lemma rankedPosition_succ_eq_transition
   let selectedRight := infiniteOffspringFirstN
     (selectedPopulationRankPosition N n initial field) batch hgood.finiteWeight
   have hroots : Finset.univ.image roots = population :=
-    rankedRoots_image_eq_of_card N n initial field hcard
+    selectedPopulationRankRoots_image_eq_of_card N n initial field hcard
   have hweight : ∀ p ∈ population,
       totalPotentialWeight realPotential (-1) (field p.1 p.2) ≠ ∞ := by
     intro p hp

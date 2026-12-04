@@ -38,7 +38,8 @@ $a_n/a'_n\to d^{1/\alpha}$. The limiting law is rescaled by
 $x\mapsto d^{1/\alpha}x$, and the centering sequence is preserved.
 
 - `BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_source_stable_norming`:
-  from attraction along an arbitrary normalization, obtain a reindexed
+  from attraction along an arbitrary normalization and a positive finite
+  raw-clock limit, retain that limit and obtain a reindexed
   normalization with unit stable time constant and the corresponding rescaled
   limiting law.
 
@@ -61,15 +62,21 @@ open _root_.ProbabilityTheory
 /-- Reindex a raw stable-domain normalization at its asymptotic inverse time
 constant. The new sequence is a stable norming with unit time constant, the
 limiting law is rescaled consistently, and the original centering sequence is
-preserved. -/
+preserved. The positive raw-clock constant is an explicit input: zero-center
+stable attraction derives it for all indices, while other centering conventions
+can supply their own clock identification. -/
 theorem IsInDomainOfAttractionAlong.exists_source_stable_norming
     {α : ℝ} {ν limit : Measure ℝ} [IsProbabilityMeasure ν]
     (hlimit : IsAlphaStable α limit)
     {normalization center : ℕ → ℝ}
     (h : @IsInDomainOfAttractionAlong ν limit inferInstance
       hlimit.isProbabilityMeasure normalization center)
-    (hα₂ : α < 2) :
+    (hclock : ∃ d : ℝ, 0 < d ∧
+      Tendsto (fun n : ℕ => stableScaleTime α ν (normalization n) / (n : ℝ))
+        atTop (nhds d)) :
     ∃ d : ℝ, 0 < d ∧
+      Tendsto (fun n : ℕ => stableScaleTime α ν (normalization n) / (n : ℝ))
+        atTop (nhds d) ∧
       ∃ m : ℕ → ℕ,
         (∀ n, 0 < m n) ∧
         Tendsto (fun n => (m n : ℝ) / (n : ℝ)) atTop (nhds d⁻¹) ∧
@@ -86,23 +93,13 @@ theorem IsInDomainOfAttractionAlong.exists_source_stable_norming
             inferInstance hmap sourceNormalization center := by
   letI : IsProbabilityMeasure limit := hlimit.isProbabilityMeasure
   have hα₀ : 0 < α := hlimit.alpha_pos
-  obtain ⟨c, hc, htime⟩ :=
-    h.exists_pos_tendsto_stableScaleTime_div hlimit hα₂
-  let d : ℝ := stableNormingTimeConstant α c
+  obtain ⟨d, hd, htimeD⟩ := hclock
   let m : ℕ → ℕ := stableNormingIndex d
-  have hd : 0 < d := by
-    dsimp [d, stableNormingTimeConstant]
-    exact div_pos (mul_pos (by linarith)
-      (cosineTauberianCosineMoment_pos hα₀ hα₂)) hc
   have hmratio : Tendsto (fun n => (m n : ℝ) / (n : ℝ)) atTop
       (nhds d⁻¹) := by
     simpa [m] using stableNormingIndex_ratio hd
   have hm : Tendsto m atTop atTop := by
     simpa [m] using stableNormingIndex_tendsto_atTop hd
-  have htimeD : Tendsto
-      (fun n => stableScaleTime α ν (normalization n) / (n : ℝ))
-      atTop (nhds d) := by
-    simpa [d, stableNormingTimeConstant] using htime
   have htimeM : Tendsto
       (fun n => stableScaleTime α ν (normalization (m n)) / (m n : ℝ))
       atTop (nhds d) := htimeD.comp hm
@@ -198,7 +195,7 @@ theorem IsInDomainOfAttractionAlong.exists_source_stable_norming
       (limit.map fun x => d ^ (1 / α) * x) inferInstance hmap
       sourceNormalization center := by
     simpa only [Function.comp_def] using hdoa
-  exact ⟨d, hd, m, hmPos, hmratio, sourceNormalization, hnorm, hsourceEq,
+  exact ⟨d, hd, htimeD, m, hmPos, hmratio, sourceNormalization, hnorm, hsourceEq,
     hratioStableSource, hmap, hstable, hdoa'⟩
 
 

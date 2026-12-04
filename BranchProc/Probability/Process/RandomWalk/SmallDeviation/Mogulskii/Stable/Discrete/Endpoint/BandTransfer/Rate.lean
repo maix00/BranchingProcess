@@ -24,6 +24,9 @@ The public declarations are:
   $d\in(-1,1)$ and $-1<c<b<1$, the corridor
   $(r(d-1),r(d+1))$ with endpoint window $(r(d+c),r(d+b))$ has the same
   exponential lower bound, eventually as the spatial scale tends to infinity.
+- `eventually_scaledStableIntervalEndpointWindowsProbability_ge_exp`: the
+  seven windows may be centered at any terminal location strictly inside
+  the corridor, with the same width-dependent rate.
 - `eventually_scaledStableIntervalEndpointBandsProbability_ge_exp`: for
   $l<0<u$ and seven endpoint windows strictly inside $(l,u)$, their scaled
   path-law masses eventually exceed
@@ -429,7 +432,7 @@ theorem eventually_scaledStableShiftedEndpointCorridorProbability_ge_exp
 interval has the sharp stable escape lower rate. The exponent depends only on
 the half-width of the interval; the center and the endpoint bands affect only
 the finite positive prefactors. -/
-theorem eventually_scaledStableIntervalEndpointBandsProbability_ge_exp
+theorem eventually_scaledStableIntervalEndpointWindowsProbability_ge_exp
     {α C : ℝ} {μ : Measure ℝ}
     {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
     {Ω : Type*} [MeasurableSpace Ω]
@@ -437,23 +440,24 @@ theorem eventually_scaledStableIntervalEndpointBandsProbability_ge_exp
     (hEscape : HasStableProcessEscapeRate α μ P C)
     (hX : IsStableLevyProcess α μ X Q)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
-    {lower upper epsilon delta : ℝ}
+    {lower upper endpointCenter epsilon delta : ℝ}
     (hlower : lower < 0) (hupper : 0 < upper)
     (hepsilon : 0 < epsilon) (hdelta : 0 < delta)
     (hbands : ∀ i ∈ Finset.Icc (-3 : ℤ) 3,
-      lower < (((i : ℝ) - 1) * epsilon) ∧
-        ((i : ℝ) + 1) * epsilon < upper) :
+      lower < (endpointCenter + ((i : ℝ) - 1) * epsilon) ∧
+        endpointCenter + ((i : ℝ) + 1) * epsilon < upper) :
     ∀ᶠ scale : ℝ in atTop,
       ∀ i ∈ Finset.Icc (-3 : ℤ) 3,
         ENNReal.ofReal (Real.exp
           ((C / (((upper - lower) / 2) ^ α) - delta) * scale ^ α)) <
           (P.map (Skorokhod.scalePath scale))
             (Skorokhod.rangeInOpenIntervalEndsIn lower upper
-              (((i : ℝ) - 1) * epsilon) (((i : ℝ) + 1) * epsilon)) := by
+              (endpointCenter + ((i : ℝ) - 1) * epsilon)
+              (endpointCenter + ((i : ℝ) + 1) * epsilon)) := by
   let radius : ℝ := (upper - lower) / 2
   let centerRatio : ℝ := (upper + lower) / (upper - lower)
-  let c (i : ℤ) : ℝ := (((i : ℝ) - 1) * epsilon) / radius - centerRatio
-  let b (i : ℤ) : ℝ := (((i : ℝ) + 1) * epsilon) / radius - centerRatio
+  let c (i : ℤ) : ℝ := (endpointCenter + ((i : ℝ) - 1) * epsilon) / radius - centerRatio
+  let b (i : ℤ) : ℝ := (endpointCenter + ((i : ℝ) + 1) * epsilon) / radius - centerRatio
   have hwidth : 0 < upper - lower := sub_pos.mpr (lt_trans hlower hupper)
   have hradius : 0 < radius := by dsimp [radius]; linarith
   have hlowerRatio : lower / radius = centerRatio - 1 := by
@@ -480,8 +484,8 @@ theorem eventually_scaledStableIntervalEndpointBandsProbability_ge_exp
     field_simp [hradius.ne']
   apply (Finset.Icc (-3 : ℤ) 3).eventually_all.2
   intro i hi
-  let lowerEndpoint : ℝ := ((i : ℝ) - 1) * epsilon
-  let upperEndpoint : ℝ := ((i : ℝ) + 1) * epsilon
+  let lowerEndpoint : ℝ := endpointCenter + ((i : ℝ) - 1) * epsilon
+  let upperEndpoint : ℝ := endpointCenter + ((i : ℝ) + 1) * epsilon
   have hlowerEndpoint : lower < lowerEndpoint := hbands i hi |>.1
   have hupperEndpoint : upperEndpoint < upper := hbands i hi |>.2
   have hc : -1 < c i := by
@@ -521,6 +525,35 @@ theorem eventually_scaledStableIntervalEndpointBandsProbability_ge_exp
     rw [hleft, hright, hendpointLower, hendpointUpper]
   rw [hparams] at hmassScale
   simpa [radius] using hmassScale
+
+
+/-- Seven centered return windows are a special case of the translated
+endpoint-window estimate. -/
+theorem eventually_scaledStableIntervalEndpointBandsProbability_ge_exp
+    {α C : ℝ} {μ : Measure ℝ}
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    {Ω : Type*} [MeasurableSpace Ω]
+    {X : ℝ≥0 → Ω → ℝ} {Q : Measure Ω} [IsProbabilityMeasure Q]
+    (hEscape : HasStableProcessEscapeRate α μ P C)
+    (hX : IsStableLevyProcess α μ X Q)
+    (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
+    {lower upper epsilon delta : ℝ}
+    (hlower : lower < 0) (hupper : 0 < upper)
+    (hepsilon : 0 < epsilon) (hdelta : 0 < delta)
+    (hbands : ∀ i ∈ Finset.Icc (-3 : ℤ) 3,
+      lower < (((i : ℝ) - 1) * epsilon) ∧
+        ((i : ℝ) + 1) * epsilon < upper) :
+    ∀ᶠ scale : ℝ in atTop,
+      ∀ i ∈ Finset.Icc (-3 : ℤ) 3,
+        ENNReal.ofReal (Real.exp
+          ((C / (((upper - lower) / 2) ^ α) - delta) * scale ^ α)) <
+          (P.map (Skorokhod.scalePath scale))
+            (Skorokhod.rangeInOpenIntervalEndsIn lower upper
+              (((i : ℝ) - 1) * epsilon) (((i : ℝ) + 1) * epsilon)) := by
+  simpa only [zero_add] using
+    eventually_scaledStableIntervalEndpointWindowsProbability_ge_exp
+      (endpointCenter := 0) hEscape hX hcdf hlower hupper hepsilon hdelta
+      (by simpa only [zero_add] using hbands)
 
 
 end ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete

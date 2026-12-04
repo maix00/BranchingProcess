@@ -1,5 +1,13 @@
 module
 
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedPaths
+
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.StableUpper
+
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Crossing
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.ChildContinuation
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.FamilySelection
+
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.SpinalWeightTail
 public import BranchProc.Probability.BranchingRandomWalk.Examples.SpinalWeight
 public import BranchProc.Probability.BranchingRandomWalk.Examples.LeftmostMoment
@@ -221,3 +229,126 @@ example : ∃ μ : Measure (Step ℕ ℝ), IsProbabilityMeasure μ ∧
 
 #print axioms BranchProc.MeasureTheory.exists_probabilityMeasure_nat_vanishingQuadraticTail_infinite_secondMoment
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Examples.exists_boundaryLaw_spinalWeightTail_infinite_mark_secondMoment
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.measurableSet_firstDownCrossingHistory
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.hasPathHistoryIn_upper_subset_iUnion_firstDownCrossing
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.measure_upperPath_le_sum_exp_mul_spinePrefix
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_pathGenerationChildObservable_le_firstWindowProbability_mul_weight
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.ennreal_tsum_offDiagonal_mul_le_crossPotentialWeight_of_childMomentBound
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.siblingContinuationMean_le_of_weight_bound
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.siblingContinuationMean_le_of_relative_log_le
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathGenerationChildMeanOffDiagonal_selectFamily_le
+
+#print axioms BranchProc.Combinatorics.Branching.totalPotentialWeight_eq_relative_exp_mul
+
+#print axioms BranchProc.Combinatorics.Branching.totalPotentialWeight_le_of_relative_log_le
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Barrier.eventually_measure_survival_le_exp_of_critical_scale
+
+-- No finite cross moment, tail condition, finite family or injective potential
+-- is required to carry the actual marked-count law into the state-tree model.
+example {ι E : Type*} [Countable ι] [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ) (x d : ℝ) (n : ℕ)
+    {F : (Fin (n + 1) → ℝ) × (Fin n → ℝ) → ℝ≥0∞} (hF : Measurable F) :
+    (BranchingProcess.offspringFieldLaw μ).map (fun field =>
+      ∑' z : Fin n → ι, if surviveAlong field [] (List.ofFn z) then
+        F ((fun j => stateAlong (fun y e => y + φ e) field x [] ((List.ofFn z).take j)),
+          fun j => relativeSpinalWeight φ (field ((List.ofFn z).take j), z j)) else 0) =
+      (BranchingProcess.State.treeKernel (Spine.Additive.offspringKernel φ μ) (some x)).map
+        (BranchingProcess.State.markedPathCount d
+          (relativeSpinalWeight (ι := ι) realPotential) n F) :=
+    Spine.Additive.map_relativeMarkedPathCount_law φ μ
+      (hb.ae_totalPotentialWeight_ne_top φ μ) x d n hF
+
+-- Realized finite weight is needed for cancellation through ENNReal.toReal;
+-- the probabilistic bridge derives it a.e. instead of assuming it globally.
+example {E : Type*} [MeasurableSpace E] (φ : Potential E) (x : ℝ)
+    (ξ : Step ℕ E) (i : ℕ) (hf : totalPotentialWeight φ (-1) ξ ≠ ∞)
+    (hi : survive ξ i) :
+    relativeSpinalWeight realPotential (ξ.map (fun e => x + φ e), i) =
+      relativeSpinalWeight φ (ξ, i) := relativeSpinalWeight_map_add φ x ξ i hf hi
+
+#print axioms BranchProc.Combinatorics.Branching.Potential.ext
+
+#print axioms BranchProc.Combinatorics.Branching.Step.potentialValue'_map
+
+#print axioms BranchProc.Combinatorics.Branching.realizedPotentialWeight_map
+
+#print axioms BranchProc.Combinatorics.Branching.totalPotentialWeight_map
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSpinalWeight_measurable_fixedSlot
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSpinalWeight_map
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSpinalWeight_map_add
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_markedPathCount_stateTree
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.map_relativeMarkedPathCount_law
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_relativeMarkedPathCount
+
+-- Dropping family restrictions before averaging does not need exponential
+-- normalization, finite family weight, or even measurability of the smaller
+-- payoff/mark; the larger state-path payoff is measurable.
+example {ι E M : Type*} [Countable ι] [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (x d : ℝ) (mark : Step ι ℝ × ι → M) (n : ℕ)
+    (F : (Fin (n + 1) → ℝ) × (Fin n → M) → ℝ≥0∞)
+    {G : (Fin (n + 1) → ℝ) → ℝ≥0∞} (hG : Measurable G)
+    (hFG : ∀ h m, F (h,m) ≤ G h) :
+    (∫⁻ t, BranchingProcess.State.markedPathCount d mark n F t
+      ∂BranchingProcess.State.treeKernel (Spine.Additive.offspringKernel φ μ) (some x)) ≤
+      ∫⁻ field, pathGeneration φ n G x field ∂BranchingProcess.offspringFieldLaw μ :=
+  Spine.Additive.lintegral_markedPathCount_le_pathGeneration φ μ x d mark n F hG hFG
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedPathCount_statePayoff
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedPathCount_le_pathGeneration
+
+-- A sole child has zero sibling weight and extended logarithm −∞, rather
+-- than Real.log 0. This tests the source cutoff even at negative thresholds.
+example : relativeSiblingWeight realPotential ((fun _ : Unit => some (0 : ℝ)), ()) = 0 := by
+  simp [relativeSiblingWeight, tsum_fintype]
+
+example : ENNReal.log (relativeSiblingWeight realPotential
+    ((fun _ : Unit => some (0 : ℝ)), ())) = ⊥ := by
+  simp [relativeSiblingWeight, tsum_fintype]
+
+-- The exact cutoff uses log(1+exp R), with no change to the source budget exp R.
+example {E : Type*} [MeasurableSpace E] (φ : Potential E)
+    (ξ : Step ℕ E) (i : ℕ) (hi : survive ξ i)
+    (hf : totalPotentialWeight φ (-1) ξ ≠ ∞) (R : ℝ) :
+    ENNReal.log (relativeSiblingWeight φ (ξ, i)) ≤ (R : EReal) ↔
+      relativeSpinalWeight φ (ξ, i) ≤ Real.log (1 + Real.exp R) :=
+  log_relativeSiblingWeight_cutoff_iff φ (ξ, i) hi hf R
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSiblingWeight
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.one_add_relativeSiblingWeight
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSiblingWeight_cutoff_iff
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.log_relativeSiblingWeight_cutoff_iff
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSiblingWeight_measurable_fixedSlot
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSiblingWeight_measurable
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.siblingPotentialWeight_le_of_cutoff
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.ae_relativeSiblingWeight_cutoff_iff
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.measure_relativeSiblingWeight_tail_le
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.ae_tiltedFamilyChildLaw_fst
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.siblingContinuationMean_le_of_relativeWeight_le
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_siblingContinuationMean_le_of_cutoff

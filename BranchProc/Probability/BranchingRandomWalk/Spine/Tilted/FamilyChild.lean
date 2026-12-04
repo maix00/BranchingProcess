@@ -32,6 +32,8 @@ In `ProbabilityTheory.BranchingRandomWalk.Spine`:
 * `ae_tiltedFamilyChildLaw_survive` gives existence of the selected child almost surely.
 * `tiltedFamilyChildLaw_fst` identifies the family marginal with
   `μ.withDensity (totalPotentialWeight φ θ)`.
+* `ae_tiltedFamilyChildLaw_fst` transfers arbitrary raw-family almost-everywhere
+  properties through the same joint bias, without integrability or normalization.
 * `tiltedFamilyChildLaw_apply_univ` gives `μ̂(univ) = ∫ W dμ`.
 * `tiltedFamilyChildLaw_isProbability` gives unit mass at any exponent `θ`
   under the exact condition `∫ W_(φ,θ) dμ = 1`, without moment assumptions.
@@ -141,6 +143,20 @@ theorem tiltedFamilyChildLaw_fst {ι X : Type*}
   apply lintegral_congr
   intro ξ
   by_cases hξ : ξ ∈ A <;> simp [hξ, totalPotentialWeight]
+
+/-- Null raw-family events remain null after joint family/child bias, without
+normalization or any reproductive moment. -/
+theorem ae_tiltedFamilyChildLaw_fst {ι X : Type*}
+    [Countable ι] [MeasurableSpace ι] [MeasurableSpace X]
+    (φ : Potential X) (θ : ℝ) (μ : Measure (Step ι X)) {P : Step ι X → Prop}
+    (hP : ∀ᵐ ξ ∂μ, P ξ) : ∀ᵐ p ∂tiltedFamilyChildLaw φ θ μ, P p.1 := by
+  have hr : ∀ᵐ ξ ∂μ.withDensity (totalPotentialWeight φ θ), P ξ :=
+    hP.filter_mono (Measure.ae_le_iff_absolutelyContinuous.mpr
+      (withDensity_absolutelyContinuous μ _))
+  have hm : ∀ᵐ ξ ∂(tiltedFamilyChildLaw φ θ μ).map Prod.fst, P ξ := by
+    rw [tiltedFamilyChildLaw_fst]
+    exact hr
+  exact ae_of_ae_map measurable_fst.aemeasurable hm
 
 theorem tiltedFamilyChildLaw_apply_univ {ι X : Type*}
     [Countable ι] [MeasurableSpace ι] [MeasurableSpace X]

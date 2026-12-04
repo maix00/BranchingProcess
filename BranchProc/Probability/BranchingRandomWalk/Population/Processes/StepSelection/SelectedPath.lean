@@ -7,6 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.StepSelection.Basic
+public import BranchProc.Combinatorics.BranchingWalk.Basic.Survival.SurviveAlong
 
 namespace BranchProc
 
@@ -14,6 +15,12 @@ namespace BranchProc
 # Paths retained by a finite step selection
 
 ## Public declarations
+
+- `population_take_mem` places every prefix of a retained particle in its
+  corresponding selected generation.
+
+- `selectedAlong_surviveAlong` shows that selected paths are genuine
+  surviving paths.
 
 - `selectedAlong R ω v p` means that each successive child slot of the finite
   path `p`, starting at the prefix `v`, is selected by `R` at the mark of its
@@ -57,6 +64,29 @@ def selectedAlong {α X : Type*}
     TreeNode α → TreeNode α → Prop
   | _, [] => True
   | v, i :: p => i ∈ R (ω v) ∧ selectedAlong R ω (v ++ [i]) p
+
+/-- A selected path uses only genuinely present child slots. -/
+theorem selectedAlong_surviveAlong {α X : Type*}
+    (R : Step.FiniteSelection α X) (ω : Mark α (Step α X)) :
+    ∀ v p, selectedAlong R ω v p → surviveAlong ω v p := by
+  intro v p
+  induction p generalizing v with
+  | nil => simp [surviveAlong]
+  | cons i p ih =>
+    rintro ⟨hi,hp⟩
+    exact ⟨R.mem_support (ω v) hi,ih (v++[i]) hp⟩
+
+private theorem selectedAlong_take {α X : Type*}
+    (R : Step.FiniteSelection α X) (ω : Mark α (Step α X)) :
+    ∀ v p, selectedAlong R ω v p → ∀ k, selectedAlong R ω v (p.take k) := by
+  intro v p
+  induction p generalizing v with
+  | nil => simp [selectedAlong]
+  | cons i p ih =>
+    rintro ⟨hi,hp⟩ k
+    cases k with
+    | zero => trivial
+    | succ k => exact ⟨hi,ih (v++[i]) hp k⟩
 
 theorem selectedAlong_append_singleton
     {α X : Type*} (R : Step.FiniteSelection α X)
@@ -124,5 +154,14 @@ theorem mem_population_iff_length_selectedAlong
             frontierMarks n ω q.dropLast = ω q.dropLast := by
           simp [frontierMarks, hparentLength]
         exact ⟨q.dropLast, hparent, i, hfrontier ▸ hparts.2, hsplit.symm⟩
+
+/-- Every ancestral prefix remains in its corresponding selected generation. -/
+theorem population_take_mem {α X : Type*}
+    (R : Step.FiniteSelection α X) (ω : Mark α (Step α X))
+    {n : ℕ} {u : TreeNode α} (hu : u ∈ population R n ω)
+    {k : ℕ} (hk : k ≤ n) : u.take k ∈ population R k ω := by
+  obtain ⟨hlen,hsel⟩ := (mem_population_iff_length_selectedAlong R ω n u).mp hu
+  apply (mem_population_iff_length_selectedAlong R ω k (u.take k)).mpr
+  exact ⟨by simp [List.length_take,hlen,Nat.min_eq_left hk],selectedAlong_take R ω [] u hsel k⟩
 
 end ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise

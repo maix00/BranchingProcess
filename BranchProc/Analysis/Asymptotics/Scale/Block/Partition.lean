@@ -32,7 +32,7 @@ $s_n/c_n,(s_n+1)/c_n\to c$.
   reference length and the number of reference blocks diverge, each of the
   two possible balanced lengths is asymptotic to the reference length.
 - `BranchProc.Asymptotics.tendsto_balancedBlockPartition_of_vanishingReference`:
-  a positive-density horizon split by a divergent sublinear reference length
+  a positive horizon split by a divergent sublinear reference length
   has a diverging block count, while both possible lengths preserve the
   reference and clock scales.
 
@@ -143,18 +143,16 @@ theorem tendsto_balancedBlockLongLength_div_referenceLength
     ring
   exact hsum.congr' heq.symm
 
-/-- A positive-density horizon split into balanced blocks of vanishing
+/-- A positive horizon split into balanced blocks of vanishing
 relative reference length has many blocks, and both possible block lengths
 retain the reference scale. -/
 theorem tendsto_balancedBlockPartition_of_vanishingReference
-    {total reference : ℕ → ℕ} {duration clockLimit : ℝ}
+    {total reference : ℕ → ℕ} {clockLimit : ℝ}
     {clock : ℕ → ℝ}
-    (htotal : Tendsto (fun n => (total n : ℝ) / (n : ℝ)) atTop
-      (nhds duration))
-    (hduration : 0 < duration)
+    (htotalPos : ∀ᶠ n in atTop, 0 < total n)
     (hreference : Tendsto reference atTop atTop)
     (hreferenceDensity : Tendsto
-      (fun n => (reference n : ℝ) / (n : ℝ)) atTop (nhds 0))
+      (fun n => (reference n : ℝ) / (total n : ℝ)) atTop (nhds 0))
     (hclockPos : ∀ᶠ n in atTop, 0 < clock n)
     (hreferenceClock : Tendsto
       (fun n => (reference n : ℝ) / clock n) atTop (nhds clockLimit)) :
@@ -178,8 +176,8 @@ theorem tendsto_balancedBlockPartition_of_vanishingReference
   have hreferenceReal : Tendsto (fun n => (reference n : ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop.comp hreference
   have hcountNat : Tendsto (fun n => total n / reference n) atTop atTop :=
-    tendsto_nat_div_atTop_of_positive_horizonRatio_of_zero_blockRatio
-      htotal hduration hreferenceDensity hreferencePos
+    tendsto_nat_div_atTop_of_zero_blockRatio
+      htotalPos hreferenceDensity hreferencePos
   have hcount : Tendsto
       (fun n => (balancedBlockCount (total n) (reference n) : ℝ))
       atTop atTop := by

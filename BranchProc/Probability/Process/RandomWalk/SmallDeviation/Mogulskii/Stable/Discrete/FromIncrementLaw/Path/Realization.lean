@@ -42,7 +42,7 @@ transfer. Callers provide the coordinate process, but finite-corridor rates are 
   event $E_n(G)$ is null-measurable, its ordinary probability is eventually
   positive and has the same logarithmic rate as its inner measure.
 
-The stable-domain rate input is the $0<\alpha<2$ case of A. A. Mogul'skii,
+The stable-domain rate input is the $0<\alpha\le2$ stable-domain case of A. A. Mogul'skii,
 Theorem 1, equation (15), “Small deviations in the sample function space,”
 *Teoriya Veroyatnostei i ee Primeneniya* 19(4) (1974), 755--765; English
 translation, “Small Deviations in a Space of Trajectories,” *Theory of
@@ -120,8 +120,7 @@ noncomputable def sourceIidRelativePathClassRate_of_rawSource
     (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
-    (hα₀ : 0 < α) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization)
+    (hα₀ : 0 < α)
     {coordinate : ℕ → Ω → ℝ}
     (hindep : iIndepFun coordinate P)
     (hmeasurable : ∀ k, Measurable (coordinate k))
@@ -131,16 +130,19 @@ noncomputable def sourceIidRelativePathClassRate_of_rawSource
       Skorokhod.terminalLeftPathSpace G) :
     SourceIidRelativePathClassRate (ν := ν) P α scale coordinate G := by
   let hsource := exists_source_finiteCorridorUnion_rates_of_rawSource
-    hsmall hStable hDOA hcdf hα₀ hα₂ hcenter
+    hsmall hStable hDOA hcdf hα₀
   let d : ℝ := Classical.choose hsource
-  have hsourceD := Classical.choose_spec hsource
-  let Csource : ℝ := Classical.choose hsourceD
-  have hsourceFields := Classical.choose_spec hsourceD
+  have hsourceQ := Classical.choose_spec hsource
+  have hsourceC := Classical.choose_spec hsourceQ
+  let Csource : ℝ := Classical.choose hsourceC
+  have hsourceFields := Classical.choose_spec hsourceC
   have hd : 0 < d := hsourceFields.1
-  have hCsource : Csource < 0 := hsourceFields.2.1
+  have hsourceP := Classical.choose_spec hsourceFields.2.2.2.2
+  have hsourceRest := Classical.choose_spec hsourceP
+  have hCsource : Csource < 0 := hsourceRest.2.1
   have hdenominator : Tendsto (probabilityRateDenominator α ν scale) atTop atBot :=
-    hsourceFields.2.2.1
-  have hFiniteCorridorRate := hsourceFields.2.2.2
+    hsourceRest.2.2.1
+  have hFiniteCorridorRate := hsourceRest.2.2.2
   have hdCsource : d * Csource < 0 := mul_neg_of_pos_of_neg hd hCsource
   have hκ : 0 < smallDeviationEnergyCoefficient α (d * Csource) :=
     smallDeviationEnergyCoefficient_pos hdCsource

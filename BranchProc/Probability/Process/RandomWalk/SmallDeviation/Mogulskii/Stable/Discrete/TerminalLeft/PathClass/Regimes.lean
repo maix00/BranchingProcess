@@ -222,7 +222,7 @@ theorem tendsto_log_probability_ratio_of_hasVanishingEnergyGapApproximation_of_r
   have hα₂ : α < 2 := by linarith
   obtain ⟨_d, q, _hd, _hqEq, hq, _m, _hmPos, _hmratio, _normalization',
       hscale', _heq, hmap, _hlimit', hX', hDOA'⟩ :=
-    exists_source_reindexed_mogulskii_inputs hsmall hX hDOA hα₂
+    exists_source_reindexed_mogulskii_inputs hsmall hX hDOA
   have hcdf' : 0 < cdf (μ.map fun x => q * x) 0 ∧
       cdf (μ.map fun x => q * x) 0 < 1 := by
     rw [cdf_map_mul (μ := μ) (r := q) (x := 0) hq, zero_div]
@@ -430,7 +430,7 @@ theorem tendsto_log_probability_ratio_of_hasVanishingEnergyGapApproximation_of_r
           atTop (𝓝 (C * 2 ^ (1 : ℝ) * H)) := by
   obtain ⟨d, q, hd, _hqEq, hq, m, hmPos, hmratio, normalization', hscale', heq,
       hmap, _hlimit, hX', hDOA'⟩ :=
-    exists_source_reindexed_mogulskii_inputs hsmall hX hDOA (by norm_num)
+    exists_source_reindexed_mogulskii_inputs hsmall hX hDOA
   have hcenter' := IsMogulskiiIndexOneCentered.of_reindexedNorming
     hd m hmratio hmPos heq hcenter
   let : IsProbabilityMeasure (μ.map fun x => q * x) := hmap
@@ -479,7 +479,7 @@ theorem tendsto_log_probability_ratio_of_hasVanishingEnergyGapApproximation_of_r
           atTop (𝓝 (C * 2 ^ α * H)) := by
   obtain ⟨_d, q, _hd, _hqEq, hq, _m, _hmPos, _hmratio, _normalization',
       hscale', _heq, hmap, _hlimit, hX', hDOA'⟩ :=
-    exists_source_reindexed_mogulskii_inputs hsmall hX hDOA hα₂
+    exists_source_reindexed_mogulskii_inputs hsmall hX hDOA
   let : IsProbabilityMeasure (μ.map fun x => q * x) := hmap
   have hcdf' : 0 < cdf (μ.map fun x => q * x) 0 ∧
       cdf (μ.map fun x => q * x) 0 < 1 := by

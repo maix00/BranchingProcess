@@ -21,7 +21,9 @@ namespace BranchProc
 The public theorems in this file concern a canonical IID sequence
 $(X_n)_{n\geq 0}$ with one-coordinate law $\nu$:
 
-- `indepFun_blockCoordinates_blockCoordinates` proves
+- `indepFun_blockCoordinates_natAdd` proves independence of a finite block
+  and the entire infinite tail following it, with no state-space topology.
+- `indepFun_blockCoordinates_blockCoordinates` derives
   $\operatorname{IndepFun}((X_{s+k})_{k<m},(X_{s+m+k})_{k<n})$.
 - `indepFun_variableConsecutiveBlockCoordinates_next` proves independence
   between the vector of the first $q$ variable-length blocks
@@ -54,37 +56,37 @@ open _root_.ProbabilityTheory
 
 variable {E : Type*} [MeasurableSpace E]
 
+/-- A finite coordinate block is independent of the entire following tail. -/
+theorem indepFun_blockCoordinates_natAdd
+    (ν : Measure E) [IsProbabilityMeasure ν] (start length : ℕ) :
+    IndepFun (Combinatorics.Sequence.blockCoordinates (E := E) start length)
+      (fun sequence n => sequence (start + length + n)) (iidSequenceLaw ν) := by
+  let S : Set ℕ := Set.Ico start (start + length)
+  let T : Set ℕ := Set.Ici (start + length)
+  have hdisjoint : Disjoint S T := by
+    apply Set.disjoint_left.mpr
+    intro k hkS hkT
+    exact (not_le_of_gt hkS.2) hkT
+  have htuple := (iidSequenceLaw_independent ν).indepFun_set S T hdisjoint
+    (fun k => measurable_pi_apply k)
+  let left : (S → E) → Fin length → E := fun x k =>
+    x ⟨start + k, ⟨Nat.le_add_right _ _, Nat.add_lt_add_left k.isLt _⟩⟩
+  let right : (T → E) → ℕ → E := fun x k =>
+    x ⟨start + length + k, Nat.le_add_right _ _⟩
+  have hleft : Measurable left := Measurable.of_eval fun _ => measurable_pi_apply _
+  have hright : Measurable right := Measurable.of_eval fun _ => measurable_pi_apply _
+  convert htuple.comp hleft hright using 1 <;> funext sequence k <;> rfl
+
 /-- Two consecutive finite coordinate blocks of an IID sequence are
-independent. -/
+independent, by observing a finite prefix of the independent future tail. -/
 theorem indepFun_blockCoordinates_blockCoordinates
     (ν : Measure E) [IsProbabilityMeasure ν]
     (start m n : ℕ) :
     IndepFun (Combinatorics.Sequence.blockCoordinates (E := E) start m)
       (Combinatorics.Sequence.blockCoordinates (start + m) n) (iidSequenceLaw ν) := by
-  let S := Finset.Ico start (start + m)
-  let T := Finset.Ico (start + m) (start + m + n)
-  have hdisjoint : Disjoint S T := by
-    rw [Finset.disjoint_left]
-    intro k hkS hkT
-    simp only [S, T, Finset.mem_Ico] at hkS hkT
-    omega
-  have htuple := (iidSequenceLaw_independent ν).indepFun_finset S T hdisjoint
-    (fun k => measurable_pi_apply k)
-  let left : (S → E) → (Fin m → E) := fun x k =>
-    x ⟨start + k, by simp [S, k.isLt]⟩
-  let right : (T → E) → (Fin n → E) := fun x k =>
-    x ⟨start + m + k, by simp [T, k.isLt]⟩
-  have hleftMeasurable : Measurable left := by
-    rw [measurable_pi_iff]
-    intro k
-    exact measurable_pi_apply _
-  have hrightMeasurable : Measurable right := by
-    rw [measurable_pi_iff]
-    intro k
-    exact measurable_pi_apply _
-  have h := htuple.comp hleftMeasurable hrightMeasurable
-  convert h using 1 <;> funext sequence k <;>
-    simp [left, right, Combinatorics.Sequence.blockCoordinates, Nat.add_assoc]
+  have h := (indepFun_blockCoordinates_natAdd ν start m).comp
+    measurable_id (measurable_blockCoordinates 0 n)
+  convert h using 1 <;> funext sequence k <;> simp [Combinatorics.Sequence.blockCoordinates]
 
 /-- The vector of consecutive variable-length blocks, padded by an explicit
 default value, is independent of the next block. -/

@@ -5,6 +5,7 @@ Authors: WANG Yiyang
 -/
 
 module
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.Envelope
 import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.Repair
 import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.SubadditiveArray
 import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Environment.Basic
@@ -33,10 +34,9 @@ the Kingman speed argument for this array.
 - `repairedGenerationBatchSeq` and `repairedGenerationBatchSeq_good` state
   \(\operatorname{repairedGenerationBatchSeq}(\omega)(t)=R\omega(t)\) and
   \(\forall t,\;R\omega(t)\text{ is good}\).
-- `measurable_infiniteOffspringBatchSlotZeroNorm` and
-  `measurable_repairedInfiniteSelectionSubadditiveArray` prove
-  \(M_N:B_N\to\mathbb R\) and
-  \(\omega\mapsto A_\omega(s,n)\) measurable.
+- `measurable_repairedInfiniteSelectionSubadditiveArray` proves
+  \(\omega\mapsto A_\omega(s,n)\) measurable. The reusable batch-envelope
+  measurability and moment facts belong to Selection/InfiniteOffspring/Envelope.
 - `integrable_repairedInfiniteOffspringBatchSlotZeroNorm_at` proves
   \(M_N(R\omega(t))\in L^1\) under the generation-environment law, assuming
   boundary normalization, nonempty offspring support, and
@@ -66,60 +66,6 @@ open _root_.ProbabilityTheory
 open _root_.BranchProc.Combinatorics.Branching
 open _root_.BranchProc.Combinatorics.Selection.NSelection
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
-
-/-- The finite-generation envelope is measurable in the offspring batch. -/
-lemma measurable_infiniteOffspringBatchSlotZeroNorm {N : ℕ} (hN : 0 < N) :
-    Measurable (infiniteOffspringBatchSlotZeroNorm hN : GenerationBatch N → ℝ) := by
-  have hne : (Finset.univ : Finset (Fin N)).Nonempty :=
-    Finset.univ_nonempty_iff.mpr ⟨⟨0, hN⟩⟩
-  let f : Fin N → GenerationBatch N → ℝ := fun i batch => |value' (batch i) 0|
-  have hcoord (i : Fin N) :
-      Measurable (f i) := by
-    apply Measurable.abs
-    exact (value'_measurable 0).comp (measurable_pi_apply i)
-  have hsup := Finset.measurable_sup' hne (fun i hi => hcoord i)
-  have heq : Finset.univ.sup' hne f =
-      fun batch => Finset.univ.sup' hne (fun i => |value' (batch i) 0|) := by
-    funext batch
-    rw [Finset.sup'_apply hne f batch]
-  change Measurable (fun batch : GenerationBatch N =>
-    Finset.univ.sup' hne (fun i => |value' (batch i) 0|))
-  rw [← heq]
-  exact hsup
-
-/-- An integrable leftmost-child displacement gives an integrable envelope
-for a finite generation batch. -/
-private lemma integrable_infiniteOffspringBatchSlotZeroNorm {N : ℕ}
-    (hN : 0 < N) (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
-    (hslot : Integrable (fun ξ : Step ℕ ℝ => |value' ξ 0|) μ) :
-    Integrable (infiniteOffspringBatchSlotZeroNorm hN)
-      (generationBatchLaw μ N) := by
-  let g : Step ℕ ℝ → ℝ := fun ξ => |value' ξ 0|
-  have hsum : Integrable (fun batch : GenerationBatch N => ∑ i : Fin N, g (batch i))
-      (generationBatchLaw μ N) := by
-    apply integrable_finsetSum Finset.univ
-    intro i hi
-    have hmap : Integrable g
-        ((generationBatchLaw μ N).map (fun batch => batch i)) := by
-      rw [generationBatchLaw_parent_marginal μ i]
-      exact hslot
-    exact (integrable_map_measure hmap.aestronglyMeasurable
-      (measurable_pi_apply i).aemeasurable).mp hmap
-  have henvMeas : Measurable (infiniteOffspringBatchSlotZeroNorm hN) :=
-    measurable_infiniteOffspringBatchSlotZeroNorm hN
-  apply hsum.mono' henvMeas.aestronglyMeasurable
-  filter_upwards [] with batch
-  rw [Real.norm_eq_abs, abs_of_nonneg]
-  · calc
-      infiniteOffspringBatchSlotZeroNorm hN batch ≤ ∑ i : Fin N, g (batch i) := by
-        apply Finset.sup'_le
-        intro i hi
-        exact Finset.single_le_sum
-          (f := fun j : Fin N => |value' (batch j) 0|)
-          (fun j hj => abs_nonneg _) (Finset.mem_univ i)
-      _ = ∑ i : Fin N, |value' (batch i) 0| := rfl
-  · exact le_trans (abs_nonneg _) <|
-      Finset.le_sup' (fun i : Fin N => |value' (batch i) 0|) (Finset.mem_univ ⟨0, hN⟩)
 
 /-- Repairing invalid rows does not change the one-generation envelope
 almost surely under the branching assumptions, so the repaired envelope

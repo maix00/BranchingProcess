@@ -40,7 +40,7 @@ $$
 \qquad D_n=\mathrm{probabilityRateDenominator}(\alpha,\nu,\mathrm{scale},n).
 $$
 
-This is the continuous-boundary realization form of the $0<\alpha<2$ case of
+This is the continuous-boundary realization form of the $0<\alpha\le2$ stable-domain case of
 Theorem 1, equation (15), of A. A. Mogul'skii, “Small deviations in the
 sample function space,” *Teoriya Veroyatnostei i ee Primeneniya* 19(4)
 (1974), 755--765; English translation, “Small Deviations in a Space of
@@ -74,8 +74,7 @@ theorem exists_source_continuousBoundary_probability_rate_of_rawSource_of_iid
     (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
-    (hα₀ : 0 < α) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization)
+    (hα₀ : 0 < α)
     {coordinate : ℕ → Ω → ℝ}
     (hindep : iIndepFun coordinate P)
     (hmeasurable : ∀ k, Measurable (coordinate k))
@@ -99,10 +98,11 @@ theorem exists_source_continuousBoundary_probability_rate_of_rawSource_of_iid
           ∫ t : unitInterval, continuousBoundaryDensity α lower upper t ∂volume)) := by
   obtain ⟨d, Csource, hd, hCsource, hpositive, hrate⟩ :=
     exists_source_continuousBoundary_probability_rate_of_rawSource
-      hsmall hStable hDOA hcdf hα₀ hα₂ hcenter lower upper hwidth
+      hsmall hStable hDOA hcdf hα₀ lower upper hwidth
       hstartLower hstartUpper
   have hsequence : HasLaw (fun ω k => coordinate k ω)
-      (iidSequenceLaw ν) P := BranchProc.ProbabilityTheory.iIndepFun.hasLaw_iidSequenceLaw (hindep := hindep) hmeasurable hlaw
+      (iidSequenceLaw ν) P := _root_.ProbabilityTheory.iIndepFun.hasLaw_infinitePi hlaw hindep
+      (measurable_pi_iff.mpr hmeasurable).aemeasurable
   have hprobabilityEq (n : ℕ) :
       P {ω | terminalLeftNormalizedStepCadlagPathIcc scale n
           (fun k => coordinate k ω) ∈

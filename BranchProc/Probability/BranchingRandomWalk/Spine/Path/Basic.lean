@@ -9,6 +9,7 @@ module
 public import BranchProc.Probability.BranchingRandomWalk.Spine.GenerationBranching.Decomposition
 public import BranchProc.Probability.Process.RandomWalk.Path.Basic
 public import BranchProc.Combinatorics.UlamHarris.Mark.Path
+public import BranchProc.Probability.BranchingRandomWalk.Step.Position.Measurability
 
 namespace BranchProc
 
@@ -20,6 +21,9 @@ increment-path history is `history`; this file relates it to paths
 inside a branching realization.
 
 ## Public declarations
+
+- `BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathHistory_measurable_generation`:
+  the length-n history of any fixed address is measurable at generation n.
 
 - `pathHistory`: the real positions at times $0,\ldots,n$ along a branching
   address, including its initial position.
@@ -74,6 +78,18 @@ theorem pathHistory_measurable
   rw [measurable_pi_iff]
   intro k
   exact measurable_const.add (pathPotential_measurable φ [] (u.take k))
+
+/-- Complete fixed-address history is observable at its terminal generation. -/
+theorem pathHistory_measurable_generation
+    {α X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (n : ℕ) (x : ℝ) (u : TreeNode α) :
+    Measurable[generationFiltration (M := Step α X) n]
+      (fun ω : StepField α X => pathHistory φ n x ω u) := by
+  let : MeasurableSpace (StepField α X) := generationFiltration (M := Step α X) n
+  apply measurable_pi_iff.mpr
+  intro k
+  exact measurable_const.add (displaceWith_measurable φ φ.measurable_toFun n [] (u.take k)
+    (by simp only [List.length_nil,zero_add,List.length_take]; omega))
 
 theorem pathHistory_joint_measurable
     {ι X : Type*} [MeasurableSpace X]

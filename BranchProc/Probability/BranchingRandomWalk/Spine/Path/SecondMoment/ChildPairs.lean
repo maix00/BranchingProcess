@@ -10,7 +10,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Assumptions.CrossWeight
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.Structural
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Spine.RandomWalk.IncrementProcess
-import all BranchProc.Probability.BranchingRandomWalk.Spine.Tube.MRCA.Lemmas.ChildPairBound
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.ChildContinuation
 
 namespace BranchProc
 
@@ -31,8 +31,8 @@ namespace BranchProc
 These are the cross-child estimates used for the root-split term in Wang
 Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite
 Offspring* (master's thesis, Fudan University, 2026), Chapter 4, Lemma 4.5.
-The conditional-observable and t-sum calculations supporting them are in the
-neighboring `Lemmas/ChildPairBound.lean` module.
+The shared conditional-observable estimates are public reusable mathematics
+in the sibling `ChildContinuation` module.
 -/
 
 @[expose] public section

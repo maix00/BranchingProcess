@@ -10,6 +10,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Fr
 import BranchProc.Probability.MeasureTheory.Moments.SecondMomentGrowth
 import Mathlib.Probability.Martingale.Convergence
 import Mathlib.MeasureTheory.Function.L2Space
+import BranchProc.Probability.MeasureTheory.Convergence.PositiveTail
 
 namespace BranchProc
 
@@ -186,34 +187,14 @@ private lemma exists_eventually_measure_normalized_population_gt
   let Y (n : ℕ) (ω : Mark α (Step α X)) := finiteSlotPopulationSizeReal S ω n / ρ ^ n
   obtain ⟨W, _, hWI, hmean, hlim⟩ :=
     finiteSlotPopulationSizeReal_div_mean_pow_tendsto_ae μ S hS hcap hρ
-  let A := {ω | 1 / ρ < W ω}
-  have hA : P A ≠ 0 := by
-    intro hzero
-    have hb : ∀ᵐ ω ∂P, W ω ≤ 1 / ρ := by
-      rw [ae_iff]
-      simpa only [not_le] using hzero
-    have hi := integral_mono_ae hWI (integrable_const (1 / ρ)) hb
-    rw [hmean, integral_const, probReal_univ, one_smul] at hi
-    exact (not_le_of_gt (one_div_lt_one_div_of_lt zero_lt_one hρ)) (by simpa using hi)
-  have hp : 0 < P.real A := ENNReal.toReal_pos hA (measure_ne_top _ _)
-  refine ⟨P.real A, hp, ?_⟩
-  let B (k : ℕ) := {ω | ∀ n ≥ k, 1 / ρ < Y n ω}
-  have hB : Monotone B := fun _ _ h _ hw n hn => hw n (h.trans hn)
-  have hsub : A ≤ᵐ[P] ⋃ k, B k := by
-    filter_upwards [hlim] with ω hw
-    intro ha
-    have hf : ∀ᶠ n in atTop, 1 / ρ < Y n ω :=
-      hw.eventually (lt_mem_nhds ha)
-    obtain ⟨k, hk⟩ := eventually_atTop.mp hf
-    exact Set.mem_iUnion.mpr ⟨k, hk⟩
-  have hmeasure : P.real A ≤ P.real (⋃ k, B k) :=
-    ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae hsub)
-  have hcont : Tendsto (fun k => P.real (B k)) atTop (𝓝 (P.real (⋃ k, B k))) :=
-    (ENNReal.tendsto_toReal (measure_ne_top P _)).comp
-      (tendsto_measure_iUnion_atTop hB)
-  filter_upwards [hcont.eventually (lt_mem_nhds (show 3 * P.real A / 4 <
-      P.real (⋃ k, B k) by linarith))] with n hn
-  exact hn.le.trans (measureReal_mono fun ω hw => hw n le_rfl)
+  obtain ⟨p, hp, hterminal⟩ := exists_eventually_measure_gt_pos_of_integral_gt hWI hlim
+    (show 1 / ρ < ∫ ω, W ω ∂P by
+      rw [hmean]
+      simpa using one_div_lt_one_div_of_lt zero_lt_one hρ)
+  refine ⟨p, hp, ?_⟩
+  filter_upwards [hterminal] with n hn
+  exact (show 3 * p / 4 ≤ p by linarith).trans hn
+
 
 
 /-- Combine the normalized terminal population estimate with Markov's

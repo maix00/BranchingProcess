@@ -13,6 +13,8 @@ public import BranchProc.Probability.Distributions.Stable.Operations.Scaling
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Scale.Basic
 public import BranchProc.Probability.Process.Stable.Levy
 import BranchProc.Probability.Distributions.Stable.Attraction.Strictness
+import BranchProc.Probability.Distributions.Stable.Attraction.NormingRatios.SlowVariation
+import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.SmallScale
 
 namespace BranchProc
 
@@ -27,7 +29,10 @@ and inner/outer path-rate theorems.
 
 ## Public declarations
 
-- `exists_source_reindexed_mogulskii_data`: for $0<\alpha<2$, a raw stable
+- `tendsto_stableScaleTime_div_of_smallDeviationScale` derives κ(a_n)/n→0
+  directly from raw stable attraction and the original two-scale condition.
+
+- `exists_source_reindexed_mogulskii_data`: for $0<\alpha\le2$, a raw stable
   domain-of-attraction normalization and a smaller deviation scale produce
   $d,q>0$ with $q=d^{1/\alpha}$, a time change $m_n$ with
   $m_n/n\to d^{-1}$, and a reindexed normalization $a'_n=a_{m_n}$ eventually
@@ -61,9 +66,10 @@ theorem exists_source_reindexed_mogulskii_data
     {α : ℝ} {normalization scale : ℕ → ℝ}
     (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
     (hStable : IsAlphaStable α μ)
-    (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
-    (hα₂ : α < 2) :
-    ∃ d q : ℝ, 0 < d ∧ q = d ^ (1 / α) ∧ 0 < q ∧
+    (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0)) :
+    ∃ d q : ℝ, 0 < d ∧
+      Tendsto (fun n : ℕ => stableScaleTime α ν (normalization n) / (n : ℝ)) atTop (𝓝 d) ∧
+      q = d ^ (1 / α) ∧ 0 < q ∧
       ∃ m : ℕ → ℕ,
         (∀ n, 0 < m n) ∧
         Tendsto (fun n => (m n : ℝ) / (n : ℝ)) atTop (𝓝 d⁻¹) ∧
@@ -76,9 +82,10 @@ theorem exists_source_reindexed_mogulskii_data
               inferInstance hmap normalization' (fun _ => 0) := by
   have hlimit : IsAlphaStable α μ := hStable
   have hStrict := hDOA.isStrictlyAlphaStable_of_zeroCenter hStable
-  obtain ⟨d, hd, m, hmPos, hmratio, normalization', hnorm, heq,
+  obtain ⟨d, hd, hclock, m, hmPos, hmratio, normalization', hnorm, heq,
       hratio, hmap, _hlimit', hDOA'⟩ :=
-    hDOA.exists_source_stable_norming hlimit hα₂
+    hDOA.exists_source_stable_norming hlimit
+      (hDOA.exists_pos_tendsto_stableScaleTime_div_of_zeroCenter hlimit)
   let q : ℝ := d ^ (1 / α)
   have hq : 0 < q := Real.rpow_pos_of_pos hd _
   have hnormPos : ∀ᶠ n : ℕ in atTop, 0 < normalization' n := by
@@ -99,7 +106,7 @@ theorem exists_source_reindexed_mogulskii_data
     ⟨hnorm, hsmall'⟩
   have hStable' : IsStrictlyAlphaStable α (μ.map fun x => q * x) := by
     simpa [q] using hStrict.map_mul q (ne_of_gt hq)
-  exact ⟨d, q, hd, rfl, hq, m, hmPos, hmratio, normalization', hscale', heq,
+  exact ⟨d, q, hd, hclock, rfl, hq, m, hmPos, hmratio, normalization', hscale', heq,
     hmap, hStable', hDOA'⟩
 
 /-- From a raw domain-of-attraction normalization and a smaller corridor
@@ -113,8 +120,7 @@ theorem exists_source_reindexed_mogulskii_inputs
     {XΩ : Type*} [MeasurableSpace XΩ]
     {X : ℝ≥0 → XΩ → ℝ} {Q : Measure XΩ} [IsProbabilityMeasure Q]
     (hX : IsStableLevyProcess α μ X Q)
-    (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
-    (hα₂ : α < 2) :
+    (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0)) :
     ∃ d q : ℝ, 0 < d ∧ q = d ^ (1 / α) ∧ 0 < q ∧
       ∃ m : ℕ → ℕ,
         (∀ n, 0 < m n) ∧
@@ -128,16 +134,35 @@ theorem exists_source_reindexed_mogulskii_inputs
               (fun t ω => q * X t ω) Q ∧
             @IsInDomainOfAttractionAlong ν (μ.map fun x => q * x)
               inferInstance hmap normalization' (fun _ => 0) := by
-  obtain ⟨d, q, hd, hqEq, hq, m, hmPos, hmratio, normalization', hscale',
+  obtain ⟨d, q, hd, _hclock, hqEq, hq, m, hmPos, hmratio, normalization', hscale',
       heq, hmap, hlimit', hDOA'⟩ :=
     exists_source_reindexed_mogulskii_data hsmall hX.increments.strictlyStable.isAlphaStable
-      hDOA hα₂
+      hDOA
   have hX' : IsStableLevyProcess α (μ.map fun x => q * x)
       (fun t ω => q * X t ω) Q :=
     hX.spatialScale q hq
   exact ⟨d, q, hd, hqEq, hq, m, hmPos, hmratio, normalization', hscale', heq,
     hmap, hlimit'.isAlphaStable, hX', hDOA'⟩
 
+
+/-- The original small-deviation scale makes its raw stable clock negligible
+relative to the horizon; no supplied norming or clock normalization is needed. -/
+theorem tendsto_stableScaleTime_div_of_smallDeviationScale
+    {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
+    {α : ℝ} {normalization scale : ℕ → ℝ}
+    (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
+    (hStable : IsAlphaStable α μ)
+    (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0)) :
+    Tendsto (fun n : ℕ => stableScaleTime α ν (scale n) / (n : ℝ)) atTop (𝓝 0) := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, normalization', hscale', _⟩ :=
+    exists_source_reindexed_mogulskii_data hsmall hStable hDOA
+  have hslow := hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable
+    (hDOA.isStrictlyAlphaStable_of_zeroCenter hStable)
+  have hrate := tendsto_stableSmallDeviationRate_zero_of_slowVariation
+    hscale'.stableNorming.2.1 hscale'.stableNorming.2.2 hscale'.scale_tendsto_atTop
+    hscale'.scale_div_normalization_tendsto_zero hStable.alpha_pos hStable.alpha_le_two hslow
+  unfold stableSmallDeviationRate at hrate
+  simpa only [stableScaleTime, div_div, mul_comm] using hrate
 
 end ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete
 

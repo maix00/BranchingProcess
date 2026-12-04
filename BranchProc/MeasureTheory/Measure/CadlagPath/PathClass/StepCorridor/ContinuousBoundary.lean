@@ -11,6 +11,7 @@ public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor
 public import BranchProc.Topology.Cadlag.Skorokhod.PathClass.StepCorridor.ContinuousBoundary
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 namespace BranchProc
 
@@ -24,6 +25,10 @@ energy APIs are currently defined.
 
 ## Public declarations
 
+- `continuousAt_continuousBoundaryRealEnergy_shift`: the reciprocal-width
+  integral is continuous under a constant width shift at zero, for every
+  real exponent and strictly positive continuous width.
+
 - continuousBoundaryDensity is $\bigl(upper(t)-lower(t)\bigr)^{-\alpha}$,
   and continuousBoundaryEnergy is its extended-real integral over $[0,1]$.
 - For strictly separated continuous boundaries, the density is integrable and
@@ -35,6 +40,7 @@ energy APIs are currently defined.
 
 open _root_.MeasureTheory
 open _root_.Filter
+open scoped _root_.Topology
 
 open scoped _root_.ENNReal
 
@@ -193,6 +199,49 @@ private lemma exists_continuous_width_bounds
   · exact hmin (Set.mem_univ tmax)
   · intro t
     exact ⟨hmin (Set.mem_univ t), hmax (Set.mem_univ t)⟩
+
+/-- A constant perturbation of a positive continuous width changes its energy
+continuously. This supplies the final shrinking/enlarging-corridor limit. -/
+theorem continuousAt_continuousBoundaryRealEnergy_shift (α : ℝ)
+    (lower upper : C(unitInterval, ℝ))
+    (hwidth : ∀ t, lower t < upper t) :
+    ContinuousAt (fun e : ℝ => continuousBoundaryRealEnergy α lower
+      (upper + ContinuousMap.const unitInterval e)) 0 := by
+  obtain ⟨m, M, hm, _, hb⟩ := exists_continuous_width_bounds lower upper
+    (fun t => sub_pos.mpr (hwidth t))
+  have horder : -(m / 2) ≤ m / 2 := by linarith
+  let clip : ℝ → ℝ := fun e => (Set.projIcc (-(m / 2)) (m / 2) horder e : ℝ)
+  have hc : Continuous clip := continuous_subtype_val.comp continuous_projIcc
+  have hpos (p : ℝ × unitInterval) : 0 < upper p.2 - lower p.2 + clip p.1 := by
+    have hclip := (Set.projIcc (-(m / 2)) (m / 2) horder p.1).property.1
+    have hw := (hb p.2).1
+    change -(m / 2) ≤ clip p.1 at hclip
+    linarith
+  have hf : Continuous (fun p : ℝ × unitInterval =>
+      (upper p.2 - lower p.2 + clip p.1) ^ (-α)) :=
+    (((upper.continuous.comp continuous_snd).sub
+      (lower.continuous.comp continuous_snd)).add (hc.comp continuous_fst)).rpow_const
+        (fun p => Or.inl (hpos p).ne')
+  have hi : Continuous (fun e : ℝ =>
+      ∫ t : unitInterval, (upper t - lower t + clip e) ^ (-α) ∂volume) := by
+    simpa only [Measure.restrict_univ] using
+      (continuous_parametric_integral_of_continuous hf isCompact_univ)
+  have heq : (fun e : ℝ => ∫ t : unitInterval,
+      (upper t - lower t + clip e) ^ (-α) ∂volume) =ᶠ[𝓝 0]
+      (fun e : ℝ => continuousBoundaryRealEnergy α lower
+        (upper + ContinuousMap.const unitInterval e)) := by
+    filter_upwards [Ioo_mem_nhds (by linarith : -(m / 2) < (0 : ℝ))
+      (by linarith : (0 : ℝ) < m / 2)] with e he
+    have hcEq : clip e = e := by
+      dsimp [clip]
+      rw [Set.projIcc_of_mem horder ⟨he.1.le, he.2.le⟩]
+    simp only [continuousBoundaryRealEnergy, continuousBoundaryDensity,
+      ContinuousMap.add_apply, ContinuousMap.const_apply, hcEq]
+    congr 1
+    funext t
+    congr 1
+    ring
+  exact hi.continuousAt.congr_of_eventuallyEq heq.symm
 
 private lemma exists_continuous_density_lower_bound
     (α : ℝ) (lower upper : C(unitInterval, ℝ))

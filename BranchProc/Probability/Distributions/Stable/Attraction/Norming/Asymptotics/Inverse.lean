@@ -46,8 +46,7 @@ Applications* 19(4) (1975), 726--736, DOI:10.1137/1119081.
 - `BranchProc.ProbabilityTheory.stableScaleTime_isRegularlyVaryingAtTop` and
   `BranchProc.ProbabilityTheory.truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation`:
   slow variation of `L*ν` implies `κν ∈ RV_α` and `Vν ∈ RV_(2-α)`, where `Vν(u) = ∫_{|x| ≤ u} x² ν(dx)`.
-- `BranchProc.ProbabilityTheory.stableScaleTime_eq_square_div_truncatedSecondMoment`: for `u > 0` and `Vν(u) > 0`, `κν(u) = u² / Vν(u)`;
-  `BranchProc.ProbabilityTheory.stableScaleTime_tendsto_atTop_of_stableSlowVariation` gives
+- `BranchProc.ProbabilityTheory.stableScaleTime_tendsto_atTop_of_stableSlowVariation` gives
   `κν(u) → ∞` under `0 < α ≤ 2` and slow variation.
 - `BranchProc.ProbabilityTheory.tendsto_floorBlock_normalization_div_scale_of_timeConstant`:
   the raw clock `κν(Bₙ)/n→d>0` gives the limit `(dc)^(1/α)`.
@@ -100,27 +99,13 @@ theorem truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation
     rw [← mul_assoc, hpow, one_mul]
   simpa using hproduct.congr hEq
 
-/-- At every positive cutoff with positive truncated second moment, the stable
-time scale is the square of the cutoff divided by that moment. -/
-theorem stableScaleTime_eq_square_div_truncatedSecondMoment
-    {α : ℝ} {ν : Measure ℝ} {u : ℝ}
-    (hu : 0 < u) (hV : 0 < truncatedSecondMoment ν u) :
-    stableScaleTime α ν u = u ^ 2 / truncatedSecondMoment ν u := by
-  have hpow : u ^ (α - 2) = u ^ α / u ^ 2 := by
-    calc
-      u ^ (α - 2) = u ^ α / u ^ (2 : ℝ) := Real.rpow_sub hu α 2
-      _ = u ^ α / u ^ 2 := congrArg (fun z : ℝ => u ^ α / z)
-        (Real.rpow_natCast u 2)
-  rw [stableScaleTime, stableSlowVariation, hpow]
-  field_simp [ne_of_gt hV, ne_of_gt (sq_pos_of_pos hu)]
-
 /-- If `0 < α ≤ 2` and `L*` is slowly varying, then the stable time scale
 diverges. The endpoint `α = 2` is included: there the truncated second moment
 is slowly varying and the time scale has regular-variation index two. The
 proof uses Potter's bound for the monotone truncated second moment; it does
 not assume that `u ^ 2 / V(u)` is monotone. -/
 theorem stableScaleTime_tendsto_atTop_of_stableSlowVariation
-    {α : ℝ} {ν : Measure ℝ} [IsFiniteMeasure ν]
+    {α : ℝ} {ν : Measure ℝ} [IsLocallyFiniteMeasure ν]
     (hα₀ : 0 < α) (hα_le_two : α ≤ 2)
     (hslow : Asymptotics.IsSlowlyVaryingAtTop
       (stableSlowVariation α ν)) :

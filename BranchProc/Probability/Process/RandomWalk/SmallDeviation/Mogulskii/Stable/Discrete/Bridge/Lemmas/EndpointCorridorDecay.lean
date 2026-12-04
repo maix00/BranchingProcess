@@ -161,17 +161,9 @@ lemma tendsto_sourceEndpointCorridor_toReal_zero_of_strictStableDomain_slowVaria
         linarith
       field_simp [hnNe, ne_of_gt hκPos]
     exact hprod.congr' heq.symm
-  have htotal : Tendsto (fun n : ℕ => (n : ℝ) / (n : ℝ))
-      atTop (𝓝 (1 : ℝ)) := by
-    apply (tendsto_const_nhds : Tendsto (fun _ : ℕ => (1 : ℝ))
-      atTop (𝓝 1)).congr'
-    filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
-    have hnNe : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
-    simp [hnNe]
   have hcount : Tendsto (fun n => n / block n) atTop atTop :=
-    Asymptotics.tendsto_nat_div_atTop_of_positive_horizonRatio_of_zero_blockRatio
-      (total := fun n => n) (referenceLength := block) (duration := (1 : ℝ))
-      htotal (by norm_num) hblockDivZero hblockPos
+    Asymptotics.tendsto_nat_div_atTop_of_zero_blockRatio
+      (eventually_gt_atTop 0) hblockDivZero hblockPos
   have hpow : Tendsto (fun n => q ^ (n / block n : ℕ)) atTop (𝓝 0) :=
     (tendsto_pow_atTop_nhds_zero_of_lt_one (le_of_lt hq0) hq1).comp hcount
   have htargetBound : ∀ᶠ n in atTop,

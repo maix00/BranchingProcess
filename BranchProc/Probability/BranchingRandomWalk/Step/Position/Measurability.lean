@@ -7,6 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import BranchProc.Combinatorics.BranchingWalk.Basic.Position.Displace
+public import BranchProc.Combinatorics.BranchingWalk.Basic.Position.DisplacementMap
 public import BranchProc.MeasureTheory.BranchingWalk.State
 public import BranchProc.Combinatorics.BranchingWalk.Step.Basic
 public import BranchProc.Combinatorics.BranchingWalk.Basic.Survival.SurviveAlong
@@ -26,6 +27,10 @@ displacement only needs an additive commutative monoid whose addition is
 measurable, and the mark type is an arbitrary parameter `X`.
 
 ## Public declarations
+
+- `BranchProc.ProbabilityTheory.BranchingRandomWalk.displaceWith_measurable`:
+  any measurable additive edge update along a fixed path is measurable at
+  every generation at or beyond its endpoint depth.
 
 - `BranchProc.ProbabilityTheory.BranchingRandomWalk.surviveAlong_measurableSet` and
   `surviveAlong_root_measurableSet`: survival along a fixed address path is
@@ -97,23 +102,32 @@ theorem surviveAlong_root_measurableSet {α X : Type*} [MeasurableSpace X]
       {step : StepField α X | surviveAlong step [] u} := by
   exact surviveAlong_measurableSet (X := X) [] u u.length (by simp)
 
-/-- Additive displacement measurability is the additive case of the general
-state-update measurability theorem at the observed generation. -/
+/-- Mapped edge displacement is observable at the end of the path, for any
+measurable additive update and arbitrary child-slot type. -/
+theorem displaceWith_measurable
+    {α X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    [AddMonoid Y] [MeasurableAdd₂ Y]
+    (d : X → Y) (hd : Measurable d) (n : ℕ) (v p : TreeNode α)
+    (hn : v.length+p.length ≤ n) :
+    Measurable[generationFiltration (M := Step α X) n]
+      (fun step : StepField α X => displaceWith d step v p) := by
+  let : MeasurableSpace (StepField α X) := generationFiltration (M := Step α X) n
+  have h := stateAlong_measurable (fun (x : Y) (e : X) => x+d e)
+    (measurable_fst.add (hd.comp measurable_snd))
+    (fun ω : StepField α X => ω) (fun _ => 0) v p measurable_const
+    (fun k hk => (measurable_pi_apply (p[k])).comp
+      (mark_measurable_of_depth_lt (M := Step α X) (v++p.take k) n (by
+        simp only [List.length_append,List.length_take]
+        omega)))
+  simpa only [stateAlong_add,zero_add] using h
+
+/-- The unmapped additive observation uses the same general update theorem. -/
 theorem displace_measurable
     {X : Type*} [MeasurableSpace X] [AddCommMonoid X] [MeasurableAdd₂ X]
     (v p : 𝕍) (n : ℕ) (hn : v.length + p.length ≤ n) :
     Measurable[generationFiltration (M := Step ℕ X) n]
-      (fun step : StepField ℕ X =>
-        displace step v p) := by
-  let : MeasurableSpace (StepField ℕ X) := generationFiltration (M := Step ℕ X) n
-  change Measurable (fun step : StepField ℕ X ↦
-    stateAlong (fun x e ↦ x + e) step 0 v p)
-  exact stateAlong_measurable (fun (x e : X) ↦ x + e) (by fun_prop)
-    id (fun _ ↦ 0) v p measurable_const
-    (fun k hk ↦ (measurable_pi_apply (p[k])).comp
-      (mark_measurable_of_depth_lt (M := Step ℕ X) (v ++ p.take k) n (by
-        simp only [List.length_append, List.length_take]
-        omega)))
+      (fun step : StepField ℕ X => displace step v p) := by
+  simpa only [displaceWith_id] using displaceWith_measurable id measurable_id n v p hn
 
 /-- Position of a fixed address once the observed generation matches its
 depth, and zero before that. -/

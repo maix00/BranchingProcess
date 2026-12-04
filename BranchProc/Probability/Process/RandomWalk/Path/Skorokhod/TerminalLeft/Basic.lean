@@ -88,7 +88,8 @@ theorem hasLaw_terminalLeftNormalizedStepCadlagPathIcc_of_iid
         (fun k => coordinate k ω))
       ((iidSequenceLaw ν).map (terminalLeftNormalizedStepCadlagPathIcc scale n)) P := by
   have hsequence : HasLaw (fun ω k => coordinate k ω) (iidSequenceLaw ν) P :=
-    BranchProc.ProbabilityTheory.iIndepFun.hasLaw_iidSequenceLaw (hindep := hindep) hmeasurable hlaw
+    _root_.ProbabilityTheory.iIndepFun.hasLaw_infinitePi hlaw hindep
+      (measurable_pi_iff.mpr hmeasurable).aemeasurable
   have hpath : HasLaw (terminalLeftNormalizedStepCadlagPathIcc scale n)
       ((iidSequenceLaw ν).map (terminalLeftNormalizedStepCadlagPathIcc scale n))
       (iidSequenceLaw ν) :=

@@ -48,6 +48,10 @@ well when measurability of the limiting path class is unavailable.
 
 ## Public declarations
 
+- `continuousBoundary_logRate_of_stableDomain` gives the raw-clock
+  logarithmic limit for any specified original stable escape-rate witness,
+  identifying its coefficient rather than returning unrelated constants.
+
 - `exists_source_continuousBoundary_inner_outer_rates_of_rawSource`: for the
   finite-step corridor event $A_n$, the inner and outer probabilities are
   eventually positive and satisfy the two limits displayed above.
@@ -55,7 +59,7 @@ well when measurability of the limiting path class is unavailable.
   limit holds for $\mathbb P_\nu(A_n)$ because the finite-step event is
   measurable.
 
-This is the continuous-boundary specialization of the $0<\alpha<2$ case of
+This is the continuous-boundary specialization of the $0<\alpha\le2$ stable-domain case of
 Theorem 1, equation (15), of A. A. Mogul'skii, “Small deviations in the
 sample function space,” *Teoriya Veroyatnostei i ee Primeneniya* 19(4)
 (1974), 755--765; English translation, “Small Deviations in a Space of
@@ -86,8 +90,7 @@ theorem exists_source_continuousBoundary_inner_outer_rates_of_rawSource
     (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
-    (hα₀ : 0 < α) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization)
+    (hα₀ : 0 < α)
     (lower upper : C(unitInterval, ℝ))
     (hwidth : ∀ t, lower t < upper t)
     (hstartLower : lower ⊥ < 0) (hstartUpper : 0 < upper ⊥) :
@@ -121,9 +124,10 @@ theorem exists_source_continuousBoundary_inner_outer_rates_of_rawSource
             probabilityRateDenominator α ν scale n)
         atTop (𝓝 (smallDeviationEnergyCoefficient α (d * Csource) *
           ∫ t : unitInterval, continuousBoundaryDensity α lower upper t ∂volume)) := by
-  obtain ⟨d, Csource, hd, hCsource, hdenom, hFiniteUnionRate⟩ :=
+  obtain ⟨d, _q, Csource, hd, _hclock, _hqEq, _hq, _P, _hP, _hEscape,
+      hCsource, hdenom, hFiniteUnionRate⟩ :=
     exists_source_finiteCorridorUnion_rates_of_rawSource
-      hsmall hStable hDOA hcdf hα₀ hα₂ hcenter
+      hsmall hStable hDOA hcdf hα₀
   let paths : ℕ → (ℕ → ℝ) → CadlagPath unitInterval ℝ := fun n increment =>
     RandomWalk.terminalLeftNormalizedStepCadlagPathIcc scale n increment
   let denominator : ℕ → ℝ := probabilityRateDenominator α ν scale
@@ -169,8 +173,7 @@ theorem exists_source_continuousBoundary_probability_rate_of_rawSource
     (hStable : IsAlphaStable α μ)
     (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
-    (hα₀ : 0 < α) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered ν normalization)
+    (hα₀ : 0 < α)
     (lower upper : C(unitInterval, ℝ))
     (hwidth : ∀ t, lower t < upper t)
     (hstartLower : lower ⊥ < 0) (hstartUpper : 0 < upper ⊥) :
@@ -193,7 +196,7 @@ theorem exists_source_continuousBoundary_probability_rate_of_rawSource
   obtain ⟨d, Csource, hd, hCsource, hInnerPos, _hOuterPos,
       hInnerRate, _hOuterRate⟩ :=
     exists_source_continuousBoundary_inner_outer_rates_of_rawSource
-      hsmall hStable hDOA hcdf hα₀ hα₂ hcenter lower upper hwidth hstartLower hstartUpper
+      hsmall hStable hDOA hcdf hα₀ lower upper hwidth hstartLower hstartUpper
   let paths : ℕ → (ℕ → ℝ) → CadlagPath unitInterval ℝ := fun n increment =>
     RandomWalk.terminalLeftNormalizedStepCadlagPathIcc scale n increment
   have hnull : ∀ n : ℕ, NullMeasurableSet
@@ -236,6 +239,54 @@ theorem exists_source_continuousBoundary_probability_rate_of_rawSource
     rw [heq]
     simpa [paths] using hInnerRate
   exact ⟨d, Csource, hd, hCsource, hprobPos, hprobRate⟩
+
+/-- The continuous-boundary rate with a specified original stable escape
+constant and the identified raw clock, at normalization κ(a_n)/n. -/
+theorem continuousBoundary_logRate_of_stableDomain
+    {ν μ : Measure ℝ} [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
+    {α d C : ℝ} {normalization scale : ℕ → ℝ}
+    {R : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure R]
+    (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
+    (hStable : IsAlphaStable α μ)
+    (hDOA : IsInDomainOfAttractionAlong ν μ normalization (fun _ => 0))
+    (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) (hd : 0 < d)
+    (hclock : Tendsto (fun n : ℕ => stableScaleTime α ν (normalization n) / (n : ℝ))
+      atTop (𝓝 d)) (hEscape : HasStableProcessEscapeRate α μ R C)
+    (lower upper : C(unitInterval, ℝ))
+    (hwidth : ∀ t, lower t < upper t)
+    (hl : lower ⊥ < 0) (hu : 0 < upper ⊥) :
+    (∀ᶠ n : ℕ in atTop, 0 < (iidSequenceLaw ν {increment : ℕ → ℝ |
+      terminalLeftNormalizedStepCadlagPathIcc scale n increment ∈
+        relativeContinuousBoundaryCorridorSet lower upper}).toReal) ∧
+    Tendsto (fun n : ℕ => stableScaleTime α ν (scale n) / (n : ℝ) *
+      Real.log (iidSequenceLaw ν {increment : ℕ → ℝ |
+        terminalLeftNormalizedStepCadlagPathIcc scale n increment ∈
+          relativeContinuousBoundaryCorridorSet lower upper}).toReal)
+      atTop (𝓝 (d * C * 2 ^ α * continuousBoundaryRealEnergy α lower upper)) := by
+  obtain ⟨hdenom, hFinite⟩ := source_finiteCorridorUnion_rates_of_rawSource
+    hsmall hStable hDOA hcdf hd hclock hEscape
+  have hκ : 0 < smallDeviationEnergyCoefficient α (d * C) :=
+    smallDeviationEnergyCoefficient_pos (mul_neg_of_pos_of_neg hd hEscape.negative)
+  have h := tendsto_log_probability_ratio_of_finiteCorridorUnionRates_continuousBoundary
+    (iidSequenceLaw ν) (fun n => terminalLeftNormalizedStepCadlagPathIcc scale n)
+    (probabilityRateDenominator α ν scale) hdenom hκ
+    (fun n ω => Skorokhod.terminalLeftPath_mem_space (normalizedStepCadlagPathIcc scale n ω))
+    hFinite lower upper hwidth hl hu
+    (fun n => (measurableSet_terminalLeftNormalizedStepCadlagPathIcc_preimage_relativeContinuousBoundaryCorridorSet
+      lower upper scale n).nullMeasurableSet)
+  refine ⟨h.1, ?_⟩
+  convert h.2.neg using 1
+  · funext n
+    let z := Real.log (iidSequenceLaw ν {increment : ℕ → ℝ |
+      terminalLeftNormalizedStepCadlagPathIcc scale n increment ∈
+        relativeContinuousBoundaryCorridorSet lower upper}).toReal
+    change stableScaleTime α ν (scale n) / (n : ℝ) * z =
+      -(z / probabilityRateDenominator α ν scale n)
+    rw [probabilityRateDenominator, div_neg, neg_neg, div_inv_eq_mul]
+    simp only [stableSmallDeviationRate, stableScaleTime, div_eq_mul_inv, mul_inv_rev]
+    ring
+  · dsimp only [smallDeviationEnergyCoefficient, continuousBoundaryRealEnergy]
+    ring
 
 end ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete
 

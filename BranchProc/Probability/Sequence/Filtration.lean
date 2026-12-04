@@ -30,6 +30,8 @@ maps without a topological structure on `E`.
   $\mathcal{F}_n$ with the comap of the map $x\mapsto(x_k)_{k<n}$.
 * `sequenceCoordinate_measurable` states that each $x_k$, for $k<n$, is
   measurable with respect to $\mathcal{F}_n$.
+* `measurableSet_sequencePrefixFiltration_of_invariant` recognizes prefix
+  events from ordinary measurability and invariance under later coordinates.
 -/
 
 open _root_.MeasureTheory
@@ -77,6 +79,34 @@ theorem sequenceCoordinate_measurable (n : ℕ) (k : Fin n) :
   exact le_iSup
     (fun j : Fin n => MeasurableSpace.comap
       (fun sequence : ℕ → E => sequence (j : ℕ)) inferInstance) k
+
+/-- A measurable event invariant under changes after the strict prefix is
+measurable from that prefix. No nonempty coordinate-space premise is needed. -/
+theorem measurableSet_sequencePrefixFiltration_of_invariant (n : ℕ) {s : Set (ℕ → E)}
+    (hs : MeasurableSet s)
+    (hi : ∀ ξ η : ℕ → E, (∀ j < n, ξ j = η j) → (ξ ∈ s ↔ η ∈ s)) :
+    MeasurableSet[sequencePrefixFiltration (E := E) n] s := by
+  classical
+  rcases isEmpty_or_nonempty E with hE | hE
+  · have := hE
+    have hz : s = ∅ := by
+      ext ξ
+      exact isEmptyElim (ξ 0)
+    rw [hz]
+    exact @MeasurableSet.empty (ℕ → E) (sequencePrefixFiltration (E := E) n)
+  · have := hE
+    let e : E := Classical.choice hE
+    let extend (v : Fin n → E) := Function.extend Fin.val v (fun _ => e)
+    have hm : Measurable extend := measurable_function_extend_fin_val n e
+    rw [sequencePrefixFiltration_eq_comap_blockCoordinates]
+    refine MeasurableSpace.measurableSet_comap.mpr ⟨extend ⁻¹' s, hs.preimage hm, ?_⟩
+    ext ξ
+    apply hi
+    intro j hj
+    have hinj : Function.Injective (fun i : Fin n => i.val) := fun i j h => Fin.ext h
+    simpa [extend, Combinatorics.Sequence.blockCoordinates] using
+      hinj.extend_apply (Combinatorics.Sequence.blockCoordinates 0 n ξ) (fun _ => e)
+        ⟨j, hj⟩
 
 end ProbabilityTheory
 

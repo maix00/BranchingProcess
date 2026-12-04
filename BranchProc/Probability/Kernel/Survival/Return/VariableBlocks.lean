@@ -21,6 +21,8 @@ namespace BranchProc
 - If every listed block has mass at least $p$ from every state in $A$,
   `pow_le_returnKernelSequence_apply_univ` gives total mass at least
   $p^{\operatorname{length}(lengths)}$.
+- `mul_pow_mul_le_pow_of_returnKernelSequence` includes an entrance and
+  a terminal transition, at the exact sum of all elapsed block lengths.
 - For a sub-Markov kernel, `returnKernelSequence_apply_preimage_le` and
   `remainingMass_returnKernelSequence_le` show that imposing a return to $A$
   after every block can only reduce mass relative to the ambient kernel run
@@ -85,30 +87,13 @@ theorem pow_le_returnKernelSequence_apply_univ
         intro length' hmem y
         exact hblock length' (List.mem_cons_of_mem _ hmem) y
       have hhead := hblock length (List.mem_cons_self ..) x
-      calc
-        lowerBound ^ (lengths.length + 1) =
-            lowerBound ^ lengths.length * lowerBound := by rw [pow_succ]
-        _ ≤ lowerBound ^ lengths.length *
-            returnKernel K returnSet hreturn length x Set.univ := by
-          calc
-            lowerBound ^ lengths.length * lowerBound =
-                lowerBound * lowerBound ^ lengths.length := by ac_rfl
-            _ ≤ returnKernel K returnSet hreturn length x Set.univ *
-                lowerBound ^ lengths.length :=
-              mul_le_mul_left hhead _
-            _ = lowerBound ^ lengths.length *
-                returnKernel K returnSet hreturn length x Set.univ := by ac_rfl
-        _ = ∫⁻ _ : returnSet, lowerBound ^ lengths.length ∂
-            returnKernel K returnSet hreturn length x := by
-          rw [MeasureTheory.lintegral_const]
-        _ ≤ ∫⁻ y, returnKernelSequence K returnSet hreturn lengths y Set.univ ∂
-            returnKernel K returnSet hreturn length x := by
-          apply lintegral_mono
-          intro y
-          exact ih htail y
-        _ = (returnKernelSequence K returnSet hreturn (length :: lengths))
-            x Set.univ := by
-          rw [returnKernelSequence, Kernel.comp_apply' _ _ _ MeasurableSet.univ]
+      have hprod := mul_apply_le_comp_apply_of_mem
+        (returnKernel K returnSet hreturn length)
+        (returnKernelSequence K returnSet hreturn lengths) x
+        Set.univ Set.univ MeasurableSet.univ MeasurableSet.univ
+        (lowerBound ^ lengths.length) (fun y _ => ih htail y)
+      have hmass := (mul_le_mul' le_rfl hhead).trans hprod
+      simpa only [List.length_cons, pow_succ, returnKernelSequence] using hmass
 
 /-- Requiring returns after every block can only decrease the probability of
 surviving the ambient kernel for the sum of their lengths. -/
@@ -170,6 +155,31 @@ theorem returnKernelSequence_apply_preimage_le
           symm
           exact Kernel.pow_add_apply_eq_lintegral
             K length (returnKernelSequenceLength lengths) (x : S) htarget
+
+/-- An entrance, a finite sequence of possibly different return lengths,
+and a terminal transition give a product bound at their exact total time. -/
+theorem mul_pow_mul_le_pow_of_returnKernelSequence
+    (K : Kernel S S) [IsSubMarkovKernel K]
+    (core target : Set S) (hcore : MeasurableSet core) (htarget : MeasurableSet target)
+    (first last : ℕ) (lengths : List ℕ) (start : S)
+    (entrance returnMass terminalMass : ℝ≥0∞)
+    (henter : entrance ≤ (K ^ first) start core)
+    (hreturn : ∀ length ∈ lengths, ∀ x ∈ core, returnMass ≤ (K ^ length) x core)
+    (hend : ∀ x ∈ core, terminalMass ≤ (K ^ last) x target) :
+    entrance * returnMass ^ lengths.length * terminalMass ≤
+      (K ^ (first + lengths.sum + last)) start target := by
+  have hmiddle (x : S) (hx : x ∈ core) :
+      returnMass ^ lengths.length ≤ (K ^ lengths.sum) x core := by
+    have hprod := pow_le_returnKernelSequence_apply_univ K core hcore lengths returnMass
+      (fun length hmem y => by
+        simpa only [returnKernel_apply_univ] using hreturn length hmem y y.property) ⟨x, hx⟩
+    have hcover := returnKernelSequence_apply_preimage_le K core hcore lengths
+      ⟨x, hx⟩ core hcore
+    have hpre : (Subtype.val ⁻¹' core : Set core) = Set.univ := by ext y; simp
+    rw [hpre, returnKernelSequenceLength_eq_sum] at hcover
+    exact hprod.trans hcover
+  exact mul_mul_le_pow_add_add_apply_of_mem K first lengths.sum last start
+    core target hcore htarget entrance _ terminalMass henter hmiddle hend
 
 /-- Total survival mass after a sequence of variable-length return blocks is
 bounded by survival for the same total number of steps. -/

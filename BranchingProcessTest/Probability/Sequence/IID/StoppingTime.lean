@@ -30,3 +30,14 @@ example {E : Type*} [MeasurableSpace E] (Î½ : Measure E) [IsProbabilityMeasure Î
 #print axioms BranchProc.ProbabilityTheory.iidSequenceLaw_measure_stoppingTimeCell_inter_blockEvent_eq_mul
 #print axioms BranchProc.ProbabilityTheory.iidSequenceLaw_measure_boundedStoppingTime_iidBlockEventAfter_eq_mul
 #print axioms BranchProc.ProbabilityTheory.iidSequenceLaw_measure_iidBlockEventAfter_le
+
+#print axioms BranchProc.ProbabilityTheory.indepFun_blockCoordinates_natAdd
+#print axioms BranchProc.ProbabilityTheory.iIndepFun_iterate_of_indepFun
+#print axioms BranchProc.ProbabilityTheory.identDistrib_iterate
+#print axioms BranchProc.ProbabilityTheory.measurable_natStoppingTime
+#print axioms BranchProc.ProbabilityTheory.measurable_stoppedShift
+#print axioms BranchProc.ProbabilityTheory.iidSequenceLaw_measure_stoppedShift_inter
+#print axioms BranchProc.ProbabilityTheory.iidSequenceLaw_map_stoppedShift
+#print axioms BranchProc.ProbabilityTheory.indepFun_stoppedMark_stoppedShift
+#print axioms BranchProc.ProbabilityTheory.iIndepFun_stoppedCycleMarks
+#print axioms BranchProc.ProbabilityTheory.identDistrib_stoppedCycleMark

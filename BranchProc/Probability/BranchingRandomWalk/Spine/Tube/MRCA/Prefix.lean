@@ -6,7 +6,7 @@ Authors: WANG Yiyang
 
 module
 
-import all BranchProc.Probability.BranchingRandomWalk.Spine.Tube.MRCA.ChildPairBound
+import all BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.ChildPairs
 public import BranchProc.Probability.Process.RandomWalk.Path.Corridor.Affine
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.CrossWeight
 public import BranchProc.Combinatorics.BranchingWalk.StepField
@@ -396,42 +396,6 @@ theorem lintegral_generationPrefixChildPairObservable_le
     lintegral_generationPrefixParameterizedObservableSum_le
       φ μ prefixLength A position g hAgen hA hsupport C hbound
 
-private lemma displaceWith_measurable_generation
-    {X : Type*} [MeasurableSpace X]
-    (φ : Potential X) (n : ℕ) (v p : TreeNode ℕ)
-    (hvp : v.length + p.length ≤ n) :
-    Measurable[generationFiltration (M := Step ℕ X) n]
-      (fun ω : StepField ℕ X =>
-        Combinatorics.Branching.displaceWith φ ω v p) := by
-  let : MeasurableSpace (StepField ℕ X) := generationFiltration (M := Step ℕ X) n
-  have h := stateAlong_measurable
-    (fun (x : ℝ) (e : X) ↦ x + φ e)
-    (measurable_fst.add (φ.measurable_toFun.comp measurable_snd))
-    (fun ω : StepField ℕ X ↦ ω) (fun _ ↦ 0) v p measurable_const
-    (fun k hk ↦ (measurable_pi_apply (p[k])).comp
-      (mark_measurable_of_depth_lt (M := Step ℕ X) (v ++ p.take k) n (by
-        simp only [List.length_append, List.length_take]
-        omega)))
-  simpa only [stateAlong_add, zero_add] using h
-
-private lemma pathHistory_measurable_generation
-    {X : Type*} [MeasurableSpace X]
-    (φ : Potential X) (n : ℕ) (x : ℝ) (u : TreeNode ℕ)
-    (hu : u.length ≤ n) :
-    Measurable[generationFiltration (M := Step ℕ X) n]
-      (fun ω : StepField ℕ X => pathHistory φ n x ω u) := by
-  letI : MeasurableSpace (StepField ℕ X) :=
-    generationFiltration (M := Step ℕ X) n
-  rw [measurable_pi_iff]
-  intro k
-  have htake : (u.take k).length ≤ n := by
-    have hlen : (u.take k).length ≤ k.val := by
-      simp [List.length_take]
-    omega
-  exact measurable_const.add
-    (displaceWith_measurable_generation φ n [] (u.take k)
-      (by simpa using htake))
-
 private lemma weightedPathGenerationTerm_measurable_generation
     {X : Type*} [MeasurableSpace X]
     (φ : Potential X) (n : ℕ)
@@ -447,8 +411,8 @@ private lemma weightedPathGenerationTerm_measurable_generation
         Measurable[generationFiltration (M := Step ℕ X) n]
           (fun ω : StepField ℕ X => pathPotential φ ω u) := by
       simpa [pathPotential] using
-        displaceWith_measurable_generation φ n [] u (by simpa [hu])
-    have hhistory := pathHistory_measurable_generation φ n x u (by omega)
+        displaceWith_measurable φ φ.measurable_toFun n [] u (by simp [hu])
+    have hhistory := pathHistory_measurable_generation φ n x u
     have hvalue : Measurable[generationFiltration (M := Step ℕ X) n]
         (fun ω : StepField ℕ X =>
           ENNReal.ofReal (Real.exp (-pathPotential φ ω u)) *
@@ -491,7 +455,7 @@ theorem lintegral_weightedPrefixSquareObservableSum_eq_mul
   have hAgen (u : TreeNode ℕ) :
       Measurable[generationFiltration (M := Step ℕ X) n] (A u) := by
     by_cases hu : u.length = n
-    · have hp := displaceWith_measurable_generation φ n [] u (by simpa [hu])
+    · have hp := displaceWith_measurable φ φ.measurable_toFun n [] u (by simp [hu])
       have hpotential : Measurable[generationFiltration (M := Step ℕ X) n]
           (fun ω : StepField ℕ X => pathPotential φ ω u) := by
         simpa [pathPotential] using hp
@@ -934,7 +898,7 @@ theorem lintegral_weightedPrefixContinuationPair_indicator_le
           Measurable[generationFiltration (M := Step ℕ X) m]
             (fun ω : StepField ℕ X => pathPotential φ ω u) := by
         simpa [pathPotential] using
-          displaceWith_measurable_generation φ m [] u (by simpa [hu])
+          displaceWith_measurable φ φ.measurable_toFun m [] u (by simp [hu])
       exact (weightedPathGenerationTerm_measurable_generation φ m hF initial u).mul
         hp.neg.exp.ennreal_ofReal
     · have hzero : A u = fun _ => 0 := by

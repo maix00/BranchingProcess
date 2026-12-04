@@ -1,4 +1,5 @@
 module
+import BranchProc.Probability.BranchingProcess.Spine.Tree.Observation.Immigration
 
 public import BranchProc.Probability.Kernel.DoobTransform.Composition
 public import BranchProc.Probability.BranchingProcess.Spine.Family.Conditional
@@ -270,3 +271,6 @@ end SpinalBiasExamples
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.ae_treeKernel_statePath
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.treeKernel_statePath
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.statePath_isMarkovChain
+
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.ae_treeKernel_survive_prefix
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.tsum_normalEntrance_eq_spineSiblings
