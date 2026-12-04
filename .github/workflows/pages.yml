@@ -9,9 +9,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    uses: maix00/BranchingProcessWeb/.github/workflows/build-pages-artifact.yml@d87e0771fa0ebf7dd594b481f4c11598f1025b57
+    uses: maix00/BranchingProcessWeb/.github/workflows/build-pages-artifact.yml@953b05e2809d7caed330c1a87e4e7bef4992d0db
     with:
-      source_revision: d87e0771fa0ebf7dd594b481f4c11598f1025b57
+      source_revision: 953b05e2809d7caed330c1a87e4e7bef4992d0db
     permissions:
       contents: read
   deploy:
