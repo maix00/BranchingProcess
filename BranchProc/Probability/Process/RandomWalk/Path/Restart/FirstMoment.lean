@@ -33,18 +33,23 @@ $\Pi_{\nu,c,W,n}(x)=\nu(R_{c,W,n,x})$. If each time-$k$ window is contained in
 $(-\infty,u_k]$, then
 $M_{\nu,c,W,n}(x)\le e^{u_n}\Pi_{\nu,c,W,n}(x)$ when $n\le c$, and
 $M_{\nu,c,W,n}(x)\le e^{u_c+u_n}\Pi_{\nu,c,W,n}(x)$ when $c<n$. The integral
-is the extended nonnegative integral.
+is the extended nonnegative integral. If each time-$k$ window is contained in
+$[\ell_k,\infty)$, then $M_{\nu,c,W,n}(x)\ge e^{\ell_n}\Pi_{\nu,c,W,n}(x)$
+when $n\le c$, and
+$M_{\nu,c,W,n}(x)\ge e^{\ell_c+\ell_n}\Pi_{\nu,c,W,n}(x)$ when $c<n$.
 
 - `BranchProc.ProbabilityTheory.RandomWalk.restartedWindowTest` and
   `restartedWindowTest_measurable`: define the real-valued finite-history
   event indicator and establish its measurability.
 - `BranchProc.ProbabilityTheory.RandomWalk.restartedWindowFirstMoment`,
-  `restartedWindowFirstMoment_le`, `HasRestartedWindowFirstMomentBound`,
+  `restartedWindowFirstMoment_le`, `restartedWindowFirstMoment_ge`,
+  `HasRestartedWindowFirstMomentBound`,
   `hasRestartedWindowFirstMomentBound_of_probability`,
   `hasRestartedWindowFirstMomentBound_of_zero_probability`, and
   `hasRestartedWindowFirstMomentBound_horizontal`: define the associated
   first-moment event bound and derive it from probability and horizontal-window
-  estimates.
+  estimates; `restartedWindowFirstMoment_ge` gives the matching lower bound
+  from lower window edges.
 -/
 
 @[expose] public section
@@ -83,6 +88,22 @@ private lemma displacement_le_of_inRestartedWindows {n : ℕ}
       if n ≤ cutoff then upper n else upper cutoff + upper n := by
   simpa [history_apply, history_zero, AdditivePath.displacement_zero] using
     endpoint_sub_start_le_of_inRestartedWindows cutoff window upper hupper
+      (history n initial increment) hwindow
+
+/-- A restarted-window path has a deterministic lower bound on its final
+displacement. Before the cutoff this is the current window lower edge; after
+the cutoff it is the sum of the cutoff displacement lower edge and the bound
+relative to the cutoff anchor. -/
+private lemma le_displacement_of_inRestartedWindows {n : ℕ}
+    (cutoff : ℕ) (window : ℕ → Set ℝ) (lower : ℕ → ℝ)
+    (hlower : ∀ k, window k ⊆ Set.Ici (lower k))
+    (initial : ℝ) (increment : ℕ → ℝ)
+    (hwindow : InRestartedWindows cutoff window
+      (history n initial increment)) :
+    (if n ≤ cutoff then lower n else lower cutoff + lower n) ≤
+      AdditivePath.displacement n increment := by
+  simpa [history_apply, history_zero, AdditivePath.displacement_zero] using
+    endpoint_sub_start_ge_of_inRestartedWindows cutoff window lower hlower
       (history n initial increment) hwindow
 
 @[simp] theorem restartedWindowTest_eq_one_iff {n : ℕ} (cutoff : ℕ)
@@ -172,6 +193,92 @@ theorem restartedWindowFirstMoment_le
       exact ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr hsum)
     _ = _ := by
       rw [MeasureTheory.setLIntegral_const]
+
+/-- The exponential first moment in restarted windows is bounded below by the
+ordinary window measure times the deterministic minimal endpoint weight. This
+is the lower-bound companion of `restartedWindowFirstMoment_le`.
+
+It is the first-moment step used for the lower bound in B. Mallein,
+*N-branching random walk with α-stable spine*, arXiv:1503.03762v2,
+Lemma 3.4, proof, pp. 9–10. There, on the event
+`V(w_n) ≤ (ε-θ)a_n` together with the window and sibling-budget conditions,
+the weight satisfies `e^{-V(w_n)} ≥ e^{(θ-ε)a_n}`, so
+`\mathbb{E}(X_n) ≥ e^{(θ-ε)a_n}\hat{\mathbb{P}}[V(w_n) ≤ (ε-θ)a_n, …]`. The
+statement below isolates that exponential-weight comparison for arbitrary
+restarted windows, with the lower window edges as the hypotheses; it does not
+by itself supply the Markov restart or the spine integration. -/
+theorem restartedWindowFirstMoment_ge
+    (incrementLaw : Measure (ℕ → ℝ)) (cutoff : ℕ)
+    (window : ℕ → Set ℝ) (hwindow : ∀ k, MeasurableSet (window k))
+    (lower : ℕ → ℝ) (hlower : ∀ k, window k ⊆ Set.Ici (lower k))
+    (n : ℕ) (initial : ℝ) :
+    ENNReal.ofReal (Real.exp
+        (if n ≤ cutoff then lower n else lower cutoff + lower n)) *
+        restartedWindowProbability incrementLaw cutoff window n initial ≤
+      restartedWindowFirstMoment incrementLaw cutoff window n initial := by
+  let event : Set (ℕ → ℝ) :=
+    {increment | InRestartedWindows cutoff window
+      (history n initial increment)}
+  have hevent : MeasurableSet event :=
+    (measurableSet_inRestartedWindows cutoff window hwindow).preimage
+      (history_measurable n initial)
+  have hprobability :
+      restartedWindowProbability incrementLaw cutoff window n initial =
+        incrementLaw event := rfl
+  have hmoment :
+      restartedWindowFirstMoment incrementLaw cutoff window n initial =
+        ∫⁻ increment,
+          ENNReal.ofReal (Real.exp (AdditivePath.displacement n increment)) *
+            restartedWindowTest cutoff window
+              (history n initial increment) ∂incrementLaw := rfl
+  rw [hprobability, hmoment]
+  calc
+    ENNReal.ofReal (Real.exp
+          (if n ≤ cutoff then lower n else lower cutoff + lower n)) *
+        incrementLaw event =
+        ∫⁻ _increment in event,
+          ENNReal.ofReal (Real.exp
+            (if n ≤ cutoff then lower n else lower cutoff + lower n))
+          ∂incrementLaw := by
+      rw [MeasureTheory.setLIntegral_const]
+    _ ≤ ∫⁻ increment in event,
+          ENNReal.ofReal (Real.exp (AdditivePath.displacement n increment))
+          ∂incrementLaw := by
+      apply MeasureTheory.setLIntegral_mono
+        (displacement_measurable (E := ℝ) n).exp.ennreal_ofReal
+      intro increment hincrement
+      exact ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr
+        (le_displacement_of_inRestartedWindows cutoff window lower hlower
+          initial increment hincrement))
+    _ = ∫⁻ increment,
+          ENNReal.ofReal (Real.exp (AdditivePath.displacement n increment)) *
+            restartedWindowTest cutoff window
+              (history n initial increment) ∂incrementLaw := by
+      rw [show (fun increment =>
+            ENNReal.ofReal (Real.exp (AdditivePath.displacement n increment)) *
+              restartedWindowTest cutoff window
+                (history n initial increment)) =
+            event.indicator (fun increment =>
+              ENNReal.ofReal (Real.exp (AdditivePath.displacement n increment))) by
+        funext increment
+        by_cases hincrement : increment ∈ event
+        · have hprop : InRestartedWindows cutoff window
+              (history n initial increment) := by
+            simpa [event] using hincrement
+          have hcanonical : InRestartedWindows (n := n) cutoff window
+              (fun k : Fin (n + 1) =>
+                initial + AdditivePath.displacement k increment) := by
+            simpa [history_eq_fromIncrements, AdditivePath.fromIncrements] using hprop
+          simp [restartedWindowTest, hcanonical, hincrement]
+        · have hnot : ¬InRestartedWindows cutoff window
+              (history n initial increment) := by
+            simpa [event] using hincrement
+          have hcanonical : ¬InRestartedWindows (n := n) cutoff window
+              (fun k : Fin (n + 1) =>
+                initial + AdditivePath.displacement k increment) := by
+            simpa [history_eq_fromIncrements, AdditivePath.fromIncrements] using hnot
+          simp [restartedWindowTest, hcanonical, hincrement]]
+      rw [MeasureTheory.lintegral_indicator hevent]
 
 /-- A time-dependent bound for the restarted-window first moment, uniform
 over the stated set of initial positions. This is the interface supplied by
