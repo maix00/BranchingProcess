@@ -6,6 +6,7 @@ Authors: WANG Yiyang
 
 module
 
+public import Mathlib.Topology.MetricSpace.Cauchy
 public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
 public import Mathlib.Topology.Order.Cadlag
 
