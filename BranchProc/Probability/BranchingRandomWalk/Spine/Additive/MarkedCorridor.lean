@@ -929,6 +929,64 @@ theorem lintegral_stateTreePathPayoff_weighted_sq_le_spinal_mrca
       gcongr
       exact hsecond
 
+/-- The marked `exp(-cV)` corridor payoff has a finite, explicit spinal second
+moment. With the corridor lower bound `lower` and terminal upper bound `U`,
+  `∫ (Σ_u exp(-c V(u)) 1{corridor})^2 <= exp (-2 c lower) * envelope`.
+`D = -c lower` and `U` are proved from the corridor inequalities, not assumed. -/
+theorem lintegral_stateTreeMarkedPathPayoff_sq_le_spinal_mrca
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ) (defaultChild : ι) (n : ℕ)
+    {c : ℝ} (hc : 0 < c) (corridor : Set (Fin (n + 1) → ℝ)) (hcorr : MeasurableSet corridor)
+    {lower U : ℝ}
+    (hlower : ∀ h ∈ corridor, lower ≤ h ⟨n, Nat.lt_succ_self n⟩)
+    (hupper : ∀ h ∈ corridor, h ⟨n, Nat.lt_succ_self n⟩ ≤ U)
+    (hmeasG : Measurable (fun t => ∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n
+      (fun h => ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+        corridor.indicator (fun _ => 1) h) 0 u t)) :
+    (∫⁻ t, (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n
+        (fun h => ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+          corridor.indicator (fun _ => 1) h) 0 u t) ^ 2
+      ∂State.treeKernel (offspringKernel φ μ) (some 0)) ≤
+      ENNReal.ofReal (Real.exp (2 * (-c * lower))) *
+        spinalSecondMomentBound φ μ hboundary defaultChild n
+          (fun h => ENNReal.ofReal (Real.exp (-(-c * lower))) *
+            (ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+              corridor.indicator (fun _ => 1) h)) U := by
+  have hD : ∀ h, (ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+      corridor.indicator (fun _ => 1) h) ≤ ENNReal.ofReal (Real.exp (-c * lower)) := by
+    intro h
+    by_cases hin : h ∈ corridor
+    · have hle : -c * h ⟨n, Nat.lt_succ_self n⟩ ≤ -c * lower := by
+        nlinarith [hlower h hin, hc]
+      calc
+        ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+            corridor.indicator (fun _ => 1) h
+            = ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) := by
+          rw [Set.indicator_of_mem hin, mul_one]
+        _ ≤ ENNReal.ofReal (Real.exp (-c * lower)) :=
+          ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr hle)
+    · rw [Set.indicator_of_notMem hin, mul_zero]
+      exact zero_le
+  have hGend : ∀ h, (ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+      corridor.indicator (fun _ => 1) h) ≠ 0 → h ⟨n, Nat.lt_succ_self n⟩ ≤ U := by
+    intro h hne
+    have hin : h ∈ corridor := by
+      by_contra hcon
+      exact hne (by rw [Set.indicator_of_notMem hcon, mul_zero])
+    exact hupper h hin
+  have hweight : Measurable (fun h : Fin (n + 1) → ℝ =>
+      ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩))) :=
+    ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp
+      (measurable_const.mul (measurable_pi_apply _)))
+  have hG : Measurable (fun h => ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+      corridor.indicator (fun _ => 1) h) :=
+    hweight.mul (measurable_const.indicator hcorr)
+  exact lintegral_stateTreePathPayoff_weighted_sq_le_spinal_mrca φ μ hboundary
+    defaultChild n (fun h => ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+      corridor.indicator (fun _ => 1) h) hG hD U hGend hmeasG
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
