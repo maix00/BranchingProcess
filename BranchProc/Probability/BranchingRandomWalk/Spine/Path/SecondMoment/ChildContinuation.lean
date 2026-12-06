@@ -813,4 +813,48 @@ theorem pathGenerationChildMeanOffDiagonal_le_of_closedGrid
       φ μ n x y initialWindow lower upper scale q hx (hclosed ((x + y) / scale n)))
     ξ
 
+/-- Eventual version of `pathGenerationChildMeanOffDiagonal_le_of_closedGrid`:
+if the normalized closed-grid corridor probability is eventually bounded by
+`q n` at every initial point and the terminal level is eventually below `U n`,
+then the off-diagonal continuation mean is eventually bounded by
+`(exp (U n - x) · q n)^2` times the cross-child weight, uniformly over the
+initial point and window. -/
+theorem eventually_pathGenerationChildMeanOffDiagonal_le_of_closedGrid
+    {X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ℕ X)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ)
+    (lower upper : unitInterval → ℝ) (scale : ℕ → ℝ) (q : ℕ → ℝ≥0∞)
+    (U : ℕ → ℝ)
+    (hclosed : ∀ᶠ n : ℕ in Filter.atTop, ∀ z : ℝ, (tiltedIncrementFieldLaw φ μ)
+      (closedGridCorridorEvent lower upper scale n z) ≤ q n)
+    (hU : ∀ᶠ n : ℕ in Filter.atTop,
+      upper (Set.projIcc 0 1 zero_le_one 1) * scale n ≤ U n)
+    (ξ : Step ℕ X) :
+    ∀ᶠ n : ℕ in Filter.atTop, ∀ (x : ℝ) (initialWindow : Set ℝ),
+      MeasurableSet initialWindow → x ∈ initialWindow → 0 < n → 0 < scale n →
+      pathGenerationChildMeanOffDiagonal φ μ n
+        (({p : Fin (n + 2) → ℝ | p ⟨0, by omega⟩ ∈ initialWindow ∧
+          ∀ k : Fin (n + 1), p k.succ / scale n ∈
+            Set.Icc (lower (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))
+              (upper (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))}).indicator
+          (fun _ => (1 : ℝ≥0∞))) x ξ ≤
+        (ENNReal.ofReal (Real.exp (U n - x)) * q n) ^ 2 *
+          crossPotentialWeight φ (-1) ξ := by
+  filter_upwards [hclosed, hU] with n hc hUn
+  intro x initialWindow hinit hx hnpos hscale
+  calc pathGenerationChildMeanOffDiagonal φ μ n
+        (({p : Fin (n + 2) → ℝ | p ⟨0, by omega⟩ ∈ initialWindow ∧
+          ∀ k : Fin (n + 1), p k.succ / scale n ∈
+            Set.Icc (lower (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))
+              (upper (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))}).indicator
+          (fun _ => (1 : ℝ≥0∞))) x ξ
+      ≤ (ENNReal.ofReal (Real.exp
+          (upper (Set.projIcc 0 1 zero_le_one 1) * scale n - x)) * q n) ^ 2 *
+          crossPotentialWeight φ (-1) ξ :=
+        pathGenerationChildMeanOffDiagonal_le_of_closedGrid φ μ hboundary hnpos x
+          initialWindow hinit lower upper scale (q n) hscale hx hc ξ
+    _ ≤ (ENNReal.ofReal (Real.exp (U n - x)) * q n) ^ 2 *
+          crossPotentialWeight φ (-1) ξ := by
+        gcongr
+
 end ProbabilityTheory.BranchingRandomWalk.Spine
