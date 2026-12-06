@@ -1035,6 +1035,66 @@ theorem pathGeneration_le_weighted_pathGeneration
   · rw [mul_zero]
   · rw [mul_zero]
 
+/-- Integral form of the first-moment / second-moment alignment: with the
+entrance first moment `a₀ ≤ ∫ (unweighted corridor count)`, the marked count
+`M_w = ∫ exp(-cV) 1{corridor}` satisfies `exp (-cU) · a₀ ≤ ∫ M_w`. -/
+theorem lintegral_pathGeneration_weighted_ge_firstMoment
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (n : ℕ) {c U a : ℝ} (hc : 0 < c)
+    (corridor : Set (Fin (n + 1) → ℝ)) (hcorr : MeasurableSet corridor)
+    (hupper : ∀ h ∈ corridor, h ⟨n, Nat.lt_succ_self n⟩ ≤ U)
+    (a₀ : ℝ≥0∞)
+    (ha : a₀ ≤ ∫⁻ t, pathGeneration φ n (corridor.indicator (fun _ => 1)) a t
+      ∂offspringFieldLaw μ) :
+    ENNReal.ofReal (Real.exp (-c * U)) * a₀ ≤
+      ∫⁻ t, pathGeneration φ n (fun h =>
+        ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+          corridor.indicator (fun _ => 1) h) a t ∂offspringFieldLaw μ := by
+  have hexp'' : ENNReal.ofReal (Real.exp (-c * U)) * ENNReal.ofReal (Real.exp (c * U)) = 1 := by
+    rw [← ENNReal.ofReal_mul (Real.exp_nonneg _), ← Real.exp_add]
+    simp
+  have hweight : Measurable (fun h : Fin (n + 1) → ℝ =>
+      ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩))) :=
+    ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp
+      (measurable_const.mul (measurable_pi_apply _)))
+  have hG : Measurable (fun h => ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+      corridor.indicator (fun _ => 1) h) :=
+    hweight.mul (measurable_const.indicator hcorr)
+  have hpoint : (∫⁻ t, pathGeneration φ n (corridor.indicator (fun _ => 1)) a t
+        ∂offspringFieldLaw μ) ≤
+      ENNReal.ofReal (Real.exp (c * U)) *
+        (∫⁻ t, pathGeneration φ n (fun h =>
+          ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+            corridor.indicator (fun _ => 1) h) a t ∂offspringFieldLaw μ) := by
+    calc
+      (∫⁻ t, pathGeneration φ n (corridor.indicator (fun _ => 1)) a t
+          ∂offspringFieldLaw μ)
+          ≤ ∫⁻ t, ENNReal.ofReal (Real.exp (c * U)) *
+              pathGeneration φ n (fun h =>
+                ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+                  corridor.indicator (fun _ => 1) h) a t ∂offspringFieldLaw μ :=
+        lintegral_mono (fun t => pathGeneration_le_weighted_pathGeneration φ n hc corridor hupper t)
+      _ = ENNReal.ofReal (Real.exp (c * U)) *
+            (∫⁻ t, pathGeneration φ n (fun h =>
+              ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+                corridor.indicator (fun _ => 1) h) a t ∂offspringFieldLaw μ) :=
+        lintegral_const_mul _ (pathGeneration_measurable φ n hG a)
+  calc
+    ENNReal.ofReal (Real.exp (-c * U)) * a₀
+        ≤ ENNReal.ofReal (Real.exp (-c * U)) *
+            (ENNReal.ofReal (Real.exp (c * U)) *
+              (∫⁻ t, pathGeneration φ n (fun h =>
+                ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+                  corridor.indicator (fun _ => 1) h) a t ∂offspringFieldLaw μ)) := by
+          gcongr
+          exact ha.trans hpoint
+    _ = (∫⁻ t, pathGeneration φ n (fun h =>
+          ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+            corridor.indicator (fun _ => 1) h) a t ∂offspringFieldLaw μ) := by
+          rw [← mul_assoc, hexp'', one_mul]
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end

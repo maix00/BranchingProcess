@@ -59,3 +59,4 @@ example :
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_stateTreeMarkedPathPayoff_sq_le_spinal_mrca
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.corridor_indicator_le_weighted
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.pathGeneration_le_weighted_pathGeneration
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_pathGeneration_weighted_ge_firstMoment
