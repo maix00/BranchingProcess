@@ -1326,6 +1326,111 @@ theorem ae_tiltedSurvive_prefix
     (BranchingProcess.Spine.LocalBias.reproductionKernel Q B) (some (Sum.inr s))
   simpa only [BranchingProcess.Spine.LocalBias.treeKernel] using h
 
+/-- The endpoint density budget under the tagged, distinguished tree law: for
+almost every marked tree, the inverse density of every marked address is at
+least `exp(-U)`.
+
+`endpoint_density_budget_tree` is the measure-free core. The almost-sure inputs
+are only that the root of the tagged tree is the distinguished state and that a
+present node has present ancestors; these are `ae_treeKernel_root` and
+`ae_tiltedSurvive_prefix`. No integrability or moment assumption is used. -/
+theorem ae_endpoint_density_budget_tilted
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ) (n : ℕ)
+    (window : ℕ → Set ℝ) (hwindow : ∀ k, MeasurableSet (window k))
+    (siblingCutoff d U : ℝ) (hU : ∀ z ∈ window n, z ≤ U) :
+    ∀ᵐ t ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+        (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+        (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+          measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+        (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩)),
+      ∀ u, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u
+        (fun v => (t v).map (Sum.elim id Subtype.val)) ≠ 0 →
+        1 ≤ ENNReal.ofReal (Real.exp U) *
+          BranchingProcess.Spine.LocalBias.addressWeight
+            (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight) u.length u.get
+            (State.treeHistory u.length
+              (fun v => (t v).map (Sum.elim id Subtype.val))) := by
+  letI := BranchingProcess.Spine.LocalBias.reproductionKernel_isMarkovKernel
+    (offspringKernel φ μ) (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+    (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+      measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+  haveI : MeasurableSingletonClass
+      (ℝ ⊕ (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight).domain) :=
+    ⟨fun x => by
+      cases x with
+      | inl a =>
+          have h : ({Sum.inl a} : Set (ℝ ⊕
+              (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight).domain)) =
+              Sum.inl '' ({a} : Set ℝ) := by
+            ext y
+            cases y <;> simp
+          rw [h]
+          exact MeasurableSet.inl_image (measurableSet_singleton a)
+      | inr b =>
+          have h : ({Sum.inr b} : Set (ℝ ⊕
+              (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight).domain)) =
+              Sum.inr '' ({b} : Set
+                (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight).domain) := by
+            ext y
+            cases y <;> simp
+          rw [h]
+          exact MeasurableSet.inr_image (measurableSet_singleton b)⟩
+  have hroot : ∀ᵐ t ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+      (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+      (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+        measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+      (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩)),
+      t [] = some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩) := by
+    have h := State.ae_treeKernel_root
+      (BranchingProcess.Spine.LocalBias.reproductionKernel (offspringKernel φ μ)
+        (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight))
+      (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩))
+    simpa only [BranchingProcess.Spine.LocalBias.treeKernel] using h
+  have hsurv := ae_tiltedSurvive_prefix (offspringKernel φ μ)
+    (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+    (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+      measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+    ⟨0, weight_ne_zero 0, weight_ne_top 0⟩
+  filter_upwards [hroot, hsurv] with t htroot htsurv u hu
+  have herase_root : (fun v => (t v).map (Sum.elim id Subtype.val)) ([] : List ι) = some 0 := by
+    show (t []).map (Sum.elim id Subtype.val) = some 0
+    rw [htroot]
+    rfl
+  have hsurv_u : survive (fun v => (t v).map (Sum.elim id Subtype.val)) u := by
+    by_contra h
+    exact hu (by simp only [markedStateTreePathPayoff]; simp [h])
+  have hsurv_u_tag : survive t u := by
+    obtain ⟨x, hx⟩ := hsurv_u
+    have hx' : (t u).map (Sum.elim id Subtype.val) = some x := hx
+    cases htu : t u with
+    | none => rw [htu] at hx'; simp at hx'
+    | some v => exact ⟨v, htu⟩
+  obtain ⟨y, hy, hle⟩ := markedStateTreePathPayoff_ne_zero_imp_endpoint n window
+    siblingCutoff d hU u (fun v => (t v).map (Sum.elim id Subtype.val)) hu
+  have hle' : y ≤ U := by
+    have h0 : ((fun v => (t v).map (Sum.elim id Subtype.val)) ([] : List ι)).getD d = 0 := by
+      rw [herase_root]
+      rfl
+    rw [h0] at hle
+    simpa using hle
+  have hpresent : ∀ k : Fin u.length,
+      ∃ v, (fun w => (t w).map (Sum.elim id Subtype.val)) (u.take k.1) = some v := by
+    intro k
+    have hk : survive t (u.take k.1) := by
+      refine htsurv (u.take k.1) (u.drop k.1) ?_
+      rw [List.take_append_drop]
+      exact hsurv_u_tag
+    obtain ⟨v, hv⟩ := hk
+    refine ⟨Sum.elim id Subtype.val v, ?_⟩
+    show (t (u.take k.1)).map (Sum.elim id Subtype.val) = some (Sum.elim id Subtype.val v)
+    rw [hv]
+    rfl
+  exact endpoint_density_budget_tree
+    (fun v => (t v).map (Sum.elim id Subtype.val)) u y U herase_root hpresent hy hle'
+
 /-- The spine payoff factor of an off-diagonal term is at most one, so the
 product with the sibling sum is dominated by the sibling sum alone. -/
 theorem markedStateTreePathPayoff_mul_siblingSum_le
