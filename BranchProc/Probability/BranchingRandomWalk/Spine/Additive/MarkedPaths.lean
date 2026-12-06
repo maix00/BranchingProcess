@@ -41,6 +41,8 @@ moment to the offspring-field `pathGeneration` integral.
 `stateTreePathPayoff` is the generation-n corridor test read from a state
 tree, and `tsum_stateTreePathPayoff_eq_pathGeneration` proves that its address
 sum is `pathGeneration`.
+`tsum_list_eq_tsum_fin_of_length` reindexes a list sum supported at length `n`
+into a `Fin n → ι` sum.
 `stateTreePathPayoff_eq_zero_of_length_ne`, `stateTreePathPayoff_le_one` and
 `stateTreePathPayoff_ne_zero_imp` give the support, boundedness and nonzero
 structure used by the spinal second-moment hypotheses, and
@@ -440,7 +442,7 @@ theorem lintegral_markedPathCount_eq_lintegral_pathGeneration
 
 /-- A list function supported on `length = n` is the sum over finite tuples.
 Local to this module; the public reindexing is `pathGeneration_eq_tsum_fin`. -/
-private theorem tsum_list_eq_tsum_fin_of_length {ι : Type*} [Countable ι]
+theorem tsum_list_eq_tsum_fin_of_length {ι : Type*} [Countable ι]
     (g : List ι → ℝ≥0∞) (n : ℕ) (h : ∀ u, u.length ≠ n → g u = 0) :
     (∑' u : List ι, g u) = ∑' z : Fin n → ι, g (List.ofFn z) := by
   classical

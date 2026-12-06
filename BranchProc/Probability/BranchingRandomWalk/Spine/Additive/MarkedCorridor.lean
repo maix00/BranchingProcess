@@ -993,6 +993,19 @@ theorem markedStateTreePathPayoff_ne_zero_imp_endpoint
   · exact absurd rfl hne
   · exact absurd rfl hne
 
+/-- The address sum of the `ξ`-cutoff tree payoff reduces to a generation-`n`
+sum over addresses `Fin n → ι`. -/
+theorem tsum_markedStateTreePathPayoff_eq_tsum_fin
+    {ι : Type*} [Countable ι] [MeasurableSpace ι] (n : ℕ)
+    (window : ℕ → Set ℝ) (siblingCutoff : ℝ) (d : ℝ) (t : List ι → Option ℝ) :
+    (∑' u : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u t) =
+      ∑' z : Fin n → ι,
+        markedStateTreePathPayoff (ι := ι) n window siblingCutoff d (List.ofFn z) t := by
+  refine tsum_list_eq_tsum_fin_of_length
+    (fun u => markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u t) n ?_
+  intro u hu
+  exact markedStateTreePathPayoff_eq_zero_of_length_ne n window siblingCutoff d hu t
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end

@@ -367,3 +367,4 @@ example {E : Type*} [MeasurableSpace E] (φ : Potential E)
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.stateTreePathPayoff_ne_zero_imp
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.stateTreePathPayoff_measurable
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.stateTreePathPayoff_ne_zero_imp_endpoint
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.tsum_list_eq_tsum_fin_of_length
