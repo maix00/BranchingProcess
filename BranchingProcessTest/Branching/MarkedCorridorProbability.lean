@@ -57,3 +57,4 @@ example :
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_stateTreePathPayoff_spinePrefix_le_one
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedStateTreePathPayoff_eq_zero_of_length_ne
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedStateTreePathPayoff_le_one
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedStateTreePathPayoff_measurable

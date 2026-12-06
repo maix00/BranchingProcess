@@ -879,6 +879,61 @@ theorem markedStateTreePathPayoff_le_one
   · exact zero_le
   · exact zero_le
 
+/-- The `ξ`-cutoff tree payoff is measurable at the tree filtration of its own
+generation: the restart windows use the ancestral history, the relative-spine
+weights use the sibling positions, and the survival guard is the tree test. -/
+theorem markedStateTreePathPayoff_measurable
+    {ι : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    (n : ℕ) (window : ℕ → Set ℝ) (siblingCutoff : ℝ) (d : ℝ)
+    (hwindow : ∀ k, MeasurableSet (window k)) (u : List ι) :
+    Measurable[State.treeFiltration u.length]
+      (markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u) := by
+  letI : MeasurableSpace (List ι → Option ℝ) := State.treeFiltration u.length
+  unfold markedStateTreePathPayoff
+  by_cases hu : u.length = n
+  · simp only [hu, ↓reduceDIte]
+    refine Measurable.ite ?_ ?_ measurable_const
+    · have h := (State.measurable_tree_apply u le_rfl)
+        (measurableSet_singleton (none : Option ℝ)).compl
+      convert h using 1
+      ext a
+      simp [Combinatorics.Branching.survive_iff_ne_none]
+    · unfold restartedCorridorPayoff
+      have hpair : Measurable (fun t : List ι → Option ℝ =>
+          (State.ancestralHistory d n u t,
+            fun j : Fin n => relativeSpinalWeight (ι := ι) (X := ℝ) realPotential
+              (fun i => t (u.take j.1 ++ [i]), u.get ⟨j.1, by omega⟩))) := by
+        refine Measurable.prodMk (State.measurable_ancestralHistory d n u) ?_
+        refine measurable_pi_iff.mpr (fun j => ?_)
+        have hj : j.1 < u.length := by omega
+        exact (relativeSpinalWeight_measurable (ι := ι) (X := ℝ) realPotential).comp
+          (Measurable.prodMk
+            (measurable_pi_iff.mpr (fun i => State.measurable_tree_apply
+              (u.take j.1 ++ [i]) (by simp; omega)))
+            measurable_const)
+      have hset : MeasurableSet {p : (Fin (n + 1) → ℝ) × (Fin n → ℝ) |
+          Process.Path.InRestartedWindows 0 window p.1 ∧
+            ∀ j : Fin n, p.2 j ≤ siblingCutoff} := by
+        have hA : MeasurableSet {p : (Fin (n + 1) → ℝ) × (Fin n → ℝ) |
+            Process.Path.InRestartedWindows 0 window p.1} :=
+          (Process.Path.measurableSet_inRestartedWindows 0 window hwindow).preimage measurable_fst
+        have hB : MeasurableSet {p : (Fin (n + 1) → ℝ) × (Fin n → ℝ) |
+            ∀ j : Fin n, p.2 j ≤ siblingCutoff} := by
+          have h : MeasurableSet (⋂ j : Fin n,
+              {p : (Fin (n + 1) → ℝ) × (Fin n → ℝ) | p.2 j ≤ siblingCutoff}) :=
+            MeasurableSet.iInter (fun j : Fin n =>
+              (measurableSet_le (measurable_pi_apply (X := fun _ : Fin n => ℝ) j)
+                (measurable_const (a := siblingCutoff))).preimage measurable_snd)
+          convert h using 1
+          ext p
+          simp [Set.mem_iInter]
+        convert hA.inter hB using 1
+        ext p
+        simp [Set.mem_inter_iff]
+      exact Measurable.ite (hset.preimage hpair) measurable_const measurable_const
+  · simp only [hu, ↓reduceDIte]
+    exact measurable_const
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
