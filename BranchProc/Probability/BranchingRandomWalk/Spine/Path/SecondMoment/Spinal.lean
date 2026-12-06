@@ -20,7 +20,9 @@ namespace BranchProc
   combines a field-law first-moment lower bound and a tree-kernel second-moment
   upper bound into a Paley--Zygmund survival lower bound.
 * `BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_endpoint_density_budget`
-  turns the endpoint bound into the a.e. inverse-density budget.
+  turns the endpoint bound into the a.e. inverse-density budget;
+  `ae_endpoint_density_budget_ae` takes the endpoint bound only almost surely
+  under the offspring field law.
 * `BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_spinePayoff_sq_eq_offspringFieldLaw`
   transfers the squared spine payoff sum between the tree kernel and the
   offspring field law.
@@ -239,6 +241,44 @@ theorem measure_spinePayoffTree_ne_zero_ge
     (fun ω => ∑' u, g u
       (Combinatorics.Branching.stateTree (fun y (e : X) => y + φ e) d ω))
     hmeas a second hfirst hsecond' hb hb_top
+
+/-- Almost-sure version of the endpoint density budget: the spine endpoint need
+only be bounded almost surely under the offspring field law, which suffices
+because the MRCA budget is itself an almost-sure statement. -/
+theorem ae_endpoint_density_budget_ae {ι E : Type*} [Countable ι] [MeasurableSpace ι]
+    [MeasurableSingletonClass ι] [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (U : ℝ) (g : List ι → (List ι → Option ℝ) → ℝ≥0∞)
+    (hg : ∀ u, Measurable (g u))
+    (hend : ∀ᵐ field ∂offspringFieldLaw μ, ∀ u,
+      g u (stateTree (fun (x : ℝ) e => x + φ e) 0 field) ≠ 0 →
+      ∃ y, stateTree (fun (x : ℝ) e => x + φ e) 0 field u = some y ∧ y ≤ U) :
+    ∀ᵐ t ∂State.treeKernel (offspringKernel φ μ) (some 0), ∀ u, g u t ≠ 0 →
+      1 ≤ ENNReal.ofReal (Real.exp U) *
+        BranchingProcess.Spine.LocalBias.addressWeight (BranchingProcess.Spine.LocalBias.ofWeight weight)
+          u.length u.get (State.treeHistory u.length t) := by
+  have hR (u : List ι) : Measurable (fun t : List ι → Option ℝ =>
+      ENNReal.ofReal (Real.exp U) * BranchingProcess.Spine.LocalBias.addressWeight (BranchingProcess.Spine.LocalBias.ofWeight weight)
+        u.length u.get (State.treeHistory u.length t)) :=
+    measurable_const.mul ((BranchingProcess.Spine.measurable_addressWeight measurable_weight _ _).comp
+      (State.measurable_treeHistory _))
+  have hA : MeasurableSet {t : List ι → Option ℝ | ∀ u, g u t ≠ 0 →
+      1 ≤ ENNReal.ofReal (Real.exp U) * BranchingProcess.Spine.LocalBias.addressWeight (BranchingProcess.Spine.LocalBias.ofWeight weight)
+        u.length u.get (State.treeHistory u.length t)} := by
+    convert MeasurableSet.iInter (fun u : List ι =>
+      (measurableSet_eq_fun (hg u) (measurable_const (a := (0 : ℝ≥0∞)))).union
+        (measurableSet_le (measurable_const (a := (1 : ℝ≥0∞))) (hR u))) using 1
+    ext t
+    simp only [Set.mem_ofPred_eq,Set.mem_iInter,Set.mem_union,or_iff_not_imp_left]
+  rw [← map_stateTree_law φ μ 0]
+  have hm : Measurable (stateTree (fun (x : ℝ) e => x + φ e) 0 : StepField ι E → List ι → Option ℝ) :=
+    (stateTree_measurable (fun (x : ℝ) e => x + φ e)
+      (measurable_fst.add (φ.measurable_toFun.comp measurable_snd))).comp
+        (measurable_const.prodMk measurable_id)
+  apply (ae_map_iff hm.aemeasurable hA).mpr
+  exact hend.mono (fun field hfield u hu => by
+    obtain ⟨y,hy,hU⟩ := hfield u hu
+    exact endpoint_density_budget φ field u y U hy hU)
 
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 end
