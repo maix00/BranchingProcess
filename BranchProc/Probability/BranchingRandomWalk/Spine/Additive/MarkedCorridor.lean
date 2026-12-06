@@ -1381,6 +1381,54 @@ theorem measure_markedPathCount_ne_zero_ge_of_markedCorridor_xi
       (measurableSet_markedCorridorWindow n 0 terminalLower lower upper)
       siblingCutoff d U hU) hb0 hb0_top
 
+/-- The sibling sum `G_k` of an off-diagonal term is measurable on the marked
+tree. -/
+theorem measurable_markedSiblingSum
+    {ι : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    (n : ℕ) (window : ℕ → Set ℝ) (hwindow : ∀ k, MeasurableSet (window k))
+    (siblingCutoff d : ℝ) (defaultChild : ι) (k : ℕ) :
+    Measurable (fun t : List ι → Option (ℝ ⊕
+        (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight).domain) =>
+      ∑' i : ι, if i ≠ BranchingProcess.Spine.spineRay defaultChild t k then
+        ∑' v : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+          ((List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) ++ [i]) ++ v)
+          (fun w => (t w).map (Sum.elim id Subtype.val)) else 0) := by
+  let : MeasurableSpace (List ι) := ⊤
+  let : MeasurableSingletonClass (List ι) := by infer_instance
+  have hg (u : List ι) : Measurable (fun t : List ι → Option ℝ =>
+      markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u t) :=
+    (markedStateTreePathPayoff_measurable n window siblingCutoff d hwindow u).mono
+      (State.treeFiltration.le _) le_rfl
+  have hj : Measurable (fun p : (List ι → Option ℝ) × List ι =>
+      markedStateTreePathPayoff (ι := ι) n window siblingCutoff d p.2 p.1) :=
+    measurable_from_prod_countable_left (fun u => hg u)
+  have herase : Measurable (fun t : List ι → Option (ℝ ⊕
+      (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight).domain) =>
+      fun w => (t w).map (Sum.elim id Subtype.val)) :=
+    Step.map_measurable (measurable_id.sumElim measurable_subtype_coe)
+  refine Measurable.tsum (fun i => ?_)
+  refine Measurable.ite ?_ ?_ measurable_const
+  · rw [show {a : List ι → Option (ℝ ⊕
+        (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight).domain) |
+          i ≠ BranchingProcess.Spine.spineRay defaultChild a k}
+        = ((fun f : ℕ → ι => f k) ∘ BranchingProcess.Spine.spineRay defaultChild) ⁻¹' {i}ᶜ by
+      ext a
+      simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_compl_iff, Set.mem_singleton_iff]
+      exact ne_comm]
+    exact (measurableSet_singleton i).compl.preimage
+      ((measurable_pi_apply k).comp
+        (BranchingProcess.Spine.measurable_spineRay (S := ℝ)
+          (T := (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight).domain) defaultChild))
+  · refine Measurable.tsum (fun v => ?_)
+    have hu : Measurable (fun t : List ι → Option (ℝ ⊕
+        (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight).domain) =>
+        (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) ++ [i]) ++ v) :=
+      (measurable_of_countable (fun l : List ι => l ++ [i] ++ v)).comp
+        ((measurable_of_countable List.ofFn).comp
+          (BranchingProcess.Spine.measurable_spinePrefix (S := ℝ)
+            (T := (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight).domain) defaultChild k))
+    exact hj.comp (herase.prodMk hu)
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end

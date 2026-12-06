@@ -70,3 +70,4 @@ example :
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedStateTreePathPayoff_mul_siblingSum_le
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedPathCount_offDiagonal_le_siblingSum
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measure_markedPathCount_ne_zero_ge_of_markedCorridor_xi
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurable_markedSiblingSum
