@@ -1216,6 +1216,19 @@ theorem lintegral_markedStateTreePathPayoff_spinePrefix_le_one
         (fun v => (t v).map (Sum.elim id Subtype.val)))
     _ = 1 := by rw [lintegral_one, measure_univ]
 
+/-- The spine payoff factor of an off-diagonal term is at most one, so the
+product with the sibling sum is dominated by the sibling sum alone. -/
+theorem markedStateTreePathPayoff_mul_siblingSum_le
+    {ι : Type*} [Countable ι] [MeasurableSpace ι]
+    (n : ℕ) (window : ℕ → Set ℝ) (siblingCutoff d : ℝ)
+    (u : List ι) (t : List ι → Option ℝ) (G : ℝ≥0∞) :
+    markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u t * G ≤ G := by
+  calc
+    markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u t * G ≤ 1 * G := by
+      gcongr
+      exact markedStateTreePathPayoff_le_one n window siblingCutoff d u t
+    _ = G := one_mul G
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
