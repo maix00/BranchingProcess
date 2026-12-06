@@ -19,6 +19,8 @@ namespace BranchProc
 
 ## Public declarations
 
+- `iidSequenceLaw_measure_prefix_inter_tail_eq_mul`: independence of a prefix event and the complete shifted IID tail.
+
 - `BranchProc.ProbabilityTheory.iidSequenceLaw_measure_prefix_inter_block_eq_mul`:
   if $A$ is measurable from the first $m$ coordinates and $B$ is a
   measurable event of the next $r$ coordinates, then
@@ -84,6 +86,27 @@ theorem iidSequenceLaw_measure_prefix_inter_block_eq_mul
         (measurable_blockCoordinates 0 length) hevent
   simpa only [past, future, Nat.zero_add, ← hpastPreimage, hfuture]
     using hfactor
+
+/-- A prefix-measurable event and a measurable event of the entire subsequent
+IID sequence have product probability. -/
+theorem iidSequenceLaw_measure_prefix_inter_tail_eq_mul {E : Type*} [MeasurableSpace E]
+    (ν : Measure E) [IsProbabilityMeasure ν]
+    (n : ℕ) (A B : Set (ℕ → E))
+    (hA : MeasurableSet[sequencePrefixFiltration (E := E) n] A)
+    (hB : MeasurableSet B) :
+    iidSequenceLaw ν (A ∩ (fun sequence k => sequence (n+k)) ⁻¹' B) =
+      iidSequenceLaw ν A * iidSequenceLaw ν B := by
+  rw [sequencePrefixFiltration_eq_comap_blockCoordinates] at hA
+  obtain ⟨C,hC,hpre⟩ := MeasurableSpace.measurableSet_comap.mp hA
+  have h := (indepFun_blockCoordinates_natAdd ν 0 n).measure_inter_preimage_eq_mul
+    C B hC hB
+  simp only [Nat.zero_add,hpre] at h
+  have htail : iidSequenceLaw ν ((fun sequence k => sequence (n+k)) ⁻¹' B) =
+      iidSequenceLaw ν B := by
+    rw [← Measure.map_apply (Measurable.of_eval fun k => measurable_pi_apply (n+k)) hB,
+      iidSequenceLaw_map_natAdd]
+  rw [htail] at h
+  exact h
 
 end ProbabilityTheory
 
