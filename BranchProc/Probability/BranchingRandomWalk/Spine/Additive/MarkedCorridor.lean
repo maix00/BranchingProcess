@@ -987,6 +987,54 @@ theorem lintegral_stateTreeMarkedPathPayoff_sq_le_spinal_mrca
     defaultChild n (fun h => ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
       corridor.indicator (fun _ => 1) h) hG hD U hGend hmeasG
 
+/-- The unweighted corridor indicator is dominated by `exp (c U)` times the
+marked weight `exp (-c V)`, because the corridor terminal satisfies `V ≤ U`.
+This is the comparison that aligns the first-moment count (unweighted) with the
+second-moment count (marked `exp(-cV)`) of Mallein arXiv:1503.03762v2
+Lemma 3.4. -/
+theorem corridor_indicator_le_weighted
+    {c U : ℝ} (_hc : 0 < c) {n : ℕ} (corridor : Set (Fin (n + 1) → ℝ))
+    (hupper : ∀ h ∈ corridor, h ⟨n, Nat.lt_succ_self n⟩ ≤ U)
+    (h : Fin (n + 1) → ℝ) :
+    corridor.indicator (fun _ => 1) h ≤
+      ENNReal.ofReal (Real.exp (c * U)) *
+        (ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+          corridor.indicator (fun _ => 1) h) := by
+  by_cases hin : h ∈ corridor
+  · rw [Set.indicator_of_mem hin, mul_one,
+      ← ENNReal.ofReal_mul (Real.exp_nonneg _), ← Real.exp_add]
+    rw [show (1 : ℝ≥0∞) = ENNReal.ofReal (Real.exp 0) from by simp]
+    refine ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr ?_)
+    nlinarith [hupper h hin]
+  · rw [Set.indicator_of_notMem hin]
+    exact zero_le
+
+/-- Pointwise comparison of the unweighted and marked corridor counts: the
+unweighted `pathGeneration` is dominated by `exp (c U)` times the marked
+`exp(-cV)` count. This is the first-moment / second-moment object alignment. -/
+theorem pathGeneration_le_weighted_pathGeneration
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (n : ℕ) {c U a : ℝ} (hc : 0 < c)
+    (corridor : Set (Fin (n + 1) → ℝ))
+    (hupper : ∀ h ∈ corridor, h ⟨n, Nat.lt_succ_self n⟩ ≤ U)
+    (t : StepField ι E) :
+    pathGeneration φ n (corridor.indicator (fun _ => 1)) a t ≤
+      ENNReal.ofReal (Real.exp (c * U)) *
+        pathGeneration φ n (fun h =>
+          ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+            corridor.indicator (fun _ => 1) h) a t := by
+  rw [← tsum_stateTreePathPayoff_eq_pathGeneration φ n (corridor.indicator (fun _ => 1)) a,
+    ← tsum_stateTreePathPayoff_eq_pathGeneration φ n
+      (fun h => ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+        corridor.indicator (fun _ => 1) h) a, ← ENNReal.tsum_mul_left]
+  refine ENNReal.tsum_le_tsum (fun u => ?_)
+  unfold stateTreePathPayoff
+  split_ifs with hu hs
+  · exact corridor_indicator_le_weighted hc corridor hupper _
+  · rw [mul_zero]
+  · rw [mul_zero]
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
