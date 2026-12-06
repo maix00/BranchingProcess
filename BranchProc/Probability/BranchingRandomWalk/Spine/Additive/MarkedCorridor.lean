@@ -1090,6 +1090,95 @@ theorem tsum_markedStateTreePathPayoff_eq_markedPathCount_tree
   · simp only [hs, ite_false]
 
 
+/-- The spinal MRCA second moment of the real `ξ`-cutoff count
+`State.markedPathCount d relativeSpinalWeight n (restartedCorridorPayoff …)`.
+The outer factor of every off-diagonal term is `spinePrefix … n` (the payoff
+vanishes off generation `n`); only the sibling-subtree addresses use `k`.
+The endpoint hypothesis is supplied almost surely under the offspring field law
+(`ae_endpoint_density_budget_ae`), where the root of `stateTree` is `some 0`. -/
+theorem lintegral_markedPathCount_sq_le_spinal_mrca
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ) (defaultChild : ι) (n : ℕ)
+    (window : ℕ → Set ℝ) (hwindow : ∀ k, MeasurableSet (window k))
+    (siblingCutoff d U : ℝ) (hU : ∀ z ∈ window n, z ≤ U) :
+    let Q := offspringKernel φ μ
+    let B := BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight
+    let hB := BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible Q measurable_weight
+      (fun y _ _ => harmonic_weight φ μ hboundary y)
+    let s : B.domain := ⟨0, weight_ne_zero 0, weight_ne_top 0⟩
+    (∫⁻ t, (State.markedPathCount d
+        (relativeSpinalWeight (ι := ι) (X := ℝ) realPotential) n
+        (restartedCorridorPayoff window siblingCutoff n) t) ^ 2
+      ∂State.treeKernel Q (some s.1)) ≤
+      ENNReal.ofReal (Real.exp U) *
+        ((∫⁻ t, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+            (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
+            (fun v => (t v).map (Sum.elim id Subtype.val))
+            ∂BranchingProcess.Spine.LocalBias.treeKernel Q B hB (some (Sum.inr s))) +
+          ∑ k ∈ Finset.range n, ∫⁻ t,
+            markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+              (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
+              (fun v => (t v).map (Sum.elim id Subtype.val)) *
+            (∑' i : ι, if i ≠ BranchingProcess.Spine.spineRay defaultChild t k then
+              ∑' v : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+                ((List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) ++ [i]) ++ v)
+                (fun w => (t w).map (Sum.elim id Subtype.val)) else 0)
+            ∂BranchingProcess.Spine.LocalBias.treeKernel Q B hB (some (Sum.inr s))) := by
+  have hg : ∀ u, Measurable[State.treeFiltration u.length]
+      (markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u) :=
+    fun u => markedStateTreePathPayoff_measurable n window siblingCutoff d hwindow u
+  have hg_plain : ∀ u, Measurable
+      (markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u) :=
+    fun u => (hg u).mono (State.treeFiltration.le _) le_rfl
+  have hdepth : ∀ t u,
+      markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u t ≠ 0 → u.length = n := by
+    intro t u hu
+    by_contra h
+    exact hu (markedStateTreePathPayoff_eq_zero_of_length_ne n window siblingCutoff d h t)
+  have hunit : ∀ u t,
+      markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u t ≤ 1 :=
+    fun u t => markedStateTreePathPayoff_le_one n window siblingCutoff d u t
+  have hend_ae : ∀ᵐ field ∂offspringFieldLaw μ, ∀ u,
+      markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u
+        (Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) 0 field) ≠ 0 →
+      ∃ y, Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) 0 field u = some y ∧
+        y ≤ U := by
+    filter_upwards with field u hu
+    obtain ⟨y, hy, hle⟩ := markedStateTreePathPayoff_ne_zero_imp_endpoint n window
+      siblingCutoff d hU u (Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) 0 field) hu
+    refine ⟨y, hy, ?_⟩
+    have hroot : Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) 0 field
+        ([] : List ι) = some 0 :=
+      Combinatorics.Branching.stateTree_root _ _ _
+    rw [hroot] at hle
+    simpa using hle
+  have hbudget := ae_endpoint_density_budget_ae φ μ U
+    (markedStateTreePathPayoff (ι := ι) n window siblingCutoff d) hg_plain hend_ae
+  have heq : ∀ t, (State.markedPathCount d
+        (relativeSpinalWeight (ι := ι) (X := ℝ) realPotential) n
+        (restartedCorridorPayoff window siblingCutoff n) t) ^ 2 =
+      (∑' u, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u t) ^ 2 := by
+    intro t
+    rw [tsum_markedStateTreePathPayoff_eq_markedPathCount_tree]
+  dsimp only
+  rw [show (∫⁻ t, (State.markedPathCount d
+        (relativeSpinalWeight (ι := ι) (X := ℝ) realPotential) n
+        (restartedCorridorPayoff window siblingCutoff n) t) ^ 2
+      ∂State.treeKernel (offspringKernel φ μ) (some 0))
+      = ∫⁻ t, (∑' u, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u t) ^ 2
+        ∂State.treeKernel (offspringKernel φ μ) (some 0) from by
+    simp_rw [heq]]
+  simpa only [Subtype.coe_mk] using
+    (BranchingProcess.Spine.LocalBias.lintegral_generationPayoff_sq_le_spinal_mrca
+      (offspringKernel φ μ) (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+      (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ) measurable_weight
+        (fun y _ _ => harmonic_weight φ μ hboundary y))
+      ⟨0, weight_ne_zero 0, weight_ne_top 0⟩ defaultChild n
+      (markedStateTreePathPayoff (ι := ι) n window siblingCutoff d) hg hdepth hunit
+      (ENNReal.ofReal (Real.exp U)) hbudget)
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
