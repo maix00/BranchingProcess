@@ -26,14 +26,23 @@ namespace BranchProc
       \le |s|^{p+1}C.
   \]
 
-The proof combines Mathlib's finite-sum Jensen inequality
-pow_sum_le_card_mul_sum_pow with linearity and monotonicity of the integral.
+- MeasureTheory.lintegral_mul_sum_le_sum_mul_lintegral: for a nonnegative
+  factor `A`, a finite family `F k` and bin bounds `bound k`, if
+  `A ω ≠ 0 → F k ω ≤ bound k` for every `k < n`, then
+  \[
+    \sum_{k<n}\int A F_k \le \Bigl(\sum_{k<n}\mathrm{bound}_k\Bigr)\int A.
+  \]
+- MeasureTheory.lintegral_mul_sum_le_card_mul_lintegral: the same with one
+  uniform bound, giving `n * bound * ∫ A`.
+
+The proof combines support monotonicity of the integral with
+`lintegral_mul_const`; no measurability of the family is needed.
 -/
 
 @[expose] public section
 
 open _root_.MeasureTheory
-open scoped _root_.BigOperators
+open scoped _root_.BigOperators _root_.ENNReal
 
 namespace MeasureTheory
 open _root_.MeasureTheory
@@ -107,6 +116,43 @@ theorem integral_pow_sum_le_of_uniform_moment_bound
         rw [pow_succ]
         ring
   exact ⟨hFintegrable, by simpa [F] using hIntegralBound⟩
+
+/-- A common nonnegative factor times a finite family of functions is bounded
+by the family's total bin bound times the factor's integral, provided each
+member is bounded by its bin bound on the support of the factor. -/
+theorem lintegral_mul_sum_le_sum_mul_lintegral
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    (A : Ω → ℝ≥0∞) (hA : Measurable A)
+    (F : ℕ → Ω → ℝ≥0∞) (bound : ℕ → ℝ≥0∞) (n : ℕ)
+    (h : ∀ k < n, ∀ ω, A ω ≠ 0 → F k ω ≤ bound k) :
+    ∑ k ∈ Finset.range n, ∫⁻ ω, A ω * F k ω ∂μ ≤
+      (∑ k ∈ Finset.range n, bound k) * ∫⁻ ω, A ω ∂μ := by
+  rw [Finset.sum_mul]
+  refine Finset.sum_le_sum ?_
+  intro k hk
+  have hk' : k < n := Finset.mem_range.mp hk
+  calc
+    ∫⁻ ω, A ω * F k ω ∂μ ≤ ∫⁻ ω, A ω * bound k ∂μ := by
+      refine lintegral_mono ?_
+      intro ω
+      by_cases hAω : A ω = 0
+      · simp [hAω]
+      · exact mul_le_mul' le_rfl (h k hk' ω hAω)
+    _ = (∫⁻ ω, A ω ∂μ) * bound k := lintegral_mul_const (bound k) hA
+    _ = bound k * ∫⁻ ω, A ω ∂μ := mul_comm _ _
+
+/-- With one bound uniform over the finite family, the aggregation is at most
+the cardinality times that bound times the factor's integral. -/
+theorem lintegral_mul_sum_le_card_mul_lintegral
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    (A : Ω → ℝ≥0∞) (hA : Measurable A)
+    (F : ℕ → Ω → ℝ≥0∞) (bound : ℝ≥0∞) (n : ℕ)
+    (h : ∀ k < n, ∀ ω, A ω ≠ 0 → F k ω ≤ bound) :
+    ∑ k ∈ Finset.range n, ∫⁻ ω, A ω * F k ω ∂μ ≤
+      ((n : ℝ≥0∞) * bound) * ∫⁻ ω, A ω ∂μ := by
+  have hsum := lintegral_mul_sum_le_sum_mul_lintegral μ A hA F (fun _ => bound) n h
+  rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hsum
+  exact hsum
 
 end MeasureTheory
 

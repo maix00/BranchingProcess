@@ -1016,6 +1016,14 @@
         "BranchProc.ProbabilityTheory.truncatedSecondMomentFactor_isSlowlyVarying_of_integratedTruncatedSquareTail"
       ]
     },
+    "BranchingProcessTest/MeasureTheory/Integral/Moments/FiniteSum.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.MeasureTheory.lintegral_mul_sum_le_sum_mul_lintegral",
+        "BranchProc.MeasureTheory.lintegral_mul_sum_le_card_mul_lintegral",
+        "BranchProc.MeasureTheory.integral_pow_sum_le_of_uniform_moment_bound"
+      ]
+    },
     "BranchingProcessTest/MeasureTheory/Decomposition/DensityRatio.lean": {
       "category": "required",
       "declarations": [
