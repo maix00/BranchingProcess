@@ -962,6 +962,45 @@ theorem inRestartedWindows_terminal_le
     simp [Process.Path.restartAnchor]
   simpa only [hanchor] using hU _ hk
 
+/-- The corridor also bounds the increments from below: a point inside the
+`k`-th window is at least the lower endpoint `L k`. -/
+theorem inRestartedWindows_lower_le
+    {n : ℕ} (window : ℕ → Set ℝ) (path : Fin (n + 1) → ℝ)
+    (h : Process.Path.InRestartedWindows 0 window path) {L : ℝ} {k : ℕ} (hk : k ≤ n)
+    (hL : ∀ z ∈ window k, L ≤ z) :
+    L ≤ path ⟨k, by omega⟩ - path ⟨0, Nat.succ_pos n⟩ := by
+  have hk' := h ⟨k, by omega⟩
+  have hanchor : Process.Path.restartAnchor 0 k = 0 := by
+    simp [Process.Path.restartAnchor]
+  simpa only [hanchor] using hL _ hk'
+
+/-- A nonzero `ξ`-cutoff tree payoff also forces every ancestral position to
+respect the corridor's lower endpoint. This is the lower counterpart of
+`markedStateTreePathPayoff_ne_zero_imp_endpoint`, and together they supply the
+two cutoff hypotheses of the normal-root weighted sum. -/
+theorem markedStateTreePathPayoff_ne_zero_imp_lower
+    {ι : Type*} [Countable ι] [MeasurableSpace ι] (n : ℕ)
+    (window : ℕ → Set ℝ) (siblingCutoff : ℝ) (d : ℝ)
+    (u : List ι) (t : List ι → Option ℝ) {L : ℕ → ℝ}
+    (hL : ∀ k, k ≤ n → ∀ z ∈ window k, L k ≤ z)
+    (hne : markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u t ≠ 0)
+    {k : ℕ} (hk : k ≤ n) :
+    L k ≤ State.ancestralHistory d n u t ⟨k, by omega⟩ - (t []).getD d := by
+  unfold markedStateTreePathPayoff at hne
+  split_ifs at hne with hu hs
+  · have hne' : restartedCorridorPayoff window siblingCutoff n
+        (State.ancestralHistory d n u t,
+          fun j : Fin n => relativeSpinalWeight (ι := ι) (X := ℝ) realPotential
+            (fun i => t (u.take j.1 ++ [i]), u.get ⟨j.1, by omega⟩)) ≠ 0 := hne
+    obtain ⟨hwin, _⟩ := restartedCorridorPayoff_ne_zero_imp window siblingCutoff _ hne'
+    have hroot : State.ancestralHistory d n u t ⟨0, Nat.succ_pos n⟩ = (t []).getD d := by
+      simp [State.ancestralHistory]
+    have h := inRestartedWindows_lower_le window (State.ancestralHistory d n u t) hwin hk
+      (hL k hk)
+    rwa [hroot] at h
+  · exact absurd rfl hne
+  · exact absurd rfl hne
+
 /-- A nonzero `ξ`-cutoff tree payoff has a surviving terminal node whose
 absolute position is bounded by the terminal window plus the root state. This
 is the spinal `hend` hypothesis. -/
