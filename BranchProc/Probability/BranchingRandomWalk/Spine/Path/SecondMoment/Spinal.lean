@@ -19,6 +19,8 @@ namespace BranchProc
 * `BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measure_spinePayoffTree_ne_zero_ge`
   combines a field-law first-moment lower bound and a tree-kernel second-moment
   upper bound into a Paley--Zygmund survival lower bound.
+* `BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_endpoint_density_budget`
+  turns the endpoint bound into the a.e. inverse-density budget.
 * `BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_spinePayoff_sq_eq_offspringFieldLaw`
   transfers the squared spine payoff sum between the tree kernel and the
   offspring field law.
@@ -88,7 +90,7 @@ private theorem endpoint_density_budget {ι E : Type*} [MeasurableSpace E] (φ :
     1 = ENNReal.ofReal (Real.exp 0) := by simp
     _ ≤ _ := ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr (by linarith))
 
-private theorem ae_endpoint_density_budget {ι E : Type*} [Countable ι] [MeasurableSpace ι]
+theorem ae_endpoint_density_budget {ι E : Type*} [Countable ι] [MeasurableSpace ι]
     [MeasurableSingletonClass ι] [MeasurableSpace E]
     (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
     (U : ℝ) (g : List ι → (List ι → Option ℝ) → ℝ≥0∞)
