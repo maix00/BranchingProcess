@@ -66,3 +66,4 @@ example :
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.tsum_markedStateTreePathPayoff_eq_markedPathCount_tree
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_endpoint_density_budget_ae
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedPathCount_sq_le_spinal_mrca
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedStateTreePathPayoff_spinePrefix_le_one
