@@ -229,6 +229,37 @@ theorem siblingPotentialWeight_le_of_cutoff {ι X : Type*} [MeasurableSpace X]
       mul_le_mul_right hK _
     _ = _ := mul_comm _ _
 
+/-- The sibling weight budget implied by the `ξ`-cutoff, with the sharp constant
+`exp c - 1`.
+
+The relative spinal weight is `ξ = log (1 + Σ̄)`, where `Σ̄` is the sibling
+weight relative to the selected child, so `ξ ≤ c` means `Σ̄ ≤ exp c - 1`. The
+conclusion is exactly the sibling-family bound of
+`siblingPotentialWeight_le_of_cutoff` with that constant, so the sibling sum is
+controlled by the selected child's own weight and depends on `c` only.
+
+This is the quantitative form of the cutoff used in B. Mallein, *N-branching
+random walk with α-stable spine*, arXiv:1503.03762v2, proof of Lemma 3.4, p. 11. -/
+theorem siblingPotentialWeight_le_exp_sub_one_of_relativeSpinalWeight_le
+    {ι X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (p : Step ι X × ι) (hs : survive p.1 p.2)
+    (hf : totalPotentialWeight φ (-1) p.1 ≠ ∞) {c : ℝ} (hc : 0 < c)
+    (h : relativeSpinalWeight φ p ≤ c) :
+    (∑' j, if j = p.2 then 0 else realizedPotentialWeight φ (-1) p.1 j) ≤
+      ENNReal.ofReal (Real.exp c - 1) * realizedPotentialWeight φ (-1) p.1 p.2 := by
+  have hpos : 0 < Real.exp c - 1 := by
+    have h1 : (1 : ℝ) < Real.exp c := by
+      simpa using Real.exp_lt_exp.mpr hc
+    linarith
+  have hR : Real.exp (Real.log (Real.exp c - 1)) = Real.exp c - 1 := Real.exp_log hpos
+  refine siblingPotentialWeight_le_of_cutoff φ p hs ?_
+  rw [show ENNReal.ofReal (Real.exp c - 1) =
+    ENNReal.ofReal (Real.exp (Real.log (Real.exp c - 1))) from by rw [hR]]
+  rw [relativeSiblingWeight_cutoff_iff φ p hs hf (Real.log (Real.exp c - 1)), hR]
+  have hlog : Real.log (1 + (Real.exp c - 1)) = c := by
+    rw [show 1 + (Real.exp c - 1) = Real.exp c from by ring, Real.log_exp]
+  rwa [hlog]
+
 theorem ae_relativeSiblingWeight_cutoff_iff {ι X : Type*} [Countable ι]
     [MeasurableSpace ι] [MeasurableSingletonClass ι] [MeasurableSpace X]
     (φ : Potential X) (μ : Measure (Step ι X))

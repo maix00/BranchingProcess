@@ -179,6 +179,7 @@ example (μ : Measure (Step Empty ℝ)) [IsProbabilityMeasure μ] :
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_tiltedMarkedPotentialLaw_cancel
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSpinalWeight_nonneg
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.ae_relativeSpinalWeight_nonneg
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.siblingPotentialWeight_le_exp_sub_one_of_relativeSpinalWeight_le
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.hasSpinalWeightTail_iff_totalWeightTail
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_crossPotentialWeight_on_totalWeight_le
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_crossPotentialWeight_on_totalWeight_le_of_boundary
