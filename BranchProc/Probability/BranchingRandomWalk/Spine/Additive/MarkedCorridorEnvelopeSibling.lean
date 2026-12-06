@@ -61,6 +61,37 @@ theorem tsum_sibling_le_mul_tsum
   · simp only [hi, ne_eq, not_false_eq_true, if_true]
     exact h _ (by simpa using hn)
 
+/-- The conditional-integration step at the first normal entrance applies to a
+sibling address as well: the remaining normal generation mass at a sibling is
+integrated away against the stopped information, leaving the sibling's own
+address weight. -/
+theorem setLIntegral_immigrationSiblingContinuation_le
+    {Root S α : Type*} [MeasurableSpace S] [MeasurableSpace α]
+    [Countable α] [MeasurableSingletonClass α] [Countable Root]
+    (Q : Kernel S (Combinatorics.Branching.Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q)
+    (initial : Measure (Root → Option (S ⊕ B.domain))) [IsProbabilityMeasure initial]
+    (r : Root) (u : List α) (m : ℕ)
+    (E : Set (Π k : ℕ, (Root × (Fin k → α)) → Option (S ⊕ B.domain)))
+    (hE : MeasurableSet[(isOptionalLine_normalEntranceLine (Root := Root) B).measurableSpace] E) :
+    let hL := isOptionalLine_normalEntranceLine (Root := Root) B
+    letI := reproductionKernel_isMarkovKernel Q B hB
+    (∫⁻ x in E, {x | (r, u) ∈ normalEntranceLine B x}.indicator
+        (fun x => B.addressWeight u.length u.get
+            (fun k p => (x k.1 (r, p.2)).map (Sum.elim id Subtype.val)) *
+          B.totalWeight m (State.treeHistory m (fun v =>
+            (State.descendantTree (r, u) x v).map (Sum.elim id Subtype.val)))) x
+      ∂State.generationPathLaw (LocalBias.reproductionKernel Q B) initial) ≤
+      ∫⁻ x in E, {x | (r, u) ∈ normalEntranceLine B x}.indicator
+        (fun x => B.addressWeight u.length u.get
+          (fun k p => (x k.1 (r, p.2)).map (Sum.elim id Subtype.val))) x
+      ∂State.generationPathLaw (LocalBias.reproductionKernel Q B) initial := by
+  let := reproductionKernel_isMarkovKernel Q B hB
+  let hL := isOptionalLine_normalEntranceLine (Root := Root) B
+  have h := BranchingProcess.Spine.LocalBias.setLIntegral_immigrationAddressContinuation_le
+    Q B hB initial r u.length m u.get E hE
+  simpa only [List.ofFn_get] using h
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
