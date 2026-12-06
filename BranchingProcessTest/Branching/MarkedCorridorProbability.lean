@@ -50,3 +50,4 @@ example :
 #print axioms BranchProc.ProbabilityTheory.iidSequenceLaw_measure_blockPair_preimage_ge
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measure_markedPathCount_ne_zero_ge_of_markedCorridor
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedCorridorFirstMoment_le_pathGeneration
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measure_pathGeneration_ne_zero_ge_of_markedCorridor_spinal

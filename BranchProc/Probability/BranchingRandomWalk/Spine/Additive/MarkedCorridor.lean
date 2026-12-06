@@ -10,6 +10,7 @@ public import BranchProc.Probability.Process.RandomWalk.Path.Block.Law.Excursion
 public import BranchProc.Probability.Sequence.IID.Blocks.Prefix
 public import BranchProc.Probability.Sequence.Filtration
 public import BranchProc.Probability.MeasureTheory.Moments.PaleyZygmund
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Spinal
 
 namespace BranchProc
 
@@ -630,6 +631,59 @@ theorem markedCorridorFirstMoment_le_pathGeneration
     (relativeSpinalWeight (ι := ι) realPotential) n
     (restartedCorridorPayoff (markedCorridorWindow n a terminalLower lower upper)
       siblingCutoff n) hG hFG
+
+/-- Final survival assembly: the marked-corridor entrance first moment together
+with the exact spinal MRCA second moment bound gives a Paley--Zygmund lower
+bound for the unmarked `pathGeneration` count. The second-moment input is the
+right-hand side of `lintegral_generationPayoff_sq_le_spinal_mrca`, so no
+per-generation decomposition is used. -/
+theorem measure_pathGeneration_ne_zero_ge_of_markedCorridor_spinal
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ)
+    {a x y stepCutoff zL zU terminalLower siblingCutoff : ℝ}
+    (hmark : stepCutoff ≤ siblingCutoff)
+    {p n : ℕ} (hp : p ≤ n) (lower upper : ℕ → ℝ)
+    (hprefix : ∀ k ≤ p, Set.Icc (a + k * x) (a + k * y) ⊆
+      Set.Icc (lower k) (upper k))
+    (hrange : Set.Icc (a + p * x) (a + p * y) ⊆ Set.Icc zL zU)
+    (s : ℝ≥0∞)
+    (hs : ∀ z ∈ Set.Icc zL zU,
+      s ≤ (Measure.pi (fun _ : Fin (n - p) =>
+        tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)))
+        (shiftedCorridor p n z terminalLower siblingCutoff lower upper))
+    (d : ℝ)
+    (G : (Fin (n + 1) → ℝ) → ℝ≥0∞) (hG : Measurable G)
+    (hFG : ∀ (h : Fin (n + 1) → ℝ) (m : Fin n → ℝ),
+      restartedCorridorPayoff (markedCorridorWindow n a terminalLower lower upper)
+        siblingCutoff n (h, m) ≤ G h)
+    (hmeas : Measurable (fun t => ∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n G a u t))
+    (second : ℝ≥0∞)
+    (hsecond : (∫⁻ t, (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n G a u t) ^ 2
+      ∂State.treeKernel (offspringKernel φ μ) (some a)) ≤ second)
+    (hb0 : 0 < second) (hb0_top : second ≠ ∞) :
+    (ENNReal.ofReal (Real.exp (terminalLower - a)) *
+        ((tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ))
+          (oneStepWindow x y stepCutoff) ^ p * s)) ^ 2 / second ≤
+      (offspringFieldLaw μ) {ω | pathGeneration φ n G a ω ≠ 0} := by
+  have hfirst := markedCorridorFirstMoment_le_pathGeneration φ μ hb hmark hp
+    lower upper hprefix hrange s hs d G hG hFG
+  have hsum : ∀ ω : StepField ι E,
+      (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n G a u
+        (Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) a ω))
+        = pathGeneration φ n G a ω :=
+    fun ω => tsum_stateTreePathPayoff_eq_pathGeneration φ n G a ω
+  have hfirst' : ENNReal.ofReal (Real.exp (terminalLower - a)) *
+      ((tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ))
+        (oneStepWindow x y stepCutoff) ^ p * s)
+      ≤ ∫⁻ ω, (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n G a u
+        (Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) a ω))
+        ∂offspringFieldLaw μ := by
+    simpa only [hsum] using hfirst
+  have hprob := measure_spinePayoffTree_ne_zero_ge φ μ n a
+    (stateTreePathPayoff (ι := ι) (X := E) φ n G a) hmeas _ second hsecond hfirst' hb0 hb0_top
+  simpa only [hsum] using hprob
 
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
