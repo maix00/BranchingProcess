@@ -9,6 +9,8 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.StateKer
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.RelativeWeight
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Decomposition.Generation
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.ManyToOne.Marked
+public import BranchProc.Probability.Process.Path.Restart.Measurability
+public import BranchProc.Probability.Process.RandomWalk.Path.Basic
 namespace BranchProc
 /-!
 # Relative reproductive marks in the additive state realization
@@ -27,6 +29,11 @@ In `ProbabilityTheory.BranchingRandomWalk.Spine.Additive`:
 * `lintegral_relativeMarkedPathCount` identifies the first moment of the actual
   state-tree count with its original joint marked-walk many-to-one integral,
   retaining every endpoint and ancestral reproductive observation.
+
+* `lintegral_relativeMarkedPathCount_ge` gives the matching lower exponential
+  bound for the restarted marked event, with terminal window, sibling budget
+  and floor restart, from the marked identity rather than an unmarked path
+  probability.
 
 * `markedPathCount_statePayoff` recovers the existing BRW `pathGeneration`
   when the payoff ignores the family marks, pointwise without probability premises.
@@ -244,5 +251,146 @@ theorem lintegral_markedPathCount_le_pathGeneration {ι E M : Type*} [Countable 
       apply lintegral_congr
       intro field
       exact markedPathCount_statePayoff φ x d (fun _ => ()) n G field
+/-- Lower exponential bound for the restarted marked event of B. Mallein,
+*N-branching random walk with α-stable spine*, arXiv:1503.03762v2,
+Lemma 3.4, proof, pp. 9–10.
+
+The event consists of a spine history in the restarted windows `W_k` with
+restart `cutoff` (the floor-rounded time `p=⌊εa_n⌋` of the source), every
+ancestral relative sibling score at most `siblingBudget` (`ξ(w_j)≤δa_n`), and
+terminal position at least `terminalLower` (the reflected form of the
+source terminal window `V(w_n)≤(ε−θ)a_n`: with `X=-V` the marked many-to-one
+weight is `e^{ΣX}` and `ΣX≥terminalLower-x`). On this event the marked path
+count has first moment at least `e^{terminalLower-x}` times the tilted marked
+event probability. The proof uses `lintegral_relativeMarkedPathCount`, not an
+unmarked path probability. -/
+theorem lintegral_relativeMarkedPathCount_ge
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ) (x d : ℝ) (n cutoff : ℕ)
+    (window : ℕ → Set ℝ) (hwindow : ∀ k, MeasurableSet (window k))
+    (terminalLower siblingBudget : ℝ)
+    (hterminal : ∀ s : ℕ → ℝ × ℝ,
+      Process.Path.InRestartedWindows cutoff window
+          (ProbabilityTheory.RandomWalk.history n x (fun j => (s j).1)) →
+        terminalLower ≤ ProbabilityTheory.RandomWalk.history n x (fun j => (s j).1)
+          ⟨n, Nat.lt_succ_self n⟩) :
+    ENNReal.ofReal (Real.exp (terminalLower - x)) *
+        (iidSequenceLaw (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)))
+          {s : ℕ → ℝ × ℝ |
+            Process.Path.InRestartedWindows cutoff window
+              (ProbabilityTheory.RandomWalk.history n x (fun j => (s j).1)) ∧
+            ∀ j : Fin n, (s j).2 ≤ siblingBudget} ≤
+      ∫⁻ t, State.markedPathCount d (relativeSpinalWeight (ι := ι) realPotential) n
+        (fun p => if Process.Path.InRestartedWindows cutoff window p.1 ∧
+            ∀ j : Fin n, p.2 j ≤ siblingBudget then 1 else 0) t
+        ∂State.treeKernel (offspringKernel φ μ) (some x) := by
+  let E : Set (ℕ → ℝ × ℝ) :=
+    {s | Process.Path.InRestartedWindows cutoff window
+        (ProbabilityTheory.RandomWalk.history n x (fun j => (s j).1)) ∧
+      ∀ j : Fin n, (s j).2 ≤ siblingBudget}
+  let F : (Fin (n + 1) → ℝ) × (Fin n → ℝ) → ℝ≥0∞ :=
+    fun p => if Process.Path.InRestartedWindows cutoff window p.1 ∧
+      ∀ j : Fin n, p.2 j ≤ siblingBudget then 1 else 0
+  have hF : Measurable F := by
+    dsimp only [F]
+    have h1 : MeasurableSet {p : (Fin (n + 1) → ℝ) × (Fin n → ℝ) |
+        Process.Path.InRestartedWindows cutoff window p.1} :=
+      (Process.Path.measurableSet_inRestartedWindows cutoff window hwindow).preimage
+        measurable_fst
+    have h2 : MeasurableSet {p : (Fin (n + 1) → ℝ) × (Fin n → ℝ) |
+        ∀ j : Fin n, p.2 j ≤ siblingBudget} := by
+      rw [show {p : (Fin (n + 1) → ℝ) × (Fin n → ℝ) |
+            ∀ j : Fin n, p.2 j ≤ siblingBudget}
+          = ⋂ j : Fin n, {p : (Fin (n + 1) → ℝ) × (Fin n → ℝ) |
+              p.2 j ≤ siblingBudget} by ext p; simp]
+      exact MeasurableSet.iInter fun j =>
+        measurableSet_le (f := fun p : (Fin (n + 1) → ℝ) × (Fin n → ℝ) => p.2 j)
+          (by fun_prop) (g := fun _ : (Fin (n + 1) → ℝ) × (Fin n → ℝ) => siblingBudget)
+          measurable_const
+    exact Measurable.ite (h1.inter h2) measurable_const measurable_const
+  have hE : MeasurableSet E := by
+    dsimp only [E]
+    have h1 : MeasurableSet {s : ℕ → ℝ × ℝ |
+        Process.Path.InRestartedWindows cutoff window
+          (ProbabilityTheory.RandomWalk.history n x (fun j => (s j).1))} :=
+      (Process.Path.measurableSet_inRestartedWindows cutoff window hwindow).preimage
+        ((ProbabilityTheory.RandomWalk.history_measurable n x).comp
+          (measurable_pi_iff.mpr fun j => measurable_fst.comp (measurable_pi_apply j)))
+    have h2 : MeasurableSet {s : ℕ → ℝ × ℝ |
+        ∀ j : Fin n, (s j).2 ≤ siblingBudget} := by
+      rw [show {s : ℕ → ℝ × ℝ | ∀ j : Fin n, (s j).2 ≤ siblingBudget}
+          = ⋂ j : Fin n, {s : ℕ → ℝ × ℝ | (s j).2 ≤ siblingBudget} by ext s; simp]
+      exact MeasurableSet.iInter fun j =>
+        measurableSet_le (f := fun s : ℕ → ℝ × ℝ => (s j).2)
+          (by fun_prop) (g := fun _ : ℕ → ℝ × ℝ => siblingBudget) measurable_const
+    exact h1.inter h2
+  have hF_eq : ∀ s : ℕ → ℝ × ℝ,
+      F (ProbabilityTheory.RandomWalk.history n x (fun j => (s j).1),
+          fun j => (s j).2) = E.indicator (fun _ => (1 : ℝ≥0∞)) s := by
+    intro s
+    by_cases hs : s ∈ E
+    · rw [Set.indicator_of_mem hs]
+      have hs' : Process.Path.InRestartedWindows cutoff window
+            (ProbabilityTheory.RandomWalk.history n x (fun j => (s j).1)) ∧
+          ∀ j : Fin n, (s j).2 ≤ siblingBudget := hs
+      simp only [F]
+      rw [ite_eq_left hs']
+    · rw [Set.indicator_of_notMem hs]
+      have hs' : ¬(Process.Path.InRestartedWindows cutoff window
+            (ProbabilityTheory.RandomWalk.history n x (fun j => (s j).1)) ∧
+          ∀ j : Fin n, (s j).2 ≤ siblingBudget) := hs
+      simp only [F]
+      rw [ite_eq_right hs']
+  have hterm : ∀ s ∈ E, terminalLower - x ≤ ∑ j : Fin n, (s j).1 := by
+    intro s hs
+    have h := hterminal s hs.1
+    have hpos : ProbabilityTheory.RandomWalk.history n x (fun j => (s j).1)
+        ⟨n, Nat.lt_succ_self n⟩ = x + ∑ j : Fin n, (s j).1 := by
+      rw [ProbabilityTheory.RandomWalk.history_apply, AdditivePath.displacement]
+      congr 1
+      exact (Fin.sum_univ_eq_sum_range (fun k => (s k).1) n).symm
+    rw [hpos] at h
+    linarith
+  rw [lintegral_relativeMarkedPathCount φ μ hb x d n hF]
+  calc
+    ENNReal.ofReal (Real.exp (terminalLower - x)) *
+        (iidSequenceLaw (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ))) E
+        = ∫⁻ s, ENNReal.ofReal (Real.exp (terminalLower - x)) *
+            E.indicator (fun _ => (1 : ℝ≥0∞)) s
+            ∂iidSequenceLaw (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)) := by
+          rw [lintegral_const_mul _ (measurable_const.indicator hE),
+            lintegral_indicator_const hE]
+          simp
+    _ ≤ ∫⁻ s, ENNReal.ofReal (Real.exp (∑ j : Fin n, (s j).1)) *
+            E.indicator (fun _ => (1 : ℝ≥0∞)) s
+            ∂iidSequenceLaw (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)) := by
+          apply lintegral_mono
+          intro s
+          change ENNReal.ofReal (Real.exp (terminalLower - x)) *
+              E.indicator (fun _ => (1 : ℝ≥0∞)) s ≤
+            ENNReal.ofReal (Real.exp (∑ j : Fin n, (s j).1)) *
+              E.indicator (fun _ => (1 : ℝ≥0∞)) s
+          by_cases hs : s ∈ E
+          · rw [Set.indicator_of_mem hs]
+            simpa using ENNReal.ofReal_le_ofReal
+              (Real.exp_le_exp.mpr (hterm s hs))
+          · rw [Set.indicator_of_notMem hs]
+            simp
+    _ = ∫⁻ s, ENNReal.ofReal (Real.exp (∑ j : Fin n, (s j).1)) *
+            F (ProbabilityTheory.RandomWalk.history n x (fun j => (s j).1),
+              fun j => (s j).2)
+            ∂iidSequenceLaw (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)) := by
+          apply lintegral_congr
+          intro s
+          rw [hF_eq s]
+    _ = ∫⁻ s, ENNReal.ofReal (Real.exp (∑ j : Fin n, (s j).1)) *
+            F (AdditivePath.finitePrefix x (fun j => (s j).1), fun j => (s j).2)
+            ∂iidSequenceLaw (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)) := by
+          apply lintegral_congr
+          intro s
+          rfl
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 end
