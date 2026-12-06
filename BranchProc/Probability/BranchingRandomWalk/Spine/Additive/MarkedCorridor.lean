@@ -595,6 +595,42 @@ theorem measure_markedPathCount_ne_zero_ge_of_markedCorridor
       ((tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ))
         (oneStepWindow x y stepCutoff) ^ p * s)) second hfirst hsecond hsecond_pos hsecond_top
 
+/-- The marked-corridor entrance first moment, compared against the
+`pathGeneration` first moment with the corridor test alone. Dropping the
+reproductive cutoff only enlarges the payoff, so the marked capture bound
+carries over to the unmarked field count. -/
+theorem markedCorridorFirstMoment_le_pathGeneration
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ)
+    {a x y stepCutoff zL zU terminalLower siblingCutoff : ℝ}
+    (hmark : stepCutoff ≤ siblingCutoff)
+    {p n : ℕ} (hp : p ≤ n) (lower upper : ℕ → ℝ)
+    (hprefix : ∀ k ≤ p, Set.Icc (a + k * x) (a + k * y) ⊆
+      Set.Icc (lower k) (upper k))
+    (hrange : Set.Icc (a + p * x) (a + p * y) ⊆ Set.Icc zL zU)
+    (s : ℝ≥0∞)
+    (hs : ∀ z ∈ Set.Icc zL zU,
+      s ≤ (Measure.pi (fun _ : Fin (n - p) =>
+        tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)))
+        (shiftedCorridor p n z terminalLower siblingCutoff lower upper))
+    (d : ℝ)
+    (G : (Fin (n + 1) → ℝ) → ℝ≥0∞) (hG : Measurable G)
+    (hFG : ∀ (h : Fin (n + 1) → ℝ) (m : Fin n → ℝ),
+      restartedCorridorPayoff (markedCorridorWindow n a terminalLower lower upper)
+        siblingCutoff n (h, m) ≤ G h) :
+    ENNReal.ofReal (Real.exp (terminalLower - a)) *
+        ((tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ))
+          (oneStepWindow x y stepCutoff) ^ p * s)
+      ≤ ∫⁻ field, pathGeneration φ n G a field ∂offspringFieldLaw μ := by
+  refine (lintegral_relativeMarkedPathCount_ge_of_markedCorridor φ μ hb hmark hp
+    lower upper hprefix hrange s hs d).trans ?_
+  exact lintegral_markedPathCount_le_pathGeneration φ μ a d
+    (relativeSpinalWeight (ι := ι) realPotential) n
+    (restartedCorridorPayoff (markedCorridorWindow n a terminalLower lower upper)
+      siblingCutoff n) hG hFG
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
