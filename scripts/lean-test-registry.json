@@ -1591,6 +1591,13 @@
         "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Conditioned.measurableSet_nonnegativeTransitionEvent"
       ]
     },
+    "BranchingProcessTest/Probability/Process/RandomWalk/SmallDeviation/Entrance.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Entrance.measurableSet_movingCorridorEvent",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Entrance.measurableSet_robustMovingTransitionEvent"
+      ]
+    },
     "BranchingProcessTest/Probability/Sequence/IID/StoppingTime.lean": {
       "category": "required",
       "declarations": [

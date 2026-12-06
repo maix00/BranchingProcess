@@ -11,9 +11,11 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.
 
 namespace BranchProc
 /-!
-# Prefix-filtration measurability of the robust entrance event
+# Prefix-filtration measurability of moving entrance corridors
 
 ## Public declarations
+
+- `BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Entrance.measurableSet_movingCorridorEvent`: the moving corridor path event is measurable with respect to the first $n$ increments.
 
 For $S_j=\sum_{i=0}^{j-1}\xi_i$ and
 $h_j=cj/\Delta^2$, the public theorem
@@ -33,30 +35,30 @@ open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.Probability
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Entrance
 open _root_.ProbabilityTheory
 
+/-- The moving corridor depends only on its first `n` increments. -/
+lemma measurableSet_movingCorridorEvent
+    (n : ℕ) (width drift start : ℝ) :
+    MeasurableSet[sequencePrefixFiltration (E := ℝ) n]
+      (movingCorridorEvent n width drift start) := by
+  unfold movingCorridorEvent
+  rw [← Set.iInter_ofPred]
+  apply MeasurableSet.iInter
+  intro k
+  have hposition : Measurable[sequencePrefixFiltration (E := ℝ) n]
+      (fun increment : ℕ → ℝ =>
+        start + AdditivePath.displacement (k + 1) increment) :=
+    measurable_const.add
+      (ProbabilityTheory.RandomWalk.displacement_measurable_prefix
+        (k := (k : ℕ) + 1) (n := n) (Nat.succ_le_of_lt k.isLt))
+  exact (measurableSet_Ici.preimage hposition).inter
+    (measurableSet_Iic.preimage hposition)
+
 /-- All constraints of the robust event depend only on the first `n`
 increments. -/
 lemma measurableSet_robustMovingTransitionEvent
     (n : ℕ) (width drift start : ℝ) :
     MeasurableSet[sequencePrefixFiltration (E := ℝ) n]
       (robustMovingTransitionEvent n width drift start) := by
-  have hpath : MeasurableSet[sequencePrefixFiltration (E := ℝ) n]
-      {increment : ℕ → ℝ |
-        ∀ k : Fin n,
-          drift * ((k.val + 1 : ℕ) : ℝ) / width ^ 2 ≤
-          start + AdditivePath.displacement (k + 1) increment ∧
-          start + AdditivePath.displacement (k + 1) increment ≤
-            width + drift * ((k.val + 1 : ℕ) : ℝ) / width ^ 2} := by
-    rw [← Set.iInter_ofPred]
-    apply MeasurableSet.iInter
-    intro k
-    have hposition : Measurable[sequencePrefixFiltration (E := ℝ) n]
-        (fun increment : ℕ → ℝ =>
-          start + AdditivePath.displacement (k + 1) increment) :=
-      measurable_const.add
-        (ProbabilityTheory.RandomWalk.displacement_measurable_prefix
-          (k := (k : ℕ) + 1) (n := n) (Nat.succ_le_of_lt k.isLt))
-    exact (measurableSet_Ici.preimage hposition).inter
-      (measurableSet_Iic.preimage hposition)
   have hrobust : MeasurableSet[sequencePrefixFiltration (E := ℝ) n]
       {increment : ℕ → ℝ |
         drift * (n : ℝ) / width ^ 2 + 2 * width / 5 ≤
@@ -71,8 +73,7 @@ lemma measurableSet_robustMovingTransitionEvent
           (k := n) (n := n) le_rfl)
     exact (measurableSet_Ici.preimage hposition).inter
       (measurableSet_Iic.preimage hposition)
-  simpa only [robustMovingTransitionEvent, movingCorridorEvent,
-    Set.ofPred_and] using hpath.inter hrobust
+  exact (measurableSet_movingCorridorEvent n width drift start).inter hrobust
 
 end ProbabilityTheory.RandomWalk.SmallDeviation.Entrance
 
