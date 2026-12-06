@@ -260,6 +260,48 @@ theorem siblingPotentialWeight_le_exp_sub_one_of_relativeSpinalWeight_le
     rw [show 1 + (Real.exp c - 1) = Real.exp c from by ring, Real.log_exp]
   rwa [hlog]
 
+/-- A child whose potential value is at most `U` carries at least `exp(-U)` of
+negative-exponential weight. -/
+theorem exp_neg_le_realizedPotentialWeight
+    (φ : Potential X) (ξ : Step ι X) (i : ι) (hs : survive ξ i) {U : ℝ}
+    (h : ξ.potentialValue' φ i ≤ U) :
+    ENNReal.ofReal (Real.exp (-U)) ≤ realizedPotentialWeight φ (-1) ξ i := by
+  rw [realizedPotentialWeight]
+  simp only [hs, ↓reduceIte, neg_one_mul]
+  exact ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr (by linarith))
+
+/-- Sharp counting bound for the siblings admitted by the `ξ`-cutoff: the number
+of off-spine children whose potential value is at most `U`, weighted by
+`exp(-U)`, is at most `exp c - 1` times the selected child's own weight.
+
+The cutoff `ξ ≤ c` bounds the weighted sibling sum by `exp c - 1` times the
+selected weight (`siblingPotentialWeight_le_exp_sub_one_of_relativeSpinalWeight_le`),
+and each admitted sibling contributes at least `exp(-U)`
+(`exp_neg_le_realizedPotentialWeight`). This is the sibling count estimate of
+B. Mallein, *N-branching random walk with α-stable spine*, arXiv:1503.03762v2,
+proof of Lemma 3.4, p. 11, in the form used for the block sums. -/
+theorem tsum_indicator_mul_le_exp_sub_one
+    (φ : Potential X) (p : Step ι X × ι) (hs : survive p.1 p.2)
+    (hf : totalPotentialWeight φ (-1) p.1 ≠ ∞) {c U : ℝ} (hc : 0 < c)
+    (hξ : relativeSpinalWeight φ p ≤ c) :
+    ENNReal.ofReal (Real.exp (-U)) *
+      (∑' i, if i ≠ p.2 ∧ p.1.potentialValue' φ i ≤ U ∧ survive p.1 i then
+        (1 : ℝ≥0∞) else 0) ≤
+      ENNReal.ofReal (Real.exp c - 1) * realizedPotentialWeight φ (-1) p.1 p.2 := by
+  refine le_trans ?_
+    (siblingPotentialWeight_le_exp_sub_one_of_relativeSpinalWeight_le φ p hs hf hc hξ)
+  rw [← ENNReal.tsum_mul_left]
+  refine ENNReal.tsum_le_tsum (fun i => ?_)
+  by_cases h : i ≠ p.2 ∧ p.1.potentialValue' φ i ≤ U ∧ survive p.1 i
+  · obtain ⟨hne, hU, hsurv⟩ := h
+    rw [ite_eq_right hne]
+    rw [ite_eq_left (show i ≠ p.2 ∧ p.1.potentialValue' φ i ≤ U ∧ survive p.1 i from
+      ⟨hne, hU, hsurv⟩), mul_one]
+    exact exp_neg_le_realizedPotentialWeight φ p.1 i hsurv hU
+  · rw [ite_eq_right h, mul_zero]
+    exact zero_le
+
+
 theorem ae_relativeSiblingWeight_cutoff_iff {ι X : Type*} [Countable ι]
     [MeasurableSpace ι] [MeasurableSingletonClass ι] [MeasurableSpace X]
     (φ : Potential X) (μ : Measure (Step ι X))
