@@ -355,3 +355,4 @@ example {E : Type*} [MeasurableSpace E] (φ : Potential E)
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathGenerationChildMeanOffDiagonal_le_of_uniform_corridor
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedIncrementFieldLaw_eq_iidSequenceLaw_map_fst
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedIncrementFieldLaw_apply_eq_iidSequenceLaw
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedIncrementFieldLaw_prependHistory_corridor_le_of_closedGrid

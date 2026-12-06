@@ -11,6 +11,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Assumptions.Structural
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Spine.RandomWalk.IncrementProcess
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.RelativeWeight
+public import BranchProc.Probability.Process.RandomWalk.Path.Window.ContinuousBoundary
 
 namespace BranchProc
 
@@ -687,5 +688,46 @@ theorem pathGenerationChildMeanOffDiagonal_le_of_uniform_corridor
   exact hsum.trans
     (ennreal_tsum_offDiagonal_mul_le_crossPotentialWeight_of_childMomentBound
       φ ξ K (fun i => K * realizedPotentialWeight φ (-1) ξ i) (fun i => le_rfl))
+
+/-- The first-window continuation probability for the absolute position
+corridor is the normalized closed-grid probability at initial point
+`(x + y) / scale n`. This discharges the `hprob` input of
+`pathGenerationChildMeanOffDiagonal_le_of_uniform_corridor` from the
+stable-domain closed-grid upper bound. -/
+theorem tiltedIncrementFieldLaw_prependHistory_corridor_le_of_closedGrid
+    {X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ℕ X)) [IsProbabilityMeasure μ]
+    (n : ℕ) (x y : ℝ) (initialWindow : Set ℝ)
+    (lower upper : unitInterval → ℝ) (scale : ℕ → ℝ) (q : ℝ≥0∞)
+    (hx : x ∈ initialWindow)
+    (hclosed : (tiltedIncrementFieldLaw φ μ)
+      (closedGridCorridorEvent lower upper scale n ((x + y) / scale n)) ≤ q) :
+    (tiltedIncrementFieldLaw φ μ)
+      {increment | prependHistory x (history n (x + y) increment) ∈
+        {p : Fin (n + 2) → ℝ | p ⟨0, by omega⟩ ∈ initialWindow ∧
+          ∀ k : Fin (n + 1), p k.succ / scale n ∈
+            Set.Icc (lower (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))
+              (upper (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))}} ≤ q := by
+  have heq : {increment : ℕ → ℝ |
+      prependHistory x (history n (x + y) increment) ∈
+        {p : Fin (n + 2) → ℝ | p ⟨0, by omega⟩ ∈ initialWindow ∧
+          ∀ k : Fin (n + 1), p k.succ / scale n ∈
+            Set.Icc (lower (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))
+              (upper (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))}} =
+      {increment : ℕ → ℝ |
+        increment ∈ closedGridCorridorEvent lower upper scale n
+          ((x + y) / scale n)} := by
+    ext increment
+    change (prependHistory x (history n (x + y) increment) ∈
+        {p : Fin (n + 2) → ℝ | p ⟨0, by omega⟩ ∈ initialWindow ∧
+          ∀ k : Fin (n + 1), p k.succ / scale n ∈
+            Set.Icc (lower (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))
+              (upper (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))}) ↔
+      increment ∈ closedGridCorridorEvent lower upper scale n ((x + y) / scale n)
+    rw [ProbabilityTheory.RandomWalk.prependHistory_history_mem_div_corridor_iff
+      lower upper scale n initialWindow x y increment]
+    simp [hx]
+  rw [heq]
+  exact hclosed
 
 end ProbabilityTheory.BranchingRandomWalk.Spine
