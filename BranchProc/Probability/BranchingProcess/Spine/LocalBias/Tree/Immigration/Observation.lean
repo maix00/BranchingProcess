@@ -39,7 +39,7 @@ remain owned by the existing state observations and immigration modules.
 namespace ProbabilityTheory.BranchingProcess.Spine.LocalBias
 open _root_.ProbabilityTheory _root_.MeasureTheory _root_.BranchProc.MeasureTheory
 open _root_.BranchProc.Combinatorics.UlamHarris _root_.BranchProc.Combinatorics.Branching
-open scoped _root_.Classical
+open scoped _root_.Classical _root_.ENNReal
 set_option backward.isDefEq.respectTransparency false
 
 theorem measurableSet_spinalAncestralEvent {Root S α : Type*}
@@ -103,6 +103,7 @@ theorem measurableSet_spinalAncestralEvent {Root S α : Type*}
   convert hfL (measurableSet_singleton true) using 1
   ext x
   simp [f]
+
 /-- A fixed-generation spinal event is observable without choosing or
 independently postulating a measurable distinguished address. -/
 theorem measurableSet_exists_spinalAncestralEvent {Root S α : Type*}
@@ -131,6 +132,73 @@ theorem measurableSet_exists_spinalAncestralEvent {Root S α : Type*}
   convert MeasurableSet.iUnion hm using 1
   ext x
   simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
+
+/-- The full spinal event keeps its own mass while the strict-descendant
+continuation at an ordinary sibling root is replaced by its `ξ`-free bound.
+
+The two addresses are genuinely different. The ordinary root `b` is a first
+normal birth: `b` itself is a `Sum.inl` state and its strict ancestors are
+non-normal. The spinal address ranges over length-`n` paths of spinal `Sum.inr`
+states. No node is required to be normal and spinal at once, so the two events
+are compatible exactly when the sibling hangs off the spine, which is the
+configuration of Mallein's sibling sum. The continuation is taken at the actual
+remaining depth `n - b.2.length`, which is the only generation that the sibling
+subtree can reach before the marked time `n`.
+
+This composes `measurableSet_exists_spinalAncestralEvent` (the whole spine event
+is observable at the first normal entrance) with
+`lintegral_immigrationSubtree_event_le` (the strict-descendant subtree has the
+*exact* original law). The uniform bound `1` is the existing descendant
+generation-mass bound `lintegral_totalWeight_le_one`, so the composition is
+exercised with a genuine, non-vacuous weight. -/
+theorem lintegral_spinalEvent_siblingSubtree_le {Root S α : Type*}
+    [Countable Root] [Countable α] [MeasurableSpace α] [MeasurableSingletonClass α]
+    [MeasurableSpace S]
+    (Q : Kernel S (Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q)
+    (initial : Measure (Root → Option (S ⊕ B.domain))) [IsProbabilityMeasure initial]
+    (r : Root) (n : ℕ)
+    (A : ∀ w : List α, Set ((Fin (w.length + 1) → Option (S ⊕ B.domain)) ×
+      (Fin w.length → Step α (S ⊕ B.domain)))) (hA : ∀ w, MeasurableSet (A w))
+    (b : RootIndexed.TreeNode Root α) :
+    letI := reproductionKernel_isMarkovKernel Q B hB
+    (∫⁻ x, ({x | b ∈ normalEntranceLine B x} ∩
+        {x : Π k : ℕ, (Root × (Fin k → α)) → Option (S ⊕ B.domain) |
+          ∃ w : List α, w.length = n ∧
+            (∀ k : Fin (w.length + 1),
+              (State.stateAt (r,w.take k) x).any Sum.isRight = true) ∧
+            ((fun k : Fin (w.length + 1) => State.stateAt (r,w.take k) x),
+             (fun k : Fin w.length => State.offspringStates (r,w.take k) x)) ∈ A w}).indicator
+        (fun x => totalWeight B (n - b.2.length)
+          (State.treeHistory (n - b.2.length) (fun v =>
+            (State.descendantTree b x v).map (Sum.elim id Subtype.val)))) x
+      ∂State.generationPathLaw (reproductionKernel Q B) initial) ≤
+      ∫⁻ x, ({x | b ∈ normalEntranceLine B x} ∩
+        {x : Π k : ℕ, (Root × (Fin k → α)) → Option (S ⊕ B.domain) |
+          ∃ w : List α, w.length = n ∧
+            (∀ k : Fin (w.length + 1),
+              (State.stateAt (r,w.take k) x).any Sum.isRight = true) ∧
+            ((fun k : Fin (w.length + 1) => State.stateAt (r,w.take k) x),
+             (fun k : Fin w.length => State.offspringStates (r,w.take k) x)) ∈ A w}).indicator
+        (fun _ => 1) x
+      ∂State.generationPathLaw (reproductionKernel Q B) initial := by
+  let := reproductionKernel_isMarkovKernel Q B hB
+  have hcont : Measurable (fun t : List α → Option S =>
+      totalWeight B (n - b.2.length) (State.treeHistory (n - b.2.length) t)) :=
+    (measurable_totalWeight B hB.measurableSet_domain hB.measurable_density _).comp
+      (State.measurable_treeHistory _)
+  have hbound : ∀ o : Option S, ∫⁻ t, totalWeight B (n - b.2.length)
+      (State.treeHistory (n - b.2.length) t) ∂State.treeKernel Q o ≤ 1 :=
+    fun o => lintegral_totalWeight_le_one Q B hB o _
+  exact lintegral_immigrationSubtree_event_le (Root := Root) Q B hB initial b
+    {x : Π k : ℕ, (Root × (Fin k → α)) → Option (S ⊕ B.domain) |
+      ∃ w : List α, w.length = n ∧
+        (∀ k : Fin (w.length + 1), (State.stateAt (r,w.take k) x).any Sum.isRight = true) ∧
+        ((fun k : Fin (w.length + 1) => State.stateAt (r,w.take k) x),
+         (fun k : Fin w.length => State.offspringStates (r,w.take k) x)) ∈ A w}
+    (measurableSet_exists_spinalAncestralEvent B r n A hA)
+    (fun t => totalWeight B (n - b.2.length) (State.treeHistory (n - b.2.length) t))
+    hcont 1 hbound
 
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias
 end

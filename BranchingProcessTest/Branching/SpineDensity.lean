@@ -206,8 +206,10 @@ end SpineDensityExamples
 -- regression instantiates the full-spine event with relative family cutoffs.
 #check BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurableSet_spinalAncestralEvent
 #check BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurableSet_exists_spinalAncestralEvent
+#check BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_spinalEvent_siblingSubtree_le
 #check BranchProc.ProbabilityTheory.BranchingProcess.Spine.tsum_present_eq_normalSubtrees_add_spine
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurableSet_spinalAncestralEvent
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_spinalEvent_siblingSubtree_le
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measurableSet_exists_spinalAncestralEvent
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.tsum_present_eq_normalSubtrees_add_spine
 
