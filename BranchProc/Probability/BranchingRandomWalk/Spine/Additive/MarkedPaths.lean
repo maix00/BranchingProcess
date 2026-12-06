@@ -44,7 +44,8 @@ sum is `pathGeneration`.
 `stateTreePathPayoff_eq_zero_of_length_ne`, `stateTreePathPayoff_le_one` and
 `stateTreePathPayoff_ne_zero_imp` give the support, boundedness and nonzero
 structure used by the spinal second-moment hypotheses, and
-`stateTreePathPayoff_measurable` gives the tree-filtration measurability.
+`stateTreePathPayoff_measurable` gives the tree-filtration measurability, and
+`stateTreePathPayoff_ne_zero_imp_endpoint` gives the endpoint bound.
   when the payoff ignores the family marks, pointwise without probability premises.
 * `lintegral_markedPathCount_le_pathGeneration` removes reproductive restrictions
   dominated by a measurable state-path payoff before ordinary-subtree averaging.
@@ -539,6 +540,27 @@ theorem stateTreePathPayoff_measurable
       measurable_const
   · simp only [hu, ↓reduceIte]
     exact measurable_const
+
+/-- A nonzero state-tree payoff has its endpoint bounded by the terminal bound
+of the corridor test. This is the spinal `hend` hypothesis. -/
+theorem stateTreePathPayoff_ne_zero_imp_endpoint
+    {ι X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (n : ℕ) (F : (Fin (n + 1) → ℝ) → ℝ≥0∞) (d : ℝ)
+    {U : ℝ} (hFend : ∀ h, F h ≠ 0 → h ⟨n, Nat.lt_succ_self n⟩ ≤ U)
+    {u : List ι} {t : List ι → Option ℝ}
+    (h : stateTreePathPayoff (ι := ι) (X := X) φ n F d u t ≠ 0) :
+    ∃ y, t u = some y ∧ y ≤ U := by
+  obtain ⟨hlen, hsurv, hFne⟩ := stateTreePathPayoff_ne_zero_imp φ n F d h
+  have hne : t u ≠ none := (survive_iff_ne_none t u).1 hsurv
+  obtain ⟨y, hy⟩ := Option.ne_none_iff_exists.mp hne
+  refine ⟨y, hy.symm, ?_⟩
+  have htake : u.take n = u := List.take_of_length_le (by omega)
+  have hget : State.ancestralHistory d n u t ⟨n, Nat.lt_succ_self n⟩ = y := by
+    show (t (u.take n)).getD d = y
+    rw [htake, hy.symm]
+    rfl
+  rw [← hget]
+  exact hFend _ hFne
 
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 end
