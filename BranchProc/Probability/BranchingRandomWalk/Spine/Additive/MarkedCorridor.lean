@@ -1095,6 +1095,47 @@ theorem lintegral_pathGeneration_weighted_ge_firstMoment
             corridor.indicator (fun _ => 1) h) a t ∂offspringFieldLaw μ) := by
           rw [← mul_assoc, hexp'', one_mul]
 
+/-- A nonzero marked payoff term is a nonzero unweighted corridor payoff term:
+the marked weight `exp(-cV)` is strictly positive. -/
+theorem stateTreePathPayoff_marked_ne_zero_imp_corridor
+    {ι E : Type*} [Countable ι] [MeasurableSpace E]
+    (φ : Potential E) (n : ℕ) {c a : ℝ} (corridor : Set (Fin (n + 1) → ℝ))
+    (u : List ι) (t : List ι → Option ℝ) :
+    stateTreePathPayoff (ι := ι) (X := E) φ n
+      (fun h => ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+        corridor.indicator (fun _ => 1) h) a u t ≠ 0 →
+    stateTreePathPayoff (ι := ι) (X := E) φ n
+      (corridor.indicator (fun _ => 1)) a u t ≠ 0 := by
+  intro hu
+  unfold stateTreePathPayoff at hu ⊢
+  split_ifs at hu ⊢ with hl hs
+  · intro h0
+    exact hu (by simp only []; rw [h0, mul_zero])
+  · exact absurd rfl hu
+  · exact absurd rfl hu
+
+/-- The marked count's support is contained in the unweighted corridor count's
+support: `M_w ≠ 0 → M ≠ 0`, hence `P(M_w ≠ 0) ≤ P(M ≠ 0)`. -/
+theorem tsum_stateTreePathPayoff_marked_ne_zero_imp
+    {ι E : Type*} [Countable ι] [MeasurableSpace E]
+    (φ : Potential E) (n : ℕ) {c a : ℝ} (corridor : Set (Fin (n + 1) → ℝ))
+    (t : List ι → Option ℝ) :
+    (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n
+      (fun h => ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+        corridor.indicator (fun _ => 1) h) a u t) ≠ 0 →
+    (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n
+      (corridor.indicator (fun _ => 1)) a u t) ≠ 0 := by
+  intro hne h0
+  have hex : ∃ u, stateTreePathPayoff (ι := ι) (X := E) φ n
+      (fun h => ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+        corridor.indicator (fun _ => 1) h) a u t ≠ 0 := by
+    by_contra h
+    simp only [not_exists, not_not] at h
+    exact hne (tsum_eq_zero_iff.mpr h)
+  obtain ⟨u, hu⟩ := hex
+  exact (stateTreePathPayoff_marked_ne_zero_imp_corridor φ n corridor u t hu)
+    (tsum_eq_zero_iff.mp h0 u)
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
