@@ -139,6 +139,34 @@ theorem setLIntegral_coefficient_immigrationContinuation_le
       (State.generationPathLaw (LocalBias.reproductionKernel Q B) initial) _ hE).symm]
   exact le_trans (setLIntegral_mono_ae hY.aemeasurable.restrict (h.mono fun x hx _ => hx)) le_rfl
 
+/-- Unrestricted form of the sibling conditional integration: over the whole path
+space, the remaining normal generation mass at a sibling address integrates to
+at most the sibling's own address weight. -/
+theorem lintegral_immigrationSiblingContinuation_le
+    {Root S α : Type*} [MeasurableSpace S] [MeasurableSpace α]
+    [Countable α] [MeasurableSingletonClass α] [Countable Root]
+    (Q : Kernel S (Combinatorics.Branching.Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q)
+    (initial : Measure (Root → Option (S ⊕ B.domain))) [IsProbabilityMeasure initial]
+    (r : Root) (u : List α) (m : ℕ) :
+    let hL := isOptionalLine_normalEntranceLine (Root := Root) B
+    letI := reproductionKernel_isMarkovKernel Q B hB
+    (∫⁻ x, {x | (r, u) ∈ normalEntranceLine B x}.indicator
+        (fun x => B.addressWeight u.length u.get
+            (fun k p => (x k.1 (r, p.2)).map (Sum.elim id Subtype.val)) *
+          B.totalWeight m (State.treeHistory m (fun v =>
+            (State.descendantTree (r, u) x v).map (Sum.elim id Subtype.val)))) x
+      ∂State.generationPathLaw (LocalBias.reproductionKernel Q B) initial) ≤
+      ∫⁻ x, {x | (r, u) ∈ normalEntranceLine B x}.indicator
+        (fun x => B.addressWeight u.length u.get
+          (fun k p => (x k.1 (r, p.2)).map (Sum.elim id Subtype.val))) x
+      ∂State.generationPathLaw (LocalBias.reproductionKernel Q B) initial := by
+  let := reproductionKernel_isMarkovKernel Q B hB
+  let hL := isOptionalLine_normalEntranceLine (Root := Root) B
+  simpa only [setLIntegral_univ] using
+    setLIntegral_immigrationSiblingContinuation_le Q B hB initial r u m Set.univ
+      (MeasurableSet.univ (α := Π k : ℕ, (Root × (Fin k → α)) → Option (S ⊕ B.domain)))
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end

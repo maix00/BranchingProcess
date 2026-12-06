@@ -92,4 +92,5 @@ example :
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.setLIntegral_immigrationAddressContinuation_le
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.setLIntegral_immigrationSiblingContinuation_le
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.setLIntegral_coefficient_immigrationContinuation_le
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_immigrationSiblingContinuation_le
 
