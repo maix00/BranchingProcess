@@ -1229,6 +1229,41 @@ theorem markedStateTreePathPayoff_mul_siblingSum_le
       exact markedStateTreePathPayoff_le_one n window siblingCutoff d u t
     _ = G := one_mul G
 
+/-- The finite off-diagonal envelope sum is bounded by the finite sum of the
+sibling expectations: each spine factor is at most one. -/
+theorem lintegral_markedPathCount_offDiagonal_le_siblingSum
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ) (defaultChild : ι) (n : ℕ)
+    (window : ℕ → Set ℝ) (siblingCutoff d : ℝ) :
+    (∑ k ∈ Finset.range n, ∫⁻ t,
+        markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+          (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
+          (fun v => (t v).map (Sum.elim id Subtype.val)) *
+        (∑' i : ι, if i ≠ BranchingProcess.Spine.spineRay defaultChild t k then
+          ∑' v : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+            ((List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) ++ [i]) ++ v)
+            (fun w => (t w).map (Sum.elim id Subtype.val)) else 0)
+        ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+          (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+          (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+            measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+          (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩)))
+      ≤ ∑ k ∈ Finset.range n, ∫⁻ t,
+        (∑' i : ι, if i ≠ BranchingProcess.Spine.spineRay defaultChild t k then
+          ∑' v : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+            ((List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) ++ [i]) ++ v)
+            (fun w => (t w).map (Sum.elim id Subtype.val)) else 0)
+        ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+          (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+          (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+            measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+          (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩)) := by
+  refine Finset.sum_le_sum (fun k _ => ?_)
+  refine lintegral_mono (fun t => ?_)
+  exact markedStateTreePathPayoff_mul_siblingSum_le n window siblingCutoff d _ _ _
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end

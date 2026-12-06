@@ -68,3 +68,4 @@ example :
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedPathCount_sq_le_spinal_mrca
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedStateTreePathPayoff_spinePrefix_le_one
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedStateTreePathPayoff_mul_siblingSum_le
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedPathCount_offDiagonal_le_siblingSum
