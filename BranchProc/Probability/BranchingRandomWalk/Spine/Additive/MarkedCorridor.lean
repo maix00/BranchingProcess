@@ -11,6 +11,7 @@ public import BranchProc.Probability.Sequence.IID.Blocks.Prefix
 public import BranchProc.Probability.Sequence.Filtration
 public import BranchProc.Probability.MeasureTheory.Moments.PaleyZygmund
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Spinal
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Mass
 
 namespace BranchProc
 
@@ -1214,6 +1215,53 @@ theorem lintegral_markedStateTreePathPayoff_spinePrefix_le_one
         (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
         (fun v => (t v).map (Sum.elim id Subtype.val)))
     _ = 1 := by rw [lintegral_one, measure_univ]
+
+/-- The address sum of the marked payoff is dominated by the generation mass of
+the tilted tree, with the exponential endpoint weight `exp U` supplied by the
+corridor bound. This is the step that makes the off-diagonal sibling sums
+integrable: the only weight they carry comes from the corridor endpoint. -/
+theorem tsum_markedStateTreePathPayoff_le_exp_mul_totalWeight
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ) (n : ℕ)
+    (window : ℕ → Set ℝ) (hwindow : ∀ k, MeasurableSet (window k))
+    (siblingCutoff d U : ℝ) (hU : ∀ z ∈ window n, z ≤ U) :
+    ∀ᵐ t ∂State.treeKernel (offspringKernel φ μ) (some 0),
+      (∑' u : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u t) ≤
+        ENNReal.ofReal (Real.exp U) *
+          BranchingProcess.Spine.LocalBias.totalWeight
+            (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight) n
+            (State.treeHistory n t) := by
+  have hg : ∀ u, Measurable (markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u) :=
+    fun u => (markedStateTreePathPayoff_measurable n window siblingCutoff d hwindow u).mono
+      (State.treeFiltration.le _) le_rfl
+  have hend : ∀ᵐ field ∂offspringFieldLaw μ, ∀ u,
+      markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u
+        (Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) 0 field) ≠ 0 →
+      ∃ y, Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) 0 field u = some y ∧
+        y ≤ U := by
+    filter_upwards with field u hu
+    obtain ⟨y, hy, hle⟩ := markedStateTreePathPayoff_ne_zero_imp_endpoint n window
+      siblingCutoff d hU u (Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) 0 field) hu
+    refine ⟨y, hy, ?_⟩
+    have hroot : Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) 0 field
+        ([] : List ι) = some 0 :=
+      Combinatorics.Branching.stateTree_root _ _ _
+    rw [hroot] at hle
+    simpa using hle
+  have hbudget := ae_endpoint_density_budget_ae φ μ U
+    (markedStateTreePathPayoff (ι := ι) n window siblingCutoff d) hg hend
+  filter_upwards [hbudget] with t ht
+  refine BranchingProcess.Spine.LocalBias.StoppingLine.tsum_le_mul_totalWeight
+    (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight) n t _ _ (fun u => ?_)
+  by_cases hlen : u.length = n
+  · rw [if_pos hlen]
+    by_cases hzero : markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u t = 0
+    · rw [hzero]; exact bot_le
+    · exact le_trans (markedStateTreePathPayoff_le_one n window siblingCutoff d u t) (ht u hzero)
+  · rw [if_neg hlen, mul_zero]
+    rw [markedStateTreePathPayoff_eq_zero_of_length_ne n window siblingCutoff d hlen t]
 
 /-- The spine payoff factor of an off-diagonal term is at most one, so the
 product with the sibling sum is dominated by the sibling sum alone. -/
