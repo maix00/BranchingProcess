@@ -1136,6 +1136,81 @@ theorem tsum_stateTreePathPayoff_marked_ne_zero_imp
   exact (stateTreePathPayoff_marked_ne_zero_imp_corridor φ n corridor u t hu)
     (tsum_eq_zero_iff.mp h0 u)
 
+/-- Final marked Paley--Zygmund survival bound, with all three ingredients on
+the *same* marked count `M_w = Σ_u exp(-cV) 1{corridor}`: the entrance first
+moment (`ha`), the first/second-moment alignment, the finite spinal second
+moment, and the support inclusion. The finiteness of the second moment remains
+a separate obligation `hb_top`. -/
+theorem measure_pathGeneration_ne_zero_ge_of_markedCorridor_marked
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ) (defaultChild : ι) (n : ℕ)
+    {c lower U : ℝ} (hc : 0 < c)
+    (G : Set (Fin (n + 1) → ℝ)) (hGm : MeasurableSet G)
+    (hlower : ∀ h ∈ G, lower ≤ h ⟨n, Nat.lt_succ_self n⟩)
+    (hupper : ∀ h ∈ G, h ⟨n, Nat.lt_succ_self n⟩ ≤ U)
+    (hmeasG : Measurable (fun t => ∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n
+      (fun h => ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+        G.indicator (fun _ => 1) h) 0 u t))
+    (a₀ : ℝ≥0∞)
+    (ha : a₀ ≤ ∫⁻ ω, pathGeneration φ n (G.indicator (fun _ => 1)) 0 ω
+      ∂offspringFieldLaw μ)
+    (hb0 : 0 < ENNReal.ofReal (Real.exp (2 * (-c * lower))) *
+      spinalSecondMomentBound φ μ hboundary defaultChild n
+        (fun h => ENNReal.ofReal (Real.exp (-(-c * lower))) *
+          (ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+            G.indicator (fun _ => 1) h)) U)
+    (hb0_top : ENNReal.ofReal (Real.exp (2 * (-c * lower))) *
+      spinalSecondMomentBound φ μ hboundary defaultChild n
+        (fun h => ENNReal.ofReal (Real.exp (-(-c * lower))) *
+          (ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+            G.indicator (fun _ => 1) h)) U ≠ ∞) :
+    (ENNReal.ofReal (Real.exp (-c * U)) * a₀) ^ 2 /
+        (ENNReal.ofReal (Real.exp (2 * (-c * lower))) *
+          spinalSecondMomentBound φ μ hboundary defaultChild n
+            (fun h => ENNReal.ofReal (Real.exp (-(-c * lower))) *
+              (ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+                G.indicator (fun _ => 1) h)) U) ≤
+      (offspringFieldLaw μ) {ω | pathGeneration φ n (G.indicator (fun _ => 1)) 0 ω ≠ 0} := by
+  have hfirst := lintegral_pathGeneration_weighted_ge_firstMoment φ μ n hc G hGm
+    hupper a₀ ha
+  have hfirst' : ENNReal.ofReal (Real.exp (-c * U)) * a₀ ≤
+      ∫⁻ ω, (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n
+        (fun h => ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+          G.indicator (fun _ => 1) h) 0 u
+        (Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) 0 ω))
+        ∂offspringFieldLaw μ := by
+    have heq : (∫⁻ ω, (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n
+        (fun h => ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+          G.indicator (fun _ => 1) h) 0 u
+        (Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) 0 ω)) ∂offspringFieldLaw μ)
+        = ∫⁻ ω, pathGeneration φ n (fun h =>
+          ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+            G.indicator (fun _ => 1) h) 0 ω ∂offspringFieldLaw μ :=
+      lintegral_congr (fun ω => tsum_stateTreePathPayoff_eq_pathGeneration φ n
+        (fun h => ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+          G.indicator (fun _ => 1) h) 0 ω)
+    rw [heq]
+    exact hfirst
+  have hsecond := lintegral_stateTreeMarkedPathPayoff_sq_le_spinal_mrca φ μ hboundary
+    defaultChild n hc G hGm hlower hupper hmeasG
+  have hprob := measure_spinePayoffTree_ne_zero_ge φ μ n 0
+    (stateTreePathPayoff (ι := ι) (X := E) φ n
+      (fun h => ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+        G.indicator (fun _ => 1) h) 0) hmeasG _ _ hsecond hfirst' hb0 hb0_top
+  have hmono : (offspringFieldLaw μ) {ω | (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n
+        (fun h => ENNReal.ofReal (Real.exp (-c * h ⟨n, Nat.lt_succ_self n⟩)) *
+          G.indicator (fun _ => 1) h) 0 u
+        (Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) 0 ω)) ≠ 0} ≤
+      (offspringFieldLaw μ) {ω | pathGeneration φ n (G.indicator (fun _ => 1)) 0 ω ≠ 0} := by
+    refine measure_mono (fun ω hω => ?_)
+    simp only [Set.mem_setOf_eq] at hω ⊢
+    rw [← tsum_stateTreePathPayoff_eq_pathGeneration φ n (G.indicator (fun _ => 1)) 0 ω]
+    exact tsum_stateTreePathPayoff_marked_ne_zero_imp (ι := ι) (E := E) φ n G
+      (Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) 0 ω) hω
+  exact hprob.trans hmono
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
