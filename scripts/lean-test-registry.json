@@ -352,7 +352,7 @@
         "BranchProc.Asymptotics.tendsto_succ_quotientBlockCount_mul_scale_div"
       ]
     },
-    "BranchingProcessTest/Branching/MarkedEntranceLower.lean": {
+    "BranchingProcessTest/Branching/MarkedCorridorFirstMoment.lean": {
       "category": "required",
       "declarations": [
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_relativeMarkedPathCount_ge",
@@ -360,24 +360,26 @@
         "BranchProc.ProbabilityTheory.RandomWalk.restartedWindowFirstMoment_le"
       ]
     },
-    "BranchingProcessTest/Branching/MarkedEntranceMogulskii.lean": {
+    "BranchingProcessTest/Branching/MarkedCorridorMogulskii.lean": {
       "category": "required",
       "declarations": [
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.blockCoordinates_preimage_tailEntrance",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measure_pi_tailEntrance_eq_iidSequenceLaw_moving",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.exists_tailEntranceLower_of_partition",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedEntranceProbability_ge_floor_of_partition"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.blockCoordinates_preimage_shiftedCorridor",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measure_pi_shiftedCorridor_eq_iidSequenceLaw_moving",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.exists_shiftedCorridorProbability_ge_of_partition",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedCorridorProbability_ge_floor_of_partition"
       ]
     },
-    "BranchingProcessTest/Branching/MarkedEntranceProbability.lean": {
+    "BranchingProcessTest/Branching/MarkedCorridorProbability.lean": {
       "category": "required",
       "declarations": [
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedEntranceProbability_ge",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedEntranceProbability_ge_floor",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurableSet_tailEntrance_joint",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.sourceMarkedEntrance_eq_restartedWindows",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_relativeMarkedPathCount_ge_of_markedEntrance",
-        "BranchProc.ProbabilityTheory.iidSequenceLaw_measure_prefix_inter_blockShifted_ge"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedCorridorEvent",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurableSet_markedCorridorWindow",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurableSet_shiftedCorridor_joint",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurableSet_shiftedCorridor",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedCorridorEvent_eq_restartedWindows",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedCorridorProbability_ge",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_relativeMarkedPathCount_ge_of_markedCorridor",
+        "BranchProc.ProbabilityTheory.iidSequenceLaw_measure_blockPair_preimage_ge"
       ]
     },    "BranchingProcessTest/Branching/OptionalLineFiltration.lean": {
       "category": "required",

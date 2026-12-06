@@ -31,7 +31,7 @@ In `ProbabilityTheory.BranchingRandomWalk.Spine.Additive`:
   retaining every endpoint and ancestral reproductive observation.
 
 * `lintegral_relativeMarkedPathCount_ge` gives the matching lower exponential
-  bound for the restarted marked event, with terminal window, sibling budget
+  bound for the restarted marked event, with terminal window, sibling cutoff
   and floor restart, from the marked identity rather than an unmarked path
   probability.
 
@@ -257,7 +257,7 @@ Lemma 3.4, proof, pp. 9–10.
 
 The event consists of a spine history in the restarted windows `W_k` with
 restart `cutoff` (the floor-rounded time `p=⌊εa_n⌋` of the source), every
-ancestral relative sibling score at most `siblingBudget` (`ξ(w_j)≤δa_n`), and
+ancestral relative sibling score at most `siblingCutoff` (`ξ(w_j)≤δa_n`), and
 terminal position at least `terminalLower` (the reflected form of the
 source terminal window `V(w_n)≤(ε−θ)a_n`: with `X=-V` the marked many-to-one
 weight is `e^{ΣX}` and `ΣX≥terminalLower-x`). On this event the marked path
@@ -270,7 +270,7 @@ theorem lintegral_relativeMarkedPathCount_ge
     (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
     (hb : HasBoundaryNormalization φ μ) (x d : ℝ) (n cutoff : ℕ)
     (window : ℕ → Set ℝ) (hwindow : ∀ k, MeasurableSet (window k))
-    (terminalLower siblingBudget : ℝ)
+    (terminalLower siblingCutoff : ℝ)
     (hterminal : ∀ s : ℕ → ℝ × ℝ,
       Process.Path.InRestartedWindows cutoff window
           (ProbabilityTheory.RandomWalk.history n x (fun j => (s j).1)) →
@@ -281,18 +281,18 @@ theorem lintegral_relativeMarkedPathCount_ge
           {s : ℕ → ℝ × ℝ |
             Process.Path.InRestartedWindows cutoff window
               (ProbabilityTheory.RandomWalk.history n x (fun j => (s j).1)) ∧
-            ∀ j : Fin n, (s j).2 ≤ siblingBudget} ≤
+            ∀ j : Fin n, (s j).2 ≤ siblingCutoff} ≤
       ∫⁻ t, State.markedPathCount d (relativeSpinalWeight (ι := ι) realPotential) n
         (fun p => if Process.Path.InRestartedWindows cutoff window p.1 ∧
-            ∀ j : Fin n, p.2 j ≤ siblingBudget then 1 else 0) t
+            ∀ j : Fin n, p.2 j ≤ siblingCutoff then 1 else 0) t
         ∂State.treeKernel (offspringKernel φ μ) (some x) := by
   let E : Set (ℕ → ℝ × ℝ) :=
     {s | Process.Path.InRestartedWindows cutoff window
         (ProbabilityTheory.RandomWalk.history n x (fun j => (s j).1)) ∧
-      ∀ j : Fin n, (s j).2 ≤ siblingBudget}
+      ∀ j : Fin n, (s j).2 ≤ siblingCutoff}
   let F : (Fin (n + 1) → ℝ) × (Fin n → ℝ) → ℝ≥0∞ :=
     fun p => if Process.Path.InRestartedWindows cutoff window p.1 ∧
-      ∀ j : Fin n, p.2 j ≤ siblingBudget then 1 else 0
+      ∀ j : Fin n, p.2 j ≤ siblingCutoff then 1 else 0
   have hF : Measurable F := by
     dsimp only [F]
     have h1 : MeasurableSet {p : (Fin (n + 1) → ℝ) × (Fin n → ℝ) |
@@ -300,14 +300,14 @@ theorem lintegral_relativeMarkedPathCount_ge
       (Process.Path.measurableSet_inRestartedWindows cutoff window hwindow).preimage
         measurable_fst
     have h2 : MeasurableSet {p : (Fin (n + 1) → ℝ) × (Fin n → ℝ) |
-        ∀ j : Fin n, p.2 j ≤ siblingBudget} := by
+        ∀ j : Fin n, p.2 j ≤ siblingCutoff} := by
       rw [show {p : (Fin (n + 1) → ℝ) × (Fin n → ℝ) |
-            ∀ j : Fin n, p.2 j ≤ siblingBudget}
+            ∀ j : Fin n, p.2 j ≤ siblingCutoff}
           = ⋂ j : Fin n, {p : (Fin (n + 1) → ℝ) × (Fin n → ℝ) |
-              p.2 j ≤ siblingBudget} by ext p; simp]
+              p.2 j ≤ siblingCutoff} by ext p; simp]
       exact MeasurableSet.iInter fun j =>
         measurableSet_le (f := fun p : (Fin (n + 1) → ℝ) × (Fin n → ℝ) => p.2 j)
-          (by fun_prop) (g := fun _ : (Fin (n + 1) → ℝ) × (Fin n → ℝ) => siblingBudget)
+          (by fun_prop) (g := fun _ : (Fin (n + 1) → ℝ) × (Fin n → ℝ) => siblingCutoff)
           measurable_const
     exact Measurable.ite (h1.inter h2) measurable_const measurable_const
   have hE : MeasurableSet E := by
@@ -319,12 +319,12 @@ theorem lintegral_relativeMarkedPathCount_ge
         ((ProbabilityTheory.RandomWalk.history_measurable n x).comp
           (measurable_pi_iff.mpr fun j => measurable_fst.comp (measurable_pi_apply j)))
     have h2 : MeasurableSet {s : ℕ → ℝ × ℝ |
-        ∀ j : Fin n, (s j).2 ≤ siblingBudget} := by
-      rw [show {s : ℕ → ℝ × ℝ | ∀ j : Fin n, (s j).2 ≤ siblingBudget}
-          = ⋂ j : Fin n, {s : ℕ → ℝ × ℝ | (s j).2 ≤ siblingBudget} by ext s; simp]
+        ∀ j : Fin n, (s j).2 ≤ siblingCutoff} := by
+      rw [show {s : ℕ → ℝ × ℝ | ∀ j : Fin n, (s j).2 ≤ siblingCutoff}
+          = ⋂ j : Fin n, {s : ℕ → ℝ × ℝ | (s j).2 ≤ siblingCutoff} by ext s; simp]
       exact MeasurableSet.iInter fun j =>
         measurableSet_le (f := fun s : ℕ → ℝ × ℝ => (s j).2)
-          (by fun_prop) (g := fun _ : ℕ → ℝ × ℝ => siblingBudget) measurable_const
+          (by fun_prop) (g := fun _ : ℕ → ℝ × ℝ => siblingCutoff) measurable_const
     exact h1.inter h2
   have hF_eq : ∀ s : ℕ → ℝ × ℝ,
       F (ProbabilityTheory.RandomWalk.history n x (fun j => (s j).1),
@@ -334,13 +334,13 @@ theorem lintegral_relativeMarkedPathCount_ge
     · rw [Set.indicator_of_mem hs]
       have hs' : Process.Path.InRestartedWindows cutoff window
             (ProbabilityTheory.RandomWalk.history n x (fun j => (s j).1)) ∧
-          ∀ j : Fin n, (s j).2 ≤ siblingBudget := hs
+          ∀ j : Fin n, (s j).2 ≤ siblingCutoff := hs
       simp only [F]
       rw [ite_eq_left hs']
     · rw [Set.indicator_of_notMem hs]
       have hs' : ¬(Process.Path.InRestartedWindows cutoff window
             (ProbabilityTheory.RandomWalk.history n x (fun j => (s j).1)) ∧
-          ∀ j : Fin n, (s j).2 ≤ siblingBudget) := hs
+          ∀ j : Fin n, (s j).2 ≤ siblingCutoff) := hs
       simp only [F]
       rw [ite_eq_right hs']
   have hterm : ∀ s ∈ E, terminalLower - x ≤ ∑ j : Fin n, (s j).1 := by

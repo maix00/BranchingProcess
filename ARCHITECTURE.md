@@ -172,9 +172,8 @@ and affine callers reuse these declarations, without aliases.
 the additive state kernel under almost surely finite exponential family weight.
 Normalization implies this premise but is not required by the bridge itself.
 The canonical optional-line normal-subtree theorem remains the sole conditional
-law interface. This observation bridge does not yet prove Mallein v2 Lemma 3.4's
-conditional second-moment aggregate; the marked entrance probability at its
-floor restart is owned by `Spine/Additive/MarkedEntrance.lean` below.
+law interface. The marked corridor event at a restart is owned by
+`Spine/Additive/MarkedCorridor.lean` below.
 
 ## Full spinal events and actual count partitions
 
@@ -202,50 +201,29 @@ and instantiates the conditional count law with its concrete full-spine event.
 The finite-generation spine-density/MRCA aggregate and the full Mallein v2
 Lemma 3.4 lower bound remain separate open obligations.
 
-## Marked entrance at the floor restart
+## Marked corridor events at a restart
 
-`Spine/Additive/MarkedEntrance.lean` owns the source restart probability of
-B. Mallein, *N-branching random walk with α-stable spine*, arXiv:1503.03762v2,
-Lemma 3.4, p.10. It keeps the initial position `a` and the one-step increment
-box `[x,y]` as separate parameters, so the box is a box of increments rather
-than being tied to the corridor's initial height.
+`Spine/Additive/MarkedCorridor.lean` owns the marked corridor event: the
+corridor `lower k ≤ a + S_k ≤ upper k` for `k ≤ n`, a relative sibling-score
+cutoff `ξ ≤ c` at every strict ancestor, and the terminal window
+`terminalLower ≤ a + S_n`. The initial position `a` and the one-step increment
+window `[x,y]` are separate parameters, and the terminal window is realized
+inside `InRestartedWindows` through `markedCorridorWindow`. The restart
+estimate `markedCorridorProbability_ge` uses a lower bound `s` on each
+individual shifted corridor event `shiftedCorridor p n z`, not on a common
+intersection. `Sequence/IID/Blocks/Prefix.lean` supplies the independent-block
+section estimate `iidSequenceLaw_measure_blockPair_preimage_ge`.
 
-The source's `inf_z` over the restart position is represented by a uniform lower
-bound `s` on **each individual** shifted tail event
-`tailEntrance p n z`: the theorem concludes
-`ν([x,y]×(-∞,markBound])^p · s ≤ P(sourceMarkedEntrance)` from
-`s ≤ P(tailEntrance p n z)` for every `z ∈ [zL,zU]`. It does not ask for one
-event contained in all the shifted events; that event requires the corridor to
-be wider than the restart range and is empty otherwise, so it is strictly
-stronger than the source. `Sequence/IID/Blocks/Prefix.lean` supplies the
-supporting independent-block section estimate
-`iidSequenceLaw_measure_prefix_inter_blockShifted_ge`. The terminal window is a
-conjunct of the source event and is realized inside `InRestartedWindows` by
-`sourceMarkedWindow`. `markedEntranceProbability_ge_floor` records the actual
-source restart `p = ⌊ε a_n⌋`.
-
-The remaining analytic input for the printed numerical bound is the
-uniform-in-`z` Mogul'skiĭ small-deviation lower estimate, which supplies `s`;
-it is a separate statement and is not assumed as the conclusion. The
-second-moment MRCA aggregate and its Cauchy–Schwarz ratio remain open.
-
-`Spine/Additive/MarkedEntranceLower.lean` connects that input to the existing
-marked moving-corridor owner. `blockCoordinates_preimage_tailEntrance` and
-`measure_pi_tailEntrance_eq_iidSequenceLaw_moving` identify
-`tailEntrance p n z …` with `movingCorridorEndpointEvent` at clock offset `p`
-and the same mark threshold, so the shifted tail is not a second corridor
-framework. `exists_tailEntranceLower_of_partition` then instantiates the proved
-`Marked.exists_partitionLowerBound_of_stableDomain` finite-partition rate,
-obtaining a uniform-in-`z` lower bound `exp(∑ rate_j H_j/κ(aₙ))` for each
-individual shifted tail event. The exposed hypotheses are exactly the source's
-marked Mogul'skiĭ ones: divergent scale, `κ(aₙ)/H_j→0` (the `aₙ=o(n)`-type
-clock condition) and `κ(aₙ)·ν(ξ>thresholdₙ)→0` (the marked cutoff tail). The
-finite-cell containment is deterministic and kept explicit.
-`markedEntranceProbability_ge_floor_of_partition` composes that supply with
-`markedEntranceProbability_ge_floor`, giving the actual marked entrance lower
-bound at `p = ⌊ε aₙ⌋`. The remaining obligation is the deterministic choice of
-the finite cells and block partition for the concrete linear corridor; it is
-geometry, not a probabilistic hypothesis.
+`Spine/Additive/MarkedCorridorRate.lean` identifies `shiftedCorridor` with the
+existing `movingCorridorEndpointEvent` at clock offset `p` and the same cutoff
+(`blockCoordinates_preimage_shiftedCorridor`,
+`measure_pi_shiftedCorridor_eq_iidSequenceLaw_moving`), instantiates the proved
+`Marked.exists_partitionLowerBound_of_stableDomain` rate to obtain the
+uniform-in-`z` bound `exists_shiftedCorridorProbability_ge_of_partition`, and
+composes it with the restart estimate
+(`markedCorridorProbability_ge_floor_of_partition`). The exposed hypotheses are
+the marked Mogul'skiĭ ones: divergent scale, `κ(aₙ)/H_j→0` and
+`κ(aₙ)·ν(ξ>cutoffₙ)→0`; finite-cell containment stays explicit.
 
 
 The same `Spine/Tilted/RelativeWeight.lean` observation owner distinguishes the

@@ -1,0 +1,49 @@
+module
+
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedCorridor
+
+open BranchProc
+
+@[expose] public section
+
+open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive
+open scoped _root_.ENNReal _root_.Classical
+
+/-- The restart estimate applies non-vacuously to the Dirac law at the increment
+`(1,0)`: initial position `0`, one-step window `[1,1] × (-∞,0]`, restart range
+`[1,1]`, corridor `[-1,10]`, terminal window `0`, `p = 1` and `n = 1`. The
+shifted corridor event is the whole space, so the per-restart lower bound
+`s = 1` is available. -/
+example :
+    (Measure.dirac ((1 : ℝ), (0 : ℝ)) (oneStepWindow 1 1 0)) ^ 1 * 1 ≤
+      iidSequenceLaw (Measure.dirac ((1 : ℝ), (0 : ℝ)))
+        (markedCorridorEvent 1 0 0 0 (fun _ => (-1 : ℝ)) (fun _ => (10 : ℝ))) := by
+  refine markedCorridorProbability_ge (ν := Measure.dirac ((1 : ℝ), (0 : ℝ)))
+    (a := 0) (x := 1) (y := 1) (stepCutoff := 0) (zL := 1) (zU := 1)
+    (terminalLower := 0) (siblingCutoff := 0) (p := 1) (n := 1) ?_ ?_ _ _ ?_ ?_ (1 : ℝ≥0∞) ?_
+  · norm_num
+  · norm_num
+  · intro k hk
+    interval_cases k <;>
+      refine Set.Icc_subset_Icc ?_ ?_ <;> norm_num
+  · refine Set.Icc_subset_Icc ?_ ?_ <;> norm_num
+  · intro z hz
+    simp only [Set.mem_Icc] at hz
+    obtain rfl : z = 1 := le_antisymm hz.2 hz.1
+    have huniv :
+        shiftedCorridor 1 1 1 0 0 (fun _ => (-1 : ℝ)) (fun _ => (10 : ℝ)) = Set.univ := by
+      ext t
+      simp [shiftedCorridor, blockPartialSum, AdditivePath.displacement]
+    rw [huniv, measure_univ]
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedCorridorEvent
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurableSet_markedCorridorWindow
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurableSet_shiftedCorridor_joint
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurableSet_shiftedCorridor
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedCorridorEvent_eq_restartedWindows
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedCorridorProbability_ge
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_relativeMarkedPathCount_ge_of_markedCorridor
+#print axioms BranchProc.ProbabilityTheory.iidSequenceLaw_measure_blockPair_preimage_ge
