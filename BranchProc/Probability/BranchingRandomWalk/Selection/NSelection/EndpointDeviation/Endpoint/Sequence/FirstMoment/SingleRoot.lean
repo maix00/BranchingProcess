@@ -31,10 +31,10 @@ In `ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
 
 No finite cross-child weight, positive exponential leftmost moment, fourth
 leftmost moment or uniform-in-time endpoint limit is assumed or concluded.
-The same pre-sampled restart, stopping-time continuation and first-moment
-failure truncation are used as in Wang Yiyang, *Asymptotic Speed of the
+The pre-sampled restart and stopping-time continuation build on Wang Yiyang, *Asymptotic Speed of the
 N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
-Chapter 4, Theorems 1.1–1.2. The growth exponent and split budget are chosen
+March 24, 2026 version, Theorems 1.1–1.2. The first-moment failure truncation is a
+subsequent AI-developed refinement. The growth exponent and split budget are chosen
 for each positive error tolerance. The continuation uses the positive-start
 weak-tail `L¹` theorem uniformly over the deterministic remaining-time window.
 The tail condition is B. Mallein, *N-branching random walk with α-stable spine*,
@@ -122,7 +122,7 @@ private lemma eventually_singleRootMean_div_log_le
 
 /-- Single-root `L¹` endpoint limit at logarithmic-cube time, using Mallein's
 weak tail and the original leftmost positive first moment. This is the
-`a=0` strengthening of Wang Yiyang, Chapter 4, Theorem 1.1. -/
+`a=0` strengthening of Wang Yiyang, March 24, 2026 version, Theorem 1.1. -/
 theorem tendsto_eLpNorm_one_singleRootEndpointMinimum_div_sub_of_spinalWeightTail
     (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
     (hnonempty : L.raw nonemptySupport = 1)

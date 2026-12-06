@@ -37,9 +37,10 @@ the same pre-sampled restart uses an arbitrarily small entrance budget and
 the positive-start mean bound uniformly in its remaining-horizon window. Negative tails use the original
 exponential weight bound. The generic first-moment convergence criterion
 then completes the limit without finite cross weight or a fourth moment.
-This is the weak-tail strengthening of Wang Yiyang, *Asymptotic Speed of the
+This is a subsequent AI-developed weak-tail L¹ extension of the original centered L²
+result of Wang Yiyang, *Asymptotic Speed of the
 N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
-Chapter 4, Theorem 1.1, using B. Mallein, *N-branching random walk with
+March 24, 2026 version, Theorem 1.1, using B. Mallein, *N-branching random walk with
 α-stable spine*, Theorem 1.1 condition (1.9), arXiv:1503.03762v2.
 -/
 
@@ -56,7 +57,7 @@ noncomputable local instance (m : ℕ) : LinearOrder (RootIndexed.TreeNode (Fin 
 
 set_option backward.isDefEq.respectTransparency false
 
-/-- The weak-tail `L¹` strengthening of Wang Yiyang, Chapter 4, Theorem 1.1,
+/-- The weak-tail `L¹` strengthening of Wang Yiyang, March 24, 2026 version, Theorem 1.1,
 for all initial exponents `0≤a≤1`, including one root and full capacity. Only `E[Y⁺]`
 is assumed for the leftmost child; the reproductive assumption is precisely
 Mallein's Theorem 1.1 (1.9), arXiv:1503.03762v2. -/

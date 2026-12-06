@@ -33,10 +33,11 @@ namespace BranchProc
 
 The proof uses the positive affine normalization in B. Jaffuel, “The critical
 barrier for the survival of branching random walk with absorption,” AIHP 48
-(2012), §1 p. 990, DOI 10.1214/11-AIHP453, then the centered first-moment speed
-proof of WANG Yiyang, *Asymptotic Speed of the N-Branching Random Walk with
-Infinite Offspring* (unpublished Fudan University dissertation, 2026), Chapter 4
-and Appendix A.3, with B. Mallein's weak condition (1.9), arXiv:1503.03762v2.
+(2012), §1 p. 990, DOI 10.1214/11-AIHP453, then the subsequent AI-developed first-moment speed
+extension of the original result of WANG Yiyang, *Asymptotic Speed of the N-Branching Random Walk with
+Infinite Offspring* (unpublished Fudan University dissertation, 2026), March 24, 2026
+version, Theorem 1.2
+with B. Mallein's weak condition (1.9), arXiv:1503.03762v2.
 This is a finite-variance theorem, not the full stable-spine speed theorem.
 -/
 

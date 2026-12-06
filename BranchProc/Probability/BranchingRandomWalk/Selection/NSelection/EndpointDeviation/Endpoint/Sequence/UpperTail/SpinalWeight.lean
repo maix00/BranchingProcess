@@ -62,7 +62,7 @@ first-`N` endpoint upper tail under the weak reproductive assumption. See
 B. Mallein, *N-branching random walk with α-stable spine*, proofs of Lemmas 3.4
 and 4.8 (arXiv:1503.03762v2), and Wang Yiyang, *Asymptotic Speed of the
 N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
-Chapter 3, Lemma 3.15, and Chapter 4, proof of Theorem 1.1. -/
+Chapter 3, Lemma 3.15, and March 24, 2026 version, proof of Theorem 1.1. -/
 theorem eventually_measure_endpointMinimum_gt_le_affineBudget_of_spinalWeightTail
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hboundary : HasBoundaryNormalization realPotential μ)

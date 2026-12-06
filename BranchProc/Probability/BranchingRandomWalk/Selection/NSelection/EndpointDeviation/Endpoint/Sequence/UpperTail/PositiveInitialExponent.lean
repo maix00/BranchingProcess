@@ -36,7 +36,7 @@ namespace BranchProc
 
 This is the positive-exponent case of the endpoint upper-tail estimate in
 Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite
-Offspring* (Fudan University, 2026), Chapter 4, proof of Theorem 1.1.
+Offspring* (Fudan University, 2026), March 24, 2026 version, proof of Theorem 1.1.
 -/
 
 @[expose] public section
@@ -56,7 +56,7 @@ weak reproductive condition (1.9). The strict logarithmic margins instantiate
 the cutoff-moment argument of B. Mallein, *N-branching random walk with
 α-stable spine*, Lemma 3.4, arXiv:1503.03762v2, on the endpoint scales of
 Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite
-Offspring* (Fudan University, 2026), Chapter 4, Theorem 1.1. -/
+Offspring* (Fudan University, 2026), March 24, 2026 version, Theorem 1.1. -/
 theorem eventually_countableRootEndpointMinimum_ge_le_polynomial_of_spinalWeightTail
     {N H : ℕ → ℕ} (hN : Tendsto N atTop atTop)
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
@@ -87,7 +87,7 @@ theorem eventually_countableRootEndpointMinimum_ge_le_polynomial_of_spinalWeight
 
 /-- The case $0<a<1$ of the upper-tail estimate in Wang Yiyang's
 *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*
-(Fudan University, 2026), Chapter 4, proof of Theorem 1.1. -/
+(Fudan University, 2026), March 24, 2026 version, proof of Theorem 1.1. -/
 theorem eventually_countableRootEndpointMinimum_ge_le_polynomial_of_initialExponent
     {N H : ℕ → ℕ} (hN : Tendsto N atTop atTop)
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]

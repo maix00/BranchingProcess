@@ -46,7 +46,7 @@ namespace BranchProc
 
 This is the stopped branching, initial-population comparison, and spatial
 translation in Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk
-with Infinite Offspring* (Fudan University, 2026), Chapter 4, Theorem 1.1
+with Infinite Offspring* (Fudan University, 2026), March 24, 2026 version, Theorem 1.1
 for $a=0$, and Theorem 1.2 for the endpoint at the reset location.
 -/
 

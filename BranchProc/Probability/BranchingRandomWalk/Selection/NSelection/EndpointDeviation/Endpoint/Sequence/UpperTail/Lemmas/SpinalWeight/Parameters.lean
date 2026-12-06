@@ -28,7 +28,7 @@ namespace BranchProc
 
 This is the numerical assembly for the finite-variance weak-tail extension
 of Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite
-Offspring* (Fudan University, 2026), Chapter 4, Theorem 1.1, using the cutoff
+Offspring* (Fudan University, 2026), March 24, 2026 version, Theorem 1.1, using the cutoff
 moments of B. Mallein, *N-branching random walk with α-stable spine*, Lemma 3.4,
 arXiv:1503.03762v2. The construction uses `w=1-2ε`, lower offset `A-ε`,
 and errors of order `ε²`, leaving strictly positive root and capacity margins.

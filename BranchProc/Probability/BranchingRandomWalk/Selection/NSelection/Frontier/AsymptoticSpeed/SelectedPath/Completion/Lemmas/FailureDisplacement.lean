@@ -36,7 +36,7 @@ namespace BranchProc
 
 This is the single-cycle transform in Wang Yiyang, *Asymptotic Speed of the
 N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
-Chapter 4, Theorem 1.1 at $a=0$.
+March 24, 2026 version, Theorem 1.1 at $a=0$.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.BranchProc.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory

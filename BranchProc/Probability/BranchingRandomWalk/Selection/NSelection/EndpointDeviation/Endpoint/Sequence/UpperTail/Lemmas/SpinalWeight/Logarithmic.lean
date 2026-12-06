@@ -28,7 +28,7 @@ namespace BranchProc
 This specializes the cutoff moment bound of B. Mallein, *N-branching random
 walk with α-stable spine*, Lemma 3.4, arXiv:1503.03762v2, to the logarithmic
 endpoint scales of Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk
-with Infinite Offspring* (Fudan University, 2026), Chapter 4, Theorem 1.1.
+with Infinite Offspring* (Fudan University, 2026), March 24, 2026 version, Theorem 1.1.
 Generic floor-product, power, logarithm and finite-exponential-sum limits are
 used directly from their analysis owners.
 -/

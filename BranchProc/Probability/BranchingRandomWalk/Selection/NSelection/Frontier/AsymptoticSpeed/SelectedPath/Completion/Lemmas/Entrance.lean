@@ -66,7 +66,7 @@ namespace BranchProc
 
 This is the bounded-growth contribution to the entrance estimate in Wang
 Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*
-(Fudan University, 2026), Chapter 4, Theorem 1.1 at $a=0$.
+(Fudan University, 2026), March 24, 2026 version, Theorem 1.1 at $a=0$.
 -/
 
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.Lemmas

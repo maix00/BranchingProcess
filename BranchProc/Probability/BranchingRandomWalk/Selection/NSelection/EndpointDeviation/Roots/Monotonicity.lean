@@ -450,7 +450,7 @@ private lemma measure_firstNSelectedEndpointBelow_eq_range
 zero-position roots increases the endpoint sublevel probability. This is the
 initial-population comparison used in the $a=1$ case of Wang Yiyang's
 *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*
-(Fudan University, 2026), Chapter 4, Theorem 1.1. -/
+(Fudan University, 2026), March 24, 2026 version, Theorem 1.1. -/
 theorem measure_countableRootEndpointMinimum_le_mono_roots
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hb : HasBoundaryNormalization realPotential μ) (hne : μ nonemptySupport = 1)

@@ -26,7 +26,8 @@ namespace BranchProc
 
 This is the first-moment closure of Wang Yiyang, *Asymptotic Speed of the
 N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
-Appendix A.3. The generic convergence criterion is owned by
+March 24, 2026 version, Theorem 1.1 (subsequent AI-developed first-moment extension). The
+generic convergence criterion is owned by
 `Probability.MeasureTheory.Convergence.FirstMoment.FromTails`.
 -/
 

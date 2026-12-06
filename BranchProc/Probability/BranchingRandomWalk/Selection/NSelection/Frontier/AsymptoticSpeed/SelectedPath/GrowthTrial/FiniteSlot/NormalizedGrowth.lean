@@ -32,7 +32,7 @@ namespace BranchProc
 
 This gives the bounded-offspring case of the population limit used in Wang
 Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite
-Offspring* (Fudan University, 2026), Chapter 4, Theorem 1.1 for $a=0$.
+Offspring* (Fudan University, 2026), March 24, 2026 version, Theorem 1.1 for $a=0$.
 For the bounded-offspring implication of the Kesten--Stigum theorem, see
 Russell Lyons and Yuval Peres, *Probability on Trees and Networks*,
 Section 12.2, Kesten--Stigum theorem (iii) implies (ii),

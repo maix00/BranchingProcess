@@ -28,7 +28,8 @@ violating sequence of remaining horizons. It proves a uniform deterministic
 mean bound; it does not assert uniform sample-path convergence.
 It is the remaining-horizon step of Wang Yiyang, *Asymptotic Speed of the
 N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
-Appendix A.3, Theorem 1.2′, under Mallein's weak reproductive condition
+March 24, 2026 version, Theorem 1.2 (subsequent AI-developed first-moment extension),
+under Mallein's weak reproductive condition
 (Theorem 1.1 (1.9), arXiv:1503.03762v2).
 -/
 

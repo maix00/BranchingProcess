@@ -31,9 +31,10 @@ namespace BranchProc
   and the leftmost first moment, $v_N(\log N)^2\to\pi^2\sigma^2/2$.
   Finite cross-child weight and a logarithmic square moment are unnecessary.
 
-This is the first-moment speed formula of Wang Yiyang, *Asymptotic Speed of the N-Branching
-Random Walk with Infinite Offspring* (Fudan University, 2026), Appendix A.3,
-Theorem 1.2′, with the reproductive assumption weakened to B. Mallein,
+This is the subsequent AI-developed first-moment extension of the speed formula of Wang
+Yiyang, *Asymptotic Speed of the N-Branching
+Random Walk with Infinite Offspring* (Fudan University, 2026), March 24, 2026 version,
+Theorem 1.2, with the reproductive assumption weakened to B. Mallein,
 *N-branching random walk with α-stable spine*, Theorem 1.1, condition (1.9),
 arXiv:1503.03762v2, in the reflected finite-variance setting.
 -/
@@ -52,9 +53,10 @@ noncomputable local instance (m : ℕ) : LinearOrder (RootIndexed.TreeNode (Fin 
 
 /-- Common almost-sure and `L¹` speed and its logarithmic asymptotic under
 Mallein's weak reproductive tail (Theorem 1.1, condition (1.9),
-arXiv:1503.03762v2), by the first-moment block comparisons of Wang Yiyang,
+arXiv:1503.03762v2), by subsequent AI-developed first-moment refinements of the block
+comparisons of Wang Yiyang,
 *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*
-(Fudan University, 2026), Chapter 4, Theorem 1.2. -/
+(Fudan University, 2026), March 24, 2026 version, Theorem 1.2. -/
 theorem exists_speed_with_logSq_limit
     (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
     (hnonempty : L.raw nonemptySupport = 1)

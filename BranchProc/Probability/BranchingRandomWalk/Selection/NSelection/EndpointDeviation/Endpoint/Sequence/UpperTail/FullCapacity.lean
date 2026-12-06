@@ -29,7 +29,7 @@ namespace BranchProc
 
 This is the root-monotonicity extension to `a=1` in Wang Yiyang,
 *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*
-(Fudan University, 2026), Chapter 4, proof of Theorem 1.1, with the
+(Fudan University, 2026), March 24, 2026 version, proof of Theorem 1.1, with the
 reproductive assumption weakened to B. Mallein, *N-branching random walk
 with α-stable spine*, Theorem 1.1 condition (1.9), arXiv:1503.03762v2.
 The subcapacity case is called directly, without a separate corridor proof.
@@ -46,7 +46,7 @@ open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 noncomputable local instance (m : ℕ) : LinearOrder (RootIndexed.TreeNode (Fin m) ℕ) :=
   RootIndexed.addressLinearOrder (Fin m) ℕ
 
-/-- The `a=1` extension of Wang Yiyang, Chapter 4, Theorem 1.1, under
+/-- The `a=1` extension of Wang Yiyang, March 24, 2026 version, Theorem 1.1, under
 Mallein's weak reproductive condition (Theorem 1.1 (1.9), arXiv:1503.03762v2),
 by comparison with `⌊N^b⌋` roots for `b<1` arbitrarily close to one. -/
 private lemma fullCapacityUpperTail
@@ -122,7 +122,7 @@ private lemma fullCapacityUpperTail
 /-- Under nonempty offspring, the positive-initial-exponent upper tail is
 uniformly stated for the closed range `0<a≤1`. The open range calls the
 original weak-tail corridor result; full capacity uses root monotonicity.
-This is Wang Yiyang, Chapter 4, Theorem 1.1, with Mallein's condition (1.9)
+This is Wang Yiyang, March 24, 2026 version, Theorem 1.1, with Mallein's condition (1.9)
 (Theorem 1.1, arXiv:1503.03762v2). -/
 theorem eventually_countableRootEndpointMinimum_ge_le_polynomial_of_positiveExponent
     {N H : ℕ → ℕ} (hN : Tendsto N atTop atTop)
