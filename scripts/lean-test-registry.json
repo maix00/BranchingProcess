@@ -360,6 +360,15 @@
         "BranchProc.ProbabilityTheory.RandomWalk.restartedWindowFirstMoment_le"
       ]
     },
+    "BranchingProcessTest/Branching/MarkedEntranceMogulskii.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.blockCoordinates_preimage_tailEntrance",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measure_pi_tailEntrance_eq_iidSequenceLaw_moving",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.exists_tailEntranceLower_of_partition",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedEntranceProbability_ge_floor_of_partition"
+      ]
+    },
     "BranchingProcessTest/Branching/MarkedEntranceProbability.lean": {
       "category": "required",
       "declarations": [

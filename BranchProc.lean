@@ -725,6 +725,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.La
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Transition
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.PathLaw
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedEntrance
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedEntranceLower
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedPaths
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.StateKernel
 public import BranchProc.Probability.BranchingRandomWalk.Spine.FirstPassage

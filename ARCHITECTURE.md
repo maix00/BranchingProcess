@@ -229,6 +229,24 @@ uniform-in-`z` Mogul'skiĭ small-deviation lower estimate, which supplies `s`;
 it is a separate statement and is not assumed as the conclusion. The
 second-moment MRCA aggregate and its Cauchy–Schwarz ratio remain open.
 
+`Spine/Additive/MarkedEntranceLower.lean` connects that input to the existing
+marked moving-corridor owner. `blockCoordinates_preimage_tailEntrance` and
+`measure_pi_tailEntrance_eq_iidSequenceLaw_moving` identify
+`tailEntrance p n z …` with `movingCorridorEndpointEvent` at clock offset `p`
+and the same mark threshold, so the shifted tail is not a second corridor
+framework. `exists_tailEntranceLower_of_partition` then instantiates the proved
+`Marked.exists_partitionLowerBound_of_stableDomain` finite-partition rate,
+obtaining a uniform-in-`z` lower bound `exp(∑ rate_j H_j/κ(aₙ))` for each
+individual shifted tail event. The exposed hypotheses are exactly the source's
+marked Mogul'skiĭ ones: divergent scale, `κ(aₙ)/H_j→0` (the `aₙ=o(n)`-type
+clock condition) and `κ(aₙ)·ν(ξ>thresholdₙ)→0` (the marked cutoff tail). The
+finite-cell containment is deterministic and kept explicit.
+`markedEntranceProbability_ge_floor_of_partition` composes that supply with
+`markedEntranceProbability_ge_floor`, giving the actual marked entrance lower
+bound at `p = ⌊ε aₙ⌋`. The remaining obligation is the deterministic choice of
+the finite cells and block partition for the concrete linear corridor; it is
+geometry, not a probabilistic hypothesis.
+
 
 The same `Spine/Tilted/RelativeWeight.lean` observation owner distinguishes the
 siblings-only relative sum S from the all-family log score B: on present
