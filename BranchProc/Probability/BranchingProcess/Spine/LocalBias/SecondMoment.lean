@@ -6,6 +6,7 @@ Authors: WANG Yiyang
 module
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.ManyToOne
 public import BranchProc.MeasureTheory.Integral.Moments.FiniteSum
+public import BranchProc.Probability.MeasureTheory.Moments.PaleyZygmund
 public import BranchProc.Combinatorics.UlamHarris.Line.RayBoundary
 
 namespace BranchProc
@@ -24,6 +25,9 @@ namespace BranchProc
   replaces the sibling sum by its finite-bin bound: if each `Λ(k)` is at most
   `bound k` on `g(w_n,T) ≠ 0`, then
   `E[C²] ≤ D (1 + Σ_(k<n) bound k) E_hat[g(w_n,T)]`.
+* `BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measure_generationPayoff_ne_zero_ge_of_spinal_mrca`
+  adds a first-moment lower bound `a ≤ E[C]` and concludes
+  `a² / (D (1 + Σ bound) E_hat[A]) ≤ P(C ≠ 0)` by Paley--Zygmund.
 
 The only probabilistic assumptions are the original Markov offspring kernel
 and the existing admissible local family bias. Infinite offspring, unbounded
@@ -237,6 +241,54 @@ theorem lintegral_generationPayoff_sq_le_spinal_mrca_aggregated
     _ = D * ((1 + ∑ k ∈ Finset.range n, bound k) *
           ∫⁻ t, A t ∂treeKernel Q B hB (some (Sum.inr s))) := by
         ring
+
+/-- Survival lower bound for the generation-`n` payoff: a first-moment lower
+bound and the aggregated spinal MRCA second moment give
+`a^2 / second <= P(C != 0)` with `second = D (1 + sum bound) integral A`.
+This is the Paley-Zygmund step of the sparse-survival lower bound. -/
+theorem measure_generationPayoff_ne_zero_ge_of_spinal_mrca
+    {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]
+    [Countable ι] [MeasurableSingletonClass ι]
+    (Q : Kernel S (Step ι S)) [IsMarkovKernel Q]
+    (B : LocalBias S ι) (hB : B.IsAdmissible Q) (s : B.domain)
+    (defaultChild : ι) (n : ℕ)
+    (g : List ι → (List ι → Option S) → ℝ≥0∞)
+    (hg : ∀ u, Measurable[State.treeFiltration u.length] (g u))
+    (hdepth : ∀ t u, g u t ≠ 0 → u.length = n)
+    (hunit : ∀ u t, g u t ≤ 1) (D : ℝ≥0∞)
+    (hbudget : ∀ᵐ t ∂State.treeKernel Q (some s.1), ∀ u, g u t ≠ 0 →
+      1 ≤ D * addressWeight B u.length u.get (State.treeHistory u.length t))
+    (hmeas : Measurable (fun t => ∑' u, g u t))
+    (bound : ℕ → ℝ≥0∞)
+    (hbound : ∀ k < n, ∀ t : List ι → Option (S ⊕ B.domain),
+      g (List.ofFn (spinePrefix defaultChild t n))
+        (fun u => (t u).map (Sum.elim id Subtype.val)) ≠ 0 →
+      (∑' i : ι, if i ≠ spineRay defaultChild t k then
+        ∑' v : List ι, g ((List.ofFn (spinePrefix defaultChild t k) ++ [i]) ++ v)
+          (fun u => (t u).map (Sum.elim id Subtype.val)) else 0) ≤ bound k)
+    (a : ℝ≥0∞)
+    (hfirst : a ≤ ∫⁻ t, ∑' u, g u t ∂State.treeKernel Q (some s.1))
+    (hb : 0 < D * ((1 + ∑ k ∈ Finset.range n, bound k) *
+      ∫⁻ t, g (List.ofFn (spinePrefix defaultChild t n))
+        (fun u => (t u).map (Sum.elim id Subtype.val))
+        ∂treeKernel Q B hB (some (Sum.inr s))))
+    (hb_top : D * ((1 + ∑ k ∈ Finset.range n, bound k) *
+      ∫⁻ t, g (List.ofFn (spinePrefix defaultChild t n))
+        (fun u => (t u).map (Sum.elim id Subtype.val))
+        ∂treeKernel Q B hB (some (Sum.inr s))) ≠ ∞) :
+    a ^ 2 / (D * ((1 + ∑ k ∈ Finset.range n, bound k) *
+      ∫⁻ t, g (List.ofFn (spinePrefix defaultChild t n))
+        (fun u => (t u).map (Sum.elim id Subtype.val))
+        ∂treeKernel Q B hB (some (Sum.inr s)))) ≤
+      State.treeKernel Q (some s.1) {t | (∑' u, g u t) ≠ 0} := by
+  let b : ℝ≥0∞ := D * ((1 + ∑ k ∈ Finset.range n, bound k) *
+    ∫⁻ t, g (List.ofFn (spinePrefix defaultChild t n))
+      (fun u => (t u).map (Sum.elim id Subtype.val))
+      ∂treeKernel Q B hB (some (Sum.inr s)))
+  have hsecond := lintegral_generationPayoff_sq_le_spinal_mrca_aggregated Q B hB s
+    defaultChild n g hg hdepth hunit D hbudget bound hbound
+  exact sq_div_le_measure_ne_zero_of_first_moment_ge (State.treeKernel Q (some s.1))
+    (fun t => ∑' u, g u t) hmeas a b hfirst hsecond hb hb_top
 
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias
 end
