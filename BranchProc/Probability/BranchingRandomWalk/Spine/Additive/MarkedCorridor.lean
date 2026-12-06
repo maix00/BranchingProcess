@@ -11,6 +11,7 @@ public import BranchProc.Probability.Sequence.IID.Blocks.Prefix
 public import BranchProc.Probability.Sequence.Filtration
 public import BranchProc.Probability.MeasureTheory.Moments.PaleyZygmund
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Spinal
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Observation.Immigration
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Mass
 
 namespace BranchProc
@@ -1430,6 +1431,34 @@ theorem ae_endpoint_density_budget_tilted
     rfl
   exact endpoint_density_budget_tree
     (fun v => (t v).map (Sum.elim id Subtype.val)) u y U herase_root hpresent hy hle'
+
+/-- The spine-sibling finite sum of the envelope is exactly the first-normal-root
+sum of the payoff, for any payoff supported on generation `n` whose nonzero
+addresses have surviving ancestors.
+
+This is the reindexing `tsum_normalEntrance_eq_spineSiblings`: the first normal
+roots are the present first departures from the distinguished ray, so the split
+over generations `k < n` and off-spine children is the same family as the first
+normal roots. The `spinePrefix`-form of the addresses is converted using the
+supplied identification with the lineage prefixes of the ray. -/
+theorem tsum_spineSibling_eq_normalRoot {ι : Type*} [MeasurableSpace ι] [Countable ι]
+    (n : ℕ) (t : List ι → Option (ℝ ⊕
+      (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight).domain))
+    (defaultChild : ι) (f : ℕ → ι)
+    (hc : BranchingProcess.Spine.distinguishedNodes t =
+      Set.range (Combinatorics.UlamHarris.lineagePrefix f))
+    (hprefix : ∀ k, List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) =
+      Combinatorics.UlamHarris.lineagePrefix f k)
+    (g : List ι → ℝ≥0∞)
+    (hgs : ∀ u, g u ≠ 0 → ∀ k, survive t (u.take k))
+    (hgd : ∀ u, g u ≠ 0 → u.length ≤ n) :
+    (∑ k ∈ Finset.range n, ∑' i : ι, if i ≠ f k then
+        g (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) ++ [i]) else 0)
+      = ∑' u : Combinatorics.UlamHarris.RootIndexed.Line.firstEntrance
+          {u : Unit × List ι | ∃ y, t u.2 = some (Sum.inl y)}, g u.1.2 := by
+  simp only [hprefix]
+  rw [← BranchingProcess.Spine.tsum_normalEntrance_eq_spineSiblings t f hc n g hgs hgd]
+
 
 /-- The spine payoff factor of an off-diagonal term is at most one, so the
 product with the sibling sum is dominated by the sibling sum alone. -/
