@@ -6,6 +6,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.StableUpp
 
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Crossing
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.ChildContinuation
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.ChildPairs
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.FamilySelection
 
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.SpinalWeightTail
