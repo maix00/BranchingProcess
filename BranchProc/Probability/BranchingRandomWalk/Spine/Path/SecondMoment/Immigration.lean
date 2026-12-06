@@ -314,8 +314,9 @@ theorem sum_range_expWeight_le_of_min (n : ℕ) (U R Lmin : ℝ) (L : ℕ → �
         rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one, mul_comm]
 
 /-- The realized first-normal-root payoff sum is finite, uniformly in the tree:
-with depth profile at most one and a nonnegative lower corridor, it is bounded by
-`n · exp (U + R)`.
+with depth profile at most one and a lower corridor bounded below by `Lmin` on the
+`n` split generations, it is bounded by `n · exp (U - Lmin + R)`. The lower
+corridor is not required to be nonnegative.
 
 This is the coarse finite moment that the MRCA envelope needs, obtained from the
 exact sibling cutoffs alone. -/
