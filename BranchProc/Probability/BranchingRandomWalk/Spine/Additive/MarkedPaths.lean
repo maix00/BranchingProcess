@@ -35,7 +35,9 @@ In `ProbabilityTheory.BranchingRandomWalk.Spine.Additive`:
   and floor restart, from the marked identity rather than an unmarked path
   probability.
 
-* `markedPathCount_statePayoff` recovers the existing BRW `pathGeneration`
+* `markedPathCount_statePayoff` recovers the existing BRW `pathGeneration`;
+`lintegral_markedPathCount_eq_lintegral_pathGeneration` transfers its first
+moment to the offspring-field `pathGeneration` integral
   when the payoff ignores the family marks, pointwise without probability premises.
 * `lintegral_markedPathCount_le_pathGeneration` removes reproductive restrictions
   dominated by a measurable state-path payoff before ordinary-subtree averaging.
@@ -391,6 +393,42 @@ theorem lintegral_relativeMarkedPathCount_ge
           apply lintegral_congr
           intro s
           rfl
+
+/-- The marked-path first moment, with a history-only test, equals the
+`pathGeneration` first moment under the offspring field law. This is the
+bridge between the marked entrance bound and the spinal second-moment
+theorem, whose payoff is stated as `pathGeneration`. -/
+theorem lintegral_markedPathCount_eq_lintegral_pathGeneration
+    {ι X M : Type*} [Countable ι] [MeasurableSpace ι]
+    [MeasurableSingletonClass ι] [MeasurableSpace X] [MeasurableSpace M]
+    (φ : Potential X) (μ : Measure (Step ι X)) [IsProbabilityMeasure μ]
+    (n : ℕ) (d : ℝ) (F : (Fin (n + 1) → ℝ) → ℝ≥0∞) (hF : Measurable F)
+    (mark : Step ι ℝ × ι → M)
+    (hm : ∀ i, Measurable (fun ξ : Step ι ℝ => mark (ξ, i))) :
+    (∫⁻ t, State.markedPathCount d mark n (fun (history, _) => F history) t
+        ∂State.treeKernel (offspringKernel φ μ) (some d)) =
+      ∫⁻ ω, pathGeneration φ n F d ω ∂offspringFieldLaw μ := by
+  have hupd : Measurable (Function.uncurry (fun y (e : X) => y + φ e)) :=
+    measurable_fst.add (φ.measurable_toFun.comp measurable_snd)
+  have hc : Measurable (State.markedPathCount d mark n (fun (history, _) => F history)) :=
+    (State.markedPathCount_measurable d mark hm n (hF.comp measurable_fst)).mono
+      (State.treeFiltration.le n) le_rfl
+  have hst : Measurable (Combinatorics.Branching.stateTree (α := ι)
+      (fun y (e : X) => y + φ e) d) := by
+    have h := Combinatorics.Branching.stateTree_measurable (α := ι)
+      (fun y (e : X) => y + φ e) hupd
+    have hp : Measurable
+        (fun a : Combinatorics.Branching.StepField ι X => (d, a)) :=
+      measurable_const.prodMk measurable_id
+    exact h.comp hp
+  change (∫⁻ t, State.markedPathCount d mark n (fun (history, _) => F history) t
+      ∂State.treeKernel (BranchingProcess.offspringStateKernel
+        (fun y (e : X) => y + φ e) hupd (Kernel.const ℝ μ)) (some d)) =
+    ∫⁻ ω, pathGeneration φ n F d ω ∂offspringFieldLaw μ
+  rw [← BranchProc.ProbabilityTheory.BranchingProcess.State.map_stateTree_offspringFieldLaw
+    μ (fun y (e : X) => y + φ e) hupd d]
+  rw [lintegral_map hc hst]
+  exact lintegral_congr fun ω => markedPathCount_statePayoff φ d d mark n F ω
 
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 end
