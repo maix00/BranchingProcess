@@ -833,6 +833,52 @@ theorem lintegral_stateTreePathPayoff_spinePrefix_le_one
     _ = 1 := by
       rw [lintegral_one, measure_univ]
 
+/-- The tree-level payoff of the **real `ξ`-cutoff count**: the restarted
+corridor and the per-generation relative-spine weight `ξ` recovered from the
+state tree's parent/child position differences. The survival guard
+`survive t u` is applied here, so the default `d` never fakes a surviving
+path; the address sum is the marked `State.markedPathCount`.
+
+`ξ = log (1 + Σ_(j ≠ selected) exp (V child - V sibling))`, i.e. the
+`log (1 + exp R)` form, **not** the bare log sibling weight `log R` of
+`Mallein` arXiv:1503.03762v2: cutoffs on the two differ and must not be
+identified. -/
+noncomputable def markedStateTreePathPayoff
+    {ι : Type*} [Countable ι] [MeasurableSpace ι] (n : ℕ)
+    (window : ℕ → Set ℝ) (siblingCutoff : ℝ) (d : ℝ) :
+    List ι → (List ι → Option ℝ) → ℝ≥0∞ :=
+  fun u t => if h : u.length = n then
+    if survive t u then
+      restartedCorridorPayoff window siblingCutoff n
+        (State.ancestralHistory d n u t,
+          fun j : Fin n =>
+            relativeSpinalWeight (ι := ι) (X := ℝ) realPotential
+              (fun i => t (u.take j.1 ++ [i]), u.get ⟨j.1, by omega⟩))
+    else 0
+  else 0
+
+/-- The marked tree payoff vanishes off generation `n`. -/
+theorem markedStateTreePathPayoff_eq_zero_of_length_ne
+    {ι : Type*} [Countable ι] [MeasurableSpace ι] (n : ℕ)
+    (window : ℕ → Set ℝ) (siblingCutoff : ℝ) (d : ℝ)
+    {u : List ι} (hu : u.length ≠ n) (t : List ι → Option ℝ) :
+    markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u t = 0 := by
+  unfold markedStateTreePathPayoff
+  exact dif_neg hu
+
+/-- The marked tree payoff is bounded by one. -/
+theorem markedStateTreePathPayoff_le_one
+    {ι : Type*} [Countable ι] [MeasurableSpace ι] (n : ℕ)
+    (window : ℕ → Set ℝ) (siblingCutoff : ℝ) (d : ℝ)
+    (u : List ι) (t : List ι → Option ℝ) :
+    markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u t ≤ 1 := by
+  unfold markedStateTreePathPayoff
+  split_ifs with hu hs
+  · unfold restartedCorridorPayoff
+    split_ifs <;> simp
+  · exact zero_le
+  · exact zero_le
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
