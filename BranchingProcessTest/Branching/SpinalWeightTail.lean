@@ -354,6 +354,8 @@ example {E : Type*} [MeasurableSpace E] (φ : Potential E)
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.ae_tiltedFamilyChildLaw_fst
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.siblingContinuationMean_le_of_relativeWeight_le
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.siblingContinuationMean_le_of_relativeSpinalWeight_le
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSiblingWeight_le_exp_sub_one_of_relativeSpinalWeight_le
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_siblingContinuationMean_le_of_cutoff
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedIncrementFieldLaw_eq_iidSequenceLaw_map_fst

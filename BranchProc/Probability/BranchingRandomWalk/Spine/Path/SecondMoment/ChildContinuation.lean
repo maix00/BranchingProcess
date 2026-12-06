@@ -559,9 +559,35 @@ theorem siblingContinuationMean_le_of_relativeWeight_le
     ξ i K
   simpa only [ne_eq, ite_not] using siblingPotentialWeight_le_of_cutoff φ (ξ, i) hi hK
 
-/-- Integrating the actual sibling continuation means on a measurable family/child
- event requires only its sibling budget and the selected child's lower position.
- No cross moment or independence of the event and family is assumed. -/
+/-- The sibling continuation bound with the sharp cutoff constant `exp c - 1`.
+
+If the relative spinal weight at the split is at most `c`, the siblings'
+original-law continuations are bounded by the corridor factor times `exp c - 1`
+times the selected child's own weight. The weight is the position-dependent
+`realizedPotentialWeight` of the selected child, and the only dependence on the
+cutoff is the constant `exp c - 1`. -/
+theorem siblingContinuationMean_le_of_relativeSpinalWeight_le
+    {X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ℕ X)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ)
+    (n : ℕ) (x U : ℝ) (corridor : Set (Fin (n + 2) → ℝ))
+    (hc : MeasurableSet corridor)
+    (ht : ∀ p ∈ corridor, p ⟨n + 1, by omega⟩ ≤ U)
+    (window : Set ℝ) (q : ℝ≥0∞)
+    (hw : ∀ p ∈ corridor, p ⟨1, by omega⟩ ∈ window)
+    (hp : ∀ y : ℝ, x + y ∈ window → tiltedIncrementFieldLaw φ μ
+      {increment | prependHistory x (history n (x + y) increment) ∈ corridor} ≤ q)
+    (ξ : Step ℕ X) (i : ℕ) (hi : survive ξ i)
+    (hf : totalPotentialWeight φ (-1) ξ ≠ ∞)
+    {c : ℝ} (hcpos : 0 < c) (hξ : relativeSpinalWeight φ (ξ, i) ≤ c) :
+    (∑' j : ℕ, if j ≠ i then ∫⁻ η, pathGenerationChildObservable φ n
+      (corridor.indicator fun _ => (1 : ℝ≥0∞)) x j ξ η ∂offspringFieldLaw μ else 0) ≤
+      (ENNReal.ofReal (Real.exp (U - x)) * q) *
+        (ENNReal.ofReal (Real.exp c - 1) * realizedPotentialWeight φ (-1) ξ i) :=
+  siblingContinuationMean_le_of_relativeWeight_le φ μ hboundary n x U corridor hc ht window q hw hp
+    ξ i hi _
+    (relativeSiblingWeight_le_exp_sub_one_of_relativeSpinalWeight_le φ (ξ, i) hi hf hcpos hξ)
+
 theorem lintegral_siblingContinuationMean_le_of_cutoff
     {X : Type*} [MeasurableSpace X]
     (φ : Potential X) (μ : Measure (Step ℕ X)) [IsProbabilityMeasure μ]

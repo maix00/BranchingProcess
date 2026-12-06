@@ -821,6 +821,8 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.measure_relativeSiblingWeight_tail_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.ae_tiltedFamilyChildLaw_fst",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.siblingContinuationMean_le_of_relativeWeight_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.siblingContinuationMean_le_of_relativeSpinalWeight_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSiblingWeight_le_exp_sub_one_of_relativeSpinalWeight_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_siblingContinuationMean_le_of_cutoff"
       ]
     },
@@ -859,7 +861,8 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_generationPayoff_sq_le_spinal_mrca",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_spinePayoff_sq_eq_offspringFieldLaw",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measure_spinePayoffTree_ne_zero_ge",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_expWeight_sum_le"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_expWeight_sum_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_payoff_sum_le"
       ]
     },
     "BranchingProcessTest/Branching/SpinalImmigration.lean": {

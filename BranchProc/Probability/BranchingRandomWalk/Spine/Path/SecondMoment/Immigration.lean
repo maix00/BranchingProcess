@@ -224,5 +224,46 @@ theorem ae_normalRoot_expWeight_sum_le
     (fun k hk => by simpa only [hpre] using hlo k hk)
   simpa only [rootMean] using h
 
+/-- The realized immigration-root weighted sum bounds any payoff dominated,
+address by address, by the exponential endpoint weight times the depth profile.
+
+This is the payoff-level form of `ae_normalRoot_expWeight_sum_le`: the realized
+normal-root sum of an arbitrary nonnegative address payoff is controlled by the
+same exact sibling cutoffs and the same position-dependent weight
+`exp (U - y) q (depth)`. No family-finiteness or moment hypothesis is added. -/
+theorem ae_normalRoot_payoff_sum_le
+    {ι E : Type*} [MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable ι]
+    [MeasurableSpace E] (defaultChild : ι) (initial : ℝ)
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ) (n : ℕ)
+    (U R : ℝ) (L : ℕ → ℝ) (q : ℕ → ℝ≥0∞) (g : List ι → ℝ≥0∞)
+    (hg : ∀ (t : List ι → Option (ℝ ⊕ (LocalBias.ofWeight (ι := ι) weight).domain))
+      (u : List ι), g u ≤
+        ((t u).bind (Sum.elim some (fun _ => none))).elim 0
+          (fun y => ENNReal.ofReal (Real.exp (U - y)) * q u.length)) :
+    let Q := offspringKernel φ μ
+    let B := LocalBias.ofWeight (ι := ι) weight
+    let hB := LocalBias.ofWeight_isAdmissible Q measurable_weight
+      (fun y _ _ => harmonic_weight φ μ hb y)
+    let s : B.domain := ⟨initial,weight_ne_zero initial,weight_ne_top initial⟩
+    ∀ᵐ t ∂LocalBias.treeKernel Q B hB (some (Sum.inr s)),
+      (∀ k < n, relativeSpinalWeight realPotential
+        ((fun i : ι => (t (List.ofFn (spinePrefix defaultChild t k) ++ [i])).map
+          (Sum.elim id Subtype.val)),spineRay defaultChild t k) ≤ Real.log (1+Real.exp R)) →
+      (∀ k < n, L (k+1) ≤ ((t (List.ofFn (spinePrefix defaultChild t (k+1)))).map
+        (Sum.elim id Subtype.val)).getD 0) →
+      (∑' u : RootIndexed.Line.firstEntrance
+        {u : Unit × List ι | ∃ y, t u.2 = some (Sum.inl y)},
+        if u.1.2.length ≤ n then g u.1.2 else 0) ≤
+        ∑ k ∈ Finset.range n, ENNReal.ofReal (Real.exp (U-L (k+1)+R)) * q (k+1) := by
+  dsimp only
+  filter_upwards [ae_normalRoot_expWeight_sum_le defaultChild initial φ μ hb n U R L q]
+    with t hbase hcut hlo
+  refine le_trans (ENNReal.tsum_le_tsum (fun u => ?_)) (hbase hcut hlo)
+  by_cases hlen : u.1.2.length ≤ n
+  · rw [ite_eq_left hlen, ite_eq_left hlen]
+    exact hg t u.1.2
+  · rw [ite_eq_right hlen, ite_eq_right hlen]
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 end
