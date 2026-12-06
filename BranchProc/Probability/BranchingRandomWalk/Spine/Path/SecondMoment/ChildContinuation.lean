@@ -643,7 +643,7 @@ at most `q`, the pair mean at a fixed ancestor is at most
 `(exp (U - x) · q)^2` times the cross-child weight. This is the conditional
 continuation estimate used at each MRCA generation of the moving marked
 corridor; it needs only the first-window corridor probability `q`. -/
-theorem pathGenerationChildMeanOffDiagonal_le_of_uniform_corridor
+private theorem pathGenerationChildMeanOffDiagonal_le_of_uniform_corridor
     {X : Type*} [MeasurableSpace X]
     (φ : Potential X) (μ : Measure (Step ℕ X)) [IsProbabilityMeasure μ]
     (hboundary : HasBoundaryNormalization φ μ)
