@@ -12,6 +12,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment
 public import BranchProc.Probability.BranchingRandomWalk.Spine.RandomWalk.IncrementProcess
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.RelativeWeight
 public import BranchProc.Probability.Process.RandomWalk.Path.Window.ContinuousBoundary
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.Uniform
 
 namespace BranchProc
 
@@ -856,5 +857,62 @@ theorem eventually_pathGenerationChildMeanOffDiagonal_le_of_closedGrid
     _ ≤ (ENNReal.ofReal (Real.exp (U n - x)) * q n) ^ 2 *
           crossPotentialWeight φ (-1) ξ := by
         gcongr
+
+section StableDomainInstantiation
+
+open _root_.Filter
+open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete
+open _root_.BranchProc.Skorokhod.PathClass.StepCorridor
+open scoped _root_.Topology
+
+/-- The moving continuation estimate with the raw stable clock of the
+stable-domain closed-grid theorem: eventually in `n`, uniformly over the
+initial point and window, the off-diagonal continuation mean is at most
+`(exp (U_n - x) · exp (D n / κ_n))^2` times the cross-child weight, where
+`κ_n = stableScaleTime α ν (scale n)`. -/
+theorem eventually_pathGenerationChildMeanOffDiagonal_le_of_stableDomain
+    {X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ℕ X)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ)
+    [IsProbabilityMeasure (tiltedPotentialLaw φ (-1) μ)]
+    {α d C D : ℝ} {normalization scale : ℕ → ℝ}
+    (μlim : Measure ℝ) [IsProbabilityMeasure μlim]
+    {R : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure R]
+    (hsmall : Asymptotics.IsSmallDeviationScale scale normalization)
+    (hDOA : IsInDomainOfAttractionAlong (tiltedPotentialLaw φ (-1) μ) μlim
+      normalization (fun _ => 0))
+    (hd : 0 < d)
+    (hclock : Filter.Tendsto (fun n : ℕ =>
+      stableScaleTime α (tiltedPotentialLaw φ (-1) μ) (normalization n) /
+        (n : ℝ)) Filter.atTop (nhds d))
+    (hEscape : HasStableProcessEscapeRate α μlim R C)
+    (lower upper : C(unitInterval, ℝ)) (hw : ∀ t, lower t < upper t)
+    (hD : d * C * 2 ^ α * continuousBoundaryRealEnergy α lower upper < D)
+    (ξ : Step ℕ X) :
+    ∀ᶠ n : ℕ in atTop, ∀ (x : ℝ) (initialWindow : Set ℝ),
+      MeasurableSet initialWindow → x ∈ initialWindow → 0 < n → 0 < scale n →
+      pathGenerationChildMeanOffDiagonal φ μ n
+        (({p : Fin (n + 2) → ℝ | p ⟨0, by omega⟩ ∈ initialWindow ∧
+          ∀ k : Fin (n + 1), p k.succ / scale n ∈
+            Set.Icc ((lower : unitInterval → ℝ)
+                (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))
+              ((upper : unitInterval → ℝ)
+                (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))}).indicator
+          (fun _ => (1 : ℝ≥0∞))) x ξ ≤
+        (ENNReal.ofReal (Real.exp
+            ((upper : unitInterval → ℝ) (Set.projIcc 0 1 zero_le_one 1) * scale n - x)) *
+          ENNReal.ofReal (Real.exp (D * (n : ℝ) /
+            stableScaleTime α (tiltedPotentialLaw φ (-1) μ) (scale n)))) ^ 2 *
+          crossPotentialWeight φ (-1) ξ := by
+  refine (BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_closedGridProbability_le_exp_of_stableDomain
+    (ν := tiltedPotentialLaw φ (-1) μ) hsmall hDOA hd hclock hEscape lower upper
+    hw hD).mono ?_
+  intro n hn x initialWindow hinit hx hnpos hscale
+  refine pathGenerationChildMeanOffDiagonal_le_of_closedGrid φ μ hboundary hnpos x
+    initialWindow hinit (⇑lower) (⇑upper) scale _ hscale hx ?_ ξ
+  intro z
+  exact hn z
+
+end StableDomainInstantiation
 
 end ProbabilityTheory.BranchingRandomWalk.Spine
