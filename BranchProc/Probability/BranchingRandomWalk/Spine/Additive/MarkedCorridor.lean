@@ -9,6 +9,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedPa
 public import BranchProc.Probability.Process.RandomWalk.Path.Block.Law.Excursions
 public import BranchProc.Probability.Sequence.IID.Blocks.Prefix
 public import BranchProc.Probability.Sequence.Filtration
+public import BranchProc.Probability.MeasureTheory.Moments.PaleyZygmund
 
 namespace BranchProc
 
@@ -542,6 +543,57 @@ theorem lintegral_relativeMarkedPathCount_ge_of_markedCorridor
           (restartedCorridorPayoff
             (markedCorridorWindow n a terminalLower lower upper) siblingCutoff n) t
           ∂State.treeKernel (offspringKernel φ μ) (some a) := hexp
+
+/-- Marked-entry first moment combined with Paley--Zygmund: the squared
+normalized marked-corridor entrance count, divided by any upper bound on the
+second moment, is at most the probability that the marked path count is
+nonzero. The second-moment bound is a hypothesis, supplied later by the
+finite-bin aggregation. -/
+theorem measure_markedPathCount_ne_zero_ge_of_markedCorridor
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ)
+    {a x y stepCutoff zL zU terminalLower siblingCutoff : ℝ}
+    (hmark : stepCutoff ≤ siblingCutoff)
+    {p n : ℕ} (hp : p ≤ n) (lower upper : ℕ → ℝ)
+    (hprefix : ∀ k ≤ p, Set.Icc (a + k * x) (a + k * y) ⊆
+      Set.Icc (lower k) (upper k))
+    (hrange : Set.Icc (a + p * x) (a + p * y) ⊆ Set.Icc zL zU)
+    (s : ℝ≥0∞)
+    (hs : ∀ z ∈ Set.Icc zL zU,
+      s ≤ (Measure.pi (fun _ : Fin (n - p) =>
+        tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)))
+        (shiftedCorridor p n z terminalLower siblingCutoff lower upper))
+    (d : ℝ)
+    (hmeas : Measurable (State.markedPathCount d
+      (relativeSpinalWeight (ι := ι) realPotential) n
+      (restartedCorridorPayoff (markedCorridorWindow n a terminalLower lower upper)
+        siblingCutoff n)))
+    (second : ℝ≥0∞)
+    (hsecond : (∫⁻ t, (State.markedPathCount d
+      (relativeSpinalWeight (ι := ι) realPotential) n
+      (restartedCorridorPayoff (markedCorridorWindow n a terminalLower lower upper)
+        siblingCutoff n) t) ^ 2
+      ∂State.treeKernel (offspringKernel φ μ) (some a)) ≤ second)
+    (hsecond_pos : 0 < second) (hsecond_top : second ≠ ∞) :
+    (ENNReal.ofReal (Real.exp (terminalLower - a)) *
+        ((tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ))
+          (oneStepWindow x y stepCutoff) ^ p * s)) ^ 2 / second ≤
+      (State.treeKernel (offspringKernel φ μ) (some a))
+        {t | State.markedPathCount d
+          (relativeSpinalWeight (ι := ι) realPotential) n
+          (restartedCorridorPayoff (markedCorridorWindow n a terminalLower lower upper)
+            siblingCutoff n) t ≠ 0} := by
+  have hfirst := lintegral_relativeMarkedPathCount_ge_of_markedCorridor φ μ hb hmark hp
+    lower upper hprefix hrange s hs d
+  exact sq_div_le_measure_ne_zero_of_first_moment_ge (State.treeKernel (offspringKernel φ μ) (some a))
+    (State.markedPathCount d (relativeSpinalWeight (ι := ι) realPotential) n
+      (restartedCorridorPayoff (markedCorridorWindow n a terminalLower lower upper)
+        siblingCutoff n))
+    hmeas (ENNReal.ofReal (Real.exp (terminalLower - a)) *
+      ((tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ))
+        (oneStepWindow x y stepCutoff) ^ p * s)) second hfirst hsecond hsecond_pos hsecond_top
 
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
