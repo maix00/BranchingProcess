@@ -43,7 +43,8 @@ tree, and `tsum_stateTreePathPayoff_eq_pathGeneration` proves that its address
 sum is `pathGeneration`.
 `stateTreePathPayoff_eq_zero_of_length_ne`, `stateTreePathPayoff_le_one` and
 `stateTreePathPayoff_ne_zero_imp` give the support, boundedness and nonzero
-structure used by the spinal second-moment hypotheses.
+structure used by the spinal second-moment hypotheses, and
+`stateTreePathPayoff_measurable` gives the tree-filtration measurability.
   when the payoff ignores the family marks, pointwise without probability premises.
 * `lintegral_markedPathCount_le_pathGeneration` removes reproductive restrictions
   dominated by a measurable state-path payoff before ordinary-subtree averaging.
@@ -514,6 +515,30 @@ theorem stateTreePathPayoff_ne_zero_imp
   · exact ⟨hu, hs, h⟩
   · exact absurd rfl h
   · exact absurd rfl h
+
+/-- The state-tree payoff is measurable at the tree filtration of its own
+generation, for a measurable corridor test. -/
+theorem stateTreePathPayoff_measurable
+    {ι X : Type*} [Countable ι] [MeasurableSpace X]
+    (φ : Potential X) (n : ℕ) (F : (Fin (n + 1) → ℝ) → ℝ≥0∞) (hF : Measurable F)
+    (d : ℝ) (u : List ι) :
+    Measurable[State.treeFiltration u.length]
+      (stateTreePathPayoff (ι := ι) (X := X) φ n F d u) := by
+  letI : MeasurableSpace (List ι → Option ℝ) := State.treeFiltration u.length
+  unfold stateTreePathPayoff
+  by_cases hu : u.length = n
+  · simp only [hu, ↓reduceIte]
+    have hset : MeasurableSet {a : List ι → Option ℝ |
+        Combinatorics.Branching.survive a u} := by
+      have h := (State.measurable_tree_apply u le_rfl)
+        (measurableSet_singleton (none : Option ℝ)).compl
+      convert h using 1
+      ext a
+      simp [Combinatorics.Branching.survive_iff_ne_none]
+    exact Measurable.ite hset (hF.comp (State.measurable_ancestralHistory d n u))
+      measurable_const
+  · simp only [hu, ↓reduceIte]
+    exact measurable_const
 
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 end

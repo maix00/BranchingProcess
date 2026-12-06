@@ -774,6 +774,7 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.stateTreePathPayoff_eq_zero_of_length_ne",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.stateTreePathPayoff_le_one",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.stateTreePathPayoff_ne_zero_imp",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.stateTreePathPayoff_measurable",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedPathCount_statePayoff",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedPathCount_le_pathGeneration",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSiblingWeight",
