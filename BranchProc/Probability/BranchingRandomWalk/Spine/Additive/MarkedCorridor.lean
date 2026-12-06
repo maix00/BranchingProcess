@@ -802,6 +802,36 @@ theorem measure_pathGeneration_ne_zero_ge_of_markedCorridor_spinal_unconditional
     (lintegral_stateTreePathPayoff_sq_le_spinal_mrca φ μ hboundary defaultChild n G hG hG1 U hGend)
     hb0 hb0_top
 
+/-- The spine-continuation integral of the state-tree payoff is at most one:
+the tilted tree kernel is a probability measure and the payoff is bounded by
+one. This is the first term of `stateTreeSpinalEnvelope`. -/
+theorem lintegral_stateTreePathPayoff_spinePrefix_le_one
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ) (defaultChild : ι) (n : ℕ)
+    (G : (Fin (n + 1) → ℝ) → ℝ≥0∞) (hG1 : ∀ h, G h ≤ 1) :
+    (∫⁻ t, stateTreePathPayoff φ n G 0
+        (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
+        (fun v => (t v).map (Sum.elim id Subtype.val))
+        ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+          (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+          (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+            measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+          (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩))) ≤ 1 := by
+  calc
+    _ ≤ ∫⁻ t, (1 : ℝ≥0∞)
+        ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+          (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+          (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+            measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+          (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩)) :=
+      lintegral_mono (fun t => stateTreePathPayoff_le_one φ n G 0 hG1
+        (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
+        (fun v => (t v).map (Sum.elim id Subtype.val)))
+    _ = 1 := by
+      rw [lintegral_one, measure_univ]
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
