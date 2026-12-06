@@ -12,6 +12,7 @@ public import BranchProc.Probability.Sequence.Filtration
 public import BranchProc.Probability.MeasureTheory.Moments.PaleyZygmund
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Spinal
 public import BranchProc.Probability.BranchingProcess.Spine.Tree.Observation.Immigration
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Observation
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.StoppingLine.Mass
 
 namespace BranchProc
@@ -1459,6 +1460,92 @@ theorem tsum_spineSibling_eq_normalRoot {ι : Type*} [MeasurableSpace ι] [Count
   simp only [hprefix]
   rw [← BranchingProcess.Spine.tsum_normalEntrance_eq_spineSiblings t f hc n g hgs hgd]
 
+
+/-- Almost surely, the envelope's finite spine-sibling sums of the marked payoff
+equal the first-normal-root descendant sums.
+
+The support conditions of `tsum_spineSibling_eq_normalRoot` hold for the marked
+payoff: a nonzero marked address sits at generation `n`, and its present
+ancestors come from `ae_tiltedSurvive_prefix`. This is the exact reindexing that
+puts the off-diagonal MRCA terms into the shape of
+`ae_normalRoot_expWeight_sum_le`. -/
+theorem ae_tsum_spineSibling_marked_eq_normalRoot
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ) (defaultChild : ι) (n : ℕ)
+    (window : ℕ → Set ℝ) (siblingCutoff d : ℝ) :
+    letI := BranchingProcess.Spine.LocalBias.reproductionKernel_isMarkovKernel
+      (offspringKernel φ μ) (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+      (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+        measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+    ∀ᵐ t ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+        (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+        (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+          measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+        (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩)),
+      (∑ k ∈ Finset.range n, ∑' i : ι,
+          if i ≠ BranchingProcess.Spine.spineRay defaultChild t k then
+            ∑' v : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+              ((List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) ++ [i]) ++ v)
+              (fun w => (t w).map (Sum.elim id Subtype.val)) else 0)
+        = ∑' u : Combinatorics.UlamHarris.RootIndexed.Line.firstEntrance
+            {u : Unit × List ι | ∃ y, t u.2 = some (Sum.inl y)},
+            ∑' v : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+              (u.1.2 ++ v) (fun w => (t w).map (Sum.elim id Subtype.val)) := by
+  haveI : MeasurableSingletonClass
+      (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight).domain :=
+    Subtype.instMeasurableSingletonClass
+  filter_upwards [BranchingProcess.Spine.LocalBias.ae_treeKernel_spineRay
+      (offspringKernel φ μ) (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+      (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+        measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+      ⟨0, weight_ne_zero 0, weight_ne_top 0⟩ defaultChild,
+    ae_tiltedSurvive_prefix (offspringKernel φ μ)
+      (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+      (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+        measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+      ⟨0, weight_ne_zero 0, weight_ne_top 0⟩] with t hray hpre
+  have hpre' (k : ℕ) : List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) =
+      Combinatorics.UlamHarris.lineagePrefix (BranchingProcess.Spine.spineRay defaultChild t) k :=
+    BranchingProcess.Spine.spinePrefix_eq_of_isRay defaultChild t _ hray.1 hray.2 k
+  have hnonzero : ∀ u : List ι,
+      (∑' v : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+          (u ++ v) (fun w => (t w).map (Sum.elim id Subtype.val))) ≠ 0 →
+      ∃ v : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+          (u ++ v) (fun w => (t w).map (Sum.elim id Subtype.val)) ≠ 0 := by
+    intro u hu
+    by_contra h
+    push_neg at h
+    exact hu (tsum_eq_zero_iff.mpr h)
+  refine tsum_spineSibling_eq_normalRoot n t defaultChild
+    (BranchingProcess.Spine.spineRay defaultChild t) hray.2 hpre'
+    (fun u => ∑' v : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+      (u ++ v) (fun w => (t w).map (Sum.elim id Subtype.val))) ?_ ?_
+  · intro u hu k
+    obtain ⟨v, hv⟩ := hnonzero u hu
+    have hsurv : survive (fun w => (t w).map (Sum.elim id Subtype.val)) (u ++ v) := by
+      by_contra h
+      by_cases hlen : (u ++ v).length = n
+      · exact hv (by simp only [markedStateTreePathPayoff, hlen]; simp [h])
+      · exact hv (markedStateTreePathPayoff_eq_zero_of_length_ne n window siblingCutoff d hlen (fun w => (t w).map (Sum.elim id Subtype.val)))
+    have ht : survive t (u ++ v) := by
+      obtain ⟨x, hx⟩ := hsurv
+      have hx' : (t (u ++ v)).map (Sum.elim id Subtype.val) = some x := hx
+      cases htw : t (u ++ v) with
+      | none => rw [htw] at hx'; simp at hx'
+      | some a => exact ⟨a, htw⟩
+    have hu' : survive t u := hpre u v ht
+    refine hpre (u.take k) (u.drop k) ?_
+    rw [List.take_append_drop]
+    exact hu'
+  · intro u hu
+    obtain ⟨v, hv⟩ := hnonzero u hu
+    have hlen : (u ++ v).length = n := by
+      by_contra h
+      exact hv (markedStateTreePathPayoff_eq_zero_of_length_ne n window siblingCutoff d h (fun w => (t w).map (Sum.elim id Subtype.val)))
+    have hle : u.length ≤ (u ++ v).length := by simp
+    omega
 
 /-- The spine payoff factor of an off-diagonal term is at most one, so the
 product with the sibling sum is dominated by the sibling sum alone. -/
