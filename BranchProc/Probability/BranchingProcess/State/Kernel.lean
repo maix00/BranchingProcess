@@ -225,4 +225,20 @@ def treeEquiv (α S : Type*) [MeasurableSpace S] :
         exact (measurable_pi_apply v).comp
           ((measurable_pi_apply j).comp measurable_snd)
 
+/-- Change of variables from the path kernel to the tree kernel: integrating a
+tree function is integrating its pull-back along the tree map. -/
+theorem lintegral_treeKernel_eq_pathKernel {α S : Type*} [MeasurableSpace S]
+    [Countable α] (K : Kernel S (Step α S)) [IsMarkovKernel K] (s : Option S)
+    (f : (List α → Option S) → ENNReal) (hf : Measurable f) :
+    ∫⁻ t, f t ∂treeKernel K s =
+      ∫⁻ x, f (fun u => x u.length ((), u.get)) ∂pathKernel K s := by
+  have htree : Measurable (fun x : (Π n : ℕ, (Unit × (Fin n → α)) → Option S) =>
+      fun u : List α => x u.length ((), u.get)) := by
+    apply measurable_pi_iff.mpr
+    intro u
+    exact (measurable_pi_apply ((), u.get)).comp (measurable_pi_apply u.length)
+  rw [treeKernel, Kernel.map_apply]
+  · exact lintegral_map hf htree
+  · exact htree
+
 end ProbabilityTheory.BranchingProcess.State
