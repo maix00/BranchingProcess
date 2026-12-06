@@ -272,5 +272,66 @@ theorem ae_normalRoot_payoff_sum_le
     exact hg t u.1.2
   · rw [ite_eq_right hlen, ite_eq_right hlen]
 
+open BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive in
+/-- Coarse finiteness of the normal-root block sum: if the depth profile is at
+most one and the lower corridor is nonnegative, the block sum is at most `n`
+times `exp (U + R)`.
+
+This is the `q ≤ 1` step that turns the exact sibling cutoff into a finite
+number. The sharp version keeps `q ≤ Ψ` instead. -/
+theorem sum_range_expWeight_le (n : ℕ) (U R : ℝ) (L : ℕ → ℝ) (q : ℕ → ℝ≥0∞)
+    (hL : ∀ k, 0 ≤ L k) (hq : ∀ k, q k ≤ 1) :
+    (∑ k ∈ Finset.range n, ENNReal.ofReal (Real.exp (U - L (k+1) + R)) * q (k+1)) ≤
+      ENNReal.ofReal (Real.exp (U + R)) * n := by
+  calc (∑ k ∈ Finset.range n, ENNReal.ofReal (Real.exp (U - L (k+1) + R)) * q (k+1))
+      ≤ ∑ k ∈ Finset.range n, ENNReal.ofReal (Real.exp (U + R)) * 1 := by
+        refine Finset.sum_le_sum (fun k _ => ?_)
+        refine mul_le_mul' ?_ (hq (k+1))
+        apply ENNReal.ofReal_le_ofReal
+        apply Real.exp_le_exp.mpr
+        have := hL (k+1)
+        linarith
+    _ = ENNReal.ofReal (Real.exp (U + R)) * n := by
+        rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one, mul_comm]
+
+/-- The realized first-normal-root payoff sum is finite, uniformly in the tree:
+with depth profile at most one and a nonnegative lower corridor, it is bounded by
+`n · exp (U + R)`.
+
+This is the coarse finite moment that the MRCA envelope needs, obtained from the
+exact sibling cutoffs alone. -/
+theorem ae_normalRoot_payoff_sum_le_coarse
+    {ι : Type*} [MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable ι]
+    (defaultChild : ι) (initial : ℝ)
+    (φ : Potential ℝ) (μ : Measure (Step ι ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ) (n : ℕ)
+    (U R : ℝ) (L : ℕ → ℝ) (q : ℕ → ℝ≥0∞)
+    (g : (List ι → Option (ℝ ⊕ (LocalBias.ofWeight (ι := ι) weight).domain)) →
+      List ι → ℝ≥0∞)
+    (hg : ∀ (t : List ι → Option (ℝ ⊕ (LocalBias.ofWeight (ι := ι) weight).domain))
+      (u : List ι), g t u ≤
+        ((t u).bind (Sum.elim some (fun _ => none))).elim 0
+          (fun y => ENNReal.ofReal (Real.exp (U - y)) * q u.length))
+    (hL : ∀ k, 0 ≤ L k) (hq : ∀ k, q k ≤ 1) :
+    let Q := offspringKernel φ μ
+    let B := LocalBias.ofWeight (ι := ι) weight
+    let hB := LocalBias.ofWeight_isAdmissible Q measurable_weight
+      (fun y _ _ => harmonic_weight φ μ hb y)
+    let s : B.domain := ⟨initial,weight_ne_zero initial,weight_ne_top initial⟩
+    ∀ᵐ t ∂LocalBias.treeKernel Q B hB (some (Sum.inr s)),
+      (∀ k < n, relativeSpinalWeight realPotential
+        ((fun i : ι => (t (List.ofFn (spinePrefix defaultChild t k) ++ [i])).map
+          (Sum.elim id Subtype.val)),spineRay defaultChild t k) ≤ Real.log (1+Real.exp R)) →
+      (∀ k < n, L (k+1) ≤ ((t (List.ofFn (spinePrefix defaultChild t (k+1)))).map
+        (Sum.elim id Subtype.val)).getD 0) →
+      (∑' u : RootIndexed.Line.firstEntrance
+        {u : Unit × List ι | ∃ y, t u.2 = some (Sum.inl y)},
+        if u.1.2.length ≤ n then g t u.1.2 else 0) ≤
+        ENNReal.ofReal (Real.exp (U + R)) * n := by
+  dsimp only
+  filter_upwards [ae_normalRoot_payoff_sum_le defaultChild initial φ μ hb n U R L q g hg]
+    with t hbase hcut hlo
+  exact (hbase hcut hlo).trans (sum_range_expWeight_le n U R L q hL hq)
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 end

@@ -218,6 +218,8 @@ end SpineDensityExamples
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_expWeight_sum_le
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_payoff_sum_le
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.sum_range_expWeight_le
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_payoff_sum_le_coarse
 
 open BranchProc.ProbabilityTheory.BranchingRandomWalk
 open BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive

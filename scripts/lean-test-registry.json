@@ -862,7 +862,9 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_spinePayoff_sq_eq_offspringFieldLaw",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measure_spinePayoffTree_ne_zero_ge",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_expWeight_sum_le",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_payoff_sum_le"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_payoff_sum_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.sum_range_expWeight_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_payoff_sum_le_coarse"
       ]
     },
     "BranchingProcessTest/Branching/SpinalImmigration.lean": {
