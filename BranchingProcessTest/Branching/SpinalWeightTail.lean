@@ -362,3 +362,4 @@ example {E : Type*} [MeasurableSpace E] (φ : Potential E)
 #print axioms BranchProc.Combinatorics.Branching.stateAlong_additive_eq_displaceWith
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.stateAlong_additive_eq_pathHistory
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.markedPathCount_stateTree_eq_pathGeneration
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedPathCount_eq_lintegral_pathGeneration

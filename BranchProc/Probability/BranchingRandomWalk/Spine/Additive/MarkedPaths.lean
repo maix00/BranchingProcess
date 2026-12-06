@@ -392,5 +392,42 @@ theorem lintegral_relativeMarkedPathCount_ge
           intro s
           rfl
 
+/-- The first moment of the state-tree marked count, with a history-only test,
+equals the integral of `pathGeneration` under the offspring field law. This
+transfers `lintegral_relativeMarkedPathCount` to the offspring-field language
+used by the continuation estimate. -/
+theorem lintegral_markedPathCount_eq_lintegral_pathGeneration
+    {ι X M : Type*} [Countable ι] [MeasurableSpace ι]
+    [MeasurableSingletonClass ι] [MeasurableSpace X] [MeasurableSpace M]
+    (φ : Potential X) (μ : Measure (Step ι X)) [IsProbabilityMeasure μ]
+    (n : ℕ) (d : ℝ) (F : (Fin (n + 1) → ℝ) → ℝ≥0∞) (hF : Measurable F)
+    (mark : Step ι ℝ × ι → M)
+    (hm : ∀ i, Measurable (fun ξ : Step ι ℝ => mark (ξ, i))) :
+    (∫⁻ t, State.markedPathCount d mark n (fun (history, _) => F history) t
+        ∂State.treeKernel (offspringKernel φ μ) (some d)) =
+      ∫⁻ ω, pathGeneration φ n F d ω ∂offspringFieldLaw μ := by
+  have hupd : Measurable (Function.uncurry (fun y (e : X) => y + φ e)) :=
+    measurable_fst.add (φ.measurable_toFun.comp measurable_snd)
+  have hc : Measurable (State.markedPathCount d mark n (fun (history, _) => F history)) :=
+    (State.markedPathCount_measurable d mark hm n (hF.comp measurable_fst)).mono
+      (State.treeFiltration.le n) le_rfl
+  have hst : Measurable (Combinatorics.Branching.stateTree (α := ι) (fun y (e : X) => y + φ e) d) := by
+    have h := Combinatorics.Branching.stateTree_measurable (α := ι)
+      (fun y (e : X) => y + φ e) hupd
+    have hp : Measurable
+        (fun a : Combinatorics.Branching.StepField ι X => (d, a)) :=
+      measurable_const.prodMk measurable_id
+    exact h.comp hp
+  change (∫⁻ t, State.markedPathCount d mark n (fun (history, _) => F history) t
+      ∂State.treeKernel (BranchingProcess.offspringStateKernel
+        (fun y (e : X) => y + φ e) hupd (Kernel.const ℝ μ)) (some d)) =
+    ∫⁻ ω, pathGeneration φ n F d ω ∂offspringFieldLaw μ
+  rw [← BranchProc.ProbabilityTheory.BranchingProcess.State.map_stateTree_offspringFieldLaw
+    μ (fun y (e : X) => y + φ e) hupd d]
+  rw [lintegral_map hc hst]
+  apply lintegral_congr
+  intro ω
+  exact markedPathCount_stateTree_eq_pathGeneration φ n d ω F mark
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 end
