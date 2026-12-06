@@ -30,6 +30,13 @@ where \(T_{m,n}\) is `pathGenerationPrefixTest` and
 \(\operatorname{Prefix}_m\) is `affineCorridorPrefix`. This is the
 pathwise factorization used to pass from a global corridor test to the
 conditional continuation contribution at a fixed ancestor.
+
+- `movingCorridorThrough N lower upper` is the time-dependent corridor
+  `lower k ≤ h k ≤ upper k` for every `k ≤ N`.
+- `prependHistory_mem_movingCorridorThrough_iff` splits it at the initial
+  position into the initial window and the shifted continuation corridor,
+  without affine arithmetic. This is the set-level factorization for the
+  moving marked corridor.
 -/
 
 @[expose] public section
@@ -45,6 +52,35 @@ open _root_.BranchProc.Combinatorics.Branching
 open _root_.BranchProc.Combinatorics.UlamHarris
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk
 open _root_.BranchProc.ProbabilityTheory.RandomWalk
+
+/-- The moving (time-dependent) corridor through time `N`: the position stays
+in `[lower k, upper k]` at every time `k ≤ N`. This is the target of the
+moving marked corridor payoff, in contrast to the affine corridor. -/
+def movingCorridorThrough (N : ℕ) (lower upper : ℕ → ℝ) : Set (Fin (N + 1) → ℝ) :=
+  {h | ∀ k : Fin (N + 1), h k ∈ Set.Icc (lower (k : ℕ)) (upper (k : ℕ))}
+
+/-- Splitting a moving corridor at the initial position: the full corridor
+through time `N + 1` is the initial window together with the shifted corridor
+through time `N` for the continuation. This is the set-level factorization
+underlying the moving MRCA contribution, without affine arithmetic. -/
+theorem prependHistory_mem_movingCorridorThrough_iff
+    {N : ℕ} (initial : ℝ) (tail : Fin (N + 1) → ℝ) (lower upper : ℕ → ℝ) :
+    prependHistory initial tail ∈ movingCorridorThrough (N + 1) lower upper ↔
+      initial ∈ Set.Icc (lower 0) (upper 0) ∧
+        tail ∈ movingCorridorThrough N
+          (fun k => lower (k + 1)) (fun k => upper (k + 1)) := by
+  constructor
+  · intro h
+    refine ⟨?_, fun k => ?_⟩
+    · have h0 := h ⟨0, Nat.succ_pos (N + 1)⟩
+      simpa using h0
+    · have hk := h k.succ
+      simpa using hk
+  · rintro ⟨h0, ht⟩ k
+    refine Fin.cases ?_ ?_ k
+    · simpa using h0
+    · intro k
+      simpa using ht k
 
 /-- Restricting the full tube indicator to a fixed ancestral address gives
 the prefix test times the shifted continuation test. The continuation path

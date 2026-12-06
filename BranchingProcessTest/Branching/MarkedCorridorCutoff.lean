@@ -139,3 +139,5 @@ example {X : Type*} [MeasurableSpace X] (φ : Potential X)
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.measurableSet_corridorEndpointEvent
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_affineCorridorEndpointProbability_ge_exp_of_finiteVariance
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_lintegral_exp_affineCorridorEndpoint_ge_of_finiteVariance
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.movingCorridorThrough
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.prependHistory_mem_movingCorridorThrough_iff
