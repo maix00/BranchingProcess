@@ -1606,37 +1606,6 @@ theorem ae_tsum_spineSibling_marked_eq_normalRoot
     have hle : u.length ≤ (u ++ v).length := by simp
     omega
 
-/-- The whole sibling sum of the envelope is at most `n` times the total address
-sum of the marked payoff: each of the `n` split generations contributes a
-sub-sum of the same address sum. -/
-theorem tsum_spineSibling_marked_le_mul_tsum
-    {ι : Type*} [Countable ι] [MeasurableSpace ι]
-    (n : ℕ) (window : ℕ → Set ℝ) (siblingCutoff d : ℝ) (defaultChild : ι)
-    (t : List ι → Option (ℝ ⊕
-      (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight).domain)) :
-    (∑ k ∈ Finset.range n, ∑' i : ι,
-        if i ≠ BranchingProcess.Spine.spineRay defaultChild t k then
-          ∑' v : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
-            ((List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) ++ [i]) ++ v)
-            (fun w => (t w).map (Sum.elim id Subtype.val)) else 0)
-      ≤ (n : ℝ≥0∞) * ∑' u : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
-          u (fun w => (t w).map (Sum.elim id Subtype.val)) := by
-  calc (∑ k ∈ Finset.range n, ∑' i : ι,
-        if i ≠ BranchingProcess.Spine.spineRay defaultChild t k then
-          ∑' v : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
-            ((List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) ++ [i]) ++ v)
-            (fun w => (t w).map (Sum.elim id Subtype.val)) else 0)
-      ≤ ∑ _k ∈ Finset.range n, ∑' u : List ι,
-          markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u
-            (fun w => (t w).map (Sum.elim id Subtype.val)) :=
-        Finset.sum_le_sum (fun k _ =>
-          markedSiblingSum_le_tsum_markedStateTreePathPayoff n window siblingCutoff d
-            defaultChild k t)
-    _ = (n : ℝ≥0∞) * ∑' u : List ι,
-          markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u
-            (fun w => (t w).map (Sum.elim id Subtype.val)) := by
-        rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-
 /-- The spine payoff factor of an off-diagonal term is at most one, so the
 product with the sibling sum is dominated by the sibling sum alone. -/
 theorem markedStateTreePathPayoff_mul_siblingSum_le
