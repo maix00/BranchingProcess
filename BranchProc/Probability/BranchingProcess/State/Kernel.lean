@@ -120,6 +120,20 @@ theorem treeKernel_root {α S : Type*} [MeasurableSpace S]
   rw [he, ← Measure.map_map (by fun_prop) (by fun_prop), pathKernel_initial,
     Measure.map_dirac' (by fun_prop)]
 
+/-- Almost surely the root of the realized tree is the prescribed initial
+state. -/
+theorem ae_treeKernel_root {α S : Type*} [MeasurableSpace S]
+    [MeasurableSingletonClass S]
+    (K : Kernel S (Step α S)) [IsMarkovKernel K] (s : Option S) :
+    ∀ᵐ t ∂treeKernel K s, t [] = s := by
+  have h := treeKernel_root K s
+  have hd : ∀ᵐ y ∂Measure.dirac s, y = s := by
+    rw [MeasureTheory.ae_iff]
+    simp
+  rw [← h] at hd
+  exact (ae_map_iff (measurable_pi_apply ([] : List α)).aemeasurable
+    (measurableSet_singleton s)).mp hd
+
 /-- Reading all generations from the canonical tree recovers the original path law. -/
 theorem treeKernel_generations {α S : Type*} [MeasurableSpace S]
     (K : Kernel S (Step α S)) [IsMarkovKernel K] (s : Option S) :

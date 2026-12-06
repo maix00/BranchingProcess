@@ -1089,17 +1089,6 @@ theorem tsum_markedStateTreePathPayoff_eq_markedPathCount_tree
     congr 1
   · simp only [hs, ite_false]
 
-/-- Almost surely, the root of a tree drawn from `treeKernel K s` is `s`. -/
-theorem ae_treeKernel_root {ι S : Type*} [Countable ι] [MeasurableSpace S]
-    (K : Kernel S (Step ι S)) [IsMarkovKernel K] [MeasurableSingletonClass S] (s : Option S) :
-    ∀ᵐ t ∂State.treeKernel K s, t [] = s := by
-  have h := State.treeKernel_root K s
-  have hd : ∀ᵐ y ∂Measure.dirac s, y = s := by
-    rw [MeasureTheory.ae_iff]
-    simp
-  rw [← h] at hd
-  exact (ae_map_iff (measurable_pi_apply ([] : List ι)).aemeasurable
-    (measurableSet_singleton s)).mp hd
 
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 

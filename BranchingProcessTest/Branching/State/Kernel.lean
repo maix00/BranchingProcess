@@ -63,3 +63,4 @@ example {Root ι α S : Type*} [MeasurableSpace S]
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.condExp_selectedDescendantTrees
 
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.stopped_descendantTrees_condExp
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.ae_treeKernel_root
