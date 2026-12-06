@@ -37,6 +37,11 @@ conditional continuation contribution at a fixed ancestor.
   position into the initial window and the shifted continuation corridor,
   without affine arithmetic. This is the set-level factorization for the
   moving marked corridor.
+- `pathGenerationPrefixTest_movingCorridorThrough` is the pathwise
+  factorization of the moving corridor indicator at a fixed ancestor: the
+  sliced test is the prefix corridor indicator times the shifted continuation
+  corridor indicator. Its `succ` step uses
+  `prependHistory_mem_movingCorridorThrough_iff` in place of the affine split.
 -/
 
 @[expose] public section
@@ -235,6 +240,149 @@ theorem pathGenerationPrefixTest_affineCorridorThrough
               intro hmem
               exact hx ((affineCorridorPrefix_prependHistory_iff m lower drift width
                 initial (pathHistory φ m x' ω' u)).mp hmem).1
+            simp only [hx, hprefixFalse]
+            simp [pathGenerationPrefixTest_zero]
+
+/-- Restricting the moving corridor indicator to a fixed ancestral address
+gives the prefix corridor times the shifted continuation corridor. The
+continuation path starts at the endpoint of that address. This is the moving
+analogue of `pathGenerationPrefixTest_affineCorridorThrough`; the `succ` step
+uses `prependHistory_mem_movingCorridorThrough_iff` instead of the affine
+split, and no drift or width arithmetic is involved. -/
+theorem pathGenerationPrefixTest_movingCorridorThrough
+    {X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (m n : ℕ) (initial : ℝ) (lower upper : ℕ → ℝ)
+    (ω : StepField ℕ X) (u : TreeNode ℕ) (hu : u.length = m)
+    (tail : Fin (n + 2) → ℝ)
+    (htail : tail ⟨0, by omega⟩ =
+      pathHistory φ m initial ω u ⟨m, Nat.lt_succ_self m⟩) :
+    pathGenerationPrefixTest φ m n
+      ((movingCorridorThrough (n + 1 + m) lower upper).indicator
+        (fun _ => (1 : ℝ≥0∞))) initial ω u tail =
+      if pathHistory φ m initial ω u ∈ movingCorridorThrough m lower upper then
+        (movingCorridorThrough (n + 1)
+          (fun k => lower (m + k)) (fun k => upper (m + k))).indicator
+            (fun _ => (1 : ℝ≥0∞)) tail
+      else 0 := by
+  classical
+  induction m generalizing n initial lower upper ω u tail with
+  | zero =>
+      cases u with
+      | nil =>
+          let k₀ : Fin (n + 2) := ⟨0, by omega⟩
+          have htail0 : tail k₀ = initial := by
+            simpa [k₀, pathHistory, pathPotential] using htail
+          have hpref : pathHistory φ 0 initial ω [] ∈
+              movingCorridorThrough 0 lower upper ↔
+                initial ∈ Set.Icc (lower 0) (upper 0) := by
+            simp [pathHistory, pathPotential, movingCorridorThrough]
+          have hcontL : (fun k => lower (0 + k)) = lower := by
+            funext k
+            simp
+          have hcontU : (fun k => upper (0 + k)) = upper := by
+            funext k
+            simp
+          change (movingCorridorThrough (n + 1) lower upper).indicator
+              (fun _ => (1 : ℝ≥0∞)) tail =
+            if pathHistory φ 0 initial ω [] ∈
+                movingCorridorThrough 0 lower upper then
+              (movingCorridorThrough (n + 1)
+                (fun k => lower (0 + k)) (fun k => upper (0 + k))).indicator
+                  (fun _ => (1 : ℝ≥0∞)) tail
+            else 0
+          rw [hcontL, hcontU]
+          by_cases hx : initial ∈ Set.Icc (lower 0) (upper 0)
+          · rw [ite_eq_left (hpref.mpr hx)]
+          · rw [ite_eq_right (mt hpref.mp hx)]
+            rw [Set.indicator_apply, if_neg]
+            intro hmem
+            exact hx (by
+              have h0 := hmem k₀
+              simpa [htail0] using h0)
+      | cons i u => simp at hu
+  | succ m ih =>
+      cases u with
+      | nil => simp at hu
+      | cons i u =>
+          have hu' : u.length = m := by simpa using hu
+          let x' := initial + (ω []).potentialValue' φ i
+          let ω' := subtreeStepField [i] ω
+          have htail' : tail ⟨0, by omega⟩ =
+              pathHistory φ m x' ω' u ⟨m, Nat.lt_succ_self m⟩ := by
+            calc
+              tail ⟨0, by omega⟩ =
+                  pathHistory φ (m + 1) initial ω (i :: u)
+                    ⟨m + 1, Nat.lt_succ_self (m + 1)⟩ := htail
+              _ = initial + pathPotential φ ω (i :: u) :=
+                pathHistory_last φ (m + 1) initial ω (i :: u) hu
+              _ = x' + pathPotential φ ω' u := by
+                rw [pathPotential_cons]
+                ring
+              _ = pathHistory φ m x' ω' u ⟨m, Nat.lt_succ_self m⟩ :=
+                (pathHistory_last φ m x' ω' u hu').symm
+          have houter (tail' : Fin ((n + 1 + m) + 1) → ℝ) :
+              ((movingCorridorThrough ((n + 1 + m) + 1) lower upper).indicator
+                (fun _ => (1 : ℝ≥0∞)) (prependHistory initial tail')) =
+              if initial ∈ Set.Icc (lower 0) (upper 0) then
+                (movingCorridorThrough (n + 1 + m) (fun k => lower (k + 1))
+                  (fun k => upper (k + 1))).indicator (fun _ => (1 : ℝ≥0∞)) tail'
+              else 0 := by
+            rw [Set.indicator_apply, Set.indicator_apply]
+            rw [prependHistory_mem_movingCorridorThrough_iff (N := n + 1 + m)]
+            by_cases hx : initial ∈ Set.Icc (lower 0) (upper 0) <;>
+              simp [hx]
+          have houterFun :
+              (fun tail' : Fin ((n + 1 + m) + 1) → ℝ =>
+                (movingCorridorThrough (n + 1 + (m + 1)) lower upper).indicator
+                  (fun _ => (1 : ℝ≥0∞)) (prependHistory initial tail')) =
+              (fun tail' => if initial ∈ Set.Icc (lower 0) (upper 0) then
+                (movingCorridorThrough (n + 1 + m) (fun k => lower (k + 1))
+                  (fun k => upper (k + 1))).indicator (fun _ => (1 : ℝ≥0∞)) tail'
+                else 0) := by
+            funext tail'
+            exact houter tail'
+          have htest := ih n x' (fun k => lower (k + 1)) (fun k => upper (k + 1))
+            ω' u hu' tail htail'
+          dsimp only [pathGenerationPrefixTest]
+          change pathGenerationPrefixTest φ m n
+            (fun tail' : Fin ((n + 1 + m) + 1) → ℝ =>
+              (movingCorridorThrough (n + 1 + (m + 1)) lower upper).indicator
+                (fun _ => (1 : ℝ≥0∞)) (prependHistory initial tail'))
+            x' ω' u tail = _
+          rw [houterFun]
+          by_cases hx : initial ∈ Set.Icc (lower 0) (upper 0)
+          · simp only [hx, ite_eq_left]
+            rw [htest]
+            have hprefix :
+                pathHistory φ (m + 1) initial ω (i :: u) ∈
+                    movingCorridorThrough (m + 1) lower upper ↔
+                  pathHistory φ m x' ω' u ∈
+                    movingCorridorThrough m (fun k => lower (k + 1))
+                      (fun k => upper (k + 1)) := by
+              rw [pathHistory_cons]
+              rw [prependHistory_mem_movingCorridorThrough_iff (N := m)]
+              constructor
+              · intro hmem
+                exact hmem.2
+              · intro hmem
+                exact ⟨hx, hmem⟩
+            have hcontL : (fun k => (fun j => lower (j + 1)) (m + k)) =
+                fun k => lower ((m + 1) + k) := by
+              funext k
+              exact congrArg lower (by omega)
+            have hcontU : (fun k => (fun j => upper (j + 1)) (m + k)) =
+                fun k => upper ((m + 1) + k) := by
+              funext k
+              exact congrArg upper (by omega)
+            rw [← hprefix]
+            rw [hcontL, hcontU]
+          · have hprefixFalse :
+                pathHistory φ (m + 1) initial ω (i :: u) ∉
+                    movingCorridorThrough (m + 1) lower upper := by
+              rw [pathHistory_cons]
+              rw [prependHistory_mem_movingCorridorThrough_iff (N := m)]
+              intro hmem
+              exact hx hmem.1
             simp only [hx, hprefixFalse]
             simp [pathGenerationPrefixTest_zero]
 
