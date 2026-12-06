@@ -331,7 +331,7 @@ theorem ae_normalRoot_payoff_sum_le_coarse
       (u : List ι), g t u ≤
         ((t u).bind (Sum.elim some (fun _ => none))).elim 0
           (fun y => ENNReal.ofReal (Real.exp (U - y)) * q u.length))
-    (hL : ∀ k, 0 ≤ L k) (hq : ∀ k, q k ≤ 1) :
+    (Lmin : ℝ) (hmin : ∀ k ∈ Finset.range n, Lmin ≤ L (k+1)) (hq : ∀ k, q k ≤ 1) :
     let Q := offspringKernel φ μ
     let B := LocalBias.ofWeight (ι := ι) weight
     let hB := LocalBias.ofWeight_isAdmissible Q measurable_weight
@@ -346,11 +346,11 @@ theorem ae_normalRoot_payoff_sum_le_coarse
       (∑' u : RootIndexed.Line.firstEntrance
         {u : Unit × List ι | ∃ y, t u.2 = some (Sum.inl y)},
         if u.1.2.length ≤ n then g t u.1.2 else 0) ≤
-        ENNReal.ofReal (Real.exp (U + R)) * n := by
+        ENNReal.ofReal (Real.exp (U - Lmin + R)) * n := by
   dsimp only
   filter_upwards [ae_normalRoot_payoff_sum_le defaultChild initial φ μ hb n U R L q g hg]
     with t hbase hcut hlo
-  exact (hbase hcut hlo).trans (sum_range_expWeight_le n U R L q hL hq)
+  exact (hbase hcut hlo).trans (sum_range_expWeight_le_of_min n U R Lmin L q hmin hq)
 
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 end
