@@ -816,6 +816,7 @@
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_generationPayoff_sq_le_spinal_mrca_aggregated",
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measure_generationPayoff_ne_zero_ge_of_spinal_mrca",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_generationPayoff_sq_le_spinal_mrca",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_spinePayoff_sq_eq_offspringFieldLaw",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_expWeight_sum_le"
       ]
     },

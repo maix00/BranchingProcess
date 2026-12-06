@@ -7,6 +7,7 @@ module
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.SecondMoment
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.StateKernel
 public import BranchProc.Probability.BranchingProcess.Spine.Tree.Density.Weight
+public import BranchProc.Probability.BranchingProcess.State.FieldLaw
 
 namespace BranchProc
 /-!
@@ -14,6 +15,9 @@ namespace BranchProc
 
 ## Public declarations
 
+* `BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_spinePayoff_sq_eq_offspringFieldLaw`
+  transfers the squared spine payoff sum between the tree kernel and the
+  offspring field law.
 * `BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_generationPayoff_sq_le_spinal_mrca`
   gives the actual finite MRCA bound for any generation-n payoff 0≤g≤1 whose
   counted endpoints are present and at most U. Writing C=Σ_u g(u,T),
@@ -150,6 +154,39 @@ theorem lintegral_generationPayoff_sq_le_spinal_mrca
     (ENNReal.ofReal (Real.exp U))
     (ae_endpoint_density_budget φ μ U g
       (fun u => (hg u).mono (State.treeFiltration.le _) le_rfl) hend)
+
+/-- The square of the spine payoff sum, integrated against the tree kernel,
+equals its integral against the offspring field law: the tree kernel is the
+image of the field law under `stateTree`. Generic in the payoff `g`; the
+spinal second-moment theorem can therefore be transferred to the field
+language used by the entrance and continuation bounds. -/
+theorem lintegral_spinePayoff_sq_eq_offspringFieldLaw
+    {ι X : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ι X)) [IsProbabilityMeasure μ]
+    (n : ℕ) (d : ℝ)
+    (g : List ι → (List ι → Option ℝ) → ℝ≥0∞)
+    (hg : Measurable (fun t => ∑' u, g u t)) :
+    (∫⁻ t, (∑' u, g u t) ^ 2 ∂State.treeKernel (offspringKernel φ μ) (some d)) =
+      ∫⁻ ω, (∑' u, g u
+          (Combinatorics.Branching.stateTree (fun y (e : X) => y + φ e) d ω)) ^ 2
+        ∂offspringFieldLaw μ := by
+  have hupd : Measurable (Function.uncurry (fun y (e : X) => y + φ e)) :=
+    measurable_fst.add (φ.measurable_toFun.comp measurable_snd)
+  have hst : Measurable (Combinatorics.Branching.stateTree (α := ι)
+      (fun y (e : X) => y + φ e) d) := by
+    have h := Combinatorics.Branching.stateTree_measurable (α := ι)
+      (fun y (e : X) => y + φ e) hupd
+    have hp : Measurable
+        (fun a : Combinatorics.Branching.StepField ι X => (d, a)) :=
+      measurable_const.prodMk measurable_id
+    exact h.comp hp
+  change (∫⁻ t, (∑' u, g u t) ^ 2
+      ∂State.treeKernel (BranchingProcess.offspringStateKernel
+        (fun y (e : X) => y + φ e) hupd (ProbabilityTheory.Kernel.const ℝ μ)) (some d)) = _
+  rw [← BranchProc.ProbabilityTheory.BranchingProcess.State.map_stateTree_offspringFieldLaw
+    μ (fun y (e : X) => y + φ e) hupd d]
+  rw [lintegral_map (hg.pow_const 2) hst]
 
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 end
