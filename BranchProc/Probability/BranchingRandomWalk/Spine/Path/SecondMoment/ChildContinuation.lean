@@ -33,6 +33,12 @@ using the selected child's lower position. No independence of that event
 and the family is required.
 No finite cross moment or finite-variance tail equivalence is used.
 
+`pathGenerationChildMeanOffDiagonal_le_of_uniform_corridor` composes the
+child-mean bound with the off-diagonal pair sum: when every shifted tilt of
+the continuation corridor has probability at most `q`, the ordered
+off-diagonal continuation mean is at most `(exp (U - x) · q)^2` times the
+cross-child weight.
+
 This module exposes two general continuation bounds. First,
 `lintegral_pathGenerationChildObservable_le_firstWindowProbability_mul_weight`
 states that if every shifted spine corridor event has probability at most
@@ -628,5 +634,58 @@ theorem siblingContinuationMean_le_of_relative_log_le
       one_add_relativeSiblingWeight φ (ξ, i) hi hf
     _ ≤ ENNReal.ofReal (Real.exp T) := ENNReal.ofReal_le_ofReal
       (Real.exp_le_exp.mpr hT)
+
+/-- Uniform continuation-corridor bound for the ordered off-diagonal
+continuation-pair mean: if every shifted tilt of the corridor has probability
+at most `q`, the pair mean at a fixed ancestor is at most
+`(exp (U - x) · q)^2` times the cross-child weight. This is the conditional
+continuation estimate used at each MRCA generation of the moving marked
+corridor; it needs only the first-window corridor probability `q`. -/
+theorem pathGenerationChildMeanOffDiagonal_le_of_uniform_corridor
+    {X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ℕ X)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ)
+    (n : ℕ) (x terminalUpper : ℝ) (corridor : Set (Fin (n + 2) → ℝ))
+    (hcorridor : MeasurableSet corridor)
+    (hterminal : ∀ history ∈ corridor,
+      history ⟨n + 1, by omega⟩ ≤ terminalUpper)
+    (window : Set ℝ) (q : ℝ≥0∞)
+    (hfirst : ∀ history ∈ corridor, history ⟨1, by omega⟩ ∈ window)
+    (hprob : ∀ y : ℝ, x + y ∈ window →
+      (tiltedIncrementFieldLaw φ μ)
+        {increment | prependHistory x
+          (ProbabilityTheory.RandomWalk.history n (x + y) increment) ∈
+            corridor} ≤ q)
+    (ξ : Step ℕ X) :
+    pathGenerationChildMeanOffDiagonal φ μ n
+      (corridor.indicator fun _ => (1 : ℝ≥0∞)) x ξ ≤
+      (ENNReal.ofReal (Real.exp (terminalUpper - x)) * q) ^ 2 *
+        crossPotentialWeight φ (-1) ξ := by
+  classical
+  let K : ℝ≥0∞ := ENNReal.ofReal (Real.exp (terminalUpper - x)) * q
+  let childMean (i : ℕ) : ℝ≥0∞ :=
+    ∫⁻ η, pathGenerationChildObservable φ n
+      (corridor.indicator fun _ => (1 : ℝ≥0∞)) x i ξ η
+      ∂offspringFieldLaw μ
+  have hchild (i : ℕ) : childMean i ≤ K * realizedPotentialWeight φ (-1) ξ i :=
+    lintegral_pathGenerationChildObservable_le_firstWindowProbability_mul_weight
+      φ μ hboundary n x terminalUpper corridor hcorridor hterminal window q
+      hfirst hprob i ξ
+  have hsum :
+      pathGenerationChildMeanOffDiagonal φ μ n
+        (corridor.indicator fun _ => (1 : ℝ≥0∞)) x ξ ≤
+        ∑' i, ∑' j, if i ≠ j then
+          (K * realizedPotentialWeight φ (-1) ξ i) *
+            (K * realizedPotentialWeight φ (-1) ξ j)
+          else 0 := by
+    unfold pathGenerationChildMeanOffDiagonal
+    change (∑' i, ∑' j, if i ≠ j then childMean i * childMean j else 0) ≤ _
+    refine tsum_le_tsum (fun i => tsum_le_tsum (fun j => ?_))
+    split_ifs with hij
+    · exact mul_le_mul' (hchild i) (hchild j)
+    · exact le_rfl
+  exact hsum.trans
+    (ennreal_tsum_offDiagonal_mul_le_crossPotentialWeight_of_childMomentBound
+      φ ξ K (fun i => K * realizedPotentialWeight φ (-1) ξ i) (fun i => le_rfl))
 
 end ProbabilityTheory.BranchingRandomWalk.Spine
