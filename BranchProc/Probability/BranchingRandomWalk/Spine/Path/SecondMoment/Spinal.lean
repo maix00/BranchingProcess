@@ -8,6 +8,7 @@ public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.SecondMome
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.StateKernel
 public import BranchProc.Probability.BranchingProcess.Spine.Tree.Density.Weight
 public import BranchProc.Probability.BranchingProcess.State.FieldLaw
+public import BranchProc.Probability.MeasureTheory.Moments.PaleyZygmund
 
 namespace BranchProc
 /-!
@@ -15,6 +16,9 @@ namespace BranchProc
 
 ## Public declarations
 
+* `BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measure_spinePayoffTree_ne_zero_ge`
+  combines a field-law first-moment lower bound and a tree-kernel second-moment
+  upper bound into a Paley--Zygmund survival lower bound.
 * `BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_spinePayoff_sq_eq_offspringFieldLaw`
   transfers the squared spine payoff sum between the tree kernel and the
   offspring field law.
@@ -187,6 +191,52 @@ theorem lintegral_spinePayoff_sq_eq_offspringFieldLaw
   rw [← BranchProc.ProbabilityTheory.BranchingProcess.State.map_stateTree_offspringFieldLaw
     μ (fun y (e : X) => y + φ e) hupd d]
   rw [lintegral_map (hg.pow_const 2) hst]
+
+/-- Paley--Zygmund survival bound for a spine payoff expressed on the offspring
+field: a first-moment lower bound under the field law and an upper bound on
+the squared payoff sum under the tree kernel give
+`a^2 / second <= P(field payoff != 0)`. The tree-kernel second moment is
+transferred to the field law by `lintegral_spinePayoff_sq_eq_offspringFieldLaw`. -/
+theorem measure_spinePayoffTree_ne_zero_ge
+    {ι X : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ι X)) [IsProbabilityMeasure μ]
+    (n : ℕ) (d : ℝ)
+    (g : List ι → (List ι → Option ℝ) → ℝ≥0∞)
+    (hg : Measurable (fun t => ∑' u, g u t))
+    (a second : ℝ≥0∞)
+    (hsecond : (∫⁻ t, (∑' u, g u t) ^ 2
+      ∂State.treeKernel (offspringKernel φ μ) (some d)) ≤ second)
+    (hfirst : a ≤ ∫⁻ ω, (∑' u, g u
+        (Combinatorics.Branching.stateTree (fun y (e : X) => y + φ e) d ω))
+        ∂offspringFieldLaw μ)
+    (hb : 0 < second) (hb_top : second ≠ ∞) :
+    a ^ 2 / second ≤
+      (offspringFieldLaw μ)
+        {ω | (∑' u, g u
+          (Combinatorics.Branching.stateTree (fun y (e : X) => y + φ e) d ω)) ≠ 0} := by
+  have hupd : Measurable (Function.uncurry (fun y (e : X) => y + φ e)) :=
+    measurable_fst.add (φ.measurable_toFun.comp measurable_snd)
+  have hst : Measurable (Combinatorics.Branching.stateTree (α := ι)
+      (fun y (e : X) => y + φ e) d) := by
+    have h := Combinatorics.Branching.stateTree_measurable (α := ι)
+      (fun y (e : X) => y + φ e) hupd
+    have hp : Measurable
+        (fun a : Combinatorics.Branching.StepField ι X => (d, a)) :=
+      measurable_const.prodMk measurable_id
+    exact h.comp hp
+  have hmeas : Measurable (fun ω => ∑' u, g u
+      (Combinatorics.Branching.stateTree (fun y (e : X) => y + φ e) d ω)) :=
+    hg.comp hst
+  have hsecond' : (∫⁻ ω, (∑' u, g u
+      (Combinatorics.Branching.stateTree (fun y (e : X) => y + φ e) d ω)) ^ 2
+      ∂offspringFieldLaw μ) ≤ second := by
+    rw [← lintegral_spinePayoff_sq_eq_offspringFieldLaw φ μ n d g hg]
+    exact hsecond
+  exact sq_div_le_measure_ne_zero_of_first_moment_ge (offspringFieldLaw μ)
+    (fun ω => ∑' u, g u
+      (Combinatorics.Branching.stateTree (fun y (e : X) => y + φ e) d ω))
+    hmeas a second hfirst hsecond' hb hb_top
 
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 end

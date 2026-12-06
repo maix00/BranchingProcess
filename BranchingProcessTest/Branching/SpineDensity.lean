@@ -219,3 +219,4 @@ end SpineDensityExamples
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measure_generationPayoff_ne_zero_ge_of_spinal_mrca
 #check BranchProc.ProbabilityTheory.BranchingProcess.State.treeEquiv
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_spinePayoff_sq_eq_offspringFieldLaw
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measure_spinePayoffTree_ne_zero_ge
