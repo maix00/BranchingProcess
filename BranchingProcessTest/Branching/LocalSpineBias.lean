@@ -329,6 +329,7 @@ end LocalSpineBiasExamples
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_mass
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_eq_tsum_generation
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_generation_eq_totalWeight
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_truncate
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass_zero
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass_empty

@@ -151,6 +151,22 @@ theorem mass_eq_tsum_generation (bias : LocalBias S ι)
     _ = _ := he.trans hs
 
 omit [MeasurableSpace S] in
+/-- The total density of a single generation: the mass of the addresses of
+generation `n` is `totalWeight` at that generation.
+
+This is the single-generation case of `mass_eq_tsum_generation`. It is the
+reindexing that converts a per-address endpoint bound for a generation-`n`
+payoff into a bound by `totalWeight`, hence into an integrable quantity. -/
+theorem mass_generation_eq_totalWeight (bias : LocalBias S ι) (n : ℕ)
+    (t : List ι → Option S) :
+    mass bias (fun _ => {p : Unit × List ι | p.2.length = n}) t =
+      totalWeight bias n (State.treeHistory n t) := by
+  rw [mass_eq_tsum_generation, tsum_eq_single n]
+  · simp [generationMass, totalWeight]
+  · intro m hm
+    simp [generationMass, hm]
+
+omit [MeasurableSpace S] in
 /-- The frozen-mass decomposition is exactly the weight of the existing
 combinatorial generation truncation, not a different cut construction. -/
 theorem mass_truncate (bias : LocalBias S ι)
