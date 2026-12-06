@@ -869,6 +869,7 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_expWeight_sum_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_payoff_sum_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.sum_range_expWeight_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.sum_range_expWeight_le_of_min",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_payoff_sum_le_coarse"
       ]
     },

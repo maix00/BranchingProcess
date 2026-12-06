@@ -294,6 +294,25 @@ theorem sum_range_expWeight_le (n : ℕ) (U R : ℝ) (L : ℕ → ℝ) (q : ℕ 
     _ = ENNReal.ofReal (Real.exp (U + R)) * n := by
         rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one, mul_comm]
 
+/-- Finite version of the block sum with the lower corridor replaced by the
+minimum over the finitely many generations: with `q ≤ 1` the block sum is at most
+`n · exp (U + R - Lmin)`, and the lower corridor need not be nonnegative. -/
+theorem sum_range_expWeight_le_of_min (n : ℕ) (U R Lmin : ℝ) (L : ℕ → ℝ)
+    (q : ℕ → ℝ≥0∞)
+    (hmin : ∀ k ∈ Finset.range n, Lmin ≤ L (k+1)) (hq : ∀ k, q k ≤ 1) :
+    (∑ k ∈ Finset.range n, ENNReal.ofReal (Real.exp (U - L (k+1) + R)) * q (k+1)) ≤
+      ENNReal.ofReal (Real.exp (U - Lmin + R)) * n := by
+  calc (∑ k ∈ Finset.range n, ENNReal.ofReal (Real.exp (U - L (k+1) + R)) * q (k+1))
+      ≤ ∑ k ∈ Finset.range n, ENNReal.ofReal (Real.exp (U - Lmin + R)) * 1 := by
+        refine Finset.sum_le_sum (fun k hk => ?_)
+        refine mul_le_mul' ?_ (hq (k+1))
+        apply ENNReal.ofReal_le_ofReal
+        apply Real.exp_le_exp.mpr
+        have := hmin k hk
+        linarith
+    _ = ENNReal.ofReal (Real.exp (U - Lmin + R)) * n := by
+        rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one, mul_comm]
+
 /-- The realized first-normal-root payoff sum is finite, uniformly in the tree:
 with depth profile at most one and a nonnegative lower corridor, it is bounded by
 `n · exp (U + R)`.
