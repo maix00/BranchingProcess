@@ -1257,6 +1257,26 @@ theorem lintegral_markedStateTreePathPayoff_spinePrefix_le_one
         (fun v => (t v).map (Sum.elim id Subtype.val)))
     _ = 1 := by rw [lintegral_one, measure_univ]
 
+/-- The spine-continuation term of the MRCA envelope is finite, so this half of
+the envelope needs no separate integrability hypothesis. -/
+theorem lintegral_markedStateTreePathPayoff_spinePrefix_ne_top
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ) (defaultChild : ι) (n : ℕ)
+    (window : ℕ → Set ℝ) (siblingCutoff d : ℝ) :
+    (∫⁻ t, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+        (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
+        (fun v => (t v).map (Sum.elim id Subtype.val))
+        ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+          (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+          (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+            measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+          (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩))) ≠ ⊤ :=
+  ne_top_of_le_ne_top (by simp)
+    (lintegral_markedStateTreePathPayoff_spinePrefix_le_one φ μ hboundary defaultChild n
+      window siblingCutoff d)
+
 /-- The address sum of the marked payoff is dominated by the generation mass of
 the tilted tree, with the exponential endpoint weight `exp U` supplied by the
 corridor bound. This is the step that makes the off-diagonal sibling sums
