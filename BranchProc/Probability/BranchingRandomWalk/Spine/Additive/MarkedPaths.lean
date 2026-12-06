@@ -37,7 +37,10 @@ In `ProbabilityTheory.BranchingRandomWalk.Spine.Additive`:
 
 * `markedPathCount_statePayoff` recovers the existing BRW `pathGeneration`;
 `lintegral_markedPathCount_eq_lintegral_pathGeneration` transfers its first
-moment to the offspring-field `pathGeneration` integral
+moment to the offspring-field `pathGeneration` integral.
+`stateTreePathPayoff` is the generation-n corridor test read from a state
+tree, and `tsum_stateTreePathPayoff_eq_pathGeneration` proves that its address
+sum is `pathGeneration`.
   when the payoff ignores the family marks, pointwise without probability premises.
 * `lintegral_markedPathCount_le_pathGeneration` removes reproductive restrictions
   dominated by a measurable state-path payoff before ordinary-subtree averaging.
@@ -429,6 +432,53 @@ theorem lintegral_markedPathCount_eq_lintegral_pathGeneration
     μ (fun y (e : X) => y + φ e) hupd d]
   rw [lintegral_map hc hst]
   exact lintegral_congr fun ω => markedPathCount_statePayoff φ d d mark n F ω
+
+/-- A list function supported on `length = n` is the sum over finite tuples.
+Local to this module; the public reindexing is `pathGeneration_eq_tsum_fin`. -/
+private theorem tsum_list_eq_tsum_fin_of_length {ι : Type*} [Countable ι]
+    (g : List ι → ℝ≥0∞) (n : ℕ) (h : ∀ u, u.length ≠ n → g u = 0) :
+    (∑' u : List ι, g u) = ∑' z : Fin n → ι, g (List.ofFn z) := by
+  classical
+  rw [← List.equivSigmaTuple.symm.tsum_eq]
+  change (∑' p : Σ k, Fin k → ι, g (List.ofFn p.2)) = _
+  rw [tsum_sigma']
+  rw [tsum_eq_single n (fun k hk => by
+    rw [tsum_eq_zero_iff]
+    intro z
+    exact h _ (by simp [List.length_ofFn, hk]))]
+
+/-- The generation-`n` payoff read from a realized state tree: the corridor
+test `F` applied to the ancestral history. This is the spine payoff `g` of the
+spinal second-moment theorem in the state-tree language. -/
+noncomputable def stateTreePathPayoff {ι X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (n : ℕ) (F : (Fin (n + 1) → ℝ) → ℝ≥0∞) (d : ℝ) :
+    List ι → (List ι → Option ℝ) → ℝ≥0∞ :=
+  fun u t => if u.length = n then
+    (if Combinatorics.Branching.survive t u then F (State.ancestralHistory d n u t) else 0) else 0
+
+/-- Summing the state-tree payoff over all addresses recovers
+`pathGeneration`: reindex to finite tuples and use
+`State.markedPathCount_statePayoff`. -/
+theorem tsum_stateTreePathPayoff_eq_pathGeneration
+    {ι X : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace X]
+    (φ : Potential X) (n : ℕ) (F : (Fin (n + 1) → ℝ) → ℝ≥0∞) (d : ℝ)
+    (ω : StepField ι X) :
+    (∑' u : List ι, stateTreePathPayoff φ n F d u
+      (Combinatorics.Branching.stateTree (fun y (e : X) => y + φ e) d ω)) =
+      pathGeneration φ n F d ω := by
+  classical
+  rw [← markedPathCount_statePayoff φ d d (fun _ : Step ι ℝ × ι => ()) n F ω]
+  unfold State.markedPathCount
+  rw [tsum_list_eq_tsum_fin_of_length (fun u => stateTreePathPayoff φ n F d u
+      (stateTree (fun y (e : X) => y + φ e) d ω)) n
+    (fun u hu => by simp [stateTreePathPayoff, hu])]
+  apply tsum_congr
+  intro z
+  simp only [stateTreePathPayoff, List.length_ofFn, ↓reduceDIte]
+  by_cases hs : Combinatorics.Branching.survive (Combinatorics.Branching.stateTree (fun y (e : X) => y + φ e) d ω) (List.ofFn z)
+  · simp only [hs, ↓reduceIte]
+  · simp only [hs, ↓reduceIte]
 
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 end
