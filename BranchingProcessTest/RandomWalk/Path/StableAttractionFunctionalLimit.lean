@@ -279,3 +279,4 @@ example {ν : Measure ℝ} [IsLocallyFiniteMeasure ν] {α : ℝ} {scale : ℕ �
 #print axioms BranchProc.Asymptotics.FloorPartition.exists_prefix_cut
 
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.eventually_prefixProbability_le_exp_of_stableDomain
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.prependHistory_history_mem_div_corridor_iff

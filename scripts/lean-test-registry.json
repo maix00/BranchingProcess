@@ -2740,6 +2740,7 @@
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_measure_continuousCorridorEvent_le_enlargedPath",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_partitionLowerBound_of_stableDomain",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_continuousCorridor_probability_le_exp",
+        "BranchProc.ProbabilityTheory.RandomWalk.prependHistory_history_mem_div_corridor_iff",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_continuousCorridorLowerRate_of_stableDomain",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_continuousCorridorLogRate_of_stableDomain",
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.source_finiteCorridorUnion_rates_of_rawSource",

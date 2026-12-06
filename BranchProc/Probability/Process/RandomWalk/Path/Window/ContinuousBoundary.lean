@@ -24,6 +24,9 @@ In `ProbabilityTheory.RandomWalk`:
 * `eventually_closedGrid_subset_enlargedPath` compares every initial y
   within ε of a center x with a strict terminal-left corridor widened by
   2ε on each side. The time threshold is uniform in both x and y.
+* `prependHistory_history_mem_div_corridor_iff` identifies the absolute
+  position corridor of `prependHistory x (history n (x+y) ·) / scale n` with
+  the normalized `closedGridCorridorEvent` at initial point `(x+y)/scale n`.
 
 This is the finite-initial-cover comparison in B. Mallein,
 *N-branching random walk with α-stable spine*, arXiv:1503.03762v2,
@@ -114,6 +117,46 @@ theorem eventually_closedGrid_subset_enlargedPath
     constructor <;> linarith [(abs_lt.mp hl).1, (abs_lt.mp hl).2,
       (abs_lt.mp hg).1, (abs_lt.mp hg).2, (abs_lt.mp hdist).1, (abs_lt.mp hdist).2,
       hb.1, hb.2]
+
+/-- The closed-grid corridor on the increments is the absolute position
+corridor divided by the scale: prepending the parent position `x` to the child
+history starting at `x + y` and dividing every later coordinate by `scale n`
+is exactly the closed-grid corridor with initial point `(x + y) / scale n`.
+This identifies the continuation corridor used by the marked MRCA estimate
+with the normalized closed-grid event of the stable-domain upper bound. -/
+theorem prependHistory_history_mem_div_corridor_iff
+    (lower upper : unitInterval → ℝ) (scale : ℕ → ℝ) (n : ℕ)
+    (initialWindow : Set ℝ) (x y : ℝ) (increment : ℕ → ℝ) :
+    prependHistory x (history n (x + y) increment) ∈
+        {p : Fin (n + 2) → ℝ |
+          p ⟨0, by omega⟩ ∈ initialWindow ∧
+            ∀ k : Fin (n + 1),
+              p k.succ / scale n ∈
+                Set.Icc (lower (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))
+                  (upper (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))} ↔
+      x ∈ initialWindow ∧
+        increment ∈ closedGridCorridorEvent lower upper scale n ((x + y) / scale n) := by
+  have hcoord (k : Fin (n + 1)) :
+      prependHistory x (history n (x + y) increment) k.succ =
+        (x + y) + AdditivePath.displacement k.val increment := by
+    rw [prependHistory_succ, history_apply]
+  have heq (k : Fin (n + 1)) :
+      ((x + y) + AdditivePath.displacement k.val increment) / scale n =
+        (x + y) / scale n + (scale n)⁻¹ * AdditivePath.displacement k.val increment := by
+    rw [add_div, div_eq_inv_mul (AdditivePath.displacement k.val increment) (scale n)]
+  constructor
+  · rintro ⟨h0, htail⟩
+    refine ⟨h0, ?_⟩
+    intro k
+    have h := htail k
+    rw [hcoord k, heq k] at h
+    exact h
+  · rintro ⟨h0, hgrid⟩
+    refine ⟨h0, ?_⟩
+    intro k
+    have h := hgrid k
+    rw [hcoord k, heq k]
+    exact h
 
 end ProbabilityTheory.RandomWalk
 end
