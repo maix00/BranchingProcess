@@ -214,7 +214,7 @@ theorem measure_spinePayoffTree_ne_zero_ge
     (hfirst : a ≤ ∫⁻ ω, (∑' u, g u
         (Combinatorics.Branching.stateTree (fun y (e : X) => y + φ e) d ω))
         ∂offspringFieldLaw μ)
-    (hb : 0 < second) (hb_top : second ≠ ∞) :
+    (hb_top : second ≠ ∞) :
     a ^ 2 / second ≤
       (offspringFieldLaw μ)
         {ω | (∑' u, g u
@@ -240,7 +240,7 @@ theorem measure_spinePayoffTree_ne_zero_ge
   exact sq_div_le_measure_ne_zero_of_first_moment_ge (offspringFieldLaw μ)
     (fun ω => ∑' u, g u
       (Combinatorics.Branching.stateTree (fun y (e : X) => y + φ e) d ω))
-    hmeas a second hfirst hsecond' hb hb_top
+    hmeas a second hfirst hsecond' hb_top
 
 /-- Almost-sure version of the endpoint density budget: the spine endpoint need
 only be bounded almost surely under the offspring field law, which suffices

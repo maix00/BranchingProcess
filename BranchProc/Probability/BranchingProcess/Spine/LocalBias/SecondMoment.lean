@@ -268,10 +268,6 @@ theorem measure_generationPayoff_ne_zero_ge_of_spinal_mrca
           (fun u => (t u).map (Sum.elim id Subtype.val)) else 0) ≤ bound k)
     (a : ℝ≥0∞)
     (hfirst : a ≤ ∫⁻ t, ∑' u, g u t ∂State.treeKernel Q (some s.1))
-    (hb : 0 < D * ((1 + ∑ k ∈ Finset.range n, bound k) *
-      ∫⁻ t, g (List.ofFn (spinePrefix defaultChild t n))
-        (fun u => (t u).map (Sum.elim id Subtype.val))
-        ∂treeKernel Q B hB (some (Sum.inr s))))
     (hb_top : D * ((1 + ∑ k ∈ Finset.range n, bound k) *
       ∫⁻ t, g (List.ofFn (spinePrefix defaultChild t n))
         (fun u => (t u).map (Sum.elim id Subtype.val))
@@ -288,7 +284,7 @@ theorem measure_generationPayoff_ne_zero_ge_of_spinal_mrca
   have hsecond := lintegral_generationPayoff_sq_le_spinal_mrca_aggregated Q B hB s
     defaultChild n g hg hdepth hunit D hbudget bound hbound
   exact sq_div_le_measure_ne_zero_of_first_moment_ge (State.treeKernel Q (some s.1))
-    (fun t => ∑' u, g u t) hmeas a b hfirst hsecond hb hb_top
+    (fun t => ∑' u, g u t) hmeas a b hfirst hsecond hb_top
 
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias
 end

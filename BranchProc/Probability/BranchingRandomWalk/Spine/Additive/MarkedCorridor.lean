@@ -577,7 +577,7 @@ theorem measure_markedPathCount_ne_zero_ge_of_markedCorridor
       (restartedCorridorPayoff (markedCorridorWindow n a terminalLower lower upper)
         siblingCutoff n) t) ^ 2
       ∂State.treeKernel (offspringKernel φ μ) (some a)) ≤ second)
-    (hsecond_pos : 0 < second) (hsecond_top : second ≠ ∞) :
+    (hsecond_top : second ≠ ∞) :
     (ENNReal.ofReal (Real.exp (terminalLower - a)) *
         ((tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ))
           (oneStepWindow x y stepCutoff) ^ p * s)) ^ 2 / second ≤
@@ -594,7 +594,7 @@ theorem measure_markedPathCount_ne_zero_ge_of_markedCorridor
         siblingCutoff n))
     hmeas (ENNReal.ofReal (Real.exp (terminalLower - a)) *
       ((tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ))
-        (oneStepWindow x y stepCutoff) ^ p * s)) second hfirst hsecond hsecond_pos hsecond_top
+        (oneStepWindow x y stepCutoff) ^ p * s)) second hfirst hsecond hsecond_top
 
 /-- The marked-corridor entrance first moment, compared against the
 `pathGeneration` first moment with the corridor test alone. Dropping the
@@ -662,7 +662,7 @@ theorem measure_pathGeneration_ne_zero_ge_of_markedCorridor_spinal
     (second : ℝ≥0∞)
     (hsecond : (∫⁻ t, (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n G a u t) ^ 2
       ∂State.treeKernel (offspringKernel φ μ) (some a)) ≤ second)
-    (hb0 : 0 < second) (hb0_top : second ≠ ∞) :
+    (hb0_top : second ≠ ∞) :
     (ENNReal.ofReal (Real.exp (terminalLower - a)) *
         ((tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ))
           (oneStepWindow x y stepCutoff) ^ p * s)) ^ 2 / second ≤
@@ -682,7 +682,7 @@ theorem measure_pathGeneration_ne_zero_ge_of_markedCorridor_spinal
         ∂offspringFieldLaw μ := by
     simpa only [hsum] using hfirst
   have hprob := measure_spinePayoffTree_ne_zero_ge φ μ n a
-    (stateTreePathPayoff (ι := ι) (X := E) φ n G a) hmeas _ second hsecond hfirst' hb0 hb0_top
+    (stateTreePathPayoff (ι := ι) (X := E) φ n G a) hmeas _ second hsecond hfirst' hb0_top
   simpa only [hsum] using hprob
 
 theorem lintegral_stateTreePathPayoff_sq_le_spinal_mrca
@@ -790,7 +790,6 @@ theorem measure_pathGeneration_ne_zero_ge_of_markedCorridor_spinal_of_finiteSeco
       restartedCorridorPayoff (markedCorridorWindow n 0 terminalLower lower upper)
         siblingCutoff n (h, m) ≤ G h)
     (hmeas : Measurable (fun t => ∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n G 0 u t))
-    (hb0 : 0 < spinalSecondMomentBound φ μ hboundary defaultChild n G U)
     (hb0_top : spinalSecondMomentBound φ μ hboundary defaultChild n G U ≠ ∞) :
     (ENNReal.ofReal (Real.exp (terminalLower - 0)) *
         ((tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ))
@@ -801,7 +800,7 @@ theorem measure_pathGeneration_ne_zero_ge_of_markedCorridor_spinal_of_finiteSeco
     lower upper hprefix hrange s hs d G hG hFG hmeas
     (spinalSecondMomentBound φ μ hboundary defaultChild n G U)
     (lintegral_stateTreePathPayoff_sq_le_spinal_mrca φ μ hboundary defaultChild n G hG hG1 U hGend)
-    hb0 hb0_top
+    hb0_top
 
 /-- The spine-continuation integral of the state-tree payoff is at most one:
 the tilted tree kernel is a probability measure and the payoff is bounded by
@@ -1291,31 +1290,6 @@ theorem measure_markedPathCount_ne_zero_ge_of_markedCorridor_xi
       (relativeSpinalWeight (ι := ι) (X := ℝ) realPotential) n
       (restartedCorridorPayoff (markedCorridorWindow n 0 terminalLower lower upper)
         siblingCutoff n)))
-    (hb0 : 0 < ENNReal.ofReal (Real.exp U) *
-      ((∫⁻ t, markedStateTreePathPayoff (ι := ι) n
-          (markedCorridorWindow n 0 terminalLower lower upper) siblingCutoff d
-          (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
-          (fun v => (t v).map (Sum.elim id Subtype.val))
-          ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
-            (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
-            (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
-              measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
-            (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩))) +
-        ∑ k ∈ Finset.range n, ∫⁻ t,
-          markedStateTreePathPayoff (ι := ι) n
-            (markedCorridorWindow n 0 terminalLower lower upper) siblingCutoff d
-            (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
-            (fun v => (t v).map (Sum.elim id Subtype.val)) *
-          (∑' i : ι, if i ≠ BranchingProcess.Spine.spineRay defaultChild t k then
-            ∑' v : List ι, markedStateTreePathPayoff (ι := ι) n
-              (markedCorridorWindow n 0 terminalLower lower upper) siblingCutoff d
-              ((List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) ++ [i]) ++ v)
-              (fun w => (t w).map (Sum.elim id Subtype.val)) else 0)
-          ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
-            (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
-            (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
-              measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
-            (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩))))
     (hb0_top : ENNReal.ofReal (Real.exp U) *
       ((∫⁻ t, markedStateTreePathPayoff (ι := ι) n
           (markedCorridorWindow n 0 terminalLower lower upper) siblingCutoff d
@@ -1379,7 +1353,7 @@ theorem measure_markedPathCount_ne_zero_ge_of_markedCorridor_xi
     (lintegral_markedPathCount_sq_le_spinal_mrca φ μ hboundary defaultChild n
       (markedCorridorWindow n 0 terminalLower lower upper)
       (measurableSet_markedCorridorWindow n 0 terminalLower lower upper)
-      siblingCutoff d U hU) hb0 hb0_top
+      siblingCutoff d U hU) hb0_top
 
 /-- The sibling sum `G_k` of an off-diagonal term is measurable on the marked
 tree. -/

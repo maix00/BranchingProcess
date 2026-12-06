@@ -266,19 +266,41 @@ theorem measure_ne_zero_ge_lintegral_sq_div_lintegral_sq
 /-- Survival lower bound from separate first- and second-moment bounds: if
 `a ≤ ∫⁻ X` and `∫⁻ X² ≤ b`, then `a² / b ≤ μ{X ≠ 0}`. This is the form used
 when the first moment is bounded below by an entrance estimate and the second
-moment above by a finite-bin aggregation. -/
+moment above by a finite-bin aggregation.
+
+Positivity of the upper bound `b` is **not** assumed. If `b = 0` then
+`∫⁻ X² = 0`, hence `X = 0` almost surely, hence `μ{X ≠ 0} = 0`; the first-moment
+inequality then forces `a = 0`, and `0 / 0 = 0`. Thus a vanishing envelope makes
+the Paley--Zygmund quotient vanish rather than diverge, and the positivity
+hypothesis of the classical statement is redundant. -/
 theorem sq_div_le_measure_ne_zero_of_first_moment_ge
     {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ]
     (X : Ω → ℝ≥0∞) (hX : Measurable X)
     (a b : ℝ≥0∞) (hfirst : a ≤ ∫⁻ ω, X ω ∂μ)
     (hsecond : (∫⁻ ω, X ω ^ 2 ∂μ) ≤ b)
-    (hb : 0 < b) (hb_top : b ≠ ∞) :
+    (hb_top : b ≠ ∞) :
     a ^ 2 / b ≤ μ {ω | X ω ≠ 0} := by
-  have hmono : a ^ 2 / b ≤ (∫⁻ ω, X ω ∂μ) ^ 2 / b := by
-    gcongr
-  exact hmono.trans
-    (measure_ne_zero_ge_lintegral_sq_div_lintegral_sq μ X hX
-      (∫⁻ ω, X ω ∂μ) b rfl hsecond hb hb_top)
+  rcases eq_or_ne b 0 with hb | hb
+  · subst hb
+    have hzero : (∫⁻ ω, X ω ^ 2 ∂μ) = 0 := le_antisymm (by simpa using hsecond) zero_le
+    have hX2 : (fun ω => X ω ^ 2) =ᵐ[μ] 0 :=
+      (lintegral_eq_zero_iff (hX.pow_const 2)).1 hzero
+    have hX0 : X =ᵐ[μ] 0 := by
+      filter_upwards [hX2] with ω hω
+      exact (pow_eq_zero_iff (by norm_num)).1 hω
+    have hnull : μ {ω | X ω ≠ 0} = 0 := by
+      simpa [ne_eq] using (ae_iff (μ := μ) (p := fun ω => X ω = 0)).1 hX0
+    have hzero' : (∫⁻ ω, X ω ∂μ) = 0 := by
+      calc (∫⁻ ω, X ω ∂μ) = ∫⁻ ω, (0 : ℝ≥0∞) ∂μ := lintegral_congr_ae hX0
+        _ = 0 := by simp
+    have ha : a = 0 := le_antisymm (hfirst.trans (le_of_eq hzero')) zero_le
+    rw [ha, hnull]
+    simp
+  · have hmono : a ^ 2 / b ≤ (∫⁻ ω, X ω ∂μ) ^ 2 / b := by
+      gcongr
+    exact hmono.trans
+      (measure_ne_zero_ge_lintegral_sq_div_lintegral_sq μ X hX
+        (∫⁻ ω, X ω ∂μ) b rfl hsecond (pos_iff_ne_zero.2 hb) hb_top)
 
 end ProbabilityTheory
