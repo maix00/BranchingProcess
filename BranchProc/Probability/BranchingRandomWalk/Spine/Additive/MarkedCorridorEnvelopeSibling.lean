@@ -92,6 +92,50 @@ theorem setLIntegral_immigrationSiblingContinuation_le
     Q B hB initial r u.length m u.get E hE
   simpa only [List.ofFn_get] using h
 
+/-- The conditional-integration step with an arbitrary stopped coefficient: the
+remaining normal generation mass at a tree node is integrated away against the
+stopped information at the first normal entrance, leaving the coefficient times
+the node's own weight. -/
+theorem setLIntegral_coefficient_immigrationContinuation_le
+    {Root S α : Type*} [MeasurableSpace S] [MeasurableSpace α]
+    [Countable α] [MeasurableSingletonClass α] [Countable Root]
+    (Q : Kernel S (Combinatorics.Branching.Step α S)) [IsMarkovKernel Q]
+    (B : LocalBias S α) (hB : B.IsAdmissible Q)
+    (initial : Measure (Root → Option (S ⊕ B.domain))) [IsProbabilityMeasure initial]
+    (coefficient : (Π k : ℕ, (Root × (Fin k → α)) → Option (S ⊕ B.domain)) → ℝ≥0∞)
+    (hc : Measurable[(isOptionalLine_normalEntranceLine (Root := Root) B).measurableSpace]
+      coefficient)
+    (u : Combinatorics.UlamHarris.RootIndexed.TreeNode Root α) (m : ℕ)
+    (E : Set (Π k : ℕ, (Root × (Fin k → α)) → Option (S ⊕ B.domain)))
+    (hE : MeasurableSet[(isOptionalLine_normalEntranceLine (Root := Root) B).measurableSpace] E) :
+    let hL := isOptionalLine_normalEntranceLine (Root := Root) B
+    letI := reproductionKernel_isMarkovKernel Q B hB
+    (∫⁻ x in E, {x | u ∈ normalEntranceLine B x}.indicator
+        (fun x => coefficient x * B.totalWeight m (State.treeHistory m (fun v =>
+          (State.descendantTree u x v).map (Sum.elim id Subtype.val)))) x
+      ∂State.generationPathLaw (LocalBias.reproductionKernel Q B) initial) ≤
+      ∫⁻ x in E, {x | u ∈ normalEntranceLine B x}.indicator coefficient x
+      ∂State.generationPathLaw (LocalBias.reproductionKernel Q B) initial := by
+  let := reproductionKernel_isMarkovKernel Q B hB
+  let hL := isOptionalLine_normalEntranceLine (Root := Root) B
+  have hY : Measurable ({x | u ∈ normalEntranceLine B x}.indicator coefficient) :=
+    (hc.mono hL.measurableSpace_le le_rfl).indicator
+      (hL.toIsRandomLine.measurableSet_mem u)
+  have h := condLExp_immigrationContinuation_le Q B hB initial u coefficient hc
+    (fun _ => m) measurable_const
+  rw [show (∫⁻ x in E, ({x | u ∈ normalEntranceLine B x}.indicator
+      (fun x => coefficient x * B.totalWeight m (State.treeHistory m (fun v =>
+        (State.descendantTree u x v).map (Sum.elim id Subtype.val)))) x)
+      ∂State.generationPathLaw (LocalBias.reproductionKernel Q B) initial) =
+      ∫⁻ x in E, (State.generationPathLaw (LocalBias.reproductionKernel Q B) initial)⁻[
+        ({x | u ∈ normalEntranceLine B x}.indicator
+          (fun x => coefficient x * B.totalWeight m (State.treeHistory m (fun v =>
+            (State.descendantTree u x v).map (Sum.elim id Subtype.val))))) | hL.measurableSpace] x
+        ∂State.generationPathLaw (LocalBias.reproductionKernel Q B) initial from
+    (setLIntegral_condLExp (s := E) hL.measurableSpace_le
+      (State.generationPathLaw (LocalBias.reproductionKernel Q B) initial) _ hE).symm]
+  exact le_trans (setLIntegral_mono_ae hY.aemeasurable.restrict (h.mono fun x hx _ => hx)) le_rfl
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end

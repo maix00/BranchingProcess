@@ -432,6 +432,7 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.tsum_sibling_le_mul_tsum",
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.setLIntegral_immigrationAddressContinuation_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.setLIntegral_immigrationSiblingContinuation_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.setLIntegral_coefficient_immigrationContinuation_le",
         "BranchProc.ProbabilityTheory.iidSequenceLaw_measure_blockPair_preimage_ge"
       ]
     },    "BranchingProcessTest/Branching/OptionalLineFiltration.lean": {
