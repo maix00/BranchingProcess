@@ -359,3 +359,5 @@ example {E : Type*} [MeasurableSpace E] (φ : Potential E)
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathGenerationChildMeanOffDiagonal_le_of_closedGrid
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.eventually_pathGenerationChildMeanOffDiagonal_le_of_closedGrid
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.eventually_pathGenerationChildMeanOffDiagonal_le_of_stableDomain
+#print axioms BranchProc.Combinatorics.Branching.stateAlong_additive_eq_displaceWith
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.stateAlong_additive_eq_pathHistory

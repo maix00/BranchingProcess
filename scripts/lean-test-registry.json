@@ -754,6 +754,8 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathGenerationChildMeanOffDiagonal_le_of_closedGrid",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.eventually_pathGenerationChildMeanOffDiagonal_le_of_closedGrid",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.eventually_pathGenerationChildMeanOffDiagonal_le_of_stableDomain",
+        "BranchProc.Combinatorics.Branching.stateAlong_additive_eq_displaceWith",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.stateAlong_additive_eq_pathHistory",
         "BranchProc.Combinatorics.Branching.totalPotentialWeight_eq_relative_exp_mul",
         "BranchProc.Combinatorics.Branching.totalPotentialWeight_le_of_relative_log_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Barrier.eventually_measure_survival_le_exp_of_critical_scale",

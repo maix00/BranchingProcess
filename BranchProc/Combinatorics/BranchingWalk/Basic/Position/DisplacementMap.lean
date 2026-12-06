@@ -35,6 +35,7 @@ mark as an increment in an additive monoid `Y`. Thus `X` itself need
 not have any algebraic structure. The existing same-space displacement is the
 special case `Y = X`, `d = id`.
 
+The additive state recursion is `stateAlong_additive_eq_displaceWith`.
 The public API defines `displaceWith d β v p` by mapping marks before applying
 `displace`, with the corresponding nil and cons equations. Its partial form
 `displaceWith?` is `some (displaceWith d β v p)` exactly when
@@ -135,6 +136,25 @@ theorem AdditivePotential.map_displaceWith
         displace (β.map (fun x => φ (d x))) v p
       rw [StepField.map_map]
       rfl
+
+/-- Additive state recursion is the initial state plus the mapped path
+displacement: with update `s + d x` and the same step field, `stateAlong`
+accumulates exactly `displaceWith d`. -/
+theorem stateAlong_additive_eq_displaceWith
+    {α X Y : Type*} [AddMonoid Y]
+    (d : X → Y) (β : StepField α X) (s : Y) (v p : TreeNode α) :
+    stateAlong (fun s (x : X) => s + d x) β s v p = s + displaceWith d β v p := by
+  induction p generalizing v s with
+  | nil => simp [stateAlong, displaceWith]
+  | cons j p ih =>
+      rw [stateAlong_cons, ih, displaceWith_cons]
+      have hstep : (β v j).elim s (fun x => s + d x) = s + value' ((β v).map d) j := by
+        rw [value'_eq_getD]
+        cases h : β v j with
+        | none => simp [h]
+        | some x => simp [h]
+      rw [hstep]
+      exact add_assoc _ _ _
 
 end Combinatorics.Branching
 

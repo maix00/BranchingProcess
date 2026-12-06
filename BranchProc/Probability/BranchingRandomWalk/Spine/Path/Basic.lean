@@ -142,4 +142,18 @@ theorem pathHistory_eq_finitePrefix_records {ι X : Type*} [MeasurableSpace X]
     rw [displace_append_singleton]
     simp [StepField.map, Step.map, value', Step.potentialAt?, add_assoc]
 
+/-- Additive state recursion along an address equals the position history:
+starting from `x`, the state recursion with update `s + φ y` follows exactly
+`pathHistory φ n x ω u`. This is the state-tree/offspring-field coordinate
+identification used by the marked MRCA second moment. -/
+theorem stateAlong_additive_eq_pathHistory
+    {ι X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (n : ℕ) (x : ℝ)
+    (ω : Combinatorics.Branching.StepField ι X)
+    (u : TreeNode ι) (k : Fin (n + 1)) :
+    Combinatorics.Branching.stateAlong (fun s (y : X) => s + φ y) ω x [] (u.take k) =
+      pathHistory φ n x ω u k := by
+  rw [pathHistory, Combinatorics.Branching.stateAlong_additive_eq_displaceWith]
+  simp [pathPotential]
+
 end ProbabilityTheory.BranchingRandomWalk.Spine
