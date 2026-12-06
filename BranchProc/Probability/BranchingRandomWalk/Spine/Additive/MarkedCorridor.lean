@@ -1068,6 +1068,27 @@ theorem tsum_markedStateTreePathPayoff_eq_markedPathCount
       simp [Combinatorics.Branching.stateTree, Combinatorics.Branching.stateAlong?, survive, hs]
     rw [ite_eq_right hs, ite_eq_right hs']
 
+/-- Tree-level version of the object identification: on any realized state
+tree, the address sum of the `ξ`-cutoff payoff equals the marked
+`State.markedPathCount`. This is the form used under `treeKernel`. -/
+theorem tsum_markedStateTreePathPayoff_eq_markedPathCount_tree
+    {ι : Type*} [Countable ι] [MeasurableSpace ι]
+    (n : ℕ) (window : ℕ → Set ℝ) (siblingCutoff d : ℝ) (t : List ι → Option ℝ) :
+    (∑' u : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u t)
+      = State.markedPathCount d
+          (relativeSpinalWeight (ι := ι) (X := ℝ) realPotential) n
+          (restartedCorridorPayoff window siblingCutoff n) t := by
+  rw [tsum_markedStateTreePathPayoff_eq_tsum_fin]
+  unfold State.markedPathCount
+  apply tsum_congr
+  intro z
+  simp only [markedStateTreePathPayoff, List.length_ofFn, ↓reduceDIte,
+    List.get_ofFn]
+  by_cases hs : survive t (List.ofFn z)
+  · simp only [hs, ite_true]
+    congr 1
+  · simp only [hs, ite_false]
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end

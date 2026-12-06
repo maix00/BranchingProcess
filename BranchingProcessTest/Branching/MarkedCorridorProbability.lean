@@ -63,3 +63,4 @@ example :
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedStateTreePathPayoff_ne_zero_imp_endpoint
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.tsum_markedStateTreePathPayoff_eq_tsum_fin
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.tsum_markedStateTreePathPayoff_eq_markedPathCount
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.tsum_markedStateTreePathPayoff_eq_markedPathCount_tree
