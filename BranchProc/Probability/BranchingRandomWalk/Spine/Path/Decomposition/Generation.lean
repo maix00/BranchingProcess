@@ -7,7 +7,6 @@ Authors: WANG Yiyang
 module
 
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Basic
-public import BranchProc.Probability.BranchingProcess.State.Observation.MarkedPaths
 
 namespace BranchProc
 
@@ -301,29 +300,5 @@ theorem pathGeneration_eq_weightedPathGeneration
       simp
     · simp [pathGenerationTerm, weightedPathGenerationTerm, hu, hs]
   · simp [pathGenerationTerm, weightedPathGenerationTerm, hu]
-
-/-- On the state tree with additive potential update, the marked path count
-equals `pathGeneration`: the state recursion is the position history, and the
-finite-tuple reindexing is `pathGeneration_eq_tsum_fin`. -/
-theorem markedPathCount_stateTree_eq_pathGeneration
-    {ι X M : Type*} [MeasurableSpace X]
-    (φ : Potential X) (n : ℕ) (d : ℝ)
-    (field : Combinatorics.Branching.StepField ι X)
-    (F : (Fin (n + 1) → ℝ) → ℝ≥0∞)
-    (mark : Combinatorics.Branching.Step ι ℝ × ι → M) :
-    ProbabilityTheory.BranchingProcess.State.markedPathCount d mark n
-        (fun (history, _) => F history)
-        (Combinatorics.Branching.stateTree (fun y (ξ : X) => y + φ ξ) d field) =
-      pathGeneration φ n F d field := by
-  rw [pathGeneration_eq_tsum_fin]
-  rw [ProbabilityTheory.BranchingProcess.State.markedPathCount_stateTree]
-  apply tsum_congr
-  intro z
-  by_cases hs : Combinatorics.Branching.surviveAlong field [] (List.ofFn z)
-  · simp only [hs, ite_true]
-    congr 1
-    funext j
-    exact stateAlong_additive_eq_pathHistory φ n d field (List.ofFn z) j
-  · simp only [hs, ite_false]
 
 end ProbabilityTheory.BranchingRandomWalk.Spine
