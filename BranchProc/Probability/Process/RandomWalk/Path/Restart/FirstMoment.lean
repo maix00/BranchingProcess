@@ -132,6 +132,51 @@ noncomputable def restartedWindowFirstMoment
       restartedWindowTest cutoff window
         (history n initial increment) ∂incrementLaw
 
+/-- The first moment is the integral of the exponential displacement over the
+restarted-window event. This is the indicator/set-integral conversion shared by
+the upper and lower first-moment bounds. -/
+private lemma restartedWindowFirstMoment_eq_setLIntegral
+    (incrementLaw : Measure (ℕ → ℝ)) (cutoff : ℕ)
+    (window : ℕ → Set ℝ) (hwindow : ∀ k, MeasurableSet (window k))
+    (n : ℕ) (initial : ℝ) :
+    restartedWindowFirstMoment incrementLaw cutoff window n initial =
+      ∫⁻ increment in {increment | InRestartedWindows cutoff window
+        (history n initial increment)},
+        ENNReal.ofReal (Real.exp (AdditivePath.displacement n increment))
+        ∂incrementLaw := by
+  let event : Set (ℕ → ℝ) :=
+    {increment | InRestartedWindows cutoff window
+      (history n initial increment)}
+  have hevent : MeasurableSet event :=
+    (measurableSet_inRestartedWindows cutoff window hwindow).preimage
+      (history_measurable n initial)
+  unfold restartedWindowFirstMoment
+  rw [show (fun increment =>
+      ENNReal.ofReal (Real.exp (AdditivePath.displacement n increment)) *
+        restartedWindowTest cutoff window
+          (history n initial increment)) =
+      event.indicator (fun increment =>
+        ENNReal.ofReal (Real.exp (AdditivePath.displacement n increment))) by
+    funext increment
+    by_cases hincrement : increment ∈ event
+    · have hprop : InRestartedWindows cutoff window
+          (history n initial increment) := by
+        simpa [event] using hincrement
+      have hcanonical : InRestartedWindows (n := n) cutoff window
+          (fun k : Fin (n + 1) =>
+            initial + AdditivePath.displacement k increment) := by
+        simpa [history_eq_fromIncrements, AdditivePath.fromIncrements] using hprop
+      simp [restartedWindowTest, hcanonical, hincrement]
+    · have hnot : ¬InRestartedWindows cutoff window
+          (history n initial increment) := by
+        simpa [event] using hincrement
+      have hcanonical : ¬InRestartedWindows (n := n) cutoff window
+          (fun k : Fin (n + 1) =>
+            initial + AdditivePath.displacement k increment) := by
+        simpa [history_eq_fromIncrements, AdditivePath.fromIncrements] using hnot
+      simp [restartedWindowTest, hcanonical, hincrement]]
+  rw [MeasureTheory.lintegral_indicator hevent]
+
 /-- The exponential first moment in restarted windows is bounded by the
 ordinary window measure times the deterministic maximal endpoint weight.
 This is the bridge from Mogulskii probability estimates to the first-moment
@@ -145,54 +190,14 @@ theorem restartedWindowFirstMoment_le
       ENNReal.ofReal (Real.exp
         (if n ≤ cutoff then upper n else upper cutoff + upper n)) *
         restartedWindowProbability incrementLaw cutoff window n initial := by
-  let event : Set (ℕ → ℝ) :=
-    {increment | InRestartedWindows cutoff window
-      (history n initial increment)}
-  have hevent : MeasurableSet event :=
-    (measurableSet_inRestartedWindows cutoff window hwindow).preimage
-      (history_measurable n initial)
-  unfold restartedWindowFirstMoment restartedWindowProbability
-  calc
-    (∫⁻ increment,
-        ENNReal.ofReal (Real.exp (AdditivePath.displacement n increment)) *
-          restartedWindowTest cutoff window
-            (history n initial increment) ∂incrementLaw) ≤
-        ∫⁻ increment in event,
-          ENNReal.ofReal (Real.exp
-            (if n ≤ cutoff then upper n else upper cutoff + upper n))
-          ∂incrementLaw := by
-      rw [show (fun increment =>
-          ENNReal.ofReal (Real.exp (AdditivePath.displacement n increment)) *
-            restartedWindowTest cutoff window
-              (history n initial increment)) =
-          event.indicator (fun increment =>
-            ENNReal.ofReal (Real.exp (AdditivePath.displacement n increment))) by
-        funext increment
-        by_cases hincrement : increment ∈ event
-        · have hprop : InRestartedWindows cutoff window
-              (history n initial increment) := by
-            simpa [event] using hincrement
-          have hcanonical : InRestartedWindows (n := n) cutoff window
-              (fun k : Fin (n + 1) =>
-                initial + AdditivePath.displacement k increment) := by
-            simpa [history_eq_fromIncrements, AdditivePath.fromIncrements] using hprop
-          simp [restartedWindowTest, hcanonical, hincrement]
-        · have hnot : ¬InRestartedWindows cutoff window
-              (history n initial increment) := by
-            simpa [event] using hincrement
-          have hcanonical : ¬InRestartedWindows (n := n) cutoff window
-              (fun k : Fin (n + 1) =>
-                initial + AdditivePath.displacement k increment) := by
-            simpa [history_eq_fromIncrements, AdditivePath.fromIncrements] using hnot
-          simp [restartedWindowTest, hcanonical, hincrement]]
-      rw [MeasureTheory.lintegral_indicator hevent]
-      apply MeasureTheory.setLIntegral_mono measurable_const
-      intro increment hincrement
-      have hsum := displacement_le_of_inRestartedWindows cutoff window upper
-        hupper initial increment hincrement
-      exact ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr hsum)
-    _ = _ := by
-      rw [MeasureTheory.setLIntegral_const]
+  rw [restartedWindowFirstMoment_eq_setLIntegral incrementLaw cutoff window hwindow n initial]
+  unfold restartedWindowProbability
+  rw [← MeasureTheory.setLIntegral_const]
+  apply MeasureTheory.setLIntegral_mono measurable_const
+  intro increment hincrement
+  have hsum := displacement_le_of_inRestartedWindows cutoff window upper
+    hupper initial increment hincrement
+  exact ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr hsum)
 
 /-- The exponential first moment in restarted windows is bounded below by the
 ordinary window measure times the deterministic minimal endpoint weight. This
@@ -216,69 +221,15 @@ theorem restartedWindowFirstMoment_ge
         (if n ≤ cutoff then lower n else lower cutoff + lower n)) *
         restartedWindowProbability incrementLaw cutoff window n initial ≤
       restartedWindowFirstMoment incrementLaw cutoff window n initial := by
-  let event : Set (ℕ → ℝ) :=
-    {increment | InRestartedWindows cutoff window
-      (history n initial increment)}
-  have hevent : MeasurableSet event :=
-    (measurableSet_inRestartedWindows cutoff window hwindow).preimage
-      (history_measurable n initial)
-  have hprobability :
-      restartedWindowProbability incrementLaw cutoff window n initial =
-        incrementLaw event := rfl
-  have hmoment :
-      restartedWindowFirstMoment incrementLaw cutoff window n initial =
-        ∫⁻ increment,
-          ENNReal.ofReal (Real.exp (AdditivePath.displacement n increment)) *
-            restartedWindowTest cutoff window
-              (history n initial increment) ∂incrementLaw := rfl
-  rw [hprobability, hmoment]
-  calc
-    ENNReal.ofReal (Real.exp
-          (if n ≤ cutoff then lower n else lower cutoff + lower n)) *
-        incrementLaw event =
-        ∫⁻ _increment in event,
-          ENNReal.ofReal (Real.exp
-            (if n ≤ cutoff then lower n else lower cutoff + lower n))
-          ∂incrementLaw := by
-      rw [MeasureTheory.setLIntegral_const]
-    _ ≤ ∫⁻ increment in event,
-          ENNReal.ofReal (Real.exp (AdditivePath.displacement n increment))
-          ∂incrementLaw := by
-      apply MeasureTheory.setLIntegral_mono
-        (displacement_measurable (E := ℝ) n).exp.ennreal_ofReal
-      intro increment hincrement
-      exact ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr
-        (le_displacement_of_inRestartedWindows cutoff window lower hlower
-          initial increment hincrement))
-    _ = ∫⁻ increment,
-          ENNReal.ofReal (Real.exp (AdditivePath.displacement n increment)) *
-            restartedWindowTest cutoff window
-              (history n initial increment) ∂incrementLaw := by
-      rw [show (fun increment =>
-            ENNReal.ofReal (Real.exp (AdditivePath.displacement n increment)) *
-              restartedWindowTest cutoff window
-                (history n initial increment)) =
-            event.indicator (fun increment =>
-              ENNReal.ofReal (Real.exp (AdditivePath.displacement n increment))) by
-        funext increment
-        by_cases hincrement : increment ∈ event
-        · have hprop : InRestartedWindows cutoff window
-              (history n initial increment) := by
-            simpa [event] using hincrement
-          have hcanonical : InRestartedWindows (n := n) cutoff window
-              (fun k : Fin (n + 1) =>
-                initial + AdditivePath.displacement k increment) := by
-            simpa [history_eq_fromIncrements, AdditivePath.fromIncrements] using hprop
-          simp [restartedWindowTest, hcanonical, hincrement]
-        · have hnot : ¬InRestartedWindows cutoff window
-              (history n initial increment) := by
-            simpa [event] using hincrement
-          have hcanonical : ¬InRestartedWindows (n := n) cutoff window
-              (fun k : Fin (n + 1) =>
-                initial + AdditivePath.displacement k increment) := by
-            simpa [history_eq_fromIncrements, AdditivePath.fromIncrements] using hnot
-          simp [restartedWindowTest, hcanonical, hincrement]]
-      rw [MeasureTheory.lintegral_indicator hevent]
+  rw [restartedWindowFirstMoment_eq_setLIntegral incrementLaw cutoff window hwindow n initial]
+  unfold restartedWindowProbability
+  rw [← MeasureTheory.setLIntegral_const]
+  apply MeasureTheory.setLIntegral_mono
+    (displacement_measurable (E := ℝ) n).exp.ennreal_ofReal
+  intro increment hincrement
+  exact ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr
+    (le_displacement_of_inRestartedWindows cutoff window lower hlower
+      initial increment hincrement))
 
 /-- A time-dependent bound for the restarted-window first moment, uniform
 over the stated set of initial positions. This is the interface supplied by
