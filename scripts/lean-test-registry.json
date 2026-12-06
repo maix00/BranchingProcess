@@ -913,6 +913,7 @@
         "BranchProc.ProbabilityTheory.BranchingProcess.State.generationPathLaw_oneStep",
         "BranchProc.ProbabilityTheory.BranchingProcess.State.ae_treeKernel_root",
         "BranchProc.ProbabilityTheory.BranchingProcess.State.lintegral_treeKernel_eq_pathKernel",
+        "BranchProc.ProbabilityTheory.BranchingProcess.State.lintegral_pathKernel_eq_compProd_traj",
         "BranchProc.ProbabilityTheory.BranchingProcess.State.traj_descendantTrees",
         "BranchProc.ProbabilityTheory.BranchingProcess.State.condExp_descendantTrees",
         "BranchProc.ProbabilityTheory.BranchingProcess.State.condExp_selectedDescendantTrees",

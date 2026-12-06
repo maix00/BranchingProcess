@@ -8,6 +8,7 @@ module
 
 public import BranchProc.Probability.BranchingProcess.State.Generation
 public import BranchProc.Probability.Kernel.IonescuTulcea.Uniqueness
+public import BranchProc.Probability.Kernel.IonescuTulcea.Conditional
 public import Mathlib.Data.List.OfFn
 
 namespace BranchProc
@@ -240,5 +241,53 @@ theorem lintegral_treeKernel_eq_pathKernel {α S : Type*} [MeasurableSpace S]
   rw [treeKernel, Kernel.map_apply]
   · exact lintegral_map hf htree
   · exact htree
+
+/-- Disintegration of the path kernel at a deterministic generation: the
+integral of a path function is the integral over the past of its integral
+against the native continuation kernel. -/
+theorem lintegral_pathKernel_eq_compProd_traj {α S : Type*} [MeasurableSpace S]
+    [Countable α] (K : Kernel S (Step α S)) (hK : IsMarkovKernel K) (s : Option S) (a : ℕ)
+    (f : (Π n : ℕ, (Unit × (Fin n → α)) → Option S) → ENNReal) (hf : Measurable f) :
+    ∫⁻ x, f x ∂pathKernel K s =
+      ∫⁻ past, (∫⁻ whole, f whole
+        ∂(Kernel.traj (X := fun n : ℕ => (Unit × (Fin n → α)) → Option S)
+          (generationHistoryKernel (Root := Unit) K) a past))
+        ∂((pathKernel K s).map (frestrictLe a)) := by
+  letI := hK
+  let κ := generationHistoryKernel (Root := Unit) K
+  let μ₀ : Measure ((Unit × (Fin 0 → α)) → Option S) :=
+    (Measure.dirac (fun _ : Unit => s)).map
+      (fun (s : Unit → Option S) (p : Unit × (Fin 0 → α)) => s p.1)
+  have hpk : pathKernel K s = Kernel.trajMeasure
+      (X := fun n : ℕ => (Unit × (Fin n → α)) → Option S) μ₀ κ := by
+    rw [pathKernel_eq_generationPathLaw, generationPathLaw]
+  rw [hpk]
+  have hcomp := ProbabilityTheory.Kernel.trajMeasure_compProd_traj
+    (X := fun n : ℕ => (Unit × (Fin n → α)) → Option S) (μ₀ := μ₀) (κ := κ) a
+  calc
+    ∫⁻ x, f x ∂(Kernel.trajMeasure
+        (X := fun n : ℕ => (Unit × (Fin n → α)) → Option S) μ₀ κ)
+      = ∫⁻ z : (Π k : Finset.Iic a, (Unit × (Fin k.1 → α)) → Option S) ×
+            (Π n : ℕ, (Unit × (Fin n → α)) → Option S), f z.2
+          ∂((Kernel.trajMeasure
+            (X := fun n : ℕ => (Unit × (Fin n → α)) → Option S) μ₀ κ).map
+            (fun x => (frestrictLe a x, x))) := by
+        rw [lintegral_map]
+        · exact hf.comp measurable_snd
+        · exact (by fun_prop : Measurable (fun x : Π n : ℕ, (Unit × (Fin n → α)) → Option S =>
+            (frestrictLe a x, x)))
+    _ = ∫⁻ z : (Π k : Finset.Iic a, (Unit × (Fin k.1 → α)) → Option S) ×
+            (Π n : ℕ, (Unit × (Fin n → α)) → Option S), f z.2
+          ∂((Kernel.trajMeasure
+            (X := fun n : ℕ => (Unit × (Fin n → α)) → Option S) μ₀ κ).map (frestrictLe a) ⊗ₘ
+            Kernel.traj (X := fun n : ℕ => (Unit × (Fin n → α)) → Option S) κ a) := by
+        rw [hcomp]
+    _ = ∫⁻ past, (∫⁻ whole, f whole
+          ∂(Kernel.traj (X := fun n : ℕ => (Unit × (Fin n → α)) → Option S) κ a past))
+          ∂((Kernel.trajMeasure
+            (X := fun n : ℕ => (Unit × (Fin n → α)) → Option S) μ₀ κ).map (frestrictLe a)) := by
+        rw [Measure.lintegral_compProd]
+        exact (by fun_prop : Measurable (fun z : (Π k : Finset.Iic a, (Unit × (Fin k.1 → α)) → Option S) ×
+            (Π n : ℕ, (Unit × (Fin n → α)) → Option S) => f z.2))
 
 end ProbabilityTheory.BranchingProcess.State
