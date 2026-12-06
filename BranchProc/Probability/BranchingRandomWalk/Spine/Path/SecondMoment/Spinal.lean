@@ -92,6 +92,65 @@ private theorem endpoint_density_budget {ι E : Type*} [MeasurableSpace E] (φ :
     1 = ENNReal.ofReal (Real.exp 0) := by simp
     _ ≤ _ := ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr (by linarith))
 
+/-- The endpoint density budget on an arbitrary state tree rather than on the
+raw-field image.
+
+If the root of `t` is `0`, the ancestors of `u` are present, and `u` ends at
+height `y ≤ U`, then the inverse density `addressWeight` of `u` is at least
+`exp(-U)`. This is the measure-free arithmetic core of
+`endpoint_density_budget`, stated for a tree that is not required to come from a
+raw offspring field, so that it can also be applied under the tagged,
+distinguished tree law. -/
+theorem endpoint_density_budget_tree {ι : Type*}
+    (t : List ι → Option ℝ) (u : List ι) (y U : ℝ)
+    (hroot : t ([] : List ι) = some 0)
+    (hpresent : ∀ k : Fin u.length, ∃ v, t (u.take k.1) = some v)
+    (hy : t u = some y) (hU : y ≤ U) :
+    1 ≤ ENNReal.ofReal (Real.exp U) *
+      BranchingProcess.Spine.LocalBias.addressWeight
+        (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight) u.length u.get
+        (State.treeHistory u.length t) := by
+  have hrootw : (State.treeHistory u.length t ⟨0, by simp⟩
+      ((), fun j : Fin 0 => j.elim0)).elim 0 weight = 1 := by
+    rw [State.treeHistory]
+    have h0 : (List.ofFn (fun j : Fin 0 => j.elim0) : List ι) = [] := by simp
+    rw [h0, hroot]
+    simp [weight]
+  have hrootw' : (State.treeHistory u.length t ⟨0, by simp⟩
+      ((), fun j : Fin 0 => j.elim0)).elim 0 weight ≠ 0 ∧
+      (State.treeHistory u.length t ⟨0, by simp⟩
+        ((), fun j : Fin 0 => j.elim0)).elim 0 weight ≠ ∞ := by
+    rw [hrootw]
+    norm_num
+  have hall : ∀ k : Fin u.length,
+      (State.treeHistory u.length t ⟨k.1, by simp⟩
+        ((), Fin.take k.1 (Nat.le_of_lt k.isLt) u.get)).elim 0 weight ≠ 0 ∧
+      (State.treeHistory u.length t ⟨k.1, by simp⟩
+        ((), Fin.take k.1 (Nat.le_of_lt k.isLt) u.get)).elim 0 weight ≠ ∞ := by
+    intro k
+    rw [State.treeHistory, Fin.ofFn_take_get]
+    obtain ⟨v, hv⟩ := hpresent k
+    rw [hv]
+    exact ⟨by simp [weight_ne_zero], by simp [weight_ne_top]⟩
+  have ht := BranchingProcess.Spine.addressWeight_eq_endpointRatio weight u.length u.get
+    (State.treeHistory u.length t) hrootw'
+  rw [ite_eq_left hall] at ht
+  change 1 ≤ ENNReal.ofReal (Real.exp U) *
+    BranchingProcess.Spine.addressWeight weight u.length u.get (State.treeHistory u.length t)
+  rw [ht]
+  have hden : (State.treeHistory u.length t ⟨0, by simp⟩
+      ((), fun j : Fin 0 => j.elim0)).elim 0 weight = 1 := hrootw
+  have hnum : (State.treeHistory u.length t ⟨u.length, by simp⟩ ((), u.get)).elim 0 weight =
+      ENNReal.ofReal (Real.exp (-y)) := by
+    rw [show State.treeHistory u.length t ⟨u.length, by simp⟩ ((), u.get) = some y from by
+      rw [State.treeHistory, List.ofFn_get]; exact hy]
+    simp [weight]
+  rw [hnum, hden, div_one]
+  rw [← ENNReal.ofReal_mul (Real.exp_nonneg _), ← Real.exp_add]
+  calc
+    1 = ENNReal.ofReal (Real.exp 0) := by simp
+    _ ≤ _ := ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr (by linarith))
+
 theorem ae_endpoint_density_budget {ι E : Type*} [Countable ι] [MeasurableSpace ι]
     [MeasurableSingletonClass ι] [MeasurableSpace E]
     (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
