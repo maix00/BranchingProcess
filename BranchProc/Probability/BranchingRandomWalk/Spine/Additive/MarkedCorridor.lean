@@ -1263,6 +1263,53 @@ theorem tsum_markedStateTreePathPayoff_le_exp_mul_totalWeight
   · rw [if_neg hlen, mul_zero]
     rw [markedStateTreePathPayoff_eq_zero_of_length_ne n window siblingCutoff d hlen t]
 
+/-- The off-diagonal sibling sum of one generation is a sub-sum of the full
+address sum, hence dominated by it.
+
+The addresses reachable through a sibling of the spine at generation `k` are
+`prefix_k ++ i :: v` with `i` off the spine ray; the map `(i, v) ↦ prefix_k ++ i :: v`
+is injective, so the nested `tsum` is a sub-sum of the address `tsum`. This is
+the combinatorial step that makes a bound for the total address sum available
+for each off-diagonal term of the MRCA envelope. -/
+theorem markedSiblingSum_le_tsum_markedStateTreePathPayoff
+    {ι : Type*} [Countable ι] [MeasurableSpace ι]
+    (n : ℕ) (window : ℕ → Set ℝ) (siblingCutoff d : ℝ) (defaultChild : ι) (k : ℕ)
+    (t : List ι → Option (ℝ ⊕
+      (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight).domain)) :
+    (∑' i : ι, if i ≠ BranchingProcess.Spine.spineRay defaultChild t k then
+        ∑' v : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+          ((List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) ++ [i]) ++ v)
+          (fun w => (t w).map (Sum.elim id Subtype.val))
+      else 0)
+      ≤ ∑' u : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u
+          (fun w => (t w).map (Sum.elim id Subtype.val)) := by
+  set w := List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) with hw
+  calc (∑' i : ι, if i ≠ BranchingProcess.Spine.spineRay defaultChild t k then
+        ∑' v : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+          ((w ++ [i]) ++ v) (fun w => (t w).map (Sum.elim id Subtype.val)) else 0)
+      ≤ ∑' i : ι, ∑' v : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+          ((w ++ [i]) ++ v) (fun w => (t w).map (Sum.elim id Subtype.val)) := by
+        refine ENNReal.tsum_le_tsum (fun i => ?_)
+        by_cases hi : i = BranchingProcess.Spine.spineRay defaultChild t k
+        · simp [hi]
+        · simp [hi]
+    _ = ∑' p : ι × List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d
+          (w ++ (p.1 :: p.2)) (fun w => (t w).map (Sum.elim id Subtype.val)) := by
+        rw [← tsum_prod]
+        exact tsum_congr (fun p => by rw [List.append_assoc, List.singleton_append])
+    _ ≤ ∑' u : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u
+          (fun w => (t w).map (Sum.elim id Subtype.val)) := by
+        refine ENNReal.tsum_comp_le_tsum_of_injective
+          (f := fun p : ι × List ι => w ++ (p.1 :: p.2))
+          (g := fun u : List ι => markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u
+            (fun w => (t w).map (Sum.elim id Subtype.val))) ?_
+        rintro ⟨i, v⟩ ⟨i', v'⟩ h
+        simp only at h
+        have h2 : i :: v = i' :: v' := by
+          have := congrArg (List.drop w.length) h
+          simpa using this
+        simpa using h2
+
 /-- The spine payoff factor of an off-diagonal term is at most one, so the
 product with the sibling sum is dominated by the sibling sum alone. -/
 theorem markedStateTreePathPayoff_mul_siblingSum_le
