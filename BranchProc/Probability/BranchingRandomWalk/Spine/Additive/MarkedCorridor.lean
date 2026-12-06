@@ -833,6 +833,102 @@ theorem lintegral_stateTreePathPayoff_spinePrefix_le_one
     _ = 1 := by
       rw [lintegral_one, measure_univ]
 
+/-- Spinal second moment for a **weighted** corridor test: if `G ≤ exp D`, the
+unweighted count scales out by `exp (2D)` and the weighted payoff
+`exp(-D) · G` (bounded by one) enters
+`lintegral_stateTreePathPayoff_sq_le_spinal_mrca`. This is the bridge to the
+marked `exp(-cV)` payoff of Mallein arXiv:1503.03762v2, Lemma 3.4. -/
+theorem lintegral_stateTreePathPayoff_weighted_sq_le_spinal_mrca
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ) (defaultChild : ι) (n : ℕ)
+    (G : (Fin (n + 1) → ℝ) → ℝ≥0∞) (hG : Measurable G)
+    {D : ℝ} (hD : ∀ h, G h ≤ ENNReal.ofReal (Real.exp D))
+    (U : ℝ) (hGend : ∀ h, G h ≠ 0 → h ⟨n, Nat.lt_succ_self n⟩ ≤ U)
+    (hmeasG : Measurable (fun t => ∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n G 0 u t)) :
+    (∫⁻ t, (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n G 0 u t) ^ 2
+      ∂State.treeKernel (offspringKernel φ μ) (some 0)) ≤
+      ENNReal.ofReal (Real.exp (2 * D)) *
+        spinalSecondMomentBound φ μ hboundary defaultChild n
+          (fun h => ENNReal.ofReal (Real.exp (-D)) * G h) U := by
+  have hexp : ENNReal.ofReal (Real.exp D) * ENNReal.ofReal (Real.exp (-D)) = 1 := by
+    rw [← ENNReal.ofReal_mul (Real.exp_nonneg _), ← Real.exp_add]
+    simp
+  have hexp' : ENNReal.ofReal (Real.exp (-D)) * ENNReal.ofReal (Real.exp D) = 1 := by
+    rw [mul_comm, hexp]
+  have hD2 : (ENNReal.ofReal (Real.exp D)) ^ 2 = ENNReal.ofReal (Real.exp (2 * D)) := by
+    rw [pow_two, ← ENNReal.ofReal_mul (Real.exp_nonneg _), ← Real.exp_add]
+    ring_nf
+  have hG' : Measurable (fun h => ENNReal.ofReal (Real.exp (-D)) * G h) :=
+    measurable_const.mul hG
+  have hG1' : ∀ h, (fun h => ENNReal.ofReal (Real.exp (-D)) * G h) h ≤ 1 := by
+    intro h
+    calc
+      ENNReal.ofReal (Real.exp (-D)) * G h ≤
+          ENNReal.ofReal (Real.exp (-D)) * ENNReal.ofReal (Real.exp D) := by
+        gcongr
+        exact hD h
+      _ = 1 := by rw [mul_comm, hexp]
+  have hGend' : ∀ h, (fun h => ENNReal.ofReal (Real.exp (-D)) * G h) h ≠ 0 →
+      h ⟨n, Nat.lt_succ_self n⟩ ≤ U := by
+    intro h hne
+    revert hne
+    change ENNReal.ofReal (Real.exp (-D)) * G h ≠ 0 → h ⟨n, Nat.lt_succ_self n⟩ ≤ U
+    intro hne
+    exact hGend h (fun h0 => hne (by rw [h0]; exact mul_zero _))
+  have hsecond := lintegral_stateTreePathPayoff_sq_le_spinal_mrca φ μ hboundary
+    defaultChild n (fun h => ENNReal.ofReal (Real.exp (-D)) * G h) hG' hG1' U hGend'
+  have hpoint : ∀ t u, stateTreePathPayoff (ι := ι) (X := E) φ n G 0 u t =
+      ENNReal.ofReal (Real.exp D) *
+        stateTreePathPayoff (ι := ι) (X := E) φ n
+          (fun h => ENNReal.ofReal (Real.exp (-D)) * G h) 0 u t := by
+    intro t u
+    unfold stateTreePathPayoff
+    split_ifs with hu hs
+    · change G _ = ENNReal.ofReal (Real.exp D) *
+        (ENNReal.ofReal (Real.exp (-D)) * G _)
+      rw [← mul_assoc, hexp, one_mul]
+    · rw [mul_zero]
+    · rw [mul_zero]
+  have hsum : ∀ t, (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n G 0 u t) =
+      ENNReal.ofReal (Real.exp D) *
+        (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n
+          (fun h => ENNReal.ofReal (Real.exp (-D)) * G h) 0 u t) := by
+    intro t
+    simp only [hpoint]
+    exact ENNReal.tsum_mul_left
+  have hnorm : ∀ t, (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n
+        (fun h => ENNReal.ofReal (Real.exp (-D)) * G h) 0 u t) =
+      ENNReal.ofReal (Real.exp (-D)) *
+        (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n G 0 u t) := by
+    intro t
+    rw [hsum t, ← mul_assoc, hexp', one_mul]
+  have hmeasN : Measurable (fun t => ∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n
+      (fun h => ENNReal.ofReal (Real.exp (-D)) * G h) 0 u t) := by
+    simp only [hnorm]
+    exact measurable_const.mul hmeasG
+  have hsquare : ∀ t, (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n G 0 u t) ^ 2 =
+      ENNReal.ofReal (Real.exp (2 * D)) *
+        (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n
+          (fun h => ENNReal.ofReal (Real.exp (-D)) * G h) 0 u t) ^ 2 := by
+    intro t
+    rw [hsum t, mul_pow, hD2]
+  calc
+    (∫⁻ t, (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n G 0 u t) ^ 2
+        ∂State.treeKernel (offspringKernel φ μ) (some 0))
+        = ENNReal.ofReal (Real.exp (2 * D)) *
+          (∫⁻ t, (∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n
+            (fun h => ENNReal.ofReal (Real.exp (-D)) * G h) 0 u t) ^ 2
+            ∂State.treeKernel (offspringKernel φ μ) (some 0)) := by
+          simp_rw [hsquare]
+          exact lintegral_const_mul _ (hmeasN.pow_const 2)
+    _ ≤ ENNReal.ofReal (Real.exp (2 * D)) *
+          spinalSecondMomentBound φ μ hboundary defaultChild n
+            (fun h => ENNReal.ofReal (Real.exp (-D)) * G h) U := by
+      gcongr
+      exact hsecond
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
