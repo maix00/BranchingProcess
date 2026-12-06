@@ -167,6 +167,45 @@ theorem lintegral_immigrationSiblingContinuation_le
     setLIntegral_immigrationSiblingContinuation_le Q B hB initial r u m Set.univ
       (MeasurableSet.univ (α := Π k : ℕ, (Root × (Fin k → α)) → Option (S ⊕ B.domain)))
 
+/-- An off-spine child of a ray prefix is not distinguished: a distinguished
+address on the ray is a lineage prefix, and by length the only prefix of length
+`k + 1` extending the `k`-th prefix is the one through the `k`-th ray child. -/
+theorem not_distinguished_prefix_snoc
+    {ι : Type*} [MeasurableSpace ι] [Countable ι]
+    (t : List ι → Option (ℝ ⊕ (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight).domain))
+    (f : ℕ → ι)
+    (hray : BranchingProcess.Spine.distinguishedNodes t =
+      Set.range (Combinatorics.UlamHarris.lineagePrefix f))
+    (k : ℕ) (i : ι) (hi : i ≠ f k) :
+    Combinatorics.UlamHarris.lineagePrefix f k ++ [i] ∉
+      BranchingProcess.Spine.distinguishedNodes t := by
+  intro hm
+  rw [hray] at hm
+  obtain ⟨m, hm⟩ := hm
+  have hmlen : m = k + 1 := by
+    have hl := congrArg List.length hm
+    simp only [Combinatorics.UlamHarris.length_lineagePrefix, List.length_append,
+      List.length_singleton] at hl
+    omega
+  rw [hmlen, Combinatorics.UlamHarris.lineagePrefix_succ] at hm
+  exact hi (List.singleton_inj.mp (List.append_cancel_left hm)).symm
+
+/-- An off-spine child of a ray prefix is an ordinary birth state, hence a
+normal entrance: it cannot carry the distinguished role. -/
+theorem isLeft_of_prefix_snoc
+    {ι : Type*} [MeasurableSpace ι] [Countable ι]
+    (t : List ι → Option (ℝ ⊕ (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight).domain))
+    (f : ℕ → ι)
+    (hray : BranchingProcess.Spine.distinguishedNodes t =
+      Set.range (Combinatorics.UlamHarris.lineagePrefix f))
+    (k : ℕ) (i : ι) (hi : i ≠ f k) {b : (BranchingProcess.Spine.LocalBias.ofWeight
+      (ι := ι) weight).domain}
+    (he : t (Combinatorics.UlamHarris.lineagePrefix f k ++ [i]) = some (Sum.inr b)) :
+    False := by
+  refine not_distinguished_prefix_snoc t f hray k i hi ?_
+  simp only [BranchingProcess.Spine.distinguishedNodes, Set.mem_ofPred_eq, he]
+  rfl
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
