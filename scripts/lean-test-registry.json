@@ -423,6 +423,14 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedPathCount_offDiagonal_le_siblingSum",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measure_markedPathCount_ne_zero_ge_of_markedCorridor_xi",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurable_markedSiblingSum",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedSpinalPath",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedSpinalEvent_iff_exists_path",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurableSet_markedSpinalData",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurableSet_markedSpinalEvent",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_markedStateTreePathPayoff_tsum_le_exp_mul_totalWeight",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_spineSibling_expWeight_sum_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.tsum_sibling_le_mul_tsum",
+        "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.setLIntegral_immigrationAddressContinuation_le",
         "BranchProc.ProbabilityTheory.iidSequenceLaw_measure_blockPair_preimage_ge"
       ]
     },    "BranchingProcessTest/Branching/OptionalLineFiltration.lean": {

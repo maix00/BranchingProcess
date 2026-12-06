@@ -1,6 +1,7 @@
 module
 
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedCorridor
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedCorridorEnvelopeSibling
 
 open BranchProc
 
@@ -81,3 +82,12 @@ example :
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedPathCount_offDiagonal_le_siblingSum
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measure_markedPathCount_ne_zero_ge_of_markedCorridor_xi
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurable_markedSiblingSum
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedSpinalPath
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedSpinalEvent_iff_exists_path
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurableSet_markedSpinalData
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurableSet_markedSpinalEvent
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_markedStateTreePathPayoff_tsum_le_exp_mul_totalWeight
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_spineSibling_expWeight_sum_le
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.tsum_sibling_le_mul_tsum
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.setLIntegral_immigrationAddressContinuation_le
+
