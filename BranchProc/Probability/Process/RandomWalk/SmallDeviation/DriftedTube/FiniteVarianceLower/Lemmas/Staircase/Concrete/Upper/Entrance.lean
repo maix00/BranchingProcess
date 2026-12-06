@@ -22,7 +22,7 @@ import BranchProc.Probability.Process.RandomWalk.SmallDeviation.DriftedTube.Endp
 import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Robust.Event
 import all BranchProc.Probability.Process.RandomWalk.SmallDeviation.DriftedTube.FiniteVarianceLower.Lemmas.Staircase.Concrete.UpperBound
 import all BranchProc.Probability.Process.RandomWalk.SmallDeviation.DriftedTube.FiniteVarianceLower.Lemmas.Staircase.Setup.EntranceBridge
-import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Robust.Measurability
+import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Measurability
 
 namespace BranchProc
 

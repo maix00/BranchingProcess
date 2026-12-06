@@ -1464,7 +1464,7 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.NormalDomainEvent
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Robust.Event
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Robust.FiniteVariance
-public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Robust.Measurability
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Measurability
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Robust.PowerLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Blocks.EndpointWindowProduct
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Blocks.EventBridge

@@ -41,3 +41,5 @@ example {E : Type*} [MeasurableSpace E] (Î½ : Measure E) [IsProbabilityMeasure Î
 #print axioms BranchProc.ProbabilityTheory.indepFun_stoppedMark_stoppedShift
 #print axioms BranchProc.ProbabilityTheory.iIndepFun_stoppedCycleMarks
 #print axioms BranchProc.ProbabilityTheory.identDistrib_stoppedCycleMark
+
+#print axioms BranchProc.ProbabilityTheory.iidSequenceLaw_measure_prefix_inter_tail_eq_mul

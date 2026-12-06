@@ -1585,6 +1585,19 @@
       "category": "required",
       "declarations": []
     },
+    "BranchingProcessTest/Probability/Process/RandomWalk/FunctionalLimit/Conditioned/Transition.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Conditioned.measurableSet_nonnegativeTransitionEvent"
+      ]
+    },
+    "BranchingProcessTest/Probability/Process/RandomWalk/SmallDeviation/Entrance.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Entrance.measurableSet_movingCorridorEvent",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Entrance.measurableSet_robustMovingTransitionEvent"
+      ]
+    },
     "BranchingProcessTest/Probability/Sequence/IID/StoppingTime.lean": {
       "category": "required",
       "declarations": [
@@ -1600,7 +1613,8 @@
         "BranchProc.ProbabilityTheory.iidSequenceLaw_map_stoppedShift",
         "BranchProc.ProbabilityTheory.indepFun_stoppedMark_stoppedShift",
         "BranchProc.ProbabilityTheory.iIndepFun_stoppedCycleMarks",
-        "BranchProc.ProbabilityTheory.identDistrib_stoppedCycleMark"
+        "BranchProc.ProbabilityTheory.identDistrib_stoppedCycleMark",
+        "BranchProc.ProbabilityTheory.iidSequenceLaw_measure_prefix_inter_tail_eq_mul"
       ]
     },
     "BranchingProcessTest/Probability/Sequence/IndependentPrefix.lean": {

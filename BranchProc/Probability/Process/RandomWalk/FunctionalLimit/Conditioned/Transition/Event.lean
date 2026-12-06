@@ -9,6 +9,7 @@ module
 public import BranchProc.Probability.Process.RandomWalk.Path.Skorokhod.Corridor.Endpoint.Closed
 public import BranchProc.Probability.Process.RandomWalk.Path.Skorokhod.Corridor.Endpoint.Interpolation
 public import BranchProc.Analysis.Asymptotics.Scale.Block.FixedOffset
+import BranchProc.Probability.Process.RandomWalk.Path.Basic
 
 namespace BranchProc
 
@@ -16,6 +17,8 @@ namespace BranchProc
 # The finite transition event in the conditioned meander argument
 
 ## Public declarations
+
+- `measurableSet_nonnegativeTransitionEvent`: measurability of the transition event on increment sequences.
 
 - `BranchProc.ProbabilityTheory.RandomWalk.FunctionalLimit.Conditioned.nonnegativeTransitionEvent`:
   $D_{n,\Delta}=\{0\le S_j\le\frac{5\Delta}{6}\ (1\le j\le n),\
@@ -42,7 +45,7 @@ Appendix A.2, Lemma A.7.
 @[expose] public section
 
 namespace ProbabilityTheory.RandomWalk.FunctionalLimit.Conditioned
-open _root_.ProbabilityTheory
+open _root_.ProbabilityTheory _root_.MeasureTheory
 
 /-- The path version of $D_{N,\Delta}$ after normalizing the walk by
 $\sigma\sqrt N$ and writing $s=\Delta/\sqrt N$. This is the transition
@@ -67,6 +70,28 @@ def nonnegativeTransitionEvent (n : ℕ) (width : ℝ) : Set (ℕ → ℝ) :=
       AdditivePath.displacement (k + 1) increment ≤ (5 / 6) * width) ∧
     AdditivePath.displacement n increment ∈
       Set.Icc ((5 / 12) * width) ((11 / 24) * width)}
+
+/-- The transition event is measurable in the increment sequence. -/
+theorem measurableSet_nonnegativeTransitionEvent (n : ℕ) (width : ℝ) :
+    MeasurableSet (nonnegativeTransitionEvent n width) := by
+  classical
+  have hgrid : MeasurableSet
+      {increment : ℕ → ℝ | ∀ k : Fin n,
+        AdditivePath.displacement (k + 1) increment ∈ Set.Icc 0 (5 / 6 * width)} := by
+    rw [show {increment : ℕ → ℝ | ∀ k : Fin n,
+          AdditivePath.displacement (k + 1) increment ∈ Set.Icc 0 (5 / 6 * width)} =
+        ⋂ k : Fin n, {increment : ℕ → ℝ |
+          AdditivePath.displacement (k + 1) increment ∈ Set.Icc 0 (5 / 6 * width)} by
+      ext increment
+      simp]
+    exact MeasurableSet.iInter fun k =>
+      measurableSet_Icc.preimage (displacement_measurable (k + 1))
+  have hend : MeasurableSet {increment : ℕ → ℝ |
+      AdditivePath.displacement n increment ∈ Set.Icc (5 / 12 * width) (11 / 24 * width)} :=
+    measurableSet_Icc.preimage (displacement_measurable n)
+  convert hgrid.inter hend using 1
+  ext increment
+  simp [nonnegativeTransitionEvent, Set.mem_Icc]
 
 /-- The finite-grid transition event is exactly its Skorokhod path version
 after the path normalization in Francesco Caravenna and Loïc Chaumont,

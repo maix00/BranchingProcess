@@ -11,9 +11,15 @@ public import BranchProc.Probability.Distributions.Moments.Real
 public import BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Conditioned.Transition.Event
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Robust.Event
 public import BranchProc.Probability.Sequence.IID.Basic
-import all BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Robust.Lemmas.MiddleProbability
-import all BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Robust.Lemmas.ThreeRegions
-import all BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Robust.Lemmas.Edge.PrefixSetup
+
+import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.FiniteVariance.InteriorDiffusive
+import BranchProc.Analysis.Asymptotics.Scale.Block.FixedOffset
+import BranchProc.Probability.Distributions.Moments.Signs
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Set.Defs
+import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+import all BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Robust.Lemmas.Edge.Probability
 
 namespace BranchProc
 /-!
@@ -45,6 +51,219 @@ open scoped _root_.ENNReal _root_.Topology
 
 namespace ProbabilityTheory.RandomWalk.SmallDeviation.Entrance
 open _root_.ProbabilityTheory
+
+/-- The diffusive interior event is contained in the robust moving transition
+event once the drift displacement is small compared with the width. -/
+private lemma finiteInteriorEvent_subset_robustMovingTransitionEvent
+    {n : ℕ} {width drift start : ℝ}
+    (hwidth : 0 < width) (hdrift : 0 ≤ drift)
+    (hn : (n : ℝ) ≤ width ^ 2)
+    (hlarge : 60 * drift ≤ width) :
+    FiniteVariance.finiteInteriorEvent n width drift start ⊆
+      robustMovingTransitionEvent n width drift start := by
+  intro increment hinc
+  have hsq : 0 < width ^ 2 := sq_pos_of_pos hwidth
+  have hmove : increment ∈ movingCorridorEvent n width drift start := by
+    unfold movingCorridorEvent
+    intro k
+    have hkNat : k.val + 1 ≤ n := Nat.succ_le_of_lt k.isLt
+    have hk : (((k.val + 1 : ℕ) : ℝ)) ≤ width ^ 2 :=
+      (Nat.cast_le.mpr hkNat).trans hn
+    have hshiftNonneg :
+        0 ≤ drift * ((k.val + 1 : ℕ) : ℝ) / width ^ 2 :=
+      div_nonneg (mul_nonneg hdrift (Nat.cast_nonneg _)) hsq.le
+    have hshiftLe :
+        drift * ((k.val + 1 : ℕ) : ℝ) / width ^ 2 ≤ drift := by
+      apply (div_le_iff₀ hsq).2
+      exact mul_le_mul_of_nonneg_left hk hdrift
+    have hgrid := hinc.1 k
+    exact ⟨hshiftLe.trans hgrid.1,
+      hgrid.2.trans (le_add_of_nonneg_right hshiftNonneg)⟩
+  have hshift : drift * (n : ℝ) / width ^ 2 ≤ drift := by
+    exact (div_le_iff₀ hsq).2
+      (mul_le_mul_of_nonneg_left hn hdrift)
+  have hshiftNonneg : 0 ≤ drift * (n : ℝ) / width ^ 2 := by positivity
+  refine ⟨hmove, ?_⟩
+  exact ⟨by nlinarith [hinc.2.1, hshift, hlarge],
+    by nlinarith [hinc.2.2, hshiftNonneg, hwidth]⟩
+
+/-- Middle starting points reach the robust window with probability
+bounded below uniformly at sufficiently large diffusive widths. -/
+private lemma eventually_middleRobustTransitionProbability_pos
+    {ν : Measure ℝ} [IsProbabilityMeasure ν] {sigma : ℝ}
+    (hν : IsCenteredSecondMoment ν (sigma ^ 2)) (hsigma : 0 < sigma)
+    {width : ℕ → ℝ} (hwidth : Tendsto width atTop atTop)
+    {drift : ℝ} (hdrift : 0 ≤ drift) :
+    ∃ q : ℝ≥0∞, 0 < q ∧ ∀ᶠ n : ℕ in atTop,
+      ∀ start ∈ Set.Icc (width n / 12) (11 / 12 * width n),
+        q ≤ iidSequenceLaw ν
+          (robustMovingTransitionEvent
+            (Asymptotics.floorBlockLength (fun k => width k ^ 2) n)
+            (width n) drift start) := by
+  obtain ⟨q, hq, hmiddle⟩ :=
+    FiniteVariance.eventually_diffusiveInteriorProbability_pos_uniform_of_centeredSecondMoment
+      hν hsigma hwidth drift
+  refine ⟨q, hq, ?_⟩
+  have hwidthPos : ∀ᶠ n : ℕ in atTop, 0 < width n :=
+    hwidth.eventually (eventually_gt_atTop 0)
+  have hwidthLarge : ∀ᶠ n : ℕ in atTop, 60 * drift ≤ width n := by
+    filter_upwards [hwidth.eventually
+      (eventually_ge_atTop (60 * drift))] with n hn
+    exact hn
+  filter_upwards [hmiddle, hwidthPos, hwidthLarge] with n hn hw hl
+  intro start hs
+  have hfloor :
+      ((Asymptotics.floorBlockLength (fun k => width k ^ 2) n : ℕ) : ℝ) ≤
+        width n ^ 2 := Nat.floor_le (sq_nonneg _)
+  exact (hn start hs).trans (measure_mono
+    (finiteInteriorEvent_subset_robustMovingTransitionEvent
+      hw hdrift hfloor hl))
+
+/-- Positive-mass increment windows and fixed prefix lengths on both edges
+of the entrance corridor. -/
+private lemma exists_positive_mass_prefixes
+    {ν : Measure ℝ} [IsProbabilityMeasure ν]
+    {sigma : ℝ} (hν : IsCenteredSecondMoment ν (sigma ^ 2))
+    (hsigma : 0 < sigma) (drift : ℝ) :
+    ∃ aPlus bPlus aMinus bMinus : ℝ, ∃ mPlus mMinus : ℕ,
+      0 < aPlus ∧ aPlus < bPlus ∧
+      0 < ν (Set.Icc aPlus bPlus) ∧
+      0 < aMinus ∧ aMinus < bMinus ∧
+      0 < (ν.map fun x : ℝ => -x) (Set.Icc aMinus bMinus) ∧
+      drift + 1 < (mPlus : ℝ) * aPlus ∧
+      drift + 1 < (mMinus : ℝ) * aMinus := by
+  obtain ⟨aPlus, bPlus, haPlus, habPlus, hpPlus⟩ :=
+    hν.exists_pos_Icc_measure_pos hsigma
+  obtain ⟨aMinus, bMinus, haMinus, habMinus, hpMinus⟩ :=
+    hν.exists_reflected_pos_Icc_measure_pos hsigma
+  obtain ⟨mPlus, hmPlus⟩ := exists_nat_gt ((drift + 1) / aPlus)
+  obtain ⟨mMinus, hmMinus⟩ := exists_nat_gt ((drift + 1) / aMinus)
+  refine ⟨aPlus, bPlus, aMinus, bMinus, mPlus, mMinus,
+    haPlus, habPlus, hpPlus, haMinus, habMinus, hpMinus, ?_, ?_⟩
+  · exact (div_lt_iff₀ haPlus).mp hmPlus
+  · exact (div_lt_iff₀ haMinus).mp hmMinus
+
+/-- The fixed prefix lengths and bounded increment windows fit into a
+diffusive corridor as its width tends to infinity. -/
+private lemma eventually_prefix_geometry
+    {width : ℕ → ℝ} (hwidth : Tendsto width atTop atTop)
+    {drift aPlus bPlus bMinus : ℝ}
+    (haPlus : 0 < aPlus) (mPlus mMinus : ℕ) :
+    ∀ᶠ n : ℕ in atTop,
+      0 < width n ∧
+      12 * drift ≤ width n ∧
+      12 * (mPlus : ℝ) * bPlus ≤ width n ∧
+      24 * (mMinus : ℝ) * bMinus ≤ width n ∧
+      24 * drift ≤ width n ∧
+      drift ≤ aPlus * width n ^ 2 ∧
+      mPlus ≤ Asymptotics.floorBlockLength (fun k => width k ^ 2) n ∧
+      mMinus ≤ Asymptotics.floorBlockLength (fun k => width k ^ 2) n := by
+  have hsq : Tendsto (fun n => width n ^ 2) atTop atTop := by
+    have hmul := hwidth.atTop_mul_atTop₀ hwidth
+    simpa [pow_two] using hmul
+  have hlength : Tendsto
+      (Asymptotics.floorBlockLength (fun k => width k ^ 2))
+      atTop atTop :=
+    Asymptotics.tendsto_floorBlockLength_atTop hsq
+  have hlarge := hwidth.eventually
+    (eventually_ge_atTop
+      (max 1 (max (24 * drift)
+        (max (12 * (mPlus : ℝ) * bPlus)
+          (max (24 * (mMinus : ℝ) * bMinus) (drift / aPlus))))))
+  have hplus := hlength.eventually (eventually_ge_atTop mPlus)
+  have hminus := hlength.eventually (eventually_ge_atTop mMinus)
+  filter_upwards [hlarge, hplus, hminus] with n hn hnp hnm
+  have hwone : 1 ≤ width n := (le_max_left _ _).trans hn
+  have hwd : 24 * drift ≤ width n :=
+    (le_max_left _ _).trans ((le_max_right _ _).trans hn)
+  have hwp : 12 * (mPlus : ℝ) * bPlus ≤ width n := by
+    calc
+      12 * (mPlus : ℝ) * bPlus ≤
+          max (12 * (mPlus : ℝ) * bPlus)
+            (max (24 * (mMinus : ℝ) * bMinus) (drift / aPlus)) :=
+        le_max_left _ _
+      _ ≤ width n :=
+        (le_max_right _ _).trans ((le_max_right _ _).trans hn)
+  have hwm : 24 * (mMinus : ℝ) * bMinus ≤ width n := by
+    calc
+      24 * (mMinus : ℝ) * bMinus ≤
+          max (24 * (mMinus : ℝ) * bMinus) (drift / aPlus) :=
+        le_max_left _ _
+      _ ≤ width n :=
+        (le_max_right _ _).trans
+          ((le_max_right _ _).trans ((le_max_right _ _).trans hn))
+  have hratio : drift / aPlus ≤ width n := by
+    calc
+      drift / aPlus ≤
+          max (24 * (mMinus : ℝ) * bMinus) (drift / aPlus) :=
+        le_max_right _ _
+      _ ≤ width n :=
+        (le_max_right _ _).trans
+          ((le_max_right _ _).trans ((le_max_right _ _).trans hn))
+  have hstep : drift ≤ aPlus * width n ^ 2 := by
+    have hlinear : drift ≤ aPlus * width n :=
+      by simpa [mul_comm] using (div_le_iff₀ haPlus).mp hratio
+    have hsqbound : width n ≤ width n ^ 2 := by nlinarith
+    nlinarith [mul_le_mul_of_nonneg_left hsqbound haPlus.le]
+  have h12 : 12 * drift ≤ width n := by
+    by_cases hd : 0 ≤ drift <;> linarith
+  exact ⟨by linarith, h12, hwp, hwm, hwd, hstep, hnp, hnm⟩
+
+/-- The middle, lower-edge and upper-edge estimates give one bound on the
+robust transition event for every allowed start. -/
+private lemma measure_robustMovingTransitionEvent_ge_threeRegionMinimum
+    (ν : Measure ℝ) [IsProbabilityMeasure ν]
+    {n mPlus NPlus mMinus NMinus : ℕ}
+    {width drift aPlus bPlus aMinus bMinus : ℝ}
+    (hwidth : 0 < width) (hdrift : 0 ≤ drift)
+    (hn : (n : ℝ) ≤ width ^ 2)
+    (hplusLength : n = mPlus + NPlus)
+    (hminusLength : n = mMinus + NMinus)
+    (haPlus : 0 < aPlus) (habPlus : aPlus ≤ bPlus)
+    (hplusHeight : drift ≤ (mPlus : ℝ) * aPlus)
+    (hplusUpper : 12 * (mPlus : ℝ) * bPlus ≤ width)
+    (hplusStep : drift ≤ aPlus * width ^ 2)
+    (hplusSmall : 120 * (mPlus : ℝ) * bPlus ≤ 7 * width)
+    (haMinus : 0 < aMinus) (habMinus : aMinus ≤ bMinus)
+    (hminusUpper : 24 * (mMinus : ℝ) * bMinus ≤ width)
+    (hminusDrift : 24 * drift ≤ width)
+    (hminusSmall :
+      120 * ((mMinus : ℝ) * bMinus + drift) ≤ 5 * width)
+    {middleBound : ℝ≥0∞}
+    (hmiddle : ∀ start ∈ Set.Icc (width / 12) (11 / 12 * width),
+      middleBound ≤ iidSequenceLaw ν
+        (robustMovingTransitionEvent n width drift start))
+    (start : ℝ) (hstart : start ∈ Set.Icc 0 width) :
+    min middleBound
+        (min
+          ((ν (Set.Icc aPlus bPlus)) ^ mPlus *
+            iidSequenceLaw ν
+              (FunctionalLimit.Conditioned.nonnegativeTransitionEvent
+                NPlus width))
+          (((ν.map fun x : ℝ => -x) (Set.Icc aMinus bMinus)) ^ mMinus *
+            iidSequenceLaw (ν.map fun x : ℝ => -x)
+              (FunctionalLimit.Conditioned.nonnegativeTransitionEvent
+                NMinus width))) ≤
+      iidSequenceLaw ν (robustMovingTransitionEvent n width drift start) := by
+  by_cases hleft : start ≤ width / 12
+  · have hbound :=
+      measure_robustMovingTransitionEvent_ge_positivePrefix_mul_transition
+        (m := mPlus) (N := NPlus) ν hwidth hdrift haPlus habPlus
+        ⟨hstart.1, hleft⟩ hplusHeight hplusUpper hplusStep
+        (by simpa [← hplusLength] using hn) hplusSmall
+    rw [← hplusLength] at hbound
+    exact (min_le_right _ _).trans ((min_le_left _ _).trans hbound)
+  by_cases hright : 11 / 12 * width ≤ start
+  · have hbound :=
+      measure_robustMovingTransitionEvent_ge_negativePrefix_mul_reflectedTransition
+        (m := mMinus) (N := NMinus) ν hwidth hdrift haMinus habMinus
+        ⟨hright, hstart.2⟩ hminusUpper hminusDrift
+        (by simpa [← hminusLength] using hn) hminusSmall
+    rw [← hminusLength] at hbound
+    exact (min_le_right _ _).trans ((min_le_right _ _).trans hbound)
+  have hmiddleStart : start ∈ Set.Icc (width / 12) (11 / 12 * width) :=
+    ⟨le_of_lt (lt_of_not_ge hleft), le_of_lt (lt_of_not_ge hright)⟩
+  exact (min_le_left _ _).trans (hmiddle start hmiddleStart)
 
 /-- The middle Donsker bound and the two meander-transition bounds combine
 to give the power lower bound for the robust moving entrance event. -/
