@@ -87,6 +87,19 @@ theorem prependHistory_mem_movingCorridorThrough_iff
     · intro k
       simpa using ht k
 
+/-- A moving corridor is measurable: it is the finite intersection of the
+coordinate windows `[lower k, upper k]`. -/
+theorem measurableSet_movingCorridorThrough (N : ℕ) (lower upper : ℕ → ℝ) :
+    MeasurableSet (movingCorridorThrough N lower upper) := by
+  have hEq : movingCorridorThrough N lower upper =
+      ⋂ k : Fin (N + 1),
+        (fun h : Fin (N + 1) → ℝ => h k) ⁻¹' Set.Icc (lower (k : ℕ)) (upper (k : ℕ)) := by
+    ext h
+    simp [movingCorridorThrough]
+  rw [hEq]
+  exact MeasurableSet.iInter fun k =>
+    measurableSet_Icc.preimage (measurable_pi_apply k)
+
 /-- Restricting the full tube indicator to a fixed ancestral address gives
 the prefix test times the shifted continuation test. The continuation path
 starts at the endpoint of that address. -/

@@ -347,6 +347,8 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.movingCorridorThrough",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.prependHistory_mem_movingCorridorThrough_iff",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathGenerationPrefixTest_movingCorridorThrough",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.measurableSet_movingCorridorThrough",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_pathGenerationMRCAContribution_movingCorridor_eq",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_pathGeneration_affineCorridor_sq_eq_firstMoment_add_mrcaContributions",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.exists_lintegral_pathGeneration_affineCorridor_selectFamily_sq_le_crossWeight_mul_exp_sum_of_finiteVariance",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.exists_lintegral_pathGeneration_affineCorridor_sq_le_cutoff_mul_exp_sum_of_finiteVariance",

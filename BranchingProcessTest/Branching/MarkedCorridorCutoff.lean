@@ -142,3 +142,5 @@ example {X : Type*} [MeasurableSpace X] (φ : Potential X)
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.movingCorridorThrough
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.prependHistory_mem_movingCorridorThrough_iff
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathGenerationPrefixTest_movingCorridorThrough
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.measurableSet_movingCorridorThrough
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_pathGenerationMRCAContribution_movingCorridor_eq
