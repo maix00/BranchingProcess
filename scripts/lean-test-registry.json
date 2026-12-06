@@ -401,6 +401,7 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.inRestartedWindows_terminal_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedStateTreePathPayoff_ne_zero_imp_endpoint",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.tsum_markedStateTreePathPayoff_eq_tsum_fin",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.tsum_markedStateTreePathPayoff_eq_markedPathCount",
         "BranchProc.ProbabilityTheory.iidSequenceLaw_measure_blockPair_preimage_ge"
       ]
     },    "BranchingProcessTest/Branching/OptionalLineFiltration.lean": {

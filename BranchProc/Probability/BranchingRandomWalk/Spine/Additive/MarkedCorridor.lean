@@ -1006,6 +1006,68 @@ theorem tsum_markedStateTreePathPayoff_eq_tsum_fin
   intro u hu
   exact markedStateTreePathPayoff_eq_zero_of_length_ne n window siblingCutoff d hu t
 
+/-- The address sum of the `ξ`-cutoff tree payoff is the marked
+`State.markedPathCount`: same survival guard, same ancestral history and same
+relative-spine marks, so the spinal MRCA bound applies to the actual marked
+count. -/
+theorem tsum_markedStateTreePathPayoff_eq_markedPathCount
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSpace E]
+    (φ : Potential E) (n : ℕ) (window : ℕ → Set ℝ) (siblingCutoff d : ℝ)
+    (field : StepField ι E) :
+    (∑' u : List ι, markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u
+      (Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) d field))
+      = State.markedPathCount d
+          (relativeSpinalWeight (ι := ι) (X := ℝ) realPotential) n
+          (restartedCorridorPayoff window siblingCutoff n)
+          (Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) d field) := by
+  rw [tsum_markedStateTreePathPayoff_eq_tsum_fin]
+  rw [State.markedPathCount_stateTree (fun y (e : E) => y + φ e) d d
+    (relativeSpinalWeight (ι := ι) (X := ℝ) realPotential) n
+    (restartedCorridorPayoff window siblingCutoff n) field]
+  apply tsum_congr
+  intro z
+  simp only [markedStateTreePathPayoff, List.length_ofFn, ↓reduceDIte]
+  by_cases hs : surviveAlong field [] (List.ofFn z)
+  · have hs' : survive (Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) d field)
+        (List.ofFn z) := by
+      simp [Combinatorics.Branching.stateTree, Combinatorics.Branching.stateAlong?, survive, hs]
+    rw [ite_eq_left hs, ite_eq_left hs']
+    congr 1
+    apply Prod.ext
+    · funext j
+      have hp : surviveAlong field [] ((List.ofFn z).take j.1) := by
+        apply surviveAlong_prefix field ((List.ofFn z).take j.1) ((List.ofFn z).drop j.1)
+        simpa only [List.take_append_drop] using hs
+      simp only [State.ancestralHistory, Combinatorics.Branching.stateTree,
+        Combinatorics.Branching.stateAlong?, hp, ite_true, Option.getD_some]
+    · funext j
+      have hp : surviveAlong field [] ((List.ofFn z).take j.1) := by
+        apply surviveAlong_prefix field ((List.ofFn z).take j.1) ((List.ofFn z).drop j.1)
+        simpa only [List.take_append_drop] using hs
+      have he : (fun i => Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) d field
+            ((List.ofFn z).take j.1 ++ [i])) =
+          (field ((List.ofFn z).take j.1)).map
+            (fun e => Combinatorics.Branching.stateAlong (fun y (e : E) => y + φ e) field d []
+              ((List.ofFn z).take j.1) + φ e) := by
+        funext i
+        rw [Combinatorics.Branching.stateTree_append_singleton]
+        simp only [Combinatorics.Branching.stateTree, Combinatorics.Branching.stateAlong?,
+          hp, ite_true, Option.bind_some]
+        rfl
+      simp only [List.get_ofFn]
+      change relativeSpinalWeight (ι := ι) (X := ℝ) realPotential
+        ((fun i => Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) d field
+          ((List.ofFn z).take j.1 ++ [i])), z j) =
+        relativeSpinalWeight (ι := ι) (X := ℝ) realPotential
+          ((field ((List.ofFn z).take j.1)).map
+            (fun e => Combinatorics.Branching.stateAlong (fun y (e : E) => y + φ e) field d []
+              ((List.ofFn z).take j.1) + φ e), z j)
+      rw [he]
+  · have hs' : ¬survive (Combinatorics.Branching.stateTree (fun y (e : E) => y + φ e) d field)
+        (List.ofFn z) := by
+      simp [Combinatorics.Branching.stateTree, Combinatorics.Branching.stateAlong?, survive, hs]
+    rw [ite_eq_right hs, ite_eq_right hs']
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
