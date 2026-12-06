@@ -24,9 +24,12 @@ In `ProbabilityTheory.BranchingRandomWalk.Spine.Additive`:
 
 * `tsum_sibling_le_mul_tsum` sums a pointwise address bound over the off-spine
   children of one split generation.
-* `ae_spineSibling_marked_le_exp_mul_totalWeight` applies it to the real marked
-  payoff and the terminal exponential weight times the remaining normal
-  generation mass.
+* `setLIntegral_immigrationSiblingContinuation_le` integrates the remaining
+  normal generation mass at a sibling address against the stopped information
+  at the first normal entrance, leaving the sibling's own address weight.
+* `setLIntegral_coefficient_immigrationContinuation_le` is the same step for an
+  arbitrary stopped coefficient, which is the form the sibling family sum needs:
+  the sibling's terminal exponential weight plays the role of the coefficient.
 -/
 
 @[expose] public section
