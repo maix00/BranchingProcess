@@ -279,6 +279,8 @@
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.measurable_mass",
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_eq_tsum_generation",
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_generation_eq_totalWeight",
+        "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tsum_length_eq_totalWeight",
+        "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.tsum_le_mul_totalWeight",
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.mass_truncate",
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass_zero",
         "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.StoppingLine.truncatedMass_empty",

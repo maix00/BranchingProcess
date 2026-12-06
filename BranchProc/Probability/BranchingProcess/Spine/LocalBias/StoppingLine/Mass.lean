@@ -167,6 +167,45 @@ theorem mass_generation_eq_totalWeight (bias : LocalBias S ι) (n : ℕ)
     simp [generationMass, hm]
 
 omit [MeasurableSpace S] in
+/-- The same single-generation identity for the length-restricted address sum.
+The generation test is phrased as `u.length = n` so that a payoff supported on
+one generation can be compared with it directly. -/
+theorem tsum_length_eq_totalWeight (bias : LocalBias S ι) (n : ℕ)
+    (t : List ι → Option S) :
+    (∑' u : List ι, if u.length = n then
+        addressWeight bias u.length u.get (State.treeHistory u.length t) else 0) =
+      totalWeight bias n (State.treeHistory n t) := by
+  have h := mass_generation_eq_totalWeight bias n t
+  simp only [mass] at h
+  rw [← h]
+  apply tsum_congr
+  intro u
+  by_cases hu : u.length = n
+  · subst hu
+    simp
+  · simp [hu]
+
+omit [MeasurableSpace S] in
+/-- A payoff supported on one generation and dominated by that generation's
+density is dominated by `totalWeight` after summing over all addresses.
+
+This turns a per-address endpoint bound into a finite generation mass. -/
+theorem tsum_le_mul_totalWeight (bias : LocalBias S ι) (n : ℕ)
+    (t : List ι → Option S) (g : List ι → ℝ≥0∞) (D : ℝ≥0∞)
+    (hg : ∀ u : List ι, g u ≤ D * (if u.length = n then
+      addressWeight bias u.length u.get (State.treeHistory u.length t) else 0)) :
+    (∑' u : List ι, g u) ≤ D * totalWeight bias n (State.treeHistory n t) := by
+  calc (∑' u : List ι, g u)
+      ≤ ∑' u : List ι, D * (if u.length = n then
+          addressWeight bias u.length u.get (State.treeHistory u.length t) else 0) :=
+        ENNReal.tsum_le_tsum hg
+    _ = D * (∑' u : List ι, if u.length = n then
+          addressWeight bias u.length u.get (State.treeHistory u.length t) else 0) :=
+        ENNReal.tsum_mul_left
+    _ = D * totalWeight bias n (State.treeHistory n t) := by
+        rw [tsum_length_eq_totalWeight]
+
+omit [MeasurableSpace S] in
 /-- The frozen-mass decomposition is exactly the weight of the existing
 combinatorial generation truncation, not a different cut construction. -/
 theorem mass_truncate (bias : LocalBias S ι)
