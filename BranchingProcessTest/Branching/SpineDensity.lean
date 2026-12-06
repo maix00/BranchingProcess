@@ -215,3 +215,4 @@ end SpineDensityExamples
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_generationPayoff_sq_le_spinal_mrca
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_expWeight_sum_le
+#print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_generationPayoff_sq_le_spinal_mrca_aggregated

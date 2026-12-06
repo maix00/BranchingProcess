@@ -5,6 +5,7 @@ Authors: WANG Yiyang
 -/
 module
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.ManyToOne
+public import BranchProc.MeasureTheory.Integral.Moments.FiniteSum
 public import BranchProc.Combinatorics.UlamHarris.Line.RayBoundary
 
 namespace BranchProc
@@ -19,6 +20,10 @@ namespace BranchProc
   then
   E[C²]≤D(E_hat[g(w_n,T)]+Σ_(k<n)E_hat[g(w_n,T)Σ_(i≠w_(k+1))Λ(w_k i)]),
   where Λ(v)=Σ_z g(vz,T) is the actual descendant payoff on the same tree.
+* `BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_generationPayoff_sq_le_spinal_mrca_aggregated`
+  replaces the sibling sum by its finite-bin bound: if each `Λ(k)` is at most
+  `bound k` on `g(w_n,T) ≠ 0`, then
+  `E[C²] ≤ D (1 + Σ_(k<n) bound k) E_hat[g(w_n,T)]`.
 
 The only probabilistic assumptions are the original Markov offspring kernel
 and the existing admissible local family bias. Infinite offspring, unbounded
@@ -171,5 +176,67 @@ theorem lintegral_generationPayoff_sq_le_spinal_mrca {S ι : Type*} [MeasurableS
         (Finset.range n) (f := fun k t => A t * G k t) (fun k _ => hA.mul (hGG k))
       exact congrArg (fun z => D * ((∫⁻ t, A t
         ∂treeKernel Q B hB (some (Sum.inr s))) + z)) hsum
+
+/-- The spinal MRCA second-moment bound with the sibling sum aggregated by
+finite bins: if each sibling continuation `G k` is bounded by `bound k` on the
+support of the spine factor `A`, then the second moment is at most
+`D * (1 + sum_{k<n} bound k) * integral A`. -/
+theorem lintegral_generationPayoff_sq_le_spinal_mrca_aggregated
+    {S ι : Type*} [MeasurableSpace S] [MeasurableSpace ι]
+    [Countable ι] [MeasurableSingletonClass ι]
+    (Q : Kernel S (Step ι S)) [IsMarkovKernel Q]
+    (B : LocalBias S ι) (hB : B.IsAdmissible Q) (s : B.domain)
+    (defaultChild : ι) (n : ℕ)
+    (g : List ι → (List ι → Option S) → ℝ≥0∞)
+    (hg : ∀ u, Measurable[State.treeFiltration u.length] (g u))
+    (hdepth : ∀ t u, g u t ≠ 0 → u.length = n)
+    (hunit : ∀ u t, g u t ≤ 1) (D : ℝ≥0∞)
+    (hbudget : ∀ᵐ t ∂State.treeKernel Q (some s.1), ∀ u, g u t ≠ 0 →
+      1 ≤ D * addressWeight B u.length u.get (State.treeHistory u.length t))
+    (bound : ℕ → ℝ≥0∞)
+    (hbound : ∀ k < n, ∀ t : List ι → Option (S ⊕ B.domain),
+      g (List.ofFn (spinePrefix defaultChild t n))
+        (fun u => (t u).map (Sum.elim id Subtype.val)) ≠ 0 →
+      (∑' i : ι, if i ≠ spineRay defaultChild t k then
+        ∑' v : List ι, g ((List.ofFn (spinePrefix defaultChild t k) ++ [i]) ++ v)
+          (fun u => (t u).map (Sum.elim id Subtype.val)) else 0) ≤ bound k) :
+    (∫⁻ t, (∑' u, g u t) ^ 2 ∂State.treeKernel Q (some s.1)) ≤
+      D * ((1 + ∑ k ∈ Finset.range n, bound k) *
+        ∫⁻ t, g (List.ofFn (spinePrefix defaultChild t n))
+          (fun u => (t u).map (Sum.elim id Subtype.val))
+          ∂treeKernel Q B hB (some (Sum.inr s))) := by
+  let : MeasurableSpace (List ι) := ⊤
+  let : MeasurableSingletonClass (List ι) := by infer_instance
+  let erase (t : List ι → Option (S ⊕ B.domain)) :=
+    fun u => (t u).map (Sum.elim id Subtype.val)
+  let A (t : List ι → Option (S ⊕ B.domain)) :=
+    g (List.ofFn (spinePrefix defaultChild t n)) (erase t)
+  let G (k : ℕ) (t : List ι → Option (S ⊕ B.domain)) :=
+    ∑' i : ι, if i ≠ spineRay defaultChild t k then
+      ∑' v : List ι, g ((List.ofFn (spinePrefix defaultChild t k) ++ [i]) ++ v) (erase t) else 0
+  have he : Measurable erase := Step.map_measurable (measurable_id.sumElim measurable_subtype_coe)
+  have hj : Measurable (fun p : (List ι → Option S) × List ι => g p.2 p.1) :=
+    measurable_from_prod_countable_left (fun u => (hg u).mono (State.treeFiltration.le _) le_rfl)
+  have hn (k : ℕ) : Measurable (fun t : List ι → Option (S ⊕ B.domain) =>
+      List.ofFn (spinePrefix defaultChild t k)) :=
+    (measurable_of_countable List.ofFn).comp (measurable_spinePrefix defaultChild k)
+  have hA : Measurable A := hj.comp (he.prodMk (hn n))
+  have hagg := MeasureTheory.lintegral_mul_sum_le_sum_mul_lintegral
+    (treeKernel Q B hB (some (Sum.inr s))) A hA G bound n
+    (fun k hk t ht => hbound k hk t ht)
+  have hmain := lintegral_generationPayoff_sq_le_spinal_mrca Q B hB s defaultChild n
+    g hg hdepth hunit D hbudget
+  calc (∫⁻ t, (∑' u, g u t) ^ 2 ∂State.treeKernel Q (some s.1))
+      ≤ D * ((∫⁻ t, A t ∂treeKernel Q B hB (some (Sum.inr s))) +
+          ∑ k ∈ Finset.range n, ∫⁻ t, A t * G k t
+            ∂treeKernel Q B hB (some (Sum.inr s))) := hmain
+    _ ≤ D * ((∫⁻ t, A t ∂treeKernel Q B hB (some (Sum.inr s))) +
+          (∑ k ∈ Finset.range n, bound k) *
+            ∫⁻ t, A t ∂treeKernel Q B hB (some (Sum.inr s))) := by
+        gcongr
+    _ = D * ((1 + ∑ k ∈ Finset.range n, bound k) *
+          ∫⁻ t, A t ∂treeKernel Q B hB (some (Sum.inr s))) := by
+        ring
+
 end ProbabilityTheory.BranchingProcess.Spine.LocalBias
 end
