@@ -84,3 +84,58 @@ assumption is added. The matching survival lower bound remains separate.
 
 Source chronology, AI proof-generation contributions and the limits of known
 attribution are recorded in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
+
+## Related work
+
+Three independent Lean 4 projects formalize neighbouring material on Bienaymé–Galton–Watson
+trees. They are related work, not sources of the theorems in this repository; no equivalence
+of encodings, endorsement or proof reuse is claimed. The statements below are conventions of
+each public interface, not transfer results.
+
+- [TauCetiProject/TauCetiRoadmap](https://github.com/TauCetiProject/TauCetiRoadmap), roadmap
+  [`BienaymeGaltonWatsonTrees`](https://github.com/TauCetiProject/TauCetiRoadmap/blob/c515f7fe4018a46822c558b2d308e8c4b689a3d8/TauCetiRoadmap/BienaymeGaltonWatsonTrees/README.md)
+  at merge commit `c515f7fe4018a46822c558b2d308e8c4b689a3d8` (PR #3511), is a human-owned
+  roadmap. Its addresses are words of positive integers, and a locally finite tree is a
+  canonical finite degree function `d : List ℕ → ℕ`. Its `Suggested.lean` states the headline
+  targets with `sorry` (only two short lemmas and one instance check have proofs), so the
+  roadmap specifies targets rather than supplying proofs. It cites this repository under
+  “related work, not sources of the targets above” and uses none of its declarations.
+- [igor-kortchemski/random-trees-lean](https://github.com/igor-kortchemski/random-trees-lean)
+  `v1.0.1` (tag commit `3fe0ebb65a83f140bcdc288df6a00d659476cba3`) is a released, checked
+  library. Its finite plane trees use zero-based child indices; its locally finite trees are
+  canonical fields with positive indices, converted explicitly. It also has a size-biased
+  spinal tree law, local limits under its stated hypotheses, and independent vertex marks.
+- [sascha2718/lean-branching-processes](https://github.com/sascha2718/lean-branching-processes)
+  (commit `ebaa105f6d34bab0c44b7d9c1d5de0a055c806ae`) is a sorry-free library for
+  Galton–Watson trees over the bounded alphabet `Fin N`: `Word N = List (Fin N)`, and its law
+  `treeLaw θ` is a measure on realized subtrees.
+
+The interfaces differ on five points:
+
+- *Addresses.* Tau Ceti and the locally finite layer of random-trees-lean index children from
+  `1` and restrict to canonical finite degree functions. `BranchProc` uses the unrestricted
+  address set `TreeNode α = List α`, with `𝕍 = TreeNode ℕ`: child labels are zero-based `Nat`
+  slot labels, and no canonical degree function is imposed.
+- *Labels and marks.* `TreeNode α` is arbitrary in `α`, and a step is `ι → Option X`, that is,
+  an optional child per slot; `Mark α M = TreeNode α → M` marks every address. Tau Ceti and
+  random-trees-lean use unlabelled plane trees; lean-branching-processes uses the bounded
+  labels `Fin N`; random-trees-lean additionally has independent vertex marks.
+- *Offspring size.* Each of the three projects is locally finite or bounded (finite degree
+  functions, or `Fin N`). `BranchProc` imposes no local finiteness: `ι` is countable, and
+  infinite offspring is treated explicitly.
+- *Presampled field versus realized genealogy.* `GaltonWatson.law` keeps the complete
+  presampled offspring field in its carrier, and `law_stepField` recovers the field law; the
+  realized tree is an observation. Tau Ceti’s `bgwLaw` and random-trees-lean’s `bienaymeLaw`
+  are laws on realized locally finite trees, and lean-branching-processes’ `treeLaw` is a law
+  on realized subtrees.
+- *Spines.* Tau Ceti’s `kestenLaw` is the size-biased tree with one infinite spine, built from
+  `spineStepLaw`; its Kesten local limits are roadmap targets, not proved there.
+  random-trees-lean `v1.0.1` provides a size-biased spinal tree law. `BranchProc`’s
+  `LocalBias` is a general local density change of measure on offspring families and a
+  distinguished child, not the Kesten tree, and this repository states no Kesten local limit.
+
+General definitions and proved countable probability results are kept separate. The tree and
+step definitions of `BranchProc` are general in the label type, while its probability theorems
+carry explicit countability and measurability hypotheses. Of the three sources, the roadmap is
+a target specification and the other two are proof libraries with their own checked scope; this
+repository claims only what is proved in `BranchProc`.
