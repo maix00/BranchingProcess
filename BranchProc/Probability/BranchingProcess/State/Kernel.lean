@@ -32,6 +32,8 @@ In namespace `ProbabilityTheory.BranchingProcess.State`:
 * `treeKernel_root` gives root-state marginal $\delta_s$.
 * `treeKernel_generations` recovers the original generation-path law:
   `P_tree.map (t ↦ (n,p ↦ t(ofFn p₂))) = pathKernel K s`.
+* `treeEquiv` factorizes a realized tree into its root value and the
+  subtree below every child.
 * `treeKernel_children` gives the complete root-family marginal
   `Law((t([j]))_j) = K_⊥(s)`.
 
@@ -173,5 +175,40 @@ theorem treeKernel_children {α S : Type*} [MeasurableSpace S]
       fun j => next ((), Fin.snoc (fun i : Fin 0 => i.elim0) j)) ∘ (fun x => x 1)) = _
   rw [← Measure.map_map (by fun_prop) (by fun_prop), hfirst]
   exact generationKernel_childFamily K 0 (fun _ => s) ((), fun i : Fin 0 => i.elim0)
+
+/-- Root-and-subtree decomposition of a realized state tree: a tree is the
+root value together with the subtree below every child. This is the
+address-level factorization used to split a tree kernel into the root step
+law and independent child subtree kernels. -/
+def treeEquiv (α S : Type*) [MeasurableSpace S] :
+    (List α → Option S) ≃ᵐ (Option S) × (α → (List α → Option S)) where
+  toFun t := (t [], fun j v => t (j :: v))
+  invFun p u := match u with
+    | [] => p.1
+    | j :: v => p.2 j v
+  left_inv t := by
+    funext u
+    cases u with
+    | nil => rfl
+    | cons j v => rfl
+  right_inv p := by
+    refine Prod.ext rfl ?_
+    funext j v
+    rfl
+  measurable_toFun := by
+    refine Measurable.prodMk (measurable_pi_apply []) ?_
+    apply measurable_pi_iff.mpr
+    intro j
+    apply measurable_pi_iff.mpr
+    intro v
+    exact measurable_pi_apply (j :: v)
+  measurable_invFun := by
+    apply measurable_pi_iff.mpr
+    intro u
+    cases u with
+    | nil => exact measurable_fst
+    | cons j v =>
+        exact (measurable_pi_apply v).comp
+          ((measurable_pi_apply j).comp measurable_snd)
 
 end ProbabilityTheory.BranchingProcess.State
