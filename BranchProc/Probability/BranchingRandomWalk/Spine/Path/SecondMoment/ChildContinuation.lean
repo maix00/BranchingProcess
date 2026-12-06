@@ -730,4 +730,87 @@ theorem tiltedIncrementFieldLaw_prependHistory_corridor_le_of_closedGrid
   rw [heq]
   exact hclosed
 
+/-- Uniform off-diagonal continuation bound from the normalized closed-grid
+probability: if every closed-grid corridor probability is at most `q`, the
+ordered off-diagonal continuation mean of the absolute position corridor is at
+most `(exp (upper 1 · scale n - x) · q)^2` times the cross-child weight. -/
+theorem pathGenerationChildMeanOffDiagonal_le_of_closedGrid
+    {X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ℕ X)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ)
+    {n : ℕ} (hn : 0 < n) (x : ℝ) (initialWindow : Set ℝ)
+    (hinit : MeasurableSet initialWindow)
+    (lower upper : unitInterval → ℝ) (scale : ℕ → ℝ) (q : ℝ≥0∞)
+    (hscale : 0 < scale n) (hx : x ∈ initialWindow)
+    (hclosed : ∀ z : ℝ, (tiltedIncrementFieldLaw φ μ)
+      (closedGridCorridorEvent lower upper scale n z) ≤ q)
+    (ξ : Step ℕ X) :
+    pathGenerationChildMeanOffDiagonal φ μ n
+      ({p : Fin (n + 2) → ℝ | p ⟨0, by omega⟩ ∈ initialWindow ∧
+        ∀ k : Fin (n + 1), p k.succ / scale n ∈
+          Set.Icc (lower (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))
+            (upper (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))}.indicator
+        (fun _ => (1 : ℝ≥0∞))) x ξ ≤
+      (ENNReal.ofReal (Real.exp
+        (upper (Set.projIcc 0 1 zero_le_one 1) * scale n - x)) * q) ^ 2 *
+        crossPotentialWeight φ (-1) ξ := by
+  classical
+  let corridor : Set (Fin (n + 2) → ℝ) :=
+    {p | p ⟨0, by omega⟩ ∈ initialWindow ∧
+      ∀ k : Fin (n + 1), p k.succ / scale n ∈
+        Set.Icc (lower (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))
+          (upper (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))}
+  let terminalUpper : ℝ := upper (Set.projIcc 0 1 zero_le_one 1) * scale n
+  let window : Set ℝ :=
+    Set.Icc (lower (Set.projIcc 0 1 zero_le_one 0) * scale n)
+      (upper (Set.projIcc 0 1 zero_le_one 0) * scale n)
+  have hcorridor : MeasurableSet corridor := by
+    have h0 : Measurable (fun p : Fin (n + 2) → ℝ => p ⟨0, by omega⟩) :=
+      measurable_pi_apply _
+    have htail : MeasurableSet {p : Fin (n + 2) → ℝ |
+        ∀ k : Fin (n + 1), p k.succ / scale n ∈
+          Set.Icc (lower (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))
+            (upper (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))} := by
+      rw [show {p : Fin (n + 2) → ℝ |
+          ∀ k : Fin (n + 1), p k.succ / scale n ∈
+            Set.Icc (lower (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))
+              (upper (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))} =
+          ⋂ k : Fin (n + 1),
+            (fun p : Fin (n + 2) → ℝ => p k.succ / scale n) ⁻¹'
+              Set.Icc (lower (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n)))
+                (upper (Set.projIcc 0 1 zero_le_one ((k : ℝ) / n))) from by
+        ext p
+        simp [Set.mem_iInter]]
+      exact MeasurableSet.iInter fun k : Fin (n + 1) =>
+        measurableSet_Icc.preimage
+          ((measurable_pi_apply k.succ).div measurable_const)
+    exact (hinit.preimage h0).inter htail
+  have hnn : ((n : ℝ) / n) = 1 := by
+    rw [div_self]; positivity
+  have h0n : ((0 : ℝ) / n) = 0 := by simp
+  have hterminal : ∀ p ∈ corridor, p ⟨n + 1, by omega⟩ ≤ terminalUpper := by
+    intro p hp
+    have h := hp.2 ⟨n, Nat.lt_succ_self n⟩
+    have hidx : ((⟨n, Nat.lt_succ_self n⟩ : Fin (n + 1)) : ℝ) = n := rfl
+    rw [hidx, hnn] at h
+    have hidx2 : (⟨n, Nat.lt_succ_self n⟩ : Fin (n + 1)).succ =
+        (⟨n + 1, by omega⟩ : Fin (n + 2)) := rfl
+    rw [hidx2] at h
+    simpa only [terminalUpper] using (div_le_iff₀ hscale).mp h.2
+  have hfirst : ∀ p ∈ corridor, p ⟨1, by omega⟩ ∈ window := by
+    intro p hp
+    have h := hp.2 ⟨0, Nat.succ_pos n⟩
+    have hidx : ((⟨0, Nat.succ_pos n⟩ : Fin (n + 1)) : ℝ) = 0 := by simp
+    rw [hidx, h0n] at h
+    have hidx2 : (⟨0, Nat.succ_pos n⟩ : Fin (n + 1)).succ =
+        (⟨1, by omega⟩ : Fin (n + 2)) := rfl
+    rw [hidx2] at h
+    simp only [window, Set.mem_Icc]
+    exact ⟨(le_div_iff₀ hscale).mp h.1, (div_le_iff₀ hscale).mp h.2⟩
+  exact pathGenerationChildMeanOffDiagonal_le_of_uniform_corridor φ μ hboundary n x
+    terminalUpper corridor hcorridor hterminal window q hfirst
+    (fun y _ => tiltedIncrementFieldLaw_prependHistory_corridor_le_of_closedGrid
+      φ μ n x y initialWindow lower upper scale q hx (hclosed ((x + y) / scale n)))
+    ξ
+
 end ProbabilityTheory.BranchingRandomWalk.Spine

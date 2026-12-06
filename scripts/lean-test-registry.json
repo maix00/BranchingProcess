@@ -751,6 +751,7 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedIncrementFieldLaw_eq_iidSequenceLaw_map_fst",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedIncrementFieldLaw_apply_eq_iidSequenceLaw",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tiltedIncrementFieldLaw_prependHistory_corridor_le_of_closedGrid",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathGenerationChildMeanOffDiagonal_le_of_closedGrid",
         "BranchProc.Combinatorics.Branching.totalPotentialWeight_eq_relative_exp_mul",
         "BranchProc.Combinatorics.Branching.totalPotentialWeight_le_of_relative_log_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Barrier.eventually_measure_survival_le_exp_of_critical_scale",
