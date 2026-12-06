@@ -26,7 +26,7 @@ namespace BranchProc
 
 This is the remaining-time step in Wang Yiyang, *Asymptotic Speed of the
 N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
-Chapter 4, Theorem 1.1 for $a=0$.
+March 24, 2026 version, Theorem 1.1 for $a=0$.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory

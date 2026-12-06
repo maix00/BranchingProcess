@@ -39,7 +39,7 @@ namespace BranchProc
 
 This supplies the switch to fresh marks in the stopping-time continuation
 of Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite
-Offspring* (Fudan University, 2026), Chapter 4, Theorem 1.1 at $a=0$.
+Offspring* (Fudan University, 2026), March 24, 2026 version, Theorem 1.1 at $a=0$.
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory

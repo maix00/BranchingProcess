@@ -28,7 +28,8 @@ namespace BranchProc
   the remaining-horizon window, not a second full `L¹` proof.
 
 Source: Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with
-Infinite Offspring* (Fudan University, 2026), Appendix A.3, first-moment
+Infinite Offspring* (Fudan University, 2026), March 24, 2026 version, Theorem 1.1
+(subsequent AI-developed first-moment extension), first-moment
 endpoint argument; the reproductive cutoff follows Mallein, Theorem 1.1
 (1.9), arXiv:1503.03762v2.
 -/

@@ -25,7 +25,7 @@ namespace BranchProc
 
 This supplies the trial count in the good event of Wang Yiyang,
 *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*
-(Fudan University, 2026), Chapter 4, Theorem 1.2.
+(Fudan University, 2026), March 24, 2026 version, Theorem 1.2.
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory

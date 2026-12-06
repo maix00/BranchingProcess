@@ -360,7 +360,7 @@ theorem eventually_countableRootEndpointMinimum_le_polynomial_of_centeredFiniteV
 /-- Both logarithmic endpoint tails under the original weak reproductive
 condition, for every `0<a≤1`. This combines the existing lower-tail theorem
 with the shared upper-tail entry, without a leftmost-child moment.
-The limit is the weak-tail version of Wang Yiyang, Chapter 4, Theorem 1.1,
+The limit is the weak-tail version of Wang Yiyang, March 24, 2026 version, Theorem 1.1,
 using Mallein's Theorem 1.1 (1.9), arXiv:1503.03762v2. -/
 theorem eventually_countableRootEndpointMinimum_abs_div_sub_le_polynomial_of_spinalWeightTail
     {N H : ℕ → ℕ} (hN : Tendsto N atTop atTop)
@@ -430,7 +430,7 @@ theorem eventually_countableRootEndpointMinimum_abs_div_sub_le_polynomial_of_spi
 
 /-- The two-sided polynomial bound yields convergence in probability on the
 common root field, with no moment assumption on the leftmost child.
-This is the probability part of Wang Yiyang, Chapter 4, Theorem 1.1,
+This is the probability part of Wang Yiyang, March 24, 2026 version, Theorem 1.1,
 under Mallein's weak reproductive condition (1.9), arXiv:1503.03762v2. -/
 theorem tendstoInMeasure_countableRootEndpointMinimum_div_of_spinalWeightTail
     {N H : ℕ → ℕ} (hN : Tendsto N atTop atTop)

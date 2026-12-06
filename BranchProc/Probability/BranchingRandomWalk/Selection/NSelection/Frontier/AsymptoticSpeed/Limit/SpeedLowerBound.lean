@@ -29,7 +29,7 @@ namespace BranchProc
 
 This includes the two lower bounds in Wang Yiyang, *Asymptotic Speed of the
 N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
-Chapter 4, Theorem 1.2 and the one-sided first-moment speed estimate
+March 24, 2026 version, Theorem 1.2 and the one-sided first-moment speed estimate
 following Lemma 4.1.
 -/
 

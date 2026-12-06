@@ -47,7 +47,7 @@ namespace BranchProc
 
 This assembles the endpoint comparison in Wang Yiyang, *Asymptotic Speed of
 the N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
-Chapter 4, Theorem 1.2.
+March 24, 2026 version, Theorem 1.2.
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory

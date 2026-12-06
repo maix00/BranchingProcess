@@ -38,7 +38,7 @@ namespace BranchProc
 
 This is the waiting time used in Wang Yiyang, *Asymptotic Speed of the
 N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
-Chapter 4, Theorems 1.1 and 1.2.
+March 24, 2026 version, Theorems 1.1 and 1.2.
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory

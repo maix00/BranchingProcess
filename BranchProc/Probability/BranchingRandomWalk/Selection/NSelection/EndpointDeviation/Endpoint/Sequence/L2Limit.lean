@@ -62,7 +62,7 @@ namespace BranchProc
 The lower tail and growing fourth moment are proved in the respective
 endpoint modules. This is the final moment argument of Wang Yiyang,
 *Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring*
-(Fudan University, 2026), Chapter 4, proof of Theorem 1.1.
+(Fudan University, 2026), March 24, 2026 version, proof of Theorem 1.1.
 -/
 
 open _root_.Filter _root_.MeasureTheory

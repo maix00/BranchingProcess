@@ -35,7 +35,7 @@ namespace BranchProc
 
 This assembles the restart estimate of Wang Yiyang, *Asymptotic Speed of the
 N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
-Chapter 4, Theorem 1.2.
+March 24, 2026 version, Theorem 1.2.
 -/
 
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory _root_.Filter
@@ -62,7 +62,7 @@ noncomputable local instance (m : ℕ) : LinearOrder (RootIndexed.TreeNode (Fin 
 under the leftmost first moment alone. With `η=ε/6`, choose the growth exponent
 so `Mα/logρ<η` and `K=⌊η logN/(M+1)⌋`. The entry mean is at most
 `3η logN`, failure is `o(logN)`, and the continuation mean supplies the limit.
-This refines the restart assembly in Wang Yiyang, Chapter 4, Theorem 1.2. -/
+This refines the restart assembly in Wang Yiyang, March 24, 2026 version, Theorem 1.2. -/
 lemma eventually_singleRootEndpointMean_div_log_le_of_remainingMean
     (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
     (hsuper : BranchingProcess.OffspringConfigurationLaw.IsSupercritical

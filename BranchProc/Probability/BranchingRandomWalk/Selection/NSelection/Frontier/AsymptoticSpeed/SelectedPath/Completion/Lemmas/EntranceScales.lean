@@ -35,7 +35,7 @@ namespace BranchProc
 
 These are the logarithmic scales of Wang Yiyang, *Asymptotic Speed of
 the N-Branching Random Walk with Infinite Offspring* (Fudan University,
-2026), Chapter 4, Theorem 1.1 for $a=0$.
+2026), March 24, 2026 version, Theorem 1.1 for $a=0$.
 -/
 
 open _root_.Filter
@@ -216,7 +216,7 @@ lemma logarithmicEntrance_scales
 
 /-- For an integer generation $s$, the deadline $s\le\gamma\log N$
 in Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite
-Offspring* (Fudan University, 2026), Chapter 4, Theorems 1.1 and 1.2, is
+Offspring* (Fudan University, 2026), March 24, 2026 version, Theorems 1.1 and 1.2, is
 equivalent to $s\le\lfloor\gamma\log N\rfloor$. -/
 lemma logarithmicEntrance_deadline
     {γ : ℝ} (hγpos : 0 < γ)

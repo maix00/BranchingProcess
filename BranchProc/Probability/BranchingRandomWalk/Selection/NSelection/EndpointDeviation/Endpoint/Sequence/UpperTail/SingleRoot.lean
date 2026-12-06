@@ -31,7 +31,7 @@ namespace BranchProc
 
 This is the $a=0$ upper bound of Wang Yiyang, *Asymptotic Speed of the
 N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
-Chapter 4, Theorem 1.1.
+March 24, 2026 version, Theorem 1.1.
 -/
 
 open _root_.Filter _root_.MeasureTheory _root_.ProbabilityTheory _root_.BranchProc.ProbabilityTheory

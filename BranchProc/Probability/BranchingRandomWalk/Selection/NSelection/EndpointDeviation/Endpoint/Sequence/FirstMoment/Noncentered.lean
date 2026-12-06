@@ -36,9 +36,10 @@ transport and the centered endpoint theorem. No samplewise permutation of the
 same old descendant addresses is assumed. The scalar affine change is that of
 B. Jaffuel, *The critical barrier for the survival of branching random walk
 with absorption*, AIHP 48 (2012), §1 p. 990, DOI 10.1214/11-AIHP453.
-The centered first-moment restart follows WANG Yiyang, *Asymptotic Speed of the
+The centered first-moment restart is a subsequent AI-developed extension of the original
+results of WANG Yiyang, *Asymptotic Speed of the
 N-Branching Random Walk with Infinite Offspring* (unpublished Fudan University
-dissertation, 2026), Chapter 4 and Appendix A.3, with the weak reproductive
+dissertation, 2026), March 24, 2026 version, Theorems 1.1 and 1.2, with the weak reproductive
 condition of B. Mallein, arXiv:1503.03762v2, Theorem 1.1 (1.9).
 -/
 

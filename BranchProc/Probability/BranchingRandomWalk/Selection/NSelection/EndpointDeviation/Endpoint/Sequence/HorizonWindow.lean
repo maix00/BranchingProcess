@@ -28,7 +28,7 @@ namespace BranchProc
 
 This is the uniform consequence of the positive-exponent estimate used at the
 stopping time in Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk
-with Infinite Offspring* (Fudan University, 2026), Chapter 4, Theorem 1.1,
+with Infinite Offspring* (Fudan University, 2026), March 24, 2026 version, Theorem 1.1,
 case $a=0$.
 -/
 

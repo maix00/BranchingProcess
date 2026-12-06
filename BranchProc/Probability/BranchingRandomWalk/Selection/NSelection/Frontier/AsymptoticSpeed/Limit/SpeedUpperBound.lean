@@ -29,7 +29,8 @@ namespace BranchProc
 
 This is the upper bound of Wang Yiyang, *Asymptotic Speed of the
 N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
-Appendix A.3, Theorem 1.2′, using the weak reproductive condition (1.9)
+March 24, 2026 version, Theorem 1.2 (subsequent AI-developed first-moment extension),
+using the weak reproductive condition (1.9)
 of B. Mallein, *N-branching random walk with α-stable spine*, Theorem 1.1,
 arXiv:1503.03762v2.
 -/
@@ -49,7 +50,8 @@ noncomputable local instance (m : ℕ) : LinearOrder (RootIndexed.TreeNode (Fin 
 /-- The first-moment restart and continuation comparison gives the strict
 upper speed bound under Mallein's condition (1.9), arXiv:1503.03762v2,
 following Wang Yiyang, *Asymptotic Speed of the N-Branching Random Walk with
-Infinite Offspring* (Fudan University, 2026), Appendix A.3, Theorem 1.2′. -/
+Infinite Offspring* (Fudan University, 2026), March 24, 2026 version, Theorem 1.2
+(subsequent AI-developed first-moment extension). -/
 public theorem eventually_logSq_mul_speed_lt_of_firstMoment
     (L : StepLaw ℕ ℕ ℝ) [IsProbabilityMeasure L.raw]
     (hnonempty : L.raw nonemptySupport = 1)
