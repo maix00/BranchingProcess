@@ -8,13 +8,13 @@ defaultTargets = ["BranchingProcess"]
 
 [[require]]
 name = "BrownianMotion"
-git = "https://github.com/maix00/brownian-motion.git"
-rev = "baaa2468da869e15e1654cbe416e55a5dc9d08b5"
+git = "https://github.com/RemyDegenne/brownian-motion.git"
+rev = "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f"
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "26573066084e6e2aa8526ea358bc43b66d96f970"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "BranchingProcess"
