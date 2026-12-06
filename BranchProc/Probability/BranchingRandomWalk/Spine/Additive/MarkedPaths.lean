@@ -41,6 +41,9 @@ moment to the offspring-field `pathGeneration` integral.
 `stateTreePathPayoff` is the generation-n corridor test read from a state
 tree, and `tsum_stateTreePathPayoff_eq_pathGeneration` proves that its address
 sum is `pathGeneration`.
+`stateTreePathPayoff_eq_zero_of_length_ne`, `stateTreePathPayoff_le_one` and
+`stateTreePathPayoff_ne_zero_imp` give the support, boundedness and nonzero
+structure used by the spinal second-moment hypotheses.
   when the payoff ignores the family marks, pointwise without probability premises.
 * `lintegral_markedPathCount_le_pathGeneration` removes reproductive restrictions
   dominated by a measurable state-path payoff before ordinary-subtree averaging.
@@ -475,10 +478,42 @@ theorem tsum_stateTreePathPayoff_eq_pathGeneration
     (fun u hu => by simp [stateTreePathPayoff, hu])]
   apply tsum_congr
   intro z
-  simp only [stateTreePathPayoff, List.length_ofFn, ↓reduceDIte]
-  by_cases hs : Combinatorics.Branching.survive (Combinatorics.Branching.stateTree (fun y (e : X) => y + φ e) d ω) (List.ofFn z)
-  · simp only [hs, ↓reduceIte]
-  · simp only [hs, ↓reduceIte]
+  simp only [stateTreePathPayoff, List.length_ofFn, ↓reduceIte]
+
+/-- The state-tree payoff vanishes off generation `n`. -/
+theorem stateTreePathPayoff_eq_zero_of_length_ne
+    {ι X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (n : ℕ) (F : (Fin (n + 1) → ℝ) → ℝ≥0∞) (d : ℝ)
+    {u : List ι} (hu : u.length ≠ n) (t : List ι → Option ℝ) :
+    stateTreePathPayoff φ n F d u t = 0 := by
+  simp [stateTreePathPayoff, hu]
+
+/-- The state-tree payoff is at most one for a zero-one corridor test. -/
+theorem stateTreePathPayoff_le_one
+    {ι X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (n : ℕ) (F : (Fin (n + 1) → ℝ) → ℝ≥0∞) (d : ℝ)
+    (hF : ∀ h, F h ≤ 1) (u : List ι) (t : List ι → Option ℝ) :
+    stateTreePathPayoff φ n F d u t ≤ 1 := by
+  unfold stateTreePathPayoff
+  split_ifs with hu hs
+  · exact hF _
+  · exact zero_le
+  · exact zero_le
+
+/-- A nonzero state-tree payoff forces length `n`, survival, and a nonzero
+corridor test at the ancestral history. -/
+theorem stateTreePathPayoff_ne_zero_imp
+    {ι X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (n : ℕ) (F : (Fin (n + 1) → ℝ) → ℝ≥0∞) (d : ℝ)
+    {u : List ι} {t : List ι → Option ℝ}
+    (h : stateTreePathPayoff φ n F d u t ≠ 0) :
+    u.length = n ∧ Combinatorics.Branching.survive t u ∧
+      F (State.ancestralHistory d n u t) ≠ 0 := by
+  unfold stateTreePathPayoff at h
+  split_ifs at h with hu hs
+  · exact ⟨hu, hs, h⟩
+  · exact absurd rfl h
+  · exact absurd rfl h
 
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 end
