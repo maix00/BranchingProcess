@@ -55,43 +55,6 @@ open _root_.BranchProc.ProbabilityTheory.BranchingProcess.Spine (spinePrefix spi
 open scoped _root_.ENNReal _root_.Classical
 set_option backward.isDefEq.respectTransparency false
 
-private theorem endpoint_density_budget {ι E : Type*} [MeasurableSpace E] (φ : Potential E)
-    (field : StepField ι E) (u : List ι) (y U : ℝ)
-    (hy : stateTree (fun (x : ℝ) e => x + φ e) 0 field u = some y) (hU : y ≤ U) :
-    1 ≤ ENNReal.ofReal (Real.exp U) *
-      BranchingProcess.Spine.LocalBias.addressWeight (BranchingProcess.Spine.LocalBias.ofWeight weight) u.length u.get
-        (State.treeHistory u.length (stateTree (fun (x : ℝ) e => x + φ e) 0 field)) := by
-  let t := stateTree (fun (x : ℝ) e => x + φ e) 0 field
-  have hs : surviveAlong field [] u := by
-    by_contra h
-    simp only [stateTree,stateAlong?,h,ite_false] at hy
-    simp at hy
-  have hr : (State.treeHistory u.length t ⟨0,by simp⟩ ((),fun j : Fin 0 => j.elim0)).elim 0 weight = 1 := by
-    simp [State.treeHistory,t,weight]
-  have hroot : (State.treeHistory u.length t ⟨0,by simp⟩ ((),fun j : Fin 0 => j.elim0)).elim 0 weight ≠ 0 ∧
-      (State.treeHistory u.length t ⟨0,by simp⟩ ((),fun j : Fin 0 => j.elim0)).elim 0 weight ≠ ∞ := by
-    rw [hr]
-    norm_num
-  have ht := BranchingProcess.Spine.addressWeight_eq_endpointRatio weight u.length u.get (State.treeHistory u.length t) hroot
-  have hall : ∀ k : Fin u.length,
-      (State.treeHistory u.length t ⟨k.1,by simp⟩ ((),Fin.take k.1 (Nat.le_of_lt k.isLt) u.get)).elim 0 weight ≠ 0 ∧
-      (State.treeHistory u.length t ⟨k.1,by simp⟩ ((),Fin.take k.1 (Nat.le_of_lt k.isLt) u.get)).elim 0 weight ≠ ∞ := by
-    intro k
-    rw [State.treeHistory,Fin.ofFn_take_get]
-    have hp : surviveAlong field [] (u.take k) := by
-      apply surviveAlong_prefix field (u.take k) (u.drop k)
-      simpa only [List.take_append_drop] using hs
-    simp [t,stateTree,stateAlong?,hp,weight_ne_zero,weight_ne_top]
-  rw [ite_eq_left hall,hr] at ht
-  simp only [State.treeHistory,List.ofFn_get,div_one] at ht
-  change 1 ≤ ENNReal.ofReal (Real.exp U) * BranchingProcess.Spine.addressWeight weight u.length u.get (State.treeHistory u.length t)
-  rw [ht,show t u = some y from hy]
-  simp only [Option.elim_some,weight]
-  rw [← ENNReal.ofReal_mul (Real.exp_nonneg _),← Real.exp_add]
-  calc
-    1 = ENNReal.ofReal (Real.exp 0) := by simp
-    _ ≤ _ := ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr (by linarith))
-
 /-- The endpoint density budget on an arbitrary state tree rather than on the
 raw-field image.
 
@@ -150,6 +113,33 @@ theorem endpoint_density_budget_tree {ι : Type*}
   calc
     1 = ENNReal.ofReal (Real.exp 0) := by simp
     _ ≤ _ := ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr (by linarith))
+
+private theorem endpoint_density_budget {ι E : Type*} [MeasurableSpace E] (φ : Potential E)
+    (field : StepField ι E) (u : List ι) (y U : ℝ)
+    (hy : stateTree (fun (x : ℝ) e => x + φ e) 0 field u = some y) (hU : y ≤ U) :
+    1 ≤ ENNReal.ofReal (Real.exp U) *
+      BranchingProcess.Spine.LocalBias.addressWeight (BranchingProcess.Spine.LocalBias.ofWeight weight) u.length u.get
+        (State.treeHistory u.length (stateTree (fun (x : ℝ) e => x + φ e) 0 field)) := by
+  have hs : surviveAlong field [] u := by
+    by_contra h
+    simp only [stateTree,stateAlong?,h,ite_false] at hy
+    simp at hy
+  have hroot : stateTree (fun (x : ℝ) e => x + φ e) 0 field ([] : List ι) = some 0 :=
+    Combinatorics.Branching.stateTree_root _ _ _
+  have hpresent : ∀ k : Fin u.length,
+      ∃ v, stateTree (fun (x : ℝ) e => x + φ e) 0 field (u.take k.1) = some v := by
+    intro k
+    have hp : surviveAlong field [] (u.take k.1) := by
+      apply surviveAlong_prefix field (u.take k.1) (u.drop k.1)
+      simpa only [List.take_append_drop] using hs
+    have hsome : stateTree (fun (x : ℝ) e => x + φ e) 0 field (u.take k.1) ≠ none := by
+      simp [stateTree,stateAlong?,hp]
+    cases h : stateTree (fun (x : ℝ) e => x + φ e) 0 field (u.take k.1) with
+    | none => exact absurd h hsome
+    | some v => exact ⟨v, rfl⟩
+  exact endpoint_density_budget_tree
+    (stateTree (fun (x : ℝ) e => x + φ e) 0 field) u y U hroot hpresent hy hU
+
 
 theorem ae_endpoint_density_budget {ι E : Type*} [Countable ι] [MeasurableSpace ι]
     [MeasurableSingletonClass ι] [MeasurableSpace E]
