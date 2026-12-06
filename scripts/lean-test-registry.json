@@ -403,6 +403,7 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.tsum_markedStateTreePathPayoff_eq_tsum_fin",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.tsum_markedStateTreePathPayoff_eq_markedPathCount",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.tsum_markedStateTreePathPayoff_eq_markedPathCount_tree",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_treeKernel_root",
         "BranchProc.ProbabilityTheory.iidSequenceLaw_measure_blockPair_preimage_ge"
       ]
     },    "BranchingProcessTest/Branching/OptionalLineFiltration.lean": {
