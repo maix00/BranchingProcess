@@ -960,6 +960,39 @@ theorem inRestartedWindows_terminal_le
     simp [Process.Path.restartAnchor]
   simpa only [hanchor] using hU _ hk
 
+/-- A nonzero `ξ`-cutoff tree payoff has a surviving terminal node whose
+absolute position is bounded by the terminal window plus the root state. This
+is the spinal `hend` hypothesis. -/
+theorem markedStateTreePathPayoff_ne_zero_imp_endpoint
+    {ι : Type*} [Countable ι] [MeasurableSpace ι] (n : ℕ)
+    (window : ℕ → Set ℝ) (siblingCutoff : ℝ) (d : ℝ)
+    {U : ℝ} (hU : ∀ z ∈ window n, z ≤ U) (u : List ι) (t : List ι → Option ℝ) :
+    markedStateTreePathPayoff (ι := ι) n window siblingCutoff d u t ≠ 0 →
+    ∃ y, t u = some y ∧ y ≤ U + (t []).getD d := by
+  intro hne
+  unfold markedStateTreePathPayoff at hne
+  split_ifs at hne with hu hs
+  · have hne' : restartedCorridorPayoff window siblingCutoff n
+        (State.ancestralHistory d n u t,
+          fun j : Fin n => relativeSpinalWeight (ι := ι) (X := ℝ) realPotential
+            (fun i => t (u.take j.1 ++ [i]), u.get ⟨j.1, by omega⟩)) ≠ 0 := hne
+    obtain ⟨hwin, _⟩ := restartedCorridorPayoff_ne_zero_imp window siblingCutoff _ hne'
+    have hne_none : t u ≠ none := (survive_iff_ne_none t u).1 hs
+    obtain ⟨y, hy⟩ := Option.ne_none_iff_exists.mp hne_none
+    refine ⟨y, hy.symm, ?_⟩
+    have hroot : State.ancestralHistory d n u t ⟨0, Nat.succ_pos n⟩ = (t []).getD d := by
+      simp [State.ancestralHistory]
+    have hterm : State.ancestralHistory d n u t ⟨n, Nat.lt_succ_self n⟩ = y := by
+      show (t (u.take n)).getD d = y
+      rw [List.take_of_length_le (by omega), hy.symm]
+      rfl
+    have hbound := inRestartedWindows_terminal_le window (State.ancestralHistory d n u t)
+      hwin hU
+    rw [hterm, hroot] at hbound
+    linarith
+  · exact absurd rfl hne
+  · exact absurd rfl hne
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
