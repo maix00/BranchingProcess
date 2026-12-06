@@ -397,6 +397,8 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedStateTreePathPayoff_eq_zero_of_length_ne",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedStateTreePathPayoff_le_one",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedStateTreePathPayoff_measurable",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.restartedCorridorPayoff_ne_zero_imp",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.inRestartedWindows_terminal_le",
         "BranchProc.ProbabilityTheory.iidSequenceLaw_measure_blockPair_preimage_ge"
       ]
     },    "BranchingProcessTest/Branching/OptionalLineFiltration.lean": {

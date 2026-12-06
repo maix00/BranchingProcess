@@ -934,6 +934,32 @@ theorem markedStateTreePathPayoff_measurable
   · simp only [hu, ↓reduceDIte]
     exact measurable_const
 
+/-- A nonzero restarted corridor payoff carries the restart-window event and
+the sibling cutoff. -/
+theorem restartedCorridorPayoff_ne_zero_imp
+    {n : ℕ} (window : ℕ → Set ℝ) (siblingCutoff : ℝ)
+    (p : (Fin (n + 1) → ℝ) × (Fin n → ℝ)) :
+    restartedCorridorPayoff window siblingCutoff n p ≠ 0 →
+      Process.Path.InRestartedWindows 0 window p.1 ∧
+        ∀ j : Fin n, p.2 j ≤ siblingCutoff := by
+  intro hne
+  unfold restartedCorridorPayoff at hne
+  split_ifs at hne with h
+  · exact h
+  · exact absurd rfl hne
+
+/-- The terminal position of a nonzero restart-window path is bounded by the
+terminal window through the restart anchor. -/
+theorem inRestartedWindows_terminal_le
+    {n : ℕ} (window : ℕ → Set ℝ) (path : Fin (n + 1) → ℝ)
+    (h : Process.Path.InRestartedWindows 0 window path) {U : ℝ}
+    (hU : ∀ z ∈ window n, z ≤ U) :
+    path ⟨n, Nat.lt_succ_self n⟩ - path ⟨0, Nat.succ_pos n⟩ ≤ U := by
+  have hk := h ⟨n, Nat.lt_succ_self n⟩
+  have hanchor : Process.Path.restartAnchor 0 n = 0 := by
+    simp [Process.Path.restartAnchor]
+  simpa only [hanchor] using hU _ hk
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end

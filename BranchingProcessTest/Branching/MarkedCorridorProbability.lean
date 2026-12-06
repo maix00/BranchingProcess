@@ -58,3 +58,5 @@ example :
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedStateTreePathPayoff_eq_zero_of_length_ne
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedStateTreePathPayoff_le_one
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedStateTreePathPayoff_measurable
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.restartedCorridorPayoff_ne_zero_imp
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.inRestartedWindows_terminal_le
