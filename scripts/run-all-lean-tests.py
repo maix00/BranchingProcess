@@ -77,7 +77,7 @@ def main() -> int:
     # Test-only Mathlib imports need their own dependency closure even when the
     # production library was already built. One batch retains affected selection
     # and avoids restarting Lake for every individual test.
-    test_modules = [str(test.with_suffix("")).replace("/", ".") for test in tests]
+    test_modules = [test.with_suffix("").as_posix().replace("/", ".") for test in tests]
     dependency_build = subprocess.run(["lake", "build", *test_modules])
     if dependency_build.returncode:
         return dependency_build.returncode
