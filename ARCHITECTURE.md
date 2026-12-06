@@ -198,8 +198,17 @@ raw BRW path count and removes dominated family restrictions before averaging.
 This mean comparison needs neither boundary normalization nor a.e. finite family
 weight. Research independently reconstructs the original cutoff-removal route
 and instantiates the conditional count law with its concrete full-spine event.
-The finite-generation spine-density/MRCA aggregate and the full Mallein v2
-Lemma 3.4 lower bound remain separate open obligations.
+`Spine/Additive/MarkedCorridor.lean` also contains an *unmarked*-count
+Paley–Zygmund chain (`measure_pathGeneration_ne_zero_ge_of_markedCorridor_spinal`
+and `..._of_finiteSecondMoment`). It is **not** the Lemma 3.4 lower bound: the
+unmarked `pathGeneration` second moment is not controlled under the paper's
+weak moment assumptions, so `spinalSecondMomentBound ≠ ∞` is an open
+hypothesis, not a consequence. The real obligation is to run the marked
+`markedPathCount` (equivalently the `exp(-cV)`-weighted payoff, built from
+`relativeSpinalWeight` and `tiltedFamilyChildLaw`) through the first moment,
+the MRCA second moment, and the sibling cutoff, so that the finite envelope is
+proved rather than assumed. The finite-generation spine-density/MRCA aggregate
+and the full Mallein v2 Lemma 3.4 lower bound remain separate open obligations.
 
 ## Marked corridor events at a restart
 
