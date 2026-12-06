@@ -27,6 +27,13 @@ namespace BranchProc
   $\mathbb P(A\cap B)=\mathbb P(A)\mathbb P(B_0)$, where $B_0$
   is the same block event at the origin.
 
+- `BranchProc.ProbabilityTheory.iidSequenceLaw_measure_prefix_inter_blockShifted_ge`:
+  if `A` is measurable from the first `m` coordinates and `T z` is a measurable
+  event of the next `r` coordinates that depends on an observed shift `z`, then
+  the probability of `A` together with `T (Z f)` is at least
+  `P(A) · s` for any `s` that bounds `P(T z)` from below for every `z`. No
+  single event contained in every `T z` is required.
+
 This is the deterministic-prefix specialization of independent IID
 coordinate blocks. It abstracts the independent-block factorization in the
 proof of equation (3.1) in Lemma 3.1, pp. 482--483, of Erwin Bolthausen,
@@ -37,6 +44,7 @@ Positive*, Ann. Probab. 4(3) (1976), 480--485, DOI 10.1214/aop/1176996098.
 @[expose] public section
 
 open _root_.MeasureTheory
+open scoped _root_.ENNReal
 
 namespace ProbabilityTheory
 open _root_.ProbabilityTheory
@@ -107,6 +115,94 @@ theorem iidSequenceLaw_measure_prefix_inter_tail_eq_mul {E : Type*} [MeasurableS
       iidSequenceLaw_map_natAdd]
   rw [htail] at h
   exact h
+
+/-- A prefix event together with a prefix-dependent event of the following IID
+block has probability at least the prefix probability times any lower bound that
+is uniform over the observed prefix. The following block is independent of the
+block that determines the shift, so no event common to all the shifts is needed;
+a common event would be strictly stronger and may be empty. -/
+theorem iidSequenceLaw_measure_prefix_inter_blockShifted_ge
+    {E : Type*} [MeasurableSpace E]
+    (ν : Measure E) [IsProbabilityMeasure ν]
+    {p r : ℕ} (A : Set (Fin p → E)) (hA : MeasurableSet A)
+    (Z : (Fin p → E) → ℝ) (hZ : Measurable Z)
+    (T : ℝ → Set (Fin r → E))
+    (hT : MeasurableSet {q : ℝ × (Fin r → E) | q.2 ∈ T q.1})
+    (s : ℝ≥0∞) (hs : ∀ u ∈ A, s ≤ Measure.pi (fun _ : Fin r => ν) (T (Z u))) :
+    Measure.pi (fun _ : Fin p => ν) A * s ≤
+      iidSequenceLaw ν {ω : ℕ → E |
+        Combinatorics.Sequence.blockCoordinates (E := E) 0 p ω ∈ A ∧
+        Combinatorics.Sequence.blockCoordinates (E := E) p r ω ∈
+          T (Z (Combinatorics.Sequence.blockCoordinates (E := E) 0 p ω))} := by
+  classical
+  let f := Combinatorics.Sequence.blockCoordinates (E := E) 0 p
+  let g := Combinatorics.Sequence.blockCoordinates (E := E) p r
+  let C : Set ((Fin p → E) × (Fin r → E)) := {q | q.1 ∈ A ∧ q.2 ∈ T (Z q.1)}
+  have hC : MeasurableSet C := by
+    have h1 : MeasurableSet {q : (Fin p → E) × (Fin r → E) | q.1 ∈ A} :=
+      hA.preimage measurable_fst
+    have h2 : MeasurableSet {q : (Fin p → E) × (Fin r → E) | q.2 ∈ T (Z q.1)} := by
+      have hEq : {q : (Fin p → E) × (Fin r → E) | q.2 ∈ T (Z q.1)} =
+          (fun q : (Fin p → E) × (Fin r → E) => (Z q.1, q.2)) ⁻¹'
+            {q : ℝ × (Fin r → E) | q.2 ∈ T q.1} := by
+        ext q
+        simp
+      rw [hEq]
+      exact hT.preimage ((hZ.comp measurable_fst).prodMk measurable_snd)
+    have hCeq : C = {q : (Fin p → E) × (Fin r → E) | q.1 ∈ A} ∩
+        {q : (Fin p → E) × (Fin r → E) | q.2 ∈ T (Z q.1)} := by
+      ext q
+      simp [C]
+    rw [hCeq]
+    exact h1.inter h2
+  have hmapf : (iidSequenceLaw ν).map f = Measure.pi (fun _ : Fin p => ν) := by
+    have hcoords : f = (fun sequence : ℕ → E => fun i : Fin p => sequence i.val) := by
+      funext sequence i
+      simp [f, Combinatorics.Sequence.blockCoordinates]
+    rw [hcoords, iidSequenceLaw_map_finPrefix]
+  have hmapg : (iidSequenceLaw ν).map g = Measure.pi (fun _ : Fin r => ν) := by
+    rw [show g = Combinatorics.Sequence.blockCoordinates (E := E) p r from rfl,
+      iidSequenceLaw_map_blockCoordinates ν p r]
+    have hcoords : Combinatorics.Sequence.blockCoordinates (E := E) 0 r =
+        (fun sequence : ℕ → E => fun i : Fin r => sequence i.val) := by
+      funext sequence i
+      simp [Combinatorics.Sequence.blockCoordinates]
+    rw [hcoords, iidSequenceLaw_map_finPrefix]
+  have hindep : IndepFun f g (iidSequenceLaw ν) := by
+    simpa [f, g, Nat.zero_add] using indepFun_blockCoordinates_blockCoordinates ν 0 p r
+  have hmap : (iidSequenceLaw ν).map (fun ω => (f ω, g ω)) =
+      ((iidSequenceLaw ν).map f).prod ((iidSequenceLaw ν).map g) :=
+    hindep.map_prod_eq_prod_map_map (measurable_blockCoordinates 0 p).aemeasurable
+      (measurable_blockCoordinates p r).aemeasurable
+  have hprod : ((iidSequenceLaw ν).map f).prod ((iidSequenceLaw ν).map g) C =
+      ∫⁻ u, Measure.pi (fun _ : Fin r => ν) (Prod.mk u ⁻¹' C)
+        ∂Measure.pi (fun _ : Fin p => ν) := by
+    rw [hmapf, hmapg, Measure.prod_apply hC]
+  have hmono : ∀ u, A.indicator (fun _ => s) u ≤
+      Measure.pi (fun _ : Fin r => ν) (Prod.mk u ⁻¹' C) := by
+    intro u
+    by_cases hu : u ∈ A
+    · rw [Set.indicator_of_mem hu]
+      have hsec : Prod.mk u ⁻¹' C = T (Z u) := by
+        ext t
+        simp [C, hu]
+      rw [hsec]
+      exact hs u hu
+    · rw [Set.indicator_of_notMem hu]
+      exact zero_le
+  have hL : (iidSequenceLaw ν) {ω : ℕ → E | f ω ∈ A ∧ g ω ∈ T (Z (f ω))} =
+      ((iidSequenceLaw ν).map f).prod ((iidSequenceLaw ν).map g) C := by
+    rw [show {ω : ℕ → E | f ω ∈ A ∧ g ω ∈ T (Z (f ω))} =
+        (fun ω => (f ω, g ω)) ⁻¹' C from rfl]
+    rw [← Measure.map_apply ((measurable_blockCoordinates 0 p).prodMk
+      (measurable_blockCoordinates p r)) hC, hmap]
+  rw [hL, hprod]
+  calc Measure.pi (fun _ : Fin p => ν) A * s
+      = ∫⁻ u, A.indicator (fun _ => s) u ∂Measure.pi (fun _ : Fin p => ν) := by
+        rw [lintegral_indicator_const hA]
+        simp [mul_comm]
+    _ ≤ ∫⁻ u, Measure.pi (fun _ : Fin r => ν) (Prod.mk u ⁻¹' C)
+          ∂Measure.pi (fun _ : Fin p => ν) := lintegral_mono hmono
 
 end ProbabilityTheory
 

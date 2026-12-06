@@ -173,7 +173,8 @@ the additive state kernel under almost surely finite exponential family weight.
 Normalization implies this premise but is not required by the bridge itself.
 The canonical optional-line normal-subtree theorem remains the sole conditional
 law interface. This observation bridge does not yet prove Mallein v2 Lemma 3.4's
-conditional second-moment bound or its marked entrance estimate.
+conditional second-moment aggregate; the marked entrance probability at its
+floor restart is owned by `Spine/Additive/MarkedEntrance.lean` below.
 
 ## Full spinal events and actual count partitions
 
@@ -198,9 +199,35 @@ raw BRW path count and removes dominated family restrictions before averaging.
 This mean comparison needs neither boundary normalization nor a.e. finite family
 weight. Research independently reconstructs the original cutoff-removal route
 and instantiates the conditional count law with its concrete full-spine event.
-The finite-generation spine-density/MRCA aggregate, marked entrance with floor
-rounding and terminal window, and the full Mallein v2 Lemma 3.4 lower bound
-remain separate open obligations.
+The finite-generation spine-density/MRCA aggregate and the full Mallein v2
+Lemma 3.4 lower bound remain separate open obligations.
+
+## Marked entrance at the floor restart
+
+`Spine/Additive/MarkedEntrance.lean` owns the source restart probability of
+B. Mallein, *N-branching random walk with α-stable spine*, arXiv:1503.03762v2,
+Lemma 3.4, p.10. It keeps the initial position `a` and the one-step increment
+box `[x,y]` as separate parameters, so the box is a box of increments rather
+than being tied to the corridor's initial height.
+
+The source's `inf_z` over the restart position is represented by a uniform lower
+bound `s` on **each individual** shifted tail event
+`tailEntrance p n z`: the theorem concludes
+`ν([x,y]×(-∞,markBound])^p · s ≤ P(sourceMarkedEntrance)` from
+`s ≤ P(tailEntrance p n z)` for every `z ∈ [zL,zU]`. It does not ask for one
+event contained in all the shifted events; that event requires the corridor to
+be wider than the restart range and is empty otherwise, so it is strictly
+stronger than the source. `Sequence/IID/Blocks/Prefix.lean` supplies the
+supporting independent-block section estimate
+`iidSequenceLaw_measure_prefix_inter_blockShifted_ge`. The terminal window is a
+conjunct of the source event and is realized inside `InRestartedWindows` by
+`sourceMarkedWindow`. `markedEntranceProbability_ge_floor` records the actual
+source restart `p = ⌊ε a_n⌋`.
+
+The remaining analytic input for the printed numerical bound is the
+uniform-in-`z` Mogul'skiĭ small-deviation lower estimate, which supplies `s`;
+it is a separate statement and is not assumed as the conclusion. The
+second-moment MRCA aggregate and its Cauchy–Schwarz ratio remain open.
 
 
 The same `Spine/Tilted/RelativeWeight.lean` observation owner distinguishes the
