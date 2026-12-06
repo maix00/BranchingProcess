@@ -40,6 +40,7 @@ example :
     rw [huniv, measure_univ]
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedCorridorEvent
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.blockPartialSum_eq_blockSum
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurableSet_markedCorridorWindow
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurableSet_shiftedCorridor_joint
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurableSet_shiftedCorridor

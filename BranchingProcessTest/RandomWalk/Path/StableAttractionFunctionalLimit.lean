@@ -229,6 +229,7 @@ example (scale : ℕ → ℝ) (ξ η : ℕ → ℝ) :
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.movingCorridorEndpointEvent_subset_continuousCorridorEvent
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_measure_continuousCorridorEvent_le_enlargedPath
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_partitionLowerBound_of_stableDomain
+#print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_continuousCorridor_probability_le_exp
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_continuousCorridorLowerRate_of_stableDomain
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_continuousCorridorEndpointLowerRate_of_stableDomain
 #print axioms BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_continuousCorridorLogRate_of_stableDomain

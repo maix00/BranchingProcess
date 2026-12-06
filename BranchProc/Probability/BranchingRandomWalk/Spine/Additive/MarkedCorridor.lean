@@ -20,7 +20,9 @@ namespace BranchProc
 In `ProbabilityTheory.BranchingRandomWalk.Spine.Additive`:
 
 - `blockPartialSum t j` is the zero-based partial sum `∑_{i<j} (t i).1` of a
-  finite increment vector, i.e. the `start = 0` block sum of its zero extension.
+  finite increment vector, i.e. the `start = 0` block sum of its zero
+  extension; `blockPartialSum_eq_blockSum` records that relation to
+  `AdditivePath.blockSum`.
 - `markedCorridorEvent n a siblingCutoff terminalLower lower upper` is the event that
   the walk started at `a` stays in the corridor `lower k ≤ a + S_k ≤ upper k`
   for every `k ≤ n`, every strict ancestor `k < n` has relative sibling score
@@ -84,6 +86,13 @@ private theorem measurable_blockPartialSum {m : ℕ} (j : ℕ) :
     Measurable (fun t : Fin m → ℝ × ℝ => blockPartialSum t j) := by
   unfold blockPartialSum AdditivePath.displacement
   fun_prop
+
+/-- The finite-vector partial sum is the zero-based `AdditivePath.blockSum` of the
+zero extension; it introduces no second block-sum object. -/
+theorem blockPartialSum_eq_blockSum {m : ℕ} (t : Fin m → ℝ × ℝ) (j : ℕ) :
+    blockPartialSum t j =
+      AdditivePath.blockSum 0 j (fun i => if h : i < m then (t ⟨i, h⟩).1 else 0) := by
+  rw [blockPartialSum, ← AdditivePath.blockSum_zero_start]
 
 /-- The marked corridor event, in reflected coordinates: the absolute
 corridor at every time `k ≤ n`, the relative sibling cutoff at every strict

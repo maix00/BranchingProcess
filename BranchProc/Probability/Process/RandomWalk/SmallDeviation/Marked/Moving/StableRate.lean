@@ -20,6 +20,10 @@ namespace BranchProc
 
 ## Public declarations
 
+* `eventually_continuousCorridor_probability_le_exp`: the marked
+  continuous-corridor probability is eventually at most `exp (D n / κ(a_n))`
+  uniformly over every initial position, for every `D` above the stable
+  corridor rate.
 * `ProbabilityTheory.RandomWalk.SmallDeviation.Marked.exists_continuousCorridorLogRate_of_stableDomain`:
   the infimum over a nonempty compact initial interval of the actual marked
   full-grid corridor probabilities is eventually positive, and its logarithm
@@ -43,7 +47,12 @@ open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Sta
 open scoped _root_.Topology _root_.ENNReal
 set_option backward.isDefEq.respectTransparency false
 
-private lemma eventually_continuousCorridor_probability_le_exp
+/-- Uniform-in-initial-position marked upper bound: for a stable domain and any
+exponent above the stable corridor rate, every initial position eventually has
+marked continuous-corridor probability at most `exp (D n / κ(a_n))`. This is
+the `sup_z` input for the conditional continuation bounds; it is the marked
+counterpart of the unmarked uniform upper estimate. -/
+theorem eventually_continuousCorridor_probability_le_exp
     (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α d C : ℝ} {B scale : ℕ → ℝ}
     {R : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure R]
