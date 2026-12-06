@@ -734,6 +734,74 @@ theorem lintegral_stateTreePathPayoff_sq_le_spinal_mrca
         (State.treeFiltration.le _) le_rfl)
       (fun t u hu => stateTreePathPayoff_ne_zero_imp_endpoint φ n G 0 hGend hu))
 
+/-- The exact MRCA envelope of the spinal second moment at the state-tree
+corridor payoff and the base point `0`. -/
+noncomputable def stateTreeSpinalEnvelope
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ) (defaultChild : ι) (n : ℕ)
+    (G : (Fin (n + 1) → ℝ) → ℝ≥0∞) (U : ℝ) : ℝ≥0∞ :=
+  ENNReal.ofReal (Real.exp U) *
+    ((∫⁻ t, stateTreePathPayoff φ n G 0
+        (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
+        (fun v => (t v).map (Sum.elim id Subtype.val))
+        ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+          (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+          (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+            measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+          (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩))) +
+      ∑ k ∈ Finset.range n, ∫⁻ t,
+        stateTreePathPayoff φ n G 0
+          (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
+          (fun v => (t v).map (Sum.elim id Subtype.val)) *
+        (∑' i : ι, if i ≠ BranchingProcess.Spine.spineRay defaultChild t k then
+          ∑' v : List ι, stateTreePathPayoff φ n G 0
+            ((List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) ++ [i]) ++ v)
+            (fun w => (t w).map (Sum.elim id Subtype.val)) else 0)
+        ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+          (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+          (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+            measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+          (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩)))
+
+theorem measure_pathGeneration_ne_zero_ge_of_markedCorridor_spinal_unconditional
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ) (defaultChild : ι) (n : ℕ)
+    {x y stepCutoff zL zU terminalLower siblingCutoff : ℝ}
+    (hmark : stepCutoff ≤ siblingCutoff)
+    {p : ℕ} (hp : p ≤ n) (lower upper : ℕ → ℝ)
+    (hprefix : ∀ k ≤ p, Set.Icc (0 + k * x) (0 + k * y) ⊆
+      Set.Icc (lower k) (upper k))
+    (hrange : Set.Icc (0 + p * x) (0 + p * y) ⊆ Set.Icc zL zU)
+    (s : ℝ≥0∞)
+    (hs : ∀ z ∈ Set.Icc zL zU,
+      s ≤ (Measure.pi (fun _ : Fin (n - p) =>
+        tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)))
+        (shiftedCorridor p n z terminalLower siblingCutoff lower upper))
+    (d : ℝ)
+    (G : (Fin (n + 1) → ℝ) → ℝ≥0∞) (hG : Measurable G)
+    (hG1 : ∀ h, G h ≤ 1) (U : ℝ)
+    (hGend : ∀ h, G h ≠ 0 → h ⟨n, Nat.lt_succ_self n⟩ ≤ U)
+    (hFG : ∀ (h : Fin (n + 1) → ℝ) (m : Fin n → ℝ),
+      restartedCorridorPayoff (markedCorridorWindow n 0 terminalLower lower upper)
+        siblingCutoff n (h, m) ≤ G h)
+    (hmeas : Measurable (fun t => ∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n G 0 u t))
+    (hb0 : 0 < stateTreeSpinalEnvelope φ μ hboundary defaultChild n G U)
+    (hb0_top : stateTreeSpinalEnvelope φ μ hboundary defaultChild n G U ≠ ∞) :
+    (ENNReal.ofReal (Real.exp (terminalLower - 0)) *
+        ((tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ))
+          (oneStepWindow x y stepCutoff) ^ p * s)) ^ 2 /
+        stateTreeSpinalEnvelope φ μ hboundary defaultChild n G U ≤
+      (offspringFieldLaw μ) {ω | pathGeneration φ n G 0 ω ≠ 0} := by
+  exact measure_pathGeneration_ne_zero_ge_of_markedCorridor_spinal φ μ hboundary hmark hp
+    lower upper hprefix hrange s hs d G hG hFG hmeas
+    (stateTreeSpinalEnvelope φ μ hboundary defaultChild n G U)
+    (lintegral_stateTreePathPayoff_sq_le_spinal_mrca φ μ hboundary defaultChild n G hG hG1 U hGend)
+    hb0 hb0_top
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
