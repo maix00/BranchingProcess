@@ -44,6 +44,8 @@ probability at least `1/(4C)`. For a measurable `ENNReal`-valued `X`, set
   measurable `ENNReal`-valued function `X` on a probability space, if
   `∫⁻ X = m` and `∫⁻ X² ≤ s < ∞` with `s > 0`, then
   `m² / s ≤ ℙ(X ≠ 0)`.
+* `BranchProc.ProbabilityTheory.sq_div_le_measure_ne_zero_of_first_moment_ge`:
+  if in addition `a ≤ ∫⁻ X`, then `a² / b ≤ ℙ(X ≠ 0)` for any `b ≥ ∫⁻ X²`.
 
 These statements depend only on the first two moments of a nonnegative random
 variable on a probability space. They do not depend on a particular process
@@ -260,5 +262,23 @@ theorem measure_ne_zero_ge_lintegral_sq_div_lintegral_sq
   apply (ENNReal.div_le_iff_le_mul
     (Or.inl hsecond_pos.ne') (Or.inl hsecond_top)).2
   simpa [mul_comm] using hsq
+
+/-- Survival lower bound from separate first- and second-moment bounds: if
+`a ≤ ∫⁻ X` and `∫⁻ X² ≤ b`, then `a² / b ≤ μ{X ≠ 0}`. This is the form used
+when the first moment is bounded below by an entrance estimate and the second
+moment above by a finite-bin aggregation. -/
+theorem sq_div_le_measure_ne_zero_of_first_moment_ge
+    {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (X : Ω → ℝ≥0∞) (hX : Measurable X)
+    (a b : ℝ≥0∞) (hfirst : a ≤ ∫⁻ ω, X ω ∂μ)
+    (hsecond : (∫⁻ ω, X ω ^ 2 ∂μ) ≤ b)
+    (hb : 0 < b) (hb_top : b ≠ ∞) :
+    a ^ 2 / b ≤ μ {ω | X ω ≠ 0} := by
+  have hmono : a ^ 2 / b ≤ (∫⁻ ω, X ω ∂μ) ^ 2 / b := by
+    gcongr
+  exact hmono.trans
+    (measure_ne_zero_ge_lintegral_sq_div_lintegral_sq μ X hX
+      (∫⁻ ω, X ω ∂μ) b rfl hsecond hb hb_top)
 
 end ProbabilityTheory

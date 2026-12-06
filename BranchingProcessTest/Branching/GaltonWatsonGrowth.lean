@@ -238,3 +238,5 @@ example (field : Combinatorics.Branching.StepField (Fin 2) PUnit) (n : ℕ) :
 end BranchProc.ProbabilityTheory.BranchingProcess.GaltonWatson
 
 end
+#print axioms BranchProc.ProbabilityTheory.measure_ne_zero_ge_lintegral_sq_div_lintegral_sq
+#print axioms BranchProc.ProbabilityTheory.sq_div_le_measure_ne_zero_of_first_moment_ge

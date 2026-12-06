@@ -131,7 +131,9 @@
       "category": "required",
       "declarations": [
         "generationSize_one_law",
-        "generationSecondMoment_succ_eq_offspringMoments"
+        "generationSecondMoment_succ_eq_offspringMoments",
+        "BranchProc.ProbabilityTheory.measure_ne_zero_ge_lintegral_sq_div_lintegral_sq",
+        "BranchProc.ProbabilityTheory.sq_div_le_measure_ne_zero_of_first_moment_ge"
       ]
     },
     "BranchingProcessTest/Branching/HomogeneousSpine.lean": {
