@@ -734,9 +734,10 @@ theorem lintegral_stateTreePathPayoff_sq_le_spinal_mrca
         (State.treeFiltration.le _) le_rfl)
       (fun t u hu => stateTreePathPayoff_ne_zero_imp_endpoint φ n G 0 hGend hu))
 
-/-- The exact MRCA envelope of the spinal second moment at the state-tree
-corridor payoff and the base point `0`. -/
-noncomputable def stateTreeSpinalEnvelope
+/-- The spinal MRCA bound of the **unmarked** `stateTreePathPayoff` count at the
+base point `0`. It is finite only under a nontrivial integrability assumption;
+the marked `markedPathCount` version is the one needed for Lemma 3.4. -/
+noncomputable def spinalSecondMomentBound
     {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
     [MeasurableSpace E]
     (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
@@ -765,7 +766,7 @@ noncomputable def stateTreeSpinalEnvelope
             measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
           (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩)))
 
-theorem measure_pathGeneration_ne_zero_ge_of_markedCorridor_spinal_unconditional
+theorem measure_pathGeneration_ne_zero_ge_of_markedCorridor_spinal_of_finiteSecondMoment
     {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
     [MeasurableSpace E]
     (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
@@ -789,22 +790,22 @@ theorem measure_pathGeneration_ne_zero_ge_of_markedCorridor_spinal_unconditional
       restartedCorridorPayoff (markedCorridorWindow n 0 terminalLower lower upper)
         siblingCutoff n (h, m) ≤ G h)
     (hmeas : Measurable (fun t => ∑' u, stateTreePathPayoff (ι := ι) (X := E) φ n G 0 u t))
-    (hb0 : 0 < stateTreeSpinalEnvelope φ μ hboundary defaultChild n G U)
-    (hb0_top : stateTreeSpinalEnvelope φ μ hboundary defaultChild n G U ≠ ∞) :
+    (hb0 : 0 < spinalSecondMomentBound φ μ hboundary defaultChild n G U)
+    (hb0_top : spinalSecondMomentBound φ μ hboundary defaultChild n G U ≠ ∞) :
     (ENNReal.ofReal (Real.exp (terminalLower - 0)) *
         ((tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ))
           (oneStepWindow x y stepCutoff) ^ p * s)) ^ 2 /
-        stateTreeSpinalEnvelope φ μ hboundary defaultChild n G U ≤
+        spinalSecondMomentBound φ μ hboundary defaultChild n G U ≤
       (offspringFieldLaw μ) {ω | pathGeneration φ n G 0 ω ≠ 0} := by
   exact measure_pathGeneration_ne_zero_ge_of_markedCorridor_spinal φ μ hboundary hmark hp
     lower upper hprefix hrange s hs d G hG hFG hmeas
-    (stateTreeSpinalEnvelope φ μ hboundary defaultChild n G U)
+    (spinalSecondMomentBound φ μ hboundary defaultChild n G U)
     (lintegral_stateTreePathPayoff_sq_le_spinal_mrca φ μ hboundary defaultChild n G hG hG1 U hGend)
     hb0 hb0_top
 
 /-- The spine-continuation integral of the state-tree payoff is at most one:
 the tilted tree kernel is a probability measure and the payoff is bounded by
-one. This is the first term of `stateTreeSpinalEnvelope`. -/
+one. This is the first term of `spinalSecondMomentBound`. -/
 theorem lintegral_stateTreePathPayoff_spinePrefix_le_one
     {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
     [MeasurableSpace E]
