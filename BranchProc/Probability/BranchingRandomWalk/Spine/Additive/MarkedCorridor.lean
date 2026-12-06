@@ -1310,6 +1310,22 @@ theorem markedSiblingSum_le_tsum_markedStateTreePathPayoff
           simpa using this
         simpa using h2
 
+/-- A present node of an almost-every tagged distinguished tree has present
+ancestors. Transported from the ancestor-support theorem of the original state
+tree kernel through the local-bias tree kernel, which is that kernel after the
+reproduction kernel is biased. -/
+theorem ae_tiltedSurvive_prefix
+    {ι S : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace S]
+    (Q : Kernel S (Step ι S)) [IsMarkovKernel Q]
+    (B : BranchingProcess.Spine.LocalBias S ι) (hB : B.IsAdmissible Q) (s : B.domain) :
+    ∀ᵐ t ∂BranchingProcess.Spine.LocalBias.treeKernel Q B hB (some (Sum.inr s)),
+      ∀ u v : List ι, survive t (u ++ v) → survive t u := by
+  letI := BranchingProcess.Spine.LocalBias.reproductionKernel_isMarkovKernel Q B hB
+  have h := State.ae_treeKernel_survive_prefix
+    (BranchingProcess.Spine.LocalBias.reproductionKernel Q B) (some (Sum.inr s))
+  simpa only [BranchingProcess.Spine.LocalBias.treeKernel] using h
+
 /-- The spine payoff factor of an off-diagonal term is at most one, so the
 product with the sibling sum is dominated by the sibling sum alone. -/
 theorem markedStateTreePathPayoff_mul_siblingSum_le
