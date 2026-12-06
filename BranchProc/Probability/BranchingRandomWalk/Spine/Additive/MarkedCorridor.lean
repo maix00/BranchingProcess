@@ -1264,6 +1264,123 @@ theorem lintegral_markedPathCount_offDiagonal_le_siblingSum
   refine lintegral_mono (fun t => ?_)
   exact markedStateTreePathPayoff_mul_siblingSum_le n window siblingCutoff d _ _ _
 
+/-- **Lemma 3.4 survival bound with the real `ξ`-cutoff second moment.**
+Combines the marked-corridor entrance first moment with
+`lintegral_markedPathCount_sq_le_spinal_mrca`: the Paley--Zygmund bound holds
+with the envelope `exp U * (∫ A + ∑_k ∫ A * G_k)`, which is the actual MRCA
+expression. Its finiteness stays an explicit hypothesis. -/
+theorem measure_markedPathCount_ne_zero_ge_of_markedCorridor_xi
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ) (defaultChild : ι) (n : ℕ)
+    {x y stepCutoff zL zU terminalLower siblingCutoff : ℝ}
+    (hmark : stepCutoff ≤ siblingCutoff)
+    {p : ℕ} (hp : p ≤ n) (lower upper : ℕ → ℝ)
+    (hprefix : ∀ k ≤ p, Set.Icc (0 + k * x) (0 + k * y) ⊆
+      Set.Icc (lower k) (upper k))
+    (hrange : Set.Icc (0 + p * x) (0 + p * y) ⊆ Set.Icc zL zU)
+    (s : ℝ≥0∞)
+    (hs : ∀ z ∈ Set.Icc zL zU,
+      s ≤ (Measure.pi (fun _ : Fin (n - p) =>
+        tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)))
+        (shiftedCorridor p n z terminalLower siblingCutoff lower upper))
+    (d U : ℝ)
+    (hU : ∀ z ∈ markedCorridorWindow n 0 terminalLower lower upper n, z ≤ U)
+    (hmeas : Measurable (State.markedPathCount d
+      (relativeSpinalWeight (ι := ι) (X := ℝ) realPotential) n
+      (restartedCorridorPayoff (markedCorridorWindow n 0 terminalLower lower upper)
+        siblingCutoff n)))
+    (hb0 : 0 < ENNReal.ofReal (Real.exp U) *
+      ((∫⁻ t, markedStateTreePathPayoff (ι := ι) n
+          (markedCorridorWindow n 0 terminalLower lower upper) siblingCutoff d
+          (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
+          (fun v => (t v).map (Sum.elim id Subtype.val))
+          ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+            (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+            (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+              measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+            (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩))) +
+        ∑ k ∈ Finset.range n, ∫⁻ t,
+          markedStateTreePathPayoff (ι := ι) n
+            (markedCorridorWindow n 0 terminalLower lower upper) siblingCutoff d
+            (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
+            (fun v => (t v).map (Sum.elim id Subtype.val)) *
+          (∑' i : ι, if i ≠ BranchingProcess.Spine.spineRay defaultChild t k then
+            ∑' v : List ι, markedStateTreePathPayoff (ι := ι) n
+              (markedCorridorWindow n 0 terminalLower lower upper) siblingCutoff d
+              ((List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) ++ [i]) ++ v)
+              (fun w => (t w).map (Sum.elim id Subtype.val)) else 0)
+          ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+            (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+            (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+              measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+            (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩))))
+    (hb0_top : ENNReal.ofReal (Real.exp U) *
+      ((∫⁻ t, markedStateTreePathPayoff (ι := ι) n
+          (markedCorridorWindow n 0 terminalLower lower upper) siblingCutoff d
+          (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
+          (fun v => (t v).map (Sum.elim id Subtype.val))
+          ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+            (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+            (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+              measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+            (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩))) +
+        ∑ k ∈ Finset.range n, ∫⁻ t,
+          markedStateTreePathPayoff (ι := ι) n
+            (markedCorridorWindow n 0 terminalLower lower upper) siblingCutoff d
+            (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
+            (fun v => (t v).map (Sum.elim id Subtype.val)) *
+          (∑' i : ι, if i ≠ BranchingProcess.Spine.spineRay defaultChild t k then
+            ∑' v : List ι, markedStateTreePathPayoff (ι := ι) n
+              (markedCorridorWindow n 0 terminalLower lower upper) siblingCutoff d
+              ((List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) ++ [i]) ++ v)
+              (fun w => (t w).map (Sum.elim id Subtype.val)) else 0)
+          ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+            (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+            (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+              measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+            (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩))) ≠ ∞) :
+    (ENNReal.ofReal (Real.exp (terminalLower - 0)) *
+        ((tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ))
+          (oneStepWindow x y stepCutoff) ^ p * s)) ^ 2 /
+        (ENNReal.ofReal (Real.exp U) *
+          ((∫⁻ t, markedStateTreePathPayoff (ι := ι) n
+              (markedCorridorWindow n 0 terminalLower lower upper) siblingCutoff d
+              (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
+              (fun v => (t v).map (Sum.elim id Subtype.val))
+              ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+                (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+                (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+                  measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+                (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩))) +
+            ∑ k ∈ Finset.range n, ∫⁻ t,
+              markedStateTreePathPayoff (ι := ι) n
+                (markedCorridorWindow n 0 terminalLower lower upper) siblingCutoff d
+                (List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t n))
+                (fun v => (t v).map (Sum.elim id Subtype.val)) *
+              (∑' i : ι, if i ≠ BranchingProcess.Spine.spineRay defaultChild t k then
+                ∑' v : List ι, markedStateTreePathPayoff (ι := ι) n
+                  (markedCorridorWindow n 0 terminalLower lower upper) siblingCutoff d
+                  ((List.ofFn (BranchingProcess.Spine.spinePrefix defaultChild t k) ++ [i]) ++ v)
+                  (fun w => (t w).map (Sum.elim id Subtype.val)) else 0)
+              ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+                (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+                (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+                  measurable_weight (fun y _ _ => harmonic_weight φ μ hboundary y))
+                (some (Sum.inr ⟨0, weight_ne_zero 0, weight_ne_top 0⟩)))) ≤
+      (State.treeKernel (offspringKernel φ μ) (some 0))
+        {t | State.markedPathCount d
+          (relativeSpinalWeight (ι := ι) (X := ℝ) realPotential) n
+          (restartedCorridorPayoff (markedCorridorWindow n 0 terminalLower lower upper)
+            siblingCutoff n) t ≠ 0} := by
+  exact measure_markedPathCount_ne_zero_ge_of_markedCorridor φ μ hboundary hmark hp
+    lower upper hprefix hrange s hs d hmeas _
+    (lintegral_markedPathCount_sq_le_spinal_mrca φ μ hboundary defaultChild n
+      (markedCorridorWindow n 0 terminalLower lower upper)
+      (measurableSet_markedCorridorWindow n 0 terminalLower lower upper)
+      siblingCutoff d U hU) hb0 hb0_top
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
