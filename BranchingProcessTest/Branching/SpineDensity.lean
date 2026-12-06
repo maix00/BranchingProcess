@@ -218,6 +218,42 @@ end SpineDensityExamples
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_expWeight_sum_le
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_normalRoot_payoff_sum_le
+
+open BranchProc.ProbabilityTheory.BranchingRandomWalk
+open BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive
+open BranchProc.ProbabilityTheory.BranchingProcess.Spine
+open BranchProc.Combinatorics.UlamHarris
+
+/-- Real invocation: taking the payoff to be the exponential endpoint weight
+itself makes the domination hypothesis reflexive, so
+`ae_normalRoot_payoff_sum_le` is applied to an actual tree-dependent payoff
+rather than having its hypothesis discharged vacuously. -/
+example {ι : Type*} [MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable ι]
+    (defaultChild : ι) (initial : ℝ)
+    (φ : Potential ℝ) (μ : Measure (Step ι ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ) (n : ℕ)
+    (U R : ℝ) (L : ℕ → ℝ) (q : ℕ → ℝ≥0∞) :
+    ∀ᵐ t ∂BranchingProcess.Spine.LocalBias.treeKernel (offspringKernel φ μ)
+        (BranchingProcess.Spine.LocalBias.ofWeight (ι := ι) weight)
+        (BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible (offspringKernel φ μ)
+          measurable_weight (fun y _ _ => harmonic_weight φ μ hb y))
+        (some (Sum.inr ⟨initial, weight_ne_zero initial, weight_ne_top initial⟩)),
+      (∀ k < n, relativeSpinalWeight realPotential
+        ((fun i : ι => (t (List.ofFn (spinePrefix defaultChild t k) ++ [i])).map
+          (Sum.elim id Subtype.val)),spineRay defaultChild t k) ≤ Real.log (1+Real.exp R)) →
+      (∀ k < n, L (k+1) ≤ ((t (List.ofFn (spinePrefix defaultChild t (k+1)))).map
+        (Sum.elim id Subtype.val)).getD 0) →
+      (∑' u : RootIndexed.Line.firstEntrance
+        {u : Unit × List ι | ∃ y, t u.2 = some (Sum.inl y)},
+        if u.1.2.length ≤ n then
+          ((t u.1.2).bind (Sum.elim some (fun _ => none))).elim 0
+            (fun y => ENNReal.ofReal (Real.exp (U - y)) * q u.1.2.length)
+        else 0) ≤
+        ∑ k ∈ Finset.range n, ENNReal.ofReal (Real.exp (U-L (k+1)+R)) * q (k+1) :=
+  ae_normalRoot_payoff_sum_le defaultChild initial φ μ hb n U R L q
+    (fun t u => ((t u).bind (Sum.elim some (fun _ => none))).elim 0
+      (fun y => ENNReal.ofReal (Real.exp (U - y)) * q u.length))
+    (fun t u => le_refl _)
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.lintegral_generationPayoff_sq_le_spinal_mrca_aggregated
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.measure_generationPayoff_ne_zero_ge_of_spinal_mrca
 #check BranchProc.ProbabilityTheory.BranchingProcess.State.treeEquiv

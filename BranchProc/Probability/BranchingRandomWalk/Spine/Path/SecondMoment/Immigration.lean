@@ -224,21 +224,28 @@ theorem ae_normalRoot_expWeight_sum_le
     (fun k hk => by simpa only [hpre] using hlo k hk)
   simpa only [rootMean] using h
 
-/-- The realized immigration-root weighted sum bounds any payoff dominated,
-address by address, by the exponential endpoint weight times the depth profile.
+/-- The realized immigration-root weighted sum bounds a payoff that depends on
+the tree and is dominated, address by address, by the exponential endpoint
+weight times the depth profile.
+
+Unlike a payoff that does not see the tree, this form is not vacuous: the bound
+is only required for the actual tree, so a payoff supported on present nodes of
+the relevant tree is admissible.
 
 This is the payoff-level form of `ae_normalRoot_expWeight_sum_le`: the realized
-normal-root sum of an arbitrary nonnegative address payoff is controlled by the
-same exact sibling cutoffs and the same position-dependent weight
-`exp (U - y) q (depth)`. No family-finiteness or moment hypothesis is added. -/
+normal-root sum is controlled by the same exact sibling cutoffs and the same
+position-dependent weight `exp (U - y) q (depth)`. No family-finiteness or
+moment hypothesis is added. -/
 theorem ae_normalRoot_payoff_sum_le
-    {ι E : Type*} [MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable ι]
-    [MeasurableSpace E] (defaultChild : ι) (initial : ℝ)
-    (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    {ι : Type*} [MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable ι]
+    (defaultChild : ι) (initial : ℝ)
+    (φ : Potential ℝ) (μ : Measure (Step ι ℝ)) [IsProbabilityMeasure μ]
     (hb : HasBoundaryNormalization φ μ) (n : ℕ)
-    (U R : ℝ) (L : ℕ → ℝ) (q : ℕ → ℝ≥0∞) (g : List ι → ℝ≥0∞)
+    (U R : ℝ) (L : ℕ → ℝ) (q : ℕ → ℝ≥0∞)
+    (g : (List ι → Option (ℝ ⊕ (LocalBias.ofWeight (ι := ι) weight).domain)) →
+      List ι → ℝ≥0∞)
     (hg : ∀ (t : List ι → Option (ℝ ⊕ (LocalBias.ofWeight (ι := ι) weight).domain))
-      (u : List ι), g u ≤
+      (u : List ι), g t u ≤
         ((t u).bind (Sum.elim some (fun _ => none))).elim 0
           (fun y => ENNReal.ofReal (Real.exp (U - y)) * q u.length)) :
     let Q := offspringKernel φ μ
@@ -254,7 +261,7 @@ theorem ae_normalRoot_payoff_sum_le
         (Sum.elim id Subtype.val)).getD 0) →
       (∑' u : RootIndexed.Line.firstEntrance
         {u : Unit × List ι | ∃ y, t u.2 = some (Sum.inl y)},
-        if u.1.2.length ≤ n then g u.1.2 else 0) ≤
+        if u.1.2.length ≤ n then g t u.1.2 else 0) ≤
         ∑ k ∈ Finset.range n, ENNReal.ofReal (Real.exp (U-L (k+1)+R)) * q (k+1) := by
   dsimp only
   filter_upwards [ae_normalRoot_expWeight_sum_le defaultChild initial φ μ hb n U R L q]
