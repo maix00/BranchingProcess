@@ -19,8 +19,9 @@ import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointD
   The finite-block inequality is reused; L¹ convergence gives equality.
 
 B. Mallein, *N-branching random walk with α-stable spine*,
-arXiv:1503.03762v2, Lemma 4.4 (4.5), pp.14–15: this is the superadditive
-minimum-endpoint formula after reflection to left selection. It requires no
+arXiv:1503.03762v2, Lemma 4.4 (4.5), pp.14–15: reflection turns the
+maximum-endpoint infimum for right selection into this minimum-endpoint
+supremum for left selection. It requires no
 stable-attraction or reproductive-tail hypothesis and does not assert the
 separate common speed of all ranks in the same selected population.
 -/
@@ -33,8 +34,9 @@ open BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Endpo
 open _root_.MeasureTheory _root_.Filter
 open scoped _root_.Topology _root_.ENNReal
 
-/-- The minimum-endpoint half of Mallein v2 Lemma 4.4 (4.5), with only the
-one-sided first moment. The L¹ speed exists by the existing fixed-N theorem. -/
+/-- The left-selection minimum supremum, equivalently the right-selection
+maximum infimum in Mallein v2 Lemma 4.4 (4.5), under the one-sided first moment.
+The L¹ speed exists by the existing fixed-N theorem. -/
 theorem speed_eq_sSup_normalizedEndpointMean
     {ι X : Type*} [Countable ι] [MeasurableSpace X]
     {N : ℕ} (hN : 0 < N) (L : StepLaw ι ℕ X)
