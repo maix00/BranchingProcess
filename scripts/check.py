@@ -8,7 +8,10 @@ import os
 from pathlib import Path
 import platform
 import re
-import resource
+try:  # POSIX-only; Windows has no `resource`, so child CPU usage is unavailable there.
+    import resource
+except ImportError:  # pragma: no cover - platform dependent
+    resource = None
 import subprocess
 import sys
 import time
@@ -20,6 +23,21 @@ PRODUCTION_ROOTS = {'BranchProc'}
 
 def git(*args):
     return subprocess.check_output(['git', *args], cwd=ROOT, text=True).strip()
+
+
+def child_cpu_seconds():
+    """Cumulative waited-for child CPU seconds, or None where the platform lacks `resource`."""
+    if resource is None:
+        return None
+    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return usage.ru_utime + usage.ru_stime
+
+
+def format_child_cpu(value):
+    """Report measured CPU time, or state explicitly that the platform cannot measure it."""
+    if value is None:
+        return 'child CPU unavailable (`resource` is POSIX-only)'
+    return f'{value:.2f}s child CPU'
 
 
 def module_name(path):
@@ -243,14 +261,15 @@ def main():
     try:
         for name, command in steps:
             log = args.output_dir / f'{name}.log'
-            start, cpu = time.perf_counter(), resource.getrusage(resource.RUSAGE_CHILDREN)
+            start, cpu = time.perf_counter(), child_cpu_seconds()
             with log.open('w') as stream:
                 proc = subprocess.run(command, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT)
-            end_cpu = resource.getrusage(resource.RUSAGE_CHILDREN)
+            end_cpu = child_cpu_seconds()
             duration = time.perf_counter() - start
+            child_cpu = None if cpu is None or end_cpu is None else end_cpu - cpu
             report['steps'].append({'name': name, 'command': command, 'returncode': proc.returncode,
                                     'wall_seconds': duration,
-                                    'child_cpu_seconds': end_cpu.ru_utime + end_cpu.ru_stime - cpu.ru_utime - cpu.ru_stime,
+                                    'child_cpu_seconds': child_cpu,
                                     'log': str(log)})
             print(f'{name}: exit {proc.returncode}, {duration:.2f}s; {log}', flush=True)
             if proc.returncode:
@@ -266,7 +285,7 @@ def main():
         summary += (f'Planning: {report["planning_wall_seconds"]:.2f}s; '
                     f'total wall: {report["total_wall_seconds"]:.2f}s.\n\n')
         summary += '\n'.join(f'- {s["name"]}: exit {s["returncode"]}, {s["wall_seconds"]:.2f}s wall, '
-                             f'{s["child_cpu_seconds"]:.2f}s child CPU' for s in report['steps']) + '\n'
+                             f'{format_child_cpu(s["child_cpu_seconds"])}' for s in report['steps']) + '\n'
         (args.output_dir / 'report.md').write_text(summary)
         if os.environ.get('GITHUB_STEP_SUMMARY'):
             with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as stream:
