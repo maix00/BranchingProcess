@@ -95,6 +95,9 @@ example {N : ℕ} (hN : 0 < N) : ∃ v : ℝ,
       Filter.atTop (nhds 0)) ∧
     v = sInf (Set.range fun n : ℕ =>
       (∫ ω, measurableRepairedInfiniteOffspringRun (n+1) ((fun _ => 0),ω) ⟨N-1,by omega⟩
+        ∂generationEnvironmentLaw (Measure.dirac twoLogTwo) N)/(n+1 : ℕ)) ∧
+    v = sSup (Set.range fun n : ℕ =>
+      (∫ ω, measurableRepairedInfiniteOffspringRun (n+1) ((fun _ => 0),ω) ⟨0,hN⟩
         ∂generationEnvironmentLaw (Measure.dirac twoLogTwo) N)/(n+1 : ℕ)) := by
   have hne : (Measure.dirac twoLogTwo) nonemptySupport = 1 := by
     apply (mem_ae_iff_prob_eq_one nonemptySupport_measurable).mp
@@ -110,7 +113,9 @@ example {N : ℕ} (hN : 0 < N) : ∃ v : ℝ,
     integrable_dirac (by simp)
   exact ⟨v,(hv (fun _ => 0)).1,(hv (fun _ => 0)).2,
     speed_eq_sInf_normalizedMaximumMean hN (Measure.dirac twoLogTwo)
-      twoLogTwo_boundary hne ho hslot ((hv (fun _ => 0)).2 ⟨N-1,by omega⟩)⟩
+      twoLogTwo_boundary hne ho hslot ((hv (fun _ => 0)).2 ⟨N-1,by omega⟩),
+    speed_eq_sSup_normalizedMinimumMean hN (Measure.dirac twoLogTwo)
+      twoLogTwo_boundary hne ho hslot ((hv (fun _ => 0)).2 ⟨0,hN⟩)⟩
 
 #print axioms BranchProc.Combinatorics.Branching.Step.IsOrderedBy.isSiblingClosed
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.uniformIntegrable_normalized_repairedInfiniteOffspringRun
@@ -121,3 +126,5 @@ example {N : ℕ} (hN : 0 < N) : ∃ v : ℝ,
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.speed_eq_sInf_normalizedMaximumMean
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.infiniteOffspringRun_abs_sub_le
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.speed_eq_sSup_normalizedMinimumMean

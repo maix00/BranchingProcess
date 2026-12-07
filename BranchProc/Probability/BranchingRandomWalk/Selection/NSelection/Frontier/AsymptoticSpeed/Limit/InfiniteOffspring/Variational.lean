@@ -5,6 +5,7 @@ Authors: WANG Yiyang
 -/
 module
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.UniformIntegrability
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.Kingman.Limit
 import Mathlib.Analysis.Subadditive
 import BranchProc.Probability.Sequence.IID.Basic
 
@@ -19,6 +20,11 @@ import BranchProc.Probability.Sequence.IID.Basic
   then v=inf_{n≥1} E[max_i X_n(i)]/n. The maximum is the last rank of
   the zero-start left-selected population. Endpoint integrability and
   mean subadditivity are proved, not assumed.
+
+- `BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.speed_eq_sSup_normalizedMinimumMean`:
+  under the same first-moment assumptions, an L¹ minimum speed v equals
+  sup_{n≥1} E[min_i X_n(i)]/n. This reuses the existing negative-minimum
+  array bound; it does not construct another subadditive sequence.
 
 B. Mallein, *N-branching random walk with α-stable spine*,
 arXiv:1503.03762v2, Lemma 4.4 (4.5), pp.14–15, with left/right reflection.
@@ -123,4 +129,49 @@ theorem speed_eq_sInf_normalizedMaximumMean {N : ℕ} (hN : 0 < N)
     obtain ⟨n,hn⟩ := ((hmean.comp (tendsto_add_atTop_nat 1)).eventually (Iio_mem_nhds ha)).exists
     exact ⟨u (n+1)/(n+1 : ℕ),Set.mem_range_self n,hn⟩
 
+/-- The existing negative-minimum block estimate gives the minimum supremum formula. -/
+theorem speed_eq_sSup_normalizedMinimumMean {N : ℕ} (hN : 0 < N)
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hne : μ nonemptySupport = 1)
+    (hordered : μ (orderedBySteps realPotential) = 1)
+    (hslot : Integrable (fun ξ : Step ℕ ℝ => |value' ξ 0|) μ)
+    {v : ℝ}
+    (hL1 : Tendsto (fun n : ℕ => eLpNorm (fun ω : GenerationEnvironment N =>
+      (n : ℝ)⁻¹ * measurableRepairedInfiniteOffspringRun n ((fun _ => 0),ω) ⟨0,hN⟩ - v)
+      (1 : ℝ≥0∞) (generationEnvironmentLaw μ N)) atTop (𝓝 0)) :
+    v = sSup (Set.range fun n : ℕ =>
+      (∫ ω, measurableRepairedInfiniteOffspringRun (n+1) ((fun _ => 0),ω) ⟨0,hN⟩
+        ∂generationEnvironmentLaw μ N)/(n+1 : ℕ)) := by
+  have := generationEnvironmentLaw_isProbability μ N
+  let u : ℕ → ℝ := fun n =>
+    (∫ ω, measurableRepairedInfiniteOffspringRun n ((fun _ => 0),ω) ⟨0,hN⟩
+      ∂generationEnvironmentLaw μ N)/(n : ℝ)
+  have hUI := uniformIntegrable_normalized_repairedInfiniteOffspringRun hN μ hb hne hordered hslot ⟨0,hN⟩
+  have hmean : Tendsto u atTop (𝓝 v) := by
+    have h := tendsto_integral_of_L1' (μ := generationEnvironmentLaw μ N) (fun _ => v)
+      (Eventually.of_forall fun n => (hUI.memLp n).integrable (by norm_num)) hL1
+    simpa only [u,integral_const_mul,integral_const,probReal_univ,one_smul,div_eq_inv_mul] using h
+  have hneg : Tendsto (fun n : ℕ => eLpNorm (fun ω => (n : ℝ)⁻¹ *
+      repairedInfiniteSelectionSubadditiveArray hN ω 0 n - (-v)) 1
+      (generationEnvironmentLaw μ N)) atTop (𝓝 0) := by
+    convert hL1 using 1
+    funext n
+    rw [← eLpNorm_neg]
+    congr 1
+    funext ω
+    simp [repairedInfiniteSelectionSubadditiveArray]
+    ring
+  have hbound (n : ℕ) : u (n+1) ≤ v := by
+    have h := le_normalizedIntegral_repairedInfiniteSelectionSubadditiveArray hN μ hb hne
+      hordered hslot hneg (Nat.succ_pos n)
+    simp only [repairedInfiniteSelectionSubadditiveArray,integral_neg,neg_div,Nat.zero_add] at h
+    dsimp [u]
+    linarith
+  symm
+  apply csSup_eq_of_forall_le_of_forall_lt_exists_gt (Set.range_nonempty _)
+  · rintro _ ⟨n,rfl⟩;exact hbound n
+  · intro a ha
+    obtain ⟨n,hn⟩ := ((hmean.comp (tendsto_add_atTop_nat 1)).eventually (Ioi_mem_nhds ha)).exists
+    exact ⟨u (n+1),Set.mem_range_self n,hn⟩
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
