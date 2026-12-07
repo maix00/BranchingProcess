@@ -96,7 +96,11 @@ moved from `Tube/MRCA` to `Path/SecondMoment/{ChildPairs,ChildContinuation}`;
 the latter's reusable results no longer sit in Lemmas. Its private calculations
 remain private. `Path/SecondMoment/FamilySelection` owns the existing general
 selection comparison, reused by the affine estimates without duplicate proofs.
-These seven direct SecondMoment files are peer interfaces for history counts,
+`Path/SecondMoment/Marked` applies the same spinal MRCA theorem to the existing
+state-tree marked count, for arbitrary countable child indices and fixed-slot
+measurable family marks. Its list/tuple conversion is private support; it does
+not construct a second count, tree law or spinal decomposition.
+These SecondMoment files are peer interfaces for history counts,
 subtree laws, MRCA expansion, child continuations and selection. The relative
 exponential-weight identity belongs to deterministic Step/Measure. Its sibling
 budget corollary is for the original reproductive law, with no assumed second

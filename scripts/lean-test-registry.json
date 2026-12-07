@@ -2795,6 +2795,12 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.integral_sq_sum_infiniteOffspringBatchSlotZeroNorm_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.selectedPopulationRankRoots_image_eq_of_card"
       ]
+    },
+    "BranchingProcessTest/Branching/MarkedSpinalSecondMoment.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedPathCount_sq_le_spinal_mrca"
+      ]
     }
   }
 }

@@ -7,6 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import Mathlib.Algebra.Order.Group.Defs
+import Mathlib.Algebra.Order.Monoid.OrderDual
 public import Mathlib.Order.Interval.Set.Basic
 public import BranchProc.Probability.Process.Path.Restart.Basic
 
@@ -108,48 +109,7 @@ theorem endpoint_sub_start_ge_of_inRestartedWindows
     (hpath : InRestartedWindows cutoff window path) :
     (if n ≤ cutoff then lower n else lower cutoff + lower n) ≤
       path ⟨n, Nat.lt_succ_self n⟩ - path ⟨0, by omega⟩ := by
-  let i0 : Fin (n + 1) := ⟨0, by omega⟩
-  let iEnd : Fin (n + 1) := ⟨n, Nat.lt_succ_self n⟩
-  change (if n ≤ cutoff then lower n else lower cutoff + lower n) ≤
-    path iEnd - path i0
-  by_cases hn : n ≤ cutoff
-  · have hbound : lower n ≤ path iEnd - path i0 := by
-      have h := hlower n (hpath iEnd)
-      have hanchor :
-          (⟨restartAnchor cutoff n,
-            by have h := restartAnchor_le cutoff n; omega⟩ : Fin (n + 1)) = i0 := by
-        apply Fin.ext
-        simp [i0, restartAnchor_eq_zero hn]
-      simpa [iEnd, hanchor] using h
-    simpa [hn] using hbound
-  · have hstrict : cutoff < n := Nat.lt_of_not_ge hn
-    let iCutoff : Fin (n + 1) := ⟨cutoff, by omega⟩
-    have hEndBound : lower n ≤ path iEnd - path iCutoff := by
-      have h := hlower n (hpath iEnd)
-      have hanchor :
-          (⟨restartAnchor cutoff n,
-            by have h := restartAnchor_le cutoff n; omega⟩ : Fin (n + 1)) =
-            iCutoff := by
-        apply Fin.ext
-        simp [iCutoff, restartAnchor_eq_cutoff hstrict]
-      simpa [iEnd, hanchor] using h
-    have hCutoffBound : lower cutoff ≤ path iCutoff - path i0 := by
-      have h := hlower cutoff (hpath iCutoff)
-      have hanchor :
-          (⟨restartAnchor cutoff cutoff,
-            by have h := restartAnchor_le cutoff cutoff; omega⟩ :
-              Fin (n + 1)) = i0 := by
-        apply Fin.ext
-        simp [i0, restartAnchor]
-      rw [hanchor] at h
-      simpa [iCutoff, i0] using h
-    rw [ite_eq_right hn]
-    calc
-      lower cutoff + lower n ≤
-          (path iCutoff - path i0) + (path iEnd - path iCutoff) :=
-        add_le_add hCutoffBound hEndBound
-      _ = path iEnd - path i0 := by
-        rw [add_comm]
-        exact sub_add_sub_cancel (path iEnd) (path iCutoff) (path i0)
+  exact endpoint_sub_start_le_of_inRestartedWindows (E := OrderDual E)
+    cutoff window lower hlower path hpath
 
 end ProbabilityTheory.Process.Path
