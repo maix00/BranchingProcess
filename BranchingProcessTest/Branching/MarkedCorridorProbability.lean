@@ -1,7 +1,7 @@
 module
 
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedCorridor
-public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedCorridorEnvelopeSibling
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.SecondMoment.SiblingIntegration
 
 open BranchProc
 

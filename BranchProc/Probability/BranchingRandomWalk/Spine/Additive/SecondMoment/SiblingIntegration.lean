@@ -5,7 +5,7 @@ Authors: WANG Yiyang
 -/
 module
 
-public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedCorridorEnvelope
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.SecondMoment.SiblingContribution
 
 namespace BranchProc
 
