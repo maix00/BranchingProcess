@@ -148,7 +148,7 @@ lemma repairedInfiniteSelectionSubadditiveArray_eq_of_allGood {N : ℕ}
   rw [repairedInfiniteSelectionSubadditiveArray_eq_deterministic]
   have hseq : repairedGenerationBatchSeq ω = ω := by
     funext t
-    exact repairGenerationBatch_eq_of_repairable (ω t) (hgood t)
+    exact repairGenerationBatch_eq_of_isGood (ω t) (hgood t)
   unfold infiniteSelectionSubadditiveArray infiniteSelectionBlockMinimum
   apply congrArg (fun state : Fin N → ℝ => -state ⟨0, hN⟩)
   exact infiniteOffspringRun_congr

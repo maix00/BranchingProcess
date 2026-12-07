@@ -81,13 +81,15 @@ private lemma integrable_repairedInfiniteOffspringBatchSlotZeroNorm {N : ℕ}
       (generationBatchLaw μ N) := by
   have hraw := integrable_infiniteOffspringBatchSlotZeroNorm hN μ hslot
   have hgood := generationBatchLaw_ae_isGoodInfiniteOffspringBatch
-    μ hboundary hnonempty N
+    μ (by
+      simpa [totalPotentialWeight_real_neg_one] using
+        hboundary.ae_totalPotentialWeight_ne_top realPotential μ) hnonempty N
   have heq : (fun batch : GenerationBatch N =>
       infiniteOffspringBatchSlotZeroNorm hN (repairGenerationBatch batch)) =ᵐ[
         generationBatchLaw μ N]
       fun batch => infiniteOffspringBatchSlotZeroNorm hN batch := by
     filter_upwards [hgood] with batch hb
-    rw [repairGenerationBatch_eq_of_repairable batch hb]
+    rw [repairGenerationBatch_eq_of_isGood batch hb]
   exact hraw.congr heq.symm
 
 /-- The generation sequence after repairing every batch in an environment. -/
@@ -99,8 +101,8 @@ lemma repairedGenerationBatchSeq_good {N : ℕ}
     (ω : GenerationEnvironment N) :
     ∀ t, IsGoodInfiniteOffspringBatch (repairedGenerationBatchSeq ω t) := by
   intro t
-  change IsRepairableBatch (repairGenerationBatch (ω t))
-  exact repairGenerationBatch_repairable (ω t)
+  change IsGoodInfiniteOffspringBatch (repairGenerationBatch (ω t))
+  exact repairGenerationBatch_isGood (ω t)
 
 /-- The repaired block array is measurable in the generation environment. -/
 lemma measurable_repairedInfiniteSelectionSubadditiveArray {N : ℕ}

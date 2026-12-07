@@ -92,6 +92,14 @@ Its coefficient keeps the original increment clock; no finite family or cross
 moment is assumed. See the [survival lower bound](BranchProc/Probability/BranchingRandomWalk/Spine/Barrier/StableLower.lean)
 and [marked-corridor moments](BranchProc/Probability/BranchingRandomWalk/Spine/Path/SecondMoment/Marked/Corridor.lean).
 
+Countable-offspring selection also has a same-batch restart construction:
+arbitrary dominated initial clouds are compared at every reset boundary, and
+actual bounded stopping periods have jointly IID duration/displacement marks.
+A finite-family-weight domain and a leftmost-child absolute first moment give
+integrable displacements and an explicit event-tail budget, without boundary
+normalization or a second moment. This alone is not a vanishing rare-failure
+estimate or a first-moment stable-speed limit.
+
 ## Related work
 
 Three independent Lean 4 projects formalize neighbouring material on Bienaymé–Galton–Watson

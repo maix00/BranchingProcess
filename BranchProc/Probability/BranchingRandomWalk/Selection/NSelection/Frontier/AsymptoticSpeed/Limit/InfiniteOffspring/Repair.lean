@@ -38,8 +38,8 @@ For an environment \(\omega\in\Omega_N\), write
     \operatorname{none},&j\ne0.\end{cases}
   \]
   `fallbackGenerationBatch N` assigns \(F\) to every parent.
-- `IsRepairableBatch b` means \(G_N(b)\), and
-  `isRepairableBatch_measurable` states that
+- The existing `IsGoodInfiniteOffspringBatch b` is the domain \(G_N(b)\), and
+  `measurableSet_isGoodInfiniteOffspringBatch` states that
   \(\{b\in B_N:G_N(b)\}\) is measurable.
 - For \(x=(z,b)\), `totalizedInfiniteOffspringFirstN(x)` selects the first
   \(N\) elements of \(C_N(b)\) by \(p_{z,b}\), using the totalized
@@ -52,9 +52,9 @@ For an environment \(\omega\in\Omega_N\), write
 - `totalizedInfiniteOffspringTransition(x)(i)` is the position
   \(p_{z,b}(L(x,i))\).
 - `repairGenerationBatch(b)` equals \(b\) when \(G_N(b)\) holds and the
-  canonical fallback batch otherwise. `repairGenerationBatch_repairable`
+  canonical fallback batch otherwise. `repairGenerationBatch_isGood`
   states \(G_N(R_N(b))\), while
-  `repairGenerationBatch_eq_of_repairable` states that repair fixes every
+  `repairGenerationBatch_eq_of_isGood` states that repair fixes every
   batch satisfying \(G_N\).
 - `repairGenerationBatch_orderedFirst_of_orderedFirst` states that if every
   parent row is ordered and has a surviving slot-zero child, the repaired
@@ -117,11 +117,6 @@ private theorem fallbackOffspringStep_totalChildWeight :
   · simp [realizedChildWeight, fallbackOffspringStep, survive, value']
   · intro j hj
     simp [realizedChildWeight, fallbackOffspringStep, survive, hj]
-
-/-- A batch is valid for the selection recursion if each parent has finite
-negative exponential weight and at least one child. -/
-def IsRepairableBatch {N : ℕ} (batch : GenerationBatch N) : Prop :=
-  IsGoodInfiniteOffspringBatch batch
 
 private lemma infiniteOffspringCandidate_mem_measurable {N : ℕ}
     (q : InfiniteSlotLabel N) :
@@ -341,9 +336,9 @@ private theorem totalizedInfiniteOffspringTransition_eq_of_good {N : ℕ}
       (selectedLabelAtRank value selected hcard i)
   rw [hlabel i]
 
-theorem isRepairableBatch_measurable {N : ℕ} :
-    MeasurableSet {batch : GenerationBatch N | IsRepairableBatch batch} := by
-  have hset : {batch : GenerationBatch N | IsRepairableBatch batch} =
+theorem measurableSet_isGoodInfiniteOffspringBatch {N : ℕ} :
+    MeasurableSet {batch : GenerationBatch N | IsGoodInfiniteOffspringBatch batch} := by
+  have hset : {batch : GenerationBatch N | IsGoodInfiniteOffspringBatch batch} =
       {batch : GenerationBatch N |
         (∀ i, totalChildWeight (batch i) ≠ ∞) ∧
           ∃ s : Finset (InfiniteSlotLabel N),
@@ -420,8 +415,8 @@ theorem isRepairableBatch_measurable {N : ℕ} :
 /-- A fixed valid batch: every parent has the canonical one-child step. -/
 def fallbackGenerationBatch (N : ℕ) : GenerationBatch N := fun _ => fallbackOffspringStep
 
-private theorem fallbackGenerationBatch_repairable (N : ℕ) :
-    IsRepairableBatch (fallbackGenerationBatch N) := by
+private theorem fallbackGenerationBatch_isGood (N : ℕ) :
+    IsGoodInfiniteOffspringBatch (fallbackGenerationBatch N) := by
   refine ⟨?_, ?_⟩
   · intro i
     rw [fallbackGenerationBatch, fallbackOffspringStep_totalChildWeight]
@@ -436,17 +431,17 @@ noncomputable def repairGenerationBatch {N : ℕ} (batch : GenerationBatch N) :
     GenerationBatch N :=
   by
     classical
-    exact if IsRepairableBatch batch then batch else fallbackGenerationBatch N
+    exact if IsGoodInfiniteOffspringBatch batch then batch else fallbackGenerationBatch N
 
-theorem repairGenerationBatch_repairable {N : ℕ} (batch : GenerationBatch N) :
-    IsRepairableBatch (repairGenerationBatch batch) := by
+theorem repairGenerationBatch_isGood {N : ℕ} (batch : GenerationBatch N) :
+    IsGoodInfiniteOffspringBatch (repairGenerationBatch batch) := by
   classical
-  by_cases h : IsRepairableBatch batch
+  by_cases h : IsGoodInfiniteOffspringBatch batch
   · simp [repairGenerationBatch, h]
-  · simpa [repairGenerationBatch, h] using fallbackGenerationBatch_repairable N
+  · simpa [repairGenerationBatch, h] using fallbackGenerationBatch_isGood N
 
-theorem repairGenerationBatch_eq_of_repairable {N : ℕ}
-    (batch : GenerationBatch N) (h : IsRepairableBatch batch) :
+theorem repairGenerationBatch_eq_of_isGood {N : ℕ}
+    (batch : GenerationBatch N) (h : IsGoodInfiniteOffspringBatch batch) :
     repairGenerationBatch batch = batch := by
   simp [repairGenerationBatch, h]
 
@@ -488,8 +483,8 @@ theorem repairGenerationBatch_orderedFirst_of_orderedFirst {N : ℕ}
       (repairGenerationBatch batch i).IsOrderedBy realPotential ∧
         survive (repairGenerationBatch batch i) 0 := by
   classical
-  by_cases hgood : IsRepairableBatch batch
-  · simpa [repairGenerationBatch_eq_of_repairable batch hgood] using h
+  by_cases hgood : IsGoodInfiniteOffspringBatch batch
+  · simpa [repairGenerationBatch_eq_of_isGood batch hgood] using h
   · simpa [repairGenerationBatch, hgood] using
       (fallbackGenerationBatch_orderedFirst (N := N))
 
@@ -542,7 +537,7 @@ theorem measurable_repairGenerationBatch {N : ℕ} :
     Measurable (repairGenerationBatch (N := N)) := by
   classical
   unfold repairGenerationBatch
-  exact Measurable.ite isRepairableBatch_measurable measurable_id measurable_const
+  exact Measurable.ite measurableSet_isGoodInfiniteOffspringBatch measurable_id measurable_const
 
 /-- Repair each generation independently as a deterministic map of its row. -/
 noncomputable def repairGenerationEnvironment {N : ℕ} (ω : GenerationEnvironment N) :
@@ -565,9 +560,11 @@ theorem repairGenerationEnvironment_ae_eq_self
     (hboundary : HasBoundaryNormalization realPotential μ)
     (hnonempty : μ nonemptySupport = 1) (N : ℕ) :
     repairGenerationEnvironment (N := N) =ᵐ[generationEnvironmentLaw μ N] id := by
-  filter_upwards [generationEnvironmentLaw_ae_allGood μ hboundary hnonempty N] with ω hω
+  filter_upwards [generationEnvironmentLaw_ae_allGood μ (by
+      simpa [totalPotentialWeight_real_neg_one] using
+        hboundary.ae_totalPotentialWeight_ne_top realPotential μ) hnonempty N] with ω hω
   funext n
-  apply repairGenerationBatch_eq_of_repairable
+  apply repairGenerationBatch_eq_of_isGood
   exact hω n
 
 /-- The generation sequence obtained by repairing every batch in an
@@ -597,15 +594,14 @@ theorem measurableRepairedInfiniteOffspringRun_eq_infiniteOffspringRun
     measurableRepairedInfiniteOffspringRun n x =
       infiniteOffspringRun
         (fun t => repairGenerationBatch (x.2 t))
-        (fun t => repairGenerationBatch_repairable (x.2 t)) x.1 n := by
+        (fun t => repairGenerationBatch_isGood (x.2 t)) x.1 n := by
   induction n with
   | zero => rfl
   | succ n ih =>
       have hgood : ∀ t,
           IsGoodInfiniteOffspringBatch (repairGenerationBatch (x.2 t)) := by
         intro t
-        change IsRepairableBatch (repairGenerationBatch (x.2 t))
-        exact repairGenerationBatch_repairable (x.2 t)
+        exact repairGenerationBatch_isGood (x.2 t)
       change totalizedInfiniteOffspringTransition
           (measurableRepairedInfiniteOffspringRun n x,
             repairGenerationBatch (x.2 n)) =

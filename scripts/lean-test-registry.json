@@ -2845,6 +2845,25 @@
         "BranchProc.Combinatorics.Branching.isAncestor_iff_structural_of_mem_survivingParticles",
         "BranchProc.Combinatorics.Branching.isParent_isAncestor"
       ]
+    },
+    "BranchingProcessTest/Branching/Selection/NSelection/RestartCycles.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.run_le_cycleState",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.cycleState_increment",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.selectedPopulationRankPosition_le_cycleState",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.marks_independent",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.mark_identDistrib",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.stoppedShift_iterate_eq",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.mark_snd_eq_cycleState_increment",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.mark_fst_eq_cycleState_increment",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.displacement_integrable",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.event_integral_abs_displacement_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.generationEnvironmentLaw_ae_allGood",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.generationBatchLaw_ae_isGoodInfiniteOffspringBatch",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.measurableSet_isGoodInfiniteOffspringBatch",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.repairGenerationBatch_isGood"
+      ]
     }
   }
 }

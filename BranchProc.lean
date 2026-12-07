@@ -1836,6 +1836,10 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.AffineSta
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.Affine
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.Entrance
 
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.Batch
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.StoppedBatch
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.FirstMoment
+
 /-!
 # BranchProc
 
