@@ -206,6 +206,24 @@ theorem isLeft_of_prefix_snoc
   simp only [BranchingProcess.Spine.distinguishedNodes, Set.mem_ofPred_eq, he]
   rfl
 
+/-- The sibling address reads the same through `Fin.snoc` and through `List.get`
+of the list `prefix ++ [child]`.
+
+Both are functions `Fin (k + 1) → ι`, so this is a statement about the address
+argument of `addressWeight` alone: the two representations used by the weighted
+sibling sum and by the descendant payoff bound can be swapped without touching
+the generation index or the tree history. -/
+theorem snoc_eq_get_append {ι : Type*} (g : Fin k → ι) (i : ι) :
+    (fun j : Fin (k + 1) =>
+      (List.ofFn g ++ [i]).get ⟨j.1, by
+        simp only [List.length_append, List.length_ofFn, List.length_singleton]
+        omega⟩) = Fin.snoc g i := by
+  funext j
+  refine Fin.lastCases ?_ ?_ j
+  · simp [Fin.snoc_last]
+  · intro j'
+    simp [Fin.snoc_castSucc]
+
 end ProbabilityTheory.BranchingRandomWalk.Spine.Additive
 
 end
