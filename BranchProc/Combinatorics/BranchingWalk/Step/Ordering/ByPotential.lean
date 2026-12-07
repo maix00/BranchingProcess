@@ -33,6 +33,8 @@ mapping each present mark through that potential:
 - `Step.IsOrderedBy φ ξ` means `ξ.map φ ∈ orderedSteps`.
 - `orderedBySteps φ = {ξ | ξ.IsOrderedBy φ}`; `mem_orderedBySteps_iff`
   gives this membership equivalence.
+- `Step.IsOrderedBy.isSiblingClosed` proves that potential ordering implies
+  the original surviving slots are sibling-closed, since mapping preserves support.
 - `orderedBySteps_measurable` proves measurability of
   `orderedBySteps φ` when the slot type is countable.
 -/
@@ -53,6 +55,14 @@ def Step.IsOrderedBy {ι X : Type*} [LT ι] [MeasurableSpace X]
 def orderedBySteps {ι X : Type*} [LT ι] [MeasurableSpace X]
     (φ : Potential X) : Set (Step ι X) :=
   {ξ | ξ.IsOrderedBy φ}
+
+/-- Ordering by a potential does not change which child slots survive. -/
+theorem Step.IsOrderedBy.isSiblingClosed {ι X : Type*} [LT ι] [MeasurableSpace X]
+    {φ : Potential X} {ξ : Step ι X} (h : ξ.IsOrderedBy φ) : Step.IsSiblingClosed ξ := by
+  intro i j hij hj
+  have hclosed : Step.IsSiblingClosed (ξ.map φ) := h.1
+  have hnone : (ξ.map φ) i = none := by simp [Step.map,hj]
+  simpa [Step.map] using hclosed i j hij hnone
 
 @[simp] theorem mem_orderedBySteps_iff {ι X : Type*} [LT ι]
     [MeasurableSpace X] (φ : Potential X) (ξ : Step ι X) :

@@ -8,6 +8,7 @@ module
 import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.Envelope
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.Repair
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.SubadditiveArray
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.UniformIntegrability
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Environment.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.Batch
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.SubadditiveArray
@@ -157,80 +158,21 @@ theorem repairedInfiniteSelection_tendsto_constant_L1_of_leftmostMoment
           (1 : ℝ≥0∞) (generationEnvironmentLaw μ N))
         atTop (𝓝 0) := by
   let ν := generationEnvironmentLaw μ N
-  let D : ℕ → GenerationEnvironment N → ℝ := fun t ω =>
-    infiniteOffspringBatchSlotZeroNorm hN (repairGenerationBatch (ω t))
   let f : ℕ → GenerationEnvironment N → ℝ := fun n ω =>
     (n : ℝ)⁻¹ * repairedInfiniteSelectionSubadditiveArray hN ω 0 n
-  let g : ℕ → GenerationEnvironment N → ℝ := fun n ω =>
-    (∑ t ∈ Finset.range n, D t ω) / (n : ℝ)
   have hν : IsProbabilityMeasure ν := generationEnvironmentLaw_isProbability μ N
-  letI := hν
-  have hDint (t : ℕ) : Integrable (D t) ν := by
-    exact integrable_repairedInfiniteOffspringBatchSlotZeroNorm_at
-      hN μ hboundary hnonempty hslot t
-  have hD0 : MemLp (D 0) (1 : ℝ≥0∞) ν :=
-    MeasureTheory.memLp_one_iff_integrable.mpr (hDint 0)
-  have hbatchMeas : Measurable
-      (fun batch : GenerationBatch N =>
-        infiniteOffspringBatchSlotZeroNorm hN (repairGenerationBatch batch)) :=
-    (measurable_infiniteOffspringBatchSlotZeroNorm hN).comp
-      measurable_repairGenerationBatch
-  have hcoord (t : ℕ) : IdentDistrib (fun ω : GenerationEnvironment N => ω t)
-      (fun ω : GenerationEnvironment N => ω 0) ν ν := by
-    refine ⟨(measurable_pi_apply t).aemeasurable,
-      (measurable_pi_apply 0).aemeasurable, ?_⟩
-    rw [generationEnvironmentLaw_generation_marginal μ N t,
-      generationEnvironmentLaw_generation_marginal μ N 0]
-  have hDident (t : ℕ) : IdentDistrib (D t) (D 0) ν ν := by
-    simpa [D, Function.comp_def] using (hcoord t).comp hbatchMeas
-  have hDui : UniformIntegrable D (1 : ℝ≥0∞) ν :=
-    MemLp.uniformIntegrable_of_identDistrib (by norm_num) (by norm_num)
-      hD0 hDident
-  have havg : UniformIntegrable g (1 : ℝ≥0∞) ν := by
-    have h := uniformIntegrable_average_real (p := (1 : ℝ≥0∞))
-      (by norm_num) hDui
-    convert h using 1
-    ext n ω
-    simp [g, D, div_eq_mul_inv, mul_comm]
-  have hDnonneg (t : ℕ) (ω : GenerationEnvironment N) : 0 ≤ D t ω := by
-    dsimp [D]
-    unfold infiniteOffspringBatchSlotZeroNorm
-    exact le_trans (abs_nonneg _) <| Finset.le_sup'
-      (fun i : Fin N => |value' (repairGenerationBatch (ω t) i) 0|)
-      (Finset.mem_univ ⟨0, hN⟩)
-  have hg_nonneg (n : ℕ) (ω : GenerationEnvironment N) : 0 ≤ g n ω := by
-    dsimp [g]
-    exact div_nonneg (Finset.sum_nonneg fun t ht => hDnonneg t ω)
-      (Nat.cast_nonneg n)
-  have hdom (n : ℕ) : ∀ᵐ ω ∂ν, |f n ω| ≤ g n ω := by
-    by_cases hn : n = 0
-    · subst n
-      filter_upwards [] with ω
-      simp [f, g, repairedInfiniteSelectionSubadditiveArray]
-    · filter_upwards [repairedInfiniteSelectionSubadditiveArray_ae_abs_le_envelope
-        hN μ hordered hnonempty n] with ω hω
-      have hnpos : (0 : ℝ) < (n : ℝ) := by
-        exact_mod_cast Nat.pos_of_ne_zero hn
-      have hinv : 0 ≤ (n : ℝ)⁻¹ := (inv_nonneg.mpr hnpos.le)
-      calc
-        |f n ω| = (n : ℝ)⁻¹ *
-            |repairedInfiniteSelectionSubadditiveArray hN ω 0 n| := by
-              simp [f, abs_mul, abs_of_nonneg hinv]
-        _ ≤ (n : ℝ)⁻¹ * (∑ t ∈ Finset.range n, D t ω) := by
-              exact mul_le_mul_of_nonneg_left (by simpa [D] using hω) hinv
-        _ = g n ω := by
-              simp [g, div_eq_mul_inv, mul_comm]
+  have := hν
   have hfmeas (n : ℕ) : AEStronglyMeasurable (f n) ν := by
-    dsimp [f]
     exact (measurable_const.mul
       (measurable_repairedInfiniteSelectionSubadditiveArray hN 0 n)).aestronglyMeasurable
   have hui : UnifIntegrable f (1 : ℝ≥0∞) ν := by
-    apply havg.unifIntegrable.ae_mono hfmeas
+    have h := uniformIntegrable_normalized_repairedInfiniteOffspringRun
+      hN μ hboundary hnonempty hordered hslot ⟨0,hN⟩
+    have h := h.unifIntegrable
+    refine (unifIntegrable_congr_ae ?_).mp h.neg
     intro n
-    filter_upwards [hdom n] with ω hω
-    rw [Real.enorm_eq_ofReal_abs, Real.enorm_eq_ofReal_abs,
-      abs_of_nonneg (hg_nonneg n ω)]
-    exact ENNReal.ofReal_le_ofReal hω
+    filter_upwards [] with ω
+    simp [f,repairedInfiniteSelectionSubadditiveArray]
   have hint : ∀ n, Integrable
       (fun ω : GenerationEnvironment N =>
         repairedInfiniteSelectionSubadditiveArray hN ω 0 n) ν := by
