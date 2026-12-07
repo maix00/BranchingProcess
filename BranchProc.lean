@@ -35,6 +35,7 @@ public import BranchProc.Analysis.Asymptotics.Scale.Block.Partition.Floor
 public import BranchProc.Analysis.Asymptotics.Scale.Block.Proportional
 public import BranchProc.Analysis.Asymptotics.Scale.CenteredInterval
 public import BranchProc.Analysis.Asymptotics.Scale.Inverse.Asymptotic
+public import BranchProc.Analysis.Asymptotics.Scale.Inverse.ExactRoots
 public import BranchProc.Analysis.Asymptotics.Scale.Inverse.Basic
 public import BranchProc.Analysis.Asymptotics.Scale.Inverse.LevelMultiplicity
 public import BranchProc.Analysis.Asymptotics.Scale.Inverse.Superquadratic
@@ -885,6 +886,7 @@ public import BranchProc.Probability.Distributions.Moments.Real
 public import BranchProc.Probability.Distributions.Moments.Signs
 public import BranchProc.Probability.Distributions.Moments.TailIntegrability
 public import BranchProc.Probability.Distributions.Moments.Truncated.Basic
+public import BranchProc.Probability.Distributions.Moments.Truncated.SmallCutoff
 public import BranchProc.Probability.Distributions.Moments.Truncated.Layercake
 public import BranchProc.Probability.Distributions.Moments.Truncated.RegularVariation
 public import BranchProc.Probability.Distributions.Moments.Truncated.TailAsymptotics
@@ -908,7 +910,9 @@ public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asy
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Tail
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.UniformTail
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Basic
+public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.SmallCutoff
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Rescaling.Compatibility
+public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Rescaling.UnitClock
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Rescaling.Mogulskii
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.SpecialCases.Gaussian
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.SpecialCases.IndexTwo
@@ -924,6 +928,7 @@ public import BranchProc.Probability.Distributions.Stable.Domain.Attraction
 public import BranchProc.Probability.Distributions.Stable.Domain.SelfAttraction
 public import BranchProc.Probability.Distributions.Stable.Exponent.Basic
 public import BranchProc.Probability.Distributions.Stable.Gaussian.Basic
+public import BranchProc.Probability.Distributions.Stable.Gaussian.Norming
 public import BranchProc.Probability.Distributions.Stable.Levy.Khintchine
 public import BranchProc.Probability.Distributions.Stable.LevyMeasure.Cutoff.Drift
 public import BranchProc.Probability.Distributions.Stable.LevyMeasure.Cutoff.Variation
@@ -1630,6 +1635,7 @@ public import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.La
 public import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Basic
 public import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Endpoint
 public import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Transfer
+public import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.LongTime
 public import BranchProc.Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.ConstantCorridorRate
 public import BranchProc.Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Partition.Core.Scaled
 public import BranchProc.Probability.Process.Stable.SmallDeviation.PathClass.StepCorridor.Partition.Core.Stable
