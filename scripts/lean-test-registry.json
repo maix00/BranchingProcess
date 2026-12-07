@@ -2865,6 +2865,18 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.repairGenerationBatch_isGood",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.speed_le_cycle_mean"
       ]
+    },
+    "BranchingProcessTest/Branching/Selection/NSelection/BoundedOffspringCost.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.Combinatorics.Selection.NSelection.IsFirstNBy.value_le_of_le_encard",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.infiniteOffspringTransition_le_of_bounded_children",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.transition_le_add_insufficientOffspringCost",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.integral_insufficientOffspringCost_eq",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.eventually_integral_insufficientOffspringCost_le_exp",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.event_integral_mark_pos_le_bounded_cost",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.eventually_event_integral_mark_pos_le_exp"
+      ]
     }
   }
 }
