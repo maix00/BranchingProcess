@@ -754,6 +754,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.MRCAExpansion
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Prefix
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Spinal
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Marked
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Immigration
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.SubtreeLaws
 public import BranchProc.Probability.BranchingRandomWalk.Spine.PointMeasure.Basic
@@ -1464,7 +1465,7 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.NormalDomainEvent
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Robust.Event
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Robust.FiniteVariance
-public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Robust.Measurability
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Measurability
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Entrance.Robust.PowerLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Blocks.EndpointWindowProduct
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Blocks.EventBridge
@@ -1824,6 +1825,22 @@ public import BranchProc.Topology.Order.NNReal.Rational
 public import BranchProc.Topology.Order.RightContinuous
 public import BranchProc.Topology.Order.UnitInterval.Rational
 public import BranchProc.Topology.Order.UnitInterval.Time
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.StableLower
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Marked.Corridor
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Marked.Immigration
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.StableTail
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.FirstMoment.MarkedEntrance
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.MarkedRate
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.Spinal
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.AffineStable
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.Affine
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.Entrance
+
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.Batch
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.StoppedBatch
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.FirstMoment
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.Speed
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.FailureCost
 
 /-!
 # BranchProc

@@ -21,6 +21,8 @@ namespace BranchProc
   infinitely many equal values, empty populations and zero capacity are included.
 - `IsFirstNBy.filter_card_eq_of_cappedThresholdCounts`: equal capacity-capped candidate counts give
   equal selected counts, independently of the two label types and tie orders.
+- `IsFirstNBy.value_le_of_le_encard`: at least `N` candidates with value at most
+  `a` imply that every selected value is at most `a`, with no countability premise.
 -/
 
 @[expose] public section
@@ -77,6 +79,24 @@ theorem IsFirstNBy.encard_filter_eq_min
         exact Prod.Lex.left q p (lt_of_le_of_lt hq.2 ha)
       exact hi ((Finset.finite_toSet selected).subset hsub)
     rw [hbelow, hselected.card_infinite hc, hi.encard_eq, min_top_right]
+
+/-- A full threshold count controls all selected values, including ties. -/
+theorem IsFirstNBy.value_le_of_le_encard
+    {ι Value : Type*} [LinearOrder ι] [LinearOrder Value]
+    {N : ℕ} {value : ι → Value} {candidates : Set ι} {selected : Finset ι}
+    (hselected : IsFirstNBy N value candidates selected) (a : Value)
+    (hcount : (N : ℕ∞) ≤ {q | q ∈ candidates ∧ value q ≤ a}.encard)
+    {q : ι} (hq : q ∈ selected) : value q ≤ a := by
+  classical
+  have hc := hselected.encard_filter_eq_min a
+  rw [min_eq_left hcount] at hc
+  have hcard : (selected.filter fun p => value p ≤ a).card = N := by
+    exact_mod_cast hc
+  have heq : selected.filter (fun p => value p ≤ a) = selected :=
+    Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _)
+      (hselected.card_le.trans_eq hcard.symm)
+  rw [← heq] at hq
+  exact (Finset.mem_filter.mp hq).2
 
 /-- Only candidate threshold multiplicities matter, not tie-breaking labels. -/
 theorem IsFirstNBy.filter_card_eq_of_cappedThresholdCounts

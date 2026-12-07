@@ -100,7 +100,7 @@ private theorem rankedPopulationTrajectory_le_of_capacity_le {N₁ N₂ : ℕ}
     rw [measurableRepairedInfiniteOffspringRun_eq_infiniteOffspringRun]
     apply infiniteOffspringRun_congr
     funext t
-    exact repairGenerationBatch_eq_of_repairable (env t) (hgood t)
+    exact repairGenerationBatch_eq_of_isGood (env t) (hgood t)
   intro n
   rw [hrun y ω hgoodLarge, hrun x small hgoodSmall]
   induction n with
@@ -164,9 +164,13 @@ theorem exists_rankedPopulationCoupling_of_capacity_le
     rw [rankedPopulationLaw, ← Measure.map_id (μ := generationEnvironmentLaw μ N₂),
       Measure.map_prod_map _ _ measurable_snd measurable_id,
       Measure.map_map measurable_rankedPopulationTrajectory (by fun_prop)]
-  have hlargeGood := generationEnvironmentLaw_ae_allGood μ hboundary hnonempty N₂
+  have hlargeGood := generationEnvironmentLaw_ae_allGood μ (by
+      simpa [totalPotentialWeight_real_neg_one] using
+        hboundary.ae_totalPotentialWeight_ne_top realPotential μ) hnonempty N₂
   have hsmallGood := hrestrict.quasiMeasurePreserving.ae
-    (generationEnvironmentLaw_ae_allGood μ hboundary hnonempty N₁)
+    (generationEnvironmentLaw_ae_allGood μ (by
+      simpa [totalPotentialWeight_real_neg_one] using
+        hboundary.ae_totalPotentialWeight_ne_top realPotential μ) hnonempty N₁)
   have hfst := measurePreserving_fst (μ := ρ) (ν := generationEnvironmentLaw μ N₂)
   have hsnd := measurePreserving_snd (μ := ρ) (ν := generationEnvironmentLaw μ N₂)
   filter_upwards [hfst.quasiMeasurePreserving.ae horder, hfst.quasiMeasurePreserving.ae hsorted,
@@ -253,7 +257,7 @@ theorem populationTrajectoryLaw_translate {N : ℕ} (μ : Measure (Step ℕ ℝ)
   simp only [rankedPopulationTrajectory, measurableRepairedInfiniteOffspringRun_eq_infiniteOffspringRun]
   let env : GenerationEnvironment N := fun t => repairGenerationBatch (ω t)
   have hgood (t : ℕ) : IsGoodInfiniteOffspringBatch (env t) :=
-    repairGenerationBatch_repairable (ω t)
+    repairGenerationBatch_isGood (ω t)
   change populationCountingMeasure (infiniteOffspringRun env hgood (fun _ => a) n) =
     (populationCountingMeasure (infiniteOffspringRun env hgood (fun _ => 0) n)).map (· + a)
   have h := infiniteOffspringRun_shift env hgood (fun _ => 0) a n

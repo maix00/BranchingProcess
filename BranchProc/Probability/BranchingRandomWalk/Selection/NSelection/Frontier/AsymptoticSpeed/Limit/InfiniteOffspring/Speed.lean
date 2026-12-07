@@ -203,7 +203,9 @@ theorem infiniteOffspringRun_leftmost_ae_hasAsymptoticSpeed_and_L1_of_stepLaw
     repairedInfiniteSelection_tendsto_constant_L1_of_leftmostMoment
       hN μ hboundaryμ hnonemptyμ horderedμ hslot
   have hgood : ∀ᵐ ω ∂ν, ∀ t, IsGoodInfiniteOffspringBatch (ω t) :=
-    generationEnvironmentLaw_ae_allGood μ hboundaryμ hnonemptyμ N
+    generationEnvironmentLaw_ae_allGood μ (by
+      simpa [totalPotentialWeight_real_neg_one] using
+        hboundaryμ.ae_totalPotentialWeight_ne_top realPotential μ) hnonemptyμ N
   have hconvOriginal : ∀ᵐ ω ∂ν,
       ∃ hgood : ∀ t, IsGoodInfiniteOffspringBatch (ω t),
         Tendsto

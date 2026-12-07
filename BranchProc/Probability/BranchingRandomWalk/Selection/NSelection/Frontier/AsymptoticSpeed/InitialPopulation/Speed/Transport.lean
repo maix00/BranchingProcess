@@ -198,7 +198,7 @@ private lemma ae_selectedPopulationEndpointTrajectoryWithParameter_sections
     intro n
     have hbatch : MeasurableSet
         {batch : GenerationBatch N | IsGoodInfiniteOffspringBatch batch} := by
-      simpa [IsRepairableBatch] using isRepairableBatch_measurable
+      exact measurableSet_isGoodInfiniteOffspringBatch
     change MeasurableSet ((fun ω : GenerationEnvironment N => ω n) ⁻¹'
       {batch : GenerationBatch N | IsGoodInfiniteOffspringBatch batch})
     exact hbatch.preimage (measurable_pi_apply n)
@@ -224,7 +224,7 @@ private lemma ae_selectedPopulationEndpointTrajectoryWithParameter_sections
   have hmarks : (fun n => repairGenerationBatch (rowMap field n)) =
       rowMap field := by
     funext n
-    exact repairGenerationBatch_eq_of_repairable
+    exact repairGenerationBatch_eq_of_isGood
       (rowMap field n) (hgood n)
   have horigin : HasAsymptoticSpeed (𝕜 := ℝ)
       (fun n => infiniteOffspringRun (rowMap field) hgood
@@ -241,7 +241,7 @@ private lemma ae_selectedPopulationEndpointTrajectoryWithParameter_sections
       rw [measurableRepairedInfiniteOffspringRun_eq_infiniteOffspringRun]
       exact congrFun (infiniteOffspringRun_congr
         (fun n => repairGenerationBatch (rowMap field n)) (rowMap field)
-        hmarks (fun n => repairGenerationBatch_repairable (rowMap field n))
+        hmarks (fun n => repairGenerationBatch_isGood (rowMap field n))
         hgood (fun _ => 0) n) ⟨0, hN⟩
     rw [hrun]
     simp [smul_eq_mul]
@@ -331,7 +331,9 @@ theorem selectedPopulationEndpointTrajectory_ae_hasAsymptoticSpeed_and_L1_of_ste
       IsGoodInfiniteOffspringBatch (ω n) := by
     dsimp [envLaw, μ]
     exact generationEnvironmentLaw_ae_allGood L.sortedPotentialImage
-      hboundaryμ hnonemptyμ N
+      (by
+      simpa [totalPotentialWeight_real_neg_one] using
+        hboundaryμ.ae_totalPotentialWeight_ne_top realPotential L.sortedPotentialImage) hnonemptyμ N
   have hspeedRepaired : ∀ᵐ ω ∂envLaw,
       HasAsymptoticSpeed (𝕜 := ℝ) (originPosition · ω) speed := by
     filter_upwards [hgoodEnv, horiginSpeed] with ω hgood hspeed
@@ -339,14 +341,14 @@ theorem selectedPopulationEndpointTrajectory_ae_hasAsymptoticSpeed_and_L1_of_ste
     have hrepairMarks :
         (fun n => repairGenerationBatch (ω n)) = ω := by
       funext n
-      exact repairGenerationBatch_eq_of_repairable (ω n) (hgood n)
+      exact repairGenerationBatch_eq_of_isGood (ω n) (hgood n)
     have hrun (n : ℕ) : originPosition n ω =
         infiniteOffspringRun ω hgood' (fun _ => 0) n ⟨0, hN⟩ := by
       dsimp [originPosition]
       rw [measurableRepairedInfiniteOffspringRun_eq_infiniteOffspringRun]
       exact congrFun (infiniteOffspringRun_congr
         (fun n => repairGenerationBatch (ω n)) ω hrepairMarks
-        (fun n => repairGenerationBatch_repairable (ω n)) hgood'
+        (fun n => repairGenerationBatch_isGood (ω n)) hgood'
         (fun _ => 0) n) ⟨0, hN⟩
     change Tendsto
       (fun n : ℕ => (n : ℝ)⁻¹ * originPosition n ω) atTop (𝓝 speed)
@@ -395,7 +397,7 @@ theorem selectedPopulationEndpointTrajectory_ae_hasAsymptoticSpeed_and_L1_of_ste
       (selectedPopulationRankPosition_eq_infiniteOffspringRun N initial field hgood n) i₀
     have hmarks : (fun t => repairGenerationBatch (rows field t)) = rows field := by
       funext t
-      exact repairGenerationBatch_eq_of_repairable _ (hgood t)
+      exact repairGenerationBatch_eq_of_isGood _ (hgood t)
     have hzero : originPosition n (rows field) =
         infiniteOffspringRun (rows field) hgood (fun _ => 0) n i₀ := by
       dsimp [originPosition, i₀]
@@ -585,7 +587,9 @@ theorem integral_fullCapacityEndpoint_div_le_speed
     simp [μ, L.sortedPotentialImage_orderedBy]
   have hs := L.integrable_sortedPotentialImage_firstSlot_abs hboundary hfirst
   have hgoodEnv : ∀ᵐ ω ∂Q, ∀ n, IsGoodInfiniteOffspringBatch (ω n) :=
-    generationEnvironmentLaw_ae_allGood μ hb hn N
+    generationEnvironmentLaw_ae_allGood μ (by
+      simpa [totalPotentialWeight_real_neg_one] using
+        hb.ae_totalPotentialWeight_ne_top realPotential μ) hn N
   have heq (n : ℕ) : ∀ᵐ field ∂P, A n (rows field) =
       -selectedPopulationEndpointTrajectoryWithParameter N (x, field) n := by
     have hgoodRaw : ∀ᵐ field ∂P, ∀ t, IsGoodInfiniteOffspringBatch (rows field t) :=

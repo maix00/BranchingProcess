@@ -112,24 +112,6 @@ theorem finiteSlotOffspringMeanReal_gt_one_of_nonempty_and_split
     exact finiteSlotOffspringMeanReal_eq_expectedChildCount_toReal μ]
   exact hmeanToReal
 
-private lemma binaryOffspringMean_eq_integral_card
-    {α X : Type*} [Countable α] [MeasurableSpace α] [MeasurableSingletonClass α]
-    [MeasurableSpace X] [LinearOrder α] [OrderBot α]
-    (ν : ProbabilityMeasure (Step α X))
-    (S : Step.FiniteSelection α X) (hS : Measurable S.select)
-    (hcap : S.IsBoundedBy 2) :
-    finiteSlotOffspringMeanReal (Selection.Stepwise.binaryOffspringLaw ν S hS) =
-      ∫ ξ, ((S ξ).card : ℝ) ∂(ν : Measure _) := by
-  rw [finiteSlotOffspringMeanReal, Selection.Stepwise.binaryOffspringLaw,
-    ProbabilityMeasure.toMeasure_map,
-    integral_map (S.binaryOffspringStep_measurable hS).aemeasurable
-      finiteSlotChildCountReal_measurable.aestronglyMeasurable]
-  apply integral_congr_ae
-  filter_upwards [] with ξ
-  change ((((S.binaryOffspringStep ξ).childCount.toNat : ℕ) : ℝ)) = _
-  rw [S.binaryOffspringStep_childCount ξ (hcap ξ)]
-  simp
-
 /-- An encoded binary offspring law with mean greater than one selects
 two children on an event of positive probability, allowing extinction. -/
 theorem measure_selects_two_pos_of_binaryOffspringMean_gt_one
@@ -152,7 +134,8 @@ theorem measure_selects_two_pos_of_binaryOffspringMean_gt_one
     exact ae_of_all _ fun ξ => by
       rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
       exact_mod_cast hcap ξ
-  rw [binaryOffspringMean_eq_integral_card ν S hS hcap] at hmean
+  simp only [finiteSlotOffspringMeanReal, finiteSlotChildCountReal,
+      Selection.Stepwise.binaryOffspringLaw_integral_childCount ν S hS hcap] at hmean
   apply hmean.not_ge
   have hle : ∀ᵐ ξ ∂(ν : Measure _), ((S ξ).card : ℝ) ≤ 1 :=
     hsmall.mono fun _ h => by exact_mod_cast h
@@ -208,11 +191,16 @@ theorem exists_nat_cutoff_binaryOffspringMean_gt_one
         rw [hset]
       exact tendsto_const_nhds.congr' hEq.symm
   have hlarge : ∀ᶠ M : ℕ in atTop, 1 < ∫ ξ, count (R M) ξ ∂(ν : Measure _) := by
-    rw [binaryOffspringMean_eq_integral_card ν S hS hcap] at hmean
+    simp only [finiteSlotOffspringMeanReal, finiteSlotChildCountReal,
+      Selection.Stepwise.binaryOffspringLaw_integral_childCount ν S hS hcap] at hmean
     exact hlim (Ioi_mem_nhds hmean)
   obtain ⟨M, hM⟩ := hlarge.exists
   refine ⟨M, ?_⟩
-  rw [binaryOffspringMean_eq_integral_card ν (R M) (S.belowPotential_measurable hS φ M) (hcapR M)]
+  change 1 < ∫ ξ : Step (Fin 2) PUnit.{1}, (ξ.childCount.toNat : ℝ)
+    ∂(Selection.Stepwise.binaryOffspringLaw ν (R M)
+      (S.belowPotential_measurable hS φ M) : Measure _)
+  rw [Selection.Stepwise.binaryOffspringLaw_integral_childCount ν (R M)
+    (S.belowPotential_measurable hS φ M) (hcapR M)]
   exact hM
 
 /-- Markov's inequality at each generation bounds the probability that a finite

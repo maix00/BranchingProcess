@@ -93,7 +93,7 @@ Examples show up to two actual reference paths. Internal proof helpers are not p
 
 | Declaration | Native basis / content | Disposition | External files / examples |
 |---|---|---|---|
-| `iidSequenceLaw_measure_prefix_inter_block_eq_mul` | iIndepFun.indepFun_set via Consecutive; measurable comap | retain finite-prefix event API; proof is a consolidation candidate with complete-tail theorem; preserve cited source route before replacing | 4; `BranchProc/Probability/Process/RandomWalk/Rademacher/Terminal/Law.lean`, `BranchProc/Probability/Process/RandomWalk/SmallDeviation/Entrance/Robust/Lemmas/Edge/IndependentPrefixFactorization.lean` |
+| `iidSequenceLaw_measure_prefix_inter_block_eq_mul` | iIndepFun.indepFun_set via Consecutive; measurable comap | retain finite-prefix event API; proof is a consolidation candidate with complete-tail theorem; preserve cited source route before replacing | 4; `BranchProc/Probability/Process/RandomWalk/Rademacher/Terminal/Law.lean`, `BranchProc/Probability/Process/RandomWalk/SmallDeviation/Entrance/Robust/Lemmas/Edge/Probability.lean` |
 
 ### `BranchProc/Probability/Sequence/IID/Blocks/SpeedComparison.lean`
 

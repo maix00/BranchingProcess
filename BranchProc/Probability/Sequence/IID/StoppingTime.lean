@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 module
+public import BranchProc.Probability.Sequence.IID.Blocks.Prefix
 public import BranchProc.Probability.Sequence.IID.Blocks.Consecutive
 public import BranchProc.Probability.Independence.Iterate
 public import BranchProc.Probability.Sequence.Filtration
@@ -61,24 +62,6 @@ theorem measurable_stoppedShift (T : (ℕ → E) → ℕ) (hT : Measurable T) :
     measurable_from_prod_countable_left fun k => measurable_pi_apply (k+n)
   exact heval.comp (measurable_id.prodMk hT)
 
-private theorem measure_prefix_inter_tail (ν : Measure E) [IsProbabilityMeasure ν]
-    (n : ℕ) (A B : Set (ℕ → E))
-    (hA : MeasurableSet[sequencePrefixFiltration (E := E) n] A)
-    (hB : MeasurableSet B) :
-    iidSequenceLaw ν (A ∩ (fun sequence k => sequence (n+k)) ⁻¹' B) =
-      iidSequenceLaw ν A * iidSequenceLaw ν B := by
-  rw [sequencePrefixFiltration_eq_comap_blockCoordinates] at hA
-  obtain ⟨C,hC,hpre⟩ := MeasurableSpace.measurableSet_comap.mp hA
-  have h := (indepFun_blockCoordinates_natAdd ν 0 n).measure_inter_preimage_eq_mul
-    C B hC hB
-  simp only [Nat.zero_add,hpre] at h
-  have htail : iidSequenceLaw ν ((fun sequence k => sequence (n+k)) ⁻¹' B) =
-      iidSequenceLaw ν B := by
-    rw [← Measure.map_apply (Measurable.of_eval fun k => measurable_pi_apply (n+k)) hB,
-      iidSequenceLaw_map_natAdd]
-  rw [htail] at h
-  exact h
-
 /-- The entire tail after a finite stopping time is fresh relative to every
 stopped event. The time need not be deterministically bounded. -/
 theorem iidSequenceLaw_measure_stoppedShift_inter
@@ -119,7 +102,7 @@ theorem iidSequenceLaw_measure_stoppedShift_inter
     exact (hdisj hnm).mono Set.inter_subset_left Set.inter_subset_left
   have hfactor (n : ℕ) : iidSequenceLaw ν (paired n) =
       iidSequenceLaw ν (cell n) * iidSequenceLaw ν B :=
-    measure_prefix_inter_tail ν n (cell n) B (hcell n) hB
+    iidSequenceLaw_measure_prefix_inter_tail_eq_mul ν n (cell n) B (hcell n) hB
   have hc : (⋃ n, cell n) = A := by
     ext sequence
     simp [cell]

@@ -323,7 +323,9 @@ theorem infiniteSelection_tendsto_constant {N : ℕ}
   obtain ⟨c, hconv⟩ := repairedInfiniteSelection_tendsto_constant
     hN μ hint hbdd
   refine ⟨c, ?_⟩
-  filter_upwards [generationEnvironmentLaw_ae_allGood μ hboundary hnonempty N,
+  filter_upwards [generationEnvironmentLaw_ae_allGood μ (by
+      simpa [totalPotentialWeight_real_neg_one] using
+        hboundary.ae_totalPotentialWeight_ne_top realPotential μ) hnonempty N,
     hconv] with ω hgood hω
   refine ⟨hgood, ?_⟩
   apply hω.congr'

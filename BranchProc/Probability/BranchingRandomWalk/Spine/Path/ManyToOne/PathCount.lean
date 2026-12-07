@@ -86,18 +86,18 @@ open _root_.BranchProc.ProbabilityTheory.RandomWalk
 /-- A corridor contains a surviving generation-`n` path exactly when the
 unweighted corridor path count is nonzero. -/
 theorem pathGeneration_ne_zero_iff_hasPathHistoryIn
-    {X : Type*} [MeasurableSpace X]
+    {ι X : Type*} [MeasurableSpace X]
     (φ : Potential X) (n : ℕ) (initial : ℝ)
     (corridor : Set (Fin (n + 1) → ℝ))
-    (ω : StepField ℕ X) :
+    (ω : StepField ι X) :
     Spine.pathGeneration φ n
         (corridor.indicator (fun _ => (1 : ℝ≥0∞))) initial ω ≠ 0 ↔
-      ω ∈ hasPathHistoryIn (ι := ℕ) φ n initial corridor := by
+      ω ∈ hasPathHistoryIn (ι := ι) φ n initial corridor := by
   classical
   constructor
   · intro hcount
     by_contra hpath
-    have hterms (u : TreeNode ℕ) :
+    have hterms (u : TreeNode ι) :
         Spine.pathGenerationTerm φ n
           (corridor.indicator (fun _ => (1 : ℝ≥0∞))) initial u ω = 0 := by
       by_cases hu : u.length = n
@@ -111,7 +111,7 @@ theorem pathGeneration_ne_zero_iff_hasPathHistoryIn
     have hzero : Spine.pathGeneration φ n
         (corridor.indicator (fun _ => (1 : ℝ≥0∞))) initial ω = 0 := by
       unfold Spine.pathGeneration
-      rw [ENNReal.tsum_eq_zero]
+      rw [tsum_eq_zero_iff]
       exact hterms
     exact hcount hzero
   · rintro ⟨u, hu, hs, hcorridor⟩
@@ -124,9 +124,9 @@ theorem pathGeneration_ne_zero_iff_hasPathHistoryIn
       calc
         1 = Spine.pathGenerationTerm φ n
             (corridor.indicator (fun _ => (1 : ℝ≥0∞))) initial u ω := hterm.symm
-        _ ≤ ∑' p : TreeNode ℕ, Spine.pathGenerationTerm φ n
+        _ ≤ ∑' p : TreeNode ι, Spine.pathGenerationTerm φ n
             (corridor.indicator (fun _ => (1 : ℝ≥0∞))) initial p ω :=
-          ENNReal.le_tsum (f := fun p => Spine.pathGenerationTerm φ n
+          le_tsum (f := fun p => Spine.pathGenerationTerm φ n
             (corridor.indicator (fun _ => (1 : ℝ≥0∞))) initial p ω) u
     exact ne_of_gt (lt_of_lt_of_le (by norm_num) hle)
 

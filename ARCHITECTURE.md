@@ -96,7 +96,11 @@ moved from `Tube/MRCA` to `Path/SecondMoment/{ChildPairs,ChildContinuation}`;
 the latter's reusable results no longer sit in Lemmas. Its private calculations
 remain private. `Path/SecondMoment/FamilySelection` owns the existing general
 selection comparison, reused by the affine estimates without duplicate proofs.
-These seven direct SecondMoment files are peer interfaces for history counts,
+`Path/SecondMoment/Marked` applies the same spinal MRCA theorem to the existing
+state-tree marked count, for arbitrary countable child indices and fixed-slot
+measurable family marks. Its list/tuple conversion is private support; it does
+not construct a second count, tree law or spinal decomposition.
+These SecondMoment files are peer interfaces for history counts,
 subtree laws, MRCA expansion, child continuations and selection. The relative
 exponential-weight identity belongs to deterministic Step/Measure. Its sibling
 budget corollary is for the original reproductive law, with no assumed second
@@ -320,3 +324,39 @@ pinned and 4.36.0 sources, records use sites and deferred thin conveniences,
 and removes the exact HasLaw duplicate in favor of the weaker native joint
 AEMeasurable interface. The coordinatewise pushforward proof now directly uses
 native infinitePi_map_pi; it no longer reconstructs the same product law.
+
+
+## Marked stable survival below a line
+
+`Spine/Barrier/StableLower` derives the actual original-tree survival lower rate
+from the weighted reproductive tail and scalar stable attraction, with the
+original increment clock and arbitrary countable child alphabets. The first and
+second moments are computed, not supplied as hypotheses. `State/Observation/MarkedPaths`
+owns the single address-payoff expansion; `Path/SecondMoment/Marked` and its
+marked-corridor modules reuse the general local-bias MRCA and immigration laws.
+Pure entrance products live in `RandomWalk/SmallDeviation/Marked/Moving/Entrance`;
+unmarked uniform suffix upper bounds in `SmallDeviation/AffineStable`. Stable
+marked suffix lower bounds retain the joint law and global cutoff. These are
+mathematical interfaces; source statements and clock calibration belong to Research.
+
+The actual selection restart lives in `Selection/NSelection/Restart/`:
+`Batch` owns deterministic reset states and comparisons, `StoppedBatch` owns
+the strict crossing, clipped periods and joint IID mark law, and `FirstMoment`
+owns displacement integrability and the event-tail budget. `Speed` derives
+the actual coordinate-speed bound by the mean displacement/duration ratio. These use the
+existing selection run, repair and native stopped-tail independence.
+`IsGoodInfiniteOffspringBatch` is the single batch domain; no synonymous
+repairability predicate is retained. Environment support requires only almost
+sure finite family weight and nonempty offspring, with normalization derived
+callers passing the corresponding consequence explicitly.
+
+`Restart/BoundedOffspringCost` owns the omitted-parent cost and its expectation:
+canonical batch independence factors each positive displacement against the
+count from the other parents; Mathlib Hoeffding supplies its exponential rate.
+`Restart/FailureCost` applies it to the same actual clipped cycle, without an
+independent failure-event premise. Its original-law entry derives the bounded
+subfamily using the existing binary-growth cutoff, and the binary-law owner
+identifies its real mean; the old private mean-transport proof is removed.
+The generic threshold-value implication
+belongs to `NSelection/Mechanism/Infinite/ThresholdCount` and also replaces
+the former special-case upper comparison in the existing transition norm proof.

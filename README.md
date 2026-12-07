@@ -85,6 +85,24 @@ assumption is added. The matching survival lower bound remains separate.
 Source chronology, AI proof-generation contributions and the limits of known
 attribution are recorded in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
 
+The stable branching-barrier lower bound now also derives actual finite marked
+second moments and survival probabilities from normalization, scalar stable
+attraction and the weighted reproductive tail, for countable offspring alphabets.
+Its coefficient keeps the original increment clock; no finite family or cross
+moment is assumed. See the [survival lower bound](BranchProc/Probability/BranchingRandomWalk/Spine/Barrier/StableLower.lean)
+and [marked-corridor moments](BranchProc/Probability/BranchingRandomWalk/Spine/Path/SecondMoment/Marked/Corridor.lean).
+
+Countable-offspring selection has a same-batch restart comparison for arbitrary
+dominated initial clouds. Actual stopped duration/displacement pairs are jointly
+IID, and a first moment gives the coordinate-speed bound E[D]/E[T]. A bounded
+selected offspring subfamily with mean greater than one gives the one-sided
+cost estimate E[D_+;A] <= H M P(A) + H N E[(Xi_0)_+] exp(-γ N), uniformly in
+the deadline, crossing slope and event. This uses no second moment or event/
+displacement independence. Nonempty supercritical offspring supply this subfamily;
+no bounded selector is an extra hypothesis of the original-law estimate.
+The full first-moment stable-speed assembly and
+printed-clock calibration are not asserted here.
+
 ## Related work
 
 Three independent Lean 4 projects formalize neighbouring material on Bienaymé–Galton–Watson
