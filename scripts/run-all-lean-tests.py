@@ -37,6 +37,11 @@ def working_tree_tests() -> list[Path]:
     )
 
 
+def module_name(test: Path) -> str:
+    """Lake target name for a test file; posix form keeps Windows separators out."""
+    return test.with_suffix("").as_posix().replace("/", ".")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -77,7 +82,7 @@ def main() -> int:
     # Test-only Mathlib imports need their own dependency closure even when the
     # production library was already built. One batch retains affected selection
     # and avoids restarting Lake for every individual test.
-    test_modules = [str(test.with_suffix("")).replace("/", ".") for test in tests]
+    test_modules = [module_name(test) for test in tests]
     dependency_build = subprocess.run(["lake", "build", *test_modules])
     if dependency_build.returncode:
         return dependency_build.returncode

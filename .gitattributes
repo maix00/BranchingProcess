@@ -1,0 +1,4 @@
+# The Lean toolchain and the Mathlib style linter require Unix line endings in
+# Lean sources; a Windows checkout with core.autocrlf=true would otherwise make
+# the style gate report CRLF errors. Committed blobs stay LF on every platform.
+*.lean text eol=lf
