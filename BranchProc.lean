@@ -1825,6 +1825,16 @@ public import BranchProc.Topology.Order.NNReal.Rational
 public import BranchProc.Topology.Order.RightContinuous
 public import BranchProc.Topology.Order.UnitInterval.Rational
 public import BranchProc.Topology.Order.UnitInterval.Time
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.StableLower
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Marked.Corridor
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Marked.Immigration
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.StableTail
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.FirstMoment.MarkedEntrance
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.MarkedRate
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.Spinal
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.AffineStable
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.Affine
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.Entrance
 
 /-!
 # BranchProc

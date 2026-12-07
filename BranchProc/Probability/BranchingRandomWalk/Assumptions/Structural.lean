@@ -18,6 +18,8 @@ namespace BranchProc
 
 - `BranchProc.ProbabilityTheory.BranchingRandomWalk.HasBoundaryNormalization`:
   \(\mathbb E[\sum_i e^{-\Xi_i}]=1\).
+- `BranchProc.ProbabilityTheory.BranchingRandomWalk.HasBoundaryNormalization.nonempty`:
+  a normalized offspring law has a nonempty index type.
 - `BranchProc.ProbabilityTheory.BranchingRandomWalk.HasBoundaryNormalization.ae_totalPotentialWeight_ne_top`:
   this normalization implies \(\sum_i e^{-\Xi_i}<\infty\) almost surely.
 - `BranchProc.ProbabilityTheory.BranchingRandomWalk.HasBoundaryNormalization.integrable_totalPotentialWeight_toReal`:
@@ -48,6 +50,21 @@ def HasBoundaryNormalization {ι X : Type*} [MeasurableSpace X]
     (φ : Potential X)
     (μ : Measure (Combinatorics.Branching.Step ι X)) : Prop :=
   ∫⁻ ξ, totalPotentialWeight φ (-1) ξ ∂μ = 1
+
+/-- A nonzero expected exponential weight excludes an empty offspring alphabet. -/
+theorem HasBoundaryNormalization.nonempty {ι X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Combinatorics.Branching.Step ι X))
+    (h : HasBoundaryNormalization φ μ) : Nonempty ι := by
+  classical
+  by_contra hι
+  letI : IsEmpty ι := not_nonempty_iff.mp hι
+  have hz : ∀ ξ : Combinatorics.Branching.Step ι X, totalPotentialWeight φ (-1) ξ = 0 := by
+    intro ξ
+    simp [totalPotentialWeight]
+  have hh := h
+  simp only [HasBoundaryNormalization] at hh
+  simp only [hz, lintegral_zero] at hh
+  exact zero_ne_one hh
 
 /-- Boundary normalization forces the negative exponential offspring weight
 to be finite almost surely. -/

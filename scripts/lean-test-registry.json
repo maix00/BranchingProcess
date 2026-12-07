@@ -2801,6 +2801,40 @@
       "declarations": [
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.lintegral_markedPathCount_sq_le_spinal_mrca"
       ]
+    },
+    "BranchingProcessTest/Branching/MarkedStableSurvival.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SpinalCorridor.spinalCorridorCondition_sibling_iff",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SpinalCorridor.measurableSet_spinalCorridorEvent",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SpinalCorridor.spinalCorridorEvent_iff_on_ray",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SpinalCorridor.immigration_count_on_spinalCorridor_condLExp",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SpinalCorridor.immigration_count_on_spinalCorridor_condLExp_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SpinalCorridor.spinal_count_decomposition",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ImmigrationIntegral.normalRoot_expWeightIntegral_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ImmigrationIntegral.normalRoot_expWeightIntegral_ne_top",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedCorridor.ae_mrcaSum_eq_normalRootSum",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedCorridor.descendantIntegral_le_originalTubeMean",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedCorridor.descendantIntegral_le_uniformTubeProbability",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedCorridor.normalDescendantIntegral_le_uniformTubeBounds",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedCorridor.markedCount_secondMoment_le_uniformTubeBounds",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedCorridor.markedCount_probability_ratio_of_exponentialTubeBounds",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedEntrance.markedCount_firstMoment_lower",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedEntrance.corridor_endpoint_firstMoment_lower",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedEntrance.floor_entrance_firstMoment_lower",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.Moving.Affine.exists_remaining_endpoint_lower",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedRate.eventually_secondMoment_le_exp",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedRate.exists_eventually_firstMoment_lower",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.MarkedTail.sibling_tail_of_weighted_family_tail",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.MarkedTail.marked_cutoff_of_weighted_family_tail",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Barrier.eventually_measure_survival_ge_exp_of_critical_scale",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.AffineStable.eventually_uniform_suffix_upper",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.Moving.Entrance.entrance_endpoint_lower",
+        "BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathCount_eq_tsum_address",
+        "BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathPayoff_measurable",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.HasBoundaryNormalization.nonempty",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathGeneration_ne_zero_iff_hasPathHistoryIn"
+      ]
     }
   }
 }
