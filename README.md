@@ -119,6 +119,17 @@ identify the corresponding positive escape constant, including closed boundaries
 and terminal time, without a boundary-null assumption. This correction is not
 claimed equivalent to the literal printed root convention.
 
+For fixed N, the [same-population common-speed theorem](BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/Limit/InfiniteOffspring/CommonSpeed.lean)
+gives a single a.s./L¹ speed for every rank and every deterministic full initial
+cloud. It uses nonempty supercritical ordered offspring, EΣexp(−X_i)=1 and
+the first child's square moment; no stable-attraction or reproductive-tail
+assumption is needed. The [uniform diameter bound](BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/Selection/InfiniteOffspring/Diameter.lean)
+is C[N(log N+log y)/y]² after C(log N+log y) generations. The
+[other endpoint's variational formula](BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/Frontier/AsymptoticSpeed/Limit/InfiniteOffspring/Variational.lean)
+identifies a given L¹ speed with inf over positive n of E[max X_n]/n for
+left selection, using only the first-child first moment. This concerns ranks
+within one process; reflection alone would change the selection mechanism.
+
 ## Related work
 
 Three independent Lean 4 projects formalize neighbouring material on Bienaymé–Galton–Watson

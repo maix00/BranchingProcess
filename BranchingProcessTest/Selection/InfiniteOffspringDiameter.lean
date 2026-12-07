@@ -1,5 +1,6 @@
 module
-import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.Diameter
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.CommonSpeed
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.Variational
 
 open BranchProc.Combinatorics.Branching
 open BranchProc.ProbabilityTheory.BranchingRandomWalk
@@ -71,3 +72,52 @@ example (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
   exists_infiniteOffspringRun_diameter_tail_bound μ hb hne hs hm hi
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.exists_infiniteOffspringRun_diameter_tail_bound
+
+private theorem twoLogTwo_ordered : Step.IsOrderedBy realPotential twoLogTwo := by
+  change Step.IsSiblingClosed (twoLogTwo.map realPotential) ∧
+    siblingRel (· ≤ ·) (twoLogTwo.map realPotential)
+  constructor
+  · simpa [realPotential,Step.map_id] using twoLogTwo_sibling
+  · intro i j x y hij hx hy
+    simp [Step.map,twoLogTwo,realPotential] at hx hy
+    exact (hx.2.symm.trans hy.2).le
+
+-- N=2 and N>2 are both included; these are coordinates of one process,
+-- not minima of a separately reflected process.
+example {N : ℕ} (hN : 0 < N) : ∃ v : ℝ,
+    (∀ᵐ ω ∂generationEnvironmentLaw (Measure.dirac twoLogTwo) N, ∀ i : Fin N,
+      Filter.Tendsto (fun n : ℕ => (n : ℝ)⁻¹ *
+        measurableRepairedInfiniteOffspringRun n ((fun _ => 0),ω) i)
+        Filter.atTop (nhds v)) ∧
+    (∀ i : Fin N, Filter.Tendsto (fun n : ℕ => eLpNorm (fun ω : GenerationEnvironment N =>
+      (n : ℝ)⁻¹ * measurableRepairedInfiniteOffspringRun n ((fun _ => 0),ω) i - v)
+      (1 : ℝ≥0∞) (generationEnvironmentLaw (Measure.dirac twoLogTwo) N))
+      Filter.atTop (nhds 0)) ∧
+    v = sInf (Set.range fun n : ℕ =>
+      (∫ ω, measurableRepairedInfiniteOffspringRun (n+1) ((fun _ => 0),ω) ⟨N-1,by omega⟩
+        ∂generationEnvironmentLaw (Measure.dirac twoLogTwo) N)/(n+1 : ℕ)) := by
+  have hne : (Measure.dirac twoLogTwo) nonemptySupport = 1 := by
+    apply (mem_ae_iff_prob_eq_one nonemptySupport_measurable).mp
+    rw [ae_dirac_eq]
+    exact ⟨0,by norm_num [twoLogTwo,survive]⟩
+  have ho : (Measure.dirac twoLogTwo) (orderedBySteps realPotential) = 1 := by
+    apply (mem_ae_iff_prob_eq_one (orderedBySteps_measurable realPotential)).mp
+    rw [ae_dirac_eq]
+    exact twoLogTwo_ordered
+  obtain ⟨v,hv⟩ := repairedInfiniteOffspringRun_allRanks_ae_and_L1_speed hN
+    (Measure.dirac twoLogTwo) twoLogTwo_boundary hne ho twoLogTwo_super (integrable_dirac (by simp))
+  have hslot : Integrable (fun ξ : Step ℕ ℝ => |value' ξ 0|) (Measure.dirac twoLogTwo) :=
+    integrable_dirac (by simp)
+  exact ⟨v,(hv (fun _ => 0)).1,(hv (fun _ => 0)).2,
+    speed_eq_sInf_normalizedMaximumMean hN (Measure.dirac twoLogTwo)
+      twoLogTwo_boundary hne ho hslot ((hv (fun _ => 0)).2 ⟨N-1,by omega⟩)⟩
+
+#print axioms BranchProc.Combinatorics.Branching.Step.IsOrderedBy.isSiblingClosed
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.uniformIntegrable_normalized_repairedInfiniteOffspringRun
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.repairedInfiniteOffspringRun_ae_rank_difference_div_tendsto_zero
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.repairedInfiniteOffspringRun_rank_difference_div_tendsto_L1_zero
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.repairedInfiniteOffspringRun_allRanks_ae_and_L1_speed
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.speed_eq_sInf_normalizedMaximumMean
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.infiniteOffspringRun_abs_sub_le
