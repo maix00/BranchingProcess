@@ -85,6 +85,13 @@ assumption is added. The matching survival lower bound remains separate.
 Source chronology, AI proof-generation contributions and the limits of known
 attribution are recorded in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
 
+The stable branching-barrier lower bound now also derives actual finite marked
+second moments and survival probabilities from normalization, scalar stable
+attraction and the weighted reproductive tail, for countable offspring alphabets.
+Its coefficient keeps the original increment clock; no finite family or cross
+moment is assumed. See the [survival lower bound](BranchProc/Probability/BranchingRandomWalk/Spine/Barrier/StableLower.lean)
+and [marked-corridor moments](BranchProc/Probability/BranchingRandomWalk/Spine/Path/SecondMoment/Marked/Corridor.lean).
+
 ## Related work
 
 Three independent Lean 4 projects formalize neighbouring material on Bienaymé–Galton–Watson

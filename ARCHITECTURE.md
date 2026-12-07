@@ -324,3 +324,17 @@ pinned and 4.36.0 sources, records use sites and deferred thin conveniences,
 and removes the exact HasLaw duplicate in favor of the weaker native joint
 AEMeasurable interface. The coordinatewise pushforward proof now directly uses
 native infinitePi_map_pi; it no longer reconstructs the same product law.
+
+
+## Marked stable survival below a line
+
+`Spine/Barrier/StableLower` derives the actual original-tree survival lower rate
+from the weighted reproductive tail and scalar stable attraction, with the
+original increment clock and arbitrary countable child alphabets. The first and
+second moments are computed, not supplied as hypotheses. `State/Observation/MarkedPaths`
+owns the single address-payoff expansion; `Path/SecondMoment/Marked` and its
+marked-corridor modules reuse the general local-bias MRCA and immigration laws.
+Pure entrance products live in `RandomWalk/SmallDeviation/Marked/Moving/Entrance`;
+unmarked uniform suffix upper bounds in `SmallDeviation/AffineStable`. Stable
+marked suffix lower bounds retain the joint law and global cutoff. These are
+mathematical interfaces; source statements and clock calibration belong to Research.
