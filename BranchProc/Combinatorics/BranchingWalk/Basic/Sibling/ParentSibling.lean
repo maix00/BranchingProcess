@@ -69,7 +69,7 @@ theorem isParent_isDescendant (β : RootIndexed.BranchingWalk Root α Mark Posit
 
 /-- Read in the ancestor direction: a parent is a direct ancestor of its child. -/
 theorem isParent_isAncestor (β : RootIndexed.BranchingWalk Root α Mark Position)
-    {p q : RootIndexed.TreeNode Root α} (h : IsParent β p q) : IsAncestor β q p :=
+    {p q : RootIndexed.TreeNode Root α} (h : IsParent β p q) : IsAncestor β p q :=
   isParent_isDescendant β h
 
 /-- A child sits one generation below its parent. -/

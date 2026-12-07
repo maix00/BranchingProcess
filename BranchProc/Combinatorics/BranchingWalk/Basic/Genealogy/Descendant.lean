@@ -26,6 +26,8 @@ For `p = (r,u)` and `q = (s,v)`, the defining relation is
 
 For particles `p = (r,u)` and `q = (s,v)`, `IsDescendant β p q` is the
 relation `∃ t, q = (r, u ++ t) ∧ surviveAlong (β.step r) u t`.
+Arguments follow path traversal: ancestor first, descendant second, as for
+`IsAncestor`; the relation tests only the suffix from the first address.
 `isDescendant_refl` and `isDescendant_trans` prove reflexivity and
 transitivity; `isDescendant_child_iff` is the criterion
 `IsDescendant β p (p.1, p.2 ++ [i]) ↔ survive (β.step p.1 p.2) i`.

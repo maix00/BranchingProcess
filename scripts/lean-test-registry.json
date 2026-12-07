@@ -2835,6 +2835,16 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.HasBoundaryNormalization.nonempty",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathGeneration_ne_zero_iff_hasPathHistoryIn"
       ]
+    },
+    "BranchingProcessTest/Branching/Ancestor.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.Combinatorics.Branching.IsAncestor.structural",
+        "BranchProc.Combinatorics.Branching.isAncestor_iff_structural_and_surviveAlong",
+        "BranchProc.Combinatorics.Branching.isAncestor_of_structural_of_mem_survivingParticles",
+        "BranchProc.Combinatorics.Branching.isAncestor_iff_structural_of_mem_survivingParticles",
+        "BranchProc.Combinatorics.Branching.isParent_isAncestor"
+      ]
     }
   }
 }

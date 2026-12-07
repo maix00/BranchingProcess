@@ -6,58 +6,38 @@ Authors: WANG Yiyang
 
 module
 
-public import BranchProc.Combinatorics.BranchingWalk.Basic.Genealogy.Descendant
+public import BranchProc.Combinatorics.BranchingWalk.Basic.Survival.Basic
+public import BranchProc.Combinatorics.UlamHarris.Relation
 
 namespace BranchProc
 
 /-!
-# Ancestor relations
-
-`IsAncestor β p q` is defined by `IsDescendant β q p`, as recorded by
-`isAncestor_iff_isDescendant`. `isAncestor_refl` and `isAncestor_trans`
-prove reflexivity and transitivity; `fst_eq_of_isAncestor` gives equality of
-roots, and `generation_eq_generation_add_of_isAncestor` gives
-`generation p.2 = generation q.2 + generationAfter q.2 p.2`.
-
-The set `ancestors β p` consists of the `q` with `IsDescendant β q p`, while
-`ancestorsAt β p k` additionally requires `generationAfter q.2 p.2 = k`.
-`mem_ancestors_iff` and `mem_ancestorsAt_iff` characterize membership;
-`mem_ancestors_of_mem_ancestorsAt` and
-`generationAfter_of_mem_ancestorsAt` project the defining conditions.
-`disjoint_ancestorsAt` proves distinct distance slices disjoint, and
-`mem_ancestors_iff_exists_mem_ancestorsAt` states
-`q ∈ ancestors β p ↔ ∃ k, q ∈ ancestorsAt β p k`.
+# Ancestors in a branching walk
 
 ## Public declarations
 
-Ancestorhood reverses the descendant relation; the generation identity is
+* `IsAncestor β p q` and `isAncestor_iff_isDescendant` read both relations
+  in traversal order: `p` is the ancestor and `q` its descendant.
+* `isAncestor_refl`, `isAncestor_trans`, `fst_eq_of_isAncestor`, and
+  `generation_eq_generation_add_of_isAncestor` give the preorder, equal roots,
+  and `generation q.2 = generation p.2 + generationAfter p.2 q.2`.
+* `IsAncestor.structural` forgets survival and gives structural ancestry.
+* `isAncestor_iff_structural_and_surviveAlong` identifies the additional
+  requirement: every edge from `p` to `q` is present.
+* `isAncestor_of_structural_of_mem_survivingParticles` and
+  `isAncestor_iff_structural_of_mem_survivingParticles` recover realized ancestry
+  from structural ancestry when `q` belongs to the root-generated population.
+* `ancestors β p` and `ancestorsAt β p k` collect the ancestors of `p`,
+  respectively all and those at distance `k`. `mem_ancestors_iff` and
+  `mem_ancestorsAt_iff` expose their defining predicates.
+* `mem_ancestors_of_mem_ancestorsAt` and `generationAfter_of_mem_ancestorsAt`
+  project the two conditions. `disjoint_ancestorsAt` separates distinct
+  distances, and `mem_ancestors_iff_exists_mem_ancestorsAt` gives their union.
 
-\[
-\operatorname{IsAncestor}_\beta(p,q)
-\iff \operatorname{IsDescendant}_\beta(q,p),
-\qquad
-\operatorname{generation}(p.2)
-=\operatorname{generation}(q.2)+\operatorname{generationAfter}(q.2,p.2).
-\]
-
-* `IsAncestor β p q` is defined by `IsDescendant β q p`.
-* `isAncestor_iff_isDescendant` states
-  `IsAncestor β p q ↔ IsDescendant β q p`.
-* `isAncestor_refl` and `isAncestor_trans` give reflexivity and transitivity
-  of `IsAncestor`.
-* `fst_eq_of_isAncestor` gives `q.1 = p.1` when `IsAncestor β p q`.
-* `generation_eq_generation_add_of_isAncestor` gives
-  `generation p.2 = generation q.2 + generationAfter q.2 p.2`.
-* `ancestors β p` is `{q | IsAncestor β p q}`; `ancestorsAt β p k` adds
-  `generationAfter q.2 p.2 = k`.
-* `mem_ancestors_iff` and `mem_ancestorsAt_iff` characterize membership in
-  these two sets.
-* `mem_ancestors_of_mem_ancestorsAt` and
-  `generationAfter_of_mem_ancestorsAt` project the defining conditions.
-* `disjoint_ancestorsAt` states that `ancestorsAt β p k` and
-  `ancestorsAt β p l` are disjoint when `k ≠ l`.
-* `mem_ancestors_iff_exists_mem_ancestorsAt` states
-  `q ∈ ancestors β p ↔ ∃ k, q ∈ ancestorsAt β p k`.
+Realized ancestry tests the suffix starting at the ancestor address. It does
+not require the path from the root to that ancestor to be present. Structural
+ancestry alone therefore implies realized ancestry only with an additional
+survival condition, as specified by the equivalences above.
 -/
 
 @[expose] public section
@@ -68,13 +48,13 @@ open _root_.BranchProc.Combinatorics.UlamHarris
 
 variable {Root α Mark Position : Type*}
 
-/-- `q` is an ancestor of `p` when `p` is a descendant of `q`. The relation is the converse of
-`IsDescendant`, kept as its own name because the statements about ancestors read the other way. -/
+/-- `p` is an ancestor of `q` along the present edges of the step field.
+Both ancestry predicates use the traversal order `(ancestor, descendant)`. -/
 def IsAncestor (β : RootIndexed.BranchingWalk Root α Mark Position) (p q : RootIndexed.TreeNode Root α) : Prop :=
-  IsDescendant β q p
+  IsDescendant β p q
 
 theorem isAncestor_iff_isDescendant (β : RootIndexed.BranchingWalk Root α Mark Position)
-    (p q : RootIndexed.TreeNode Root α) : IsAncestor β p q ↔ IsDescendant β q p := Iff.rfl
+    (p q : RootIndexed.TreeNode Root α) : IsAncestor β p q ↔ IsDescendant β p q := Iff.rfl
 
 /-- Every particle is an ancestor of itself. -/
 theorem isAncestor_refl (β : RootIndexed.BranchingWalk Root α Mark Position) (p : RootIndexed.TreeNode Root α) :
@@ -84,13 +64,12 @@ theorem isAncestor_refl (β : RootIndexed.BranchingWalk Root α Mark Position) (
 /-- An ancestor sits at the same root as the particle it is an ancestor of. -/
 theorem fst_eq_of_isAncestor (β : RootIndexed.BranchingWalk Root α Mark Position)
     {p q : RootIndexed.TreeNode Root α} (h : IsAncestor β p q) : q.1 = p.1 :=
-  (fst_eq_of_isDescendant β h).symm
+  fst_eq_of_isDescendant β h
 
-/-- An ancestor's generation is the generation of the descendant minus the generations between them,
-read the other way round from `generation_eq_generation_add_of_isDescendant`. -/
+/-- The descendant generation is the ancestor generation plus the suffix length. -/
 theorem generation_eq_generation_add_of_isAncestor (β : RootIndexed.BranchingWalk Root α Mark Position)
     {p q : RootIndexed.TreeNode Root α} (h : IsAncestor β p q) :
-    generation p.2 = generation q.2 + generationAfter q.2 p.2 :=
+    generation q.2 = generation p.2 + generationAfter p.2 q.2 :=
   generation_eq_generation_add_of_isDescendant β h
 
 /-- Ancestors compose: an ancestor of an ancestor is an ancestor, which is what makes the ancestors
@@ -98,12 +77,52 @@ of a particle a chain. -/
 theorem isAncestor_trans (β : RootIndexed.BranchingWalk Root α Mark Position)
     {p q r : RootIndexed.TreeNode Root α} (hpq : IsAncestor β p q) (hqr : IsAncestor β q r) :
     IsAncestor β p r :=
-  isDescendant_trans β hqr hpq
+  isDescendant_trans β hpq hqr
+
+/-- Realized ancestry always gives structural ancestry. -/
+theorem IsAncestor.structural (β : RootIndexed.BranchingWalk Root α Mark Position)
+    {p q : RootIndexed.TreeNode Root α} (h : IsAncestor β p q) :
+    RootIndexed.IsAncestor p q := by
+  obtain ⟨t, rfl, _⟩ := h
+  exact ⟨rfl, ⟨t, rfl⟩⟩
+
+/-- The structural suffix must consist entirely of present edges. -/
+theorem isAncestor_iff_structural_and_surviveAlong
+    (β : RootIndexed.BranchingWalk Root α Mark Position) (p q : RootIndexed.TreeNode Root α) :
+    IsAncestor β p q ↔ RootIndexed.IsAncestor p q ∧
+      surviveAlong (β.step p.1) p.2 (q.2.drop p.2.length) := by
+  constructor
+  · intro h
+    refine ⟨h.structural β, ?_⟩
+    obtain ⟨t, rfl, hs⟩ := h
+    simpa using hs
+  · rintro ⟨⟨hr, t, ht⟩, hs⟩
+    have hq : q = (p.1, p.2 ++ t) := Prod.ext hr.symm ht.symm
+    subst q
+    exact ⟨t, rfl, by simpa using hs⟩
+
+/-- A surviving descendant makes every structural suffix a realized path. -/
+theorem isAncestor_of_structural_of_mem_survivingParticles
+    (β : RootIndexed.BranchingWalk Root α Mark Position)
+    {p q : RootIndexed.TreeNode Root α} (h : RootIndexed.IsAncestor p q)
+    (hq : q ∈ survivingParticles β) : IsAncestor β p q := by
+  obtain ⟨hr, t, ht⟩ := h
+  have heq : q = (p.1, p.2 ++ t) := Prod.ext hr.symm ht.symm
+  subst q
+  have hs := (mem_survivingParticles_iff_surviveAlong β p.1 (p.2 ++ t)).mp hq
+  exact ⟨t, rfl, by simpa using ((surviveAlong_append (β.step p.1) [] p.2 t).mp hs).2⟩
+
+/-- On a surviving descendant, realized and structural ancestry coincide. -/
+theorem isAncestor_iff_structural_of_mem_survivingParticles
+    (β : RootIndexed.BranchingWalk Root α Mark Position)
+    {p q : RootIndexed.TreeNode Root α} (hq : q ∈ survivingParticles β) :
+    IsAncestor β p q ↔ RootIndexed.IsAncestor p q :=
+  ⟨fun h => h.structural β, fun h => isAncestor_of_structural_of_mem_survivingParticles β h hq⟩
 
 /-- The ancestors of a particle: the particles of which it is a descendant. -/
 def ancestors (β : RootIndexed.BranchingWalk Root α Mark Position) (p : RootIndexed.TreeNode Root α) :
     Set (RootIndexed.TreeNode Root α) :=
-  {q | IsAncestor β p q}
+  {q | IsAncestor β q p}
 
 @[simp] theorem mem_ancestors_iff (β : RootIndexed.BranchingWalk Root α Mark Position)
     (p q : RootIndexed.TreeNode Root α) : q ∈ ancestors β p ↔ IsDescendant β q p := Iff.rfl
@@ -111,11 +130,11 @@ def ancestors (β : RootIndexed.BranchingWalk Root α Mark Position) (p : RootIn
 /-- The ancestors of a particle exactly `k` generations above it. -/
 def ancestorsAt (β : RootIndexed.BranchingWalk Root α Mark Position) (p : RootIndexed.TreeNode Root α) (k : ℕ) :
     Set (RootIndexed.TreeNode Root α) :=
-  {q | IsAncestor β p q ∧ generationAfter q.2 p.2 = k}
+  {q | IsAncestor β q p ∧ generationAfter q.2 p.2 = k}
 
 @[simp] theorem mem_ancestorsAt_iff (β : RootIndexed.BranchingWalk Root α Mark Position)
     (p : RootIndexed.TreeNode Root α) (k : ℕ) (q : RootIndexed.TreeNode Root α) :
-    q ∈ ancestorsAt β p k ↔ IsAncestor β p q ∧ generationAfter q.2 p.2 = k :=
+    q ∈ ancestorsAt β p k ↔ IsAncestor β q p ∧ generationAfter q.2 p.2 = k :=
   Iff.rfl
 
 /-- A distance slice consists of ancestors. -/
