@@ -1,5 +1,7 @@
 module
+import all BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.Diameter.Lemmas.Growth
 import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.FailureCost
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.Threshold
 
 open BranchProc.Combinatorics.Branching
 open BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
@@ -92,6 +94,40 @@ example (i : Fin 2) : infiniteOffspringTransition (fun _ => 0) mixed mixed_good 
     (by norm_num [Fin.sum_univ_two]) i
   simpa using h
 
+-- Only the parent at zero is below the threshold. Its two tied children fill
+-- capacity, although the other parent and its child are strictly above zero.
+example :
+    ((Finset.univ.filter fun i => infiniteOffspringTransition
+      (fun j : Fin 2 => if j = 0 then 0 else 100) mixed mixed_good i ≤ 0).card : ℕ∞) = 2 := by
+  classical
+  have h := infiniteOffspringTransition_count_bounded_children_ge
+    (fun j : Fin 2 => if j = 0 then 0 else 100) mixed mixed_good
+    (fun j => if j = 0 then {0,1} else ∅) 0
+    (by
+      intro j k hk
+      by_cases hj : j = 0
+      · have hk' : k = 0 ∨ k = 1 := by
+          simpa only [hj,ite_true,Finset.mem_insert,Finset.mem_singleton] using hk
+        rcases hk' with rfl | rfl <;> simp [mixed,hj,twoZero,survive]
+      · simp only [hj,ite_false,Finset.notMem_empty] at hk)
+    (by
+      intro j k hk
+      by_cases hj : j = 0
+      · have hk' : k = 0 ∨ k = 1 := by
+          simpa only [hj,ite_true,Finset.mem_insert,Finset.mem_singleton] using hk
+        rcases hk' with rfl | rfl <;> simp [mixed,hj,twoZero,value']
+      · simp only [hj,ite_false,Finset.notMem_empty] at hk)
+  have hlow := h
+  norm_num [Fin.sum_univ_two] at hlow
+  apply le_antisymm
+  · exact ENat.natCast_le_natCast.mpr ((Finset.card_filter_le _ _).trans_eq (Finset.card_fin 2))
+  · exact ENat.natCast_le_natCast.mpr hlow
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.sum_card_le_encard_infiniteOffspringCandidates_below
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.infiniteOffspringTransition_encard_filter_eq_min
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.infiniteOffspringTransition_count_bounded_children_ge
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.infiniteOffspringTransition_count_below_growth
+
 #print axioms BranchProc.Combinatorics.Selection.NSelection.IsFirstNBy.value_le_of_le_encard
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.infiniteOffspringTransition_le_of_bounded_children
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.transition_le_add_insufficientOffspringCost
@@ -102,3 +138,5 @@ example (i : Fin 2) : infiniteOffspringTransition (fun _ => 0) mixed mixed_good 
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.binaryOffspringLaw_integral_childCount
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.exists_eventually_event_integral_mark_pos_le_exp
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.integral_diameterCountDeficit_oneStep_le
