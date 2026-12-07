@@ -1,7 +1,8 @@
 module
-import all BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.Diameter.Lemmas.Growth
+import all BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.Growth.Lemmas.OneStep
 import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.FailureCost
 import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.Threshold
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.Growth
 
 open BranchProc.Combinatorics.Branching
 open BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
@@ -123,6 +124,32 @@ example :
   · exact ENat.natCast_le_natCast.mpr ((Finset.card_filter_le _ _).trans_eq (Finset.card_fin 2))
   · exact ENat.natCast_le_natCast.mpr hlow
 
+-- This law has two zero children and total weight two, so boundary
+-- normalization is deliberately absent. The growth theorem still applies.
+example (n : ℕ) :
+    generationEnvironmentLaw (Measure.dirac twoZero) 2 {ω | ∃ i,
+      (0 : ℝ) + ∑ t ∈ Finset.range n,
+        max 0 (infiniteOffspringBatchSlotZeroNorm (by norm_num : 0 < 2) (ω t)) <
+          measurableRepairedInfiniteOffspringRun n
+            ((fun j : Fin 2 => if j = 0 then 0 else 100),ω) i} ≤
+      ENNReal.ofReal (4 * (1/2 : ℝ)^n) := by
+  have hf : ∀ᵐ ξ ∂Measure.dirac twoZero, totalChildWeight ξ ≠ ∞ := by
+    rw [ae_dirac_eq]
+    apply finite_weight
+    intro j hj
+    simp [twoZero,show ¬j < 2 by omega]
+  have hzero : ∀ᵐ ξ ∂Measure.dirac twoZero, survive ξ 0 := by
+    rw [ae_dirac_eq]
+    norm_num [twoZero,survive]
+  have h := infiniteOffspringRun_measure_above_growth_threshold_le (by norm_num : 2 ≤ 2)
+    (Measure.dirac twoZero) hf hzero
+    (fun j : Fin 2 => if j = 0 then 0 else 100) 0 0
+    (by exact ⟨0,by norm_num⟩) n
+  have hp : (Measure.dirac twoZero).real {ξ : Step ℕ ℝ | survive ξ 1 ∧ value' ξ 1 ≤ (0 : ℝ)} = 1 := by
+    norm_num [Measure.real,Measure.dirac_apply,twoZero,survive,value']
+  norm_num [hp] at h ⊢
+  exact h
+
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.sum_card_le_encard_infiniteOffspringCandidates_below
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.infiniteOffspringTransition_encard_filter_eq_min
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.infiniteOffspringTransition_count_bounded_children_ge
@@ -139,4 +166,6 @@ example :
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.binaryOffspringLaw_integral_childCount
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.exists_eventually_event_integral_mark_pos_le_exp
 
-#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.integral_diameterCountDeficit_oneStep_le
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.integral_reciprocalCountDeficit_oneStep_le
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.infiniteOffspringRun_measure_above_growth_threshold_le
