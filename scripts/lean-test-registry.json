@@ -2823,6 +2823,12 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.selectedPopulationRankRoots_image_eq_of_card"
       ]
     },
+    "BranchingProcessTest/Selection/InfiniteOffspringDiameter.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.exists_infiniteOffspringRun_diameter_tail_bound"
+      ]
+    },
     "BranchingProcessTest/Selection/InfiniteOffspringEndpointMoment.lean": {
       "category": "required",
       "declarations": [
