@@ -14,6 +14,7 @@ public import BranchProc.Probability.Process.Path.Skorokhod.Corridor.Segment
 public import BranchProc.Topology.Cadlag.Skorokhod.Corridor.Endpoint
 public import Mathlib.Probability.CDF
 
+import BranchProc.Probability.Process.Stable.PathLaw.FullProcess
 import BranchProc.Probability.Process.Stable.FiniteDimensional
 public import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.Basic
 public import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.Corridor
@@ -28,6 +29,11 @@ namespace BranchProc
 # Stable escape rates on càdlàg path laws
 
 ## Public declarations
+
+- `BranchProc.ProbabilityTheory.HasStableProcessEscapeRate.centeredCorridor`:
+  under two-sided stable mass, a unit path law's range escape rate is also
+  its centered-corridor rate. The full-time process is constructed by the
+  existing iid block concatenation, not required as an additional witness.
 
 - `BranchProc.ProbabilityTheory.IsStableLevyProcess.exists_jointCorridorEscapeRate`:
   under two-sided stable mass, centered and range rates share one negative constant.
@@ -482,6 +488,23 @@ theorem IsStableLevyProcess.exists_jointCorridorEscapeRate
     (hRange.tendsto_stableRangeLogRate_of_isStableLevyProcess hY) (hEC ▸ hbaseE)
   subst D
   exact ⟨C, hC, hEscape, hRange⟩
+
+theorem HasStableProcessEscapeRate.centeredCorridor
+    {α C : ℝ} {μ : Measure ℝ} {P : Measure (CadlagPath unitInterval ℝ)}
+    [IsProbabilityMeasure P] (h : HasStableProcessEscapeRate α μ P C)
+    (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
+    HasStableCenteredCorridorEscapeRate α μ P C := by
+  let hY := iidUnitPathBlockProcess_isStableLevyProcess h.1
+  obtain ⟨D,hD,hcent,hRange⟩ := hY.exists_jointCorridorEscapeRate hcdf
+  have heq : hY.unitIntervalPathLaw = (⟨P,inferInstance⟩ : ProbabilityMeasure _) :=
+    iidUnitPathBlockProcess_isStableLevyProcess_unitIntervalPathLaw_eq h.1
+  have hcent' : HasStableCenteredCorridorEscapeRate α μ P D := by
+    simpa only [heq, ProbabilityMeasure.coe_mk] using hcent
+  have hRange' : HasStableProcessEscapeRate α μ P D := by
+    simpa only [heq, ProbabilityMeasure.coe_mk] using hRange
+  have hDC : D = C := tendsto_nhds_unique hRange'.2.tendsto h.2.tendsto
+  simpa only [hDC] using hcent'
+
 
 end ProbabilityTheory
 

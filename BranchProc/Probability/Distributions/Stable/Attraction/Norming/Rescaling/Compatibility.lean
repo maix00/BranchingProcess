@@ -305,39 +305,13 @@ theorem IsInDomainOfAttractionAlong.exists_stableNorming_rescaling
   have hlimit' : IsAlphaStable α
       (limit.map fun x => factor⁻¹ * x) :=
     hlimit.map_mul factor⁻¹ (ne_of_gt (inv_pos.mpr hfactor))
-  haveI : IsProbabilityMeasure (limit.map fun x => factor⁻¹ * x) :=
-    hlimit'.isProbabilityMeasure
-  have hrescaled := h.rescale factor⁻¹ (inv_pos.mpr hfactor)
-  have hrescaledScaleEq : (fun n => (factor⁻¹)⁻¹ * scale n) =ᶠ[atTop]
-      fun n => factor * scale n := by
-    filter_upwards [] with n
-    simp
-  have hrescaledScale : TendstoInDistribution
-      (fun n => normalizedIidSum (fun k => (factor⁻¹)⁻¹ * scale k) center n)
-      atTop id (fun _ => iidSequenceLaw ν)
-      (limit.map fun x => factor⁻¹ * x) := by
-    exact hrescaled.2
-  have hnormalizedAemeasurable : ∀ n,
-      AEMeasurable (normalizedIidSum normalizedScale center n)
-        (iidSequenceLaw ν) := by
-    intro n
-    exact (normalizedIidSum_measurable normalizedScale center n).aemeasurable
-  have hnormalizedConvergence : TendstoInDistribution
-      (normalizedIidSum normalizedScale center) atTop id
-      (fun _ => iidSequenceLaw ν) (limit.map fun x => factor⁻¹ * x) := by
-    apply BranchProc.MeasureTheory.TendstoInDistribution.congr_eventually (h := hrescaledScale) ?_ hnormalizedAemeasurable
-    filter_upwards [hnormalizedEq, hrescaledScaleEq] with n hnorm hrescale
-    filter_upwards [] with ω
-    simp only [normalizedIidSum]
-    rw [hnorm, hrescale]
   have hmap : IsProbabilityMeasure (limit.map fun x => factor⁻¹ * x) :=
     hlimit'.isProbabilityMeasure
   have hdomain : @IsInDomainOfAttractionAlong ν
-      (limit.map fun x => factor⁻¹ * x) inferInstance hmap normalizedScale center :=
-    ⟨by
-      filter_upwards [eventually_atTop.2 ⟨N, fun n hn => hn⟩] with n hn
-      simpa [normalizedScale, hn] using mul_pos hfactor (hN n hn),
-      hnormalizedConvergence⟩
+      (limit.map fun x => factor⁻¹ * x) inferInstance hmap normalizedScale center := by
+    apply (h.rescale factor⁻¹ (inv_pos.mpr hfactor)).congr_normalization
+    filter_upwards [hnormalizedEq] with n hn
+    simpa only [inv_inv] using hn.symm
   exact ⟨c, hc, normalizedScale, hnorming, hnormalizedEq,
     hmap, hlimit', hdomain⟩
 

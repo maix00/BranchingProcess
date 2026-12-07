@@ -1931,6 +1931,23 @@
         "BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_pos_tendsto_log_norm_charFun_and_norm_defect"
       ]
     },
+    "BranchingProcessTest/Stable/Attraction/ExactRoots.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.Asymptotics.tendsto_sInf_pos_fiber_zero_of_tendsto_zero_right",
+        "BranchProc.ProbabilityTheory.continuousOn_truncatedSecondMoment",
+        "BranchProc.ProbabilityTheory.tendsto_truncatedSecondMoment_div_sq_zero",
+        "BranchProc.ProbabilityTheory.truncatedSecondMoment_pos_iff",
+        "BranchProc.ProbabilityTheory.stableScaleTime_tendsto_atTop_zero_right",
+        "BranchProc.ProbabilityTheory.continuousOn_stableScaleTime_pos",
+        "BranchProc.ProbabilityTheory.gaussianReal_sInf_scaleTime_fiber_tendsto_zero",
+        "BranchProc.ProbabilityTheory.not_gaussianReal_attraction_along_sInf_scaleTime_fiber",
+        "BranchProc.ProbabilityTheory.IsInDomainOfAttractionAlong.exists_unitClock_attraction",
+        "BranchProc.ProbabilityTheory.HasStableProcessEscapeRate.centeredCorridor",
+        "BranchProc.ProbabilityTheory.IsStableLevyProcess.tendsto_log_fullCorridor_div_time",
+        "BranchProc.ProbabilityTheory.IsStableLevyProcess.tendsto_log_closedCorridor_div_time"
+      ]
+    },
     "BranchingProcessTest/Stable/Attraction/NormingTail.lean": {
       "category": "required",
       "declarations": [
