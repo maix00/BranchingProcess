@@ -176,8 +176,8 @@ and affine callers reuse these declarations, without aliases.
 the additive state kernel under almost surely finite exponential family weight.
 Normalization implies this premise but is not required by the bridge itself.
 The canonical optional-line normal-subtree theorem remains the sole conditional
-law interface. This observation bridge does not yet prove Mallein v2 Lemma 3.4's
-conditional second-moment bound or its marked entrance estimate.
+law interface. The subsequent countable-index marked MRCA and entrance estimates reuse this
+bridge; `Spine/Barrier/StableLower.lean` assembles the actual survival lower bound.
 
 ## Full spinal events and actual count partitions
 
@@ -360,3 +360,26 @@ identifies its real mean; the old private mean-transport proof is removed.
 The generic threshold-value implication
 belongs to `NSelection/Mechanism/Infinite/ThresholdCount` and also replaces
 the former special-case upper comparison in the existing transition norm proof.
+
+## Stable selected speeds and the original increment clock
+
+`Selection/NSelection/Stable/Speed.lean` is the principal two-sided public entry.
+`LowerSpeed` combines the actual endpoint bound with its first-moment mean;
+`UpperSpeed` uses the same clipped restart and the exponential bounded-subfamily
+failure cost. It requires only the leftmost positive first moment, not the
+source extremal-child square moment. The public StepLaw accepts arbitrary
+countable original child slots; its ranked realization uses natural slots.
+`Lemmas/` holds only the logarithmic-capacity specialization, deadline budget,
+absorbed-window witnesses, failure-law transfer and deterministic remainder.
+These helpers reuse the existing causal window construction, ranked-row law,
+ordinary subtree law and stopped cycle; they define no alternative model law.
+
+`Spine/Barrier/StableBounds` and `StableClock` combine the existing lower and
+upper estimates using common clock/escape constants, for arbitrary countable
+child slots. `Population/Processes/StepSelection/Growth` observes the actual
+selected population, reusing the existing normalized bounded-offspring limit;
+its public result does not expose binary encoding. `Step/Ordering/Spine` owns
+preservation of the full relative-weight tail integral. `StableScaleTime`
+owns the general quadratic upper bound for a divergent truncated-moment clock.
+The published/source proof route remains independent in Research. Printed-clock
+calibration is not silently assumed by the original-increment-clock entry.

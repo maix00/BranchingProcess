@@ -2879,6 +2879,27 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.binaryOffspringLaw_integral_childCount",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.exists_eventually_event_integral_mark_pos_le_exp"
       ]
+    },
+    "BranchingProcessTest/Branching/Selection/NSelection/StableSpeed.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.StableScaleTime.exists_eventually_le_square",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.exists_bounded_supercritical_growth",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Barrier.exists_eventually_survival_bounds",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Barrier.exists_eventually_largeTime_survival_bounds",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.measure_endpoint_excess_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.integral_negative_endpoint_le_log",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.speed_ge_of_endpoint_probability",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.mean_mark_div_mean_duration_le_slope_add_failure_cost",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.relativeSpinalWeight_tail_integral_sortedPotentialImage",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.noCrossing",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.measurableSet_noCrossing",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_stretchedExponential_noCrossing_bound",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_polynomial_selected_endpoint_bound",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_speeds_with_lower_rawClock_rate",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_speeds_with_upper_rawClock_rate",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_speeds_with_rawClock_limit"
+      ]
     }
   }
 }
