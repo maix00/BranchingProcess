@@ -1897,6 +1897,15 @@
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.HorizontalTube.EndpointWindow.horizontalTubeProbability_ge_pow_endpointWindows"
       ]
     },
+    "BranchingProcessTest/Stable/Attraction/ClockComparison.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.strictStable_normalized_sum_law",
+        "BranchProc.ProbabilityTheory.strictStable_self_attraction",
+        "BranchProc.ProbabilityTheory.clock_ratio_of_scale_ratio",
+        "BranchProc.ProbabilityTheory.clock_ratio_of_common_norming"
+      ]
+    },
     "BranchingProcessTest/Stable/Attraction/Block.lean": {
       "category": "required",
       "declarations": [
