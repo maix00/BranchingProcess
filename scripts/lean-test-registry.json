@@ -2646,7 +2646,11 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationPositionsByRank_law_sorted",
         "BranchProc.Combinatorics.Selection.NSelection.valueAtRankBy?_getD_zero",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationEndpointWithParameter_eq_rankZero",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_sorted"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_sorted",
+        "BranchProc.Combinatorics.Selection.NSelection.isFirstNBy_of_finite_sublevel",
+        "BranchProc.Combinatorics.Selection.NSelection.measurable_selectFirstNFromSetTotalized_of_measurable_capacity",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalizedWithAdaptedCapacity_adapted",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPositionComparisonWithCapacityThroughHorizon_ae"
       ]
     },
     "BranchingProcessTest/Branching/NoncenteredEndpointSpeed.lean": {

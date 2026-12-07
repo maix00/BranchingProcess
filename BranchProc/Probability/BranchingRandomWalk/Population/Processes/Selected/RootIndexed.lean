@@ -26,6 +26,10 @@ namespace BranchProc
 - `selectedPopulationTotalizedWithCapacity_card_le` and
   `selectedPopulationTotalizedWithCapacity_adapted`: $|P_k|\le N_k$ and
   measurability with respect to the generation-$k$ filtration.
+- `selectedPopulationTotalizedWithAdaptedCapacity_adapted`: a schedule whose
+  capacity at generation $k$ is measurable with respect to that generation's
+  filtration yields an adapted population by evaluating the same recursion
+  samplewise. It may depend on the observed children.
 - `selectedPopulationTotalizedWithCapacity_succ_subset` and
   `selectedPopulationTotalizedWithCapacity_depth`: selected children lie in the
   candidate set and have the correct generation.
@@ -188,6 +192,51 @@ theorem selectedPopulationTotalizedWithCapacity_adapted
         (fun ω => Combinatorics.Branching.Population.childrenAtGeneration n
           (selectedPopulationTotalizedWithCapacity capacity roots initial d φ n ω) ω)
         hcandidates
+
+/-- Evaluating the deterministic recursion at an adapted capacity schedule gives
+an adapted selected population without a second recursive definition. -/
+theorem selectedPopulationTotalizedWithAdaptedCapacity_adapted
+    [MeasurableSpace (RootIndexed.TreeNode Root α)]
+    [Countable (RootIndexed.TreeNode Root α)]
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
+    [MeasurableSpace Mark] [MeasurableSpace Position]
+    [AddCommMonoid Position] [MeasurableAdd₂ Position]
+    [MeasurableSpace Value] [TopologicalSpace Value]
+    [OpensMeasurableSpace Value] [SecondCountableTopology Value]
+    [OrderClosedTopology Value] [MeasurableEq Value]
+    (capacity : ℕ → StepField Root α Mark → ℕ)
+    (hcapacity : ∀ n, Measurable[stepFiltration (Root := Root) (α := α) (X := Mark) n] (capacity n))
+    (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (hd : Measurable d)
+    (φ : Position → Value) (hφ : Measurable φ) :
+    ∀ n, Measurable[stepFiltration (Root := Root) (α := α) (X := Mark) n]
+      (fun ω => selectedPopulationTotalizedWithCapacity (fun k => capacity k ω)
+        roots initial d φ n ω) := by
+  intro n
+  induction n with
+  | zero => exact measurable_const
+  | succ n ih =>
+    let P := fun ω => selectedPopulationTotalizedWithCapacity (fun k => capacity k ω)
+      roots initial d φ n ω
+    have hcandidates := childrenAtGeneration_measurable n P ih
+    let _ : MeasurableSpace (StepField Root α Mark) :=
+      stepFiltration (Root := Root) (α := α) (X := Mark) (n + 1)
+    have hs := measurable_selectFirstNFromSetTotalized_of_measurable_capacity
+      (capacity (n + 1)) (hcapacity (n + 1))
+      (observedPositionAtGeneration initial d φ (n + 1))
+      (fun ω => Combinatorics.Branching.Population.childrenAtGeneration n (P ω) ω)
+      hcandidates (fun p q => by
+        apply measurable_valueKey_lt
+        intro r
+        exact hφ.comp (positionAtGeneration_measurable initial d hd (n + 1) r.1 r.2))
+    convert hs using 1
+    funext ω
+    rw [selectedPopulationTotalizedWithCapacity]
+    apply selectFirstNFromSetTotalized_congr
+    · rfl
+    · intro p hp
+      rfl
 
 /-- Every generation respects capacity when the initial population does.
 The empty fallback off the admissible domain also satisfies this bound. -/

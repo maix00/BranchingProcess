@@ -55,6 +55,9 @@ on particle labels and observed values.
   the value keys, then
   `IsFirstNBy N value C S` implies
   `IsFirstNBy N imageValue (f '' C) (S.image f)`.
+- `BranchProc.Combinatorics.Selection.NSelection.isFirstNBy_of_finite_sublevel`:
+  a finite value sublevel is a first segment of its actual cardinality,
+  including when that cardinality is zero.
 - `BranchProc.Combinatorics.Selection.NSelection.IsFirstNBy.unique`: two
   first-$N$ segments for the same key and candidates are equal.
 - `BranchProc.Combinatorics.Selection.NSelection.IsFirstNBy.mem_iff_ncard_lt`
@@ -472,6 +475,26 @@ theorem filter_card_le_filter_of_isFirstNBy
           hfinite.mem_toFinset.mpr (hretained hq))
     · rw [hselected.card_infinite hinfinite]
       exact hfilteredCard
+
+/-- A finite value sublevel is precisely the first segment of its actual cardinality. -/
+theorem isFirstNBy_of_finite_sublevel [LinearOrder ι] [LinearOrder Value] (value : ι → Value) (candidates : Set ι)
+    (a : Value) (hfinite : {q | q ∈ candidates ∧ value q ≤ a}.Finite) :
+    IsFirstNBy hfinite.toFinset.card value candidates hfinite.toFinset := by
+  classical
+  have hsubset : ↑hfinite.toFinset ⊆ candidates := fun p hp =>
+    (hfinite.mem_toFinset.mp hp).1
+  refine ⟨hsubset, ?_, fun _ => rfl, ?_⟩
+  · intro hc
+    rw [min_eq_left]
+    apply Finset.card_le_card
+    intro p hp
+    exact hc.mem_toFinset.mpr (hsubset hp)
+  · intro p hp q hq hkey
+    apply hfinite.mem_toFinset.mpr
+    refine ⟨hq, ?_⟩
+    have hval : value q ≤ value p :=
+      (Prod.Lex.le_iff.mp hkey.le).elim le_of_lt (fun h => h.1.le)
+    exact hval.trans (hfinite.mem_toFinset.mp hp).2
 
 end Combinatorics.Selection.NSelection
 

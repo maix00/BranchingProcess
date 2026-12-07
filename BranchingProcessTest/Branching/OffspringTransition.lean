@@ -328,3 +328,8 @@ example :
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.endpointTrajectoryLaw_sorted
 
 end BranchingProcessTest.OffspringTransition
+
+#print axioms BranchProc.Combinatorics.Selection.NSelection.isFirstNBy_of_finite_sublevel
+#print axioms BranchProc.Combinatorics.Selection.NSelection.measurable_selectFirstNFromSetTotalized_of_measurable_capacity
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalizedWithAdaptedCapacity_adapted
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPositionComparisonWithCapacityThroughHorizon_ae
