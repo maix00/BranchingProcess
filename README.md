@@ -110,8 +110,14 @@ supercritical offspring, the original weighted reproductive tail and the
 one-sided leftmost first moment. No extremal-child second moment is required.
 Here κ_X(R)=R²/E[X²;|X|≤R] uses the tilted original increment law; K is
 identified by that clock and the stable escape law. This is not a joint
-population/time L¹ limit. Identification with the printed limiting-law clock
-remains a separate, unresolved source-normalization question.
+population/time L¹ limit. The literal all-positive exact-root infimum in
+Mallein (1.7) is refuted as a normalizer even for every nondegenerate Gaussian
+law: it tends to zero. The [unit original-clock construction](BranchProc/Probability/Distributions/Stable/Attraction/Norming/Rescaling/UnitClock.lean)
+provides the corrected diverging norming and rescales the limiting stable law
+consistently. The [large-time corridor rates](BranchProc/Probability/Process/Stable/SmallDeviation/EscapeRate/LongTime.lean)
+identify the corresponding positive escape constant, including closed boundaries
+and terminal time, without a boundary-null assumption. This correction is not
+claimed equivalent to the literal printed root convention.
 
 ## Related work
 

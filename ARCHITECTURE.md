@@ -392,3 +392,17 @@ threshold inverse, proves its asymptotic uniqueness, and compares clocks via
 common norming constants. It does not identify all-positive exact-root infima
 with the tail inverse or infer original-increment attraction from the limiting
 law's own norming.
+
+`Moments/Truncated/SmallCutoff` proves local continuity, exact positivity and
+V(r)/r² → 0 without a global second moment or atomlessness for the last limit.
+`Stable/Attraction/Norming/SmallCutoff`, the general positive-fiber inverse
+lemma and `Stable/Gaussian/Norming` prove the literal Gaussian small-root
+obstruction. `Rescaling/UnitClock` uses existing normalization change and tail
+inversion for all stable indices, preserving the zero-threshold distribution
+value while scaling the reference law. The arbitrary-centering α < 2 result
+remains available and now reuses general eventual-normalization transport.
+
+`EscapeRate/PathLaw/Transfer` constructs the existing iid concatenation when
+turning a range rate into a centered rate. `EscapeRate/LongTime` then gives
+physical-time open and closed corridor rates from that same unit path law;
+width squeeze handles closed boundaries without assuming their probability zero.
