@@ -420,7 +420,7 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_markedStateTreePathPayoff_tsum_le_exp_mul_totalWeight",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_spineSibling_expWeight_sum_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.tsum_sibling_le_mul_tsum",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.setLIntegral_immigrationAddressContinuation_le",
+        "BranchProc.ProbabilityTheory.BranchingProcess.Spine.LocalBias.setLIntegral_immigrationAddressContinuation_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.markedCorridorEvent",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.blockPartialSum_eq_blockSum",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurableSet_markedCorridorWindow",
