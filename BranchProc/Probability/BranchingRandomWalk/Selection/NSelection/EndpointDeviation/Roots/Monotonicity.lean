@@ -267,7 +267,9 @@ theorem RootIndexed.measure_selectedPopulationEndpointBelow_mono_roots
     have hleft : RootIndexed.StepField.left =
         (RootIndexed.StepField.reindex Sum.inl :
           RootIndexed.StepField (Root ⊕ Root) α ℝ → RootIndexed.StepField Root α ℝ) := rfl
-    simpa only [P, μRoot, RootIndexed.restartedRealPositionNSelectedBRWField, hleft] using
+    simpa only [P, μRoot, RootIndexed.restartedRealPositionNSelectedBRWField,
+      RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity,
+      RootIndexed.selectedPopulationTotalized, hleft] using
       (RootIndexed.rankInstalledField_causalPopulation_measurable_law
         μ N supersetBRWRoots initialPosition id measurable_id id measurable_id
         subsetNSelectedBRWPopulation subsetNSelectedBRWPopulationFiniteSlices n)
@@ -318,7 +320,9 @@ theorem RootIndexed.measure_selectedPopulationEndpointBelow_mono_roots
           q.1 q.2 ≤ threshold := ⟨q, hq, hqx⟩
     simpa [supersetNSelectedBRWField, RootIndexed.restartedRealPositionNSelectedBRWPopulation,
       RootIndexed.restartedRealPositionNSelectedBRWField,
-      RootIndexed.selectedPopulationEndpointBelow, hsubsetNSelectedBRWPopulationEq] using hsupersetNSelectedBRWEvent
+      RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity,
+      RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity,
+      RootIndexed.selectedPopulationTotalized, RootIndexed.selectedPopulationEndpointBelow, hsubsetNSelectedBRWPopulationEq] using hsupersetNSelectedBRWEvent
   have heventMeasureLe : P (left ⁻¹'
       RootIndexed.selectedPopulationEndpointBelow (Root := Root) (α := α)
         N subsetBRWRoots initialPosition
@@ -378,7 +382,7 @@ private lemma firstNSelectedPopulation_image_first_ae
   induction n with
   | zero =>
     ext p
-    simp only [small, large, firstNSelectedPopulation, RootIndexed.selectedPopulationTotalized,
+    simp only [small, large, firstNSelectedPopulation, RootIndexed.selectedPopulationTotalized_zero, RootIndexed.selectedPopulationTotalized_succ,
       Finset.mem_image, RootIndexed.mem_initialPopulation_iff, Finset.mem_range, Finset.mem_univ,
       true_and]
     constructor

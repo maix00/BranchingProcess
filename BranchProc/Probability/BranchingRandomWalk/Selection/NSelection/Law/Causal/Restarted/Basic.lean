@@ -133,11 +133,11 @@ noncomputable def RootIndexed.restartedRealPositionSelectedBRWPopulationSlice
 /-- The finite rank-installed field for a restarted selected population.  The
 first-`N` population uses the totalized selector, so this construction is defined even
 on raw fields where a first-`N` segment does not exist. -/
-noncomputable def RootIndexed.restartedRealPositionNSelectedBRWField
+noncomputable def RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity
     {Root α Mark : Type*}
     [DecidableEq (RootIndexed.TreeNode Root α)]
     [LinearOrder (RootIndexed.TreeNode Root α)]
-    (N : ℕ) (roots : Finset Root) (initialPosition : Root → ℝ)
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initialPosition : Root → ℝ)
     (d : Mark → ℝ)
     (selectedBRWPopulation : ℕ → RootIndexed.StepField (Root ⊕ Root) α Mark →
       Finset (RootIndexed.TreeNode Root α)) :
@@ -149,11 +149,39 @@ noncomputable def RootIndexed.restartedRealPositionNSelectedBRWField
     (fun k _ field p => RootIndexed.observedPositionAtGeneration initialPosition d id k
       field p)
     selectedBRWPopulation
-    (fun k _ field => RootIndexed.selectedPopulationTotalized N roots
+    (fun k _ field => RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots
       initialPosition d id k field)
     RootIndexed.StepField.left RootIndexed.StepField.right
 
+/-- Fixed-capacity specialization. -/
+noncomputable def RootIndexed.restartedRealPositionNSelectedBRWField
+    {Root α Mark : Type*}
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    (N : ℕ) (roots : Finset Root) (initialPosition : Root → ℝ)
+    (d : Mark → ℝ)
+    (selectedBRWPopulation : ℕ → RootIndexed.StepField (Root ⊕ Root) α Mark →
+      Finset (RootIndexed.TreeNode Root α)) :
+    ℕ → RootIndexed.StepField (Root ⊕ Root) α Mark →
+      RootIndexed.StepField Root α Mark :=
+  RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity (fun _ => N) roots initialPosition d selectedBRWPopulation
+
 /-- The first-`N` population evaluated on its finite rank-installed field. -/
+noncomputable def RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity
+    {Root α Mark : Type*}
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initialPosition : Root → ℝ)
+    (d : Mark → ℝ)
+    (selectedBRWPopulation : ℕ → RootIndexed.StepField (Root ⊕ Root) α Mark →
+      Finset (RootIndexed.TreeNode Root α))
+    (n : ℕ) (field : RootIndexed.StepField (Root ⊕ Root) α Mark) :
+    Finset (RootIndexed.TreeNode Root α) :=
+  RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initialPosition d id n
+    (RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots initialPosition d
+      selectedBRWPopulation n field)
+
+/-- Fixed-capacity specialization. -/
 noncomputable def RootIndexed.restartedRealPositionNSelectedBRWPopulation
     {Root α Mark : Type*}
     [DecidableEq (RootIndexed.TreeNode Root α)]
@@ -164,9 +192,7 @@ noncomputable def RootIndexed.restartedRealPositionNSelectedBRWPopulation
       Finset (RootIndexed.TreeNode Root α))
     (n : ℕ) (field : RootIndexed.StepField (Root ⊕ Root) α Mark) :
     Finset (RootIndexed.TreeNode Root α) :=
-  RootIndexed.selectedPopulationTotalized N roots initialPosition d id n
-    (RootIndexed.restartedRealPositionNSelectedBRWField N roots initialPosition d
-      selectedBRWPopulation n field)
+  RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity (fun _ => N) roots initialPosition d selectedBRWPopulation n field
 
 end ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
 

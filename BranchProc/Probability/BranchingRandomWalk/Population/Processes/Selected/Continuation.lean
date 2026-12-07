@@ -93,7 +93,7 @@ theorem RootIndexed.selectedPopulationTotalized_eq_image_subtrees
   | zero =>
     rw [Nat.add_zero, ← show Finset.univ.image roots = original n from hcover]
     ext p
-    simp [restarted, RootIndexed.selectedPopulationTotalized, RootIndexed.mem_initialPopulation_iff,
+    simp [restarted, RootIndexed.selectedPopulationTotalized_zero, RootIndexed.selectedPopulationTotalized_succ, RootIndexed.mem_initialPopulation_iff,
       Finset.mem_image, embed]
   | succ k ih =>
     let C := Combinatorics.Branching.Population.childrenAtGeneration k (restarted k) subtrees

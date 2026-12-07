@@ -20,6 +20,10 @@ rank-installed couplings.
 
 ## Public declarations
 
+* `RootIndexed.selectedBRWPopulationTotalizedWithCapacityCausalPopulation` and
+  `RootIndexed.selectedBRWPopulationTotalizedWithCapacityCausalPopulation_finiteSlices`:
+  the finite causal interface for deterministic varying capacity.
+
 The totalized first-\(N\) BRW is a finite causal population, and every
 positive-generation slice obeys the capacity bound:
 
@@ -51,9 +55,9 @@ open _root_.BranchProc.Combinatorics.UlamHarris _root_.BranchProc.Combinatorics.
 open _root_.BranchProc.Combinatorics.Selection.NSelection
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling
 
-/-- The totalized first-N population from a finite set of roots, viewed on
+/-- The totalized population with a deterministic capacity schedule from a finite set of roots, viewed on
 the left half of a two-copy pre-sampled field as a causal population. -/
-noncomputable def RootIndexed.nSelectedBRWPopulationTotalizedCausalPopulation
+noncomputable def RootIndexed.selectedBRWPopulationTotalizedWithCapacityCausalPopulation
     {Root α Mark Position Value : Type*}
     [MeasurableSpace Mark]
     [MeasurableSpace (RootIndexed.TreeNode Root α)]
@@ -65,7 +69,7 @@ noncomputable def RootIndexed.nSelectedBRWPopulationTotalizedCausalPopulation
     [MeasurableSpace Value] [TopologicalSpace Value]
     [OpensMeasurableSpace Value] [SecondCountableTopology Value]
     [OrderClosedTopology Value] [MeasurableEq Value]
-    (N : ℕ) (roots : Finset Root) (initial : Root → Position)
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → Position)
     (d : Mark → Position) (hd : Measurable d)
     (φ : Position → Value) (hφ : Measurable φ) :
     RootIndexed.CausalPopulation
@@ -93,7 +97,7 @@ noncomputable def RootIndexed.nSelectedBRWPopulationTotalizedCausalPopulation
   · intro field
     refine {
       particles := fun n =>
-        ((RootIndexed.selectedPopulationTotalized N roots initial d φ n
+        ((RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initial d φ n
           (RootIndexed.StepField.left field) :
             Finset (RootIndexed.TreeNode Root α)) :
           Set (RootIndexed.TreeNode Root α))
@@ -101,18 +105,18 @@ noncomputable def RootIndexed.nSelectedBRWPopulationTotalizedCausalPopulation
       successor := ?_
     }
     · intro n p hp
-      exact RootIndexed.selectedPopulationTotalized_depth N roots initial d φ n
+      exact RootIndexed.selectedPopulationTotalizedWithCapacity_depth capacity roots initial d φ n
         (RootIndexed.StepField.left field) p hp
     · intro n p hp
-      have hchild := RootIndexed.selectedPopulationTotalized_succ_subset N roots
+      have hchild := RootIndexed.selectedPopulationTotalizedWithCapacity_succ_subset capacity roots
         initial d φ n (RootIndexed.StepField.left field) hp
       rw [Combinatorics.Branching.Population.childrenAtGeneration_eq_offspringAddressSet n
-        (RootIndexed.selectedPopulationTotalized N roots initial d φ n
+        (RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initial d φ n
           (RootIndexed.StepField.left field))
         (RootIndexed.StepField.left field)] at hchild
       · exact hchild
       · intro q hq
-        exact RootIndexed.selectedPopulationTotalized_depth N roots initial d φ n
+        exact RootIndexed.selectedPopulationTotalizedWithCapacity_depth capacity roots initial d φ n
           (RootIndexed.StepField.left field) q hq
   · intro p n
     let _ : MeasurableSpace (RootIndexed.StepField (Root ⊕ Root) α Mark) :=
@@ -120,11 +124,63 @@ noncomputable def RootIndexed.nSelectedBRWPopulationTotalizedCausalPopulation
         (Root := Root ⊕ Root) (α := α) (X := Mark) n
     have hmeas : Measurable[RootIndexed.stepFiltration
         (Root := Root ⊕ Root) (α := α) (X := Mark) n]
-        (fun field => RootIndexed.selectedPopulationTotalized N roots initial
+        (fun field => RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initial
           d φ n (RootIndexed.StepField.left field)) := by
-      exact (RootIndexed.selectedPopulationTotalized_adapted N roots initial d hd
+      exact (RootIndexed.selectedPopulationTotalizedWithCapacity_adapted capacity roots initial d hd
         φ hφ n).comp (leftMeasurable n)
     exact (measurable_finset_iff.mp hmeas p)
+
+/-- The selected BRW with a deterministic capacity schedule has finite slices on every raw field. -/
+theorem RootIndexed.selectedBRWPopulationTotalizedWithCapacityCausalPopulation_finiteSlices
+    {Root α Mark Position Value : Type*}
+    [MeasurableSpace Mark]
+    [MeasurableSpace (RootIndexed.TreeNode Root α)]
+    [Countable (RootIndexed.TreeNode Root α)]
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
+    [MeasurableSpace Position] [AddCommMonoid Position]
+    [MeasurableAdd₂ Position]
+    [MeasurableSpace Value] [TopologicalSpace Value]
+    [OpensMeasurableSpace Value] [SecondCountableTopology Value]
+    [OrderClosedTopology Value] [MeasurableEq Value]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (hd : Measurable d)
+    (φ : Position → Value) (hφ : Measurable φ) :
+    RootIndexed.CausalPopulation.FiniteSlices
+      (RootIndexed.selectedBRWPopulationTotalizedWithCapacityCausalPopulation (Root := Root) (α := α)
+        (Mark := Mark) (Position := Position) (Value := Value)
+        capacity roots initial d hd φ hφ) := by
+  intro n field
+  change ((RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initial d φ n
+    (RootIndexed.StepField.left field) : Finset (RootIndexed.TreeNode Root α)) :
+      Set (RootIndexed.TreeNode Root α)).Finite
+  exact (RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initial d φ n
+    (RootIndexed.StepField.left field)).finite_toSet
+
+/-- The totalized first-N population from a finite set of roots, viewed on
+the left half of a two-copy pre-sampled field as a causal population. -/
+noncomputable def RootIndexed.nSelectedBRWPopulationTotalizedCausalPopulation
+    {Root α Mark Position Value : Type*}
+    [MeasurableSpace Mark]
+    [MeasurableSpace (RootIndexed.TreeNode Root α)]
+    [Countable (RootIndexed.TreeNode Root α)]
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
+    [MeasurableSpace Position] [AddCommMonoid Position]
+    [MeasurableAdd₂ Position]
+    [MeasurableSpace Value] [TopologicalSpace Value]
+    [OpensMeasurableSpace Value] [SecondCountableTopology Value]
+    [OrderClosedTopology Value] [MeasurableEq Value]
+    (N : ℕ) (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (hd : Measurable d)
+    (φ : Position → Value) (hφ : Measurable φ) :
+    RootIndexed.CausalPopulation
+      (RootIndexed.StepField (Root ⊕ Root) α Mark) Root α Mark
+      (RootIndexed.stepFiltration
+        (Root := Root ⊕ Root) (α := α) (X := Mark))
+      RootIndexed.StepField.left :=
+  RootIndexed.selectedBRWPopulationTotalizedWithCapacityCausalPopulation
+    (fun _ => N) roots initial d hd φ hφ
 
 /-- The selected first-\(N\) BRW has finite slices on every raw field. -/
 theorem RootIndexed.nSelectedBRWPopulationTotalizedCausalPopulation_finiteSlices
@@ -145,13 +201,9 @@ theorem RootIndexed.nSelectedBRWPopulationTotalizedCausalPopulation_finiteSlices
     RootIndexed.CausalPopulation.FiniteSlices
       (RootIndexed.nSelectedBRWPopulationTotalizedCausalPopulation (Root := Root) (α := α)
         (Mark := Mark) (Position := Position) (Value := Value)
-        N roots initial d hd φ hφ) := by
-  intro n field
-  change ((RootIndexed.selectedPopulationTotalized N roots initial d φ n
-    (RootIndexed.StepField.left field) : Finset (RootIndexed.TreeNode Root α)) :
-      Set (RootIndexed.TreeNode Root α)).Finite
-  exact (RootIndexed.selectedPopulationTotalized N roots initial d φ n
-    (RootIndexed.StepField.left field)).finite_toSet
+        N roots initial d hd φ hφ) :=
+  RootIndexed.selectedBRWPopulationTotalizedWithCapacityCausalPopulation_finiteSlices
+    (fun _ => N) roots initial d hd φ hφ
 
 /-- Every positive-generation slice of totalized first-N selection contains
 at most N particles, including on raw fields where selection falls back to
@@ -174,7 +226,7 @@ theorem RootIndexed.selectedPopulationTotalized_card_le
   · have hspec := RootIndexed.selectedPopulationTotalized_succ_spec
       N roots initial d φ n field (by simpa [value, candidates] using hgood)
     exact hspec.card_le
-  · simp [RootIndexed.selectedPopulationTotalized,
+  · simp [RootIndexed.selectedPopulationTotalized_succ,
       selectFirstNFromSetTotalized_empty_of_not_lowerFinite,
       value, candidates, hgood]
 

@@ -87,6 +87,32 @@ open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling
     RootIndexed.CausalPopulation.ofPredicate,
     RootIndexed.CausalPopulation.selectedBy]
 
+lemma RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity_stage_stable
+    {Root α Mark : Type*}
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initialPosition : Root → ℝ)
+    (d : Mark → ℝ)
+    (selectedBRWPopulation : ℕ → RootIndexed.StepField (Root ⊕ Root) α Mark →
+      Finset (RootIndexed.TreeNode Root α))
+    (n : ℕ) (field : RootIndexed.StepField (Root ⊕ Root) α Mark) :
+    RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots initialPosition d
+        selectedBRWPopulation n field =
+      RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initialPosition d id n
+        (RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots initialPosition d
+          selectedBRWPopulation (n + 1) field) := by
+  change RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initialPosition d id n
+      (RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots initialPosition d
+        selectedBRWPopulation n field) =
+    RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initialPosition d id n
+      (RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots initialPosition d
+        selectedBRWPopulation (n + 1) field)
+  rw [RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity,
+    RootIndexed.rankInstalledField_succ]
+  exact (RootIndexed.selectedPopulationTotalizedWithCapacity_updateGeneration_of_le
+    capacity roots initialPosition d id n n le_rfl _ _).symm
+
+/-- Fixed-capacity specialization. -/
 lemma RootIndexed.restartedRealPositionNSelectedBRWPopulation_stage_stable
     {Root α Mark : Type*}
     [DecidableEq (RootIndexed.TreeNode Root α)]
@@ -100,20 +126,239 @@ lemma RootIndexed.restartedRealPositionNSelectedBRWPopulation_stage_stable
         selectedBRWPopulation n field =
       RootIndexed.selectedPopulationTotalized N roots initialPosition d id n
         (RootIndexed.restartedRealPositionNSelectedBRWField N roots initialPosition d
-          selectedBRWPopulation (n + 1) field) := by
-  change RootIndexed.selectedPopulationTotalized N roots initialPosition d id n
-      (RootIndexed.restartedRealPositionNSelectedBRWField N roots initialPosition d
-        selectedBRWPopulation n field) =
-    RootIndexed.selectedPopulationTotalized N roots initialPosition d id n
-      (RootIndexed.restartedRealPositionNSelectedBRWField N roots initialPosition d
-        selectedBRWPopulation (n + 1) field)
-  rw [RootIndexed.restartedRealPositionNSelectedBRWField,
-    RootIndexed.rankInstalledField_succ]
-  exact (RootIndexed.selectedPopulationTotalized_updateGeneration_of_le
-    N roots initialPosition d id n n le_rfl _ _).symm
+          selectedBRWPopulation (n + 1) field) :=
+  RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity_stage_stable (fun _ => N) roots initialPosition d selectedBRWPopulation n field
 
 /-- Match a chosen subset of the retained children using the same installed
 parent marks. A singleton can be matched even at the overflow generation. -/
+noncomputable def RootIndexed.restartedRealPositionCoupledSuccessorInjectionWithCapacity
+    {Root α Mark : Type*}
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    [MeasurableSpace Mark]
+    [MeasurableSpace (RootIndexed.TreeNode Root α)]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initialPosition : Root → ℝ)
+    (d : Mark → ℝ)
+    (selectedBRWPopulation : RootIndexed.CausalPopulation
+      (RootIndexed.StepField (Root ⊕ Root) α Mark) Root α Mark
+      (RootIndexed.stepFiltration
+        (Root := Root ⊕ Root) (α := α) (X := Mark))
+      RootIndexed.StepField.left)
+    (hselectedBRWPopulationFiniteSlices : selectedBRWPopulation.FiniteSlices)
+    (n : ℕ) (field : RootIndexed.StepField (Root ⊕ Root) α Mark)
+    (children : Finset (RootIndexed.TreeNode Root α))
+    (hchildren : children ⊆ hselectedBRWPopulationFiniteSlices.toFinset (n + 1) field)
+    (hcardChildren : children.card ≤ capacity (n + 1))
+    (hnSelectedBRWPopulationFirstN :
+      IsFirstNBy (capacity (n + 1))
+        (RootIndexed.observedPositionAtGeneration initialPosition d id (n + 1)
+          (RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots
+            initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (n + 1) field))
+        (Combinatorics.Branching.Population.childrenAtGeneration n
+          (RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots
+            initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) n field)
+          (RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots
+            initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (n + 1) field))
+        (RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots
+          initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (n + 1) field))
+    (hinj : Cloud.SliceDominatingMap id
+      (Combinatorics.Branching.Selection.Coupling.populationCloud d
+        (RootIndexed.BranchingWalk.ofStepField initialPosition
+          (RootIndexed.StepField.left field))
+        (hselectedBRWPopulationFiniteSlices.toFinset n field))
+      (Combinatorics.Branching.Selection.Coupling.populationCloud d
+        (RootIndexed.BranchingWalk.ofStepField initialPosition
+          (RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots
+            initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) n field))
+        (RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots
+          initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) n field)) ()) :
+    Cloud.SliceDominatingMap id
+      (Combinatorics.Branching.Selection.Coupling.populationCloud d
+        (RootIndexed.BranchingWalk.ofStepField initialPosition
+          (RootIndexed.StepField.left field))
+        children)
+      (Combinatorics.Branching.Selection.Coupling.populationCloud d
+        (RootIndexed.BranchingWalk.ofStepField initialPosition
+          (RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots
+            initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (n + 1) field))
+        (RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots
+          initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (n + 1) field)) () := by
+  classical
+  let selectedBRW := RootIndexed.BranchingWalk.ofStepField initialPosition
+    (RootIndexed.StepField.left field)
+  let priorField := RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots
+    initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) n field
+  let nextField := RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots
+    initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (n + 1) field
+  let selectedBRWPopulationParents := hselectedBRWPopulationFiniteSlices.toFinset n field
+  let nSelectedBRWPopulationParents := RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots
+    initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) n field
+  let canonical :=
+    Combinatorics.Branching.Selection.Coupling.canonicalInjection id d selectedBRW
+      (RootIndexed.BranchingWalk.ofStepField initialPosition priorField)
+      selectedBRWPopulationParents nSelectedBRWPopulationParents hinj
+  have hcard : selectedBRWPopulationParents.card ≤ nSelectedBRWPopulationParents.card :=
+    Combinatorics.Branching.Selection.Coupling.population_card_le_of_injection
+      id d selectedBRW
+      (RootIndexed.BranchingWalk.ofStepField initialPosition priorField)
+      selectedBRWPopulationParents nSelectedBRWPopulationParents hinj
+  have hnSelectedBRWPopulationParentsDepth : ∀ q ∈ nSelectedBRWPopulationParents, q.2.length = n := by
+    intro q hq
+    exact RootIndexed.selectedPopulationTotalizedWithCapacity_depth capacity roots initialPosition
+      d id n priorField q (by
+        simpa [nSelectedBRWPopulationParents, priorField,
+          RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity] using hq)
+  have hcanonical {p : RootIndexed.TreeNode Root α} (hp : p ∈ selectedBRWPopulationParents) :
+      canonical p = Combinatorics.Selection.NSelection.matchByRankOrSelf
+        (RootIndexed.observedPositionAtGeneration initialPosition d id n
+          (RootIndexed.StepField.left field))
+        (RootIndexed.observedPositionAtGeneration initialPosition d id n priorField)
+        selectedBRWPopulationParents nSelectedBRWPopulationParents hcard p := by
+    have hselectedBRWPopulationOrderKey : ∀ q ∈ selectedBRWPopulationParents,
+        id (selectedBRW.position d q.1 q.2) =
+          RootIndexed.observedPositionAtGeneration initialPosition d id n
+            (RootIndexed.StepField.left field) q := by
+      intro q hq
+      exact (RootIndexed.observedPositionAtGeneration_eq initialPosition d id n
+        (RootIndexed.StepField.left field) q
+        (selectedBRWPopulation.depth n field q
+          ((hselectedBRWPopulationFiniteSlices.mem_toFinset n field q).mp hq))).symm
+    have hnSelectedPopulationOrderKey : ∀ q ∈ nSelectedBRWPopulationParents,
+        id ((RootIndexed.BranchingWalk.ofStepField initialPosition
+          priorField).position d q.1 q.2) =
+          RootIndexed.observedPositionAtGeneration initialPosition d id n
+            priorField q := by
+      intro q hq
+      exact (RootIndexed.observedPositionAtGeneration_eq initialPosition d id n
+        priorField q (hnSelectedBRWPopulationParentsDepth q hq)).symm
+    rw [Combinatorics.Branching.Selection.Coupling.canonicalInjection_apply]
+    exact Combinatorics.Selection.NSelection.matchByRankOrSelf_congr_of_eqOn
+      selectedBRWPopulationParents nSelectedBRWPopulationParents hcard hp hselectedBRWPopulationOrderKey hnSelectedPopulationOrderKey
+  let hparents : Cloud.SliceDominatingMap id
+      (Combinatorics.Branching.Selection.Coupling.populationCloud d
+        selectedBRW selectedBRWPopulationParents)
+      (Combinatorics.Branching.Selection.Coupling.populationCloud d
+        (RootIndexed.BranchingWalk.ofStepField initialPosition nextField)
+        nSelectedBRWPopulationParents) () := {
+    toFun := canonical
+    mapsTo := canonical.mapsTo
+    injOn := canonical.injOn
+    dominates := by
+      intro p hp
+      change (RootIndexed.BranchingWalk.ofStepField initialPosition
+          nextField).position d (canonical p).1 (canonical p).2 ≤
+        selectedBRW.position d p.1 p.2
+      have hdepth : (canonical p).2.length = n := by
+        apply RootIndexed.selectedPopulationTotalizedWithCapacity_depth capacity roots
+          initialPosition d id n priorField (canonical p)
+        simpa [nSelectedBRWPopulationParents, priorField,
+          RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity,
+          Combinatorics.Branching.Selection.Coupling.populationCloud] using
+          canonical.mapsTo hp
+      have hpos : (RootIndexed.BranchingWalk.ofStepField initialPosition
+          nextField).position d (canonical p).1 (canonical p).2 =
+        (RootIndexed.BranchingWalk.ofStepField initialPosition
+          priorField).position d (canonical p).1 (canonical p).2 := by
+        change (RootIndexed.BranchingWalk.ofStepField initialPosition
+            (RootIndexed.StepField.updateGeneration n _ priorField)).position
+              d (canonical p).1 (canonical p).2 = _
+        exact Combinatorics.Branching.RootIndexed.BranchingWalk.position_updateGeneration_of_le
+          d n initialPosition _ priorField
+            (canonical p).1 (canonical p).2 (by omega)
+      rw [hpos]
+      exact canonical.dominates p hp }
+  have hstep {p : RootIndexed.TreeNode Root α} (hp : p ∈ selectedBRWPopulationParents) :
+      nextField (canonical p).1 (canonical p).2 =
+        RootIndexed.StepField.left field p.1 p.2 := by
+    change RootIndexed.rankInstalledField
+      (fun k sample q => RootIndexed.observedPositionAtGeneration
+        initialPosition d id k (RootIndexed.StepField.left sample) q)
+      (fun k _ β q => RootIndexed.observedPositionAtGeneration
+        initialPosition d id k β q)
+      (hselectedBRWPopulationFiniteSlices.toFinset)
+      (fun k _ β => RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots
+        initialPosition d id k β)
+      RootIndexed.StepField.left RootIndexed.StepField.right (n + 1) field
+      (canonical p).1 (canonical p).2 = _
+    rw [hcanonical hp]
+    exact RootIndexed.rankInstalledField_succ_apply_matchByRankOrSelf
+      (fun k sample q => RootIndexed.observedPositionAtGeneration
+        initialPosition d id k (RootIndexed.StepField.left sample) q)
+      (fun k _ β q => RootIndexed.observedPositionAtGeneration
+        initialPosition d id k β q)
+      (hselectedBRWPopulationFiniteSlices.toFinset)
+      (fun k _ β => RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots
+        initialPosition d id k β)
+      RootIndexed.StepField.left RootIndexed.StepField.right n field hcard
+      hnSelectedBRWPopulationParentsDepth
+      hp
+  have hselected : IsFirstNBy (capacity (n + 1))
+      (fun q => ((RootIndexed.BranchingWalk.ofStepField initialPosition
+        nextField).position d q.1 q.2))
+      (Combinatorics.Branching.Population.offspringAddressSet
+        (↑nSelectedBRWPopulationParents)
+        (fun p => {i | survive (nextField p.1 p.2) i}))
+      (RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots
+        initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (n + 1) field) := by
+    have hspec := hnSelectedBRWPopulationFirstN
+    have hchildren := Combinatorics.Branching.Population.childrenAtGeneration_eq_offspringAddressSet
+      n nSelectedBRWPopulationParents nextField hnSelectedBRWPopulationParentsDepth
+    have hvalue : Set.EqOn
+        (RootIndexed.observedPositionAtGeneration initialPosition d id
+          (n + 1) nextField)
+        (fun q => (RootIndexed.BranchingWalk.ofStepField initialPosition
+          nextField).position d q.1 q.2)
+        (Combinatorics.Branching.Population.childrenAtGeneration n
+          nSelectedBRWPopulationParents nextField) := by
+      intro q hq
+      exact RootIndexed.observedPositionAtGeneration_eq initialPosition d id
+        (n + 1) nextField q
+        (Combinatorics.Branching.Population.childrenAtGeneration_depth n nSelectedBRWPopulationParents nextField q hq)
+    have hspec' := hspec.congr_value hvalue
+    rw [hchildren] at hspec'
+    simpa only [nextField, nSelectedBRWPopulationParents,
+      RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity] using hspec'
+  have hretained : ↑(hselectedBRWPopulationFiniteSlices.toFinset (n + 1) field) ⊆
+      Combinatorics.Branching.Population.offspringAddressSet
+        (↑(hselectedBRWPopulationFiniteSlices.toFinset n field))
+        (fun p => Combinatorics.Branching.support
+          (RootIndexed.StepField.left field p.1 p.2)) := by
+    simpa only [RootIndexed.CausalPopulation.FiniteSlices.coe_toFinset] using
+      selectedBRWPopulation.successor n field
+  have hselectedBRWPopulationChildSlots_subset_survival : ∀ p ∈ selectedBRWPopulationParents,
+      Combinatorics.Branching.support
+          (RootIndexed.StepField.left field p.1 p.2) ⊆
+        {i | survive (nextField (canonical p).1 (canonical p).2) i} := by
+    intro p hp i hi
+    have hsame := hstep hp
+    rw [hsame]
+    simpa [Combinatorics.Branching.support] using hi
+  have hmatchedBRWParents_sharedIncrement : ∀ p ∈ selectedBRWPopulationParents, ∀ i ∈
+      Combinatorics.Branching.support
+        (RootIndexed.StepField.left field p.1 p.2),
+      value' (((RootIndexed.BranchingWalk.ofStepField initialPosition
+        nextField).step (canonical p).1 (canonical p).2).map d) i =
+      value' ((selectedBRW.step p.1 p.2).map d) i := by
+    intro p hp i hi
+    have hsame := hstep hp
+    change value' ((nextField (canonical p).1 (canonical p).2).map d) i =
+      value' ((RootIndexed.StepField.left field p.1 p.2).map d) i
+    rw [hsame]
+  exact Combinatorics.Branching.Selection.Coupling.nextGenerationInjection_of_isFirstNBy
+    id d (capacity (n + 1)) selectedBRW
+    (RootIndexed.BranchingWalk.ofStepField initialPosition nextField)
+    selectedBRWPopulationParents nSelectedBRWPopulationParents
+    (fun p => Combinatorics.Branching.support
+      (RootIndexed.StepField.left field p.1 p.2))
+    (fun p => {i | survive (nextField p.1 p.2) i})
+    children
+    (RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots
+      initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (n + 1) field)
+    (fun _ hp => hretained (hchildren hp)) hcardChildren hselected hparents
+    hselectedBRWPopulationChildSlots_subset_survival hmatchedBRWParents_sharedIncrement
+    (fun _ _ z hle => by simpa using add_le_add_right hle z)
+
+/-- Fixed-capacity specialization. -/
 noncomputable def RootIndexed.restartedRealPositionCoupledSuccessorInjection
     {Root α Mark : Type*}
     [DecidableEq (RootIndexed.TreeNode Root α)]
@@ -165,186 +410,80 @@ noncomputable def RootIndexed.restartedRealPositionCoupledSuccessorInjection
           (RootIndexed.restartedRealPositionNSelectedBRWField N roots
             initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (n + 1) field))
         (RootIndexed.restartedRealPositionNSelectedBRWPopulation N roots
-          initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (n + 1) field)) () := by
-  classical
-  let selectedBRW := RootIndexed.BranchingWalk.ofStepField initialPosition
-    (RootIndexed.StepField.left field)
-  let priorField := RootIndexed.restartedRealPositionNSelectedBRWField N roots
-    initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) n field
-  let nextField := RootIndexed.restartedRealPositionNSelectedBRWField N roots
-    initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (n + 1) field
-  let selectedBRWPopulationParents := hselectedBRWPopulationFiniteSlices.toFinset n field
-  let nSelectedBRWPopulationParents := RootIndexed.restartedRealPositionNSelectedBRWPopulation N roots
-    initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) n field
-  let canonical :=
-    Combinatorics.Branching.Selection.Coupling.canonicalInjection id d selectedBRW
-      (RootIndexed.BranchingWalk.ofStepField initialPosition priorField)
-      selectedBRWPopulationParents nSelectedBRWPopulationParents hinj
-  have hcard : selectedBRWPopulationParents.card ≤ nSelectedBRWPopulationParents.card :=
-    Combinatorics.Branching.Selection.Coupling.population_card_le_of_injection
-      id d selectedBRW
-      (RootIndexed.BranchingWalk.ofStepField initialPosition priorField)
-      selectedBRWPopulationParents nSelectedBRWPopulationParents hinj
-  have hnSelectedBRWPopulationParentsDepth : ∀ q ∈ nSelectedBRWPopulationParents, q.2.length = n := by
-    intro q hq
-    exact RootIndexed.selectedPopulationTotalized_depth N roots initialPosition
-      d id n priorField q (by
-        simpa [nSelectedBRWPopulationParents, priorField,
-          RootIndexed.restartedRealPositionNSelectedBRWPopulation] using hq)
-  have hcanonical {p : RootIndexed.TreeNode Root α} (hp : p ∈ selectedBRWPopulationParents) :
-      canonical p = Combinatorics.Selection.NSelection.matchByRankOrSelf
-        (RootIndexed.observedPositionAtGeneration initialPosition d id n
-          (RootIndexed.StepField.left field))
-        (RootIndexed.observedPositionAtGeneration initialPosition d id n priorField)
-        selectedBRWPopulationParents nSelectedBRWPopulationParents hcard p := by
-    have hselectedBRWPopulationOrderKey : ∀ q ∈ selectedBRWPopulationParents,
-        id (selectedBRW.position d q.1 q.2) =
-          RootIndexed.observedPositionAtGeneration initialPosition d id n
-            (RootIndexed.StepField.left field) q := by
-      intro q hq
-      exact (RootIndexed.observedPositionAtGeneration_eq initialPosition d id n
-        (RootIndexed.StepField.left field) q
-        (selectedBRWPopulation.depth n field q
-          ((hselectedBRWPopulationFiniteSlices.mem_toFinset n field q).mp hq))).symm
-    have hnSelectedPopulationOrderKey : ∀ q ∈ nSelectedBRWPopulationParents,
-        id ((RootIndexed.BranchingWalk.ofStepField initialPosition
-          priorField).position d q.1 q.2) =
-          RootIndexed.observedPositionAtGeneration initialPosition d id n
-            priorField q := by
-      intro q hq
-      exact (RootIndexed.observedPositionAtGeneration_eq initialPosition d id n
-        priorField q (hnSelectedBRWPopulationParentsDepth q hq)).symm
-    rw [Combinatorics.Branching.Selection.Coupling.canonicalInjection_apply]
-    exact Combinatorics.Selection.NSelection.matchByRankOrSelf_congr_of_eqOn
-      selectedBRWPopulationParents nSelectedBRWPopulationParents hcard hp hselectedBRWPopulationOrderKey hnSelectedPopulationOrderKey
-  let hparents : Cloud.SliceDominatingMap id
-      (Combinatorics.Branching.Selection.Coupling.populationCloud d
-        selectedBRW selectedBRWPopulationParents)
-      (Combinatorics.Branching.Selection.Coupling.populationCloud d
-        (RootIndexed.BranchingWalk.ofStepField initialPosition nextField)
-        nSelectedBRWPopulationParents) () := {
-    toFun := canonical
-    mapsTo := canonical.mapsTo
-    injOn := canonical.injOn
-    dominates := by
-      intro p hp
-      change (RootIndexed.BranchingWalk.ofStepField initialPosition
-          nextField).position d (canonical p).1 (canonical p).2 ≤
-        selectedBRW.position d p.1 p.2
-      have hdepth : (canonical p).2.length = n := by
-        apply RootIndexed.selectedPopulationTotalized_depth N roots
-          initialPosition d id n priorField (canonical p)
-        simpa [nSelectedBRWPopulationParents, priorField,
-          RootIndexed.restartedRealPositionNSelectedBRWPopulation,
-          Combinatorics.Branching.Selection.Coupling.populationCloud] using
-          canonical.mapsTo hp
-      have hpos : (RootIndexed.BranchingWalk.ofStepField initialPosition
-          nextField).position d (canonical p).1 (canonical p).2 =
-        (RootIndexed.BranchingWalk.ofStepField initialPosition
-          priorField).position d (canonical p).1 (canonical p).2 := by
-        change (RootIndexed.BranchingWalk.ofStepField initialPosition
-            (RootIndexed.StepField.updateGeneration n _ priorField)).position
-              d (canonical p).1 (canonical p).2 = _
-        exact Combinatorics.Branching.RootIndexed.BranchingWalk.position_updateGeneration_of_le
-          d n initialPosition _ priorField
-            (canonical p).1 (canonical p).2 (by omega)
-      rw [hpos]
-      exact canonical.dominates p hp }
-  have hstep {p : RootIndexed.TreeNode Root α} (hp : p ∈ selectedBRWPopulationParents) :
-      nextField (canonical p).1 (canonical p).2 =
-        RootIndexed.StepField.left field p.1 p.2 := by
-    change RootIndexed.rankInstalledField
-      (fun k sample q => RootIndexed.observedPositionAtGeneration
-        initialPosition d id k (RootIndexed.StepField.left sample) q)
-      (fun k _ β q => RootIndexed.observedPositionAtGeneration
-        initialPosition d id k β q)
-      (hselectedBRWPopulationFiniteSlices.toFinset)
-      (fun k _ β => RootIndexed.selectedPopulationTotalized N roots
-        initialPosition d id k β)
-      RootIndexed.StepField.left RootIndexed.StepField.right (n + 1) field
-      (canonical p).1 (canonical p).2 = _
-    rw [hcanonical hp]
-    exact RootIndexed.rankInstalledField_succ_apply_matchByRankOrSelf
-      (fun k sample q => RootIndexed.observedPositionAtGeneration
-        initialPosition d id k (RootIndexed.StepField.left sample) q)
-      (fun k _ β q => RootIndexed.observedPositionAtGeneration
-        initialPosition d id k β q)
-      (hselectedBRWPopulationFiniteSlices.toFinset)
-      (fun k _ β => RootIndexed.selectedPopulationTotalized N roots
-        initialPosition d id k β)
-      RootIndexed.StepField.left RootIndexed.StepField.right n field hcard
-      hnSelectedBRWPopulationParentsDepth
-      hp
-  have hselected : IsFirstNBy N
-      (fun q => ((RootIndexed.BranchingWalk.ofStepField initialPosition
-        nextField).position d q.1 q.2))
-      (Combinatorics.Branching.Population.offspringAddressSet
-        (↑nSelectedBRWPopulationParents)
-        (fun p => {i | survive (nextField p.1 p.2) i}))
-      (RootIndexed.restartedRealPositionNSelectedBRWPopulation N roots
-        initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (n + 1) field) := by
-    have hspec := hnSelectedBRWPopulationFirstN
-    have hchildren := Combinatorics.Branching.Population.childrenAtGeneration_eq_offspringAddressSet
-      n nSelectedBRWPopulationParents nextField hnSelectedBRWPopulationParentsDepth
-    have hvalue : Set.EqOn
-        (RootIndexed.observedPositionAtGeneration initialPosition d id
-          (n + 1) nextField)
-        (fun q => (RootIndexed.BranchingWalk.ofStepField initialPosition
-          nextField).position d q.1 q.2)
-        (Combinatorics.Branching.Population.childrenAtGeneration n
-          nSelectedBRWPopulationParents nextField) := by
-      intro q hq
-      exact RootIndexed.observedPositionAtGeneration_eq initialPosition d id
-        (n + 1) nextField q
-        (Combinatorics.Branching.Population.childrenAtGeneration_depth n nSelectedBRWPopulationParents nextField q hq)
-    have hspec' := hspec.congr_value hvalue
-    rw [hchildren] at hspec'
-    simpa only [nextField, nSelectedBRWPopulationParents,
-      RootIndexed.restartedRealPositionNSelectedBRWPopulation] using hspec'
-  have hretained : ↑(hselectedBRWPopulationFiniteSlices.toFinset (n + 1) field) ⊆
-      Combinatorics.Branching.Population.offspringAddressSet
-        (↑(hselectedBRWPopulationFiniteSlices.toFinset n field))
-        (fun p => Combinatorics.Branching.support
-          (RootIndexed.StepField.left field p.1 p.2)) := by
-    simpa only [RootIndexed.CausalPopulation.FiniteSlices.coe_toFinset] using
-      selectedBRWPopulation.successor n field
-  have hselectedBRWPopulationChildSlots_subset_survival : ∀ p ∈ selectedBRWPopulationParents,
-      Combinatorics.Branching.support
-          (RootIndexed.StepField.left field p.1 p.2) ⊆
-        {i | survive (nextField (canonical p).1 (canonical p).2) i} := by
-    intro p hp i hi
-    have hsame := hstep hp
-    rw [hsame]
-    simpa [Combinatorics.Branching.support] using hi
-  have hmatchedBRWParents_sharedIncrement : ∀ p ∈ selectedBRWPopulationParents, ∀ i ∈
-      Combinatorics.Branching.support
-        (RootIndexed.StepField.left field p.1 p.2),
-      value' (((RootIndexed.BranchingWalk.ofStepField initialPosition
-        nextField).step (canonical p).1 (canonical p).2).map d) i =
-      value' ((selectedBRW.step p.1 p.2).map d) i := by
-    intro p hp i hi
-    have hsame := hstep hp
-    change value' ((nextField (canonical p).1 (canonical p).2).map d) i =
-      value' ((RootIndexed.StepField.left field p.1 p.2).map d) i
-    rw [hsame]
-  exact Combinatorics.Branching.Selection.Coupling.nextGenerationInjection_of_isFirstNBy
-    id d N selectedBRW
-    (RootIndexed.BranchingWalk.ofStepField initialPosition nextField)
-    selectedBRWPopulationParents nSelectedBRWPopulationParents
-    (fun p => Combinatorics.Branching.support
-      (RootIndexed.StepField.left field p.1 p.2))
-    (fun p => {i | survive (nextField p.1 p.2) i})
-    children
-    (RootIndexed.restartedRealPositionNSelectedBRWPopulation N roots
-      initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (n + 1) field)
-    (fun _ hp => hretained (hchildren hp)) hcardChildren hselected hparents
-    hselectedBRWPopulationChildSlots_subset_survival hmatchedBRWParents_sharedIncrement
-    (fun _ _ z hle => by simpa using add_le_add_right hle z)
+          initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (n + 1) field)) () :=
+  RootIndexed.restartedRealPositionCoupledSuccessorInjectionWithCapacity (fun _ => N) roots initialPosition d selectedBRWPopulation hselectedBRWPopulationFiniteSlices
+    n field children hchildren hcardChildren hnSelectedBRWPopulationFirstN hinj
 
 /-- The finite-stage restarted rank installation gives a pathwise injection
 whenever the first-`N` specification holds on the actual first-`N` BRW stages used by
 the recursion. The premise is local to this sample and these stages; it does
 not quantify over unrelated raw fields. -/
+noncomputable def RootIndexed.restartedRealPositionCoupledInjectionWithCapacityOfTotalizedSpecs
+    {Root α Mark : Type*}
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    [MeasurableSpace Mark]
+    [MeasurableSpace (RootIndexed.TreeNode Root α)]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initialPosition : Root → ℝ)
+    (d : Mark → ℝ)
+    (selectedBRWPopulation : RootIndexed.CausalPopulation
+      (RootIndexed.StepField (Root ⊕ Root) α Mark) Root α Mark
+      (RootIndexed.stepFiltration
+        (Root := Root ⊕ Root) (α := α) (X := Mark))
+      RootIndexed.StepField.left)
+    (hselectedBRWPopulationFiniteSlices : selectedBRWPopulation.FiniteSlices)
+    (initialInjection : ∀ field, Cloud.SliceDominatingMap id
+      (Combinatorics.Branching.Selection.Coupling.populationCloud d
+        (RootIndexed.BranchingWalk.ofStepField initialPosition
+          (RootIndexed.StepField.left field))
+        (hselectedBRWPopulationFiniteSlices.toFinset 0 field))
+      (Combinatorics.Branching.Selection.Coupling.populationCloud d
+        (RootIndexed.BranchingWalk.ofStepField initialPosition
+          (RootIndexed.StepField.right field))
+        (RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots
+          initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) 0 field)) ())
+    (n : ℕ) (field : RootIndexed.StepField (Root ⊕ Root) α Mark)
+    (hnSelectedBRWPopulationFirstN : ∀ k < n,
+      IsFirstNBy (capacity (k + 1))
+        (RootIndexed.observedPositionAtGeneration initialPosition d id (k + 1)
+          (RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots
+            initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (k + 1) field))
+        (Combinatorics.Branching.Population.childrenAtGeneration k
+          (RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots
+            initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) k field)
+          (RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots
+            initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (k + 1) field))
+        (RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots
+          initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) (k + 1) field))
+    (hselectedBRWPopulationCapacity : ∀ k < n,
+      (hselectedBRWPopulationFiniteSlices.toFinset (k + 1) field).card ≤ capacity (k + 1)) :
+    Cloud.SliceDominatingMap id
+      (Combinatorics.Branching.Selection.Coupling.populationCloud d
+        (RootIndexed.BranchingWalk.ofStepField initialPosition
+          (RootIndexed.StepField.left field))
+        (hselectedBRWPopulationFiniteSlices.toFinset n field))
+      (Combinatorics.Branching.Selection.Coupling.populationCloud d
+        (RootIndexed.BranchingWalk.ofStepField initialPosition
+          (RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots
+            initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) n field))
+        (RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots
+          initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) n field)) () := by
+  classical
+  induction n with
+  | zero =>
+      simpa [RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity,
+        RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity,
+        RootIndexed.rankInstalledField] using initialInjection field
+  | succ n ih =>
+      have hinj := ih
+        (fun k hk => hnSelectedBRWPopulationFirstN k (Nat.lt_succ_of_lt hk))
+        (fun k hk => hselectedBRWPopulationCapacity k (Nat.lt_succ_of_lt hk))
+      exact RootIndexed.restartedRealPositionCoupledSuccessorInjectionWithCapacity
+        capacity roots initialPosition d selectedBRWPopulation hselectedBRWPopulationFiniteSlices
+        n field _ (fun _ hp => hp) (hselectedBRWPopulationCapacity n (Nat.lt_succ_self n))
+        (hnSelectedBRWPopulationFirstN n (Nat.lt_succ_self n)) hinj
+
+/-- Fixed-capacity specialization. -/
 noncomputable def RootIndexed.restartedRealPositionCoupledInjectionOfTotalizedSpecs
     {Root α Mark : Type*}
     [DecidableEq (RootIndexed.TreeNode Root α)]
@@ -394,21 +533,9 @@ noncomputable def RootIndexed.restartedRealPositionCoupledInjectionOfTotalizedSp
           (RootIndexed.restartedRealPositionNSelectedBRWField N roots
             initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) n field))
         (RootIndexed.restartedRealPositionNSelectedBRWPopulation N roots
-          initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) n field)) () := by
-  classical
-  induction n with
-  | zero =>
-      simpa [RootIndexed.restartedRealPositionNSelectedBRWField,
-        RootIndexed.restartedRealPositionNSelectedBRWPopulation,
-        RootIndexed.rankInstalledField] using initialInjection field
-  | succ n ih =>
-      have hinj := ih
-        (fun k hk => hnSelectedBRWPopulationFirstN k (Nat.lt_succ_of_lt hk))
-        (fun k hk => hselectedBRWPopulationCapacity k (Nat.lt_succ_of_lt hk))
-      exact RootIndexed.restartedRealPositionCoupledSuccessorInjection
-        N roots initialPosition d selectedBRWPopulation hselectedBRWPopulationFiniteSlices
-        n field _ (fun _ hp => hp) (hselectedBRWPopulationCapacity n (Nat.lt_succ_self n))
-        (hnSelectedBRWPopulationFirstN n (Nat.lt_succ_self n)) hinj
+          initialPosition d (hselectedBRWPopulationFiniteSlices.toFinset) n field)) () :=
+  RootIndexed.restartedRealPositionCoupledInjectionWithCapacityOfTotalizedSpecs (fun _ => N) roots initialPosition d selectedBRWPopulation hselectedBRWPopulationFiniteSlices
+    initialInjection n field hnSelectedBRWPopulationFirstN hselectedBRWPopulationCapacity
 
 end ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
 

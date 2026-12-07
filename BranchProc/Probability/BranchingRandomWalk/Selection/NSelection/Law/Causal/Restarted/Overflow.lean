@@ -270,6 +270,116 @@ theorem RootIndexed.restartedRealPositionComparison_throughOverflow_ae
     exact (hposition q hq).le.trans hle
 
 
+/-- Global trajectory comparison when every source slice fits the deterministic
+target capacity. This does not require positive capacity at an overflow time. -/
+theorem RootIndexed.restartedRealPositionComparisonWithCapacity_ae
+    {Root α : Type*} [Countable α]
+    [MeasurableSpace (RootIndexed.TreeNode Root α)]
+    [Countable (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    (μ : Measure (Step α ℝ)) [IsProbabilityMeasure μ]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initialPosition : Root → ℝ)
+    (admissible : ∀ᵐ field ∂RootIndexed.stepFieldLaw (Root := Root) μ, ∀ k,
+      IsLowerFiniteBy
+        (RootIndexed.observedPositionAtGeneration initialPosition id id (k + 1) field)
+        (Combinatorics.Branching.Population.childrenAtGeneration k
+          (RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initialPosition id id k field) field))
+    (selectedBRWPopulation : RootIndexed.CausalPopulation
+      (RootIndexed.StepField (Root ⊕ Root) α ℝ) Root α ℝ
+      (RootIndexed.stepFiltration
+        (Root := Root ⊕ Root) (α := α) (X := ℝ))
+      RootIndexed.StepField.left)
+    (hselectedBRWPopulationFiniteSlices : selectedBRWPopulation.FiniteSlices)
+    (initialInjection : ∀ field, Cloud.SliceDominatingMap id
+      (Combinatorics.Branching.Selection.Coupling.populationCloud id
+        (RootIndexed.BranchingWalk.ofStepField initialPosition
+          (RootIndexed.StepField.left field))
+        (hselectedBRWPopulationFiniteSlices.toFinset 0 field))
+      (Combinatorics.Branching.Selection.Coupling.populationCloud id
+        (RootIndexed.BranchingWalk.ofStepField initialPosition
+          (RootIndexed.StepField.right field))
+        (RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots
+          initialPosition id (hselectedBRWPopulationFiniteSlices.toFinset) 0 field)) ())
+    (hcapacity : ∀ n field, (hselectedBRWPopulationFiniteSlices.toFinset (n + 1) field).card ≤ capacity (n + 1)) :
+    let population := hselectedBRWPopulationFiniteSlices.toFinset
+    let V := RootIndexed.restartedRealPositionTrajectoryFieldWithCapacity capacity roots initialPosition id population
+    let P := RootIndexed.stepFieldLaw (Root := Root ⊕ Root) μ
+    let Q := RootIndexed.stepFieldLaw (Root := Root) μ
+    Measurable V ∧ P.map V = Q ∧ P.map RootIndexed.StepField.left = Q ∧
+    ∀ᵐ field ∂P, ∀ n : ℕ,
+      let selectedWalk := RootIndexed.BranchingWalk.ofStepField initialPosition
+        (RootIndexed.StepField.left field)
+      let installedWalk := RootIndexed.BranchingWalk.ofStepField initialPosition (V field)
+      let installedPopulation := RootIndexed.selectedPopulationTotalizedWithCapacity
+        capacity roots initialPosition id id n (V field)
+      Nonempty (Cloud.SliceDominatingMap id
+          (Combinatorics.Branching.Selection.Coupling.populationCloud id
+            selectedWalk (population n field))
+          (Combinatorics.Branching.Selection.Coupling.populationCloud id
+            installedWalk installedPopulation) ()) ∧
+      installedPopulation.inf (fun q => ((installedWalk.position id q.1 q.2 : ℝ) : WithTop ℝ)) ≤
+          (population n field).inf
+            (fun p => ((selectedWalk.position id p.1 p.2 : ℝ) : WithTop ℝ)) := by
+  dsimp only
+  obtain ⟨hm, hlaw⟩ := RootIndexed.restartedRealPositionTrajectoryFieldWithCapacity_measurable_law
+    μ capacity roots initialPosition selectedBRWPopulation hselectedBRWPopulationFiniteSlices
+  have hspec := installedFirstNWithCapacity_spec_ae μ capacity roots initialPosition admissible
+    selectedBRWPopulation hselectedBRWPopulationFiniteSlices
+  refine ⟨hm, hlaw, RootIndexed.stepFieldLaw_reindex μ Sum.inl Sum.inl_injective, ?_⟩
+  filter_upwards [hspec] with field hspec
+  intro n
+  let population := hselectedBRWPopulationFiniteSlices.toFinset
+  let V := RootIndexed.restartedRealPositionTrajectoryFieldWithCapacity capacity roots initialPosition id population field
+  let S := RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots initialPosition id population n field
+  let parents := RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity
+    capacity roots initialPosition id population n field
+  let selected := RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initialPosition id id n V
+  have hagree := RootIndexed.restartedRealPositionTrajectoryFieldWithCapacity_eq_stage capacity roots initialPosition id population field n
+  have hpop : selected = parents :=
+    RootIndexed.adapted_eq_of_agree_before n _ (RootIndexed.selectedPopulationTotalizedWithCapacity_adapted
+      capacity roots initialPosition id measurable_id id measurable_id n) V S hagree
+  have hposition (q : RootIndexed.TreeNode Root α) (hq : q ∈ parents) :
+      RootIndexed.position initialPosition id V q.1 q.2 =
+        RootIndexed.position initialPosition id S q.1 q.2 := by
+    have hdepth : q.2.length = n :=
+      RootIndexed.selectedPopulationTotalizedWithCapacity_depth capacity roots initialPosition id id n S q hq
+    have heq := RootIndexed.adapted_eq_of_agree_before n _ (RootIndexed.positionAtGeneration_measurable
+      initialPosition id measurable_id n q.1 q.2) V S hagree
+    simpa [RootIndexed.positionAtGeneration, hdepth] using heq
+  have hfirst : ∀ k < n, IsFirstNBy (capacity (k + 1))
+      (RootIndexed.observedPositionAtGeneration initialPosition id id (k + 1)
+        (RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots
+          initialPosition id population (k + 1) field))
+      (Combinatorics.Branching.Population.childrenAtGeneration k
+        (RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots
+          initialPosition id population k field)
+        (RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots
+          initialPosition id population (k + 1) field))
+      (RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots
+        initialPosition id population (k + 1) field) := by
+    intro k _
+    rw [RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity_stage_stable
+      capacity roots initialPosition id population k field]
+    exact hspec k
+  let f := RootIndexed.restartedRealPositionCoupledInjectionWithCapacityOfTotalizedSpecs
+    capacity roots initialPosition id selectedBRWPopulation hselectedBRWPopulationFiniteSlices
+    initialInjection n field hfirst (fun k _ => hcapacity k field)
+  have hmaps : ∀ p ∈ population n field, f p ∈ selected := by
+    intro p hp
+    rw [hpop]
+    exact f.mapsTo hp
+  have hdom : ∀ p ∈ population n field,
+      RootIndexed.position initialPosition id V (f p).1 (f p).2 ≤
+        RootIndexed.position initialPosition id (RootIndexed.StepField.left field) p.1 p.2 := by
+    intro p hp
+    rw [hposition (f p) (f.mapsTo hp)]
+    exact f.dominates p hp
+  refine ⟨⟨⟨f, hmaps, f.injOn, hdom⟩⟩, ?_⟩
+  apply Finset.le_inf
+  intro p hp
+  exact (Finset.inf_le (hmaps p hp)).trans (WithTop.coe_le_coe.mpr (hdom p hp))
+
+
 private theorem measurable_finsetMinimum
     {Ω ι : Type*} [MeasurableSpace Ω] [Countable ι]
     {population : Ω → Finset ι} {position : ι → Ω → ℝ}
@@ -442,17 +552,19 @@ private theorem RootIndexed.restartedRealPositionCoupling_of_randomInitial
       | zero => rfl
       | succ k ih =>
         simp only [stage, RootIndexed.restartedRealPositionNSelectedBRWField,
+          RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity,
           RootIndexed.rankInstalledField_succ]
         congr 1
         · have hprior := ih field
-          unfold stage RootIndexed.restartedRealPositionNSelectedBRWField at hprior
+          unfold stage RootIndexed.restartedRealPositionNSelectedBRWField
+            RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity at hprior
           simp only [leftPosition, rightPosition, rightPopulation, leftPair, Prod.map, id_eq,
-            ← hslice, left, right] at hprior
+            ← hslice, left, right, RootIndexed.selectedPopulationTotalized] at hprior
           funext r u
           simp only [RootIndexed.rankInstalledStepField, valueAtMatchedRank,
             ProbabilityTheory.BranchingRandomWalk.Coupling.valueAtObjectPreimage,
             Function.comp_apply, leftPair, Prod.map, id_eq, leftPosition, rightPosition,
-            rightPopulation, ← hslice, left, right, hprior]
+            rightPopulation, ← hslice, left, right, RootIndexed.selectedPopulationTotalized, hprior]
         · exact ih field
     funext field r u
     exact congrFun (congrFun (hstageEq (u.length + 1) field) r) u
