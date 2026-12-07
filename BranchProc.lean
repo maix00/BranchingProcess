@@ -1839,6 +1839,7 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Mo
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.Batch
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.StoppedBatch
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.FirstMoment
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.Speed
 
 /-!
 # BranchProc

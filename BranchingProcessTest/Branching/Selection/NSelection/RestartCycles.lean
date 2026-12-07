@@ -1,6 +1,6 @@
 module
 
-import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.FirstMoment
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.Speed
 
 open BranchProc BranchProc.ProbabilityTheory
 open BranchProc.Combinatorics.Branching
@@ -96,3 +96,5 @@ example : mark (by decide) 2 1 zeroRows = (1, 0) := by
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.generationBatchLaw_ae_isGoodInfiniteOffspringBatch
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.measurableSet_isGoodInfiniteOffspringBatch
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.repairGenerationBatch_isGood
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.speed_le_cycle_mean

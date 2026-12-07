@@ -2862,7 +2862,8 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.generationEnvironmentLaw_ae_allGood",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.generationBatchLaw_ae_isGoodInfiniteOffspringBatch",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.measurableSet_isGoodInfiniteOffspringBatch",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.repairGenerationBatch_isGood"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.repairGenerationBatch_isGood",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.speed_le_cycle_mean"
       ]
     }
   }

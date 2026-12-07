@@ -97,7 +97,8 @@ arbitrary dominated initial clouds are compared at every reset boundary, and
 actual bounded stopping periods have jointly IID duration/displacement marks.
 A finite-family-weight domain and a leftmost-child absolute first moment give
 integrable displacements and an explicit event-tail budget, without boundary
-normalization or a second moment. This alone is not a vanishing rare-failure
+normalization or a second moment. Any actual almost-sure coordinate speed is
+bounded by E[D]/E[T] under these first-moment conditions. This is not a vanishing rare-failure
 estimate or a first-moment stable-speed limit.
 
 ## Related work
