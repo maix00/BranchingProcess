@@ -85,39 +85,12 @@ theorem infiniteOffspringTransition_le_of_bounded_children
     (hdisplace : ∀ i j, j ∈ children i → value' (offspring i) j ≤ M)
     (hcount : N ≤ ∑ i : Fin N, (children i).card) (i : Fin N) :
     infiniteOffspringTransition position offspring hgood i ≤ R + M := by
-  classical
-  let tagged : Finset (InfiniteSlotLabel N) := Finset.univ.biUnion
-    (fun i => (children i).image (fun j => toLex (i, j)))
-  have hinj (i : Fin N) : Function.Injective (fun j : ℕ => toLex (i, j)) := by
-    intro j k h
-    simpa using congrArg (fun q : InfiniteSlotLabel N => (ofLex q).2) h
-  have hcard : tagged.card = ∑ i : Fin N, (children i).card := by
-    rw [Finset.card_biUnion]
-    · apply Finset.sum_congr rfl
-      intro i _
-      exact Finset.card_image_of_injective _ (hinj i)
-    · intro i _ j _ hij
-      apply Finset.disjoint_left.mpr
-      intro q hi hj
-      obtain ⟨a, _, ha⟩ := Finset.mem_image.mp hi
-      obtain ⟨b, _, hb⟩ := Finset.mem_image.mp hj
-      apply hij
-      simpa using congrArg (fun q : InfiniteSlotLabel N => (ofLex q).1)
-        (ha.trans hb.symm)
-  have hsub : (↑tagged : Set (InfiniteSlotLabel N)) ⊆
-      {q | q ∈ infiniteOffspringCandidates offspring ∧
-        infiniteOffspringPosition position offspring q ≤ R + M} := by
-    intro q hq
-    obtain ⟨j, _, hj⟩ := Finset.mem_biUnion.mp hq
-    obtain ⟨k, hk, rfl⟩ := Finset.mem_image.mp hj
-    refine ⟨hsurvive j k hk, ?_⟩
-    exact add_le_add (hposition j) (hdisplace j k hk)
   have hc : (N : ℕ∞) ≤ {q | q ∈ infiniteOffspringCandidates offspring ∧
       infiniteOffspringPosition position offspring q ≤ R + M}.encard := by
-    have hs := Set.encard_mono hsub
-    have hn : N ≤ tagged.card := hcount.trans_eq hcard.symm
-    have hn' : (N : ℕ∞) ≤ (tagged.card : ℕ∞) := by exact_mod_cast hn
-    exact hn'.trans (by simpa using hs)
+    exact (show (N : ℕ∞) ≤ (∑ i : Fin N, (children i).card : ℕ∞) by
+      exact_mod_cast hcount).trans
+      (sum_card_le_encard_infiniteOffspringCandidates_below position offspring children
+        (R+M) hsurvive (fun i j hj => add_le_add (hposition i) (hdisplace i j hj)))
   exact IsFirstNBy.value_le_of_le_encard
     (infiniteOffspringFirstN_spec position offspring hgood.finiteWeight) (R + M) hc
       (selectedLabelAtRank_mem _ _ (infiniteOffspringFirstN_card position offspring hgood) i)
