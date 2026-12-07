@@ -169,3 +169,5 @@ example (n : ℕ) :
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.integral_reciprocalCountDeficit_oneStep_le
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.infiniteOffspringRun_measure_above_growth_threshold_le
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.infiniteOffspringRun_measure_above_initialThreshold_le

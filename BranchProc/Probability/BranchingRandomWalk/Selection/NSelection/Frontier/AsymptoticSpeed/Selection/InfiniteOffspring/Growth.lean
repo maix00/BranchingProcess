@@ -8,6 +8,7 @@ module
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.Repair
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Environment.Basic
 import all BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.Growth.Lemmas.Iteration
+import all BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.Growth.Lemmas.Cost
 
 /-!
 # Growth to capacity in the actual selected population
@@ -22,6 +23,11 @@ import all BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Front
   The offspring law need only have a surviving slot zero and finite total
   exponential child weight almost surely. No offspring-count, displacement
   moment, ordering, normalization or stable-attraction assumption is used.
+
+- `BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.infiniteOffspringRun_measure_above_initialThreshold_le`:
+  for R≥0 and y>0, the probability that some endpoint exceeds a+y is at most
+  N²(1−p_R/2)^n + (2n²R²+2n²N E[value'(ξ,0)²])/y².
+  This additionally requires exactly the slot-zero square moment.
 
 This is the growth-to-capacity component of B. Mallein, *N-branching random walk
 with α-stable spine*, arXiv:1503.03762v2, proof of Lemma 4.3, pp.13–14.
@@ -71,5 +77,46 @@ theorem infiniteOffspringRun_measure_above_growth_threshold_le
   exact measure_run_above_growth_threshold_le hN μ
     (generationBatchLaw_ae_isGoodInfiniteOffspringBatch μ hfinite hnonempty N)
     hbatch R n initial a hcount
+
+/-- The growth failure and its displacement cost bound the upper endpoint of
+this same selected population. This is the reflected growth estimate used in
+Mallein, *N-branching random walk with α-stable spine*, arXiv:1503.03762v2,
+Lemma 4.3, equation (4.3), pp.13–14. The numerical growth term is supplied by
+the count contraction; the displacement term uses only the slot-zero square
+moment. No cross-child moment or stable-attraction assumption is needed. -/
+theorem infiniteOffspringRun_measure_above_initialThreshold_le {N : ℕ} (hN : 2 ≤ N)
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hfinite : ∀ᵐ ξ ∂μ, totalChildWeight ξ ≠ ∞)
+    (hfirst : ∀ᵐ ξ ∂μ, survive ξ 0)
+    (hs : Integrable (fun ξ : Step ℕ ℝ => (value' ξ 0)^2) μ)
+    (R : ℝ) (hR : 0 ≤ R) (n : ℕ) (x : Fin N → ℝ)
+    (a : ℝ) (hstart : ∃ i, x i ≤ a) {y : ℝ} (hy : 0 < y) :
+    generationEnvironmentLaw μ N {ω | ∃ i,
+      a+y ≤ measurableRepairedInfiniteOffspringRun n (x,ω) i} ≤
+      ENNReal.ofReal ((N : ℝ)^2*(1-μ.real {ξ | survive ξ 1 ∧ value' ξ 1 ≤ R}/2)^n) +
+      ENNReal.ofReal ((2*(n : ℝ)^2*R^2+2*(n : ℝ)^2*N*(∫ ξ, (value' ξ 0)^2 ∂μ))/y^2) := by
+  have hN0 : 0 < N := by omega
+  let G : Set (GenerationEnvironment N) := {ω | ∃ i,
+    a + ∑ t ∈ Finset.range n, max R (infiniteOffspringBatchSlotZeroNorm hN0 (ω t)) <
+      measurableRepairedInfiniteOffspringRun n (x,ω) i}
+  let C : Set (GenerationEnvironment N) := {ω | y ≤
+    ∑ t ∈ Finset.range n, max R (infiniteOffspringBatchSlotZeroNorm hN0 (ω t))}
+  have hsub : {ω : GenerationEnvironment N | ∃ i,
+      a+y ≤ measurableRepairedInfiniteOffspringRun n (x,ω) i} ⊆ G ∪ C := by
+    intro ω hω
+    obtain ⟨i,hi⟩ := hω
+    by_cases hc : ω ∈ C
+    · exact Or.inr hc
+    · left
+      refine ⟨i,?_⟩
+      have hcost : (∑ t ∈ Finset.range n, max R (infiniteOffspringBatchSlotZeroNorm hN0 (ω t))) < y :=
+        lt_of_not_ge hc
+      linarith
+  calc
+    _ ≤ generationEnvironmentLaw μ N (G ∪ C) := measure_mono hsub
+    _ ≤ generationEnvironmentLaw μ N G + generationEnvironmentLaw μ N C := measure_union_le G C
+    _ ≤ _ := add_le_add
+      (infiniteOffspringRun_measure_above_growth_threshold_le hN μ hfinite hfirst x a R hstart n)
+      (measure_growth_cost_ge_le hN0 μ hs R hR n hy)
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
