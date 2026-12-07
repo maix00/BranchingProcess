@@ -1842,6 +1842,13 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Re
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.Speed
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.FailureCost
 
+public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.StepSelection.Growth
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.StableBounds
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.StableClock
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.BarrierWindow
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.InitialPopulation.Speed.EndpointBound
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Stable.Speed
+
 /-!
 # BranchProc
 

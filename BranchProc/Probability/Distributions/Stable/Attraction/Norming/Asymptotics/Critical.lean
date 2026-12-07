@@ -21,6 +21,8 @@ namespace BranchProc
 
 In `ProbabilityTheory.StableScaleTime`:
 
+* `exists_eventually_le_square`: if a_n and κ(a_n) diverge, there is C>0
+  with κ(a_n)≤C a_n² eventually, without regular variation or a finite variance.
 * `exists_eventually_nat_le_cube`: for a locally finite measure ν, a_n→∞
   and an eventual lower bound `b≤a_n κ_X(a_n)/n` with b>0 give a constant
   K>0 with `n≤K a_n³` eventually.
@@ -49,6 +51,33 @@ from weaker scale hypotheses than its critical-balance limit (3.3).
 namespace ProbabilityTheory.StableScaleTime
 open _root_.ProbabilityTheory _root_.MeasureTheory _root_.Filter
 open scoped _root_.Topology
+
+/-- A divergent truncated-moment clock along a divergent scale is eventually
+bounded by a constant times the square of that scale. No regular variation or
+finite second moment is required. -/
+theorem exists_eventually_le_square
+    {ν : Measure ℝ} [IsLocallyFiniteMeasure ν] {α : ℝ} {scale : ℕ → ℝ}
+    (hscale : Tendsto scale atTop atTop)
+    (hclock : Tendsto (fun n => stableScaleTime α ν (scale n)) atTop atTop) :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
+      stableScaleTime α ν (scale n) ≤ C * scale n ^ 2 := by
+  obtain ⟨n₀, hR, hκ⟩ :=
+    ((hscale.eventually_gt_atTop 0).and (hclock.eventually_gt_atTop 0)).exists
+  let R := scale n₀
+  have hV : 0 < truncatedSecondMoment ν R := by
+    have hn : 0 ≤ truncatedSecondMoment ν R := integral_nonneg (fun x => sq_nonneg x)
+    have hz : truncatedSecondMoment ν R ≠ 0 := by
+      intro hz
+      simp [stableScaleTime, stableSlowVariation,
+        show truncatedSecondMoment ν (scale n₀) = 0 from hz] at hκ
+    exact lt_of_le_of_ne hn (Ne.symm hz)
+  refine ⟨1 / truncatedSecondMoment ν R, by positivity, ?_⟩
+  filter_upwards [hscale.eventually_ge_atTop R] with n hn
+  have hp : 0 < scale n := hR.trans_le hn
+  have hm := truncatedSecondMoment_mono ν hR.le hn
+  rw [stableScaleTime_eq_square_div_truncatedSecondMoment hp (hV.trans_le hm)]
+  have h := div_le_div_of_nonneg_left (sq_nonneg (scale n)) hV hm
+  simpa [div_eq_mul_inv, mul_comm] using h
 
 /-- The prefactor estimate in Mallein v2 Lemma 3.3, p.9, under only
 a positive eventual lower bound for the scale-time balance. -/

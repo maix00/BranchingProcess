@@ -22,6 +22,8 @@ namespace BranchProc
   ordering and potential projection, for every tilt `θ` and raw measure.
 * `BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.tiltedPotentialLaw_sortedPotentialImage`:
   `ν_(sortedPotentialImage,realPotential,θ)=ν_(raw,φ,θ)`.
+* `BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.relativeSpinalWeight_tail_integral_sortedPotentialImage`:
+  the weighted tail integral of log(W)+φ(child) is unchanged at every threshold R.
 * `BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw.sortedPotentialImage_hasSpinalWeightTail_iff`:
   `HasSpinalWeightTail realPotential sortedPotentialImage ↔
    HasSpinalWeightTail φ raw`. No normalization, variance or moment hypothesis
@@ -119,6 +121,34 @@ theorem StepLaw.tiltedPotentialLaw_sortedPotentialImage
     tiltedMarkedPotentialLaw_fst (mark := fun p => totalPotentialWeight L.potential (-1) p.1)
     L.potential θ L.raw
       ((totalPotentialWeight_measurable L.potential (-1)).comp measurable_fst)] using h
+
+/-- The weighted relative-spinal tail is unchanged by offspring ordering
+and potential projection, at every real threshold. This preserves the exact
+condition (1.9) of Mallein, arXiv:1503.03762v2, for every stable index. -/
+theorem StepLaw.relativeSpinalWeight_tail_integral_sortedPotentialImage
+    {ι κ E : Type*} [Countable ι] [Countable κ] [LT κ]
+    [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace κ] [MeasurableSingletonClass κ] [MeasurableSpace E]
+    (L : StepLaw ι κ E) (R : ℝ) :
+    (∫⁻ ξ, ∑' i, realizedPotentialWeight realPotential (-1) ξ i *
+      (if R < relativeSpinalWeight realPotential (ξ,i) then 1 else 0) ∂L.sortedPotentialImage) =
+    ∫⁻ ξ, ∑' i, realizedPotentialWeight L.potential (-1) ξ i *
+      (if R < relativeSpinalWeight L.potential (ξ,i) then 1 else 0) ∂L.raw := by
+  let f : ℝ × ℝ≥0∞ → ℝ≥0∞ := fun p => if R < Real.log p.2.toReal+p.1 then 1 else 0
+  have hf : Measurable f := measurable_const.ite
+    (measurableSet_lt measurable_const
+      ((ENNReal.measurable_toReal.comp measurable_snd).log.add measurable_fst)) measurable_const
+  have he := congrArg (fun ν : Measure (ℝ × ℝ≥0∞) => ∫⁻ p, f p ∂ν)
+    (L.tiltedMarkedPotentialLaw_totalWeight_sortedPotentialImage (-1))
+  rw [lintegral_tiltedMarkedPotentialLaw
+    (mark := fun p : Step κ ℝ × κ => totalPotentialWeight realPotential (-1) p.1)
+    realPotential (-1) L.sortedPotentialImage
+    ((totalPotentialWeight_measurable realPotential (-1)).comp measurable_fst) hf,
+    lintegral_tiltedMarkedPotentialLaw
+    (mark := fun p : Step ι E × ι => totalPotentialWeight L.potential (-1) p.1)
+    L.potential (-1) L.raw
+    ((totalPotentialWeight_measurable L.potential (-1)).comp measurable_fst) hf] at he
+  simpa only [f,relativeSpinalWeight,logTotalPotentialWeight] using he
 
 /-- Mallein's condition (1.9) is invariant under the measurable ordered
 realization, without strengthening it to a moment condition. -/

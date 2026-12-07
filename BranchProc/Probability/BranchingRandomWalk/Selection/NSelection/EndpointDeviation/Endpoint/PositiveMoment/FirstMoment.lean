@@ -19,6 +19,8 @@ namespace BranchProc
 
 ## Public declarations
 
+* `integral_negative_endpoint_le_log`: for N>0 nonempty normalized offspring,
+  the full-capacity zero-start endpoint satisfies E[(−M_H)⁺]≤log(N)+1.
 * `finiteRootStepFieldLaw_integrable_exp_neg_firstNSelectedEndpointMinimum`:
   with boundary normalization and almost surely nonempty offspring,
   $e^{-M_H}$ is integrable for a process with positive capacity and $m>0$
@@ -46,6 +48,26 @@ namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDev
 open _root_.ProbabilityTheory
 
 open _root_.BranchProc.Combinatorics.Branching _root_.BranchProc.Combinatorics.UlamHarris
+
+/-- Exponential normalization bounds the negative part of the full-capacity
+endpoint by log(N)+1, uniformly in its horizon. This is the reflected
+estimate (2.4) used in Mallein, arXiv:1503.03762v2, §4.3, pp.16–17. -/
+theorem integral_negative_endpoint_le_log
+    (N H : ℕ) (hN : 0 < N)
+    [MeasurableSpace (RootIndexed.TreeNode (Fin N) ℕ)]
+    [Countable (RootIndexed.TreeNode (Fin N) ℕ)]
+    [LinearOrder (RootIndexed.TreeNode (Fin N) ℕ)]
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ) (hne : μ nonemptySupport=1) :
+    Integrable (fun field => max (-firstNSelectedEndpointMinimum N N H field) 0)
+      (finiteRootStepFieldLaw μ N) ∧
+      (∫ field, max (-firstNSelectedEndpointMinimum N N H field) 0
+        ∂finiteRootStepFieldLaw μ N) ≤ Real.log N+1 := by
+  apply integrable_max_neg_and_integral_le_log_of_lintegral_exp_neg_le
+    (finiteRootStepFieldLaw μ N) _ (measurable_firstNSelectedEndpointMinimum N N H).aemeasurable
+    (show (1 : ℝ)≤N by exact_mod_cast hN)
+  exact finiteRootStepFieldLaw_lintegral_exp_neg_firstNSelectedEndpointMinimum_le
+    N N H hN hN μ hb hne
 
 /-- The exponential endpoint moment in Wang Yiyang, *Asymptotic Speed of the
 N-Branching Random Walk with Infinite Offspring* (Fudan University, 2026),
