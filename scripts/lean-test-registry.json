@@ -1903,7 +1903,8 @@
         "BranchProc.ProbabilityTheory.strictStable_normalized_sum_law",
         "BranchProc.ProbabilityTheory.strictStable_self_attraction",
         "BranchProc.ProbabilityTheory.clock_ratio_of_scale_ratio",
-        "BranchProc.ProbabilityTheory.clock_ratio_of_common_norming"
+        "BranchProc.ProbabilityTheory.clock_ratio_of_common_norming",
+        "BranchProc.ProbabilityTheory.stableClock_exists_asymptotic_normalizer"
       ]
     },
     "BranchingProcessTest/Stable/Attraction/Block.lean": {

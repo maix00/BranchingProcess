@@ -1,6 +1,7 @@
 module
 import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Comparison
 import BranchProc.Probability.Distributions.Stable.Domain.SelfAttraction
+import BranchProc.Probability.Distributions.Stable.Attraction.NormingRatios.SlowVariation
 import Mathlib.Analysis.SpecificLimits.Basic
 
 open Filter Set
@@ -48,3 +49,18 @@ end BranchingProcessTest
 #print axioms BranchProc.ProbabilityTheory.strictStable_self_attraction
 #print axioms BranchProc.ProbabilityTheory.clock_ratio_of_scale_ratio
 #print axioms BranchProc.ProbabilityTheory.clock_ratio_of_common_norming
+
+#print axioms BranchProc.ProbabilityTheory.stableClock_exists_asymptotic_normalizer
+
+-- A strictly stable limiting law has its own diverging unit-clock norming;
+-- this does not assert attraction of a different increment law along it.
+example {α : ℝ} {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ]
+    (h : BranchProc.ProbabilityTheory.IsStrictlyAlphaStable α μ) :
+    ∃ B : ℕ → ℝ, Tendsto B atTop atTop ∧
+      Tendsto (fun n => BranchProc.ProbabilityTheory.stableScaleTime α μ (B n)/(n : ℝ))
+        atTop (𝓝 1) := by
+  have hself := BranchProc.ProbabilityTheory.strictStable_self_attraction h
+  have hs := hself.isSlowlyVarying_stableSlowVariation_of_strictStable h
+  obtain ⟨B,hB,hclock,_⟩ :=
+    BranchProc.ProbabilityTheory.stableClock_exists_asymptotic_normalizer h.1 h.2.1 hs
+  exact ⟨B,hB,hclock⟩

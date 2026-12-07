@@ -8,11 +8,12 @@ module
 
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Inverse
 import BranchProc.Probability.Distributions.Moments.Truncated.RegularVariation
+import BranchProc.Analysis.Asymptotics.Scale.Inverse.Asymptotic
 import Mathlib.Topology.UniformSpace.UniformApproximation
 import BranchProc.Analysis.Asymptotics.Scale.Block.Length
 
 /-!
-# Comparing stable truncated-moment clocks
+# Stable clock comparison and tail norming
 
 ## Public declarations
 
@@ -23,6 +24,12 @@ import BranchProc.Analysis.Asymptotics.Scale.Block.Length
   measures ν,η with slowly varying factors and 0 < α ≤ 2, a common Bₙ → ∞
   satisfying κν(Bₙ)/n → b and κη(Bₙ)/n → c > 0 implies
   κν(sₙ)/κη(sₙ) → b/c for every sₙ → ∞.
+
+- `BranchProc.ProbabilityTheory.stableClock_exists_asymptotic_normalizer`:
+  a finite law with slowly varying factor and 0 < α ≤ 2 admits Bₙ → ∞
+  with κν(Bₙ)/n → 1. Every other diverging unit-clock norming sequence
+  is asymptotically equivalent to B. The construction uses the existing
+  first-threshold inverse of integer clock samples, not all positive exact roots.
 
 Here κν(x) = x² / ∫_{|u|≤x} u² dν(u) at positive valid scales.
 The proof uses the existing inverse-norming theorem and compact-uniform regular
@@ -118,5 +125,47 @@ theorem clock_ratio_of_common_norming
   change (f (B (block n))/(block n : ℝ)*((block n : ℝ)/g (scale n))) /
     (f (B (block n))/f (scale n)) = f (scale n)/g (scale n)
   field_simp [hbn,hfn.ne',hfs.ne',hgs.ne']
+
+theorem stableClock_exists_asymptotic_normalizer {α : ℝ} {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure ν]
+    (hα : 0 < α) (hα2 : α ≤ 2)
+    (hslow : BranchProc.Asymptotics.IsSlowlyVaryingAtTop (stableSlowVariation α ν)) :
+    ∃ B : ℕ → ℝ, Tendsto B atTop atTop ∧
+      Tendsto (fun n => stableScaleTime α ν (B n) / (n : ℝ)) atTop (𝓝 1) ∧
+      ∀ A : ℕ → ℝ, Tendsto A atTop atTop →
+        Tendsto (fun n => stableScaleTime α ν (A n)/(n : ℝ)) atTop (𝓝 1) →
+        Tendsto (fun n => A n / B n) atTop (𝓝 1) := by
+  have hnat : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
+  have ht := (stableScaleTime_tendsto_atTop_of_stableSlowVariation hα hα2 hslow).comp hnat
+  have hs : Tendsto (fun n : ℕ => ((n : ℝ) + 1)/(n : ℝ)) atTop (𝓝 1) := by
+    have hinv : Tendsto (fun n : ℕ => (n : ℝ)⁻¹) atTop (𝓝 0) :=
+      tendsto_inv_atTop_zero.comp hnat
+    have hsum : Tendsto (fun n : ℕ => (1 : ℝ) + (n : ℝ)⁻¹) atTop (𝓝 1) := by
+      simpa using hinv.const_add 1
+    apply hsum.congr'
+    filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
+    have hn0 : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
+    simp [add_div, hn0]
+  have hrat : Tendsto (fun n : ℕ => stableScaleTime α ν ((n : ℝ)+1) /
+      stableScaleTime α ν (n : ℝ)) atTop (𝓝 1) := by
+    simpa using clock_ratio_of_scale_ratio hslow hnat
+      (tendsto_atTop_add_const_right atTop 1 hnat) zero_lt_one hs
+  let L : ℕ → ℕ := fun k => ⌊stableScaleTime α ν (k : ℝ)⌋₊
+  have hL : Tendsto L atTop atTop := tendsto_nat_floor_atTop.comp ht
+  let B : ℕ → ℕ := fun n => BranchProc.Asymptotics.inverseScale L (n + 1)
+  have hB : Tendsto B atTop atTop :=
+    (BranchProc.Asymptotics.tendsto_inverseScale_atTop hL).comp (tendsto_add_atTop_nat 1)
+  have hclock := BranchProc.Asymptotics.tendsto_apply_inverseScale_floor_div ht
+    (by simpa only [Function.comp_def, Nat.cast_add, Nat.cast_one] using hrat)
+  have hclock' : Tendsto (fun n => stableScaleTime α ν (B n)/(n : ℝ))
+      atTop (𝓝 1) := by
+    simpa only [B, L, Function.comp_def] using hclock
+  refine ⟨fun n => (B n : ℝ), hnat.comp hB, hclock', ?_⟩
+  intro A hA hAnorm
+  have hblock : Tendsto (fun n : ℕ => (n : ℝ)/stableScaleTime α ν (B n))
+      atTop (𝓝 1) := by
+    simpa only [inv_div, inv_one] using hclock'.inv₀ one_ne_zero
+  simpa only [Real.one_rpow, id_eq, Function.comp_def] using
+    tendsto_normalization_div_scale_of_blockLengthRatio
+      hA hAnorm hα hα2 hslow (hnat.comp hB) zero_lt_one tendsto_id hblock
 
 end BranchProc.ProbabilityTheory
