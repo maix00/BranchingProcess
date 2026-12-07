@@ -14,6 +14,8 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Fr
 
 In `BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped`:
 
+* `mean_mark_div_mean_duration_le_slope_add_failure_cost`: for H>0 and c≥0,
+  E[D]/E[T]≤c+E[D⁺;τ>H], using E[T]≥1 and the actual success inequality.
 * `displacement_integrable`: the actual reset displacement is integrable
   from the extreme-child absolute first moment, without a square moment.
 * `event_integral_abs_displacement_le` bounds E[|D|;A] by
@@ -136,5 +138,49 @@ theorem event_integral_abs_displacement_le (hN : 0 < N) (μ : Measure (Step ℕ 
       add_le_add_right (integral_mono_measure Measure.restrict_le_self
         (Filter.Eventually.of_forall hFnon) hFI) _
     _ = _ := by rw [hFM]
+
+/-- For the actual clipped cycle, successful displacement is at most cT;
+the positive failure cost bounds the excess of E[D]/E[T] over c. The true
+failure is τ>H, so success at the deadline remains in the success term. -/
+theorem mean_mark_div_mean_duration_le_slope_add_failure_cost {N : ℕ} (hN : 0 < N) (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hfinite : ∀ᵐ ξ ∂μ, totalChildWeight ξ ≠ ∞)
+    (hn : μ nonemptySupport=1) (ho : μ (orderedBySteps realPotential)=1)
+    (hslot : Integrable (fun ξ : Step ℕ ℝ => |value' ξ 0|) μ)
+    (H : ℕ) (hH : 0 < H) (c : ℝ) (hc : 0 ≤ c) :
+    (∫ rows, (mark hN H c rows).2 ∂generationEnvironmentLaw μ N) /
+      (∫ rows, (duration hN H c rows : ℝ) ∂generationEnvironmentLaw μ N) ≤
+    c + ∫ rows in {rows | ¬ crossingTime hN c rows ≤ H},
+      max (mark hN H c rows).2 0 ∂generationEnvironmentLaw μ N := by
+  let P := generationEnvironmentLaw μ N
+  let _ : IsProbabilityMeasure P := generationEnvironmentLaw_isProbability μ N
+  let A : Set (GenerationEnvironment N) := {rows | ¬ crossingTime hN c rows ≤ H}
+  let D := fun rows => (mark hN H c rows).2
+  let T := duration hN H c
+  have hD : Integrable D P := displacement_integrable hN μ hfinite hn ho hslot H c
+  have hT : Integrable (fun rows => (T rows : ℝ)) P := duration_integrable hN H c P
+  have hA : MeasurableSet A := by
+    have h := (sequencePrefixFiltration (E := GenerationBatch N)).le H _
+      ((crossingTime_isStoppingTime hN c) H)
+    simpa only [A,Set.compl_ofPred,← WithTop.coe_natCast,Nat.cast_id] using h.compl
+  have hpos : Integrable (fun rows => max (D rows) 0) P := hD.sup (integrable_const 0)
+  have hI := hpos.indicator hA
+  have hp (rows) : D rows ≤ c*(T rows : ℝ)+A.indicator (fun rows => max (D rows) 0) rows := by
+    by_cases hf : rows ∈ A
+    · rw [Set.indicator_of_mem hf]
+      exact (le_max_left _ _).trans (le_add_of_nonneg_left (mul_nonneg hc (Nat.cast_nonneg _)))
+    · rw [Set.indicator_of_notMem hf,add_zero]
+      have hτ : crossingTime hN c rows ≤ H := by simpa only [A,Set.mem_ofPred_eq,not_not] using hf
+      exact (maximum_lt_of_crossingTime_le hN H c rows hτ).le
+  have hnum : (∫ rows, D rows ∂P) ≤ c*(∫ rows, (T rows : ℝ) ∂P) +
+      ∫ rows in A, max (D rows) 0 ∂P := by
+    calc
+      _ ≤ ∫ rows, c*(T rows : ℝ)+A.indicator (fun rows => max (D rows) 0) rows ∂P :=
+        integral_mono_ae hD ((hT.const_mul c).add hI) (Filter.Eventually.of_forall hp)
+      _ = _ := by rw [integral_add (hT.const_mul c) hI,integral_const_mul,integral_indicator hA]
+  have ht := one_le_mean_duration hN H hH c P
+  have htpos : 0 < ∫ rows, (T rows : ℝ) ∂P := by linarith
+  apply (div_le_iff₀ htpos).mpr
+  have he : 0 ≤ ∫ rows in A, max (D rows) 0 ∂P := integral_nonneg fun rows => le_max_right _ _
+  nlinarith [mul_nonneg he (sub_nonneg.mpr ht)]
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped

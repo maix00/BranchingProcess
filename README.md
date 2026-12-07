@@ -80,7 +80,9 @@ for every ε>0, under the original exponential normalization, stable attraction
 and critical balance `a_n κ_X(a_n)/n→1`. The positive root satisfies
 `θ=K w^(−α)−w/(α+1)`, with the actual raw-clock escape coefficient K.
 No finite cross moment, original-increment variance or finite offspring
-assumption is added. The matching survival lower bound remains separate.
+assumption is added. The [common-clock bounds](BranchProc/Probability/BranchingRandomWalk/Spine/Barrier/StableBounds.lean)
+and [large-time form](BranchProc/Probability/BranchingRandomWalk/Spine/Barrier/StableClock.lean)
+combine both directions using the same derived constants.
 
 Source chronology, AI proof-generation contributions and the limits of known
 attribution are recorded in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
@@ -100,8 +102,16 @@ cost estimate E[D_+;A] <= H M P(A) + H N E[(Xi_0)_+] exp(-γ N), uniformly in
 the deadline, crossing slope and event. This uses no second moment or event/
 displacement independence. Nonempty supercritical offspring supply this subfamily;
 no bounded selector is an extra hypothesis of the original-law estimate.
-The full first-moment stable-speed assembly and
-printed-clock calibration are not asserted here.
+The [stable speed theorem](BranchProc/Probability/BranchingRandomWalk/Selection/NSelection/Stable/Speed.lean)
+now derives fixed-N a.s./L¹ endpoint speeds and κ_X(log N)v_N→K for
+minimum selection (the reflected speeds tend to −K). It applies to arbitrary
+countable raw offspring indices, 0<α≤2, exponential normalization, nonempty
+supercritical offspring, the original weighted reproductive tail and the
+one-sided leftmost first moment. No extremal-child second moment is required.
+Here κ_X(R)=R²/E[X²;|X|≤R] uses the tilted original increment law; K is
+identified by that clock and the stable escape law. This is not a joint
+population/time L¹ limit. Identification with the printed limiting-law clock
+remains a separate, unresolved source-normalization question.
 
 ## Related work
 
