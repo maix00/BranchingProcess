@@ -15,7 +15,7 @@ import Mathlib.Probability.CentralLimitTheorem
 import Mathlib.Probability.Moments.Variance
 import BranchProc.MeasureTheory.Measure.CharacteristicFunction.Convolution
 import BranchProc.Probability.Distributions.Stable.CharacteristicFunction.Modulus
-import BranchProc.Probability.Distributions.Stable.Operations.Convolution
+import BranchProc.Probability.Distributions.Stable.Domain.SelfAttraction
 import BranchProc.Probability.Sequence.IID.Law
 
 namespace BranchProc
@@ -296,27 +296,9 @@ theorem IsStrictlyAlphaStable.exists_gaussianReal_zero
       (X := X) (Y := id) HasLaw.id hXmem
       (iidSequenceLaw_independent μ) (fun i => (hXid i).trans (hXid 0).symm)
     simpa [Z, X, P, hXmean, hXvariance] using hCLT'
-  have hsumLaw (n : ℕ) : P.map
-      (fun sequence : ℕ → ℝ => ∑ k ∈ Finset.range n, sequence k) = BranchProc.MeasureTheory.Measure.convPower (μ := μ) n :=
-    iidSequenceLaw_map_sum_range_eq_convPower (ν := μ) n
   have hsumNormalized (n : ℕ) (hn : 0 < n) : P.map (Z n) = μ := by
-    have hscale : (Real.sqrt (n : ℝ))⁻¹ * (n : ℝ) ^ (1 / (2 : ℝ)) = 1 := by
-      rw [← Real.sqrt_eq_rpow]
-      exact inv_mul_cancel₀ (ne_of_gt (Real.sqrt_pos.2 (by exact_mod_cast hn)))
-    change P.map ((fun x : ℝ => (Real.sqrt (n : ℝ))⁻¹ * x) ∘
-      (fun sequence : ℕ → ℝ => ∑ k ∈ Finset.range n, sequence k)) = μ
-    rw [← Measure.map_map (by fun_prop) (by fun_prop), hsumLaw,
-      ← h.stableTimeLaw_nat n, stableTimeLaw]
-    rw [Measure.map_map (by fun_prop) (by fun_prop)]
-    have hcomp : ((fun x : ℝ => (Real.sqrt (n : ℝ))⁻¹ * x) ∘
-        (fun x : ℝ => (n : ℝ) ^ (1 / (2 : ℝ)) * x)) = id := by
-      funext x
-      change (Real.sqrt (n : ℝ))⁻¹ * ((n : ℝ) ^ (1 / (2 : ℝ)) * x) = x
-      calc
-        _ = ((Real.sqrt (n : ℝ))⁻¹ * (n : ℝ) ^ (1 / (2 : ℝ))) * x := by ring
-        _ = 1 * x := by rw [hscale]
-        _ = x := one_mul x
-    rw [hcomp, Measure.map_id]
+    simpa only [P, Z, normalizedIidSum, sub_zero, Real.sqrt_eq_rpow] using
+      strictStable_normalized_sum_law h hn
   let Zpos : ℕ → (ℕ → ℝ) → ℝ := fun n => Z (n + 1)
   have hCLTpos : TendstoInDistribution Zpos atTop id (fun _ : ℕ => P)
       (gaussianReal 0 (variance id μ).toNNReal) := by

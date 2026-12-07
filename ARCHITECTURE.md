@@ -383,3 +383,12 @@ preservation of the full relative-weight tail integral. `StableScaleTime`
 owns the general quadratic upper bound for a divergent truncated-moment clock.
 The published/source proof route remains independent in Research. Printed-clock
 calibration is not silently assumed by the original-increment-clock entry.
+
+Stable-law normalization has a separate owner in
+`Stable/Domain/SelfAttraction`: exact normalized-sum laws feed the existing
+Gaussian characterization. `Stable/Attraction/Norming/Asymptotics/Comparison`
+constructs a diverging unit-clock norming sequence using the existing discrete
+threshold inverse, proves its asymptotic uniqueness, and compares clocks via
+common norming constants. It does not identify all-positive exact-root infima
+with the tail inverse or infer original-increment attraction from the limiting
+law's own norming.

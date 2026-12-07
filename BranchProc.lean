@@ -903,6 +903,7 @@ public import BranchProc.Probability.Distributions.Stable.Attraction.Normal.Quad
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Centering
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Critical
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Inverse
+public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Comparison
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.SmallScale
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.Tail
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotics.UniformTail
@@ -920,6 +921,7 @@ public import BranchProc.Probability.Distributions.Stable.Attraction.Strictness
 public import BranchProc.Probability.Distributions.Stable.Basic
 public import BranchProc.Probability.Distributions.Stable.CharacteristicFunction.Modulus
 public import BranchProc.Probability.Distributions.Stable.Domain.Attraction
+public import BranchProc.Probability.Distributions.Stable.Domain.SelfAttraction
 public import BranchProc.Probability.Distributions.Stable.Exponent.Basic
 public import BranchProc.Probability.Distributions.Stable.Gaussian.Basic
 public import BranchProc.Probability.Distributions.Stable.Levy.Khintchine
