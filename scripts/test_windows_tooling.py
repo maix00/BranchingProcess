@@ -8,7 +8,7 @@ every module while staying below the Windows command-line limit.
 """
 
 from importlib import util
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import subprocess
 import sys
 import unittest
@@ -47,9 +47,10 @@ class CheckDriverTests(unittest.TestCase):
 class TestRunnerTests(unittest.TestCase):
     def test_target_names_are_dotted_on_every_platform(self):
         runner = load('test_runner', 'run-all-lean-tests.py')
-        for path in ('BranchingProcessTest/Branching/Line.lean',
-                     r'BranchingProcessTest\Branching\Line.lean'):
-            name = runner.module_name(Path(path))
+        for path in (PurePosixPath('BranchingProcessTest/Branching/Line.lean'),
+                     PureWindowsPath(r'BranchingProcessTest\Branching\Line.lean'),
+                     Path('BranchingProcessTest/Branching/Line.lean')):
+            name = runner.module_name(path)
             self.assertEqual(name, 'BranchingProcessTest.Branching.Line')
             self.assertNotIn('\\', name)
             self.assertNotIn('/', name)
