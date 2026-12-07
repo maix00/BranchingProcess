@@ -2917,6 +2917,46 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.integral_sq_sum_infiniteOffspringBatchSlotZeroNorm_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.selectedPopulationRankRoots_image_eq_of_card"
       ]
+    },
+    "BranchingProcessTest/Mallein2018Stable/MarkedCountLaw.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchingProcessTest.Mallein2018Stable.MarkedCountLaw.relative_count_observation",
+        "BranchingProcessTest.Mallein2018Stable.MarkedCountLaw.relative_count_law",
+        "BranchingProcessTest.Mallein2018Stable.MarkedCountLaw.immigration_count_condLExp"
+      ]
+    },
+    "BranchingProcessTest/Mallein2018Stable/SpinalEvent.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchingProcessTest.Mallein2018Stable.SpinalEvent.spinalCorridorCondition_sibling_iff",
+        "BranchingProcessTest.Mallein2018Stable.SpinalEvent.spinalCorridorCondition",
+        "BranchingProcessTest.Mallein2018Stable.SpinalEvent.spinalCorridorEvent",
+        "BranchingProcessTest.Mallein2018Stable.SpinalEvent.measurableSet_spinalCorridorEvent",
+        "BranchingProcessTest.Mallein2018Stable.SpinalEvent.spinal_count_decomposition",
+        "BranchingProcessTest.Mallein2018Stable.SpinalEvent.immigration_count_on_spinalCorridor_condLExp_le",
+        "BranchingProcessTest.Mallein2018Stable.SpinalEvent.immigration_count_on_spinalCorridor_condLExp",
+        "BranchingProcessTest.Mallein2018Stable.SpinalEvent.spinalCorridorEvent_iff_on_ray"
+      ]
+    },
+    "BranchingProcessTest/Mallein2018Stable/SpinalNumerical.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchingProcessTest.Mallein2018Stable.SpinalNumerical.normalRoot_expWeightIntegral_ne_top",
+        "BranchingProcessTest.Mallein2018Stable.SpinalNumerical.normalRoot_expWeightIntegral_le"
+      ]
+    },
+    "BranchingProcessTest/Mallein2018Stable/SpinalSecondMoment.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.markedCount_probability_ratio_of_exponentialTubeBounds",
+        "BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.markedCount_secondMoment_le_uniformTubeBounds",
+        "BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.normalDescendantIntegral_le_uniformTubeBounds",
+        "BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.descendantIntegral_le_uniformTubeProbability",
+        "BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.descendantIntegral_le_originalTubeMean",
+        "BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.markedCount_mrca_secondMoment",
+        "BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.ae_mrcaSum_eq_normalRootSum"
+      ]
     }
   }
 }
