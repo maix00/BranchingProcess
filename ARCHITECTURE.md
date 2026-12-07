@@ -354,6 +354,9 @@ callers passing the corresponding consequence explicitly.
 canonical batch independence factors each positive displacement against the
 count from the other parents; Mathlib Hoeffding supplies its exponential rate.
 `Restart/FailureCost` applies it to the same actual clipped cycle, without an
-independent failure-event premise. The generic threshold-value implication
+independent failure-event premise. Its original-law entry derives the bounded
+subfamily using the existing binary-growth cutoff, and the binary-law owner
+identifies its real mean; the old private mean-transport proof is removed.
+The generic threshold-value implication
 belongs to `NSelection/Mechanism/Infinite/ThresholdCount` and also replaces
 the former special-case upper comparison in the existing transition norm proof.

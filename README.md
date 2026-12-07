@@ -98,7 +98,9 @@ IID, and a first moment gives the coordinate-speed bound E[D]/E[T]. A bounded
 selected offspring subfamily with mean greater than one gives the one-sided
 cost estimate E[D_+;A] <= H M P(A) + H N E[(Xi_0)_+] exp(-γ N), uniformly in
 the deadline, crossing slope and event. This uses no second moment or event/
-displacement independence. The full first-moment stable-speed assembly and
+displacement independence. Nonempty supercritical offspring supply this subfamily;
+no bounded selector is an extra hypothesis of the original-law estimate.
+The full first-moment stable-speed assembly and
 printed-clock calibration are not asserted here.
 
 ## Related work

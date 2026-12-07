@@ -6,6 +6,7 @@ Authors: WANG Yiyang
 module
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.BoundedOffspringCost
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.StoppedBatch
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.FiniteSlot.Growth
 
 /-!
 # One-sided first-moment cost of the actual stopped-cycle displacement
@@ -19,6 +20,10 @@ In `BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restar
 * `eventually_event_integral_mark_pos_le_exp`: a bounded supercritical selected
   subfamily gives E[D_+;A] <= H M P(A)+H N E[(Xi_0)_+] exp(-γ N), for some
   γ > 0 and all large N, uniformly over H, the crossing slope and A.
+
+* `exists_eventually_event_integral_mark_pos_le_exp` derives that subfamily
+  from the raw supercritical mean and almost-sure slot-zero survival, giving
+  the same estimate for some integer M and γ > 0 without a supplied selector.
 
 Only positive slot-zero integrability, almost-sure finite family weight and
 survival of slot zero are required. No ordering or normalized mean weight,
@@ -34,6 +39,8 @@ stable-speed theorem or the printed clock calibration has been completed.
 @[expose] public section
 namespace BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped
 open BranchProc.Combinatorics.Branching
+open BranchProc.ProbabilityTheory.BranchingProcess
+open BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.GrowthTrial.FiniteSlot
 open BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
 open _root_.MeasureTheory _root_.ProbabilityTheory
 open scoped _root_.ENNReal
@@ -169,5 +176,47 @@ theorem eventually_event_integral_mark_pos_le_exp
   have h := mul_le_mul_of_nonneg_left hcost (Nat.cast_nonneg H : (0 : ℝ) ≤ H)
   apply add_le_add le_rfl
   simpa only [mul_assoc] using h
+
+/-- Nonempty supercritical offspring themselves provide the bounded subfamily:
+no selected-subfamily or moment bound beyond the positive extreme first moment
+is supplied by the caller. -/
+theorem exists_eventually_event_integral_mark_pos_le_exp (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hfinite : ∀ᵐ ξ ∂μ, totalChildWeight ξ ≠ ∞)
+    (hfirst : ∀ᵐ ξ ∂μ, survive ξ 0)
+    (hZ : Integrable (fun ξ : Step ℕ ℝ => max (value' ξ 0) 0) μ)
+    (hsuper : (1 : ℝ≥0∞) < ∫⁻ ξ, (ξ.childCount : ℝ≥0∞) ∂μ) :
+    ∃ M : ℕ, ∃ γ : ℝ, 0 < γ ∧ ∀ᶠ N : ℕ in Filter.atTop,
+      ∀ (hN : 0 < N) (H : ℕ) (slope : ℝ) (A : Set (GenerationEnvironment N)),
+        (∫ rows in A, max (mark hN H slope rows).2 0 ∂generationEnvironmentLaw μ N) ≤
+          (H : ℝ)*M*(generationEnvironmentLaw μ N).real A +
+            (H : ℝ)*N*(∫ ξ, max (value' ξ 0) 0 ∂μ)*Real.exp (-γ*N) := by
+  classical
+  let ν : ProbabilityMeasure (Step ℕ ℝ) := ⟨μ,inferInstance⟩
+  let R : Step.FiniteSelection ℕ ℝ := Step.FiniteSelection.firstNBySlotOrder 2
+  have hR : Measurable R.select := Step.FiniteSelection.firstTwoBySlotOrder_measurable
+  have hcapR : R.IsBoundedBy 2 := Step.FiniteSelection.firstNBySlotOrder_isBoundedBy 2
+  have hnR : ∀ᵐ ξ ∂μ, (R ξ).Nonempty := hfirst.mono fun ξ hξ =>
+    Step.FiniteSelection.firstNBySlotOrder_nonempty_of_support_nonempty (by norm_num) ξ ⟨0,hξ⟩
+  have hsplit : 0 < μ {ξ | 2 ≤ (R ξ).card} := by
+    refine lt_of_lt_of_le (Offspring.measure_pos_childCount_ge_two_of_expectedChildCount_gt_one μ hsuper) ?_
+    apply measure_mono
+    intro ξ hξ
+    exact le_of_eq (Step.FiniteSelection.card_firstNBySlotOrder_eq_of_le_childCount 2 ξ hξ).symm
+  have hmR := finiteSlotOffspringMeanReal_gt_one_of_nonempty_and_split ν R hR hcapR hnR hsplit
+  obtain ⟨M,hM⟩ := exists_nat_cutoff_binaryOffspringMean_gt_one ν R hR hcapR realPotential hmR
+  let S := R.belowPotential realPotential (M : ℝ)
+  have hS : Measurable S.select := R.belowPotential_measurable hR realPotential M
+  have hcap : S.IsBoundedBy 2 := fun ξ =>
+    (Finset.card_le_card (fun i hi => (Step.FiniteSelection.mem_filter R _ ξ i).mp hi |>.1)).trans (hcapR ξ)
+  have hmean : 1 < ∫ ξ, ((S ξ).card : ℝ) ∂μ := by
+    convert hM using 1
+    exact (Selection.Stepwise.binaryOffspringLaw_integral_childCount ν S hS hcap).symm
+  have hedge : ∀ ξ i, i ∈ S ξ → value' ξ i ≤ (M : ℝ) := by
+    intro ξ i hi
+    simpa [Step.potentialValue',Step.potentialAt?,realPotential,value'_eq_getD] using
+      ((Step.FiniteSelection.mem_filter R _ ξ i).mp hi).2
+  obtain ⟨γ,hγ,hbound⟩ := eventually_event_integral_mark_pos_le_exp S hS μ hfinite hfirst hZ
+    M (Nat.cast_nonneg _) hedge 2 hcap hmean
+  exact ⟨M,γ,hγ,hbound⟩
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped
