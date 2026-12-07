@@ -31,7 +31,10 @@ The declarations in
 ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed are:
 InfiniteSlotLabel (a parent rank and natural-number child slot),
 infiniteOffspringCandidates, infiniteOffspringPosition, and
-selectedLabelAtRank. The selection facts selectedLabelAtRank_mem and
+selectedLabelAtRank.
+`sum_card_le_encard_infiniteOffspringCandidates_below` bounds the candidate
+threshold count from below by the sum of finite valid child-family sizes;
+no finite total family assumption is needed. The selection facts selectedLabelAtRank_mem and
 selectedLabelAtRank_rank identify the selected label and its rank.
 infiniteOffspringPosition_select_mono_of_capacity_le gives
 $T_{N_2}(x^2)_i \le T_{N_1}(x^1)_i$ for $N_1 \le N_2$ and $i<N_1$
@@ -91,6 +94,46 @@ def infiniteOffspringPosition {N : ℕ}
     (position : Fin N → ℝ) (offspring : Fin N → Step ℕ ℝ)
     (q : InfiniteSlotLabel N) : ℝ :=
   position (ofLex q).1 + value' (offspring (ofLex q).1) (ofLex q).2
+
+/-- Finite child families below a position threshold provide that many distinct
+actual candidates, irrespective of other children and repeated positions. -/
+theorem sum_card_le_encard_infiniteOffspringCandidates_below
+    {N : ℕ} (position : Fin N → ℝ) (offspring : Fin N → Step ℕ ℝ)
+    (children : Fin N → Finset ℕ) (a : ℝ)
+    (hsurvive : ∀ i j, j ∈ children i → survive (offspring i) j)
+    (hbound : ∀ i j, j ∈ children i → position i + value' (offspring i) j ≤ a) :
+    (∑ i : Fin N, (children i).card : ℕ∞) ≤
+      {q | q ∈ infiniteOffspringCandidates offspring ∧
+        infiniteOffspringPosition position offspring q ≤ a}.encard := by
+  classical
+  let tagged : Finset (InfiniteSlotLabel N) := Finset.univ.biUnion
+    (fun i => (children i).image (fun j => toLex (i, j)))
+  have hinj (i : Fin N) : Function.Injective (fun j : ℕ => toLex (i, j)) := by
+    intro j k h
+    simpa using congrArg (fun q : InfiniteSlotLabel N => (ofLex q).2) h
+  have hcard : tagged.card = ∑ i : Fin N, (children i).card := by
+    rw [Finset.card_biUnion]
+    · apply Finset.sum_congr rfl
+      intro i _
+      exact Finset.card_image_of_injective _ (hinj i)
+    · intro i _ j _ hij
+      apply Finset.disjoint_left.mpr
+      intro q hi hj
+      obtain ⟨a, _, ha⟩ := Finset.mem_image.mp hi
+      obtain ⟨b, _, hb⟩ := Finset.mem_image.mp hj
+      apply hij
+      simpa using congrArg (fun q : InfiniteSlotLabel N => (ofLex q).1)
+        (ha.trans hb.symm)
+  have hsub : (↑tagged : Set (InfiniteSlotLabel N)) ⊆
+      {q | q ∈ infiniteOffspringCandidates offspring ∧
+        infiniteOffspringPosition position offspring q ≤ a} := by
+    intro q hq
+    obtain ⟨j, _, hj⟩ := Finset.mem_biUnion.mp hq
+    obtain ⟨k, hk, rfl⟩ := Finset.mem_image.mp hj
+    refine ⟨hsurvive j k hk, ?_⟩
+    exact hbound j k hk
+  have h := Set.encard_mono hsub
+  simpa only [Set.encard_coe_eq_coe_finsetCard,hcard,Nat.cast_sum] using h
 
 /-- Recover the label at a given spatial rank in a finite selected set. -/
 noncomputable def selectedLabelAtRank {N : ℕ}
