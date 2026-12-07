@@ -2925,7 +2925,8 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_polynomial_selected_endpoint_bound",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_speeds_with_lower_rawClock_rate",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_speeds_with_upper_rawClock_rate",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_speeds_with_rawClock_limit"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_speeds_with_rawClock_limit",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.speed_eq_sSup_normalizedEndpointMean"
       ]
     }
   }
