@@ -99,3 +99,6 @@ example (i : Fin 2) : infiniteOffspringTransition (fun _ => 0) mixed mixed_good 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.eventually_integral_insufficientOffspringCost_le_exp
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.event_integral_mark_pos_le_bounded_cost
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.eventually_event_integral_mark_pos_le_exp
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.binaryOffspringLaw_integral_childCount
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.exists_eventually_event_integral_mark_pos_le_exp

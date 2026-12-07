@@ -2875,7 +2875,9 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.integral_insufficientOffspringCost_eq",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.eventually_integral_insufficientOffspringCost_le_exp",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.event_integral_mark_pos_le_bounded_cost",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.eventually_event_integral_mark_pos_le_exp"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.eventually_event_integral_mark_pos_le_exp",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.binaryOffspringLaw_integral_childCount",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart.Stopped.exists_eventually_event_integral_mark_pos_le_exp"
       ]
     }
   }
