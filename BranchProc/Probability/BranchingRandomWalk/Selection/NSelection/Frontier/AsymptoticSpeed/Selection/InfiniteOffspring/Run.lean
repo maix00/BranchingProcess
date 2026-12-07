@@ -23,6 +23,8 @@ infiniteOffspringRun_stateNorm_le bounds the run's state norm by the sum of
 generation envelopes. infiniteOffspringRun_mono_initial and
 infiniteOffspringRun_monotone give monotonicity in the initial state and
 between ordered runs. infiniteOffspringRun_shift is translation covariance,
+`infiniteOffspringRun_abs_sub_le` shows that |x_i−y_i|≤c for all i
+implies |R_n(x)_i−R_n(y)_i|≤c for every n in the same environment.
 infiniteOffspringRun_split decomposes a run at a time split, and
 infiniteOffspringRun_congr gives invariance under pointwise-equal batches.
 
@@ -151,6 +153,25 @@ theorem infiniteOffspringRun_shift
   | succ n ih =>
       rw [infiniteOffspringRun_succ, infiniteOffspringRun_succ, ih,
         infiniteOffspringTransition_shift]
+
+/-- A common environment preserves a uniform initial position discrepancy. -/
+theorem infiniteOffspringRun_abs_sub_le {N : ℕ}
+    (offspring : ℕ → Fin N → Step ℕ ℝ)
+    (hgood : ∀ t, IsGoodInfiniteOffspringBatch (offspring t))
+    (initial other : Fin N → ℝ) (c : ℝ)
+    (hbound : ∀ i, |initial i-other i| ≤ c) (n : ℕ) (i : Fin N) :
+    |infiniteOffspringRun offspring hgood initial n i -
+      infiniteOffspringRun offspring hgood other n i| ≤ c := by
+  have hlo : (fun i => other i+(-c)) ≤ initial := fun i => by
+    have h := (abs_le.mp (hbound i)).1
+    linarith
+  have hhi : initial ≤ (fun i => other i+c) := fun i => by
+    have h := (abs_le.mp (hbound i)).2
+    linarith
+  have hl := infiniteOffspringRun_mono_initial offspring hgood _ _ hlo n i
+  have hh := infiniteOffspringRun_mono_initial offspring hgood _ _ hhi n i
+  rw [infiniteOffspringRun_shift] at hl hh
+  exact abs_le.mpr ⟨by linarith,by linarith⟩
 
 theorem infiniteOffspringRun_split
     {N : ℕ} (offspring : ℕ → Fin N → Step ℕ ℝ)
