@@ -1,6 +1,7 @@
 module
 
 import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Stable.Speed
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.InitialPopulation.Speed.Variational
 import BranchProc.Probability.BranchingRandomWalk.Population.Processes.StepSelection.Growth
 import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.StableBounds
 
@@ -33,3 +34,8 @@ end
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_speeds_with_lower_rawClock_rate
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_speeds_with_upper_rawClock_rate
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_speeds_with_rawClock_limit
+
+-- The positive-horizon supremum formula also permits non-natural raw slots;
+-- stable attraction, a reproductive tail and supercriticality are not inputs.
+#check BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.speed_eq_sSup_normalizedEndpointMean (ι := Bool)
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.speed_eq_sSup_normalizedEndpointMean
