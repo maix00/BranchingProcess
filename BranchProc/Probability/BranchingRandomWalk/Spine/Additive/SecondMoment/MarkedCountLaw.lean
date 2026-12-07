@@ -14,13 +14,13 @@ public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Tree.Immig
 
 ## Public declarations
 
-* `BranchingProcessTest.Mallein2018Stable.MarkedCountLaw.relative_count_observation`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.MarkedCountLaw.relative_count_observation`
   independently identifies the actual relative-mark count with its additive
   state-tree observation, under the original normalized offspring law.
-* `BranchingProcessTest.Mallein2018Stable.MarkedCountLaw.relative_count_law`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.MarkedCountLaw.relative_count_law`
   reconstructs the complete law transport from that identity and the existing
   full state-tree distribution, without the completed Core count-law bridge.
-* `BranchingProcessTest.Mallein2018Stable.MarkedCountLaw.immigration_count_condLExp`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.MarkedCountLaw.immigration_count_condLExp`
   applies the existing general normal-subtree conditional law to that very count
   and any nonnegative measurable function of it, including its square,
   multiplied by a nonnegative stopped-information observable.
@@ -42,7 +42,9 @@ is claimed by this entry. The floor entrance and its endpoint window remain
 explicit downstream obligations in the source audit.
 -/
 @[expose] public section
-namespace BranchingProcessTest.Mallein2018Stable.MarkedCountLaw
+namespace BranchProc
+
+namespace ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.MarkedCountLaw
 open BranchProc BranchProc.ProbabilityTheory
 open _root_.ProbabilityTheory _root_.MeasureTheory
 open BranchProc.Combinatorics.Branching BranchProc.Combinatorics.UlamHarris
@@ -142,8 +144,6 @@ theorem immigration_count_condLExp {ι E : Type*} [Countable ι]
       (BranchingRandomWalk.relativeSpinalWeight (ι := ι) realPotential) n F p.2))
     ((hc.comp measurable_fst).mul ((hq.comp hcount).comp measurable_snd))
 
-#print axioms relative_count_observation
-#print axioms relative_count_law
-#print axioms immigration_count_condLExp
-end BranchingProcessTest.Mallein2018Stable.MarkedCountLaw
+end ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.MarkedCountLaw
 
+end BranchProc

@@ -9,36 +9,36 @@ public import BranchProc.Probability.BranchingProcess.Spine.Tree.Observation.Pat
 public import BranchProc.Combinatorics.UlamHarris.Line.Sum
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.RelativeWeight
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedPaths
-public import BranchingProcessTest.Mallein2018Stable.MarkedCountLaw
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.SecondMoment.MarkedCountLaw
 /-!
 # The full spinal corridor and relative-family cutoff event
 
 ## Public declarations
 
-* `BranchingProcessTest.Mallein2018Stable.SpinalEvent.spinalCorridorCondition`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.spinalCorridorCondition`
   imposes the actual scalar corridor and relative-family cutoff on the existing
   joint ancestral observations.
-* `BranchingProcessTest.Mallein2018Stable.SpinalEvent.spinalCorridorCondition_sibling_iff`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.spinalCorridorCondition_sibling_iff`
   proves the calibrated threshold is exactly the original sibling-log cutoff
   on present finite-weight families.
-* `BranchingProcessTest.Mallein2018Stable.SpinalEvent.spinalCorridorEvent` is
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.spinalCorridorEvent` is
   the generation-n spinal corridor event, retaining the relative family
   cutoff at every selected ancestral child and both endpoint generations.
-* `BranchingProcessTest.Mallein2018Stable.SpinalEvent.spinalCorridorEvent_iff_on_ray`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.spinalCorridorEvent_iff_on_ray`
   identifies it with the constraints on the actual realized unique spine.
-* `BranchingProcessTest.Mallein2018Stable.SpinalEvent.measurableSet_spinalCorridorEvent`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.measurableSet_spinalCorridorEvent`
   locates this concrete event in the first-normal-line information, without
   an assumed coefficient-measurability premise.
 
-* `BranchingProcessTest.Mallein2018Stable.SpinalEvent.immigration_count_on_spinalCorridor_condLExp`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.immigration_count_on_spinalCorridor_condLExp`
   inserts the concrete full-spine event into the established normal-subtree
   count integral; no coefficient-measurability hypothesis remains.
 
-* `BranchingProcessTest.Mallein2018Stable.SpinalEvent.immigration_count_on_spinalCorridor_condLExp_le`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.immigration_count_on_spinalCorridor_condLExp_le`
   removes the subtree family cutoff and bounds its conditional mean by the
   original-law unmarked BRW path-count mean.
 
-* `BranchingProcessTest.Mallein2018Stable.SpinalEvent.spinal_count_decomposition`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.spinal_count_decomposition`
   independently reconstructs the actual present-node count split into the
   spinal endpoint and first-normal descendant sums.
 
@@ -61,7 +61,9 @@ reproduction of the generation-n endpoint. No moment or admissibility
 assumption is needed for this information assertion.
 -/
 @[expose] public section
-namespace BranchingProcessTest.Mallein2018Stable.SpinalEvent
+namespace BranchProc
+
+namespace ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent
 open BranchProc BranchProc.ProbabilityTheory
 open _root_.ProbabilityTheory _root_.MeasureTheory _root_.BranchProc.MeasureTheory
 open BranchProc.Combinatorics.Branching BranchProc.Combinatorics.UlamHarris
@@ -372,13 +374,6 @@ theorem spinal_count_decomposition {α : Type*} (B : Spine.LocalBias ℝ α)
         exact hu (hkn ▸ hk.symm)
   rw [hav] at he
   exact he.trans (add_comm _ _)
-#print axioms spinalCorridorCondition_sibling_iff
-#print axioms spinalCorridorCondition
-#print axioms spinalCorridorEvent
-#print axioms measurableSet_spinalCorridorEvent
-#print axioms spinal_count_decomposition
-#print axioms immigration_count_on_spinalCorridor_condLExp_le
-#print axioms immigration_count_on_spinalCorridor_condLExp
-#print axioms spinalCorridorEvent_iff_on_ray
-end BranchingProcessTest.Mallein2018Stable.SpinalEvent
+end ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent
 
+end BranchProc

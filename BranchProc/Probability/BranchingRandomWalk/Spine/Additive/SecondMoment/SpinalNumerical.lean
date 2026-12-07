@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 module
-public import BranchingProcessTest.Mallein2018Stable.SpinalEvent
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent
 public import BranchProc.Probability.BranchingProcess.State.Support
 public import BranchProc.Probability.BranchingProcess.Spine.Tree.Observation.Immigration
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.StateKernel
@@ -16,11 +16,11 @@ public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Density.Im
 
 ## Public declarations
 
-* `BranchingProcessTest.Mallein2018Stable.SpinalNumerical.normalRoot_expWeightIntegral_le`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalNumerical.normalRoot_expWeightIntegral_le`
   proves the actual integral of first-normal-root factors exp(U−y) q_(depth),
   on the full spinal corridor/cutoff event, is at most that event's probability
   times Σ_(k<n) exp(U−L_(k+1)+R) q_(k+1).
-* `BranchingProcessTest.Mallein2018Stable.SpinalNumerical.normalRoot_expWeightIntegral_ne_top`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalNumerical.normalRoot_expWeightIntegral_ne_top`
   derives finiteness of that actual integral when the finite set of suffix
   coefficients q_(k+1), k<n, is finite.
 
@@ -39,7 +39,9 @@ lower bound: the remaining normal-subtree integral interchange and marked
 entrance/final window are recorded in the source audit.
 -/
 @[expose] public section
-namespace BranchingProcessTest.Mallein2018Stable.SpinalNumerical
+namespace BranchProc
+
+namespace ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalNumerical
 open BranchProc BranchProc.ProbabilityTheory
 open _root_.ProbabilityTheory _root_.MeasureTheory BranchProc.MeasureTheory
 open BranchProc.Combinatorics.Branching BranchProc.Combinatorics.UlamHarris
@@ -189,7 +191,7 @@ private theorem root_bound_ae {E : Type*} [MeasurableSpace E]
       (fun y _ _ => harmonic_weight φ μ hb y)
     let s : B.domain := ⟨0,weight_ne_zero 0,weight_ne_top 0⟩
     ∀ᵐ t ∂LocalBias.treeKernel Q B hB (some (Sum.inr s)),
-      treePath B t ∈ BranchingProcessTest.Mallein2018Stable.SpinalEvent.spinalCorridorEvent B n L V R →
+      treePath B t ∈ ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.spinalCorridorEvent B n L V R →
       (∑' u : RootIndexed.Line.firstEntrance
         {u : Unit × List ℕ | ∃ y, t u.2 = some (Sum.inl y)}, rootMean B t n (V n) q u.1.2) ≤
         ∑ k ∈ Finset.range n, ENNReal.ofReal (Real.exp (V n-L (k+1)+R)) * q (k+1) := by
@@ -215,9 +217,9 @@ private theorem root_bound_ae {E : Type*} [MeasurableSpace E]
     funext i
     change State.stateAt ((),u ++ [i]) (treePath B t) = _
     exact hstate _
-  have hc := (BranchingProcessTest.Mallein2018Stable.SpinalEvent.spinalCorridorEvent_iff_on_ray B
+  have hc := (ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.spinalCorridorEvent_iff_on_ray B
     (treePath B t) f (by rw [htr]; exact hr.2) n L V R).mp hA
-  simp only [BranchingProcessTest.Mallein2018Stable.SpinalEvent.spinalCorridorCondition,
+  simp only [ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.spinalCorridorCondition,
     hstate,hfamily] at hc
   have htake (k : ℕ) (hk : k ≤ n) : (lineagePrefix f n).take k = lineagePrefix f k := by
     simpa only [length_lineagePrefix] using
@@ -327,8 +329,7 @@ theorem normalRoot_expWeightIntegral_ne_top
     exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (hq k (Finset.mem_range.mp hk))
   · exact measure_ne_top _ _
 
-#print axioms normalRoot_expWeightIntegral_ne_top
 
-#print axioms normalRoot_expWeightIntegral_le
-end BranchingProcessTest.Mallein2018Stable.SpinalNumerical
+end ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalNumerical
 
+end BranchProc

@@ -16,34 +16,34 @@ public import BranchProc.Probability.BranchingProcess.Spine.Tree.Density.Weight
 public import BranchProc.Probability.BranchingProcess.State.Observation.MarkedPaths
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.RelativeWeight
 public import BranchProc.Probability.MeasureTheory.Moments.PaleyZygmund
-public import BranchingProcessTest.Mallein2018Stable.SpinalEvent
-public import BranchingProcessTest.Mallein2018Stable.SpinalNumerical
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalNumerical
 
 /-!
 # Actual marked-count MRCA integration and its second-moment probability ratio
 
 ## Public declarations
 
-* `BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.markedCount_mrca_secondMoment`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment.markedCount_mrca_secondMoment`
   independently proves E[C²]≤exp(U)(E_hat[A]+Σ_(k<n)E_hat[A Σ_siblings Λ(u)])
   for the existing markedPathCount under the original additive tree law.
-* `BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.ae_mrcaSum_eq_normalRootSum`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment.ae_mrcaSum_eq_normalRootSum`
   identifies the actual finite MRCA descendant sum with the first-normal-root
   descendant sum almost surely under the same biased additive tree law.
   Ancestral presence is derived from canonical reproduction, not assumed.
-* `BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.descendantIntegral_le_originalTubeMean`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment.descendantIntegral_le_originalTubeMean`
   bounds the actual Λ(u) integral on the first-normal line by its original-law
   suffix tube mean, retaining the already measurable full-spine event.
-* `BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.descendantIntegral_le_uniformTubeProbability`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment.descendantIntegral_le_uniformTubeProbability`
   inserts the uniform suffix tube probability into that same actual integral,
   giving the factor exp(upper(n)−y) q at the inherited normal-root state y.
 
-* `BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.normalDescendantIntegral_le_uniformTubeBounds`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment.normalDescendantIntegral_le_uniformTubeBounds`
   transports complete measurable count/event integrals through the existing
   tree/generation law identity and sums the actual normal-descendant estimates.
-* `BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.markedCount_secondMoment_le_uniformTubeBounds`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment.markedCount_secondMoment_le_uniformTubeBounds`
   proves E[C²]≤exp(V_n) P_hat(A)(1+Σ_(k<n)exp(V_n−L_(k+1)+R) q_(k+1)).
-* `BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.markedCount_probability_ratio_of_exponentialTubeBounds`
+* `ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment.markedCount_probability_ratio_of_exponentialTubeBounds`
   derives a finite positive explicit denominator and the actual Cauchy–Schwarz
   probability ratio from exponential tube envelopes, without assuming a moment bound.
 
@@ -84,7 +84,9 @@ rate, the common suffix-upper mesh and the full stable survival lower
 asymptotic are still open.
 -/
 @[expose] public section
-namespace BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment
+namespace BranchProc
+
+namespace ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment
 open BranchProc BranchProc.ProbabilityTheory
 open _root_.ProbabilityTheory _root_.MeasureTheory BranchProc.MeasureTheory
 open BranchProc.Combinatorics.Branching BranchProc.Combinatorics.UlamHarris
@@ -1290,16 +1292,11 @@ theorem markedCount_probability_ratio_of_exponentialTubeBounds
   exact measure_ne_zero_ge_lintegral_sq_div_lintegral_sq
     (State.treeKernel Q (some 0)) _ hC _ S rfl hsecond hpos hfinite
 
-#print axioms BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.markedCount_probability_ratio_of_exponentialTubeBounds
 
-#print axioms BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.markedCount_secondMoment_le_uniformTubeBounds
 
-#print axioms BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.normalDescendantIntegral_le_uniformTubeBounds
 
-#print axioms BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.descendantIntegral_le_uniformTubeProbability
 
-#print axioms BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.descendantIntegral_le_originalTubeMean
 
-#print axioms BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.markedCount_mrca_secondMoment
-#print axioms BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment.ae_mrcaSum_eq_normalRootSum
-end BranchingProcessTest.Mallein2018Stable.SpinalSecondMoment
+end ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment
+
+end BranchProc

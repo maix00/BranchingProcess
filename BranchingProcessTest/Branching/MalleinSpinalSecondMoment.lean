@@ -1,0 +1,35 @@
+module
+
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.SecondMoment.MarkedCountLaw
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalNumerical
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment
+
+/-!
+Regression for the Mallein Lemma 3.4 chain migrated from the test layer into
+Core at SecondMoment/. Only axiom verification happens here.
+-/
+
+@[expose] public section
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.MarkedCountLaw.relative_count_observation
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.MarkedCountLaw.relative_count_law
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.MarkedCountLaw.immigration_count_condLExp
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.spinalCorridorCondition_sibling_iff
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.spinalCorridorCondition
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.spinalCorridorEvent
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.measurableSet_spinalCorridorEvent
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.spinal_count_decomposition
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.immigration_count_on_spinalCorridor_condLExp_le
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.immigration_count_on_spinalCorridor_condLExp
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalEvent.spinalCorridorEvent_iff_on_ray
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalNumerical.normalRoot_expWeightIntegral_ne_top
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalNumerical.normalRoot_expWeightIntegral_le
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment.markedCount_probability_ratio_of_exponentialTubeBounds
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment.markedCount_secondMoment_le_uniformTubeBounds
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment.normalDescendantIntegral_le_uniformTubeBounds
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment.descendantIntegral_le_uniformTubeProbability
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment.descendantIntegral_le_originalTubeMean
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment.markedCount_mrca_secondMoment
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.SecondMoment.SpinalSecondMoment.ae_mrcaSum_eq_normalRootSum
+
