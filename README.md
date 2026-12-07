@@ -92,14 +92,14 @@ Its coefficient keeps the original increment clock; no finite family or cross
 moment is assumed. See the [survival lower bound](BranchProc/Probability/BranchingRandomWalk/Spine/Barrier/StableLower.lean)
 and [marked-corridor moments](BranchProc/Probability/BranchingRandomWalk/Spine/Path/SecondMoment/Marked/Corridor.lean).
 
-Countable-offspring selection also has a same-batch restart construction:
-arbitrary dominated initial clouds are compared at every reset boundary, and
-actual bounded stopping periods have jointly IID duration/displacement marks.
-A finite-family-weight domain and a leftmost-child absolute first moment give
-integrable displacements and an explicit event-tail budget, without boundary
-normalization or a second moment. Any actual almost-sure coordinate speed is
-bounded by E[D]/E[T] under these first-moment conditions. This is not a vanishing rare-failure
-estimate or a first-moment stable-speed limit.
+Countable-offspring selection has a same-batch restart comparison for arbitrary
+dominated initial clouds. Actual stopped duration/displacement pairs are jointly
+IID, and a first moment gives the coordinate-speed bound E[D]/E[T]. A bounded
+selected offspring subfamily with mean greater than one gives the one-sided
+cost estimate E[D_+;A] <= H M P(A) + H N E[(Xi_0)_+] exp(-γ N), uniformly in
+the deadline, crossing slope and event. This uses no second moment or event/
+displacement independence. The full first-moment stable-speed assembly and
+printed-clock calibration are not asserted here.
 
 ## Related work
 

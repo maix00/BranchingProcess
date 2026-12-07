@@ -6,6 +6,7 @@ Authors: WANG Yiyang
 
 module
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.Batch
+public import BranchProc.Combinatorics.Selection.NSelection.Mechanism.Infinite.ThresholdCount
 
 namespace BranchProc
 
@@ -21,6 +22,10 @@ transition. infiniteSelectionStateNorm is the largest absolute particle
 position. abs_position_le_infiniteSelectionStateNorm and
 infiniteOffspringTransition_stateNorm_le bound particle positions and the
 next-state norm by the sum of each parent's leftmost-child envelope.
+
+`infiniteOffspringTransition_le_of_bounded_children` proves `T(x)_i ≤ R + M`
+when every parent is at most `R` and finite child subsets contain at least `N`
+children whose displacements are at most `M`. Other children may be infinite.
 
 infiniteOffspringTransition_mono and
 infiniteOffspringFirstN_rank_monotone give the coordinatewise order
@@ -70,6 +75,54 @@ theorem abs_position_le_infiniteSelectionStateNorm {N : ℕ}
     |position i| ≤ infiniteSelectionStateNorm hN position := by
   exact Finset.le_sup' (fun j => |position j|) (Finset.mem_univ i)
 
+/-- Enough bounded children control every coordinate of the actual selected
+population, irrespective of other children and of ties. -/
+theorem infiniteOffspringTransition_le_of_bounded_children
+    {N : ℕ} (position : Fin N → ℝ) (offspring : Fin N → Step ℕ ℝ)
+    (hgood : IsGoodInfiniteOffspringBatch offspring) (children : Fin N → Finset ℕ)
+    (R M : ℝ) (hposition : ∀ i, position i ≤ R)
+    (hsurvive : ∀ i j, j ∈ children i → survive (offspring i) j)
+    (hdisplace : ∀ i j, j ∈ children i → value' (offspring i) j ≤ M)
+    (hcount : N ≤ ∑ i : Fin N, (children i).card) (i : Fin N) :
+    infiniteOffspringTransition position offspring hgood i ≤ R + M := by
+  classical
+  let tagged : Finset (InfiniteSlotLabel N) := Finset.univ.biUnion
+    (fun i => (children i).image (fun j => toLex (i, j)))
+  have hinj (i : Fin N) : Function.Injective (fun j : ℕ => toLex (i, j)) := by
+    intro j k h
+    simpa using congrArg (fun q : InfiniteSlotLabel N => (ofLex q).2) h
+  have hcard : tagged.card = ∑ i : Fin N, (children i).card := by
+    rw [Finset.card_biUnion]
+    · apply Finset.sum_congr rfl
+      intro i _
+      exact Finset.card_image_of_injective _ (hinj i)
+    · intro i _ j _ hij
+      apply Finset.disjoint_left.mpr
+      intro q hi hj
+      obtain ⟨a, _, ha⟩ := Finset.mem_image.mp hi
+      obtain ⟨b, _, hb⟩ := Finset.mem_image.mp hj
+      apply hij
+      simpa using congrArg (fun q : InfiniteSlotLabel N => (ofLex q).1)
+        (ha.trans hb.symm)
+  have hsub : (↑tagged : Set (InfiniteSlotLabel N)) ⊆
+      {q | q ∈ infiniteOffspringCandidates offspring ∧
+        infiniteOffspringPosition position offspring q ≤ R + M} := by
+    intro q hq
+    obtain ⟨j, _, hj⟩ := Finset.mem_biUnion.mp hq
+    obtain ⟨k, hk, rfl⟩ := Finset.mem_image.mp hj
+    refine ⟨hsurvive j k hk, ?_⟩
+    exact add_le_add (hposition j) (hdisplace j k hk)
+  have hc : (N : ℕ∞) ≤ {q | q ∈ infiniteOffspringCandidates offspring ∧
+      infiniteOffspringPosition position offspring q ≤ R + M}.encard := by
+    have hs := Set.encard_mono hsub
+    have hn : N ≤ tagged.card := hcount.trans_eq hcard.symm
+    have hn' : (N : ℕ∞) ≤ (tagged.card : ℕ∞) := by exact_mod_cast hn
+    exact hn'.trans (by simpa using hs)
+  exact IsFirstNBy.value_le_of_le_encard
+    (infiniteOffspringFirstN_spec position offspring hgood.finiteWeight) (R + M) hc
+      (selectedLabelAtRank_mem _ _ (infiniteOffspringFirstN_card position offspring hgood) i)
+
+
 /-- One generation changes the sup norm by at most the largest absolute
 leftmost-child displacement, provided every parent has a leftmost child and
 the slot enumeration is increasing. The first-`N` property is used in the
@@ -106,52 +159,6 @@ theorem infiniteOffspringTransition_stateNorm_le {N : ℕ}
     have hmono := orderedSteps_value_mono ((offspring i).map id)
       (horderedMap i) (Nat.zero_le j) (by simpa using hj)
     simpa using hmono
-  have hbaseCandidate (i : Fin N) :
-      toLex (i, 0) ∈ infiniteOffspringCandidates offspring := by
-    change survive (offspring (ofLex (toLex (i, 0))).1) (ofLex (toLex (i, 0))).2
-    simpa using hfirst i
-  have hbaseValue (i : Fin N) : value (toLex (i, 0)) ≤ B + D := by
-    dsimp [value, infiniteOffspringPosition]
-    have hiPos : position i ≤ B := (le_abs_self _).trans (hnorm i)
-    have hiDisp : value' (offspring i) 0 ≤ D := (le_abs_self _).trans (hdisp i)
-    linarith
-  have hlabelInjective : Function.Injective (fun i : Fin N => toLex (i, 0)) := by
-    intro i j hij
-    have hfst := congrArg (fun q : InfiniteSlotLabel N => (ofLex q).1) hij
-    simpa using hfst
-  let base : Finset (InfiniteSlotLabel N) := Finset.univ.image (fun i : Fin N => toLex (i, 0))
-  have hbaseCard : base.card = N := by
-    change (Finset.univ.image (fun i : Fin N => toLex (i, 0))).card = N
-    rw [Finset.card_image_of_injective _ hlabelInjective]
-    simp
-  have hbaseSubset : (↑base : Set (InfiniteSlotLabel N)) ⊆ infiniteOffspringCandidates offspring := by
-    intro q hq
-    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hq
-    exact hbaseCandidate i
-  have hselectedUpper (q : InfiniteSlotLabel N) (hq : q ∈ selected) :
-      value q ≤ B + D := by
-    by_contra hnot
-    have hstrict : B + D < value q := lt_of_not_ge hnot
-    have hqNotBase : q ∉ base := by
-      intro hqbase
-      obtain ⟨i, -, hEq⟩ := Finset.mem_image.mp hqbase
-      subst q
-      exact (not_lt_of_ge (hbaseValue i)) hstrict
-    have hbaseSelected : base ⊆ selected := by
-      intro p hp
-      obtain ⟨i, -, hEq⟩ := Finset.mem_image.mp hp
-      rw [← hEq]
-      apply hspec.lower q hq (toLex (i, 0)) (hbaseCandidate i)
-      exact valueKey_lt_of_value_lt value (lt_of_le_of_lt (hbaseValue i) hstrict)
-    have hcardLe : (base ∪ {q}).card ≤ selected.card := Finset.card_le_card (by
-      intro p hp
-      rcases Finset.mem_union.mp hp with hpBase | hpq
-      · exact hbaseSelected hpBase
-      · exact Finset.mem_singleton.mp hpq ▸ hq)
-    have hdisjoint : Disjoint base {q} := Finset.disjoint_singleton_right.mpr hqNotBase
-    rw [Finset.card_union_of_disjoint hdisjoint, Finset.card_singleton,
-      hbaseCard, hcard] at hcardLe
-    omega
   have hselectedLower (q : InfiniteSlotLabel N) (hq : q ∈ selected) :
       -(B + D) ≤ value q := by
     have hqcand : q ∈ infiniteOffspringCandidates offspring := hspec.subset hq
@@ -165,16 +172,24 @@ theorem infiniteOffspringTransition_stateNorm_le {N : ℕ}
     linarith
   have hcoord (i : Fin N) :
       |infiniteOffspringTransition position offspring hgood i| ≤ B + D := by
+    have hupper := infiniteOffspringTransition_le_of_bounded_children position offspring hgood
+      (fun _ => {0}) B D
+      (fun j => (le_abs_self _).trans (hnorm j))
+      (fun j k hk => by simpa only [Finset.mem_singleton.mp hk] using hfirst j)
+      (fun j k hk => by
+        simpa only [Finset.mem_singleton.mp hk] using (le_abs_self _).trans (hdisp j))
+      (by simp) i
     unfold infiniteOffspringTransition
     let q := selectedLabelAtRank value selected hcard i
     have hq : q ∈ selected := selectedLabelAtRank_mem value selected hcard i
     change |value q| ≤ B + D
     rw [abs_le]
-    exact ⟨hselectedLower q hq, hselectedUpper q hq⟩
+    exact ⟨hselectedLower q hq, hupper⟩
   unfold infiniteSelectionStateNorm
   apply Finset.sup'_le _ _
   intro i hi
   exact hcoord i
+
 
 theorem infiniteOffspringTransition_mono
     {N : ℕ} (positionLow positionHigh : Fin N → ℝ)

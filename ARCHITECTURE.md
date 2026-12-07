@@ -349,3 +349,11 @@ existing selection run, repair and native stopped-tail independence.
 repairability predicate is retained. Environment support requires only almost
 sure finite family weight and nonempty offspring, with normalization derived
 callers passing the corresponding consequence explicitly.
+
+`Restart/BoundedOffspringCost` owns the omitted-parent cost and its expectation:
+canonical batch independence factors each positive displacement against the
+count from the other parents; Mathlib Hoeffding supplies its exponential rate.
+`Restart/FailureCost` applies it to the same actual clipped cycle, without an
+independent failure-event premise. The generic threshold-value implication
+belongs to `NSelection/Mechanism/Infinite/ThresholdCount` and also replaces
+the former special-case upper comparison in the existing transition norm proof.

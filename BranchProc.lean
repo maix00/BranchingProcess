@@ -1840,6 +1840,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Re
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.StoppedBatch
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.FirstMoment
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.Speed
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.FailureCost
 
 /-!
 # BranchProc
