@@ -26,6 +26,8 @@ namespace BranchProc
 
 ## Public declarations
 
+- `RootIndexed.adaptedTargetComparisonThroughHorizon_ae`: Comparison to an adapted first-N target whenever the source fits its realized capacity along the horizon.
+
 - `BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.measure_endpointMinimum_gt_le_terminalAvoidance_add_capacityFailure`:
   under almost-sure left local finiteness and `N>0`, for any causal
   population `P` with an initial dominating injection,
@@ -38,6 +40,9 @@ namespace BranchProc
   the first-$N$ slice with positions ordered downwards for $n<\tau$.
   The leftmost first-$N$ position is at most the leftmost retained position
   for $n\le\tau$, with the empty minimum taken to be $+\infty$.
+- `RootIndexed.adaptedTargetComparisonThroughHorizon_ae`:
+  the corresponding comparison when the target capacity is adapted to its
+  own installed field, and the target chooses the appropriate first segment.
 - `RootIndexed.restartedRealPositionComparisonWithCapacityThroughHorizon_ae`:
   both fields retain their product law, and whenever every source slice
   through a given horizon fits its deterministic target capacity, the source
@@ -276,6 +281,141 @@ theorem RootIndexed.restartedRealPositionComparison_throughOverflow_ae
     exact (hposition q hq).le.trans hle
 
 
+/-- Product-field coupling with an adapted target selector and its actual
+random capacity, on every horizon where the source fits the target capacity. -/
+theorem RootIndexed.adaptedTargetComparisonThroughHorizon_ae
+    {Root α : Type*} [Countable α]
+    [MeasurableSpace (RootIndexed.TreeNode Root α)]
+    [Countable (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    (μ : Measure (Step α ℝ)) [IsProbabilityMeasure μ]
+    (target : ℕ → RootIndexed.StepField Root α ℝ → Finset (RootIndexed.TreeNode Root α))
+    (htarget : ∀ n, Measurable[RootIndexed.stepFiltration (Root := Root) (α := α) (X := ℝ) n] (target n))
+    (htargetDepth : ∀ k β q, q ∈ target k β → q.2.length = k)
+    (capacity : ℕ → RootIndexed.StepField Root α ℝ → ℕ)
+    (hcapacityAdapted : ∀ n, Measurable[RootIndexed.stepFiltration (Root := Root) (α := α) (X := ℝ) n] (capacity n))
+    (initialPosition : Root → ℝ)
+    (hspec : ∀ᵐ field ∂RootIndexed.stepFieldLaw (Root := Root) μ, ∀ k,
+      IsFirstNBy (capacity (k + 1) field)
+        (RootIndexed.observedPositionAtGeneration initialPosition id id (k + 1) field)
+        (Combinatorics.Branching.Population.childrenAtGeneration k (target k field) field)
+        (target (k + 1) field))
+    (selectedBRWPopulation : RootIndexed.CausalPopulation
+      (RootIndexed.StepField (Root ⊕ Root) α ℝ) Root α ℝ
+      (RootIndexed.stepFiltration
+        (Root := Root ⊕ Root) (α := α) (X := ℝ))
+      RootIndexed.StepField.left)
+    (hselectedBRWPopulationFiniteSlices : selectedBRWPopulation.FiniteSlices)
+    (initialInjection : ∀ field, Cloud.SliceDominatingMap id
+      (Combinatorics.Branching.Selection.Coupling.populationCloud id
+        (RootIndexed.BranchingWalk.ofStepField initialPosition
+          (RootIndexed.StepField.left field))
+        (hselectedBRWPopulationFiniteSlices.toFinset 0 field))
+      (Combinatorics.Branching.Selection.Coupling.populationCloud id
+        (RootIndexed.BranchingWalk.ofStepField initialPosition
+          (RootIndexed.StepField.right field))
+        (target 0 (RootIndexed.StepField.right field))) ()) :
+    let population := hselectedBRWPopulationFiniteSlices.toFinset
+    let V := RootIndexed.adaptedTargetTrajectoryField target initialPosition id population
+    let P := RootIndexed.stepFieldLaw (Root := Root ⊕ Root) μ
+    let Q := RootIndexed.stepFieldLaw (Root := Root) μ
+    Measurable V ∧ P.map V = Q ∧ P.map RootIndexed.StepField.left = Q ∧
+    ∀ᵐ field ∂P, ∀ n : ℕ,
+      (∀ k < n, (population (k + 1) field).card ≤ capacity (k + 1) (V field)) →
+      let selectedWalk := RootIndexed.BranchingWalk.ofStepField initialPosition
+        (RootIndexed.StepField.left field)
+      let installedWalk := RootIndexed.BranchingWalk.ofStepField initialPosition (V field)
+      let installedPopulation := target n (V field)
+      Nonempty (Cloud.SliceDominatingMap id
+          (Combinatorics.Branching.Selection.Coupling.populationCloud id
+            selectedWalk (population n field))
+          (Combinatorics.Branching.Selection.Coupling.populationCloud id
+            installedWalk installedPopulation) ()) ∧
+      installedPopulation.inf (fun q => ((installedWalk.position id q.1 q.2 : ℝ) : WithTop ℝ)) ≤
+          (population n field).inf
+            (fun p => ((selectedWalk.position id p.1 p.2 : ℝ) : WithTop ℝ)) := by
+  dsimp only
+  obtain ⟨hm, hlaw⟩ := RootIndexed.adaptedTargetTrajectoryField_measurable_law
+    μ target htarget initialPosition selectedBRWPopulation hselectedBRWPopulationFiniteSlices
+  have hS := RootIndexed.adaptedTargetField_measurable_law μ target htarget initialPosition
+    selectedBRWPopulation hselectedBRWPopulationFiniteSlices
+  have hstageSpec : ∀ᵐ field ∂RootIndexed.stepFieldLaw (Root := Root ⊕ Root) μ, ∀ k,
+      let S := RootIndexed.adaptedTargetField target initialPosition id hselectedBRWPopulationFiniteSlices.toFinset (k+1) field
+      IsFirstNBy (capacity (k + 1) S)
+        (RootIndexed.observedPositionAtGeneration initialPosition id id (k + 1) S)
+        (Combinatorics.Branching.Population.childrenAtGeneration k (target k S) S)
+        (target (k + 1) S) := by
+    apply ae_all_iff.2
+    intro k
+    have hspecMap : ∀ᵐ sample ∂(RootIndexed.stepFieldLaw (Root := Root ⊕ Root) μ).map
+        (RootIndexed.adaptedTargetField target initialPosition id hselectedBRWPopulationFiniteSlices.toFinset (k+1)),
+        ∀ j, IsFirstNBy (capacity (j+1) sample)
+          (RootIndexed.observedPositionAtGeneration initialPosition id id (j+1) sample)
+          (Combinatorics.Branching.Population.childrenAtGeneration j (target j sample) sample)
+          (target (j+1) sample) := by
+      rw [(hS (k+1)).2]; exact hspec
+    have h := MeasureTheory.ae_of_ae_map (hS (k+1)).1.aemeasurable hspecMap
+    filter_upwards [h] with field hh
+    exact hh k
+  refine ⟨hm, hlaw, RootIndexed.stepFieldLaw_reindex μ Sum.inl Sum.inl_injective, ?_⟩
+  filter_upwards [hstageSpec] with field hstageSpec
+  intro n hcapacity
+  let population := hselectedBRWPopulationFiniteSlices.toFinset
+  let V := RootIndexed.adaptedTargetTrajectoryField target initialPosition id population field
+  let S := RootIndexed.adaptedTargetField target initialPosition id population n field
+  let parents := target n S
+  let selected := target n V
+  have hagree := RootIndexed.adaptedTargetTrajectoryField_eq_stage target initialPosition id population field n
+  have hpop : selected = parents :=
+    RootIndexed.adapted_eq_of_agree_before n _ (htarget n) V S hagree
+  have hposition (q : RootIndexed.TreeNode Root α) (hq : q ∈ parents) :
+      RootIndexed.position initialPosition id V q.1 q.2 =
+        RootIndexed.position initialPosition id S q.1 q.2 := by
+    have hdepth : q.2.length = n :=
+      htargetDepth n S q hq
+    have heq := RootIndexed.adapted_eq_of_agree_before n _ (RootIndexed.positionAtGeneration_measurable
+      initialPosition id measurable_id n q.1 q.2) V S hagree
+    simpa [RootIndexed.positionAtGeneration, hdepth] using heq
+  have hfirst : ∀ k < n, IsFirstNBy (capacity (k+1) (RootIndexed.adaptedTargetField target initialPosition id population (k+1) field))
+      (RootIndexed.observedPositionAtGeneration initialPosition id id (k + 1)
+        (RootIndexed.adaptedTargetField target
+          initialPosition id population (k + 1) field))
+      (Combinatorics.Branching.Population.childrenAtGeneration k
+        (target k (RootIndexed.adaptedTargetField target initialPosition id population k field))
+        (RootIndexed.adaptedTargetField target
+          initialPosition id population (k + 1) field))
+      (target (k + 1) (RootIndexed.adaptedTargetField target initialPosition id population (k + 1) field)) := by
+    intro k _
+    rw [RootIndexed.adaptedTarget_stage_stable target htarget initialPosition id population k field]
+    exact hstageSpec k
+  have hcapacityStage : ∀ k < n, (population (k+1) field).card ≤
+      capacity (k+1) (RootIndexed.adaptedTargetField target initialPosition id population (k+1) field) := by
+    intro k hk
+    have heq := RootIndexed.adapted_eq_of_agree_before (k+1) _ (hcapacityAdapted (k+1)) V
+      (RootIndexed.adaptedTargetField target initialPosition id population (k+1) field)
+      (RootIndexed.adaptedTargetTrajectoryField_eq_stage target initialPosition id population field (k+1))
+    rw [← heq]
+    exact hcapacity k hk
+  let f := RootIndexed.adaptedTargetCoupledInjectionOfSpecs target htargetDepth capacity
+    initialPosition id selectedBRWPopulation hselectedBRWPopulationFiniteSlices
+    initialInjection n field hfirst hcapacityStage
+  have hmaps : ∀ p ∈ population n field, f p ∈ selected := by
+    intro p hp
+    rw [hpop]
+    exact f.mapsTo hp
+  have hdom : ∀ p ∈ population n field,
+      RootIndexed.position initialPosition id V (f p).1 (f p).2 ≤
+        RootIndexed.position initialPosition id (RootIndexed.StepField.left field) p.1 p.2 := by
+    intro p hp
+    rw [hposition (f p) (f.mapsTo hp)]
+    exact f.dominates p hp
+  refine ⟨⟨⟨f, hmaps, f.injOn, hdom⟩⟩, ?_⟩
+  apply Finset.le_inf
+  intro p hp
+  exact (Finset.inf_le (hmaps p hp)).trans (WithTop.coe_le_coe.mpr (hdom p hp))
+
+
+
 /-- Trajectory comparison on each sample through a horizon where every source
 slice up to that horizon fits the deterministic capacity. No positivity is required. -/
 theorem RootIndexed.restartedRealPositionComparisonWithCapacityThroughHorizon_ae
@@ -327,64 +467,15 @@ theorem RootIndexed.restartedRealPositionComparisonWithCapacityThroughHorizon_ae
           (population n field).inf
             (fun p => ((selectedWalk.position id p.1 p.2 : ℝ) : WithTop ℝ)) := by
   dsimp only
-  obtain ⟨hm, hlaw⟩ := RootIndexed.restartedRealPositionTrajectoryFieldWithCapacity_measurable_law
-    μ capacity roots initialPosition selectedBRWPopulation hselectedBRWPopulationFiniteSlices
-  have hspec := installedFirstNWithCapacity_spec_ae μ capacity roots initialPosition admissible
-    selectedBRWPopulation hselectedBRWPopulationFiniteSlices
-  refine ⟨hm, hlaw, RootIndexed.stepFieldLaw_reindex μ Sum.inl Sum.inl_injective, ?_⟩
-  filter_upwards [hspec] with field hspec
-  intro n hcapacity
-  let population := hselectedBRWPopulationFiniteSlices.toFinset
-  let V := RootIndexed.restartedRealPositionTrajectoryFieldWithCapacity capacity roots initialPosition id population field
-  let S := RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots initialPosition id population n field
-  let parents := RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity
-    capacity roots initialPosition id population n field
-  let selected := RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initialPosition id id n V
-  have hagree := RootIndexed.restartedRealPositionTrajectoryFieldWithCapacity_eq_stage capacity roots initialPosition id population field n
-  have hpop : selected = parents :=
-    RootIndexed.adapted_eq_of_agree_before n _ (RootIndexed.selectedPopulationTotalizedWithCapacity_adapted
-      capacity roots initialPosition id measurable_id id measurable_id n) V S hagree
-  have hposition (q : RootIndexed.TreeNode Root α) (hq : q ∈ parents) :
-      RootIndexed.position initialPosition id V q.1 q.2 =
-        RootIndexed.position initialPosition id S q.1 q.2 := by
-    have hdepth : q.2.length = n :=
-      RootIndexed.selectedPopulationTotalizedWithCapacity_depth capacity roots initialPosition id id n S q hq
-    have heq := RootIndexed.adapted_eq_of_agree_before n _ (RootIndexed.positionAtGeneration_measurable
-      initialPosition id measurable_id n q.1 q.2) V S hagree
-    simpa [RootIndexed.positionAtGeneration, hdepth] using heq
-  have hfirst : ∀ k < n, IsFirstNBy (capacity (k + 1))
-      (RootIndexed.observedPositionAtGeneration initialPosition id id (k + 1)
-        (RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots
-          initialPosition id population (k + 1) field))
-      (Combinatorics.Branching.Population.childrenAtGeneration k
-        (RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots
-          initialPosition id population k field)
-        (RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots
-          initialPosition id population (k + 1) field))
-      (RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity capacity roots
-        initialPosition id population (k + 1) field) := by
-    intro k _
-    rw [RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity_stage_stable
-      capacity roots initialPosition id population k field]
-    exact hspec k
-  let f := RootIndexed.restartedRealPositionCoupledInjectionWithCapacityOfTotalizedSpecs
-    capacity roots initialPosition id selectedBRWPopulation hselectedBRWPopulationFiniteSlices
-    initialInjection n field hfirst hcapacity
-  have hmaps : ∀ p ∈ population n field, f p ∈ selected := by
-    intro p hp
-    rw [hpop]
-    exact f.mapsTo hp
-  have hdom : ∀ p ∈ population n field,
-      RootIndexed.position initialPosition id V (f p).1 (f p).2 ≤
-        RootIndexed.position initialPosition id (RootIndexed.StepField.left field) p.1 p.2 := by
-    intro p hp
-    rw [hposition (f p) (f.mapsTo hp)]
-    exact f.dominates p hp
-  refine ⟨⟨⟨f, hmaps, f.injOn, hdom⟩⟩, ?_⟩
-  apply Finset.le_inf
-  intro p hp
-  exact (Finset.inf_le (hmaps p hp)).trans (WithTop.coe_le_coe.mpr (hdom p hp))
-
+  apply RootIndexed.adaptedTargetComparisonThroughHorizon_ae μ
+    (fun k field => RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initialPosition id id k field)
+    (RootIndexed.selectedPopulationTotalizedWithCapacity_adapted capacity roots initialPosition id measurable_id id measurable_id)
+    (fun k field q hq => RootIndexed.selectedPopulationTotalizedWithCapacity_depth capacity roots initialPosition id id k field q hq)
+    (fun k _ => capacity k) (fun _ => measurable_const) initialPosition
+  · filter_upwards [admissible] with field hfield
+    exact fun k => RootIndexed.selectedPopulationTotalizedWithCapacity_succ_spec
+      capacity roots initialPosition id id k field (hfield k)
+  · exact initialInjection
 
 /-- Global capacity comparison is the special case where every source slice fits. -/
 theorem RootIndexed.restartedRealPositionComparisonWithCapacity_ae
@@ -617,12 +708,12 @@ private theorem RootIndexed.restartedRealPositionCoupling_of_randomInitial
       | zero => rfl
       | succ k ih =>
         simp only [stage, RootIndexed.restartedRealPositionNSelectedBRWField,
-          RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity,
+          RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity, RootIndexed.adaptedTargetField,
           RootIndexed.rankInstalledField_succ]
         congr 1
         · have hprior := ih field
           unfold stage RootIndexed.restartedRealPositionNSelectedBRWField
-            RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity at hprior
+            RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity RootIndexed.adaptedTargetField at hprior
           simp only [leftPosition, rightPosition, rightPopulation, leftPair, Prod.map, id_eq,
             ← hslice, left, right, RootIndexed.selectedPopulationTotalized] at hprior
           funext r u

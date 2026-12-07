@@ -18,6 +18,9 @@ namespace BranchProc
 
 ## Public declarations
 
+- `RootIndexed.selectedPopulationTotalizedWithAdaptedCapacity_admissible_ae_of_leftLocallyFinite`: Almost-sure admissibility for arbitrary sample-dependent capacities under left local finiteness.
+- `RootIndexed.selectedPopulationTotalizedWithAdaptedCapacity_succ_spec_ae_of_leftLocallyFinite`: Almost-sure first-N specification for every generation with sample-dependent capacity.
+
 - `ae_isLeftLocallyFinite_of_exponentialMoment`: a finite mean
   $\mathbb E[\sum_i e^{-\beta\Xi_i}]$ for $\beta>0$ implies almost-sure
   left local finiteness of the offspring configurations.
@@ -122,6 +125,55 @@ theorem RootIndexed.stepFieldLaw_ae_real_weight_finite_on_roots
   change field r u ∈ s
   simpa only [restrict, RootIndexed.StepField.reindex, hi] using hfield i u
 
+/-- Almost-sure admissibility for arbitrary sample-dependent capacities under left local finiteness. -/
+theorem RootIndexed.selectedPopulationTotalizedWithAdaptedCapacity_admissible_ae_of_leftLocallyFinite
+    {Root α : Type*} [Countable α]
+    [Countable (RootIndexed.TreeNode Root α)]
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    (μ : Measure (Combinatorics.Branching.Step α ℝ)) [IsProbabilityMeasure μ]
+    (hleft : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
+    (capacity : ℕ → RootIndexed.StepField Root α ℝ → ℕ) (roots : Finset Root) (initial : Root → ℝ) :
+    ∀ᵐ field ∂RootIndexed.stepFieldLaw (Root := Root) μ,
+      ∀ n, IsLowerFiniteBy
+        (RootIndexed.observedPositionAtGeneration initial id id (n + 1) field)
+        (Combinatorics.Branching.Population.childrenAtGeneration n
+          (RootIndexed.selectedPopulationTotalizedWithCapacity (fun k => capacity k field) roots initial id id n field)
+          field) := by
+  have : Countable Root := (show Function.Injective (fun r : Root => (r, ([] : TreeNode α)))
+    from fun _ _ h => congrArg Prod.fst h).countable
+  have hμ : μ {ξ | ξ.IsLeftLocallyFinite} = 1 := by
+    simpa using (ae_mem_iff_measure_eq
+      Step.measurableSet_isLeftLocallyFinite.nullMeasurableSet).mp hleft
+  filter_upwards [RootIndexed.stepFieldLaw_ae_all_of_measure_one (Root := Root)
+    Step.measurableSet_isLeftLocallyFinite μ hμ] with field hfield
+  intro n
+  exact RootIndexed.childrenAtGeneration_isLowerFiniteBy_of_leftLocallyFinite n
+    (RootIndexed.selectedPopulationTotalizedWithCapacity (fun k => capacity k field) roots initial id id n field)
+    field initial (fun p _ => hfield p.1 p.2)
+
+/-- Almost-sure first-N specification for every generation with sample-dependent capacity. -/
+theorem RootIndexed.selectedPopulationTotalizedWithAdaptedCapacity_succ_spec_ae_of_leftLocallyFinite
+    {Root α : Type*} [Countable α]
+    [Countable (RootIndexed.TreeNode Root α)]
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    (μ : Measure (Combinatorics.Branching.Step α ℝ)) [IsProbabilityMeasure μ]
+    (hleft : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
+    (capacity : ℕ → RootIndexed.StepField Root α ℝ → ℕ) (roots : Finset Root) (initial : Root → ℝ) :
+    ∀ᵐ field ∂RootIndexed.stepFieldLaw (Root := Root) μ, ∀ n,
+      IsFirstNBy (capacity (n+1) field)
+        (RootIndexed.observedPositionAtGeneration initial id id (n + 1) field)
+        (Combinatorics.Branching.Population.childrenAtGeneration n
+          (RootIndexed.selectedPopulationTotalizedWithCapacity (fun j => capacity j field) roots initial id id n field) field)
+        (RootIndexed.selectedPopulationTotalizedWithCapacity (fun j => capacity j field) roots initial id id (n+1) field) := by
+  filter_upwards
+    [RootIndexed.selectedPopulationTotalizedWithAdaptedCapacity_admissible_ae_of_leftLocallyFinite μ hleft capacity roots initial]
+    with field hgood
+  intro n
+  exact RootIndexed.selectedPopulationTotalizedWithCapacity_succ_spec
+    (fun j => capacity j field) roots initial id id n field (hgood n)
+
 theorem RootIndexed.selectedPopulationTotalizedWithCapacity_admissible_ae_of_leftLocallyFinite
     {Root α : Type*} [Countable α]
     [Countable (RootIndexed.TreeNode Root α)]
@@ -135,18 +187,9 @@ theorem RootIndexed.selectedPopulationTotalizedWithCapacity_admissible_ae_of_lef
         (RootIndexed.observedPositionAtGeneration initial id id (n + 1) field)
         (Combinatorics.Branching.Population.childrenAtGeneration n
           (RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initial id id n field)
-          field) := by
-  have : Countable Root := (show Function.Injective (fun r : Root => (r, ([] : TreeNode α)))
-    from fun _ _ h => congrArg Prod.fst h).countable
-  have hμ : μ {ξ | ξ.IsLeftLocallyFinite} = 1 := by
-    simpa using (ae_mem_iff_measure_eq
-      Step.measurableSet_isLeftLocallyFinite.nullMeasurableSet).mp hleft
-  filter_upwards [RootIndexed.stepFieldLaw_ae_all_of_measure_one (Root := Root)
-    Step.measurableSet_isLeftLocallyFinite μ hμ] with field hfield
-  intro n
-  exact RootIndexed.childrenAtGeneration_isLowerFiniteBy_of_leftLocallyFinite n
-    (RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initial id id n field)
-    field initial (fun p _ => hfield p.1 p.2)
+          field) :=
+  RootIndexed.selectedPopulationTotalizedWithAdaptedCapacity_admissible_ae_of_leftLocallyFinite
+    μ hleft (fun k _ => capacity k) roots initial
 
 /-- Fixed-capacity specialization. -/
 theorem RootIndexed.selectedPopulationTotalized_admissible_ae_of_leftLocallyFinite

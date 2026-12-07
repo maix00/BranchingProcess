@@ -2650,7 +2650,20 @@
         "BranchProc.Combinatorics.Selection.NSelection.isFirstNBy_of_finite_sublevel",
         "BranchProc.Combinatorics.Selection.NSelection.measurable_selectFirstNFromSetTotalized_of_measurable_capacity",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalizedWithAdaptedCapacity_adapted",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPositionComparisonWithCapacityThroughHorizon_ae"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPositionComparisonWithCapacityThroughHorizon_ae",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalizedWithAdaptedCapacity_admissible_ae_of_leftLocallyFinite",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalizedWithAdaptedCapacity_succ_spec_ae_of_leftLocallyFinite",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.selectedPopulationWithAdaptedCapacityCouplingThroughHorizon_ae",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.adaptedTargetField",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.adaptedTargetComparisonThroughHorizon_ae",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.adaptedTargetTrajectoryField",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.adaptedTargetTrajectoryField_eq_stage",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.adaptedTargetField_measurable_law",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.adaptedTargetTrajectoryField_measurable_law",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.selectedBRWPopulationTotalizedWithAdaptedCapacityCausalPopulation",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.selectedBRWPopulationTotalizedWithAdaptedCapacityCausalPopulation_finiteSlices",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.rankInstalledField_adaptedTargetPopulation_measurable_law",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedBy_threshold_eq_selectedPopulationTotalizedWithCapacity"
       ]
     },
     "BranchingProcessTest/Branching/NoncenteredEndpointSpeed.lean": {

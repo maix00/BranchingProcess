@@ -331,7 +331,7 @@ theorem endpointNodesByRank_measurable
     simpa [candidates, nSelectedBRWPopulation, RootIndexed.restartedRealPositionNSelectedBRWPopulation,
       RootIndexed.restartedRealPositionNSelectedBRWField,
       RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity,
-      RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity,
+      RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity, RootIndexed.adaptedTargetField,
       RootIndexed.selectedPopulationTotalized, selectedBRWPopulation, selectedBRWOrderKey, nSelectedBRWOrderKey]
       using hnSelectedBRWPopulationFiber n s
   have hcandidateRange (n : ℕ) : (Set.range (candidates n)).Countable :=
@@ -339,7 +339,7 @@ theorem endpointNodesByRank_measurable
   have hkey (n : ℕ) (p q : RootIndexed.TreeNode Root α) : Measurable[F n]
       fun field => valueKey (value n field) q < valueKey (value n field) p := by
     simpa [value, nSelectedBRWPopulation, nSelectedBRWOrderKey, RootIndexed.restartedRealPositionNSelectedBRWField,
-      RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity,
+      RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity, RootIndexed.adaptedTargetField,
       RootIndexed.selectedPopulationTotalized, selectedBRWPopulation, selectedBRWOrderKey, nSelectedBRWOrderKey] using hnSelectedBRWPopulationKey n p q
   have hτ : IsStoppingTime F τ := by
     simpa [τ, ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.time] using

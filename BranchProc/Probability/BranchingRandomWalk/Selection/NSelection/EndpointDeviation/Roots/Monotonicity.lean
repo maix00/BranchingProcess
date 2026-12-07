@@ -268,7 +268,7 @@ theorem RootIndexed.measure_selectedPopulationEndpointBelow_mono_roots
         (RootIndexed.StepField.reindex Sum.inl :
           RootIndexed.StepField (Root ⊕ Root) α ℝ → RootIndexed.StepField Root α ℝ) := rfl
     simpa only [P, μRoot, RootIndexed.restartedRealPositionNSelectedBRWField,
-      RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity,
+      RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity, RootIndexed.adaptedTargetField,
       RootIndexed.selectedPopulationTotalized, hleft] using
       (RootIndexed.rankInstalledField_causalPopulation_measurable_law
         μ N supersetBRWRoots initialPosition id measurable_id id measurable_id
@@ -321,7 +321,7 @@ theorem RootIndexed.measure_selectedPopulationEndpointBelow_mono_roots
     simpa [supersetNSelectedBRWField, RootIndexed.restartedRealPositionNSelectedBRWPopulation,
       RootIndexed.restartedRealPositionNSelectedBRWField,
       RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity,
-      RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity,
+      RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity, RootIndexed.adaptedTargetField,
       RootIndexed.selectedPopulationTotalized, RootIndexed.selectedPopulationEndpointBelow, hsubsetNSelectedBRWPopulationEq] using hsupersetNSelectedBRWEvent
   have heventMeasureLe : P (left ⁻¹'
       RootIndexed.selectedPopulationEndpointBelow (Root := Root) (α := α)

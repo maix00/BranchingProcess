@@ -123,6 +123,7 @@ theorem RootIndexed.selectedPopulationNestedRootsCoupledInjection_ae
       change (subsetNSelectedBRWPopulation.toPopulation field).particles 0 = _
       simp [subsetNSelectedBRWPopulation, RootIndexed.nSelectedBRWPopulationTotalizedCausalPopulation,
         RootIndexed.selectedBRWPopulationTotalizedWithCapacityCausalPopulation,
+        RootIndexed.selectedBRWPopulationTotalizedWithAdaptedCapacityCausalPopulation,
         RootIndexed.selectedPopulationTotalizedWithCapacity]
     rw [hzero]
     simpa [RootIndexed.restartedRealPositionNSelectedBRWPopulation,

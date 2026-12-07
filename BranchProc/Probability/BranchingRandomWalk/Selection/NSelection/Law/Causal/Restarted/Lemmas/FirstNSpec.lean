@@ -89,7 +89,7 @@ lemma installedFirstNWithCapacity_spec_ae
           (hselectedBRWPopulationFiniteSlices.toFinset) (k + 1)) ∧
       P.map (RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity capacity roots initialPosition id
         (hselectedBRWPopulationFiniteSlices.toFinset) (k + 1)) = RootIndexed.stepFieldLaw (Root := Root) μ
-    simpa only [P, RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity, hleft] using
+    simpa only [P, RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity, RootIndexed.adaptedTargetField, hleft] using
       (RootIndexed.rankInstalledField_causalPopulationWithCapacity_measurable_law
         μ capacity roots initialPosition id measurable_id id measurable_id selectedBRWPopulation
         hselectedBRWPopulationFiniteSlices (k + 1))

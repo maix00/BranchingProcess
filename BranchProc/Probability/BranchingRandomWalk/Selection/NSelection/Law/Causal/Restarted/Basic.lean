@@ -22,6 +22,8 @@ namespace BranchProc
 
 ## Public declarations
 
+- `RootIndexed.adaptedTargetField`: Rank installation with any finite adapted target population.
+
 - `RootIndexed.restartedRealPositionSelectedBRWPopulation` is the causal BRW population selected on the left coordinate of a two-copy
   step field by the restarted real-position windows.
 - `RootIndexed.restartedRealPositionSelectedBRWPopulation_finiteSlices` proves every slice is
@@ -130,9 +132,20 @@ noncomputable def RootIndexed.restartedRealPositionSelectedBRWPopulationSlice
   (RootIndexed.restartedRealPositionSelectedBRWPopulation_finiteSlices initialPosition d hd
     initial hinitialDepth cutoff window hwindow upper hupper).toFinset n field
 
-/-- The finite rank-installed field for a restarted selected population.  The
-first-`N` population uses the totalized selector, so this construction is defined even
-on raw fields where a first-`N` segment does not exist. -/
+/-- Rank installation with any finite target population on its own field. -/
+noncomputable def RootIndexed.adaptedTargetField
+    {Root α Mark : Type*} [LinearOrder (RootIndexed.TreeNode Root α)]
+    (target : ℕ → RootIndexed.StepField Root α Mark → Finset (RootIndexed.TreeNode Root α))
+    (initialPosition : Root → ℝ) (d : Mark → ℝ)
+    (source : ℕ → RootIndexed.StepField (Root ⊕ Root) α Mark → Finset (RootIndexed.TreeNode Root α)) :
+    ℕ → RootIndexed.StepField (Root ⊕ Root) α Mark → RootIndexed.StepField Root α Mark :=
+  RootIndexed.rankInstalledField
+    (fun k field p => RootIndexed.observedPositionAtGeneration initialPosition d id k
+      (RootIndexed.StepField.left field) p)
+    (fun k _ field p => RootIndexed.observedPositionAtGeneration initialPosition d id k field p)
+    source (fun k _ β => target k β) RootIndexed.StepField.left RootIndexed.StepField.right
+
+/-- Deterministic-capacity specialization of the generic rank-installed field. -/
 noncomputable def RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity
     {Root α Mark : Type*}
     [DecidableEq (RootIndexed.TreeNode Root α)]
@@ -143,15 +156,9 @@ noncomputable def RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity
       Finset (RootIndexed.TreeNode Root α)) :
     ℕ → RootIndexed.StepField (Root ⊕ Root) α Mark →
       RootIndexed.StepField Root α Mark :=
-  RootIndexed.rankInstalledField
-    (fun k field p => RootIndexed.observedPositionAtGeneration initialPosition d id k
-      (RootIndexed.StepField.left field) p)
-    (fun k _ field p => RootIndexed.observedPositionAtGeneration initialPosition d id k
-      field p)
-    selectedBRWPopulation
-    (fun k _ field => RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots
-      initialPosition d id k field)
-    RootIndexed.StepField.left RootIndexed.StepField.right
+  RootIndexed.adaptedTargetField
+    (fun k field => RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initialPosition d id k field)
+    initialPosition d selectedBRWPopulation
 
 /-- Fixed-capacity specialization. -/
 noncomputable def RootIndexed.restartedRealPositionNSelectedBRWField
