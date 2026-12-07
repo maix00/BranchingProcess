@@ -6,7 +6,6 @@ Authors: WANG Yiyang
 
 module
 
-public import BranchProc.Probability.BranchingRandomWalk.Assumptions.Structural
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.Batch
 public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Support
 public import Mathlib.Probability.Independence.InfinitePi
@@ -18,7 +17,7 @@ namespace BranchProc
 
 Each generation consists of one independent offspring mark for each current
 rank. Generations themselves form an i.i.d. sequence. The one-sided shift is
-measure-preserving, and the normalization and nonempty-offspring
+measure-preserving, and almost-sure finite family weight and nonempty-offspring
 assumptions make every generation a good transition almost surely.
 
 ## Public declarations
@@ -118,18 +117,15 @@ theorem generationEnvironmentLaw_shift_measurePreserving
 
 private lemma ae_generationBatch_finiteWeight
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
-    (hboundary : HasBoundaryNormalization realPotential μ)
+    (hfinite : ∀ᵐ ξ ∂μ, totalChildWeight ξ ≠ ∞)
     (N : ℕ) (i : Fin N) :
     ∀ᵐ batch ∂generationBatchLaw μ N,
       totalChildWeight (batch i) ≠ ∞ := by
-  have hμ : ∀ᵐ ξ ∂μ, totalChildWeight ξ ≠ ∞ := by
-    simpa [totalPotentialWeight_real_neg_one] using
-      hboundary.ae_totalPotentialWeight_ne_top realPotential μ
   have hmap := generationBatchLaw_parent_marginal μ i
   have hmapAE : ∀ᵐ ξ ∂(generationBatchLaw μ N).map
       (fun batch => batch i), totalChildWeight ξ ≠ ∞ := by
     rw [hmap]
-    exact hμ
+    exact hfinite
   have hset : MeasurableSet
       {ξ : Step ℕ ℝ | totalChildWeight ξ ≠ ∞} := by
     change MeasurableSet
@@ -157,16 +153,16 @@ private lemma ae_generationBatch_nonempty
     hset).1 hmapAE
 
 /-- A batch drawn from the product offspring law is a good transition almost
-surely under boundary normalization and almost-surely nonempty offspring. -/
+surely under almost-sure finite family weight and nonempty offspring. -/
 theorem generationBatchLaw_ae_isGoodInfiniteOffspringBatch
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
-    (hboundary : HasBoundaryNormalization realPotential μ)
+    (hfinite : ∀ᵐ ξ ∂μ, totalChildWeight ξ ≠ ∞)
     (hnonempty : μ nonemptySupport = 1) (N : ℕ) :
     ∀ᵐ batch ∂generationBatchLaw μ N,
       IsGoodInfiniteOffspringBatch batch := by
   have hfinite : ∀ᵐ batch ∂generationBatchLaw μ N,
       ∀ i, totalChildWeight (batch i) ≠ ∞ := by
-    exact ae_all_iff.2 (ae_generationBatch_finiteWeight μ hboundary N)
+    exact ae_all_iff.2 (ae_generationBatch_finiteWeight μ hfinite N)
   have hchildren : ∀ᵐ batch ∂generationBatchLaw μ N,
       ∀ i, batch i ∈ nonemptySupport := by
     exact ae_all_iff.2 (ae_generationBatch_nonempty μ hnonempty N)
@@ -201,14 +197,14 @@ theorem generationEnvironmentLaw_generations_independent
 countable-offspring transition. -/
 theorem generationEnvironmentLaw_ae_allGood
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
-    (hboundary : HasBoundaryNormalization realPotential μ)
+    (hfinite : ∀ᵐ ξ ∂μ, totalChildWeight ξ ≠ ∞)
     (hnonempty : μ nonemptySupport = 1) (N : ℕ) :
     ∀ᵐ ω ∂generationEnvironmentLaw μ N,
       ∀ n, IsGoodInfiniteOffspringBatch (ω n) := by
   apply ae_all_iff.2
   intro n
   have hrow := generationBatchLaw_ae_isGoodInfiniteOffspringBatch
-    μ hboundary hnonempty N
+    μ hfinite hnonempty N
   have hmapAE : ∀ᵐ batch ∂(generationEnvironmentLaw μ N).map
       (fun ω => ω n), IsGoodInfiniteOffspringBatch batch := by
     rw [generationEnvironmentLaw_generation_marginal μ N n]

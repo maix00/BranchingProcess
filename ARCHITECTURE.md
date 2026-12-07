@@ -338,3 +338,14 @@ Pure entrance products live in `RandomWalk/SmallDeviation/Marked/Moving/Entrance
 unmarked uniform suffix upper bounds in `SmallDeviation/AffineStable`. Stable
 marked suffix lower bounds retain the joint law and global cutoff. These are
 mathematical interfaces; source statements and clock calibration belong to Research.
+
+The actual selection restart lives in `Selection/NSelection/Restart/`:
+`Batch` owns deterministic reset states and comparisons, `StoppedBatch` owns
+the strict crossing, clipped periods and joint IID mark law, and `FirstMoment`
+owns displacement integrability and the event-tail budget. `Speed` derives
+the actual coordinate-speed bound by the mean displacement/duration ratio. These use the
+existing selection run, repair and native stopped-tail independence.
+`IsGoodInfiniteOffspringBatch` is the single batch domain; no synonymous
+repairability predicate is retained. Environment support requires only almost
+sure finite family weight and nonempty offspring, with normalization derived
+callers passing the corresponding consequence explicitly.
