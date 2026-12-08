@@ -17,6 +17,7 @@ namespace BranchProc
 
 ## Public declarations
 
+- `eventually_spineIntervalProbability_le_exp_at_cubic_scale`: uniform integer spine segments.
 - `eventually_spinePrefixProbability_le_exp_at_cubic_scale`: actual tilted spine prefix probability.
 - `eventually_crossing_and_corridorCount_le_exp_at_cubic_scale`: one-root crossing and corridor count bounds for the integrated boundary.
 -/
@@ -31,6 +32,51 @@ open _root_.BranchProc.ProbabilityTheory.RandomWalk
 open _root_.BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path
 open scoped _root_.Topology _root_.ENNReal
 namespace ProbabilityTheory.BranchingRandomWalk.Spine
+
+/-- Uniform integer spine segment probability, including the suffix of
+any integer horizon at the original cubic spatial scale. The prefix case
+is the specialization with i = 0. -/
+theorem eventually_spineIntervalProbability_le_exp_at_cubic_scale
+    {ι X : Type*} [Countable ι] [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ι X)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw φ (-1) μ = 0)
+    (hvar : 0 < ∫ x, x ^ 2 ∂tiltedPotentialLaw φ (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^ 2) / 8))
+    (lower upper : C(unitInterval, ℝ)) (hw : ∀ t, lower t < upper t)
+    {η : ℝ} (hη : 0 < η) :
+    ∀ᶠ n : ℕ in atTop, ∀ i j : ℕ, i ≤ j → j ≤ n → ∀ x : ℝ,
+      tiltedIncrementFieldLaw φ μ {increment | ∀ k : Fin (j-i+1),
+        (n:ℝ) ^ (1/3:ℝ) * lower (Set.projIcc 0 1 zero_le_one (((i+(k:ℕ):ℕ):ℝ)/n)) ≤
+          history (j-i) x increment k ∧
+        history (j-i) x increment k ≤
+          (n:ℝ) ^ (1/3:ℝ) * upper (Set.projIcc 0 1 zero_le_one (((i+(k:ℕ):ℕ):ℝ)/n))} ≤
+      ENNReal.ofReal (Real.exp ((-(Real.pi ^ 2)/2 *
+        (∫ t in ((i:ℝ)/n)..((j:ℝ)/n), continuousBoundaryDensity 2 lower upper
+          (Set.projIcc 0 1 zero_le_one t)) *
+          (∫ x, x ^ 2 ∂tiltedPotentialLaw φ (-1) μ)+η) * (n:ℝ) ^ (1/3:ℝ))) := by
+  let ν := tiltedPotentialLaw φ (-1) μ
+  let : IsProbabilityMeasure ν := tiltedPotentialLaw_isProbability φ μ hb
+  filter_upwards [eventually_uniform_integerIntervalGridProbability_le_exp_at_cubic_scale
+    ν hcenter hvar hEscape lower upper hw hη, eventually_gt_atTop (0:ℕ)] with n hn hnpos
+  intro i j hij hjn x
+  let a : ℝ := (n:ℝ) ^ (1/3:ℝ)
+  have ha : 0 < a := Real.rpow_pos_of_pos (by exact_mod_cast hnpos) _
+  have h := hn i j hij hjn (x/a)
+  change iidSequenceLaw ν _ ≤ _
+  convert h using 2
+  ext increment
+  simp only [Set.mem_ofPred_eq]
+  apply forall_congr'
+  intro k
+  simp only [history_eq_fromIncrements, AdditivePath.fromIncrements]
+  change (a * lower _ ≤ x + AdditivePath.displacement k increment ∧
+      x + AdditivePath.displacement k increment ≤ a * upper _) ↔
+    lower _ ≤ x/a + a⁻¹ * AdditivePath.displacement k increment ∧
+      x/a + a⁻¹ * AdditivePath.displacement k increment ≤ upper _
+  rw [← div_eq_inv_mul, ← add_div, le_div_iff₀ ha, div_le_iff₀ ha]
+  simp only [mul_comm a]
 
 theorem eventually_spinePrefixProbability_le_exp_at_cubic_scale
     {ι X : Type*} [Countable ι] [MeasurableSpace X]
@@ -52,28 +98,11 @@ theorem eventually_spinePrefixProbability_le_exp_at_cubic_scale
           (∫ t in (0:ℝ)..((k:ℝ)/n), continuousBoundaryDensity 2 lower upper
             (Set.projIcc 0 1 zero_le_one t)) *
           (∫ x, x ^ 2 ∂tiltedPotentialLaw φ (-1) μ)+η) * (n:ℝ) ^ (1/3:ℝ))) := by
-  let ν := tiltedPotentialLaw φ (-1) μ
-  let : IsProbabilityMeasure ν := tiltedPotentialLaw_isProbability φ μ hboundary
-  filter_upwards [eventually_uniform_integerIntervalGridProbability_le_exp_at_cubic_scale
-    ν hcenter hvar hEscape lower upper hw hη, eventually_gt_atTop (0:ℕ)] with n hn hnpos
+  filter_upwards [eventually_spineIntervalProbability_le_exp_at_cubic_scale
+    φ μ hboundary hcenter hvar hEscape lower upper hw hη] with n hn
   intro k hk x
-  let a : ℝ := (n:ℝ) ^ (1/3:ℝ)
-  have ha : 0 < a := Real.rpow_pos_of_pos (by exact_mod_cast hnpos) _
-  have h := hn 0 k (Nat.zero_le _) hk (x/a)
-  simp only [Nat.zero_add, Nat.sub_zero, Nat.cast_zero, zero_div] at h
-  change iidSequenceLaw ν _ ≤ _
-  convert h using 2
-  ext increment
-  simp only [Set.mem_ofPred_eq]
-  apply forall_congr'
-  intro j
-  simp only [history_eq_fromIncrements, AdditivePath.fromIncrements]
-  change (a * lower _ ≤ x + AdditivePath.displacement j increment ∧
-      x + AdditivePath.displacement j increment ≤ a * upper _) ↔
-    lower _ ≤ x/a + a⁻¹ * AdditivePath.displacement j increment ∧
-      x/a + a⁻¹ * AdditivePath.displacement j increment ≤ upper _
-  rw [← div_eq_inv_mul, ← add_div, le_div_iff₀ ha, div_le_iff₀ ha]
-  simp only [mul_comm a]
+  simpa only [Nat.zero_add, Nat.sub_zero, Nat.cast_zero, zero_div] using
+    hn 0 k (Nat.zero_le _) hk x
 
 theorem eventually_crossing_and_corridorCount_le_exp_at_cubic_scale
     {ι X : Type*} [Countable ι] [MeasurableSpace X]

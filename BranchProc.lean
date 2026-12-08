@@ -542,6 +542,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.F
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.Selection
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Field.State
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.Basic
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.CountConcentration
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.FiniteExpectations
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.FiniteRestriction
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.IndependentEventCount
@@ -737,6 +738,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.La
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Transition
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.PathLaw
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedPaths
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.CountConcentration
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.StateKernel
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.CubicScale
 public import BranchProc.Probability.BranchingRandomWalk.Spine.FirstPassage
@@ -788,6 +790,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.Truncation
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.Critical.ExpectedPopulation
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.Critical.Survival
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.Drawdown
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.Concentration
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.ExpectedCumulativePopulation
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.FamilySelection
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.FiniteVariance
@@ -1026,6 +1029,7 @@ public import BranchProc.Probability.MeasureTheory.Convergence.TailExpectation
 public import BranchProc.Probability.MeasureTheory.FiniteProduct
 public import BranchProc.Probability.MeasureTheory.IdentDistrib
 public import BranchProc.Probability.MeasureTheory.Moments.ExponentialMoment
+public import BranchProc.Probability.MeasureTheory.Moments.Concentration
 public import BranchProc.Probability.MeasureTheory.Moments.PaleyZygmund
 public import BranchProc.Probability.MeasureTheory.Moments.SecondMomentGrowth
 public import BranchProc.Probability.MeasureTheory.Moments.Tilted
@@ -1515,6 +1519,7 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Fi
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.Basic
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.ContinuousBoundary
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.ContinuousLower
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.CubicScale
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.Partition
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.StableLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.StableRate
@@ -1848,9 +1853,11 @@ public import BranchProc.Topology.Order.UnitInterval.Rational
 public import BranchProc.Topology.Order.UnitInterval.Time
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.StableLower
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Marked.Corridor
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Marked.CubicScale
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Marked.Immigration
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.StableTail
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.FirstMoment.MarkedEntrance
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.FirstMoment.CubicScale
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.MarkedRate
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.Spinal
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.AffineStable

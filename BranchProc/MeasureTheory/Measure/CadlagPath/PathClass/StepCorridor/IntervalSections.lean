@@ -8,6 +8,7 @@ module
 
 public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.ContinuousBoundary
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import BranchProc.Topology.ContinuousMap.Corridor.Partition
 
 namespace BranchProc
 
@@ -23,6 +24,8 @@ namespace BranchProc
 - `eventually_corridorSection_uniform`: endpoint convergence yields uniform convergence.
 - `intervalSection_projIcc_grid`: exact integer-grid parameterization.
 - `corridorSectionEnergy_mul_length_eq_intervalIntegral`: change of variables for section energy.
+- `continuousAt_continuousBoundaryRealEnergy_inner`: continuity of inward boundary shifts.
+- `exists_inner_corridorSection`, `eventually_inner_corridor_grid_subset`: inner section approximation and integer inclusion.
 - `exists_integrated_corridorBounds`: continuous boundaries determined by positive width and integrated reciprocal-square density.
 -/
 
@@ -200,6 +203,122 @@ theorem exists_integrated_corridorBounds (h : C(unitInterval, ℝ)) (hh : ∀ t,
       (u (Set.projIcc 0 1 zero_le_one x) - l (Set.projIcc 0 1 zero_le_one x)) ^ (-(2:ℝ))
     rw [hw]
 
+
+
+/-- The energy of an inner corridor converges to that of the original corridor. -/
+theorem continuousAt_continuousBoundaryRealEnergy_inner
+    (α : ℝ) (lower upper : C(unitInterval, ℝ))
+    (hw : ∀ s, lower s < upper s) :
+    ContinuousAt (fun ε : ℝ => continuousBoundaryRealEnergy α
+      (lower + ContinuousMap.const unitInterval ε)
+      (upper + ContinuousMap.const unitInterval (-ε))) 0 := by
+  have h := (continuousAt_continuousBoundaryRealEnergy_shift α lower upper hw).comp_of_eq
+      (show ContinuousAt (fun ε : ℝ => -2 * ε) 0 by fun_prop) (by ring : -2 * (0 : ℝ) = 0)
+  have heq : (fun ε : ℝ => continuousBoundaryRealEnergy α
+      (lower + ContinuousMap.const unitInterval ε)
+      (upper + ContinuousMap.const unitInterval (-ε))) =
+      (fun ε : ℝ => continuousBoundaryRealEnergy α lower
+        (upper + ContinuousMap.const unitInterval (-2 * ε))) := by
+    funext ε
+    simp only [continuousBoundaryRealEnergy, continuousBoundaryDensity, ContinuousMap.add_apply,
+      ContinuousMap.const_apply]
+    congr 1
+    funext s
+    congr 1
+    ring
+  rw [heq]
+  exact h
+/-- Select an inner section with arbitrarily close reciprocal-width energy,
+strictly preserving its start and endpoint, and lying inside nearby sections.
+Uses the existing interval-section parameterization. -/
+theorem exists_inner_corridorSection
+    (α : ℝ) (lower upper : C(unitInterval, ℝ)) (hw : ∀ s, lower s < upper s)
+    {v : unitInterval} (q : ℕ → unitInterval) (hq : Tendsto q atTop (𝓝 v))
+    {terminal : ℝ} (hl : lower ⊥ < 0) (hu : 0 < upper ⊥)
+    (htl : lower v < terminal) (htu : terminal < upper v)
+    {η : ℝ} (hη : 0 < η) :
+    ∃ ε > 0,
+      let l := corridorSection lower ⊥ v + ContinuousMap.const unitInterval ε
+      let u := corridorSection upper ⊥ v + ContinuousMap.const unitInterval (-ε)
+      (∀ s, l s < u s) ∧ l ⊥ < 0 ∧ 0 < u ⊥ ∧
+      l ⊤ < terminal ∧ terminal < u ⊤ ∧
+      |continuousBoundaryRealEnergy α l u -
+        continuousBoundaryRealEnergy α (corridorSection lower ⊥ v)
+          (corridorSection upper ⊥ v)| < η ∧
+      (∀ᶠ n in atTop, ∀ s : unitInterval,
+        Set.Icc (l s) (u s) ⊆
+          Set.Icc (corridorSection lower ⊥ (q n) s)
+            (corridorSection upper ⊥ (q n) s)) := by
+  let L := corridorSection lower ⊥ v
+  let U := corridorSection upper ⊥ v
+  have hW (s : unitInterval) : L s < U s := hw (intervalSection ⊥ v s)
+  have hbot : intervalSection ⊥ v ⊥ = (⊥ : unitInterval) := by ext; simp [intervalSection]
+  have htop : intervalSection ⊥ v ⊤ = v := by ext; simp [intervalSection]
+  have hLb : L ⊥ < 0 := by change lower (intervalSection ⊥ v ⊥) < 0; rw [hbot]; exact hl
+  have hUb : 0 < U ⊥ := by change 0 < upper (intervalSection ⊥ v ⊥); rw [hbot]; exact hu
+  have hLt : L ⊤ < terminal := by change lower (intervalSection ⊥ v ⊤) < terminal; rw [htop]; exact htl
+  have hUt : terminal < U ⊤ := by change terminal < upper (intervalSection ⊥ v ⊤); rw [htop]; exact htu
+  obtain ⟨ε₀, hε₀, hwidth, -⟩ := ContinuousMap.exists_uniformCorridor_partition_margin
+    L U hW hLb le_rfl hUb hLt hUt
+  let E := fun ε : ℝ => continuousBoundaryRealEnergy α
+    (L + ContinuousMap.const unitInterval ε) (U + ContinuousMap.const unitInterval (-ε))
+  have hE : ContinuousAt E 0 := continuousAt_continuousBoundaryRealEnergy_inner α L U hW
+  have hE0 : E 0 = continuousBoundaryRealEnergy α L U := by
+    simp [E, show ContinuousMap.const unitInterval (0 : ℝ) = 0 by ext; simp]
+  have hnear : ∀ᶠ ε : ℝ in 𝓝 0,
+      ε < ε₀ ∧ ε < -L ⊥ ∧ ε < U ⊥ ∧
+      ε < terminal - L ⊤ ∧ ε < U ⊤ - terminal ∧
+      |E ε - continuousBoundaryRealEnergy α L U| < η := by
+    have hm := hE.tendsto.eventually (Metric.ball_mem_nhds (E 0) hη)
+    filter_upwards [gt_mem_nhds hε₀, gt_mem_nhds (neg_pos.mpr hLb),
+      gt_mem_nhds hUb, gt_mem_nhds (sub_pos.mpr hLt),
+      gt_mem_nhds (sub_pos.mpr hUt), hm] with ε h₁ h₂ h₃ h₄ h₅ h₆
+    exact ⟨h₁,h₂,h₃,h₄,h₅,by simpa [Metric.mem_ball, Real.dist_eq, hE0] using h₆⟩
+  obtain ⟨ε,hε,hε₁,hε₂,hε₃,hε₄,hε₅,hεE⟩ := hnear.exists_gt
+  refine ⟨ε,hε,?_,?_,?_,?_,?_,hεE,?_⟩
+  · intro s
+    simp only [ContinuousMap.add_apply, ContinuousMap.const_apply]
+    linarith [hwidth s]
+  · simp only [ContinuousMap.add_apply, ContinuousMap.const_apply]; linarith
+  · simp only [ContinuousMap.add_apply, ContinuousMap.const_apply]; linarith
+  · simp only [ContinuousMap.add_apply, ContinuousMap.const_apply]; linarith
+  · simp only [ContinuousMap.add_apply, ContinuousMap.const_apply]; linarith
+  have hzero : Tendsto (fun _ : ℕ => (⊥ : unitInterval)) atTop (𝓝 ⊥) := tendsto_const_nhds
+  filter_upwards [eventually_corridorSection_uniform lower hzero hq ε hε,
+    eventually_corridorSection_uniform upper hzero hq ε hε] with n hln hun
+  intro s x hx
+  have hlow := (abs_lt.mp (hln s)).2
+  have hupp := (abs_lt.mp (hun s)).1
+  change L s + ε ≤ x ∧ x ≤ U s + (-ε) at hx
+  change corridorSection lower ⊥ (q n) s ≤ x ∧ x ≤ corridorSection upper ⊥ (q n) s
+  exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
+/-- Inclusion of rescaled corridors at the actual integer generations. -/
+theorem eventually_inner_corridor_grid_subset
+    (lower upper l u : C(unitInterval, ℝ)) (reference horizon : ℕ → ℕ)
+    (href : Tendsto reference atTop atTop)
+    (hh : ∀ᶠ n in atTop, horizon n ≤ reference n)
+    (hin : ∀ᶠ n in atTop, ∀ s : unitInterval,
+      Set.Icc (l s) (u s) ⊆
+        Set.Icc (corridorSection lower ⊥
+          (Set.projIcc 0 1 zero_le_one ((horizon n : ℝ) / reference n)) s)
+          (corridorSection upper ⊥
+          (Set.projIcc 0 1 zero_le_one ((horizon n : ℝ) / reference n)) s)) :
+    ∀ᶠ n in atTop, ∀ k ≤ horizon n,
+      Set.Icc (l (Set.projIcc 0 1 zero_le_one ((k : ℝ) / horizon n)))
+        (u (Set.projIcc 0 1 zero_le_one ((k : ℝ) / horizon n))) ⊆
+      Set.Icc (lower (Set.projIcc 0 1 zero_le_one ((k : ℝ) / reference n)))
+        (upper (Set.projIcc 0 1 zero_le_one ((k : ℝ) / reference n))) := by
+  filter_upwards [href.eventually (eventually_gt_atTop 0), hh, hin] with n hn hhn h
+  intro k hk
+  have hg := intervalSection_projIcc_grid (n := reference n) (i := 0)
+    (j := horizon n) (k := k) hn (Nat.zero_le _) hhn (by simpa using hk)
+  have hz : Set.projIcc 0 1 zero_le_one (((0 : ℕ) : ℝ) / reference n) =
+      (⊥ : unitInterval) := by ext; simp
+  rw [hz] at hg
+  simp only [Nat.sub_zero, Nat.zero_add] at hg
+  simpa only [corridorSection, ContinuousMap.coe_mk, hg] using h
+    (Set.projIcc 0 1 zero_le_one ((k : ℝ) / horizon n))
 
 end Skorokhod.PathClass.StepCorridor
 

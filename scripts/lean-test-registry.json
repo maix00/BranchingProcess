@@ -3035,6 +3035,37 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_speeds_with_rawClock_limit",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.speed_eq_sSup_normalizedEndpointMean"
       ]
+    },
+    "BranchingProcessTest/Branching/CubicScaleCountConcentration.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.measure_sum_le_half_mean_of_pairwise_indep",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.measure_sum_root_observable_le_half_mean",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.measure_sum_root_count_le_half_mean",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.measure_sum_root_count_le_exponential_mean",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measure_sum_markedPathCount_le_exponential_mean",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measure_sum_markedPathCount_le_of_exponential_moment_bounds",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.measurableSet_markedGridCorridor",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.eventually_measure_sum_grid_markedPathCount_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.eventually_measure_sum_grid_markedPathCount_le_balanced",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.eventually_measure_sum_grid_markedPathCount_le_floor",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_eventually_sum_grid_markedPathCount_gt_floor",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_eventually_sum_grid_markedPathCount_gt_finiteGrid",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedEntrance.movingCorridor_endpoint_firstMoment_lower",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedEntrance.eventually_movingCorridor_endpoint_firstMoment_lower_at_cubic_scale",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedEntrance.eventually_outer_movingCorridor_firstMoment_lower_at_cubic_scale",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedEntrance.eventually_outer_grid_firstMoment_lower_at_cubic_scale",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedCorridor.markedCount_secondMoment_le_of_suffix_exponentialEnvelope",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedCorridor.eventually_markedCount_secondMoment_le_at_cubic_scale",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_continuousCorridorEndpointLowerRate_of_gaussianDomain",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked.eventually_continuousCorridorEndpointLowerRate_at_cubic_scale",
+        "BranchProc.Skorokhod.PathClass.StepCorridor.continuousAt_continuousBoundaryRealEnergy_inner",
+        "BranchProc.Skorokhod.PathClass.StepCorridor.exists_inner_corridorSection",
+        "BranchProc.Skorokhod.PathClass.StepCorridor.eventually_inner_corridor_grid_subset",
+        "BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathCount_mono",
+        "BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathCount_mono_set",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.eventually_spineIntervalProbability_le_exp_at_cubic_scale"
+      ]
     }
   }
 }
