@@ -565,6 +565,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Population.OffspringBat
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.CubicScale
+public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.CubicScaleLower
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.FamilySelection
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.FirstMoment
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.Spine
@@ -741,6 +742,13 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedPa
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.CountConcentration
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.StateKernel
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.CubicScale
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.Grid.Population
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.Grid.Interpolation
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.Grid.Concentration
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.Grid.Calibration
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.Grid.Prefix
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.Grid.SelectedFamily
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.CubicSurvival
 public import BranchProc.Probability.BranchingRandomWalk.Spine.FirstPassage
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Generation
 public import BranchProc.Probability.BranchingRandomWalk.Spine.GenerationBranching.Decomposition
