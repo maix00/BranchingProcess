@@ -2677,6 +2677,36 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.locallyFinitePositionSublevel_eq_selectedPopulation_ae"
       ]
     },
+    "BranchingProcessTest/Branching/CubicScaleCapacity.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.Asymptotics.summable_linear_mul_exp_neg_cubicRoot",
+        "BranchProc.ProbabilityTheory.tendsto_stableScaleTime_two_div_sq_of_integrable",
+        "BranchProc.ProbabilityTheory.tendsto_cubicScaleClock_horizon_of_reference",
+        "BranchProc.Skorokhod.PathClass.StepCorridor.intervalSection",
+        "BranchProc.Skorokhod.PathClass.StepCorridor.continuous_intervalSection",
+        "BranchProc.Skorokhod.PathClass.StepCorridor.corridorSection",
+        "BranchProc.Skorokhod.PathClass.StepCorridor.continuous_corridorSectionEnergy",
+        "BranchProc.Skorokhod.PathClass.StepCorridor.eventually_corridorSection_uniform",
+        "BranchProc.Skorokhod.PathClass.StepCorridor.intervalSection_projIcc_grid",
+        "BranchProc.Skorokhod.PathClass.StepCorridor.corridorSectionEnergy_mul_length_eq_intervalIntegral",
+        "BranchProc.Skorokhod.PathClass.StepCorridor.exists_integrated_corridorBounds",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.eventually_variableClosedGridProbability_le_exp_at_cubic_scale_of_reference",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.eventually_uniform_intervalClosedGridProbability_le_exp_at_cubic_scale",
+        "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.eventually_uniform_integerIntervalGridProbability_le_exp_at_cubic_scale",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathHistory_mem_openLowerClosedUpper_of_no_firstDownCrossing",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.measure_firstDownCrossings_le_sum_exp_mul_prefix",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_closedCorridorCount_le_exp_mul_prefix",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.eventually_spinePrefixProbability_le_exp_at_cubic_scale",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.eventually_crossing_and_corridorCount_le_exp_at_cubic_scale",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.measure_rootUnion_and_countOverload_le",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.eventually_measure_forestCorridorOverload_le_exp_at_cubic_scale",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.size_le_sum_pathGeneration_of_pathPayoff_ge_one",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.size_le_sum_closedCorridorCount_of_no_firstDownCrossing",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_measure_selectedCapacityOverload_le_exp_at_cubic_scale",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_eventually_measure_positionSublevelCapacityOverload_le_exp_at_cubic_scale"
+      ]
+    },
     "BranchingProcessTest/Branching/NoncenteredEndpointSpeed.lean": {
       "category": "required",
       "declarations": [

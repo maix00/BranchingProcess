@@ -6,6 +6,8 @@ Authors: WANG Yiyang
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 namespace BranchProc
 
@@ -13,6 +15,8 @@ namespace BranchProc
 # Summability under an exponential rate gap
 
 ## Public declarations
+
+* `summable_linear_mul_exp_neg_cubicRoot`: a linear prefactor times a negative cubic-root exponential is summable.
 
 * `BranchProc.Asymptotics.summable_exp_mul_of_slope_gap`: if `s_n/n→a`, eventually
   `|y_n|≤exp(bn)`, and `a+b<0`, then `∑ exp(s_n)y_n` is absolutely convergent.
@@ -49,5 +53,30 @@ theorem summable_exp_mul_of_slope_gap
     _ ≤ Real.exp ((a + δ) * (n : ℝ)) * Real.exp (b * (n : ℝ)) :=
       mul_le_mul (Real.exp_le_exp.mpr hsn') hyn (abs_nonneg _) (Real.exp_nonneg _)
     _ = Real.exp ((n : ℝ) * (a + δ + b)) := by rw [← Real.exp_add]; congr 1; ring
+
+theorem summable_linear_mul_exp_neg_cubicRoot {c : ℝ} (hc : 0 < c) :
+    Summable (fun n : ℕ => (2*(n:ℝ)+1)*Real.exp (-c*(n:ℝ)^(1/3:ℝ))) := by
+  have hs := ((isLittleO_log_rpow_atTop (by norm_num : (0:ℝ)<1/3)).comp_tendsto
+    (tendsto_natCast_atTop_atTop : Tendsto (fun n : ℕ => (n:ℝ)) atTop atTop)).bound
+    (show 0 < c/4 by positivity)
+  apply ((Real.summable_nat_rpow.mpr (by norm_num : (-3:ℝ)< -1)).mul_left 3).of_norm_bounded_eventually_nat
+  filter_upwards [hs,eventually_ge_atTop (1:ℕ)] with n h hn
+  have hnR : (1:ℝ) ≤ n := by exact_mod_cast hn
+  have hnpos : (0:ℝ) < n := by linarith
+  change ‖Real.log (n:ℝ)‖ ≤ c/4*‖(n:ℝ)^(1/3:ℝ)‖ at h
+  rw [Real.norm_of_nonneg (Real.log_nonneg hnR),Real.norm_of_nonneg (Real.rpow_nonneg hnpos.le _)] at h
+  rw [Real.norm_of_nonneg (by positivity)]
+  have hExp : Real.exp (-c*(n:ℝ)^(1/3:ℝ)) ≤ (n:ℝ)^(-4:ℝ) := by
+    rw [show (n:ℝ)^(-4:ℝ) = Real.exp (Real.log (n:ℝ)*(-4)) from Real.rpow_def_of_pos hnpos _]
+    apply Real.exp_le_exp.mpr
+    linarith
+  calc
+    _ ≤ (3*(n:ℝ))*((n:ℝ)^(-4:ℝ)) := mul_le_mul (by linarith) hExp (Real.exp_nonneg _) (by positivity)
+    _ = 3*((n:ℝ)^(-3:ℝ)) := by
+      rw [mul_assoc]
+      congr 1
+      calc
+        (n:ℝ) * (n:ℝ)^(-4:ℝ) = (n:ℝ)^(1:ℝ)*(n:ℝ)^(-4:ℝ) := by rw [Real.rpow_one]
+        _ = _ := by rw [← Real.rpow_add hnpos]; norm_num
 
 end Asymptotics

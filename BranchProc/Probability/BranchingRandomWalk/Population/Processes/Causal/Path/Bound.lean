@@ -14,12 +14,17 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.ManyToOne.Id
 public import BranchProc.Probability.Process.RandomWalk.Path.Restart.FirstMoment
 import BranchProc.Probability.Process.Path.Restart.Basic
 
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Crossing
+
 namespace BranchProc
 
 /-!
 # Pathwise bounds for causal populations
 
 ## Public declarations
+
+* `size_le_sum_pathGeneration_of_pathPayoff_ge_one` bounds actual finite population size by any ancestral payoff dominating one on the selected paths.
+* `size_le_sum_closedCorridorCount_of_no_firstDownCrossing` applies this bound on fields with no lower-bound crossings.
 
 * `BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.size_le_pathGeneration_restartedWindow` bounds a one-root selected
   generation size by the unrestricted path-generation sum with the restarted
@@ -152,6 +157,77 @@ theorem size_le_pathGeneration_restartedWindow
     _ = pathGeneration (⟨d, hd⟩ : Potential Mark) n
         (restartedWindowTest cutoff window) (initialPosition r) (field r) := rfl
 
+/-- Every selected particle contributes at least one to a nonnegative ancestral
+payoff when that payoff is at least one on each selected history. -/
+theorem size_le_sum_pathGeneration_of_pathPayoff_ge_one
+    {Root α Mark : Type*} [Countable α] [MeasurableSpace Mark]
+    [MeasurableSpace (RootIndexed.TreeNode Root α)]
+    (Q : RootIndexed.CausalPopulation (RootIndexed.StepField Root α Mark) Root α Mark
+      (RootIndexed.stepFiltration (Root := Root) (α := α) (X := Mark)) id)
+    (hfinite : Q.FiniteSlices) (roots : Finset Root) (φ : Potential Mark) (n : ℕ)
+    (initialPosition : Root → ℝ) (field : RootIndexed.StepField Root α Mark)
+    (F : (Fin (n + 1) → ℝ) → ENNReal)
+    (hroot : ∀ q ∈ Q n field, q.1 ∈ roots)
+    (hpath : ∀ q ∈ Q n field,
+      1 ≤ F (pathHistory φ n (initialPosition q.1) (field q.1) q.2)) :
+    Q.size n field ≤ ∑ r ∈ roots,
+      pathGeneration φ n F (initialPosition r) (field r) := by
+  classical
+  let particles := hfinite.toFinset n field
+  have hsize : Q.size n field = (particles.card : ENNReal) := by
+    rw [RootIndexed.CausalPopulation.size]
+    have hparticles : (↑particles : Set (RootIndexed.TreeNode Root α)) =
+        Q n field := hfinite.coe_toFinset n field
+    rw [← hparticles]
+    simp
+  have hcard : particles.card = ∑ r ∈ roots,
+      (particles.filter fun q => q.1 = r).card := by
+    apply Finset.card_eq_sum_card_fiberwise
+    intro q hq
+    exact hroot q ((hfinite.mem_toFinset n field q).mp hq)
+  rw [hsize, hcard, Nat.cast_sum]
+  apply Finset.sum_le_sum
+  intro r hr
+  let fiber := particles.filter fun q => q.1 = r
+  let addresses : Finset (TreeNode α) := fiber.image Prod.snd
+  have hinj : Set.InjOn Prod.snd
+      (↑fiber : Set (RootIndexed.TreeNode Root α)) := by
+    intro q hq q' hq' heq
+    have hqr : q.1 = r := (Finset.mem_filter.mp hq).2
+    have hq'r : q'.1 = r := (Finset.mem_filter.mp hq').2
+    exact Prod.ext (hqr.trans hq'r.symm) heq
+  have hfiberCard : addresses.card = fiber.card :=
+    Finset.card_image_iff.mpr hinj
+  rw [← hfiberCard]
+  calc
+    (addresses.card : ENNReal) = ∑ u ∈ addresses, (1 : ENNReal) := by simp
+    _ ≤ ∑ u ∈ addresses,
+        pathGenerationTerm φ n
+          F (initialPosition r) u
+          (field r) := by
+      apply Finset.sum_le_sum
+      intro u hu
+      obtain ⟨q, hq, hqu⟩ := Finset.mem_image.mp hu
+      have hqParticles : q ∈ particles := (Finset.mem_filter.mp hq).1
+      have hqroot : q.1 = r := (Finset.mem_filter.mp hq).2
+      have hqP : q ∈ Q n field :=
+        (hfinite.mem_toFinset n field q).mp hqParticles
+      have hqdepth : q.2.length = n := Q.depth n field q hqP
+      have hqsurvive : surviveAlong (field r) [] u := by
+        have := Q.surviveAlong_of_mem hqP
+        simpa [hqroot, ← hqu] using this
+      have htest : 1 ≤ F (pathHistory φ n (initialPosition r) (field r) u) := by
+        simpa [hqroot, ← hqu] using hpath q hqP
+      rw [pathGenerationTerm, Set.indicator_of_mem]
+      · exact htest
+      · exact ⟨by simpa [← hqu] using hqdepth, hqsurvive⟩
+    _ ≤ ∑' u : TreeNode α,
+        pathGenerationTerm φ n
+          F (initialPosition r) u
+          (field r) := sum_le_tsum addresses
+    _ = pathGeneration φ n
+        F (initialPosition r) (field r) := rfl
+
 /-- With finitely many initial roots, the selected generation size is bounded
 by the sum of the unrestricted path observables rooted at those labels. -/
 theorem size_le_sum_pathGeneration_restartedWindow
@@ -181,75 +257,55 @@ theorem size_le_sum_pathGeneration_restartedWindow
     exact ofRestartedRealPositionSets_finiteSlices initialPosition d hd initial
       (by simp [initial, RootIndexed.mem_initialPopulation_iff])
       cutoff window hwindow upper hupper
-  let particles := hPfinite.toFinset n field
-  have hroot {q : RootIndexed.TreeNode Root α} (hq : q ∈ P n field) :
-      q.1 ∈ roots := by
+  apply size_le_sum_pathGeneration_of_pathPayoff_ge_one P hPfinite roots
+    (⟨d, hd⟩ : Potential Mark) n initialPosition field (restartedWindowTest cutoff window)
+  · intro q hq
     have hinitial := P.initial_mem_of_mem hq
     change (q.1, ([] : TreeNode α)) ∈ initial at hinitial
     simpa [initial, RootIndexed.mem_initialPopulation_iff] using hinitial
-  have hsize : P.size n field = (particles.card : ENNReal) := by
-    rw [RootIndexed.CausalPopulation.size]
-    have hparticles : (↑particles : Set (RootIndexed.TreeNode Root α)) =
-        P n field := hPfinite.coe_toFinset n field
-    rw [← hparticles]
-    simp
-  have hcard : particles.card = ∑ r ∈ roots,
-      (particles.filter fun q => q.1 = r).card := by
-    apply Finset.card_eq_sum_card_fiberwise
-    intro q hq
-    exact hroot ((hPfinite.mem_toFinset n field q).mp hq)
-  rw [hsize, hcard, Nat.cast_sum]
-  apply Finset.sum_le_sum
-  intro r hr
-  let fiber := particles.filter fun q => q.1 = r
-  let addresses : Finset (TreeNode α) := fiber.image Prod.snd
-  have hinj : Set.InjOn Prod.snd
-      (↑fiber : Set (RootIndexed.TreeNode Root α)) := by
-    intro q hq q' hq' heq
-    have hqr : q.1 = r := (Finset.mem_filter.mp hq).2
-    have hq'r : q'.1 = r := (Finset.mem_filter.mp hq').2
-    exact Prod.ext (hqr.trans hq'r.symm) heq
-  have hfiberCard : addresses.card = fiber.card :=
-    Finset.card_image_iff.mpr hinj
-  rw [← hfiberCard]
-  calc
-    (addresses.card : ENNReal) = ∑ u ∈ addresses, (1 : ENNReal) := by simp
-    _ ≤ ∑ u ∈ addresses,
-        pathGenerationTerm (⟨d, hd⟩ : Potential Mark) n
-          (restartedWindowTest cutoff window) (initialPosition r) u
-          (field r) := by
-      apply Finset.sum_le_sum
-      intro u hu
-      obtain ⟨q, hq, hqu⟩ := Finset.mem_image.mp hu
-      have hqParticles : q ∈ particles := (Finset.mem_filter.mp hq).1
-      have hqroot : q.1 = r := (Finset.mem_filter.mp hq).2
-      have hqP : q ∈ P n field :=
-        (hPfinite.mem_toFinset n field q).mp hqParticles
-      have hqdepth : q.2.length = n := P.depth n field q hqP
-      have hqsurvive : surviveAlong (field r) [] u := by
-        have := P.surviveAlong_of_mem hqP
-        simpa [hqroot, ← hqu] using this
-      have hqwindow := mem_ofRestartedRealPositionSets_inRestartedWindows
-        initialPosition d hd initial
-        (by simp [initial, RootIndexed.mem_initialPopulation_iff])
-        cutoff window hwindow hzero upper hupper hqP
-      have huwindow : InRestartedWindows cutoff window
-          (pathHistory (⟨d, hd⟩ : Potential Mark) n
-            (initialPosition r) (field r) u) := by
-        simpa [hqroot, ← hqu] using hqwindow
-      have htest : restartedWindowTest cutoff window
-          (pathHistory (⟨d, hd⟩ : Potential Mark) n
-            (initialPosition r) (field r) u) = 1 :=
-        (restartedWindowTest_eq_one_iff cutoff window _).2 huwindow
-      rw [pathGenerationTerm, Set.indicator_of_mem]
-      · exact le_of_eq htest.symm
-      · exact ⟨by simpa [← hqu] using hqdepth, hqsurvive⟩
-    _ ≤ ∑' u : TreeNode α,
-        pathGenerationTerm (⟨d, hd⟩ : Potential Mark) n
-          (restartedWindowTest cutoff window) (initialPosition r) u
-          (field r) := ENNReal.sum_le_tsum addresses
-    _ = pathGeneration (⟨d, hd⟩ : Potential Mark) n
-        (restartedWindowTest cutoff window) (initialPosition r) (field r) := rfl
+  · intro q hq
+    have hqwindow := mem_ofRestartedRealPositionSets_inRestartedWindows
+      initialPosition d hd initial
+      (by simp [initial, RootIndexed.mem_initialPopulation_iff])
+      cutoff window hwindow hzero upper hupper hq
+    exact le_of_eq ((restartedWindowTest_eq_one_iff cutoff window _).2 hqwindow).symm
+
+theorem size_le_sum_closedCorridorCount_of_no_firstDownCrossing
+    {Root ι X : Type*} [Fintype Root] [Countable ι] [MeasurableSpace X]
+    [MeasurableSpace (RootIndexed.TreeNode Root ι)]
+    (Q : RootIndexed.CausalPopulation (RootIndexed.StepField Root ι X) Root ι X
+      (RootIndexed.stepFiltration (Root:=Root) (α:=ι) (X:=X)) id)
+    (hfinite : Q.FiniteSlices) (φ : Potential X) (n N : ℕ) (hn : n ≤ N)
+    (field : RootIndexed.StepField Root ι X)
+    (lower upper : ℕ → ℝ) (hstart : lower 0 < 0)
+    (hupper : ∀ k ≤ n, ∀ q ∈ Q k field,
+      pathHistory φ k 0 (field q.1) q.2 ⟨k, Nat.lt_succ_self _⟩ ≤ upper k)
+    (hno : ∀ r : Root, field r ∉ ⋃ k : Fin N, hasPathHistoryIn (ι:=ι) φ (k+1) 0
+      (firstDownCrossingHistory lower upper (k+1))) :
+    Q.size n field ≤ ∑ r : Root, pathGeneration (ι:=ι) φ n
+      ({p : Fin (n+1) → ℝ | ∀ j : Fin (n+1), lower j ≤ p j ∧ p j ≤ upper j}.indicator
+      (fun _ => (1:ℝ≥0∞))) 0 (field r) := by
+  apply size_le_sum_pathGeneration_of_pathPayoff_ge_one Q hfinite Finset.univ φ n (fun _ => 0) field
+  · simp
+  · intro q hq
+    have hdepth := Q.depth n field q hq
+    have hs := Q.surviveAlong_of_mem hq
+    have hup (j : Fin (n+1)) : pathHistory φ n 0 (field q.1) q.2 j ≤ upper j := by
+      have hmem := Q.prefix_mem_of_mem hq (k:=j.val) (by omega)
+      have h := hupper j (by omega) (q.1, q.2.take j) hmem
+      simpa only [pathHistory, List.take_take, Nat.min_self] using h
+    have hno' : field q.1 ∉ ⋃ k : Fin n, hasPathHistoryIn (ι:=ι) φ (k+1) 0
+        (firstDownCrossingHistory lower upper (k+1)) := by
+      intro hm
+      obtain ⟨k,hk⟩ := Set.mem_iUnion.mp hm
+      apply hno q.1
+      exact Set.mem_iUnion.mpr ⟨⟨k, by omega⟩, hk⟩
+    have hpath := pathHistory_mem_openLowerClosedUpper_of_no_firstDownCrossing φ n 0 lower upper
+      hstart (field q.1) q.2 hdepth hs hup hno'
+    have hm : pathHistory φ n 0 (field q.1) q.2 ∈
+        {p : Fin (n + 1) → ℝ | ∀ j : Fin (n + 1), lower j ≤ p j ∧ p j ≤ upper j} :=
+      fun j => ⟨(hpath j).1.le, (hpath j).2⟩
+    simpa only [Set.indicator_of_mem hm] using (le_rfl : (1 : ℝ≥0∞) ≤ 1)
 
 end RootIndexed.CausalPopulation
 end ProbabilityTheory.BranchingRandomWalk

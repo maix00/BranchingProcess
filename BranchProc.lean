@@ -282,6 +282,7 @@ public import BranchProc.MeasureTheory.Measure.CadlagPath.OscillationBounds
 public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Approximation
 public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.ContinuousBoundary
 public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Energy
+public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.IntervalSections
 public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Partition.LowerApproximation
 public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Partition.LowerEnergy
 public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Partition.UpperEnergy
@@ -562,6 +563,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Population.Candidates.R
 public import BranchProc.Probability.BranchingRandomWalk.Population.OffspringBatch
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.Basic
+public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.CubicScale
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.FamilySelection
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.FirstMoment
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.Spine
@@ -736,6 +738,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.La
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.PathLaw
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.MarkedPaths
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.StateKernel
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.CubicScale
 public import BranchProc.Probability.BranchingRandomWalk.Spine.FirstPassage
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Generation
 public import BranchProc.Probability.BranchingRandomWalk.Spine.GenerationBranching.Decomposition
@@ -1502,6 +1505,7 @@ public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Horizonta
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Kernel.BlockIteration
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Kernel.DiffusiveReturnLower
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.Scaling
+public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Gaussian.Path.CubicScale
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.StableRangeUpper
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.StablePartitionUpper
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.VariableUpper
