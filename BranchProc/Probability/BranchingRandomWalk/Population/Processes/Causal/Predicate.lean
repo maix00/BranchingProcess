@@ -19,6 +19,8 @@ namespace BranchProc
 
 ## Public declarations
 
+- `selectedBy_card_adapted`: the realized size of an adapted predicate selection is adapted.
+
 - `BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.selectedBy`:
   recursively retain exactly those children satisfying a generation-dependent
   predicate, assuming each retained child set is finite.
@@ -146,6 +148,23 @@ theorem selectedBy_adapted
       exact ((measurable_set_mem q).comp
         (RootIndexed.childrenAtGeneration_measurable n
           (selectedBy initial keep hfinite n) ih)).and (hkeep (n + 1) q)
+
+/-- The actual cardinality of any adapted finite predicate selection is adapted. -/
+theorem selectedBy_card_adapted
+    {Root α X : Type*} [MeasurableSpace X]
+    [DecidableEq (RootIndexed.TreeNode Root α)] [Countable (RootIndexed.TreeNode Root α)]
+    (initial : Finset (RootIndexed.TreeNode Root α))
+    (keep : ℕ → StepField Root α X → RootIndexed.TreeNode Root α → Prop)
+    (hfinite : ∀ n parents field,
+      {q | q ∈ Combinatorics.Branching.Population.childrenAtGeneration n parents field ∧
+        keep (n+1) field q}.Finite)
+    (hkeep : ∀ n q, Measurable[stepFiltration (Root := Root) (α := α) (X := X) n]
+      (fun field => keep n field q)) :
+    ∀ n, Measurable[stepFiltration (Root := Root) (α := α) (X := X) n]
+      (fun field => (CausalPopulation.selectedBy initial keep hfinite n field).card) := by
+  intro n
+  exact (measurable_of_countable (fun s : Finset (RootIndexed.TreeNode Root α) => s.card)).comp
+    (CausalPopulation.selectedBy_adapted initial keep hfinite hkeep n)
 
 /-- Observable predicate selection produces a causal branching population. -/
 noncomputable def ofPredicate

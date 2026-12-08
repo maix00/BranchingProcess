@@ -2663,7 +2663,18 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.selectedBRWPopulationTotalizedWithAdaptedCapacityCausalPopulation",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.selectedBRWPopulationTotalizedWithAdaptedCapacityCausalPopulation_finiteSlices",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.rankInstalledField_adaptedTargetPopulation_measurable_law",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedBy_threshold_eq_selectedPopulationTotalizedWithCapacity"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedBy_threshold_eq_selectedPopulationTotalizedWithCapacity",
+        "BranchProc.Combinatorics.Selection.NSelection.isFirstNBy_of_finite_lowerPredicate",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedBy_eq_selectedPopulationTotalizedWithCapacity_of_lowerPredicate",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.selectedBy_card_adapted",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.populationCouplingThroughHorizon_of_ae_selectedRepresentation",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.childrenAtGeneration_threshold_finite_of_leftLocallyFinite",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.generationLeftFinite_measurable",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.locallyFinitePositionSublevel",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.locallyFinitePositionSublevel_finite",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.locallyFinitePositionSublevel_adapted",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.locallyFinitePositionSublevel_lower",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.locallyFinitePositionSublevel_eq_selectedPopulation_ae"
       ]
     },
     "BranchingProcessTest/Branching/NoncenteredEndpointSpeed.lean": {

@@ -8,6 +8,7 @@ module
 
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Population
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Predicate
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Admissible.Real
 
 namespace BranchProc
 
@@ -20,6 +21,10 @@ rank-installed couplings.
 
 
 ## Public declarations
+
+* `RootIndexed.locallyFinitePositionSublevel_eq_selectedPopulation_ae`: the guarded position predicate agrees almost surely with the ordinary sublevel, and the resulting selection equals first-N with realized capacities.
+
+* `RootIndexed.selectedBy_eq_selectedPopulationTotalizedWithCapacity_of_lowerPredicate`: every lower predicate selection is a first-N selection with its realized capacities.
 
 * `RootIndexed.selectedBy_threshold_eq_selectedPopulationTotalizedWithCapacity`: threshold killing is
   first-N selection with each realized surviving population size.
@@ -296,6 +301,52 @@ open _root_.BranchProc.Combinatorics.Branching
 
 variable {Root α Mark Position Value : Type*}
 
+/-- A lower predicate selection equals first-N selection at its realized capacities. -/
+theorem selectedBy_eq_selectedPopulationTotalizedWithCapacity_of_lowerPredicate
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
+    [AddCommMonoid Position] [MeasurableSpace Mark]
+    (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (φ : Position → Value)
+    (keep : ℕ → StepField Root α Mark → RootIndexed.TreeNode Root α → Prop)
+    (hfinite : ∀ n parents (field : StepField Root α Mark),
+      {q | q ∈ Combinatorics.Branching.Population.childrenAtGeneration n parents field ∧ keep (n + 1) field q}.Finite)
+    (field : StepField Root α Mark)
+    (hgood : ∀ n,
+      IsLowerFiniteBy (observedPositionAtGeneration initial d φ (n + 1) field)
+        (Combinatorics.Branching.Population.childrenAtGeneration n
+          (CausalPopulation.selectedBy (initialPopulation roots) keep hfinite n field) field))
+    (hlower : ∀ n p q,
+      keep n field p → valueKey (observedPositionAtGeneration initial d φ n field) q <
+        valueKey (observedPositionAtGeneration initial d φ n field) p → keep n field q) :
+    let P := fun k => CausalPopulation.selectedBy (initialPopulation roots) keep hfinite k field
+    ∀ n, P n = selectedPopulationTotalizedWithCapacity (fun k => (P k).card)
+      roots initial d φ n field := by
+  dsimp only
+  let P := fun k => CausalPopulation.selectedBy (initialPopulation roots) keep hfinite k field
+  change ∀ n, P n = selectedPopulationTotalizedWithCapacity (fun k => (P k).card)
+    roots initial d φ n field
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [selectedPopulationTotalizedWithCapacity]
+    let value := observedPositionAtGeneration (α := α) initial d φ (n + 1)
+    let candidates := fun (w : StepField Root α Mark) => Combinatorics.Branching.Population.childrenAtGeneration n
+      (selectedPopulationTotalizedWithCapacity (fun k => (P k).card) roots initial d φ n w) w
+    have hc : candidates field = Combinatorics.Branching.Population.childrenAtGeneration n (P n) field := by
+      dsimp [candidates]
+      rw [← ih]
+    have hspec : IsFirstNBy (P (n + 1)).card (value field)
+        (Combinatorics.Branching.Population.childrenAtGeneration n (P n) field)
+        (P (n + 1)) :=
+      isFirstNBy_of_finite_lowerPredicate (value field) _ (keep (n + 1) field)
+        (hfinite n (P n) field) (fun p _ q _ hp hkey => hlower (n+1) p q hp hkey)
+    have htarget := selectFirstNFromSetTotalized_spec (P (n + 1)).card value candidates field
+      (by rw [hc]; exact hgood n)
+    rw [hc] at htarget
+    exact hspec.unique htarget
+
 /-- Threshold killing equals first-N selection with its realized generation sizes,
 provided the surviving and lower candidate sublevel sets are finite. -/
 theorem selectedBy_threshold_eq_selectedPopulationTotalizedWithCapacity
@@ -320,31 +371,44 @@ theorem selectedBy_threshold_eq_selectedPopulationTotalizedWithCapacity
       hfinite k field
     ∀ n, P n = selectedPopulationTotalizedWithCapacity (fun k => (P k).card)
       roots initial d φ n field := by
-  dsimp only
-  let P := fun k => CausalPopulation.selectedBy (initialPopulation roots)
-    (fun k w q => observedPositionAtGeneration initial d φ k w q ≤ threshold k)
-    hfinite k field
-  change ∀ n, P n = selectedPopulationTotalizedWithCapacity (fun k => (P k).card)
-    roots initial d φ n field
-  intro n
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    rw [selectedPopulationTotalizedWithCapacity]
-    let value := observedPositionAtGeneration (α := α) initial d φ (n + 1)
-    let candidates := fun (w : StepField Root α Mark) => Combinatorics.Branching.Population.childrenAtGeneration n
-      (selectedPopulationTotalizedWithCapacity (fun k => (P k).card) roots initial d φ n w) w
-    have hc : candidates field = Combinatorics.Branching.Population.childrenAtGeneration n (P n) field := by
-      dsimp [candidates]
-      rw [← ih]
-    have hspec : IsFirstNBy (P (n + 1)).card (value field)
-        (Combinatorics.Branching.Population.childrenAtGeneration n (P n) field)
-        (P (n + 1)) :=
-      isFirstNBy_of_finite_sublevel (value field) _ (threshold (n + 1)) (hfinite n (P n) field)
-    have htarget := selectFirstNFromSetTotalized_spec (P (n + 1)).card value candidates field
-      (by rw [hc]; exact hgood n)
-    rw [hc] at htarget
-    exact hspec.unique htarget
+  exact selectedBy_eq_selectedPopulationTotalizedWithCapacity_of_lowerPredicate
+    roots initial d φ (fun k w q => observedPositionAtGeneration initial d φ k w q ≤ threshold k)
+    hfinite field hgood (fun n p q hp hkey =>
+      ((Prod.Lex.le_iff.mp hkey.le).elim le_of_lt (fun h => h.1.le)).trans hp)
+
+
+/-- Under almost-sure left local finiteness the guarded predicate is the ordinary sublevel,
+and its selected population is first-N selection at its realized capacities. -/
+theorem locallyFinitePositionSublevel_eq_selectedPopulation_ae
+    {Root α : Type*} [Countable α]
+    [Countable (RootIndexed.TreeNode Root α)] [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    (μ : Measure (Step α ℝ)) [IsProbabilityMeasure μ] (hleft : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
+    (roots : Finset Root) (initial : Root → ℝ) (threshold : ℕ → ℝ) :
+    ∀ᵐ field ∂RootIndexed.stepFieldLaw (Root := Root) μ,
+      let P := fun n => CausalPopulation.selectedBy (initialPopulation roots)
+        (locallyFinitePositionSublevel initial threshold)
+        (by intro n parents field; exact locallyFinitePositionSublevel_finite initial threshold n parents field) n field
+      (∀ n q, locallyFinitePositionSublevel initial threshold n field q ↔
+        observedPositionAtGeneration initial id id n field q ≤ threshold n) ∧
+      ∀ n, P n = selectedPopulationTotalizedWithCapacity (fun k => (P k).card)
+        roots initial id id n field := by
+  have : Countable Root := (show Function.Injective (fun r : Root => (r, ([] : List α)))
+    from fun _ _ h => congrArg Prod.fst h).countable
+  have hμ : μ {ξ | ξ.IsLeftLocallyFinite} = 1 := by
+    simpa using (ae_mem_iff_measure_eq
+      Step.measurableSet_isLeftLocallyFinite.nullMeasurableSet).mp hleft
+  filter_upwards [RootIndexed.stepFieldLaw_ae_all_of_measure_one (Root := Root)
+    Step.measurableSet_isLeftLocallyFinite μ hμ] with field hfield
+  refine ⟨?_, ?_⟩
+  · intro n q
+    exact ⟨fun h => h.2, fun h => ⟨fun p _ => hfield p.1 p.2, h⟩⟩
+  · exact selectedBy_eq_selectedPopulationTotalizedWithCapacity_of_lowerPredicate roots initial id id
+      (locallyFinitePositionSublevel initial threshold)
+      (locallyFinitePositionSublevel_finite initial threshold) field
+      (fun n => childrenAtGeneration_isLowerFiniteBy_of_leftLocallyFinite n _ field initial
+        (fun p _ => hfield p.1 p.2))
+      (locallyFinitePositionSublevel_lower initial threshold · field)
 
 end ProbabilityTheory.BranchingRandomWalk.RootIndexed
 

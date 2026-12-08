@@ -17,6 +17,8 @@ namespace BranchProc
 
 ## Public declarations
 
+- `RootIndexed.populationCouplingThroughHorizon_of_ae_selectedRepresentation`: transfer to any populations with an almost-sure adapted first-N representation.
+
 - `RootIndexed.selectedPopulationWithAdaptedCapacityCouplingThroughHorizon_ae`: Coupling of two adapted capacity schedules on every horizon where they are ordered.
 
 - `RootIndexed.selectedPopulationWithCapacityCoupling_of_le_const_ae`: a deterministic
@@ -153,6 +155,71 @@ theorem RootIndexed.selectedPopulationWithAdaptedCapacityCouplingThroughHorizon_
     apply (hcard k field).trans
     simpa only [hslices] using hle k hk
   simpa only [hslices] using hfield n hbound
+
+/-- Transfer the adapted capacity coupling to populations admitting an almost-sure first-N representation. -/
+theorem RootIndexed.populationCouplingThroughHorizon_of_ae_selectedRepresentation
+    {Root α : Type*} [Countable α]
+    [MeasurableSpace (RootIndexed.TreeNode Root α)]
+    [Countable (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    (μ : Measure (Step α ℝ)) [IsProbabilityMeasure μ]
+    (hleftFinite : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
+    (capacity capacity₂ : ℕ → RootIndexed.StepField Root α ℝ → ℕ)
+    (hcapacity : ∀ n, Measurable[RootIndexed.stepFiltration (Root := Root) (α := α) (X := ℝ) n] (capacity n))
+    (hcapacity₂ : ∀ n, Measurable[RootIndexed.stepFiltration (Root := Root) (α := α) (X := ℝ) n] (capacity₂ n))
+    (roots₁ roots₂ : Finset Root)
+    (initialPosition : Root → ℝ)
+    (population₁ population₂ : ℕ → RootIndexed.StepField Root α ℝ → Finset (RootIndexed.TreeNode Root α))
+    (hrep₁ : ∀ᵐ field ∂RootIndexed.stepFieldLaw (Root := Root) μ, ∀ n,
+      population₁ n field = RootIndexed.selectedPopulationTotalizedWithCapacity
+        (fun k => capacity k field) roots₁ initialPosition id id n field)
+    (hrep₂ : ∀ᵐ field ∂RootIndexed.stepFieldLaw (Root := Root) μ, ∀ n,
+      population₂ n field = RootIndexed.selectedPopulationTotalizedWithCapacity
+        (fun k => capacity₂ k field) roots₂ initialPosition id id n field)
+    (matchRoot : Root → Root)
+    (hmatchRoot : Set.MapsTo matchRoot (↑roots₁ : Set Root) ↑roots₂)
+    (hinjective : Set.InjOn matchRoot (↑roots₁ : Set Root))
+    (horder : ∀ r ∈ roots₁, initialPosition (matchRoot r) ≤ initialPosition r) :
+    let P := RootIndexed.stepFieldLaw (Root := Root ⊕ Root) μ
+    let Q := RootIndexed.stepFieldLaw (Root := Root) μ
+    ∃ V : RootIndexed.StepField (Root ⊕ Root) α ℝ → RootIndexed.StepField Root α ℝ,
+      Measurable V ∧ P.map V = Q ∧ P.map RootIndexed.StepField.left = Q ∧
+      ∀ᵐ field ∂P, ∀ n : ℕ,
+        (∀ k < n, capacity (k + 1) (RootIndexed.StepField.left field) ≤ capacity₂ (k + 1) (V field)) →
+        let walk₁ := RootIndexed.BranchingWalk.ofStepField initialPosition
+          (RootIndexed.StepField.left field)
+        let walk₂ := RootIndexed.BranchingWalk.ofStepField initialPosition (V field)
+        let selected₁ := population₁ n (RootIndexed.StepField.left field)
+        let selected₂ := population₂ n (V field)
+        Nonempty (Cloud.SliceDominatingMap id
+          (Combinatorics.Branching.Selection.Coupling.populationCloud id walk₁ selected₁)
+          (Combinatorics.Branching.Selection.Coupling.populationCloud id walk₂ selected₂) ()) ∧
+        selected₂.inf (fun q => ((walk₂.position id q.1 q.2 : ℝ) : WithTop ℝ)) ≤
+          selected₁.inf (fun p => ((walk₁.position id p.1 p.2 : ℝ) : WithTop ℝ)) := by
+  dsimp only
+  let P := RootIndexed.stepFieldLaw (Root := Root ⊕ Root) μ
+  let Q := RootIndexed.stepFieldLaw (Root := Root) μ
+  let selected₁ := fun n field => RootIndexed.selectedPopulationTotalizedWithCapacity
+    (fun k => capacity k (RootIndexed.StepField.left field)) roots₁ initialPosition id id n (RootIndexed.StepField.left field)
+  let target := fun n field => RootIndexed.selectedPopulationTotalizedWithCapacity
+    (fun k => capacity₂ k field) roots₂ initialPosition id id n field
+  let V := RootIndexed.adaptedTargetTrajectoryField target initialPosition id selected₁
+  obtain ⟨hm, hmap, hleft, hc⟩ := RootIndexed.selectedPopulationWithAdaptedCapacityCouplingThroughHorizon_ae
+    μ hleftFinite capacity capacity₂ hcapacity hcapacity₂ roots₁ roots₂ initialPosition
+    matchRoot hmatchRoot hinjective horder
+  change Measurable V at hm
+  change P.map V = Q at hmap
+  change P.map RootIndexed.StepField.left = Q at hleft
+  have hlm : Measurable (RootIndexed.StepField.left : RootIndexed.StepField (Root ⊕ Root) α ℝ →
+      RootIndexed.StepField Root α ℝ) := by
+    exact measurable_pi_iff.mpr (fun r => measurable_pi_apply (Sum.inl r))
+  have ha₁ := ae_of_ae_map hlm.aemeasurable (by rw [hleft]; exact hrep₁)
+  have ha₂ := ae_of_ae_map hm.aemeasurable (by rw [hmap]; exact hrep₂)
+  refine ⟨V, hm, hmap, hleft, ?_⟩
+  filter_upwards [hc, ha₁, ha₂] with field hgood h₁ h₂
+  intro n hn
+  rw [h₁ n, h₂ n]
+  exact hgood n hn
 
 /-- Coupling for two deterministic capacity schedules, ordered at each generation. -/
 theorem RootIndexed.selectedPopulationWithCapacityCoupling_of_le_ae

@@ -16,6 +16,8 @@ namespace BranchProc
 
 ## Public declarations
 
+- `isFirstNBy_of_finite_lowerPredicate`: any finite lower predicate set is first-N for its size.
+
 Write $K(p)=\operatorname{valueKey}(value,p)$ for the selected-order key.
 Unless otherwise stated, these definitions and results assume linear orders
 on particle labels and observed values.
@@ -476,9 +478,11 @@ theorem filter_card_le_filter_of_isFirstNBy
     · rw [hselected.card_infinite hinfinite]
       exact hfilteredCard
 
-/-- A finite value sublevel is precisely the first segment of its actual cardinality. -/
-theorem isFirstNBy_of_finite_sublevel [LinearOrder ι] [LinearOrder Value] (value : ι → Value) (candidates : Set ι)
-    (a : Value) (hfinite : {q | q ∈ candidates ∧ value q ≤ a}.Finite) :
+/-- A finite lower set of the candidate ranking is first-N for its own size. -/
+theorem isFirstNBy_of_finite_lowerPredicate {ι Value : Type*}
+    [LinearOrder ι] [LinearOrder Value] (value : ι → Value) (candidates : Set ι)
+    (keep : ι → Prop) (hfinite : {q | q ∈ candidates ∧ keep q}.Finite)
+    (hlower : ∀ p ∈ candidates, ∀ q ∈ candidates, keep p → valueKey value q < valueKey value p → keep q) :
     IsFirstNBy hfinite.toFinset.card value candidates hfinite.toFinset := by
   classical
   have hsubset : ↑hfinite.toFinset ⊆ candidates := fun p hp =>
@@ -490,11 +494,16 @@ theorem isFirstNBy_of_finite_sublevel [LinearOrder ι] [LinearOrder Value] (valu
     intro p hp
     exact hc.mem_toFinset.mpr (hsubset hp)
   · intro p hp q hq hkey
-    apply hfinite.mem_toFinset.mpr
-    refine ⟨hq, ?_⟩
-    have hval : value q ≤ value p :=
-      (Prod.Lex.le_iff.mp hkey.le).elim le_of_lt (fun h => h.1.le)
-    exact hval.trans (hfinite.mem_toFinset.mp hp).2
+    exact hfinite.mem_toFinset.mpr ⟨hq, hlower p (hsubset hp) q hq
+      (hfinite.mem_toFinset.mp hp).2 hkey⟩
+
+/-- A finite value sublevel is precisely the first segment of its actual cardinality. -/
+theorem isFirstNBy_of_finite_sublevel [LinearOrder ι] [LinearOrder Value] (value : ι → Value) (candidates : Set ι)
+    (a : Value) (hfinite : {q | q ∈ candidates ∧ value q ≤ a}.Finite) :
+    IsFirstNBy hfinite.toFinset.card value candidates hfinite.toFinset := by
+  apply isFirstNBy_of_finite_lowerPredicate value candidates (fun q => value q ≤ a) hfinite
+  intro p _ q _ hp hkey
+  exact ((Prod.Lex.le_iff.mp hkey.le).elim le_of_lt (fun h => h.1.le)).trans hp
 
 end Combinatorics.Selection.NSelection
 
