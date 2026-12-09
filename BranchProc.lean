@@ -478,6 +478,9 @@ public import BranchProc.Probability.BranchingRandomWalk.Assumptions.SpinalWeigh
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.SpinalWeightTail.Affine
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.Structural
 public import BranchProc.Probability.BranchingRandomWalk.BranchingProperty
+public import BranchProc.Probability.BranchingRandomWalk.Coupling.BarrierStep
+public import BranchProc.Probability.BranchingRandomWalk.Coupling.BarrierTrajectory
+public import BranchProc.Probability.BranchingRandomWalk.Coupling.CubicScaleBarrier
 public import BranchProc.Probability.BranchingRandomWalk.Coupling.Field.Adaptive
 public import BranchProc.Probability.BranchingRandomWalk.Coupling.Field.Law
 public import BranchProc.Probability.BranchingRandomWalk.Coupling.Field.Position
