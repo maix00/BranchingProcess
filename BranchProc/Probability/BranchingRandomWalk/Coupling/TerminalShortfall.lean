@@ -792,4 +792,85 @@ theorem tendsto_terminal_endpoint_failure_of_backward_slope
   · exact Or.inl hω
   · exact Or.inr ⟨q,hq,hn.trans_lt hbad⟩
 
+set_option maxHeartbeats 4000000 in
+/-- At an asymptotically proportional horizon, selected sublevel shortfall has a summable probability bound. -/
+theorem exists_eventually_measure_selected_cubic_shortfall_horizon_le
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (η : ℝ) (hη : 0 < η)
+    {v : unitInterval} (hv : 0 < (v:ℝ))
+    (horizon : ℕ → ℕ) (hhorizon : ∀ᶠ n in atTop, horizon n ≤ n)
+    (hpositive : ∀ᶠ n in atTop, 0 < horizon n)
+    (ht : Tendsto (fun n : ℕ => (horizon n:ℝ)/(n:ℝ)) atTop (𝓝 (v:ℝ)))
+    (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
+    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧ 2*ε < η ∧
+      let threshold := fun n k : ℕ => (n:ℝ)^(1/3:ℝ) * (-h 0 + ε +
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) +
+        (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+        (∫ s in (0:ℝ)..((Set.projIcc 0 1 zero_le_one ((k:ℝ)/n):unitInterval):ℝ),
+          h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))))
+      let capacity := fun n k : ℕ => ⌊Real.exp ((n:ℝ)^(1/3:ℝ) *
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)))⌋₊
+      let roots := fun n : ℕ => Finset.range ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*h 0)⌋₊
+      ∀ᶠ n : ℕ in atTop, (RootIndexed.stepFieldLaw (Root := ℕ) μ)
+        {ω | ((RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+          (fun _ => 0) id id (horizon n) ω).filter (fun q =>
+          (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) ω).position id q.1 q.2 ≤ threshold n (horizon n))).card <
+          ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h v-η))⌋₊} ≤
+      ((2*n+1:ℕ):ENNReal)*ENNReal.ofReal (Real.exp ((n:ℝ)^(1/3:ℝ)*(-ε/2))) +
+      ENNReal.ofReal (8*((n:ℝ)+1)*Real.exp (-ε/2*(n:ℝ)^(1/3:ℝ))) := by
+  obtain ⟨ε,hε,h3ε,h2ε,hguard⟩ := eventually_measure_small_root_guarded_population_le μ hb hcenter hvar
+    hEscape h hpos η hη hv horizon hhorizon ht htail
+  refine ⟨ε,hε,h3ε,h2ε,?_⟩
+  obtain ⟨upper,hu,hbound⟩ := exists_eventually_measure_selectedSublevel_shortfall_le_at_cubic_scale_horizon
+    μ hb hcenter hvar hEscape h hpos hε (by linarith) horizon hhorizon
+  have hth (n k : ℕ) : (n:ℝ)^(1/3:ℝ) * upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) =
+    (n:ℝ)^(1/3:ℝ) * (-h 0 + ε +
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) +
+        (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+        (∫ s in (0:ℝ)..((Set.projIcc 0 1 zero_le_one ((k:ℝ)/n):unitInterval):ℝ),
+          h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))) := by
+    rw [hu]
+    unfold realPotential
+    congr 1
+    ring
+  dsimp only at hguard ⊢
+  filter_upwards [hbound,hguard,hpositive] with n hn hg hp
+  dsimp only at hn
+  have hroots : Finset.range ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h 0-2*ε))⌋₊ ⊆
+      Finset.range ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*h 0)⌋₊ := by
+    apply Finset.range_subset_range.mpr
+    apply Nat.floor_mono
+    apply Real.exp_le_exp.mpr
+    apply mul_le_mul_of_nonneg_left _ (by positivity)
+    linarith
+  have hh := hn _ hroots ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h v-η))⌋₊
+    ((n:ℝ)^(1/3:ℝ)*upper (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n)))
+  simp only [hth] at hh
+  refine hh.trans (add_le_add le_rfl ?_)
+  refine (measure_mono ?_).trans hg
+  intro ω hw
+  obtain ⟨k,hk⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hp)
+  simp only [Set.mem_ofPred_eq] at hw ⊢
+  rw [hk] at hw ⊢
+  have hf := guardedSelected_filter_eq ω (Finset.range ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h 0-2*ε))⌋₊)
+    (fun j : ℕ => (n:ℝ)^(1/3:ℝ) * (-h 0 + ε +
+        h (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) +
+        (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+        (∫ s in (0:ℝ)..((Set.projIcc 0 1 zero_le_one ((j:ℝ)/n):unitInterval):ℝ),
+          h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))))) k
+  dsimp only at hf
+  rw [hf] at hw
+  have hm : (⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h v-η))⌋₊ : ℝ) ≤
+      Real.exp ((n:ℝ)^(1/3:ℝ)*(h v-η)) := Nat.floor_le (by positivity)
+  exact (show (_:ENNReal) ≤ (⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h v-η))⌋₊:ℕ) from by exact_mod_cast hw.le).trans
+    (by rw [← ENNReal.ofReal_natCast]; exact ENNReal.ofReal_le_ofReal hm)
+
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation
