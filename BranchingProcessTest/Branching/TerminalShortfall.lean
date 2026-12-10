@@ -22,3 +22,9 @@ public import BranchProc.Probability.BranchingRandomWalk.Coupling.TerminalShortf
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_geometry
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_tendsto_terminal_failure_of_backward_slope
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.tendsto_terminal_corridor_value
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_threshold_le
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.tendsto_terminal_endpoint_failure_of_backward_slope

@@ -679,4 +679,117 @@ theorem exists_tendsto_terminal_failure_of_backward_slope
   filter_upwards [hmk] with n hn
   rw [hn.2]
 
+open Set
+/-- The terminal-window corridor coefficient converges to its value at time one. -/
+theorem tendsto_terminal_corridor_value (h : C(unitInterval, ℝ))
+    (hpos : ∀ t, 0 < h t) (ζ : ℝ) (hζ : 0 < ζ) (ε K : ℝ) :
+    Tendsto (fun n : ℕ => -h 0 + ε +
+      h (Set.projIcc 0 1 zero_le_one (((n-⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊:ℕ):ℝ)/n)) +
+      K * (∫ s in (0:ℝ)..((Set.projIcc 0 1 zero_le_one (((n-⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊:ℕ):ℝ)/n):unitInterval):ℝ),
+        h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))) atTop
+      (𝓝 (-h 0 + ε + h 1 + K * (∫ s in (0:ℝ)..1,
+        h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))))) := by
+  let density : ℝ → ℝ := fun s => h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))
+  have hd : Continuous density := (h.continuous.comp continuous_projIcc).rpow_const
+    (fun s => Or.inl (hpos _).ne')
+  let F : ℝ → ℝ := fun t => ∫ s in (0:ℝ)..t, density s
+  have hF : Continuous F := intervalIntegral.continuous_primitive
+    (fun a b => hd.intervalIntegrable a b) 0
+  let G : unitInterval → ℝ := fun t => -h 0 + ε + h t + K * F t
+  have hG : Continuous G := (continuous_const.add h.continuous).add
+    (continuous_const.mul (hF.comp continuous_subtype_val))
+  have ht := (continuous_projIcc (h := (zero_le_one : (0:ℝ) ≤ 1))).continuousAt.tendsto.comp
+    (BranchProc.Asymptotics.tendsto_cubic_terminal_window_ratio ζ hζ)
+  have hg := hG.continuousAt.tendsto.comp ht
+  simpa [G,F,density, Function.comp_def] using hg
+/-- The terminal growth window adds at most the prescribed spatial tolerance. -/
+theorem eventually_terminal_threshold_le (h : C(unitInterval, ℝ))
+    (hpos : ∀ t, 0 < h t) (ζ : ℝ) (hζ : 0 < ζ) (ε K M δ : ℝ)
+    (hsmall : ε + |M| * ζ < δ) :
+    ∀ᶠ n : ℕ in atTop,
+      (n:ℝ)^(1/3:ℝ) * (-h 0 + ε +
+      h (Set.projIcc 0 1 zero_le_one (((n-⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊:ℕ):ℝ)/n)) +
+      K * (∫ s in (0:ℝ)..((Set.projIcc 0 1 zero_le_one (((n-⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊:ℕ):ℝ)/n):unitInterval):ℝ),
+        h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))) +
+      M * (⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊:ℕ) ≤
+      (n:ℝ)^(1/3:ℝ) * (-h 0 + h 1 + K * (∫ s in (0:ℝ)..1,
+        h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) + δ) := by
+  have ht := tendsto_terminal_corridor_value h hpos ζ hζ ε K
+  have hh : -h 0 + ε + h 1 + K * (∫ s in (0:ℝ)..1,
+        h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) <
+      -h 0 + h 1 + K * (∫ s in (0:ℝ)..1,
+        h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) + δ - |M| * ζ := by linarith
+  filter_upwards [ht.eventually_lt_const hh] with n hn
+  have hf : (⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊:ℝ) ≤ ζ*(n:ℝ)^(1/3:ℝ) :=
+    Nat.floor_le (by positivity)
+  have hm : M * (⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊:ℕ) ≤
+      (n:ℝ)^(1/3:ℝ) * (|M| * ζ) := by
+    calc
+      _ ≤ |M| * (⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊:ℝ) :=
+        mul_le_mul_of_nonneg_right (le_abs_self M) (by positivity)
+      _ ≤ |M| * (ζ*(n:ℝ)^(1/3:ℝ)) := mul_le_mul_of_nonneg_left hf (abs_nonneg M)
+      _ = _ := by ring
+  have hmul := mul_le_mul_of_nonneg_left hn.le
+    (show 0 ≤ (n:ℝ)^(1/3:ℝ) by positivity)
+  linarith only [hm,hmul]
+/-- The reflected upper endpoint bound and terminal filling hold in probability under
+the terminal backward slope condition. -/
+theorem tendsto_terminal_endpoint_failure_of_backward_slope
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (hlf : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
+    (S : Step.FiniteSelection ℕ ℝ) (hS : Measurable S.select) (hbound : S.IsBoundedBy 2)
+    (M c d : ℝ) (hedge : ∀ ξ i, i ∈ S ξ → value' ξ i ≤ M)
+    (hc : 0 < c) (hcd : c < d) (hrate : Real.exp d < ∫ ξ, ((S ξ).card : ℝ) ∂μ)
+    (hslope : ∀ ζ > (0:ℝ), ∀ᶠ n : ℕ in atTop, ∀ i : ℕ, n-⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊ ≤ i → i < n →
+      (n:ℝ)^(1/3:ℝ)*(h 1-h (Set.projIcc 0 1 zero_le_one ((i:ℝ)/n))) ≤ (n-i:ℕ)*c)
+    (δ : ℝ) (hδ : 0 < δ)
+    (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
+    let capacity := fun n k : ℕ => ⌊Real.exp ((n:ℝ)^(1/3:ℝ) *
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)))⌋₊
+    let roots := fun n : ℕ => Finset.range ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*h 0)⌋₊
+    Tendsto (fun n : ℕ => (RootIndexed.stepFieldLaw (Root := ℕ) μ)
+        {ω | (RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+          (fun _ => 0) id id n ω).card < capacity n n ∨
+          ∃ q ∈ RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+            (fun _ => 0) id id n ω,
+          (n:ℝ)^(1/3:ℝ) * (-h 0 + h 1 +
+            (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+            (∫ s in (0:ℝ)..1, h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) + δ) <
+            RootIndexed.position (fun _ => 0) id ω q.1 q.2}) atTop (𝓝 0) := by
+  let ζ := δ / (4 * (|M| + 1))
+  have hζ : 0 < ζ := by dsimp [ζ]; positivity
+  have hζM : |M| * ζ < δ/4 := by
+    dsimp [ζ]
+    rw [← mul_div_assoc]
+    apply (div_lt_iff₀ (by positivity : 0 < 4*(|M|+1))).2
+    nlinarith
+  let η := min (h 1/2) (min (ζ*c/2) (δ/2))
+  have hη : 0 < η := by have hh := hpos 1; dsimp [η]; exact lt_min (by positivity) (lt_min (by positivity) (by positivity))
+  have hηH : η < h 1 := (min_le_left _ _).trans_lt (by linarith [hpos 1])
+  have hm : η < ζ*c := (min_le_right _ _).trans_lt ((min_le_left _ _).trans_lt (by nlinarith))
+  have hηδ : η ≤ δ/2 := (min_le_right _ _).trans (min_le_right _ _)
+  obtain ⟨ε,hε,hε0,hεη,ht⟩ := exists_tendsto_terminal_failure_of_backward_slope
+    μ hb hcenter hvar hEscape h hpos η hη ζ hζ hlf S hS hbound M c d hedge hc hcd hrate hηH hm
+    (hslope ζ hζ) htail
+  have hsmall : ε + |M| * ζ < δ := by linarith
+  have hth := eventually_terminal_threshold_le h hpos ζ hζ ε
+    (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) M δ hsmall
+  dsimp only at ht ⊢
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds ht
+    (Eventually.of_forall fun _ => bot_le)
+  filter_upwards [hth] with n hn
+  apply measure_mono
+  intro ω hω
+  rcases hω with hω | ⟨q,hq,hbad⟩
+  · exact Or.inl hω
+  · exact Or.inr ⟨q,hq,hn.trans_lt hbad⟩
+
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation
