@@ -3230,7 +3230,11 @@
         "BranchProc.MeasureTheory.tendsto_measure_shortfall_zero_of_eventually_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_tendsto_guarded_cubic_terminal_shortfall",
         "BranchProc.Asymptotics.tendsto_cubic_exponential_budget_zero",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_tendsto_selected_cubic_terminal_shortfall"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_tendsto_selected_cubic_terminal_shortfall",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling.exists_eventually_measure_selectedSublevel_shortfall_le_at_cubic_scale_horizon",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.tendsto_guardedSelected_shortfall_zero_horizon",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_tendsto_guarded_cubic_shortfall_horizon",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_tendsto_selected_cubic_shortfall_horizon"
       ]
     }
   }
