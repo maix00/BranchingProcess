@@ -7,6 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
 namespace BranchProc
 
@@ -108,6 +109,35 @@ theorem eventually_exp_neg_horizon_le_polynomial
       _ ≤ -(δ * (Delta ^ ε / 2)) := neg_le_neg hmul
       _ = -(δ / 2) * Delta ^ ε := by ring
   exact (Real.exp_le_exp.mpr hexponent).trans hsmallExp
+
+/-- The linear union bound times a negative cubic-scale exponential tends to zero. -/
+theorem tendsto_cubic_exponential_budget_zero {ε : ℝ} (hε : 0 < ε) :
+    Tendsto (fun n : ℕ => ((2*n+1:ℕ):ENNReal) *
+      ENNReal.ofReal (Real.exp ((n:ℝ)^(1/3:ℝ)*(-ε/2)))) atTop (𝓝 0) := by
+  have ha : Tendsto (fun n : ℕ => (n:ℝ)^(1/3:ℝ)) atTop atTop :=
+    (tendsto_rpow_atTop (by norm_num : (0:ℝ)<1/3)).comp tendsto_natCast_atTop_atTop
+  have he := (_root_.tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero 3 (ε/2)
+    (by positivity)).comp ha
+  have hl : Tendsto (fun n : ℕ => 3 * ((n:ℝ)^(1/3:ℝ))^(3:ℝ) *
+      Real.exp ((n:ℝ)^(1/3:ℝ)*(-ε/2))) atTop (𝓝 0) := by
+    have hc := (tendsto_const_nhds (x := (3:ℝ))).mul he
+    simpa only [Function.comp_def, mul_zero, mul_assoc, neg_div, mul_neg, neg_mul, mul_comm (ε/2 : ℝ)] using hc
+  have hr : Tendsto (fun n : ℕ => ((2*n+1:ℕ):ℝ) *
+      Real.exp ((n:ℝ)^(1/3:ℝ)*(-ε/2))) atTop (𝓝 0) := by
+    apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hl
+    · exact Eventually.of_forall fun n => by positivity
+    · filter_upwards [eventually_ge_atTop (1:ℕ)] with n hn
+      have hn' : (1:ℝ) ≤ n := by exact_mod_cast hn
+      have hpow : ((n:ℝ)^(1/3:ℝ))^(3:ℝ) = n := by
+        rw [← Real.rpow_mul (by positivity)]
+        norm_num
+      rw [hpow]
+      apply mul_le_mul_of_nonneg_right _ (Real.exp_pos _).le
+      push_cast
+      linarith
+  have hf := ENNReal.tendsto_ofReal hr
+  simpa only [ENNReal.ofReal_zero, ENNReal.ofReal_mul (Nat.cast_nonneg _),
+    ENNReal.ofReal_natCast] using hf
 
 end Asymptotics
 

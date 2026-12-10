@@ -1899,6 +1899,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.La
 public import BranchProc.Probability.MeasureTheory.Moments.RateConcentration
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.FiniteRootCubicScale
 public import BranchProc.Probability.BranchingRandomWalk.Coupling.ForwardBarrierTrajectory
+public import BranchProc.Probability.BranchingRandomWalk.Coupling.TerminalShortfall
 
 /-!
 # BranchProc
