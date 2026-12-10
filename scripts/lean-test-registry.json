@@ -3245,7 +3245,12 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_tendsto_terminal_failure_of_backward_slope",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.tendsto_terminal_corridor_value",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_threshold_le",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.tendsto_terminal_endpoint_failure_of_backward_slope"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.tendsto_terminal_endpoint_failure_of_backward_slope",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_backward_slope_of_linear_bound",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_backward_slope_of_cubic_bound",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_bounded_terminal_growth",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.tendsto_terminal_endpoint_failure_of_linear_bound",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.tendsto_terminal_endpoint_failure_of_cubic_little_o"
       ]
     }
   }

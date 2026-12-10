@@ -1,6 +1,6 @@
 module
 
-public import BranchProc.Probability.BranchingRandomWalk.Coupling.TerminalShortfall
+public import BranchProc.Probability.BranchingRandomWalk.Coupling.TerminalEndpoint
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.guardedSelected_filter_eq
 #print axioms BranchProc.MeasureTheory.tendsto_measure_zero_of_ae_eventually_notMem
@@ -28,3 +28,13 @@ public import BranchProc.Probability.BranchingRandomWalk.Coupling.TerminalShortf
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_threshold_le
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.tendsto_terminal_endpoint_failure_of_backward_slope
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_backward_slope_of_linear_bound
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_backward_slope_of_cubic_bound
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_bounded_terminal_growth
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.tendsto_terminal_endpoint_failure_of_linear_bound
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.tendsto_terminal_endpoint_failure_of_cubic_little_o
