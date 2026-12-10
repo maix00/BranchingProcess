@@ -189,4 +189,122 @@ theorem eventually_markedCount_secondMoment_le_at_cubic_scale
   nlinarith
 
 
+/-- The terminal restriction sharpens the second moment without changing the
+intermediate corridor, by tightening only the final upper bound. -/
+theorem eventually_markedCount_secondMoment_le_at_cubic_scale_terminal_gap
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E] (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw φ (-1) μ = 0)
+    (hvar : 0 < ∫ x, x ^ 2 ∂tiltedPotentialLaw φ (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^ 2) / 8))
+    (lower upper : C(unitInterval, ℝ)) (hw : ∀ t, lower t < upper t)
+    (b δ : ℝ) (hδ : 0 ≤ δ)
+    (hbalance : ∀ t : unitInterval, lower t = b + Real.pi^2/2 *
+      (∫ s in (0:ℝ)..(t:ℝ), continuousBoundaryDensity 2 lower upper
+        (Set.projIcc 0 1 zero_le_one s)) * (∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ))
+    (F : (n k : ℕ) → (Fin (k+1) → ℝ) × (Fin k → ℝ) → ℝ≥0∞)
+    (hF : ∀ n k, Measurable (F n k)) (hunit : ∀ n k p, F n k p ≤ 1)
+    (hpath : ∀ n k p, F n k p ≠ 0 → ∀ j : Fin (k+1),
+      (n:ℝ)^(1/3:ℝ)* lower (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) ≤ p.1 j ∧
+      p.1 j ≤ (n:ℝ)^(1/3:ℝ)* upper (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)))
+    (hmark : ∀ n k p, F n k p ≠ 0 → ∀ j : Fin k,
+      p.2 j ≤ Real.log (1+Real.exp (δ*(n:ℝ)^(1/3:ℝ))))
+    (gap : ℕ → ℕ → ℝ) (hγ : ∀ n k, 0 ≤ gap n k)
+    (hterminal : ∀ n k p, F n k p ≠ 0 →
+      p.1 (Fin.last k) ≤ (n:ℝ)^(1/3:ℝ)*(upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n))-gap n k))
+    {η : ℝ} (hη : 0 < η) :
+    ∀ᶠ n : ℕ in atTop, ∀ k ≤ n, gap n k ≤ (upper-lower) (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) →
+      (∫⁻ t, (State.markedPathCount 0 (relativeSpinalWeight (ι := ι) realPotential) k (F n k) t)^2
+        ∂State.treeKernel (offspringKernel φ μ) (some 0)) ≤
+      ENNReal.ofReal (Real.exp ((n:ℝ)^(1/3:ℝ) *
+        (b+2*((upper-lower) (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n))-gap n k)+δ+2*η) +
+        Real.log ((k:ℝ)+1))) := by
+  filter_upwards [eventually_spineIntervalProbability_le_exp_at_cubic_scale
+    φ μ hb hcenter hvar hEscape lower upper hw hη, eventually_gt_atTop (0:ℕ)] with n hn hnpos
+  intro k hk hγw
+  let a := (n:ℝ)^(1/3:ℝ)
+  let t := fun j : ℕ => Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)
+  let L := fun j : ℕ => a * lower (t j)
+  let V := fun j : ℕ => a * upper (t j)
+  let V' := fun j : ℕ => if j=k then a*(upper (t j)-gap n k) else V j
+  let D := fun s : ℝ => continuousBoundaryDensity 2 lower upper (Set.projIcc 0 1 zero_le_one s)
+  let c := Real.pi^2/2 * (∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ)
+  let I := fun j : ℕ => c * (∫ s in (0:ℝ)..((j:ℝ)/n), D s)
+  let B := fun i : ℕ => a * (I i - I k + η)
+  have ha : 0 ≤ a := Real.rpow_nonneg (Nat.cast_nonneg _) _
+  have ht (j : ℕ) (hj : j ≤ n) : (t j:ℝ) = (j:ℝ)/n :=
+    congrArg Subtype.val (Set.projIcc_of_mem zero_le_one
+      ⟨by positivity, (div_le_one (by exact_mod_cast hnpos)).2 (by exact_mod_cast hj)⟩)
+  have hL (j : ℕ) (hj : j ≤ n) : lower (t j) = b + I j := by
+    rw [hbalance, ht j hj]
+    dsimp [I,c,D]
+    ring
+  have hI0 : I 0 = 0 := by simp [I]
+  have hD : Continuous D :=
+    (continuous_continuousBoundaryDensity 2 lower upper (fun t => sub_pos.mpr (hw t))).comp continuous_projIcc
+  have hprob : ∀ i ≤ k, ∀ y : ℝ, tiltedIncrementFieldLaw φ μ {increment |
+      ∀ j : Fin (k-i+1), L (i+j) ≤ history (k-i) y increment j ∧
+        history (k-i) y increment j ≤ V (i+j)} ≤ ENNReal.ofReal (Real.exp (B i)) := by
+    intro i hi y
+    have h := hn i k hi hk y
+    have hsplit := intervalIntegral.integral_add_adjacent_intervals (hD.intervalIntegrable (μ := volume) 0 ((i:ℝ)/n))
+      (hD.intervalIntegrable (μ := volume) ((i:ℝ)/n) ((k:ℝ)/n))
+    have hdiff : I i - I k = -c * (∫ s in ((i:ℝ)/n)..((k:ℝ)/n), D s) := by
+      dsimp [I]
+      rw [← hsplit]
+      ring
+    convert h using 2
+    congr 1
+    dsimp [B]
+    rw [hdiff]
+    dsimp [D,a,c]
+    ring
+  have hV (j : ℕ) : V' j ≤ V j := by
+    dsimp [V',V]
+    split
+    · exact mul_le_mul_of_nonneg_left (by linarith [hγ n k]) ha
+    · rfl
+  have hVlast : V' k = a*(upper (t k)-gap n k) := by simp [V']
+  have hpath' : ∀ p, F n k p ≠ 0 → ∀ j : Fin (k+1), L j ≤ p.1 j ∧ p.1 j ≤ V' j := by
+    intro p hp j
+    refine ⟨(hpath n k p hp j).1,?_⟩
+    by_cases hj : (j:ℕ)=k
+    · have hj' : j=Fin.last k := Fin.ext hj
+      subst j
+      simpa [V',a,t] using hterminal n k p hp
+    · simpa [V',hj,V,L,a,t] using (hpath n k p hp j).2
+  have hprob' : ∀ i ≤ k, ∀ y : ℝ, tiltedIncrementFieldLaw φ μ {increment |
+      ∀ j : Fin (k-i+1), L (i+j) ≤ history (k-i) y increment j ∧
+        history (k-i) y increment j ≤ V' (i+j)} ≤ ENNReal.ofReal (Real.exp (B i)) := by
+    intro i hi y
+    refine (measure_mono ?_).trans (hprob i hi y)
+    intro increment hinc j
+    exact ⟨(hinc j).1, (hinc j).2.trans (hV _)⟩
+  let w := (upper-lower) (t k)-gap n k
+  have hw' : 0 ≤ w := sub_nonneg.mpr hγw
+  let q := a*(w+δ+η)
+  have hq : 0 ≤ q := by dsimp [q]; positivity
+  have hsuffix : ∀ j < k, V' k - L (j+1) + δ*a + B (j+1) ≤ q := by
+    intro j hj
+    rw [hVlast]
+    dsimp [L,B,q,w]
+    rw [hL (j+1) (by omega), hL k hk]
+    nlinarith
+  have hfactor : (k : ℝ≥0∞)+1 ≤ ENNReal.ofReal (Real.exp (Real.log ((k:ℝ)+1))) := by
+    rw [Real.exp_log (by positivity), ENNReal.ofReal_add (Nat.cast_nonneg _) (by norm_num)]
+    simp
+  have h := markedCount_secondMoment_le_of_suffix_exponentialEnvelope φ μ hb k L V' (δ*a)
+    (hF n k) (hunit n k) hpath' (hmark n k) B hprob' q (Real.log ((k:ℝ)+1))
+    hq hsuffix hfactor
+  refine h.trans ?_
+  apply ENNReal.ofReal_le_ofReal
+  apply Real.exp_le_exp.mpr
+  rw [hVlast]
+  dsimp [B,q,w]
+  simp only [hI0]
+  have hl := hL k hk
+  nlinarith
+
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedCorridor

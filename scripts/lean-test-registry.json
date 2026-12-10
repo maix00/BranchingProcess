@@ -3257,7 +3257,11 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_summable_selected_cubic_shortfall_horizon",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_ae_eventually_terminal_control_of_backward_slope",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_eventually_terminal_endpoint_control_of_backward_slope",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_eventually_terminal_endpoint_control_of_cubic_little_o"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_eventually_terminal_endpoint_control_of_cubic_little_o",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedCorridor.eventually_markedCount_secondMoment_le_at_cubic_scale_terminal_gap",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.eventually_measure_sum_grid_markedPathCount_le_terminal_gap",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.eventually_measure_sum_grid_markedPathCount_le_balanced_terminal_gap",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.eventually_measure_sum_grid_markedPathCount_le_floor_terminal_gap"
       ]
     }
   }

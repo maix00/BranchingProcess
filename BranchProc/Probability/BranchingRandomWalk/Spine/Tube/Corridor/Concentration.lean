@@ -666,4 +666,364 @@ theorem eventually_measure_small_root_nested_marked_count_le
     congr 1
     ring
 
+/-- Marked-count concentration using the actual terminal cutoff. -/
+theorem eventually_measure_sum_grid_markedPathCount_le_terminal_gap
+    {Root ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E] (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw φ (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (lower upper : C(unitInterval, ℝ)) (hw : ∀ t, lower t < upper t)
+    (b δ : ℝ) (hδ : 0 ≤ δ)
+    (hbalance : ∀ t : unitInterval, lower t = b + Real.pi^2/2 *
+      (∫ s in (0:ℝ)..(t:ℝ), continuousBoundaryDensity 2 lower upper
+        (Set.projIcc 0 1 zero_le_one s)) * (∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ))
+    (hl : lower ⊥ < 0) (hu : 0 < upper ⊥)
+    {v : unitInterval} (hv : 0 < (v : ℝ))
+    (terminal radius : ℝ) (htl : lower v < terminal)
+    (htu : terminal < upper v) (hradius : 0 < radius)
+    (horizon : ℕ → ℕ) (hh : ∀ᶠ n in atTop, horizon n ≤ n)
+    (ht : Tendsto (fun n => (horizon n:ℝ)/(n:ℝ)) atTop (𝓝 (v:ℝ)))
+    (htail : Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0))
+    (A : ℕ → Finset Root) (hA : ∀ᶠ n in atTop, 0 < (A n).card)
+    {η : ℝ} (hη : 0 < η) :
+    ∀ᶠ n : ℕ in atTop,
+      let a := (n:ℝ)^(1/3:ℝ)
+      let B := terminal-radius - (Real.pi^2)/2 *
+          (∫ s in (0:ℝ)..(v:ℝ), continuousBoundaryDensity 2 lower upper
+            (Set.projIcc 0 1 zero_le_one s)) *
+             (∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ) - η
+      let G : Set ((Fin (horizon n+1) → ℝ) × (Fin (horizon n) → ℝ)) :=
+        {p | (∀ j : Fin (horizon n+1),
+          lower (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) * a ≤ p.1 j ∧
+          p.1 j ≤ upper (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) * a) ∧
+          ((∀ j, p.2 j ≤ Real.log (1+Real.exp (δ*a))) ∧
+           p.1 (Fin.last (horizon n)) ≤ (terminal+radius)*a)}
+      (RootIndexed.stepFieldLaw (Root := Root) μ)
+        {field | (∑ r ∈ A n, State.markedPathCount 0
+          (relativeSpinalWeight (ι := ι) realPotential) (horizon n)
+          (G.indicator (fun _ => 1))
+          (stateTree (fun (x : ℝ) e => x+φ e) 0 (field r))) ≤
+          ENNReal.ofReal (((A n).card:ℝ)*Real.exp (a*B)/2)} ≤
+        ENNReal.ofReal (4 * Real.exp (a*(b+2*(min (upper (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n))) (terminal+radius) - lower (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n)))+δ+2*η-2*B) +
+          Real.log ((horizon n:ℝ)+1))/((A n).card:ℝ)) := by
+  let F := fun (n k : ℕ) => {p : (Fin (k+1) → ℝ) × (Fin k → ℝ) |
+    (∀ j : Fin (k+1), lower (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n))*(n:ℝ)^(1/3:ℝ) ≤ p.1 j ∧
+      p.1 j ≤ upper (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n))*(n:ℝ)^(1/3:ℝ)) ∧
+    ((∀ j, p.2 j ≤ Real.log (1+Real.exp (δ*(n:ℝ)^(1/3:ℝ)))) ∧
+      p.1 (Fin.last k) ≤ (terminal+radius)*(n:ℝ)^(1/3:ℝ))}.indicator (fun _ => (1:ℝ≥0∞))
+  have hF (n k : ℕ) : Measurable (F n k) := by
+    unfold F
+    apply Measurable.indicator measurable_const
+    rw [show {p : (Fin (k+1) → ℝ) × (Fin k → ℝ) |
+         (∀ j : Fin (k+1), lower (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n))*(n:ℝ)^(1/3:ℝ) ≤ p.1 j ∧
+           p.1 j ≤ upper (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n))*(n:ℝ)^(1/3:ℝ)) ∧
+         ((∀ j, p.2 j ≤ Real.log (1+Real.exp (δ*(n:ℝ)^(1/3:ℝ)))) ∧
+           p.1 (Fin.last k) ≤ (terminal+radius)*(n:ℝ)^(1/3:ℝ))} =
+       {p | ((∀ j : Fin (k+1), lower (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n))*(n:ℝ)^(1/3:ℝ) ≤ p.1 j ∧
+           p.1 j ≤ upper (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n))*(n:ℝ)^(1/3:ℝ)) ∧
+           (∀ j, p.2 j ≤ Real.log (1+Real.exp (δ*(n:ℝ)^(1/3:ℝ))))) ∧
+           p.1 (Fin.last k) ≤ (terminal+radius)*(n:ℝ)^(1/3:ℝ)} from by ext p; simp [and_assoc]]
+    exact ((measurableSet_markedGridCorridor
+      (fun j : ℕ => lower (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n))*(n:ℝ)^(1/3:ℝ))
+      (fun j : ℕ => upper (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n))*(n:ℝ)^(1/3:ℝ))
+      (Real.log (1+Real.exp (δ*(n:ℝ)^(1/3:ℝ)))) k).inter
+      (measurableSet_le ((measurable_pi_apply (Fin.last k)).comp measurable_fst) measurable_const))
+  have hunit (n k : ℕ) (p : (Fin (k+1) → ℝ) × (Fin k → ℝ)) : F n k p ≤ 1 := by
+    classical
+    unfold F
+    simp only [Set.indicator_apply]
+    split <;> simp
+  have hpath (n k : ℕ) (p : (Fin (k+1) → ℝ) × (Fin k → ℝ))
+      (hp : F n k p ≠ 0) :
+      ∀ j : Fin (k+1),
+        (n:ℝ)^(1/3:ℝ)*lower (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) ≤ p.1 j ∧
+        p.1 j ≤ (n:ℝ)^(1/3:ℝ)*upper (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) := by
+    classical
+    unfold F at hp
+    simp only [Set.indicator_apply] at hp
+    split at hp
+    · rename_i h
+      simpa only [mul_comm] using h.1
+    · exact (hp rfl).elim
+  have hmark (n k : ℕ) (p : (Fin (k+1) → ℝ) × (Fin k → ℝ))
+      (hp : F n k p ≠ 0) : ∀ j : Fin k,
+      p.2 j ≤ Real.log (1+Real.exp (δ*(n:ℝ)^(1/3:ℝ))) := by
+    classical
+    unfold F at hp
+    simp only [Set.indicator_apply] at hp
+    split at hp
+    · rename_i h
+      exact h.2.1
+    · exact (hp rfl).elim
+  have hf := eventually_outer_grid_firstMoment_lower_at_cubic_scale φ μ hb hcenter hvar
+    lower upper terminal radius hw hl hu hv htl htu hradius id horizon tendsto_id hh ht
+    (fun n => δ*(n:ℝ)^(1/3:ℝ)) htail hη
+  let gap := fun n k : ℕ => max 0
+    (upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n))-(terminal+radius))
+  have hgap (n k : ℕ) : 0 ≤ gap n k := le_max_left _ _
+  have heqgap (n k : ℕ) : upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n))-gap n k =
+      min (upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n))) (terminal+radius) := by
+    dsimp [gap]
+    by_cases hh : upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) ≤ terminal+radius
+    · rw [max_eq_left (sub_nonpos.mpr hh),min_eq_left hh,sub_zero]
+    · rw [max_eq_right (sub_nonneg.mpr (le_of_not_ge hh)),min_eq_right (le_of_not_ge hh)]
+      ring
+  have hterminal (n k : ℕ) p (hp : F n k p ≠ 0) :
+      p.1 (Fin.last k) ≤ (n:ℝ)^(1/3:ℝ)*(upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n))-gap n k) := by
+    rw [heqgap]
+    rw [show (n:ℝ)^(1/3:ℝ)*min (upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n))) (terminal+radius) =
+      min ((n:ℝ)^(1/3:ℝ)*upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)))
+        ((n:ℝ)^(1/3:ℝ)*(terminal+radius)) by
+      by_cases hh : upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) ≤ terminal+radius
+      · rw [min_eq_left hh, min_eq_left (mul_le_mul_of_nonneg_left hh (by positivity))]
+      · have hh' := le_of_not_ge hh
+        rw [min_eq_right hh',min_eq_right (mul_le_mul_of_nonneg_left hh' (by positivity))]]
+    apply le_min
+    · simpa using (hpath n k p hp (Fin.last k)).2
+    · unfold F at hp
+      simp only [Set.indicator_apply] at hp
+      split at hp
+      · rename_i hmem
+        rw [mul_comm]
+        exact hmem.2.2
+      · exact (hp rfl).elim
+  have hs := eventually_markedCount_secondMoment_le_at_cubic_scale_terminal_gap φ μ hb hcenter hvar
+    hEscape lower upper hw b δ hδ hbalance F hF hunit hpath hmark gap hgap hterminal hη
+  have hq : Tendsto (fun n => Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n)) atTop (𝓝 v) := by
+    have h := (continuous_projIcc (h := (zero_le_one : (0:ℝ) ≤ 1))).continuousAt.tendsto.comp ht
+    simpa [Function.comp_def] using h
+  have hclose := (lower.continuous.continuousAt.tendsto.comp hq).eventually_lt_const
+    (show lower v < terminal+radius by linarith)
+  filter_upwards [hf,hs,hh,hA,eventually_gt_atTop (0:ℕ),hclose] with n hfirst hsecond hhn hAn hn hlclose
+  change lower (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n)) < terminal+radius at hlclose
+
+  have hgw : gap n (horizon n) ≤ (upper-lower) (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n)) := by
+    dsimp [gap]
+    exact max_le (by linarith [hw (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n))]) (by linarith)
+  have hsecond' := hsecond (horizon n) hhn hgw
+  have hwidth : (upper-lower) (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n))-gap n (horizon n) =
+      min (upper (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n))) (terminal+radius) -
+        lower (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n)) := by
+    simp only [ContinuousMap.sub_apply]
+    rw [sub_right_comm,heqgap]
+  rw [hwidth] at hsecond'
+  let a := (n:ℝ)^(1/3:ℝ)
+  let B := terminal-radius - (Real.pi^2)/2 *
+    (∫ s in (0:ℝ)..(v:ℝ), continuousBoundaryDensity 2 lower upper
+       (Set.projIcc 0 1 zero_le_one s)) * (∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ) - η
+  let c := b+2*(min (upper (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n))) (terminal+radius) - lower (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n)))+δ+2*η-2*B +
+    Real.log ((horizon n:ℝ)+1)/a
+  have ha : 0 < a := by dsimp [a]; positivity
+  have heq : a*(2*B+c) = a*(b+2*(min (upper (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n))) (terminal+radius) - lower (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n)))+δ+2*η) +
+      Real.log ((horizon n:ℝ)+1) := by
+    dsimp [c]
+    field_simp [ne_of_gt ha]; ring
+  have hbnd := measure_sum_markedPathCount_le_of_exponential_moment_bounds φ μ
+    (A n) hAn (horizon n) (hF n (horizon n)) a B c
+    (by simpa only [F, a, B, id_eq, mul_comm, mul_left_comm, mul_assoc] using hfirst)
+    (by rw [heq]; exact hsecond')
+  have hc : a*c = a*(b+2*(min (upper (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n))) (terminal+radius) - lower (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n)))+δ+2*η-2*B) +
+      Real.log ((horizon n:ℝ)+1) := by
+    dsimp [c]
+    field_simp [ne_of_gt ha]
+  rw [hc] at hbnd
+  exact hbnd
+
+/-- The terminal gap cancels in the relative second-moment bound. -/
+theorem eventually_measure_sum_grid_markedPathCount_le_balanced_terminal_gap
+    {Root ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E] (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw φ (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (lower upper : C(unitInterval, ℝ)) (hw : ∀ t, lower t < upper t)
+    (b δ : ℝ) (hδ : 0 ≤ δ)
+    (hbalance : ∀ t : unitInterval, lower t = b + Real.pi^2/2 *
+      (∫ s in (0:ℝ)..(t:ℝ), continuousBoundaryDensity 2 lower upper
+        (Set.projIcc 0 1 zero_le_one s)) * (∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ))
+    (hl : lower ⊥ < 0) (hu : 0 < upper ⊥)
+    {v : unitInterval} (hv : 0 < (v : ℝ))
+    (horizon : ℕ → ℕ) (hh : ∀ᶠ n in atTop, horizon n ≤ n)
+    (ht : Tendsto (fun n => (horizon n:ℝ)/(n:ℝ)) atTop (𝓝 (v:ℝ)))
+    (htail : Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0))
+    (γ : ℝ) (hγ : 0 ≤ γ) (hγw : γ < upper v-lower v)
+    (A : ℕ → Finset Root) (hA : ∀ᶠ n in atTop, 0 < (A n).card)
+    {τ : ℝ} (hτ : 0 < τ) :
+    ∀ᶠ n : ℕ in atTop,
+      let a := (n:ℝ)^(1/3:ℝ)
+      let B := b+(upper-lower) v-γ-τ
+      let G : Set ((Fin (horizon n+1) → ℝ) × (Fin (horizon n) → ℝ)) :=
+        {p | (∀ j : Fin (horizon n+1),
+          lower (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) * a ≤ p.1 j ∧
+          p.1 j ≤ upper (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) * a) ∧
+          ((∀ j, p.2 j ≤ Real.log (1+Real.exp (δ*a))) ∧
+           p.1 (Fin.last (horizon n)) ≤ (upper v-γ)*a)}
+      (RootIndexed.stepFieldLaw (Root := Root) μ)
+        {field | (∑ r ∈ A n, State.markedPathCount 0
+          (relativeSpinalWeight (ι := ι) realPotential) (horizon n)
+          (G.indicator (fun _ => 1))
+          (stateTree (fun (x : ℝ) e => x+φ e) 0 (field r))) ≤
+          ENNReal.ofReal (((A n).card:ℝ)*Real.exp (a*B)/2)} ≤
+        ENNReal.ofReal (4 * Real.exp (a*(-b+δ+τ) +
+          Real.log ((horizon n:ℝ)+1))/((A n).card:ℝ))
+ := by
+  let e := min ((upper v-lower v-γ)/4) (τ/16)
+  have he : 0 < e := lt_min (by linarith [hw v]) (by positivity)
+  have hew : e ≤ (upper v-lower v-γ)/4 := min_le_left _ _
+  have het : e ≤ τ/16 := min_le_right _ _
+  have htl : lower v < upper v-γ-e := by linarith [hw v]
+  have htu : upper v-γ-e < upper v := by linarith
+  have hη : 0 < τ/16 := by positivity
+  have h := eventually_measure_sum_grid_markedPathCount_le_terminal_gap φ μ hb hcenter hvar
+    hEscape lower upper hw b δ hδ hbalance hl hu hv (upper v-γ-e) e htl htu he
+    horizon hh ht htail A hA hη
+  simp only [sub_add_cancel] at h
+  have hq : Tendsto (fun n => Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n))
+      atTop (𝓝 v) := by
+    have h := (continuous_projIcc (h := (zero_le_one : (0:ℝ) ≤ 1))).continuousAt.tendsto.comp ht
+    simpa [Function.comp_def] using h
+  have hllim : Tendsto (fun n => lower
+      (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n))) atTop (𝓝 (lower v)) :=
+    lower.continuous.continuousAt.tendsto.comp hq
+  have hclose : ∀ᶠ n in atTop, lower v-τ/16 < lower
+      (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n)) :=
+    hllim.eventually (lt_mem_nhds (by linarith))
+  filter_upwards [h,hclose,hA,eventually_gt_atTop (0:ℕ)] with n hn hc hAn hnpos
+  dsimp only at hn ⊢
+  have hbalance' := hbalance v
+  have hB : upper v-γ-e-e - (Real.pi^2)/2 *
+      (∫ s in (0:ℝ)..(v:ℝ), continuousBoundaryDensity 2 lower upper
+        (Set.projIcc 0 1 zero_le_one s)) * (∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ) - τ/16
+      = b + (upper-lower) v - γ - 2*e - τ/16 := by
+    simp only [ContinuousMap.sub_apply]
+    linarith
+  rw [hB] at hn
+  have ha : 0 ≤ (n:ℝ)^(1/3:ℝ) := by positivity
+  have hm : 0 ≤ ((A n).card:ℝ) := by positivity
+  have hthreshold : ENNReal.ofReal (((A n).card:ℝ) *
+      Real.exp ((n:ℝ)^(1/3:ℝ)*(b+(upper-lower) v-γ-τ))/2) ≤
+      ENNReal.ofReal (((A n).card:ℝ) *
+      Real.exp ((n:ℝ)^(1/3:ℝ)*(b+(upper-lower) v-γ-2*e-τ/16))/2) := by
+    apply ENNReal.ofReal_le_ofReal
+    apply div_le_div_of_nonneg_right _ (by norm_num)
+    apply mul_le_mul_of_nonneg_left _ hm
+    apply Real.exp_le_exp.mpr
+    exact mul_le_mul_of_nonneg_left (by linarith) ha
+  refine (measure_mono (fun field hf => le_trans hf hthreshold)).trans (hn.trans ?_)
+  apply ENNReal.ofReal_le_ofReal
+  apply div_le_div_of_nonneg_right _ hm
+  apply mul_le_mul_of_nonneg_left _ (by norm_num)
+  apply Real.exp_le_exp.mpr
+  apply add_le_add_left
+  apply mul_le_mul_of_nonneg_left _ ha
+  have hmin := min_le_right (upper (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n))) (upper v-γ)
+  linarith
+
+/-- The sharpened concentration bound with floor-rounded initial population. -/
+theorem eventually_measure_sum_grid_markedPathCount_le_floor_terminal_gap
+    {Root ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E] (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw φ (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (lower upper : C(unitInterval, ℝ)) (hw : ∀ t, lower t < upper t)
+    (b δ : ℝ) (hδ : 0 ≤ δ)
+    (hbalance : ∀ t : unitInterval, lower t = b + Real.pi^2/2 *
+      (∫ s in (0:ℝ)..(t:ℝ), continuousBoundaryDensity 2 lower upper
+        (Set.projIcc 0 1 zero_le_one s)) * (∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ))
+    (hl : lower ⊥ < 0) (hu : 0 < upper ⊥)
+    {v : unitInterval} (hv : 0 < (v : ℝ))
+    (horizon : ℕ → ℕ) (hh : ∀ᶠ n in atTop, horizon n ≤ n)
+    (ht : Tendsto (fun n => (horizon n:ℝ)/(n:ℝ)) atTop (𝓝 (v:ℝ)))
+    (htail : Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0))
+    (γ : ℝ) (hγ : 0 ≤ γ) (hγw : γ < upper v-lower v)
+    (M : ℝ) (hM : 0 < M) {τ : ℝ} (hτ : 0 < τ)
+    (A : ℕ → Finset Root) (hA : ∀ n, (A n).card = ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*M)⌋₊) :
+    ∀ᶠ n : ℕ in atTop,
+      let a := (n:ℝ)^(1/3:ℝ)
+      let B := M+b+(upper-lower) v-γ-2*τ
+      let G : Set ((Fin (horizon n+1) → ℝ) × (Fin (horizon n) → ℝ)) :=
+        {p | (∀ j : Fin (horizon n+1),
+          lower (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) * a ≤ p.1 j ∧
+          p.1 j ≤ upper (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) * a) ∧
+          ((∀ j, p.2 j ≤ Real.log (1+Real.exp (δ*a))) ∧
+           p.1 (Fin.last (horizon n)) ≤ (upper v-γ)*a)}
+      (RootIndexed.stepFieldLaw (Root := Root) μ)
+        {field | (∑ r ∈ A n, State.markedPathCount 0
+          (relativeSpinalWeight (ι := ι) realPotential) (horizon n)
+          (G.indicator (fun _ => 1))
+          (stateTree (fun (x : ℝ) e => x+φ e) 0 (field r))) ≤
+          ENNReal.ofReal (Real.exp (a*B))} ≤
+        ENNReal.ofReal (8*((n:ℝ)+1)*Real.exp (a*(-b+δ+τ-M)))
+ := by
+  have ha : Tendsto (fun n : ℕ => (n:ℝ)^(1/3:ℝ)) atTop atTop :=
+    (tendsto_rpow_atTop (by norm_num : (0:ℝ)<1/3)).comp tendsto_natCast_atTop_atTop
+  have hMlim := Real.tendsto_exp_atTop.comp (ha.atTop_mul_const hM)
+  have hτlim := Real.tendsto_exp_atTop.comp (ha.atTop_mul_const hτ)
+  have hlargeM : ∀ᶠ n : ℕ in atTop, 2 ≤ Real.exp ((n:ℝ)^(1/3:ℝ)*M) :=
+    hMlim.eventually_ge_atTop 2
+  have hlargeτ : ∀ᶠ n : ℕ in atTop, 4 ≤ Real.exp ((n:ℝ)^(1/3:ℝ)*τ) :=
+    hτlim.eventually_ge_atTop 4
+  have hfloor : ∀ᶠ n : ℕ in atTop,
+      Real.exp ((n:ℝ)^(1/3:ℝ)*M)/2 ≤ ((A n).card:ℝ) := by
+    filter_upwards [hlargeM] with n hn
+    rw [hA n]
+    linarith [Nat.lt_floor_add_one (Real.exp ((n:ℝ)^(1/3:ℝ)*M))]
+  have hpos : ∀ᶠ n : ℕ in atTop, 0 < (A n).card := by
+    filter_upwards [hfloor] with n hn
+    exact_mod_cast (show (0:ℝ) < ((A n).card:ℝ) from
+      lt_of_lt_of_le (by positivity) hn)
+  have h := eventually_measure_sum_grid_markedPathCount_le_balanced_terminal_gap φ μ hb hcenter hvar
+    hEscape lower upper hw b δ hδ hbalance hl hu hv horizon hh ht htail γ hγ hγw A hpos hτ
+  filter_upwards [h,hfloor,hlargeτ,hh,hpos] with n hn hfn hτn hhn hpn
+  dsimp only at hn ⊢
+  let a := (n:ℝ)^(1/3:ℝ)
+  let w := (upper-lower) v
+  have hm : 0 < ((A n).card:ℝ) := by exact_mod_cast hpn
+  have hthreshold : ENNReal.ofReal (Real.exp (a*(M+b+w-γ-2*τ))) ≤
+      ENNReal.ofReal (((A n).card:ℝ)*Real.exp (a*(b+w-γ-τ))/2) := by
+    apply ENNReal.ofReal_le_ofReal
+    have hexp : Real.exp (a*(M+b+w-γ-2*τ))*Real.exp (a*τ) =
+        Real.exp (a*M)*Real.exp (a*(b+w-γ-τ)) := by
+      rw [← Real.exp_add, ← Real.exp_add]
+      congr 1
+      ring
+    have h1 := mul_le_mul_of_nonneg_left hτn (Real.exp_nonneg (a*(M+b+w-γ-2*τ)))
+    have h2 := mul_le_mul_of_nonneg_right hfn (Real.exp_nonneg (a*(b+w-γ-τ)))
+    change 4 ≤ Real.exp (a*τ) at hτn
+    change Real.exp (a*M)/2 ≤ ((A n).card:ℝ) at hfn
+    change Real.exp (a*(M+b+w-γ-2*τ))*4 ≤
+      Real.exp (a*(M+b+w-γ-2*τ))*Real.exp (a*τ) at h1
+    rw [hexp] at h1
+    nlinarith
+  refine (measure_mono (fun field hf => le_trans hf hthreshold)).trans (hn.trans ?_)
+  apply ENNReal.ofReal_le_ofReal
+  rw [div_le_iff₀ hm]
+  have hk : (horizon n:ℝ)+1 ≤ (n:ℝ)+1 := by exact_mod_cast Nat.succ_le_succ hhn
+  have hkpos : 0 < (horizon n:ℝ)+1 := by positivity
+  rw [Real.exp_add, Real.exp_log hkpos]
+  have he : Real.exp (a*(-b+δ+τ-M))*Real.exp (a*M) =
+      Real.exp (a*(-b+δ+τ)) := by rw [← Real.exp_add]; congr 1; ring
+  change 4*(Real.exp (a*(-b+δ+τ))*((horizon n:ℝ)+1)) ≤
+    8*((n:ℝ)+1)*Real.exp (a*(-b+δ+τ-M))*((A n).card:ℝ)
+  rw [← he]
+  have hr := mul_le_mul_of_nonneg_left hfn (Real.exp_nonneg (a*(-b+δ+τ-M)))
+  have hkn := mul_le_mul_of_nonneg_left hk (mul_nonneg (Real.exp_nonneg (a*(-b+δ+τ-M))) (Real.exp_nonneg (a*M)))
+  have hnn : 0 ≤ (n:ℝ)+1 := by positivity
+  have hr2 := mul_le_mul_of_nonneg_left hr hnn
+  nlinarith
+
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive
