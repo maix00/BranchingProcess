@@ -21,6 +21,9 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Ad
 * `ae_eventually_sublevelPopulation_gt_width`: The guarded finite selected population exceeds exp(a width(t/N)) at every generation a.s.
 * `exists_ae_eventually_sublevelPopulation_gt_capacity_at_cubic_scale`: Starting floor(exp(a(h(0)+2ε))) roots, the actual sublevel population exceeds floor(exp(a h(t/N))) uniformly eventually a.s.
 
+* `sum_markedPathCount_le_selectedBy_sublevel`: Any bounded marked count whose support stays below the barrier is bounded by the guarded population.
+* `ae_eventually_small_root_guarded_population_gt`: A smaller initial population attains the nested corridor lower bound under the outer barrier.
+
 B. Mallein, *Branching random walk with selection at critical rate*,
 arXiv:1502.07390v3, proof of Lemma 4.5 (p. 23), reflected potential
 convention. The corrected endpoint uses f_t, and after the grid the
@@ -255,6 +258,113 @@ theorem exists_ae_eventually_sublevelPopulation_gt_capacity_at_cubic_scale
     change Real.exp ((N:ℝ)^(1/3:ℝ)*(upper _-lower _)) < _ at ht
     rw [hwidth] at ht
     exact ht
+
+
+theorem sum_markedPathCount_le_selectedBy_sublevel
+    (field : RootIndexed.StepField ℕ ℕ ℝ)
+    (hfinite : ∀ p : RootIndexed.TreeNode ℕ ℕ, (field p.1 p.2).IsLeftLocallyFinite)
+    (A : Finset ℕ) (threshold : ℕ → ℝ) (n : ℕ)
+    (F : (Fin (n+1) → ℝ) × (Fin n → ℝ) → ℝ≥0∞)
+    (hunit : ∀ p, F p ≤ 1)
+    (hF : ∀ p, F p ≠ 0 → ∀ j : Fin (n+1), p.1 j ≤ threshold j) :
+    (∑ r ∈ A, State.markedPathCount 0 (relativeSpinalWeight (ι:=ℕ) realPotential)
+      n F (stateTree (fun x e => x+realPotential e) 0 (field r))) ≤
+      ((RootIndexed.CausalPopulation.selectedBy
+        (RootIndexed.initialPopulation (α:=ℕ) A)
+        (RootIndexed.locallyFinitePositionSublevel (α:=ℕ) (fun _ : ℕ => 0) threshold)
+        (@RootIndexed.locallyFinitePositionSublevel_finite ℕ ℕ
+          (@instDecidableEqProd ℕ (TreeNode ℕ) (Classical.decEq ℕ)
+            (@instDecidableEqList ℕ (Classical.decEq ℕ))) (fun _ : ℕ => 0) threshold)
+        n field).card:ℝ≥0∞) := by
+  classical
+  let S := RootIndexed.CausalPopulation.selectedBy
+        (RootIndexed.initialPopulation (α:=ℕ) A)
+        (RootIndexed.locallyFinitePositionSublevel (α:=ℕ) (fun _ : ℕ => 0) threshold)
+        (@RootIndexed.locallyFinitePositionSublevel_finite ℕ ℕ
+          (@instDecidableEqProd ℕ (TreeNode ℕ) (Classical.decEq ℕ)
+            (@instDecidableEqList ℕ (Classical.decEq ℕ))) (fun _ : ℕ => 0) threshold)
+        n field
+  let T := fun r => stateTree (fun x e => x+realPotential e) 0 (field r)
+  let mark := relativeSpinalWeight (ι:=ℕ) realPotential
+  let E := {p : ℕ × TreeNode ℕ | p.1 ∈ A ∧ State.markedPathPayoff 0 0 mark n F p.2 (T p.1) ≠ 0}
+  have hE : E ⊆ (S : Set (ℕ × TreeNode ℕ)) := by
+    intro p hp
+    obtain ⟨hr,hpay⟩ := hp
+    obtain ⟨hd,hs,hpath⟩ := raw_path_of_nonzero_markedPayoff realPotential 0 0 mark 0 n F
+      {q | ∀ j : Fin (n+1), q j ≤ threshold j} (fun q hq => hF q hq) (field p.1) p.2 hpay
+    have hpath' : ∀ j : Fin (p.2.length+1),
+        pathHistory realPotential p.2.length 0 (field p.1) p.2 j ≤ threshold j := by
+      intro j
+      let j' : Fin (n+1) := ⟨j,by rw [← hd]; exact j.isLt⟩
+      simpa only [pathHistory,j'] using hpath j'
+    have hm := mem_selectedBy_sublevel_of_surviving_history field hfinite A threshold p.1 hr p.2 hs hpath'
+    rw [hd] at hm
+    exact hm
+  refine (sum_markedPathCount_le_encard_eligible A 0 0 mark n F hunit T).trans ?_
+  change (E.encard:ℝ≥0∞) ≤ (S.card:ℝ≥0∞)
+  have hcard := Set.encard_mono hE
+  rw [Set.encard_coe_eq_coe_finsetCard] at hcard
+  exact_mod_cast hcard
+
+
+theorem ae_eventually_small_root_guarded_population_gt
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (η : ℝ) (hη : 0 < η)
+    {v : unitInterval} (hv : 0 < (v : ℝ))
+    (horizon : ℕ → ℕ) (hh : ∀ᶠ n in atTop, horizon n ≤ n)
+    (ht : Tendsto (fun n => (horizon n:ℝ)/(n:ℝ)) atTop (𝓝 (v:ℝ)))
+    (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
+    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧
+    ∀ᵐ field ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ), ∀ᶠ n : ℕ in atTop,
+      let a := (n:ℝ)^(1/3:ℝ)
+      let A := Finset.range ⌊Real.exp (a*(h 0-2*ε))⌋₊
+      let threshold := fun k : ℕ => a * (-h 0 + ε +
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) +
+        (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+        (∫ s in (0:ℝ)..((Set.projIcc 0 1 zero_le_one ((k:ℝ)/n):unitInterval):ℝ),
+          h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))))
+      ENNReal.ofReal (Real.exp (a*(h v-η))) <
+      ((RootIndexed.CausalPopulation.selectedBy
+        (RootIndexed.initialPopulation (α:=ℕ) A)
+        (RootIndexed.locallyFinitePositionSublevel (α:=ℕ) (fun _ : ℕ => 0) threshold)
+        (@RootIndexed.locallyFinitePositionSublevel_finite ℕ ℕ
+          (@instDecidableEqProd ℕ (TreeNode ℕ) (Classical.decEq ℕ)
+            (@instDecidableEqList ℕ (Classical.decEq ℕ))) (fun _ : ℕ => 0) threshold)
+        (horizon n) field).card:ℝ≥0∞) := by
+  obtain ⟨ε,hε,h3ε,l,u,hw,hupper,hcount⟩ :=
+    ae_eventually_small_root_nested_marked_count realPotential μ hb hcenter hvar hEscape
+      h hpos η hη hv horizon hh ht htail
+  refine ⟨ε,hε,h3ε,?_⟩
+  filter_upwards [hcount,ae_all_rootIndexed_leftLocallyFinite μ hb] with field hfield hfinite
+  filter_upwards [hfield] with n hn
+  dsimp only at hn ⊢
+  let a := (n:ℝ)^(1/3:ℝ)
+  let G : Set ((Fin (horizon n+1) → ℝ) × (Fin (horizon n) → ℝ)) :=
+      {p | (∀ j : Fin (horizon n+1),
+        l (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) * a ≤ p.1 j ∧
+        p.1 j ≤ u (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) * a) ∧
+        ((∀ j, p.2 j ≤ Real.log (1+Real.exp ((ε/4)*a))) ∧
+         p.1 (Fin.last (horizon n)) ≤ (u v)*a)}
+  refine hn.trans_le (sum_markedPathCount_le_selectedBy_sublevel field hfinite
+    (Finset.range ⌊Real.exp (a*(h 0-2*ε))⌋₊) _ (horizon n) (G.indicator (fun _ => 1)) ?_ ?_)
+  · intro p
+    by_cases hmem : p ∈ G <;> simp [Set.indicator, hmem]
+  · intro p hp j
+    have hm : p ∈ G := by
+      by_contra hn
+      exact hp (by simp [Set.indicator_of_notMem hn])
+    have hbound := (hm.1 j).2
+    have hu := hupper (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n))
+    have ha : 0 ≤ a := Real.rpow_nonneg (Nat.cast_nonneg _) _
+    exact hbound.trans (by rw [mul_comm]; exact mul_le_mul_of_nonneg_left hu ha)
 
 end
 

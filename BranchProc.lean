@@ -283,6 +283,7 @@ public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor
 public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.ContinuousBoundary
 public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Energy
 public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.IntervalSections
+public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.WidthPerturbation
 public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Partition.LowerApproximation
 public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Partition.LowerEnergy
 public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.Partition.UpperEnergy

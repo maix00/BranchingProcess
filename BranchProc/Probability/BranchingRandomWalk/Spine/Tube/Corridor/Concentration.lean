@@ -11,6 +11,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.Fir
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.Marked.CubicScale
 public import BranchProc.Analysis.Asymptotics.Sequence.Exponential.Series
 public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.WidthPerturbation
 
 /-!
 # Marked moving-corridor count concentration on finite grids
@@ -23,6 +24,8 @@ public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 * `eventually_measure_sum_grid_markedPathCount_le_floor`: With m=floor exp(aM), failure of count > exp(a(M+b+width−γ−2τ)) is bounded by 8(n+1) exp(a(−b+2γ+δ+τ−M)).
 * `ae_eventually_sum_grid_markedPathCount_gt_floor`: If M>−b+2γ+δ+τ, the last count lower bound holds almost surely eventually.
 * `ae_eventually_sum_grid_markedPathCount_gt_finiteGrid`: With M=h₀+2ε, γ=ε, δ=τ=ε/4 and b=−h₀+ε, all finite positive grid points eventually have counts > exp(a(width+ε)) almost surely.
+
+* `ae_eventually_small_root_nested_marked_count`: An inward width perturbation allows a smaller initial population while retaining a lower bound at a prescribed horizon.
 
 The actual count includes the terminal position restriction and a spinal mark
 cutoff. Exponential concentration, the floor-rounded initial population and
@@ -525,5 +528,68 @@ theorem ae_eventually_sum_grid_markedPathCount_gt_finiteGrid
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   linarith
 
+
+theorem ae_eventually_small_root_nested_marked_count
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E] (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw φ (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (η : ℝ) (hη : 0 < η)
+    {v : unitInterval} (hv : 0 < (v : ℝ))
+    (horizon : ℕ → ℕ) (hh : ∀ᶠ n in atTop, horizon n ≤ n)
+    (ht : Tendsto (fun n => (horizon n:ℝ)/(n:ℝ)) atTop (𝓝 (v:ℝ)))
+    (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
+    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧
+    ∃ lower upper : C(unitInterval, ℝ),
+      (∀ t, lower t < upper t) ∧
+      (∀ t : unitInterval, upper t ≤ -h 0 + ε + h t +
+        (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ))*
+        (∫ s in (0:ℝ)..(t:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))) ∧
+      (∀ᵐ field ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ), ∀ᶠ n : ℕ in atTop,
+        let a := (n:ℝ)^(1/3:ℝ)
+        let G : Set ((Fin (horizon n+1) → ℝ) × (Fin (horizon n) → ℝ)) :=
+          {p | (∀ j : Fin (horizon n+1),
+            lower (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) * a ≤ p.1 j ∧
+            p.1 j ≤ upper (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) * a) ∧
+            ((∀ j, p.2 j ≤ Real.log (1+Real.exp ((ε/4)*a))) ∧
+             p.1 (Fin.last (horizon n)) ≤ (upper v)*a)}
+        ENNReal.ofReal (Real.exp (a*(h v-η))) <
+        ∑ r ∈ Finset.range ⌊Real.exp (a*(h 0-2*ε))⌋₊, State.markedPathCount 0
+          (relativeSpinalWeight (ι := ι) realPotential) (horizon n)
+          (G.indicator (fun _ => 1))
+          (stateTree (fun (x : ℝ) e => x+φ e) 0 (field r))) := by
+  let c := Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ)
+  obtain ⟨ε,hε,h3ε,l,u,hw,hl0,hu0,hbal,hupper,hwidth⟩ :=
+    exists_nested_corridor_for_small_roots h hpos (c:=c) (by dsimp [c]; positivity) hη
+  refine ⟨ε,hε,h3ε,l,u,hw,hupper,?_⟩
+  have hb' (t : unitInterval) : l t = -h 0+3*ε + Real.pi^2/2 *
+        (∫ s in (0:ℝ)..(t:ℝ), continuousBoundaryDensity 2 l u (Set.projIcc 0 1 zero_le_one s)) *
+        (∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ) := by
+    rw [hbal]
+    dsimp [c]
+    ring
+  have hl : l ⊥ < 0 := by change l 0 < 0; rw [hl0]; linarith
+  have hu : 0 < u ⊥ := by change 0 < u 0; rw [hu0]; exact hε
+  have H := ae_eventually_sum_grid_markedPathCount_gt_floor φ μ hb hcenter hvar hEscape
+    l u hw (-h 0+3*ε) (ε/4) (by positivity) hb' hl hu hv horizon hh ht
+    (htail _ (by positivity)) 0 (by norm_num) (sub_pos.mpr (hw v))
+    (h 0-2*ε) (by linarith) (τ:=ε/4) (by positivity)
+    (by linarith) (fun n => Finset.range ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h 0-2*ε))⌋₊)
+    (fun n => Finset.card_range _)
+  filter_upwards [H] with field hf
+  filter_upwards [hf] with n hn
+  dsimp only at hn ⊢
+  have hB : h v-η ≤ (h 0-2*ε)+(-h 0+3*ε)+(u-l) v-0-2*(ε/4) := by
+    change h v-η ≤ (h 0-2*ε)+(-h 0+3*ε)+(u v-l v)-0-2*(ε/4)
+    linarith [hwidth v]
+  have hle := ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr
+    (mul_le_mul_of_nonneg_left hB (Real.rpow_nonneg (Nat.cast_nonneg (α:=ℝ) n) (1/3:ℝ))))
+  exact hle.trans_lt (by simpa only [sub_zero] using hn)
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive

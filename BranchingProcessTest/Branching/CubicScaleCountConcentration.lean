@@ -28,3 +28,5 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.Con
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathCount_mono
 #print axioms BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathCount_mono_set
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.eventually_spineIntervalProbability_le_exp_at_cubic_scale
+#print axioms BranchProc.Skorokhod.PathClass.StepCorridor.exists_nested_corridor_for_small_roots
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_eventually_small_root_nested_marked_count
