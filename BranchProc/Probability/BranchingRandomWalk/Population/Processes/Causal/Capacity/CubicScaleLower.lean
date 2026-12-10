@@ -322,7 +322,7 @@ theorem ae_eventually_small_root_guarded_population_gt
     (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
       (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
       {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
-    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧
+    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧ 2*ε < η ∧
     ∀ᵐ field ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ), ∀ᶠ n : ℕ in atTop,
       let a := (n:ℝ)^(1/3:ℝ)
       let A := Finset.range ⌊Real.exp (a*(h 0-2*ε))⌋₊
@@ -339,10 +339,10 @@ theorem ae_eventually_small_root_guarded_population_gt
           (@instDecidableEqProd ℕ (TreeNode ℕ) (Classical.decEq ℕ)
             (@instDecidableEqList ℕ (Classical.decEq ℕ))) (fun _ : ℕ => 0) threshold)
         (horizon n) field).card:ℝ≥0∞) := by
-  obtain ⟨ε,hε,h3ε,l,u,hw,hupper,hcount⟩ :=
+  obtain ⟨ε,hε,h3ε,h2ε,l,u,hw,hupper,hcount⟩ :=
     ae_eventually_small_root_nested_marked_count realPotential μ hb hcenter hvar hEscape
       h hpos η hη hv horizon hh ht htail
-  refine ⟨ε,hε,h3ε,?_⟩
+  refine ⟨ε,hε,h3ε,h2ε,?_⟩
   filter_upwards [hcount,ae_all_rootIndexed_leftLocallyFinite μ hb] with field hfield hfinite
   filter_upwards [hfield] with n hn
   dsimp only at hn ⊢

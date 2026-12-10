@@ -116,7 +116,7 @@ theorem exists_tendsto_guarded_cubic_terminal_shortfall
     (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
       (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
       {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
-    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧
+    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧ 2*ε < η ∧
       let threshold := fun n k : ℕ => (n:ℝ)^(1/3:ℝ) * (-h 0 + ε +
         h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) +
         (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
@@ -138,9 +138,9 @@ theorem exists_tendsto_guarded_cubic_terminal_shortfall
     filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
     symm
     exact div_self (by exact_mod_cast Nat.ne_of_gt hn)
-  obtain ⟨ε,hε,h3ε,hpop⟩ := ae_eventually_small_root_guarded_population_gt μ hb hcenter hvar
+  obtain ⟨ε,hε,h3ε,h2ε,hpop⟩ := ae_eventually_small_root_guarded_population_gt μ hb hcenter hvar
     hEscape h hpos η hη (v:=1) (by norm_num) id (Eventually.of_forall fun _ => le_rfl) ht htail
-  refine ⟨ε,hε,h3ε,?_⟩
+  refine ⟨ε,hε,h3ε,h2ε,?_⟩
   let threshold : ℕ → ℕ → ℝ := fun n k => (n:ℝ)^(1/3:ℝ) * (-h 0 + ε +
         h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) +
         (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
@@ -185,7 +185,7 @@ theorem exists_tendsto_selected_cubic_terminal_shortfall
     (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
       (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
       {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
-    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧
+    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧ 2*ε < η ∧
       let threshold := fun n k : ℕ => (n:ℝ)^(1/3:ℝ) * (-h 0 + ε +
         h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) +
         (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
@@ -199,9 +199,9 @@ theorem exists_tendsto_selected_cubic_terminal_shortfall
           (fun _ => 0) id id n ω).filter (fun q =>
           (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) ω).position id q.1 q.2 ≤ threshold n n)).card <
           ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h 1-η))⌋₊}) atTop (𝓝 0) := by
-  obtain ⟨ε,hε,h3ε,hguard⟩ := exists_tendsto_guarded_cubic_terminal_shortfall μ hb hcenter hvar
+  obtain ⟨ε,hε,h3ε,h2ε,hguard⟩ := exists_tendsto_guarded_cubic_terminal_shortfall μ hb hcenter hvar
     hEscape h hpos η hη htail
-  refine ⟨ε,hε,h3ε,?_⟩
+  refine ⟨ε,hε,h3ε,h2ε,?_⟩
   obtain ⟨upper,hu,hbound⟩ := exists_eventually_measure_selectedSublevel_shortfall_le_at_cubic_scale
     μ hb hcenter hvar hEscape h hpos hε (by linarith)
   have hth (n k : ℕ) : (n:ℝ)^(1/3:ℝ) * upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) =
@@ -359,7 +359,7 @@ theorem exists_tendsto_guarded_cubic_shortfall_horizon
     (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
       (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
       {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
-    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧
+    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧ 2*ε < η ∧
       let threshold := fun n k : ℕ => (n:ℝ)^(1/3:ℝ) * (-h 0 + ε +
         h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) +
         (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
@@ -376,9 +376,9 @@ theorem exists_tendsto_guarded_cubic_shortfall_horizon
         {ω | ((K n ω).filter (fun q =>
           (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) ω).position id q.1 q.2 ≤ threshold n (horizon n))).card <
           ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h v-η))⌋₊}) atTop (𝓝 0) := by
-  obtain ⟨ε,hε,h3ε,hpop⟩ := ae_eventually_small_root_guarded_population_gt μ hb hcenter hvar
+  obtain ⟨ε,hε,h3ε,h2ε,hpop⟩ := ae_eventually_small_root_guarded_population_gt μ hb hcenter hvar
     hEscape h hpos η hη hv horizon hhorizon ht htail
-  refine ⟨ε,hε,h3ε,?_⟩
+  refine ⟨ε,hε,h3ε,h2ε,?_⟩
   let threshold : ℕ → ℕ → ℝ := fun n k => (n:ℝ)^(1/3:ℝ) * (-h 0 + ε +
         h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) +
         (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
@@ -429,7 +429,7 @@ theorem exists_tendsto_selected_cubic_shortfall_horizon
     (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
       (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
       {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
-    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧
+    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧ 2*ε < η ∧
       let threshold := fun n k : ℕ => (n:ℝ)^(1/3:ℝ) * (-h 0 + ε +
         h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) +
         (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
@@ -443,9 +443,9 @@ theorem exists_tendsto_selected_cubic_shortfall_horizon
           (fun _ => 0) id id (horizon n) ω).filter (fun q =>
           (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) ω).position id q.1 q.2 ≤ threshold n (horizon n))).card <
           ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h v-η))⌋₊}) atTop (𝓝 0) := by
-  obtain ⟨ε,hε,h3ε,hguard⟩ := exists_tendsto_guarded_cubic_shortfall_horizon μ hb hcenter hvar
+  obtain ⟨ε,hε,h3ε,h2ε,hguard⟩ := exists_tendsto_guarded_cubic_shortfall_horizon μ hb hcenter hvar
     hEscape h hpos η hη hv horizon hhorizon hpositive ht htail
-  refine ⟨ε,hε,h3ε,?_⟩
+  refine ⟨ε,hε,h3ε,h2ε,?_⟩
   obtain ⟨upper,hu,hbound⟩ := exists_eventually_measure_selectedSublevel_shortfall_le_at_cubic_scale_horizon
     μ hb hcenter hvar hEscape h hpos hε (by linarith) horizon hhorizon
   have hth (n k : ℕ) : (n:ℝ)^(1/3:ℝ) * upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) =
@@ -476,5 +476,40 @@ theorem exists_tendsto_selected_cubic_shortfall_horizon
     ((n:ℝ)^(1/3:ℝ)*upper (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n)))
   simp only [hth] at hh
   exact hh
+
+/-- The sublevel count bound at the start of a terminal growth window. -/
+theorem exists_tendsto_selected_cubic_shortfall_before_terminal_window
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (η : ℝ) (hη : 0 < η)
+    (ζ : ℝ) (hζ : 0 < ζ)
+    (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
+    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧ 2*ε < η ∧
+      let horizon := fun n : ℕ => n - ⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊
+      let threshold := fun n k : ℕ => (n:ℝ)^(1/3:ℝ) * (-h 0 + ε +
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) +
+        (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+        (∫ s in (0:ℝ)..((Set.projIcc 0 1 zero_le_one ((k:ℝ)/n):unitInterval):ℝ),
+          h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))))
+      let capacity := fun n k : ℕ => ⌊Real.exp ((n:ℝ)^(1/3:ℝ) *
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)))⌋₊
+      let roots := fun n : ℕ => Finset.range ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*h 0)⌋₊
+      Tendsto (fun n : ℕ => (RootIndexed.stepFieldLaw (Root := ℕ) μ)
+        {ω | ((RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+          (fun _ => 0) id id (horizon n) ω).filter (fun q =>
+          (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) ω).position id q.1 q.2 ≤ threshold n (horizon n))).card <
+          ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h 1-η))⌋₊}) atTop (𝓝 0) := by
+  have hh := BranchProc.Asymptotics.eventually_cubic_terminal_window ζ hζ
+  exact exists_tendsto_selected_cubic_shortfall_horizon μ hb hcenter hvar hEscape h hpos η hη
+    (v := 1) (by norm_num) _ (Filter.Eventually.of_forall fun n => Nat.sub_le n _)
+    (hh.mono fun n hn => Nat.sub_pos_of_lt hn.2)
+    (by simpa using BranchProc.Asymptotics.tendsto_cubic_terminal_window_ratio ζ hζ) htail
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation

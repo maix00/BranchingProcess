@@ -545,7 +545,7 @@ theorem ae_eventually_small_root_nested_marked_count
     (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
       (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)).real
       {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
-    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧
+    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧ 2*ε < η ∧
     ∃ lower upper : C(unitInterval, ℝ),
       (∀ t, lower t < upper t) ∧
       (∀ t : unitInterval, upper t ≤ -h 0 + ε + h t +
@@ -565,9 +565,9 @@ theorem ae_eventually_small_root_nested_marked_count
           (G.indicator (fun _ => 1))
           (stateTree (fun (x : ℝ) e => x+φ e) 0 (field r))) := by
   let c := Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ)
-  obtain ⟨ε,hε,h3ε,l,u,hw,hl0,hu0,hbal,hupper,hwidth⟩ :=
+  obtain ⟨ε,hε,h3ε,h2ε,l,u,hw,hl0,hu0,hbal,hupper,hwidth⟩ :=
     exists_nested_corridor_for_small_roots h hpos (c:=c) (by dsimp [c]; positivity) hη
-  refine ⟨ε,hε,h3ε,l,u,hw,hupper,?_⟩
+  refine ⟨ε,hε,h3ε,h2ε,l,u,hw,hupper,?_⟩
   have hb' (t : unitInterval) : l t = -h 0+3*ε + Real.pi^2/2 *
         (∫ s in (0:ℝ)..(t:ℝ), continuousBoundaryDensity 2 l u (Set.projIcc 0 1 zero_le_one s)) *
         (∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ) := by

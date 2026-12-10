@@ -232,7 +232,7 @@ private theorem exists_small_nested_integrated_corridor_parameters (h : C(unitIn
 
 theorem exists_nested_corridor_for_small_roots (h : C(unitInterval, ℝ))
     (hh : ∀ t, 0 < h t) {c η : ℝ} (hc : 0 ≤ c) (hη : 0 < η) :
-    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧
+    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧ 2*ε < η ∧
       ∃ lower upper : C(unitInterval, ℝ),
       (∀ t, lower t < upper t) ∧
       lower 0 = -h 0 + 3*ε ∧ upper 0 = ε ∧
@@ -246,11 +246,14 @@ theorem exists_nested_corridor_for_small_roots (h : C(unitInterval, ℝ))
     exists_small_nested_integrated_corridor_parameters h hh hc hη
   obtain ⟨w,l,u,hw,hlu,hwid,hl0,hu0,hbal,hupper⟩ :=
     exists_nested_integrated_corridor h hm hc hK hKc hε hsmall hhm
-  refine ⟨ε,hε,h3ε,l,u,hlu,hl0,hu0,hbal,hupper,?_⟩
-  intro t
-  rw [hwid,hw]
-  have he : (2*ε)*Real.exp (K*(t:ℝ)) ≤ (2*ε)*Real.exp K :=
-    mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by nlinarith [t.property.2])) (by positivity)
-  linarith
+  refine ⟨ε,hε,h3ε,?_,l,u,hlu,hl0,hu0,hbal,hupper,?_⟩
+  · have he : 1 ≤ Real.exp K := Real.one_le_exp (le_of_lt hK)
+    nlinarith [mul_le_mul_of_nonneg_left he (show 0 ≤ 2*ε by positivity)]
+  ·
+    intro t
+    rw [hwid,hw]
+    have he : (2*ε)*Real.exp (K*(t:ℝ)) ≤ (2*ε)*Real.exp K :=
+      mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by nlinarith [t.property.2])) (by positivity)
+    linarith
 
 end BranchProc.Skorokhod.PathClass.StepCorridor

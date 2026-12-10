@@ -139,6 +139,57 @@ theorem tendsto_cubic_exponential_budget_zero {ε : ℝ} (hε : 0 < ε) :
   simpa only [ENNReal.ofReal_zero, ENNReal.ofReal_mul (Nat.cast_nonneg _),
     ENNReal.ofReal_natCast] using hf
 
+/-- A positive cubically scaled terminal window is eventually nonempty and shorter than the horizon. -/
+theorem eventually_cubic_terminal_window (ζ : ℝ) (hζ : 0 < ζ) :
+    ∀ᶠ n : ℕ in atTop, 0 < ⌊ζ * (n:ℝ)^(1/3:ℝ)⌋₊ ∧ ⌊ζ * (n:ℝ)^(1/3:ℝ)⌋₊ < n := by
+  have ha : Tendsto (fun n : ℕ => (n:ℝ)^(1/3:ℝ)) atTop atTop :=
+    (tendsto_rpow_atTop (by norm_num : (0:ℝ)<1/3)).comp tendsto_natCast_atTop_atTop
+  have hb : Tendsto (fun n : ℕ => ζ*(n:ℝ)^(-(2/3:ℝ))) atTop (𝓝 0) := by
+    simpa using (tendsto_const_nhds (x := ζ)).mul ((tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<2/3)).comp tendsto_natCast_atTop_atTop)
+  have hA := ha.eventually (eventually_ge_atTop (1/ζ))
+  have hB := hb.eventually (gt_mem_nhds (show (0:ℝ)<1 by norm_num))
+  filter_upwards [hA,hB,eventually_gt_atTop (0:ℕ)] with n hn₁ hn₂ hn₃
+  have hn : (0:ℝ)<n := by exact_mod_cast hn₃
+  constructor
+  · have hh : 1 ≤ ζ*(n:ℝ)^(1/3:ℝ) := by
+      have h := (div_le_iff₀ hζ).mp hn₁
+      nlinarith
+    exact Nat.floor_pos.mpr hh
+  · have hr : (n:ℝ)^(1/3:ℝ) / n = (n:ℝ)^(-(2/3:ℝ)) := by
+      nth_rw 2 [← Real.rpow_one (n:ℝ)]
+      rw [← Real.rpow_sub hn]
+      norm_num
+    have hh : ζ*(n:ℝ)^(1/3:ℝ)<n := by
+      have hdiv : ζ*(n:ℝ)^(1/3:ℝ)/n < 1 := by
+        rw [mul_div_assoc,hr]
+        exact hn₂
+      simpa using (div_lt_iff₀ hn).mp hdiv
+    exact_mod_cast (Nat.floor_le (by positivity : 0 ≤ ζ*(n:ℝ)^(1/3:ℝ))).trans_lt hh
+
+
+/-- Removing a cubically scaled terminal window preserves the asymptotic time fraction. -/
+theorem tendsto_cubic_terminal_window_ratio (ζ : ℝ) (hζ : 0 < ζ) :
+    Tendsto (fun n : ℕ => ((n - ⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊ : ℕ):ℝ)/n) atTop (𝓝 1) := by
+  have hb : Tendsto (fun n : ℕ => ζ*(n:ℝ)^(-(2/3:ℝ))) atTop (𝓝 0) := by
+    simpa using (tendsto_const_nhds (x := ζ)).mul ((tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<2/3)).comp tendsto_natCast_atTop_atTop)
+  have hc : Tendsto (fun n : ℕ => 1-ζ*(n:ℝ)^(-(2/3:ℝ))) atTop (𝓝 1) := by
+    simpa using tendsto_const_nhds.sub hb
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' hc tendsto_const_nhds
+  · filter_upwards [eventually_cubic_terminal_window ζ hζ] with n hn
+    have hp : (0:ℝ)<n := by exact_mod_cast (lt_trans hn.1 hn.2)
+    rw [Nat.cast_sub (le_of_lt hn.2), sub_div, div_self (ne_of_gt hp)]
+    have hr : (n:ℝ)^(1/3:ℝ) / n = (n:ℝ)^(-(2/3:ℝ)) := by
+      nth_rw 2 [← Real.rpow_one (n:ℝ)]
+      rw [← Real.rpow_sub hp]
+      norm_num
+    rw [← hr, ← mul_div_assoc]
+    exact sub_le_sub_left (div_le_div_of_nonneg_right (Nat.floor_le (by positivity)) hp.le) _
+  · filter_upwards [eventually_cubic_terminal_window ζ hζ] with n hn
+    have hp : (0:ℝ)<n := by exact_mod_cast (lt_trans hn.1 hn.2)
+    apply (div_le_iff₀ hp).mpr
+    simp
+
+
 end Asymptotics
 
 end
