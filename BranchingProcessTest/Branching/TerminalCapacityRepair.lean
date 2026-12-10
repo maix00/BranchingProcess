@@ -58,3 +58,5 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.La
 #print axioms BranchProc.ProbabilityTheory.measure_adapted_badEvent_le_of_uniform
 
 #print axioms BranchProc.eventually_terminal_capacity_le_of_growth
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.tendsto_terminal_control_failure_of_threshold_shortfall

@@ -10,6 +10,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Coupling.ForwardBarrier
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.CubicScaleLower
 public import BranchProc.MeasureTheory.Measure.EventLimits
 public import BranchProc.Analysis.Asymptotics.Power.PolynomialExponential
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.TerminalEnvelope
 
 /-!
 # Terminal sublevel population shortfall
@@ -534,5 +535,43 @@ theorem eventually_terminal_window_profile_lower (h : C(unitInterval,ℝ)) (η �
   have hh := hnear hd
   rw [Real.dist_eq] at hh
   linarith [(abs_lt.mp hh).1]
+
+/-- A strict terminal backward slope and continuity ensure the rounded capacity envelope. -/
+theorem eventually_terminal_geometry (h : C(unitInterval,ℝ)) (η ζ c d : ℝ)
+    (hη : 0 < η) (hζ : 0 < ζ) (hc : 0 < c) (hcd : c < d)
+    (hH : η < h 1) (hmargin : η < ζ*c)
+    (hslope : ∀ᶠ n : ℕ in atTop, ∀ i : ℕ, n-⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊ ≤ i → i < n →
+      (n:ℝ)^(1/3:ℝ)*(h 1-h (Set.projIcc 0 1 zero_le_one ((i:ℝ)/n))) ≤ (n-i:ℕ)*c) :
+    let k := fun n : ℕ => ⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊
+    let L := fun n : ℕ => ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h 1-η))⌋₊
+    let C := fun n i : ℕ => ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*h (Set.projIcc 0 1 zero_le_one ((i:ℝ)/n)))⌋₊
+    ∀ᶠ n in atTop, (∀ i, n-k n ≤ i → i ≤ n → L n ≤ C n i) ∧
+      (C n n:ℝ) ≤ (Real.exp d)^(k n)*(L n:ℝ) ∧
+      ∀ i, n-k n ≤ i → i ≤ n → (C n n:ℝ) ≤ (Real.exp d)^(n-i)*(C n i:ℝ) := by
+  dsimp only
+  let a := fun n : ℕ => (n:ℝ)^(1/3:ℝ)
+  have ha : Tendsto a atTop atTop := (tendsto_rpow_atTop (by norm_num : (0:ℝ)<1/3)).comp tendsto_natCast_atTop_atTop
+  have hstart := eventually_terminal_capacity_le_of_growth a ha ζ η (h 1) c d hζ hc hcd hmargin hH
+  have hslack := eventually_exp_roundingSlack a ha c d (h 1-η) hcd (sub_pos.mpr hH)
+  filter_upwards [hstart,hslack,hslope,eventually_terminal_window_profile_lower h η ζ hη hζ,
+    BranchProc.Asymptotics.eventually_cubic_terminal_window ζ hζ] with n hst hsl hs hl hw
+  have hn : (n:ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt (lt_trans hw.1 hw.2))
+  have hend : h (Set.projIcc 0 1 zero_le_one ((n:ℝ)/n)) = h 1 := by simp [hn]
+  refine ⟨?_,?_,?_⟩
+  · intro i hi hj
+    exact Nat.floor_mono (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (hl i hi hj) (by positivity)))
+  · rw [hend]; exact hst
+  · intro i hi hj
+    by_cases hij : i = n
+    · subst i; simp
+    · have hlt := lt_of_le_of_ne hj hij
+      have hs' := hs i hi hlt
+      have hsl' := hsl _ (hl i hi hj)
+      rw [hend]
+      have hb := floor_exp_le_pow_mul_floor_exp_of_terminalSlope (a n) c d
+        (fun j => h (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n))) n i hlt hcd.le
+        (by rw [hend]; exact hs') hsl'
+      rw [hend] at hb
+      exact hb
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation

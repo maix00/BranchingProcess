@@ -3180,6 +3180,7 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.measure_selectedPopulation_terminal_failure_le_of_threshold_count",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.summable_terminal_growth_failure_bound",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.ae_eventually_terminal_control_of_summable_threshold_failure",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.tendsto_terminal_control_failure_of_threshold_shortfall",
         "BranchProc.terminalCapacity_le_of_truncatedGrowth",
         "BranchProc.floor_le_pow_mul_floor_of_growthSlack",
         "BranchProc.terminalFloorCapacity_le_of_truncatedGrowth",
@@ -3239,7 +3240,8 @@
         "BranchProc.Asymptotics.eventually_cubic_terminal_window",
         "BranchProc.Asymptotics.tendsto_cubic_terminal_window_ratio",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_tendsto_selected_cubic_shortfall_before_terminal_window",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_window_profile_lower"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_window_profile_lower",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_geometry"
       ]
     }
   }

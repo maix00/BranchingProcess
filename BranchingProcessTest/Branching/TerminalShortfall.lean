@@ -18,3 +18,5 @@ public import BranchProc.Probability.BranchingRandomWalk.Coupling.TerminalShortf
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_tendsto_selected_cubic_shortfall_before_terminal_window
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_window_profile_lower
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_geometry

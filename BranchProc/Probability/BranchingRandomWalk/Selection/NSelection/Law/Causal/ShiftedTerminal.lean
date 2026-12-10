@@ -707,4 +707,44 @@ theorem ae_eventually_terminal_control_of_summable_threshold_failure
   filter_upwards [hω] with n hn
   simpa only [B,Set.mem_ofPred_eq,not_or,not_lt,not_exists,not_and] using hn
 
+/-- A vanishing intermediate shortfall and summable growth errors imply vanishing terminal failure. -/
+theorem tendsto_terminal_control_failure_of_threshold_shortfall
+    {Root : Type*} [Countable Root] [MeasurableSpace Root] [MeasurableSingletonClass Root]
+    [LinearOrder (RootIndexed.TreeNode Root ℕ)]
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hlf : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
+    (S : Step.FiniteSelection ℕ ℝ) (hS : Measurable S.select)
+    (hbound : S.IsBoundedBy 2)
+    (M : ℝ) (hedge : ∀ ξ i, i ∈ S ξ → value' ξ i ≤ M)
+    (C : ℕ → ℕ → ℕ) (roots : ℕ → Finset Root) (initial : ℕ → Root → ℝ)
+    (m k L : ℕ → ℕ) (b : ℕ → ℝ) (rate δ : ℝ) (hδ : 0 < δ)
+    (hrate : rate < ∫ ξ, ((S ξ).card : ℝ) ∂μ) (hr : 1 ≤ rate)
+    (hk : ∀ᶠ n : ℕ in atTop, k n ≤ n)
+    (hL : ∀ᶠ n : ℕ in atTop, Real.exp (δ*(n:ℝ)^(1/3:ℝ))/2 ≤ (L n:ℝ))
+    (hgeo : ∀ᶠ n : ℕ in atTop,
+      (roots n).card ≤ C n 0 ∧ 0 < k n ∧ 0 < L n ∧
+      (∀ j ≤ k n, L n ≤ C n (m n+1+j)) ∧
+      (C n (m n+1+k n):ℝ) ≤ rate^(k n)*L n ∧
+      ∀ j ≤ k n, (C n (m n+1+k n):ℝ) ≤ rate^(k n-j)*(C n (m n+1+j):ℝ))
+    (hsmall : Tendsto (fun n : ℕ => (RootIndexed.stepFieldLaw (Root:=Root) μ)
+      {ω | ((selectedPopulationTotalizedWithCapacity (C n) (roots n) (initial n) id id (m n+1) ω).filter
+        (fun p => RootIndexed.position (initial n) id ω p.1 p.2 ≤ b n)).card < L n}) atTop (𝓝 0)) :
+    Tendsto (fun n : ℕ => (RootIndexed.stepFieldLaw (Root:=Root) μ)
+      {ω | (selectedPopulationTotalizedWithCapacity (C n) (roots n) (initial n) id id (m n+1+k n) ω).card < C n (m n+1+k n) ∨
+        ∃ q ∈ selectedPopulationTotalizedWithCapacity (C n) (roots n) (initial n) id id (m n+1+k n) ω,
+          b n + M*(k n:ℝ) < RootIndexed.position (initial n) id ω q.1 q.2}) atTop (𝓝 0) := by
+  classical
+  let gap := (∫ ξ, ((S ξ).card : ℝ) ∂μ)-rate
+  let err := fun n : ℕ => (k n:ℝ)*(4 / ((L n:ℝ)*gap^2))
+  have hg : 0 < gap := by dsimp [gap]; linarith
+  have hs := summable_terminal_growth_failure_bound k L δ gap hδ hg hk hL
+  have he := ENNReal.tendsto_ofReal hs.tendsto_atTop_zero
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds (by simpa using hsmall.add he)
+    (Eventually.of_forall fun _ => bot_le)
+  filter_upwards [hgeo] with n hn
+  obtain ⟨ha,hk0,hL0,hc,hstart,henvelope⟩ := hn
+  have hb := measure_selectedPopulation_terminal_failure_le_of_threshold_count μ hlf S hS hbound M
+      (b n) hedge (C n) (roots n) (initial n) ha (m n) (k n) (L n) hk0 hL0 rate hrate hr hc hstart henvelope
+  exact hb
+
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
