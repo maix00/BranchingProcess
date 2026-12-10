@@ -56,3 +56,5 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.La
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.exists_stageRestrictedSelectedPopulation_coupling
 #print axioms BranchProc.ProbabilityTheory.measure_sum_le_rate_of_pairwise_indep
 #print axioms BranchProc.ProbabilityTheory.measure_adapted_badEvent_le_of_uniform
+
+#print axioms BranchProc.eventually_terminal_capacity_le_of_growth

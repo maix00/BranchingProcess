@@ -512,4 +512,27 @@ theorem exists_tendsto_selected_cubic_shortfall_before_terminal_window
     (hh.mono fun n hn => Nat.sub_pos_of_lt hn.2)
     (by simpa using BranchProc.Asymptotics.tendsto_cubic_terminal_window_ratio ζ hζ) htail
 
+/-- Continuity gives a uniform lower profile bound throughout the shrinking terminal window. -/
+theorem eventually_terminal_window_profile_lower (h : C(unitInterval,ℝ)) (η ζ : ℝ) (hη : 0 < η) (hζ : 0 < ζ) :
+    ∀ᶠ n : ℕ in atTop, ∀ i : ℕ, n-⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊ ≤ i → i ≤ n → h 1-η ≤ h (Set.projIcc 0 1 zero_le_one ((i:ℝ)/n)) := by
+  have hp : Continuous (fun x : ℝ => h (Set.projIcc 0 1 zero_le_one x)) :=
+    h.continuous.comp (continuous_projIcc)
+  have h1 : h (Set.projIcc 0 1 zero_le_one (1:ℝ)) = h 1 := by
+    congr 1
+    ext
+    simp
+  have ht : Tendsto (fun x : ℝ => h (Set.projIcc 0 1 zero_le_one x)) (𝓝 1) (𝓝 (h 1)) := by
+    rw [← h1]; exact hp.continuousAt
+  obtain ⟨δ,hδ,hnear⟩ := Metric.tendsto_nhds_nhds.mp ht η hη
+  have hratio := (BranchProc.Asymptotics.tendsto_cubic_terminal_window_ratio ζ hζ).eventually
+    (Ioi_mem_nhds (show 1-δ < (1:ℝ) by linarith))
+  filter_upwards [hratio,BranchProc.Asymptotics.eventually_cubic_terminal_window ζ hζ] with n hn hwin i hi hin
+  have hnpos : (0:ℝ)<n := by exact_mod_cast (lt_trans hwin.1 hwin.2)
+  have hlow : 1-δ < (i:ℝ)/n := hn.trans_le (div_le_div_of_nonneg_right (by exact_mod_cast hi) hnpos.le)
+  have hu : (i:ℝ)/n ≤ 1 := (div_le_one hnpos).mpr (by exact_mod_cast hin)
+  have hd : dist ((i:ℝ)/n) 1 < δ := by rw [Real.dist_eq,abs_of_nonpos (sub_nonpos.mpr hu)]; linarith
+  have hh := hnear hd
+  rw [Real.dist_eq] at hh
+  linarith [(abs_lt.mp hh).1]
+
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation

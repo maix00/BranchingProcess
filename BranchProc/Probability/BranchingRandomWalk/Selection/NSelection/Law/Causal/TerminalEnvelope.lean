@@ -239,4 +239,24 @@ theorem measure_terminalCapacity_failure_on_le
     _ ≤ ∑' _ : Fin k, q := tsum_le_tsum fun j => hbad j j.isLt
     _ = _ := by simp [tsum_fintype, nsmul_eq_mul]
 
+/-- A strictly positive growth margin absorbs the initial exponential deficit and rounding. -/
+theorem eventually_terminal_capacity_le_of_growth (a : ℕ → ℝ) (ha : Tendsto a atTop atTop)
+    (ζ η H c d : ℝ) (hζ : 0 < ζ) (hc : 0 < c) (hcd : c < d) (hη : η < ζ*c)
+    (hH : η < H) : ∀ᶠ n in atTop,
+    (⌊Real.exp (a n*H)⌋₊:ℝ) ≤ (Real.exp d)^⌊ζ*a n⌋₊*(⌊Real.exp (a n*(H-η))⌋₊:ℝ) := by
+  have hs := eventually_exp_roundingSlack a ha c d (H-η) hcd (sub_pos.mpr hH)
+  have hb := ha.eventually (eventually_ge_atTop (c/(ζ*c-η)))
+  have hp := ha.eventually (eventually_ge_atTop (1/ζ))
+  filter_upwards [hs,hb,hp] with n hsl hbn hpn
+  have hk : 0 < ⌊ζ*a n⌋₊ := Nat.floor_pos.mpr (by nlinarith [(div_le_iff₀ hζ).mp hpn])
+  have hf := Nat.lt_floor_add_one (ζ*a n)
+  have hmargin := (div_le_iff₀ (sub_pos.mpr hη)).mp hbn
+  have hg : a n*η ≤ (⌊ζ*a n⌋₊:ℝ)*c := by
+    nlinarith [mul_lt_mul_of_pos_right hf hc]
+  apply floor_le_pow_mul_floor_of_growthSlack (Real.exp d) (Real.exp c) _ _
+    (Real.exp_nonneg _) (Real.exp_nonneg _) (Real.exp_nonneg _) (Real.exp_le_exp.mpr hcd.le)
+    (hsl _ le_rfl) _ hk
+  rw [← Real.exp_nat_mul, ← Real.exp_add]
+  exact Real.exp_le_exp.mpr (by linarith)
+
 end BranchProc
