@@ -11,6 +11,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Ca
 public import BranchProc.MeasureTheory.Measure.EventLimits
 public import BranchProc.Analysis.Asymptotics.Power.PolynomialExponential
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.TerminalEnvelope
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.ShiftedTerminal
 
 /-!
 # Terminal sublevel population shortfall
@@ -573,5 +574,109 @@ theorem eventually_terminal_geometry (h : C(unitInterval,ℝ)) (η ζ c d : ℝ)
         (by rw [hend]; exact hs') hsl'
       rw [hend] at hb
       exact hb
+
+/-- Under the strict terminal backward slope condition, terminal underfill and excessive
+positions have vanishing probability for the actual recursively selected population. -/
+theorem exists_tendsto_terminal_failure_of_backward_slope
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (η : ℝ) (hη : 0 < η)
+    (ζ : ℝ) (hζ : 0 < ζ)
+    (hlf : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
+    (S : Step.FiniteSelection ℕ ℝ) (hS : Measurable S.select) (hbound : S.IsBoundedBy 2)
+    (M c d : ℝ) (hedge : ∀ ξ i, i ∈ S ξ → value' ξ i ≤ M)
+    (hc : 0 < c) (hcd : c < d) (hrate : Real.exp d < ∫ ξ, ((S ξ).card : ℝ) ∂μ)
+    (hηH : η < h 1) (hmargin : η < ζ*c)
+    (hslope : ∀ᶠ n : ℕ in atTop, ∀ i : ℕ, n-⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊ ≤ i → i < n →
+      (n:ℝ)^(1/3:ℝ)*(h 1-h (Set.projIcc 0 1 zero_le_one ((i:ℝ)/n))) ≤ (n-i:ℕ)*c)
+    (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
+    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧ 2*ε < η ∧
+      let horizon := fun n : ℕ => n - ⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊
+      let threshold := fun n k : ℕ => (n:ℝ)^(1/3:ℝ) * (-h 0 + ε +
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) +
+        (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+        (∫ s in (0:ℝ)..((Set.projIcc 0 1 zero_le_one ((k:ℝ)/n):unitInterval):ℝ),
+          h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))))
+      let capacity := fun n k : ℕ => ⌊Real.exp ((n:ℝ)^(1/3:ℝ) *
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)))⌋₊
+      let roots := fun n : ℕ => Finset.range ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*h 0)⌋₊
+      Tendsto (fun n : ℕ => (RootIndexed.stepFieldLaw (Root := ℕ) μ)
+        {ω | (RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+          (fun _ => 0) id id n ω).card < capacity n n ∨
+          ∃ q ∈ RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+            (fun _ => 0) id id n ω,
+          threshold n (horizon n)+M*(⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊:ℕ) <
+            RootIndexed.position (fun _ => 0) id ω q.1 q.2}) atTop (𝓝 0) := by
+  obtain ⟨ε,hε,hε0,hεη,hsmall⟩ := exists_tendsto_selected_cubic_shortfall_before_terminal_window
+    μ hb hcenter hvar hEscape h hpos η hη ζ hζ htail
+  refine ⟨ε,hε,hε0,hεη,?_⟩
+  dsimp only at hsmall ⊢
+  let k := fun n : ℕ => ⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊
+  let L := fun n : ℕ => ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h 1-η))⌋₊
+  let C := fun n i : ℕ => ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*h (Set.projIcc 0 1 zero_le_one ((i:ℝ)/n)))⌋₊
+  let roots := fun n : ℕ => Finset.range ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*h 0)⌋₊
+  let m := fun n : ℕ => n-k n-1
+  let b := fun n : ℕ => (n:ℝ)^(1/3:ℝ) * (-h 0 + ε +
+        h (Set.projIcc 0 1 zero_le_one (((n-k n:ℕ):ℝ)/n)) +
+        (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+        (∫ s in (0:ℝ)..((Set.projIcc 0 1 zero_le_one (((n-k n:ℕ):ℝ)/n):unitInterval):ℝ),
+          h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))))
+  have hw := BranchProc.Asymptotics.eventually_cubic_terminal_window ζ hζ
+  have hmk : ∀ᶠ n in atTop, m n+1=n-k n ∧ m n+1+k n=n := by
+    filter_upwards [hw] with n hn
+    dsimp [m,k] at *
+    omega
+  have hgeom := eventually_terminal_geometry h η ζ c d hη hζ hc hcd hηH hmargin hslope
+  have ha : Tendsto (fun n : ℕ => (n:ℝ)^(1/3:ℝ)) atTop atTop :=
+    (tendsto_rpow_atTop (by norm_num : (0:ℝ)<1/3)).comp tendsto_natCast_atTop_atTop
+  have hL : ∀ᶠ n : ℕ in atTop, Real.exp ((h 1-η)*(n:ℝ)^(1/3:ℝ))/2 ≤ (L n:ℝ) := by
+    have ht := Real.tendsto_exp_atTop.comp (ha.atTop_mul_const (sub_pos.mpr hηH))
+    filter_upwards [ht.eventually (eventually_ge_atTop (2:ℝ))] with n hn
+    dsimp [L] at *
+    rw [mul_comm (h 1-η)]
+    linarith [Nat.lt_floor_add_one (Real.exp ((n:ℝ)^(1/3:ℝ)*(h 1-η)))]
+  have hg : ∀ᶠ n in atTop, (roots n).card ≤ C n 0 ∧ 0 < k n ∧ 0 < L n ∧
+      (∀ j ≤ k n, L n ≤ C n (m n+1+j)) ∧
+      (C n (m n+1+k n):ℝ) ≤ Real.exp d^(k n)*L n ∧
+      ∀ j ≤ k n, (C n (m n+1+k n):ℝ) ≤ Real.exp d^(k n-j)*(C n (m n+1+j):ℝ) := by
+    filter_upwards [hw,hmk,hgeom,hL] with n hn hm hg hl
+    obtain ⟨hm1,hm2⟩ := hm
+    change (∀ i, n-k n ≤ i → i ≤ n → L n ≤ C n i) ∧ (C n n:ℝ) ≤ Real.exp d^(k n)*(L n:ℝ) ∧ ∀ i, n-k n ≤ i → i ≤ n → (C n n:ℝ) ≤ Real.exp d^(n-i)*(C n i:ℝ) at hg
+    obtain ⟨hcap,hstart,henv⟩ := hg
+    refine ⟨?_,hn.1,?_,?_,?_,?_⟩
+    · simp [roots,C]
+    · exact_mod_cast (show (0:ℝ)<L n by linarith [Real.exp_pos ((h 1-η)*(n:ℝ)^(1/3:ℝ))])
+    · intro j hj
+      exact hcap _ (by omega) (by omega)
+    · rw [hm2]; exact hstart
+    · intro j hj
+      rw [hm2]
+      have he := henv (m n+1+j) (by omega) (by omega)
+      rw [show n-(m n+1+j)=k n-j by omega] at he
+      exact he
+  have hsmall' : Tendsto (fun n : ℕ => (RootIndexed.stepFieldLaw (Root := ℕ) μ)
+      {ω | ((RootIndexed.selectedPopulationTotalizedWithCapacity (C n) (roots n)
+        (fun _ => 0) id id (m n+1) ω).filter (fun q =>
+        RootIndexed.position (fun _ => 0) id ω q.1 q.2 ≤ b n)).card < L n}) atTop (𝓝 0) := by
+    apply hsmall.congr'
+    filter_upwards [hmk] with n hn
+    rw [hn.1]
+    rfl
+  have hd : (fun a b : RootIndexed.TreeNode ℕ ℕ => instDecidableEqProd a b) =
+      (fun a b : RootIndexed.TreeNode ℕ ℕ => RootIndexed.orderedNodeDecidableEq a b) := Subsingleton.elim _ _
+  have ht := RootIndexed.tendsto_terminal_control_failure_of_threshold_shortfall μ hlf S hS hbound M hedge
+    C roots (fun _ _ => 0) m k L b (Real.exp d) (h 1-η) (sub_pos.mpr hηH) hrate
+    (Real.one_le_exp (hc.le.trans hcd.le)) (hw.mono fun n hn => hn.2.le) hL hg (by rw [← hd]; exact hsmall')
+  rw [← hd] at ht
+  apply ht.congr'
+  filter_upwards [hmk] with n hn
+  rw [hn.2]
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation

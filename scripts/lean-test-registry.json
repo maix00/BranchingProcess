@@ -3241,7 +3241,8 @@
         "BranchProc.Asymptotics.tendsto_cubic_terminal_window_ratio",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_tendsto_selected_cubic_shortfall_before_terminal_window",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_window_profile_lower",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_geometry"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_geometry",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_tendsto_terminal_failure_of_backward_slope"
       ]
     }
   }
