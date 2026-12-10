@@ -178,4 +178,41 @@ theorem tendsto_terminal_endpoint_failure_of_cubic_little_o
   intro ζ hζ
   obtain ⟨r,hr,hh⟩ := hbound c hc
   exact eventually_terminal_backward_slope_of_cubic_bound h c c r ζ hc.le le_rfl hr hζ hh
+/-- The local one-third little-o endpoint modulus suffices for almost-sure one-sided control. -/
+theorem ae_eventually_terminal_endpoint_control_of_cubic_little_o
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (hlf : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
+    (hne : μ nonemptySupport = 1)
+    (hsuper : (1 : ℝ≥0∞) < ∫⁻ ξ, (ξ.childCount : ℝ≥0∞) ∂μ)
+    (hbound : ∀ L > (0:ℝ), ∃ r > (0:ℝ), ∀ t : unitInterval,
+      1-r < (t:ℝ) → h 1-h t ≤ L*(1-(t:ℝ))^(1/3:ℝ))
+    (δ : ℝ) (hδ : 0 < δ)
+    (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
+    let capacity := fun n k : ℕ => ⌊Real.exp ((n:ℝ)^(1/3:ℝ) *
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)))⌋₊
+    let roots := fun n : ℕ => Finset.range ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*h 0)⌋₊
+    ∀ᵐ ω ∂RootIndexed.stepFieldLaw (Root := ℕ) μ, ∀ᶠ n : ℕ in atTop,
+        capacity n n ≤ (RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+          (fun _ => 0) id id n ω).card ∧
+        ∀ q ∈ RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+            (fun _ => 0) id id n ω,
+          RootIndexed.position (fun _ => 0) id ω q.1 q.2 ≤
+          (n:ℝ)^(1/3:ℝ) * (-h 0 + h 1 +
+            (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+            (∫ s in (0:ℝ)..1, h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) + δ) := by
+  obtain ⟨S,M,c,d,hS,hcap,hedge,hc,hcd,hrate⟩ := exists_bounded_terminal_growth μ hne hsuper
+  refine ae_eventually_terminal_endpoint_control_of_backward_slope μ hb hcenter hvar hEscape h hpos
+    hlf S hS hcap M c d hedge hc hcd hrate ?_ δ hδ htail
+  intro ζ hζ
+  obtain ⟨r,hr,hh⟩ := hbound c hc
+  exact eventually_terminal_backward_slope_of_cubic_bound h c c r ζ hc.le le_rfl hr hζ hh
+
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation
