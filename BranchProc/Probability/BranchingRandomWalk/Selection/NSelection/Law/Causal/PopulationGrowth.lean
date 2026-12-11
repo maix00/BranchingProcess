@@ -25,6 +25,16 @@ eventually dominates the generation index, the selected population grows at
 least linearly almost surely. Conditional exponential concentration for
 all selected parents then strengthens this to eventual multiplicative growth
 clipped by the capacity, without moment conditions on the total child count.
+
+* `roots_card_le_selectedPopulationTotalizedWithCapacity_of_nonempty_offspring`:
+  initial particle count is a lower bound at every generation if all capacities
+  dominate it and each parent has a surviving child.
+* `ae_eventually_selectedPopulation_success_of_rootCount`: if n ≤ L_n p_n/4
+  eventually for the initial root count L_n and a measurable offspring event
+  with probability p_n, some selected parent realizes that event eventually a.s.
+* `ae_eventually_selectedPopulation_success_of_polynomial_tail`: the preceding
+  conclusion holds for cubic-scale exponential root counts and polynomial
+  lower bounds on the event probability.
 -/
 
 @[expose] public section
@@ -437,5 +447,83 @@ theorem ae_eventually_selectedPopulation_criticalRate_capacity
       id id (by simp [C,criticalRateCapacity]) n ω
   exact Nat.le_antisymm hupper (by exact_mod_cast hn)
 
+
+/-- A uniformly positive number of children and capacities above the initial
+population keep at least the initial number of selected particles at all times. -/
+theorem roots_card_le_selectedPopulationTotalizedWithCapacity_of_nonempty_offspring
+    (capacity : ℕ → ℕ) (roots : Finset ℕ) (initial : ℕ → ℝ) (field : StepField ℕ ℕ ℝ)
+    (hcap : ∀ k, roots.card ≤ capacity k)
+    (hlf : ∀ q : RootIndexed.TreeNode ℕ ℕ, (field q.1 q.2).IsLeftLocallyFinite)
+    (hne : ∀ q : RootIndexed.TreeNode ℕ ℕ, 1 ≤ (field q.1 q.2).childCount) :
+    ∀ k, roots.card ≤ (selectedPopulationTotalizedWithCapacity capacity roots initial id id k field).card := by
+  intro k
+  induction k with
+  | zero => simp [selectedPopulationTotalizedWithCapacity, initialPopulation_card]
+  | succ k ih =>
+    by_cases hzero : roots.card = 0
+    · simp [hzero]
+    · have hpositive : 0 < (selectedPopulationTotalizedWithCapacity capacity roots initial id id k field).card := by omega
+      obtain ⟨p,hp⟩ := Finset.card_pos.mp hpositive
+      have h := selectedPopulation_card_succ_ge_min_card_add_split capacity roots initial field k p hp hlf hne
+      dsimp only at h
+      exact (le_min (hcap (k+1)) (by omega)).trans h
+
+/-- A rare measurable offspring event appears among the actual selected parent
+populations at every sufficiently large horizon, if the initial root count
+and all capacities ensure many independent fresh trials. -/
+theorem ae_eventually_selectedPopulation_success_of_rootCount
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (capacity : ℕ → ℕ → ℕ) (roots : ℕ → Finset ℕ)
+    (initial : ℕ → ℝ) (k : ℕ → ℕ)
+    (E : ℕ → Set (Step ℕ ℝ)) (hE : ∀ n, MeasurableSet (E n))
+    (hcap : ∀ n j, (roots n).card ≤ capacity n j)
+    (hlf : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ),
+      ∀ p : RootIndexed.TreeNode ℕ ℕ, (ω p.1 p.2).IsLeftLocallyFinite)
+    (hne : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ),
+      ∀ p : RootIndexed.TreeNode ℕ ℕ, 1 ≤ (ω p.1 p.2).childCount)
+    (hgrowth : ∀ᶠ n : ℕ in atTop, (n:ℝ) ≤ ((roots n).card:ℝ)*(μ (E n)).toReal/4)
+    (hroots : ∀ᶠ n in atTop, 0 < (roots n).card) :
+    ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ), ∀ᶠ n in atTop,
+      ∃ p ∈ selectedPopulationTotalizedWithCapacity (capacity n) (roots n) initial id id (k n) ω,
+        ω p.1 p.2 ∈ E n := by
+  let f : ℕ → StepField ℕ ℕ ℝ → Finset (RootIndexed.TreeNode ℕ ℕ) := fun n ω => selectedPopulationTotalizedWithCapacity (capacity n) (roots n) initial id id (k n) ω
+  apply ae_eventually_adapted_success μ k (fun n => (roots n).card) f ?_ E hE hgrowth hroots
+  · filter_upwards [hlf, hne] with ω hl hn
+    exact Filter.Eventually.of_forall fun n => ⟨
+      roots_card_le_selectedPopulationTotalizedWithCapacity_of_nonempty_offspring
+        (capacity n) (roots n) initial ω (hcap n) hl hn (k n),
+      fun p hp => (selectedPopulationTotalizedWithCapacity_depth (capacity n) (roots n) initial id id (k n) ω p hp).ge⟩
+  · intro n A
+    exact (selectedPopulationTotalizedWithCapacity_adapted (capacity n) (roots n) initial id measurable_id id measurable_id (k n)) (measurableSet_singleton A)
+
+/-- Exponentially many initial particles on the cubic scale suffice for
+polynomially rare fresh offspring events to occur eventually at the chosen horizon. -/
+theorem ae_eventually_selectedPopulation_success_of_polynomial_tail
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (a d r : ℝ) (ha : 0 < a) (hd : 0 < d)
+    (capacity : ℕ → ℕ → ℕ) (initial : ℕ → ℝ) (k : ℕ → ℕ)
+    (E : ℕ → Set (Step ℕ ℝ)) (hE : ∀ n, MeasurableSet (E n))
+    (hcap : ∀ n j, criticalRateCapacity a n ≤ capacity n j)
+    (hlf : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ),
+      ∀ p : RootIndexed.TreeNode ℕ ℕ, (ω p.1 p.2).IsLeftLocallyFinite)
+    (hne : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ),
+      ∀ p : RootIndexed.TreeNode ℕ ℕ, 1 ≤ (ω p.1 p.2).childCount)
+    (htail : ∀ᶠ n : ℕ in atTop, d / (n:ℝ)^r ≤ (μ (E n)).toReal) :
+    ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ), ∀ᶠ n in atTop,
+      ∃ p ∈ selectedPopulationTotalizedWithCapacity (capacity n) (Finset.range (criticalRateCapacity a n)) initial id id (k n) ω,
+        ω p.1 p.2 ∈ E n := by
+  have hp : ∀ᶠ n : ℕ in atTop, (d/4) / (n:ℝ)^r ≤ (μ (E n)).toReal/4 := by
+    filter_upwards [htail] with n hn
+    linarith [show (d/4)/(n:ℝ)^r = (d/(n:ℝ)^r)/4 by ring]
+  have hg := eventually_le_count_mul_probability_of_cubic_exponential
+    (criticalRateCapacity a) (fun n => (μ (E n)).toReal/4) a (1/2) (d/4) r ha
+    (by norm_num) (by positivity) (eventually_half_exp_le_criticalRateCapacity a ha) hp
+  apply ae_eventually_selectedPopulation_success_of_rootCount μ capacity (fun n => Finset.range (criticalRateCapacity a n)) initial k E hE
+    (fun n j => by simpa using hcap n j) hlf hne
+  · simpa [mul_div_assoc] using hg
+  · filter_upwards [eventually_half_exp_le_criticalRateCapacity a ha] with n hn
+    rw [Finset.card_range]
+    have hpos : (0:ℝ) < (criticalRateCapacity a n:ℝ) := lt_of_lt_of_le (by positivity) hn
+    exact_mod_cast hpos
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed

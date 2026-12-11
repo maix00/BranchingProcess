@@ -10,6 +10,8 @@ public import BranchProc.Probability.MeasureTheory.Moments.RateConcentration
 public import BranchProc.Probability.Independence.FiniteEventCount
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.AddressFiltration.PastFuture
+import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
 # Concentration for independent and past-adapted offspring coordinates
@@ -18,6 +20,10 @@ public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.R
 
 * `measure_sum_coordinate_observable_le_rate`: Independent offspring coordinates satisfy the second-moment lower-tail bound b/(m(a-r)^2).
 * `measure_adapted_eventCount_le_quarter_mean`: Past-adapted event counts have an exponential lower-tail bound.
+* `measure_adapted_no_success`: with at least L fresh past-adapted trials and
+  event probability p, the no-success event has probability at most exp(-Lp/4).
+* `ae_eventually_adapted_success`: if n ≤ L_n p_n/4 eventually and a.s.
+  enough fresh trials are available, a successful event occurs eventually a.s.
 * `measure_adapted_sum_coordinate_observable_le_rate`: For past-adapted finite coordinate sets of size at least L, growth failure is bounded by b/(L(a-r)^2).
 -/
 
@@ -221,5 +227,69 @@ theorem measure_adapted_eventCount_le_quarter_mean
       rw [heq,measure_empty]
       exact zero_le
 
+
+/-- Fresh independent reproduction among a past-adapted finite set: the event
+that no coordinate realizes a given measurable event has exponentially small probability. -/
+theorem measure_adapted_no_success
+    {Root α X : Type*} [Countable Root] [Countable α] [MeasurableSpace X]
+    (μ : Measure (Step α X)) [IsProbabilityMeasure μ]
+    (n L : ℕ) (hL : 0 < L)
+    (f : RootIndexed.StepField Root α X → Finset (RootIndexed.TreeNode Root α))
+    (hf : ∀ A, @MeasurableSet _ (RootIndexed.stepGenerationSpace (Root:=Root) (α:=α) (X:=X) n)
+      {ω | f ω = A})
+    (E : Set (Step α X)) (hE : MeasurableSet E) :
+    (RootIndexed.stepFieldLaw (Root := Root) μ)
+      {ω | L ≤ (f ω).card ∧ (∀ p ∈ f ω, n ≤ p.2.length) ∧
+        (∀ p ∈ f ω, ω p.1 p.2 ∉ E)} ≤
+      ENNReal.ofReal (Real.exp (-((L : ℝ)*(μ E).toReal/4))) := by
+  refine (measure_mono (μ := RootIndexed.stepFieldLaw (Root := Root) μ)
+    (t := {ω | L ≤ (f ω).card ∧ (∀ p ∈ f ω, n ≤ p.2.length) ∧
+      (∑ p ∈ f ω, E.indicator (fun _ => (1 : ℝ)) (ω p.1 p.2)) ≤
+        ((f ω).card : ℝ)*(μ E).toReal/4}) ?_).trans
+    (measure_adapted_eventCount_le_quarter_mean μ n L hL f hf E hE)
+  intro ω h
+  refine ⟨h.1, h.2.1, ?_⟩
+  rw [Finset.sum_eq_zero (fun p hp => Set.indicator_of_notMem (h.2.2 p hp) _)]
+  positivity
+/-- If there are enough past-adapted fresh trials, and the product of the
+number of trials and their success probability grows at least linearly, a
+success eventually occurs at every horizon almost surely. -/
+theorem ae_eventually_adapted_success
+    {Root α X : Type*} [Countable Root] [Countable α] [MeasurableSpace X]
+    (μ : Measure (Step α X)) [IsProbabilityMeasure μ]
+    (k L : ℕ → ℕ)
+    (f : ℕ → RootIndexed.StepField Root α X → Finset (RootIndexed.TreeNode Root α))
+    (hf : ∀ n A, @MeasurableSet _ (RootIndexed.stepGenerationSpace (Root:=Root) (α:=α) (X:=X) (k n))
+      {ω | f n ω = A})
+    (E : ℕ → Set (Step α X)) (hE : ∀ n, MeasurableSet (E n))
+    (hgrowth : ∀ᶠ n : ℕ in atTop, (n:ℝ) ≤ (L n:ℝ)*(μ (E n)).toReal/4)
+    (hL : ∀ᶠ n in atTop, 0 < L n)
+    (hcard : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=Root) μ), ∀ᶠ n in atTop,
+      L n ≤ (f n ω).card ∧ (∀ p ∈ f n ω, k n ≤ p.2.length)) :
+    ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=Root) μ), ∀ᶠ n in atTop,
+      ∃ p ∈ f n ω, ω p.1 p.2 ∈ E n := by
+  let Q := RootIndexed.stepFieldLaw (Root:=Root) μ
+  let B := fun n : ℕ => {ω : RootIndexed.StepField Root α X |
+    L n ≤ (f n ω).card ∧ (∀ p ∈ f n ω, k n ≤ p.2.length) ∧
+      (∀ p ∈ f n ω, ω p.1 p.2 ∉ E n)}
+  have hs : Summable (fun n => (Q (B n)).toReal) := by
+    apply Real.summable_exp_neg_nat.of_norm_bounded_eventually_nat
+    filter_upwards [hgrowth, hL] with n hn hpos
+    rw [Real.norm_eq_abs, abs_of_nonneg ENNReal.toReal_nonneg]
+    calc
+      _ ≤ (ENNReal.ofReal (Real.exp (-((L n:ℝ)*(μ (E n)).toReal/4)))).toReal :=
+        ENNReal.toReal_mono ENNReal.ofReal_ne_top
+          (measure_adapted_no_success μ (k n) (L n) hpos (f n) (hf n) (E n) (hE n))
+      _ = Real.exp (-((L n:ℝ)*(μ (E n)).toReal/4)) := ENNReal.toReal_ofReal (by positivity)
+      _ ≤ Real.exp (-(n:ℝ)) := Real.exp_le_exp.mpr (neg_le_neg hn)
+  have hfinite : (∑' n, Q (B n)) ≠ ∞ := by
+    convert hs.tsum_ofReal_ne_top using 1
+    congr 1
+    ext n
+    exact (ofReal_measureReal (μ := Q) (s := B n)).symm
+  filter_upwards [ae_eventually_notMem hfinite, hcard] with ω hω hc
+  filter_upwards [hω, hc] with n hn hnc
+  by_contra h
+  exact hn ⟨hnc.1, hnc.2, fun p hp hpe => h ⟨p,hp,hpe⟩⟩
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
