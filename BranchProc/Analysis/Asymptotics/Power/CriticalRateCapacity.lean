@@ -17,6 +17,12 @@ import Mathlib.Algebra.Order.Floor.Semifield
 The one-root critical-rate selection schedule is floor(exp(a n^(1/3))).
 It eventually exceeds the generation index and its adjacent growth ratio
 is eventually below every constant greater than one.
+
+* `eventually_le_count_mul_probability_of_cubic_exponential`: for exponential
+  cubic-scale counts and a polynomial lower event-probability bound,
+  \(n\le M_n p_n\) eventually.
+* `eventually_half_exp_le_criticalRateCapacity`: rounded capacity is eventually
+  at least one half of the unrounded exponential for positive rate.
 -/
 
 @[expose] public section
@@ -206,5 +212,46 @@ theorem tendsto_cubicRoot_multiple_div_index_ratio (d : ℕ) (hd : 0 < d) :
   filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
   change ((d:ℝ)*(((n/d:ℕ):ℝ)/n))^(1/3:ℝ) = _
   rw [← mul_div_assoc,← Nat.cast_mul,Real.div_rpow (by positivity) (by positivity)]
+
+/-- Exponentially many cubic-scale trials dominate every polynomial loss in event probability. -/
+theorem eventually_le_count_mul_probability_of_cubic_exponential
+    (M : ℕ → ℕ) (p : ℕ → ℝ) (a c d r : ℝ)
+    (ha : 0 < a) (hc : 0 < c) (hd : 0 < d)
+    (hcount : ∀ᶠ n : ℕ in atTop, c * Real.exp (a * (n:ℝ)^(1/3:ℝ)) ≤ (M n:ℝ))
+    (htail : ∀ᶠ n : ℕ in atTop, d / (n:ℝ)^r ≤ p n) :
+    ∀ᶠ n : ℕ in atTop, (n:ℝ) ≤ (M n:ℝ) * p n := by
+  have hr : Tendsto (fun n : ℕ => (n:ℝ)^(1/3:ℝ)) atTop atTop :=
+    (tendsto_rpow_atTop (by norm_num : 0 < (1/3:ℝ))).comp tendsto_natCast_atTop_atTop
+  have hgrowth := (tendsto_exp_mul_div_rpow_atTop (3*(r+1)) a ha).comp hr
+  filter_upwards [hgrowth.eventually_ge_atTop (1/(c*d)), hcount, htail,
+    eventually_gt_atTop (0:ℕ)] with n hn hM ht hnpos
+  have hnR : (0:ℝ) < n := by exact_mod_cast hnpos
+  change 1/(c*d) ≤ Real.exp (a*(n:ℝ)^(1/3:ℝ)) /
+    ((n:ℝ)^(1/3:ℝ))^(3*(r+1)) at hn
+  rw [← Real.rpow_mul hnR.le, show (1/3:ℝ)*(3*(r+1)) = r+1 by ring,
+    Real.rpow_add hnR, Real.rpow_one] at hn
+  have hpower : 0 < (n:ℝ)^r := Real.rpow_pos_of_pos hnR _
+  have hbound := (le_div_iff₀ (mul_pos hpower hnR)).mp hn
+  have hbound' : (n:ℝ) ≤ (c*Real.exp (a*(n:ℝ)^(1/3:ℝ))) * (d/(n:ℝ)^r) := by
+    rw [← mul_div_assoc]
+    apply (le_div_iff₀ hpower).mpr
+    -- rearrange positive factors
+    have h := (div_le_iff₀ (mul_pos hc hd)).mp (show ((n:ℝ)^r * n)/(c*d) ≤ Real.exp (a*(n:ℝ)^(1/3:ℝ)) by
+      calc
+        _ = 1/(c*d)*((n:ℝ)^r*n) := by ring
+        _ ≤ _ := hbound)
+    nlinarith
+  exact hbound'.trans (mul_le_mul hM ht (by positivity) (by exact_mod_cast Nat.zero_le (M n)))
+/-- Rounding the cubic-scale capacity loses at most a fixed factor eventually. -/
+theorem eventually_half_exp_le_criticalRateCapacity (a : ℝ) (ha : 0 < a) :
+    ∀ᶠ n : ℕ in atTop,
+      (1/2:ℝ) * Real.exp (a * (n:ℝ)^(1/3:ℝ)) ≤ (criticalRateCapacity a n:ℝ) := by
+  have hr : Tendsto (fun n : ℕ => (n:ℝ)^(1/3:ℝ)) atTop atTop :=
+    (tendsto_rpow_atTop (by norm_num : 0 < (1/3:ℝ))).comp tendsto_natCast_atTop_atTop
+  have he := Real.tendsto_exp_atTop.comp (hr.const_mul_atTop ha)
+  filter_upwards [he.eventually_ge_atTop 2] with n hn
+  change 2 ≤ Real.exp (a*(n:ℝ)^(1/3:ℝ)) at hn
+  dsimp only [criticalRateCapacity]
+  linarith [Nat.lt_floor_add_one (Real.exp (a*(n:ℝ)^(1/3:ℝ)))]
 
 end BranchProc.Asymptotics

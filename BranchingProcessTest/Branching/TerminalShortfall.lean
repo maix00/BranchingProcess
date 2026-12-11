@@ -190,3 +190,17 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.La
 #print axioms BranchProc.Asymptotics.eventually_normalized_cross_le
 #print axioms BranchProc.Asymptotics.eventually_normalized_cross_ge
 #print axioms BranchProc.Asymptotics.tendsto_endpoints_of_contracting_restarts
+
+#print axioms BranchProc.Asymptotics.eventually_le_count_mul_probability_of_cubic_exponential
+
+#print axioms BranchProc.Asymptotics.eventually_half_exp_le_criticalRateCapacity
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.measure_adapted_no_success
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.ae_eventually_adapted_success
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.roots_card_le_selectedPopulationTotalizedWithCapacity_of_nonempty_offspring
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.ae_eventually_selectedPopulation_success_of_rootCount
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.ae_eventually_selectedPopulation_success_of_polynomial_tail
