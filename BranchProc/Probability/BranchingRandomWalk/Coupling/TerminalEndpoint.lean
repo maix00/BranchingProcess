@@ -18,8 +18,18 @@ public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.St
 
 The raw nonempty supercritical offspring law supplies a bounded growth
 selector. A one-sided local little-o modulus of order one third at time one
-suffices for the final capacity envelope. This yields terminal filling and both endpoint estimates in probability; the
-almost-sure joint limit in the original field is a separate assertion.
+suffices for the final capacity envelope, eventual filling and the almost-sure
+joint endpoint limits in the original field.
+
+The source is Bastien Mallein, “Branching random walk with selection at critical rate,”
+arXiv:1502.07390v3, Theorem 4.2.
+`ae_tendsto_selected_extrema_of_cubic_little_o_of_weightedMarkMoment` retains
+(1.1)–(1.3) and adds the one-sided terminal modulus; unrestricted continuity
+is not asserted. Research provenance:
+`LiteratureProofTest/Mallein2019CriticalRate/Profile/formalization.yaml`
+in BranchingProcessResearch. Human-directed OpenAI Dot assisted the terminal
+capacity repair, proof derivation, formalization and mechanical verification
+under WANG Yiyang’s direction. No original-author review is asserted.
 -/
 @[expose] public section
 open BranchProc BranchProc.ProbabilityTheory
