@@ -12,6 +12,8 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.En
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Minimum.Basic
 public import BranchProc.Probability.BranchingRandomWalk.Spine.ManyToOne.GenerationManyToOne
 public import BranchProc.Probability.MeasureTheory.Moments.ExponentialMoment
+public import BranchProc.Analysis.Asymptotics.Sequence.Exponential.Series
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 
 namespace BranchProc
 
@@ -19,6 +21,11 @@ namespace BranchProc
 # Negative endpoint moments for finite-root N-selection
 
 ## Public declarations
+
+- `RootIndexed.measure_selectedPopulation_has_position_le`: a variable-capacity
+  selected population started at zero satisfies the unrestricted exponential tail bound.
+- `RootIndexed.ae_eventually_selectedPopulation_position_gt_neg_cubic`: a
+  cubic-exponential root count gives an almost-sure eventual cubic-scale lower bound.
 
 - `finiteRootStepFieldLaw_lintegral_exp_neg_selectedPopulationEndpoint_le`:
   under boundary normalization and nonempty offspring, for arbitrary initial
@@ -45,7 +52,8 @@ open scoped _root_.ENNReal _root_.BigOperators
 @[expose] public section
 
 namespace ProbabilityTheory.BranchingRandomWalk
-open _root_.ProbabilityTheory
+open _root_.ProbabilityTheory _root_.Filter
+open scoped _root_.Topology
 open _root_.BranchProc.Combinatorics.Branching
 open _root_.BranchProc.Combinatorics.UlamHarris
 open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
@@ -113,6 +121,65 @@ theorem RootIndexed.measure_selectedPopulation_has_position_le
   unfold mass
   rw [RootIndexed.lintegral_finset_root_observable μ roots weight hw, hone]
   simp
+
+/-- A cubic-exponential initial population admits an eventual almost-sure bound
+on every selected particle at arbitrary chosen horizons and capacities. -/
+theorem RootIndexed.ae_eventually_selectedPopulation_position_gt_neg_cubic
+    {Root : Type*} [DecidableEq (RootIndexed.TreeNode Root ℕ)]
+    [LinearOrder (RootIndexed.TreeNode Root ℕ)]
+    (roots : ℕ → Finset Root) (capacity : ℕ → ℕ → ℕ) (H : ℕ → ℕ)
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization realPotential μ)
+    (a A : ℝ) (hA : a < A)
+    (hcount : ∀ᶠ n : ℕ in atTop,
+      ((roots n).card : ℝ) ≤ Real.exp (a * (n:ℝ)^(1/3:ℝ))) :
+    ∀ᵐ field ∂(RootIndexed.stepFieldLaw (Root := Root) μ),
+      ∀ᶠ n : ℕ in atTop,
+        ∀ p ∈ RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+          (fun _ => (0 : ℝ)) id id (H n) field,
+          -(A * (n:ℝ)^(1/3:ℝ)) <
+            RootIndexed.observedPositionAtGeneration (fun _ : Root => (0 : ℝ)) id id (H n) field p := by
+  let Q := RootIndexed.stepFieldLaw (Root := Root) μ
+  let B := fun n : ℕ => {field : RootIndexed.StepField Root ℕ ℝ |
+    ∃ p ∈ RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+      (fun _ => (0 : ℝ)) id id (H n) field,
+      RootIndexed.observedPositionAtGeneration (fun _ : Root => (0 : ℝ)) id id (H n) field p ≤
+        -(A * (n:ℝ)^(1/3:ℝ))}
+  have hs : Summable (fun n => (Q (B n)).toReal) := by
+    apply (BranchProc.Asymptotics.summable_linear_mul_exp_neg_cubicRoot
+      (show 0 < A - a by linarith)).of_norm_bounded_eventually_nat
+    filter_upwards [hcount] with n hn
+    rw [Real.norm_eq_abs, abs_of_nonneg ENNReal.toReal_nonneg]
+    have hbound := RootIndexed.measure_selectedPopulation_has_position_le
+      (roots n) (capacity n) (H n) μ hboundary (A * (n:ℝ)^(1/3:ℝ))
+    have hfin : ((roots n).card : ℝ≥0∞) / ENNReal.ofReal (Real.exp (A * (n:ℝ)^(1/3:ℝ))) ≠ ∞ :=
+      ENNReal.div_ne_top (ENNReal.natCast_ne_top _) (ENNReal.ofReal_ne_zero_iff.mpr (Real.exp_pos _))
+    calc
+      (Q (B n)).toReal ≤
+          (((roots n).card : ℝ≥0∞) / ENNReal.ofReal (Real.exp (A * (n:ℝ)^(1/3:ℝ)))).toReal :=
+        ENNReal.toReal_mono hfin hbound
+      _ = ((roots n).card : ℝ) / Real.exp (A * (n:ℝ)^(1/3:ℝ)) := by
+        rw [ENNReal.toReal_div, ENNReal.toReal_natCast, ENNReal.toReal_ofReal (by positivity)]
+      _ ≤ Real.exp (a * (n:ℝ)^(1/3:ℝ)) / Real.exp (A * (n:ℝ)^(1/3:ℝ)) :=
+        div_le_div_of_nonneg_right hn (Real.exp_pos _).le
+      _ = Real.exp (-(A-a) * (n:ℝ)^(1/3:ℝ)) := by
+        rw [← Real.exp_sub]
+        congr 1
+        ring
+      _ ≤ (2*(n:ℝ)+1) * Real.exp (-(A-a) * (n:ℝ)^(1/3:ℝ)) := by
+        have hn1 : (1:ℝ) ≤ 2*(n:ℝ)+1 := by
+          linarith [Nat.cast_nonneg (α := ℝ) n]
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right hn1 (Real.exp_pos _).le
+  have hfinite : (∑' n, Q (B n)) ≠ ∞ := by
+    convert hs.tsum_ofReal_ne_top using 1
+    congr 1
+    ext n
+    exact (ofReal_measureReal (μ := Q) (s := B n)).symm
+  filter_upwards [ae_eventually_notMem hfinite] with field hfield
+  filter_upwards [hfield] with n hn
+  intro p hp
+  exact lt_of_not_ge (fun h => hn ⟨p,hp,h⟩)
+
 
 end ProbabilityTheory.BranchingRandomWalk
 

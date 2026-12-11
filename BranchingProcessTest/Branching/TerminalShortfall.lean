@@ -211,3 +211,5 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.En
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalizedWithCapacity_surviveAlong
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.measure_selectedPopulation_has_position_le
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.ae_eventually_selectedPopulation_position_gt_neg_cubic
