@@ -159,33 +159,28 @@ theorem size_le_pathGeneration_restartedWindow
 
 /-- Every selected particle contributes at least one to a nonnegative ancestral
 payoff when that payoff is at least one on each selected history. -/
-theorem size_le_sum_pathGeneration_of_pathPayoff_ge_one
+theorem card_le_sum_pathGeneration_of_pathPayoff_ge_one
     {Root α Mark : Type*} [Countable α] [MeasurableSpace Mark]
     [MeasurableSpace (RootIndexed.TreeNode Root α)]
     (Q : RootIndexed.CausalPopulation (RootIndexed.StepField Root α Mark) Root α Mark
       (RootIndexed.stepFiltration (Root := Root) (α := α) (X := Mark)) id)
-    (hfinite : Q.FiniteSlices) (roots : Finset Root) (φ : Potential Mark) (n : ℕ)
+    (roots : Finset Root) (φ : Potential Mark) (n : ℕ)
     (initialPosition : Root → ℝ) (field : RootIndexed.StepField Root α Mark)
+    (particles : Finset (RootIndexed.TreeNode Root α))
+    (hselected : ∀ q ∈ particles, q ∈ Q n field)
     (F : (Fin (n + 1) → ℝ) → ENNReal)
-    (hroot : ∀ q ∈ Q n field, q.1 ∈ roots)
-    (hpath : ∀ q ∈ Q n field,
+    (hroot : ∀ q ∈ particles, q.1 ∈ roots)
+    (hpath : ∀ q ∈ particles,
       1 ≤ F (pathHistory φ n (initialPosition q.1) (field q.1) q.2)) :
-    Q.size n field ≤ ∑ r ∈ roots,
+    (particles.card : ENNReal) ≤ ∑ r ∈ roots,
       pathGeneration φ n F (initialPosition r) (field r) := by
   classical
-  let particles := hfinite.toFinset n field
-  have hsize : Q.size n field = (particles.card : ENNReal) := by
-    rw [RootIndexed.CausalPopulation.size]
-    have hparticles : (↑particles : Set (RootIndexed.TreeNode Root α)) =
-        Q n field := hfinite.coe_toFinset n field
-    rw [← hparticles]
-    simp
   have hcard : particles.card = ∑ r ∈ roots,
       (particles.filter fun q => q.1 = r).card := by
     apply Finset.card_eq_sum_card_fiberwise
     intro q hq
-    exact hroot q ((hfinite.mem_toFinset n field q).mp hq)
-  rw [hsize, hcard, Nat.cast_sum]
+    exact hroot q hq
+  rw [hcard, Nat.cast_sum]
   apply Finset.sum_le_sum
   intro r hr
   let fiber := particles.filter fun q => q.1 = r
@@ -211,13 +206,13 @@ theorem size_le_sum_pathGeneration_of_pathPayoff_ge_one
       have hqParticles : q ∈ particles := (Finset.mem_filter.mp hq).1
       have hqroot : q.1 = r := (Finset.mem_filter.mp hq).2
       have hqP : q ∈ Q n field :=
-        (hfinite.mem_toFinset n field q).mp hqParticles
+        hselected q hqParticles
       have hqdepth : q.2.length = n := Q.depth n field q hqP
       have hqsurvive : surviveAlong (field r) [] u := by
         have := Q.surviveAlong_of_mem hqP
         simpa [hqroot, ← hqu] using this
       have htest : 1 ≤ F (pathHistory φ n (initialPosition r) (field r) u) := by
-        simpa [hqroot, ← hqu] using hpath q hqP
+        simpa [hqroot, ← hqu] using hpath q hqParticles
       rw [pathGenerationTerm, Set.indicator_of_mem]
       · exact htest
       · exact ⟨by simpa [← hqu] using hqdepth, hqsurvive⟩
@@ -227,6 +222,34 @@ theorem size_le_sum_pathGeneration_of_pathPayoff_ge_one
           (field r) := sum_le_tsum addresses
     _ = pathGeneration φ n
         F (initialPosition r) (field r) := rfl
+
+/-- The full selected generation contributes at least one on each selected history. -/
+theorem size_le_sum_pathGeneration_of_pathPayoff_ge_one
+    {Root α Mark : Type*} [Countable α] [MeasurableSpace Mark]
+    [MeasurableSpace (RootIndexed.TreeNode Root α)]
+    (Q : RootIndexed.CausalPopulation (RootIndexed.StepField Root α Mark) Root α Mark
+      (RootIndexed.stepFiltration (Root := Root) (α := α) (X := Mark)) id)
+    (hfinite : Q.FiniteSlices) (roots : Finset Root) (φ : Potential Mark) (n : ℕ)
+    (initialPosition : Root → ℝ) (field : RootIndexed.StepField Root α Mark)
+    (F : (Fin (n + 1) → ℝ) → ENNReal)
+    (hroot : ∀ q ∈ Q n field, q.1 ∈ roots)
+    (hpath : ∀ q ∈ Q n field,
+      1 ≤ F (pathHistory φ n (initialPosition q.1) (field q.1) q.2)) :
+    Q.size n field ≤ ∑ r ∈ roots,
+      pathGeneration φ n F (initialPosition r) (field r) := by
+  classical
+  let particles := hfinite.toFinset n field
+  have hsize : Q.size n field = (particles.card : ENNReal) := by
+    rw [RootIndexed.CausalPopulation.size]
+    have hparticles : (↑particles : Set (RootIndexed.TreeNode Root α)) =
+        Q n field := hfinite.coe_toFinset n field
+    rw [← hparticles]
+    simp
+  rw [hsize]
+  exact card_le_sum_pathGeneration_of_pathPayoff_ge_one Q roots φ n initialPosition field
+    particles (fun q hq => (hfinite.mem_toFinset n field q).mp hq) F
+    (fun q hq => hroot q ((hfinite.mem_toFinset n field q).mp hq))
+    (fun q hq => hpath q ((hfinite.mem_toFinset n field q).mp hq))
 
 /-- With finitely many initial roots, the selected generation size is bounded
 by the sum of the unrestricted path observables rooted at those labels. -/
