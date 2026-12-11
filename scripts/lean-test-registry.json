@@ -2699,6 +2699,7 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_closedCorridorCount_le_exp_mul_prefix",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.eventually_spinePrefixProbability_le_exp_at_cubic_scale",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.eventually_crossing_and_corridorCount_le_exp_at_cubic_scale",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.eventually_corridorTerminalCount_le_exp_at_cubic_scale",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.measure_rootUnion_and_countOverload_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.eventually_measure_forestCorridorOverload_le_exp_at_cubic_scale",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.size_le_sum_pathGeneration_of_pathPayoff_ge_one",
@@ -3066,6 +3067,7 @@
         "BranchProc.ProbabilityTheory.BranchingProcess.State.markedPathCount_mono_set",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.eventually_spineIntervalProbability_le_exp_at_cubic_scale",
         "BranchProc.Skorokhod.PathClass.StepCorridor.exists_nested_corridor_for_small_roots",
+        "BranchProc.Skorokhod.PathClass.StepCorridor.exists_enclosing_corridor_for_large_roots",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_eventually_small_root_nested_marked_count"
       ]
     },

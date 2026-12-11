@@ -256,4 +256,87 @@ theorem exists_nested_corridor_for_small_roots (h : C(unitInterval, ℝ))
       mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by nlinarith [t.property.2])) (by positivity)
     linarith
 
+/-- Widening a prescribed positive capacity curve gives an enclosing balanced corridor. -/
+theorem exists_enclosing_corridor_for_large_roots (h : C(unitInterval, ℝ))
+    (hh : ∀ t, 0 < h t) {c η : ℝ} (hc : 0 ≤ c) (hη : 0 < η) :
+    ∃ ε : ℝ, 0 < ε ∧ ε ≤ 4 ∧ (∀ t, ε < h t) ∧ 4*ε < η ∧
+      ∃ lower upper : C(unitInterval, ℝ),
+      (∀ t, lower t < upper t) ∧
+      lower 0 = -h 0-3*ε ∧ upper 0 = ε ∧
+      (∀ t : unitInterval, lower t = -h 0-3*ε + c *
+        (∫ s in (0:ℝ)..(t:ℝ), continuousBoundaryDensity 2 lower upper
+          (Set.projIcc 0 1 zero_le_one s))) ∧
+      (∀ t : unitInterval, -h 0 + ε + h t +
+        c*(∫ s in (0:ℝ)..(t:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) ≤ upper t) ∧
+      (∀ t : unitInterval, -h 0-η +
+        c*(∫ s in (0:ℝ)..(t:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) < lower t) := by
+  obtain ⟨m,K,e,hm,hK,he,hKc,hsmall,h3e,hηsmall,hhm⟩ :=
+    exists_small_nested_integrated_corridor_parameters h hh hc (show 0 < min η 1 by positivity)
+  let ε := e/2
+  have hε : 0 < ε := by dsimp [ε]; positivity
+  have hemp : 1 ≤ Real.exp K := Real.one_le_exp hK.le
+  have hηsmall' : 4*ε*Real.exp K < η := by
+    dsimp [ε]
+    have hh := hηsmall.trans_le (min_le_left η 1)
+    linarith
+  have he1 : 4*ε*Real.exp K < 1 := by
+    dsimp [ε]
+    have hh := hηsmall.trans_le (min_le_right η 1)
+    linarith
+  have hεm : ε < m := by
+    have hp := mul_le_mul_of_nonneg_left hemp (show 0 ≤ 2*e by positivity)
+    dsimp [ε]
+    linarith
+  have hεη : 4*ε < η := by linarith [mul_le_mul_of_nonneg_left hemp (show 0 ≤ 4*ε by positivity)]
+  let w : C(unitInterval, ℝ) := ⟨fun t => h t + (4*ε)*Real.exp (K*(t:ℝ)),
+    h.continuous.add (continuous_const.mul (Real.continuous_exp.comp
+      (continuous_const.mul continuous_subtype_val)))⟩
+  have hwm (t : unitInterval) : m ≤ w t := by
+    change m ≤ h t + (4*ε)*Real.exp (K*(t:ℝ))
+    linarith [hhm t,mul_nonneg (show 0 ≤ 4*ε by positivity) (Real.exp_nonneg (K*(t:ℝ)))]
+  have hw (t : unitInterval) : 0 < w t := hm.trans_le (hwm t)
+  obtain ⟨l,u,hlu,hwid,hl0,hu0,hbal⟩ :=
+    exists_integrated_corridorBounds w hw (-h 0-3*ε) c
+  have hdiff (t : unitInterval) : c*((∫ s in (0:ℝ)..(t:ℝ),
+      h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) -
+      (∫ s in (0:ℝ)..(t:ℝ),
+      continuousBoundaryDensity 2 l u (Set.projIcc 0 1 zero_le_one s))) ≤
+      (4*ε)*Real.exp (K*t)-(4*ε) := by
+    have he := unitInterval_integrated_exp_width_perturbation_le w hm hc hK hKc
+      (show 0 ≤ 4*ε by positivity) (by dsimp [ε]; linarith) hwm t
+    have hL : (∫ s in (0:ℝ)..(t:ℝ), (w (Set.projIcc 0 1 zero_le_one s) -
+        (4*ε)*Real.exp (K*((Set.projIcc 0 1 zero_le_one s : unitInterval):ℝ)))^(-(2:ℝ))) =
+      ∫ s in (0:ℝ)..(t:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)) := by
+      apply intervalIntegral.integral_congr
+      intro s _
+      change (h _ + (4*ε)*Real.exp (K*((Set.projIcc 0 1 zero_le_one s : unitInterval):ℝ)) -
+        (4*ε)*Real.exp (K*((Set.projIcc 0 1 zero_le_one s : unitInterval):ℝ)))^(-(2:ℝ)) = _
+      rw [add_sub_cancel_right]
+    have hR : (∫ s in (0:ℝ)..(t:ℝ), continuousBoundaryDensity 2 l u
+          (Set.projIcc 0 1 zero_le_one s)) =
+      ∫ s in (0:ℝ)..(t:ℝ), w (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)) := by
+      apply intervalIntegral.integral_congr
+      intro s _
+      change (u (Set.projIcc 0 1 zero_le_one s)-l (Set.projIcc 0 1 zero_le_one s))^(-(2:ℝ)) = _
+      rw [hwid]
+    rw [hL,← hR] at he
+    exact he
+  refine ⟨ε,hε,by linarith [mul_le_mul_of_nonneg_left hemp (show 0 ≤ 4*ε by positivity)],fun t => hεm.trans_le (hhm t),hεη,l,u,hlu,hl0,?_,hbal,?_,?_⟩
+  · rw [hu0]
+    change -h 0-3*ε + (h 0 + (4*ε)*Real.exp (K*(0:ℝ))) = ε
+    simp
+    ring
+  · intro t
+    have hd := hdiff t
+    have hl := hbal t
+    have hu := hwid t
+    change u t - l t = h t + (4*ε)*Real.exp (K*(t:ℝ)) at hu
+    linarith
+  · intro t
+    have hd := hdiff t
+    have hl := hbal t
+    have hbound : 4*ε*Real.exp (K*(t:ℝ)) ≤ 4*ε*Real.exp K :=
+      mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by nlinarith [t.property.2])) (by positivity)
+    linarith
+
 end BranchProc.Skorokhod.PathClass.StepCorridor

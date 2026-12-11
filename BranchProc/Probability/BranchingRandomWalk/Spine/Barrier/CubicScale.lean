@@ -198,6 +198,62 @@ theorem eventually_crossing_and_corridorCount_le_exp_at_cubic_scale
       linarith [hl k hk]
     nlinarith [mul_le_mul_of_nonneg_left hcalc ha]
 
+/-- The cubic-scale corridor first moment with a separate terminal position cutoff. -/
+theorem eventually_corridorTerminalCount_le_exp_at_cubic_scale
+    {ι X : Type*} [Countable ι] [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ι X)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw φ (-1) μ = 0)
+    (hvar : 0 < ∫ x, x ^ 2 ∂tiltedPotentialLaw φ (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^ 2) / 8))
+    (lower upper : C(unitInterval, ℝ)) (hw : ∀ t, lower t < upper t)
+    {η : ℝ} (hη : 0 < η) :
+    ∀ᶠ n : ℕ in atTop, ∀ k ≤ n, ∀ x : ℝ,
+      let a := (n:ℝ)^(1/3:ℝ)
+      let l := fun j : ℕ => a * lower (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n))
+      let u := fun j : ℕ => a * upper (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n))
+      (∫⁻ ω, pathGeneration φ k
+        ({p : Fin (k+1) → ℝ | (∀ j : Fin (k+1), l j ≤ p j ∧ p j ≤ u j) ∧
+          p (Fin.last k) ≤ a*x}.indicator (fun _ => (1 : ℝ≥0∞))) 0 ω ∂offspringFieldLaw μ) ≤
+        ENNReal.ofReal (Real.exp (a*(x - Real.pi^2/2 *
+          (∫ s in (0:ℝ)..((k:ℝ)/n), continuousBoundaryDensity 2 lower upper
+            (Set.projIcc 0 1 zero_le_one s)) *
+          (∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ) + η))) := by
+  filter_upwards [eventually_spinePrefixProbability_le_exp_at_cubic_scale φ μ hboundary hcenter
+    hvar hEscape lower upper hw hη] with n hn
+  intro k hk x
+  dsimp only
+  let a := (n:ℝ)^(1/3:ℝ)
+  let l := fun j : ℕ => a*lower (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n))
+  let u := fun j : ℕ => a*upper (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n))
+  let G : Set (Fin (k+1) → ℝ) := {p | (∀ j : Fin (k+1), l j ≤ p j ∧ p j ≤ u j) ∧
+      p (Fin.last k) ≤ a*x}
+  have hbase : MeasurableSet {p : Fin (k+1) → ℝ | ∀ j : Fin (k+1), l j ≤ p j ∧ p j ≤ u j} := by
+    simpa only [Set.ofPred_forall, Set.ofPred_and] using
+      MeasurableSet.iInter fun j : Fin (k+1) =>
+        (measurableSet_le measurable_const (measurable_pi_apply j)).inter
+          (measurableSet_le (measurable_pi_apply j) measurable_const)
+  have hG : MeasurableSet G :=
+    hbase.inter (measurableSet_le (measurable_pi_apply (Fin.last k)) measurable_const)
+  have ht : ∀ p ∈ G, p ⟨k, Nat.lt_succ_self k⟩ ≤ a*x := by
+    intro p hp
+    exact hp.2
+  refine (lintegral_pathGeneration_le_exp_mul_spineProbability φ μ hboundary k 0 (a*x)
+    G hG ht).trans ?_
+  have hprob := hn k hk 0
+  have hle := (measure_mono (fun _ hm => (show _ ∧ _ from hm).1) :
+      tiltedIncrementFieldLaw φ μ {increment | history k 0 increment ∈ G} ≤
+      tiltedIncrementFieldLaw φ μ {increment | ∀ j : Fin (k+1),
+        l j ≤ history k 0 increment j ∧ history k 0 increment j ≤ u j}).trans hprob
+  refine (mul_le_mul_right hle _).trans ?_
+  rw [← ENNReal.ofReal_mul (Real.exp_nonneg _), ← Real.exp_add]
+  apply ENNReal.ofReal_le_ofReal
+  apply Real.exp_le_exp.mpr
+  dsimp [a]
+  ring_nf
+  rfl
+
 end ProbabilityTheory.BranchingRandomWalk.Spine
 
 end
