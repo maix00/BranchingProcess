@@ -366,6 +366,51 @@ theorem selectedPopulationTotalized_depth
 
 /-- Totalized selection never introduces a root outside its finite initial
 root set, even on a raw field where admissibility fails. -/
+theorem selectedPopulationTotalizedWithCapacity_root_mem
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
+    [AddCommMonoid Position]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (φ : Position → Value)
+    (n : ℕ) (ω : RootIndexed.StepField Root α Mark)
+    (p : RootIndexed.TreeNode Root α)
+    (hp : p ∈ selectedPopulationTotalizedWithCapacity capacity roots initial d φ n ω) :
+    p.1 ∈ roots := by
+  induction n generalizing p with
+  | zero =>
+      change p ∈ initialPopulation roots at hp
+      rw [initialPopulation, Finset.mem_map] at hp
+      obtain ⟨r, hr, rfl⟩ := hp
+      exact hr
+  | succ n ih =>
+      have hchild := selectedPopulationTotalizedWithCapacity_succ_subset
+        capacity roots initial d φ n ω hp
+      obtain ⟨q, hq, hqdepth, i, hi, rfl⟩ :=
+        (Combinatorics.Branching.Population.mem_childrenAtGeneration_iff n
+          (selectedPopulationTotalizedWithCapacity capacity roots initial d φ n ω) ω p).mp hchild
+      exact ih q hq
+
+/-- Every selected vertex has a surviving ancestral path. -/
+theorem selectedPopulationTotalizedWithCapacity_surviveAlong
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
+    [AddCommMonoid Position]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (φ : Position → Value)
+    (n : ℕ) (ω : RootIndexed.StepField Root α Mark) (p : RootIndexed.TreeNode Root α)
+    (hp : p ∈ selectedPopulationTotalizedWithCapacity capacity roots initial d φ n ω) :
+    surviveAlong (ω p.1) [] p.2 := by
+  induction n generalizing p with
+  | zero =>
+      obtain ⟨r, _, rfl⟩ := mem_initialPopulation_iff.mp hp
+      exact surviveAlong_nil _ []
+  | succ n ih =>
+      have hc := selectedPopulationTotalizedWithCapacity_succ_subset capacity roots initial d φ n ω hp
+      obtain ⟨q, hq, _, i, hi, rfl⟩ :=
+        (Combinatorics.Branching.Population.mem_childrenAtGeneration_iff n
+          (selectedPopulationTotalizedWithCapacity capacity roots initial d φ n ω) ω p).mp hc
+      exact (surviveAlong_append_singleton (ω q.1) [] q.2 i).2 ⟨ih q hq, hi⟩
+
 theorem selectedPopulationTotalized_root_mem
     [DecidableEq (RootIndexed.TreeNode Root α)]
     [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
@@ -375,20 +420,8 @@ theorem selectedPopulationTotalized_root_mem
     (n : ℕ) (ω : RootIndexed.StepField Root α Mark)
     (p : RootIndexed.TreeNode Root α)
     (hp : p ∈ selectedPopulationTotalized N roots initial d φ n ω) :
-    p.1 ∈ roots := by
-  induction n generalizing p with
-  | zero =>
-      change p ∈ initialPopulation roots at hp
-      rw [initialPopulation, Finset.mem_map] at hp
-      obtain ⟨r, hr, rfl⟩ := hp
-      exact hr
-  | succ n ih =>
-      have hchild := selectedPopulationTotalized_succ_subset
-        N roots initial d φ n ω hp
-      obtain ⟨q, hq, hqdepth, i, hi, rfl⟩ :=
-        (Combinatorics.Branching.Population.mem_childrenAtGeneration_iff n
-          (selectedPopulationTotalized N roots initial d φ n ω) ω p).mp hchild
-      exact ih q hq
+    p.1 ∈ roots :=
+  selectedPopulationTotalizedWithCapacity_root_mem (fun _ => N) roots initial d φ n ω p hp
 
 /-- Every selected vertex has a surviving ancestral path. -/
 theorem selectedPopulationTotalized_surviveAlong
@@ -399,17 +432,8 @@ theorem selectedPopulationTotalized_surviveAlong
     (d : Mark → Position) (φ : Position → Value)
     (n : ℕ) (ω : RootIndexed.StepField Root α Mark) (p : RootIndexed.TreeNode Root α)
     (hp : p ∈ selectedPopulationTotalized N roots initial d φ n ω) :
-    surviveAlong (ω p.1) [] p.2 := by
-  induction n generalizing p with
-  | zero =>
-      obtain ⟨r, _, rfl⟩ := mem_initialPopulation_iff.mp hp
-      exact surviveAlong_nil _ []
-  | succ n ih =>
-      have hc := selectedPopulationTotalized_succ_subset N roots initial d φ n ω hp
-      obtain ⟨q, hq, _, i, hi, rfl⟩ :=
-        (Combinatorics.Branching.Population.mem_childrenAtGeneration_iff n
-          (selectedPopulationTotalized N roots initial d φ n ω) ω p).mp hc
-      exact (surviveAlong_append_singleton (ω q.1) [] q.2 i).2 ⟨ih q hq, hi⟩
+    surviveAlong (ω p.1) [] p.2 :=
+  selectedPopulationTotalizedWithCapacity_surviveAlong (fun _ => N) roots initial d φ n ω p hp
 
 theorem selectedPopulationTotalized_adapted
     [MeasurableSpace (RootIndexed.TreeNode Root α)]

@@ -7,6 +7,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Se
 public import BranchProc.Analysis.Asymptotics.Sequence.ContractingIncrement
 public import BranchProc.Analysis.Asymptotics.Power.CubicProfile
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.PopulationGrowth
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.PositiveMoment.Basic
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.guardedSelected_filter_eq
 #print axioms BranchProc.MeasureTheory.tendsto_measure_zero_of_ae_eventually_notMem
@@ -204,3 +205,9 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.La
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.ae_eventually_selectedPopulation_success_of_rootCount
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.ae_eventually_selectedPopulation_success_of_polynomial_tail
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalizedWithCapacity_root_mem
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalizedWithCapacity_surviveAlong
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.measure_selectedPopulation_has_position_le
