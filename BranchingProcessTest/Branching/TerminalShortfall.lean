@@ -213,3 +213,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.En
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.measure_selectedPopulation_has_position_le
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.ae_eventually_selectedPopulation_position_gt_neg_cubic
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.ae_eventually_terminal_extreme_of_polynomial_tail
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.ae_terminal_extreme_unbounded_of_polynomial_tail
