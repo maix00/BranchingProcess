@@ -6,6 +6,7 @@ Authors: WANG Yiyang
 
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.MeasureTheory.Measure.Sum
 public import Mathlib.MeasureTheory.Measure.Basic
@@ -63,6 +64,57 @@ theorem terminalCapacity_le_of_truncatedGrowth
       exact hm.trans (mul_le_mul_of_nonneg_left (hstep j hj') hp)
   simpa using h k le_rfl
 
+
+
+/-- If a positive population eventually grows at a fixed rate up to capacity,
+and the capacity grows more slowly, then every sufficiently late generation
+fills the capacity. -/
+theorem eventually_capacity_le_of_truncatedGrowth
+    (r s : ℝ) (hs : 0 ≤ s) (hsr : s < r) (C L : ℕ → ℝ)
+    (hC : ∀ n, 0 ≤ C n)
+    (hL : ∀ᶠ n in atTop, 0 < L n)
+    (hstep : ∀ᶠ n in atTop, min (C (n+1)) (r * L n) ≤ L (n+1))
+    (hgrowth : ∀ᶠ n in atTop, C (n+1) ≤ s * C n) :
+    ∀ᶠ n in atTop, C n ≤ L n := by
+  have hr : 0 < r := hs.trans_lt hsr
+  obtain ⟨N,hN⟩ := eventually_atTop.mp (hL.and (hstep.and hgrowth))
+  have hL0 := (hN N le_rfl).1
+  have hsuf (j k : ℕ) : C (N+j+k) ≤ s^k * C (N+j) := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      calc
+        _ ≤ s * C (N+j+k) := (hN _ (by omega)).2.2
+        _ ≤ s * (s^k*C (N+j)) := mul_le_mul_of_nonneg_left ih hs
+        _ = _ := by rw [pow_succ]; ring
+  have heq (j k : ℕ) (hj : j ≤ k) : C (N+k) ≤ r^(k-j) * C (N+j) := by
+    have h := hsuf j (k-j)
+    rw [show N+j+(k-j)=N+k by omega] at h
+    exact h.trans (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hs hsr.le _) (hC _))
+  have hlim : Tendsto (fun k : ℕ => (s/r)^k * C N) atTop (𝓝 0) := by
+    have hratio : s/r < 1 := (div_lt_one hr).mpr hsr
+    have hnonneg : 0 ≤ s/r := div_nonneg hs hr.le
+    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hnonneg hratio).mul_const (C N)
+  have hstart : ∀ᶠ k in atTop, C (N+k) ≤ r^k * L N := by
+    filter_upwards [(tendsto_order.1 hlim).2 _ hL0] with k hk
+    have h := hsuf 0 k
+    simp only [add_zero] at h
+    refine h.trans ?_
+    have hk' : s^k * C N ≤ r^k * L N := by
+      rw [div_pow,div_mul_eq_mul_div] at hk
+      exact le_of_lt ((div_lt_iff₀ (pow_pos hr _)).mp hk) |>.trans_eq (mul_comm _ _)
+    exact hk'
+  obtain ⟨K,hK⟩ := eventually_atTop.mp hstart
+  refine eventually_atTop.mpr ⟨N+K,?_⟩
+  intro n hn
+  let k := n-N
+  have hn' : n=N+k := by dsimp [k]; omega
+  rw [hn']
+  apply terminalCapacity_le_of_truncatedGrowth r hr.le (fun j => C (N+j)) (fun j => L (N+j)) k
+  · intro j hj
+    simpa only [Nat.add_assoc] using (hN (N+j) (by omega)).2.1
+  · simpa using hK k (by dsimp [k]; omega)
+  · exact fun j hj => heq j k hj
 
 
 /-- A strict multiplicative envelope for real capacities survives flooring

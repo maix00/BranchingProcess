@@ -641,7 +641,7 @@ theorem summable_terminal_growth_failure_bound
       rw [mul_assoc]
       exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (by linarith [Nat.cast_nonneg (α:=ℝ) n]) (Real.exp_nonneg _)) (by positivity)
 
-theorem ae_eventually_terminal_control_of_summable_threshold_failure
+theorem tsum_measure_terminal_control_failure_ne_top_of_summable_threshold_failure
     {Root : Type*} [Countable Root] [MeasurableSpace Root] [MeasurableSingletonClass Root]
     [LinearOrder (RootIndexed.TreeNode Root ℕ)]
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
@@ -662,10 +662,10 @@ theorem ae_eventually_terminal_control_of_summable_threshold_failure
     (hsmall : Summable (fun n : ℕ => (RootIndexed.stepFieldLaw (Root:=Root) μ).real
       {ω | ((selectedPopulationTotalizedWithCapacity (C n) (roots n) (initial n) id id (m n+1) ω).filter
         (fun p => RootIndexed.position (initial n) id ω p.1 p.2 ≤ b n)).card < L n})) :
-    ∀ᵐ ω ∂RootIndexed.stepFieldLaw (Root:=Root) μ, ∀ᶠ n : ℕ in atTop,
-      C n (m n+1+k n) ≤ (selectedPopulationTotalizedWithCapacity (C n) (roots n) (initial n) id id (m n+1+k n) ω).card ∧
-      ∀ p ∈ selectedPopulationTotalizedWithCapacity (C n) (roots n) (initial n) id id (m n+1+k n) ω,
-        RootIndexed.position (initial n) id ω p.1 p.2 ≤ b n + M*(k n:ℝ) := by
+    (∑' n : ℕ, (RootIndexed.stepFieldLaw (Root:=Root) μ)
+      {ω | (selectedPopulationTotalizedWithCapacity (C n) (roots n) (initial n) id id (m n+1+k n) ω).card < C n (m n+1+k n) ∨
+        ∃ q ∈ selectedPopulationTotalizedWithCapacity (C n) (roots n) (initial n) id id (m n+1+k n) ω,
+          b n + M*(k n:ℝ) < RootIndexed.position (initial n) id ω q.1 q.2}) ≠ ∞ := by
   classical
   let Q := RootIndexed.stepFieldLaw (Root:=Root) μ
   let E : ℕ → Set (RootIndexed.StepField Root ℕ ℝ) := fun n =>
@@ -703,9 +703,39 @@ theorem ae_eventually_terminal_control_of_summable_threshold_failure
     congr 1
     ext n
     exact (ofReal_measureReal (μ := Q) (s := B n)).symm
+  exact hfinite
+
+
+theorem ae_eventually_terminal_control_of_summable_threshold_failure
+    {Root : Type*} [Countable Root] [MeasurableSpace Root] [MeasurableSingletonClass Root]
+    [LinearOrder (RootIndexed.TreeNode Root ℕ)]
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hlf : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
+    (S : Step.FiniteSelection ℕ ℝ) (hS : Measurable S.select)
+    (hbound : S.IsBoundedBy 2)
+    (M : ℝ) (hedge : ∀ ξ i, i ∈ S ξ → value' ξ i ≤ M)
+    (C : ℕ → ℕ → ℕ) (roots : ℕ → Finset Root) (initial : ℕ → Root → ℝ)
+    (m k L : ℕ → ℕ) (b : ℕ → ℝ) (rate δ : ℝ) (hδ : 0 < δ)
+    (hrate : rate < ∫ ξ, ((S ξ).card : ℝ) ∂μ) (hr : 1 ≤ rate)
+    (hk : ∀ᶠ n : ℕ in atTop, k n ≤ n)
+    (hL : ∀ᶠ n : ℕ in atTop, Real.exp (δ*(n:ℝ)^(1/3:ℝ))/2 ≤ (L n:ℝ))
+    (hgeo : ∀ᶠ n : ℕ in atTop,
+      (roots n).card ≤ C n 0 ∧ 0 < k n ∧ 0 < L n ∧
+      (∀ j ≤ k n, L n ≤ C n (m n+1+j)) ∧
+      (C n (m n+1+k n):ℝ) ≤ rate^(k n)*L n ∧
+      ∀ j ≤ k n, (C n (m n+1+k n):ℝ) ≤ rate^(k n-j)*(C n (m n+1+j):ℝ))
+    (hsmall : Summable (fun n : ℕ => (RootIndexed.stepFieldLaw (Root:=Root) μ).real
+      {ω | ((selectedPopulationTotalizedWithCapacity (C n) (roots n) (initial n) id id (m n+1) ω).filter
+        (fun p => RootIndexed.position (initial n) id ω p.1 p.2 ≤ b n)).card < L n})) :
+    ∀ᵐ ω ∂RootIndexed.stepFieldLaw (Root:=Root) μ, ∀ᶠ n : ℕ in atTop,
+      C n (m n+1+k n) ≤ (selectedPopulationTotalizedWithCapacity (C n) (roots n) (initial n) id id (m n+1+k n) ω).card ∧
+      ∀ p ∈ selectedPopulationTotalizedWithCapacity (C n) (roots n) (initial n) id id (m n+1+k n) ω,
+        RootIndexed.position (initial n) id ω p.1 p.2 ≤ b n + M*(k n:ℝ) := by
+  have hfinite := tsum_measure_terminal_control_failure_ne_top_of_summable_threshold_failure
+    μ hlf S hS hbound M hedge C roots initial m k L b rate δ hδ hrate hr hk hL hgeo hsmall
   filter_upwards [ae_eventually_notMem hfinite] with ω hω
   filter_upwards [hω] with n hn
-  simpa only [B,Set.mem_ofPred_eq,not_or,not_lt,not_exists,not_and] using hn
+  simpa only [Set.mem_ofPred_eq,not_or,not_lt,not_exists,not_and] using hn
 
 /-- A vanishing intermediate shortfall and summable growth errors imply vanishing terminal failure. -/
 theorem tendsto_terminal_control_failure_of_threshold_shortfall

@@ -10,6 +10,7 @@ public import BranchProc.Algebra.Order.BigOperators.WeightedSum
 public import BranchProc.Algebra.Order.Monoid.Recurrence
 public import BranchProc.Algebra.PowerSeries.Exponential
 public import BranchProc.Analysis.Asymptotics.Power.CubicProfile
+public import BranchProc.Analysis.Asymptotics.Power.CriticalRateCapacity
 public import BranchProc.Analysis.Asymptotics.Power.ENNRealRatio
 public import BranchProc.Analysis.Asymptotics.Power.FloorProduct
 public import BranchProc.Analysis.Asymptotics.Power.PolynomialExponential

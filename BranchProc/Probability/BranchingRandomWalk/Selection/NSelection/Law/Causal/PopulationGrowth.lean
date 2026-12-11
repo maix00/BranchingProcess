@@ -12,6 +12,8 @@ public import BranchProc.Probability.BranchingProcess.Offspring.Count
 public import BranchProc.Combinatorics.BranchingWalk.Step.Selection.Slot
 public import BranchProc.Combinatorics.UlamHarris.Order
 public import Mathlib.Probability.StrongLaw
+public import BranchProc.Analysis.Asymptotics.Power.CriticalRateCapacity
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.TerminalEnvelope
 import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
@@ -28,6 +30,7 @@ clipped by the capacity, without moment conditions on the total child count.
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
+open BranchProc.Asymptotics
 open BranchProc.Combinatorics.Branching BranchProc.Combinatorics.UlamHarris
 open scoped Classical ENNReal Topology
 
@@ -380,6 +383,59 @@ theorem ae_eventually_selectedPopulation_succ_growth
     dsimp [L]
     exact Nat.floor_le_of_le (by simpa [q,f] using hlargeω)
   exact le_of_not_gt fun hfail => hbadω ⟨hLω,hfail⟩
+
+
+/-- The actual one-root critical-rate population fills its rounded capacity
+eventually almost surely under nonextinction and supercriticality. -/
+theorem ae_eventually_selectedPopulation_criticalRate_capacity
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ] (a : ℝ) (ha : 0 < a)
+    (hfinite : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
+    (hnonempty : μ nonemptySupport = 1)
+    (hsuper : 1 < ∫⁻ ξ, (ξ.childCount : ℝ≥0∞) ∂μ) :
+    ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ),
+      ∀ᶠ n : ℕ in atTop,
+      (selectedPopulationTotalizedWithCapacity (criticalRateCapacity a) {0}
+        (fun _ => (0 : ℝ)) id id n ω).card = criticalRateCapacity a n := by
+  classical
+  let P := RootIndexed.stepFieldLaw (Root := ℕ) μ
+  let C := criticalRateCapacity a
+  let q : ℝ := (μ {ξ | 2 ≤ ξ.childCount}).toReal
+  have hsplit : 0 < μ {ξ | 2 ≤ ξ.childCount} :=
+    BranchProc.ProbabilityTheory.BranchingProcess.Offspring.measure_pos_childCount_ge_two_of_expectedChildCount_gt_one μ hsuper
+  have hq : 0 < q := ENNReal.toReal_pos hsplit.ne' (measure_ne_top _ _)
+  have hC (n : ℕ) : 0 < C n := criticalRateCapacity_pos a ha.le n
+  have hlarg := eventually_nat_le_criticalRateCapacity a ha
+  have hfiniteμ : μ {ξ | ξ.IsLeftLocallyFinite} = 1 :=
+    by simpa using (ae_mem_iff_measure_eq (Step.measurableSet_isLeftLocallyFinite (ι := ℕ)).nullMeasurableSet).mp hfinite
+  have hf := RootIndexed.stepFieldLaw_ae_all_of_measure_one (Root := ℕ)
+    (Step.measurableSet_isLeftLocallyFinite (ι := ℕ)) μ hfiniteμ
+  have he := RootIndexed.stepFieldLaw_ae_all_of_measure_one (Root := ℕ)
+    nonemptySupport_measurable μ hnonempty
+  have hlf : ∀ᵐ ω ∂P, ∀ p : RootIndexed.TreeNode ℕ ℕ, (ω p.1 p.2).IsLeftLocallyFinite := by
+    filter_upwards [hf] with ω h p
+    exact h p.1 p.2
+  have hne : ∀ᵐ ω ∂P, ∀ p : RootIndexed.TreeNode ℕ ℕ, 1 ≤ (ω p.1 p.2).childCount := by
+    filter_upwards [he] with ω h p
+    exact Set.one_le_encard_iff_nonempty.mpr (h p.1 p.2)
+  have hg := ae_eventually_selectedPopulation_succ_growth μ C {0} (fun _ => 0)
+    (Finset.singleton_nonempty _) hC hlarg hlf hne hsplit
+  have hlin := ae_eventually_selectedPopulation_card_ge_linear μ C {0} (fun _ => 0)
+    (Finset.singleton_nonempty _) hC hlarg hlf hne hsplit
+  filter_upwards [hg,hlin] with ω hω hlinω
+  let L n := (selectedPopulationTotalizedWithCapacity C ({0}:Finset ℕ)
+        (fun _ => (0:ℝ)) id id n ω).card
+  have hLpos : ∀ᶠ n : ℕ in atTop, 0 < (L n:ℝ) := by
+    filter_upwards [hlinω,eventually_gt_atTop (0:ℕ)] with n hn hnpos
+    have hnR : 0 < (n:ℝ) := by exact_mod_cast hnpos
+    exact (show 0 < (n:ℝ)*q/4 by positivity).trans_le hn
+  have hfill := eventually_capacity_le_of_truncatedGrowth (1+q/4) (1+q/8)
+    (by positivity) (by linarith) (fun n => (C n:ℝ)) (fun n => (L n:ℝ))
+    (fun _ => by positivity) hLpos hω
+    (eventually_criticalRateCapacity_succ_le a (1+q/8) ha (by linarith))
+  filter_upwards [hfill] with n hn
+  have hupper : L n ≤ C n := selectedPopulationTotalizedWithCapacity_card_le C {0} (fun _ => 0)
+      id id (by simp [C,criticalRateCapacity]) n ω
+  exact Nat.le_antisymm hupper (by exact_mod_cast hn)
 
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
