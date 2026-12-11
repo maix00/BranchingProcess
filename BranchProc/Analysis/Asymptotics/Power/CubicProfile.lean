@@ -7,6 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Topology.ContinuousMap.Interval
 public import Mathlib.Topology.UnitInterval
 open Filter MeasureTheory
@@ -37,22 +38,22 @@ theorem shiftedCubicProfile_pos (b ε : ℝ) (hb : 0 < b) (hε : 0 < ε) :
   intro t
   exact mul_pos hb (Real.rpow_pos_of_pos (by linarith [t.2.1]) _)
 
-theorem shiftedCubicProfile_terminal_linear (b ε : ℝ) (hb : 0 < b) (hε : 0 < ε) :
-    ∀ t : unitInterval, shiftedCubicProfile b ε 1-shiftedCubicProfile b ε t ≤
-      (b/(ε^(1/3:ℝ))^2)*(1-(t:ℝ)) := by
-  intro t
-  let u := (1+ε)^(1/3:ℝ)
+theorem shiftedCubicProfile_sub_le_linear (b ε : ℝ) (hb : 0 < b) (hε : 0 < ε) :
+    ∀ s t : unitInterval, t ≤ s → shiftedCubicProfile b ε s-shiftedCubicProfile b ε t ≤
+      (b/(ε^(1/3:ℝ))^2)*((s:ℝ)-(t:ℝ)) := by
+  intro s t hts
+  let u := ((s:ℝ)+ε)^(1/3:ℝ)
   let v := ((t:ℝ)+ε)^(1/3:ℝ)
   let w := ε^(1/3:ℝ)
   have hw : 0 < w := Real.rpow_pos_of_pos hε _
   have hvw : w ≤ v := Real.rpow_le_rpow hε.le (by linarith [t.2.1]) (by norm_num)
-  have hvu : v ≤ u := Real.rpow_le_rpow (by linarith [t.2.1]) (by linarith [t.2.2]) (by norm_num)
+  have hvu : v ≤ u := Real.rpow_le_rpow (by linarith [t.2.1]) (by linarith [show (t:ℝ) ≤ s from hts]) (by norm_num)
   have hc (x : ℝ) (hx : 0 ≤ x) : (x^(1/3:ℝ))^3 = x := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hx]
     norm_num
-  have hcu : u^3=1+ε := hc _ (by positivity)
+  have hcu : u^3=(s:ℝ)+ε := hc _ (by linarith [s.2.1])
   have hcv : v^3=(t:ℝ)+ε := hc _ (by linarith [t.2.1])
-  have hprod : (u-v)*(u^2+u*v+v^2) = 1-(t:ℝ) := by
+  have hprod : (u-v)*(u^2+u*v+v^2) = (s:ℝ)-(t:ℝ) := by
     calc
       _ = u^3-v^3 := by ring
       _ = _ := by rw [hcu,hcv]; ring
@@ -62,12 +63,57 @@ theorem shiftedCubicProfile_terminal_linear (b ε : ℝ) (hb : 0 < b) (hε : 0 <
     nlinarith [sq_nonneg (v-w),mul_nonneg hu0 hv0,mul_nonneg (sub_nonneg.mpr hvw) hw.le]
   have hle := mul_le_mul_of_nonneg_left hfactor (sub_nonneg.mpr hvu)
   rw [hprod] at hle
-  change b*u-b*v ≤ (b/w^2)*(1-(t:ℝ))
-  have haux : u-v ≤ (1-(t:ℝ))/w^2 := (le_div_iff₀ (sq_pos_of_pos hw)).2 hle
+  change b*u-b*v ≤ (b/w^2)*((s:ℝ)-(t:ℝ))
+  have haux : u-v ≤ ((s:ℝ)-(t:ℝ))/w^2 := (le_div_iff₀ (sq_pos_of_pos hw)).2 hle
   calc
     _ = b*(u-v) := by ring
-    _ ≤ b*((1-(t:ℝ))/w^2) := mul_le_mul_of_nonneg_left haux hb.le
+    _ ≤ b*(((s:ℝ)-(t:ℝ))/w^2) := mul_le_mul_of_nonneg_left haux hb.le
     _ = _ := by ring
+
+
+theorem eventually_shiftedCubicProfile_horizon_slope (b ε c : ℝ)
+    (hb : 0 < b) (hε : 0 < ε) (hc : 0 < c) (H : ℕ → ℕ) (hH : ∀ n, H n ≤ n) :
+    ∀ᶠ n : ℕ in atTop, ∀ i < H n,
+      (n:ℝ)^(1/3:ℝ)*(shiftedCubicProfile b ε (Set.projIcc 0 1 zero_le_one ((H n:ℝ)/n))-
+        shiftedCubicProfile b ε (Set.projIcc 0 1 zero_le_one ((i:ℝ)/n))) ≤ (H n-i:ℕ)*c := by
+  let M := b/(ε^(1/3:ℝ))^2
+  have hM : 0 < M := by dsimp [M]; positivity
+  have hr : Tendsto (fun n : ℕ => (n:ℝ)^(-(2/3:ℝ))) atTop (𝓝 0) :=
+    (tendsto_rpow_neg_atTop (by norm_num : 0 < (2/3:ℝ))).comp tendsto_natCast_atTop_atTop
+  have ht := hr.const_mul M
+  simp only [mul_zero] at ht
+  filter_upwards [ht.eventually_lt_const hc,eventually_gt_atTop (0:ℕ)] with n hn hn0 i hi
+  have hnR : 0 < (n:ℝ) := by exact_mod_cast hn0
+  have hmem (k : ℕ) (hk : k ≤ n) : (k:ℝ)/n ∈ Set.Icc (0:ℝ) 1 := by
+    exact ⟨by positivity,(div_le_one hnR).mpr (by exact_mod_cast hk)⟩
+  have hproj (k : ℕ) (hk : k ≤ n) :
+      ((Set.projIcc 0 1 zero_le_one ((k:ℝ)/n):unitInterval):ℝ) = (k:ℝ)/n := by
+    simp [Set.projIcc_of_mem zero_le_one (hmem k hk)]
+  have hle : Set.projIcc 0 1 zero_le_one ((i:ℝ)/n) ≤ Set.projIcc 0 1 zero_le_one ((H n:ℝ)/n) := by
+    change ((Set.projIcc 0 1 zero_le_one ((i:ℝ)/n):unitInterval):ℝ) ≤
+      ((Set.projIcc 0 1 zero_le_one ((H n:ℝ)/n):unitInterval):ℝ)
+    rw [hproj i (hi.le.trans (hH n)),hproj (H n) (hH n)]
+    exact div_le_div_of_nonneg_right (by exact_mod_cast hi.le) hnR.le
+  have hh := shiftedCubicProfile_sub_le_linear b ε hb hε _ _ hle
+  rw [hproj i (hi.le.trans (hH n)),hproj (H n) (hH n)] at hh
+  have hp : (n:ℝ)^(1/3:ℝ)/n = (n:ℝ)^(-(2/3:ℝ)) := by
+    calc
+      _ = (n:ℝ)^(1/3:ℝ) / (n:ℝ)^(1:ℝ) := by rw [Real.rpow_one]
+      _ = _ := by rw [← Real.rpow_sub hnR]; congr 1; norm_num
+  have hc' : M*((n:ℝ)^(1/3:ℝ)/n) ≤ c := by rw [hp]; exact hn.le
+  calc
+    _ ≤ (n:ℝ)^(1/3:ℝ)*(M*((H n:ℝ)/n-(i:ℝ)/n)) :=
+      mul_le_mul_of_nonneg_left hh (by positivity)
+    _ = ((H n:ℝ)-(i:ℝ))*(M*((n:ℝ)^(1/3:ℝ)/n)) := by ring
+    _ ≤ ((H n:ℝ)-(i:ℝ))*c := mul_le_mul_of_nonneg_left hc' (sub_nonneg.mpr (by exact_mod_cast hi.le))
+    _ = (H n-i:ℕ)*c := by rw [Nat.cast_sub hi.le]
+
+
+theorem shiftedCubicProfile_terminal_linear (b ε : ℝ) (hb : 0 < b) (hε : 0 < ε) :
+    ∀ t : unitInterval, shiftedCubicProfile b ε 1-shiftedCubicProfile b ε t ≤
+      (b/(ε^(1/3:ℝ))^2)*(1-(t:ℝ)) := by
+  intro t
+  exact shiftedCubicProfile_sub_le_linear b ε hb hε 1 t t.2.2
 
 /-- A global one-sided linear terminal bound implies the repaired local cubic condition. -/
 theorem oneSidedCubicLittleO_of_linear_terminal_bound (h : C(unitInterval,ℝ)) (M : ℝ)

@@ -6,6 +6,7 @@ Authors: WANG Yiyang
 
 module
 
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.SelectedPopulation
 public import BranchProc.Probability.BranchingRandomWalk.Coupling.BarrierTrajectory
 public import BranchProc.MeasureTheory.MeasurableSpace.Finset.Filter
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.Overflow
@@ -61,6 +62,7 @@ open BranchProc
 open BranchProc.Combinatorics.Branching
 open BranchProc.Combinatorics.UlamHarris
 open BranchProc.Combinatorics.Selection.NSelection
+open BranchProc.Combinatorics.Branching.Selection.Coupling
 open BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.Filter
 open scoped _root_.Classical _root_.ENNReal _root_.Topology
@@ -291,6 +293,90 @@ theorem measure_selectedSublevel_shortfall_le
     _ _ haux hselected m ?_
   filter_upwards [hcompare] with ω hω hn
   apply hω N (fun n hn' => Nat.le_of_not_gt fun h => hn ⟨n,hn',h⟩) N le_rfl x
+
+
+open BranchProc.Combinatorics.Branching.Selection.Coupling
+
+set_option maxHeartbeats 2000000 in
+/-- A spatially dominating embedding at the origin and pointwise larger capacity
+give a rank-installed coupling of complete variable-capacity trajectories. -/
+theorem exists_selected_capacity_trajectory_comparison
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (C D : ℕ → ℕ) (A B : Finset ℕ) (initial : ℕ → ℝ)
+    (f : ℕ → ℕ) (hmap : Set.MapsTo f (↑A : Set ℕ) B)
+    (hinj : Set.InjOn f (↑A : Set ℕ))
+    (hpos : ∀ r ∈ A, initial (f r) ≤ initial r)
+    (hA : A.card ≤ C 0) (hC : ∀ n, C n ≤ D n) :
+    let P := RootIndexed.stepFieldLaw (Root := ℕ ⊕ ℕ) μ
+    let Q := RootIndexed.stepFieldLaw (Root := ℕ) μ
+    ∃ V : RootIndexed.StepField (ℕ ⊕ ℕ) ℕ ℝ → RootIndexed.StepField ℕ ℕ ℝ,
+      Measurable V ∧ P.map V = Q ∧ P.map RootIndexed.StepField.left = Q ∧
+      ∀ᵐ ω ∂P, ∀ n : ℕ, ∀ x : ℝ,
+        ((RootIndexed.selectedPopulationTotalizedWithCapacity C A initial id id n
+            (RootIndexed.StepField.left ω)).filter fun q =>
+          RootIndexed.position initial id (RootIndexed.StepField.left ω) q.1 q.2 ≤ x).card ≤
+        ((RootIndexed.selectedPopulationTotalizedWithCapacity D B initial id id n
+            (V ω)).filter fun q =>
+          RootIndexed.position initial id (V ω) q.1 q.2 ≤ x).card := by
+  dsimp only
+  let S := RootIndexed.selectedBRWPopulationTotalizedWithCapacityCausalPopulation
+    (Root := ℕ) (α := ℕ) (Mark := ℝ) (Position := ℝ) (Value := ℝ)
+    C A initial id measurable_id id measurable_id
+  let hS := RootIndexed.selectedBRWPopulationTotalizedWithCapacityCausalPopulation_finiteSlices
+    (Root := ℕ) (α := ℕ) (Mark := ℝ) (Position := ℝ) (Value := ℝ)
+    C A initial id measurable_id id measurable_id
+  have hS' (n : ℕ) (ω : RootIndexed.StepField (ℕ ⊕ ℕ) ℕ ℝ) :
+      hS.toFinset n ω = RootIndexed.selectedPopulationTotalizedWithCapacity C A initial id id n
+        (RootIndexed.StepField.left ω) := by
+    apply Finset.coe_injective
+    rw [RootIndexed.CausalPopulation.FiniteSlices.coe_toFinset]
+    rfl
+  have hinitial : ∀ ω, Cloud.SliceDominatingMap id
+      (populationCloud id (RootIndexed.BranchingWalk.ofStepField initial (RootIndexed.StepField.left ω))
+        (hS.toFinset 0 ω))
+      (populationCloud id (RootIndexed.BranchingWalk.ofStepField initial (RootIndexed.StepField.right ω))
+        (RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity D B
+          initial id hS.toFinset 0 ω)) () := by
+    intro ω
+    rw [hS']
+    change Cloud.SliceDominatingMap id
+      (populationCloud id (RootIndexed.BranchingWalk.ofStepField initial (RootIndexed.StepField.left ω))
+        (RootIndexed.initialPopulation (α:=ℕ) A))
+      (populationCloud id (RootIndexed.BranchingWalk.ofStepField initial (RootIndexed.StepField.right ω))
+        (RootIndexed.initialPopulation (α:=ℕ) B)) ()
+    refine {toFun := fun p => (f p.1,p.2),mapsTo := ?_,injOn := ?_,dominates := ?_}
+    · intro p hp
+      change p ∈ RootIndexed.initialPopulation (α:=ℕ) A at hp
+      obtain ⟨r,hr,rfl⟩ := RootIndexed.mem_initialPopulation_iff.mp hp
+      exact RootIndexed.mem_initialPopulation_iff.mpr ⟨f r,hmap hr,rfl⟩
+    · intro p hp q hq hpq
+      change p ∈ RootIndexed.initialPopulation (α:=ℕ) A at hp
+      change q ∈ RootIndexed.initialPopulation (α:=ℕ) A at hq
+      obtain ⟨r,hr,rfl⟩ := RootIndexed.mem_initialPopulation_iff.mp hp
+      obtain ⟨s,hs,rfl⟩ := RootIndexed.mem_initialPopulation_iff.mp hq
+      have hrs := hinj hr hs (congrArg Prod.fst hpq)
+      rw [hrs]
+    · intro p hp
+      change p ∈ RootIndexed.initialPopulation (α:=ℕ) A at hp
+      obtain ⟨r,hr,rfl⟩ := RootIndexed.mem_initialPopulation_iff.mp hp
+      change RootIndexed.position initial id (RootIndexed.StepField.right ω) (f r) [] ≤
+        RootIndexed.position initial id (RootIndexed.StepField.left ω) r []
+      simpa [RootIndexed.position] using hpos r hr
+  have hadm := @RootIndexed.selectedPopulationTotalizedWithCapacity_admissible_ae_of_leftLocallyFinite ℕ ℕ _ _ forwardNatAddressOrder.toDecidableEq forwardNatAddressOrder
+    μ _ hb.ae_isLeftLocallyFinite D B initial
+  have hcomp := @RootIndexed.restartedRealPositionComparisonWithCapacityThroughHorizon_ae ℕ ℕ _ _ _ forwardNatAddressOrder μ _ D B initial
+    hadm S hS hinitial
+  obtain ⟨hm,hlaw,hleft,hcomp⟩ := hcomp
+  refine ⟨_,hm,hlaw,hleft,?_⟩
+  filter_upwards [hcomp] with ω hω
+  intro n x
+  have hv := hω n fun k hk => by
+    rw [hS']
+    exact (RootIndexed.selectedPopulationTotalizedWithCapacity_card_le C A initial id id hA (k+1) (RootIndexed.StepField.left ω)).trans (hC _)
+  obtain ⟨M⟩ := hv.1
+  have h := populationCloud_filter_card_le_of_sliceDominatingMap id id _ _ _ _ M x
+  convert h using 1 <;> simp only [hS',id_eq] <;> congr <;> apply Subsingleton.elim
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling
 namespace BranchProc

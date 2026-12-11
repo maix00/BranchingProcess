@@ -7,6 +7,9 @@ Authors: WANG Yiyang
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import BranchProc.Analysis.Asymptotics.Power.CubicProfile
+public import BranchProc.Analysis.Asymptotics.Scale.Block.Length
+import Mathlib.Algebra.Order.Floor.Semifield
 
 /-!
 # Rounded cubic-scale capacities
@@ -108,5 +111,78 @@ theorem eventually_criticalRateCapacity_succ_le (a s : ℝ) (ha : 0 < a) (hs : 1
     _ ≤ t*y := hxy
     _ ≤ s*(y-1) := by nlinarith
     _ ≤ s*(⌊y⌋₊ : ℝ) := mul_le_mul_of_nonneg_left (by linarith [Nat.lt_floor_add_one y]) (by linarith)
+
+/-- At scale d*m the fixed positive profile with offset 1/d is exactly
+the original critical-rate capacity after m generations. -/
+theorem criticalRateCapacity_eq_shiftedProfile
+    (b : ℝ) (d m k : ℕ) (hd : 0 < d) (hm : 0 < m) (hk : k ≤ d*m) :
+    criticalRateCapacity b (m+k) =
+      ⌊Real.exp (((d*m:ℕ):ℝ)^(1/3:ℝ) *
+        shiftedCubicProfile b (1/(d:ℝ))
+          (Set.projIcc 0 1 zero_le_one ((k:ℝ)/((d*m:ℕ):ℝ))))⌋₊ := by
+  have hdR : 0 < (d:ℝ) := by exact_mod_cast hd
+  have hmR : 0 < (m:ℝ) := by exact_mod_cast hm
+  have hN : 0 < ((d*m:ℕ):ℝ) := by exact_mod_cast Nat.mul_pos hd hm
+  have hmem : (k:ℝ)/((d*m:ℕ):ℝ) ∈ Set.Icc (0:ℝ) 1 :=
+    ⟨by positivity,(div_le_one hN).mpr (by exact_mod_cast hk)⟩
+  have hproj :
+      ((Set.projIcc 0 1 zero_le_one ((k:ℝ)/((d*m:ℕ):ℝ)):unitInterval):ℝ) =
+        (k:ℝ)/((d*m:ℕ):ℝ) := by exact_mod_cast congrArg Subtype.val (Set.projIcc_of_mem zero_le_one hmem)
+  unfold criticalRateCapacity
+  change ⌊Real.exp (b*((m+k:ℕ):ℝ)^(1/3:ℝ))⌋₊ = _
+  congr 2
+  dsimp [shiftedCubicProfile]
+  rw [hproj]
+  have he : ((d*m:ℕ):ℝ)*((k:ℝ)/((d*m:ℕ):ℝ)+1/(d:ℝ)) = ((m+k:ℕ):ℝ) := by
+    push_cast
+    field_simp
+    ring
+  rw [← he, Real.mul_rpow hN.le (by positivity)]
+  ring
+
+/-- Residue-specific proportional horizon indexed by the scale parameter. -/
+def restartHorizon (d j N : ℕ) : ℕ := min N (N-N/d+j)
+
+theorem restartHorizon_le (d j N : ℕ) : restartHorizon d j N ≤ N :=
+  min_le_left _ _
+
+theorem restartHorizon_eq_on_multiples (d j m : ℕ) (hd : 0 < d) (hj : j ≤ m) :
+    restartHorizon d j (d*m) = d*m+j-m := by
+  unfold restartHorizon
+  rw [Nat.mul_comm d m, Nat.mul_div_cancel _ hd]
+  have hm : m ≤ m*d := Nat.le_mul_of_pos_right m hd
+  rw [min_eq_right (by omega)]
+  omega
+
+
+theorem tendsto_nat_div_index_ratio (d : ℕ) (hd : 0 < d) :
+    Tendsto (fun n : ℕ => ((n/d:ℕ):ℝ)/n) atTop (𝓝 (1/(d:ℝ))) := by
+  have h := tendsto_floorTime_div_nat (t:=1/(d:ℝ)) (by positivity)
+  convert h using 1
+  funext n
+  congr 1
+  simp only [floorBlockLength]
+  have he : (n:ℝ)*(1/(d:ℝ)) = (n:ℝ)/(d:ℝ) := by ring
+  rw [he, Nat.floor_div_natCast, Nat.floor_natCast]
+
+theorem tendsto_restartHorizon_ratio (d j : ℕ) (hd : 0 < d) :
+    Tendsto (fun n : ℕ => (restartHorizon d j n:ℝ)/n) atTop (𝓝 (1-1/(d:ℝ))) := by
+  have h1 : Tendsto (fun n : ℕ => (n:ℝ)/n) atTop (𝓝 1) := by
+    apply tendsto_const_nhds.congr'
+    filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
+    exact (div_self (by exact_mod_cast hn.ne' : (n:ℝ)≠0)).symm
+  have hdv := tendsto_nat_div_index_ratio d hd
+  have hj : Tendsto (fun n : ℕ => (j:ℝ)/n) atTop (𝓝 0) := by
+    simpa [div_eq_mul_inv] using (tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop).const_mul (j:ℝ)
+  have h := h1.min ((h1.sub hdv).add hj)
+  rw [add_zero, min_eq_right (by linarith [show 0 ≤ 1/(d:ℝ) by positivity] : 1-1/(d:ℝ) ≤ 1)] at h
+  apply h.congr'
+  filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
+  have hnR : 0 < (n:ℝ) := by exact_mod_cast hn
+  unfold restartHorizon
+  rw [Nat.cast_min, Nat.cast_add, Nat.cast_sub (Nat.div_le_self _ _)]
+  rw [show (n:ℝ)/n-((n/d:ℕ):ℝ)/n+(j:ℝ)/n = ((n:ℝ)-((n/d:ℕ):ℝ)+(j:ℝ))/n by ring]
+  rw [min_div_div_right hnR.le]
+
 
 end BranchProc.Asymptotics

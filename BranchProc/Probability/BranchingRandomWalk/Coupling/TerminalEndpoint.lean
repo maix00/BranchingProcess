@@ -340,6 +340,177 @@ theorem tendsto_measure_selected_endpoint_control_failure_zero_of_cubic_little_o
   intro n
   exact measure_union_le (lowerBad n) (upperBad n)
 
+theorem tendsto_horizon_corridor_coefficients (h : C(unitInterval,ℝ)) (hpos : ∀ t, 0 < h t)
+    (K : ℝ) (H : ℕ → ℕ) (v : unitInterval)
+    (ht : Tendsto (fun n : ℕ => (H n:ℝ)/n) atTop (𝓝 (v:ℝ))) :
+    let q := fun n : ℕ => Set.projIcc 0 1 zero_le_one ((H n:ℝ)/n)
+    let g := fun t : unitInterval => -h 0 + K * (∫ s in (0:ℝ)..(t:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))
+    Tendsto (fun n => g (q n)) atTop (𝓝 (g v)) ∧
+    Tendsto (fun n => g (q n)+h (q n)) atTop (𝓝 (g v+h v)) := by
+  dsimp only
+  let density : ℝ → ℝ := fun s => h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))
+  have hd : Continuous density := (h.continuous.comp continuous_projIcc).rpow_const (fun s => Or.inl (hpos _).ne')
+  let F : ℝ → ℝ := fun t => ∫ s in (0:ℝ)..t, density s
+  have hF : Continuous F := intervalIntegral.continuous_primitive (fun a b => hd.intervalIntegrable a b) 0
+  let G : unitInterval → ℝ := fun t => -h 0 + K * F t
+  have hG : Continuous G := continuous_const.add (continuous_const.mul (hF.comp continuous_subtype_val))
+  have hq := (continuous_projIcc (h := (zero_le_one : (0:ℝ) ≤ 1))).continuousAt.tendsto.comp ht
+  have hv : Set.projIcc 0 1 zero_le_one (v:ℝ) = v := by ext; simp
+  rw [hv] at hq
+  have hg := hG.continuousAt.tendsto.comp hq
+  have hh := h.continuous.continuousAt.tendsto.comp hq
+  exact ⟨hg,hg.add hh⟩
+
+
+set_option maxHeartbeats 4000000 in
+set_option backward.isDefEq.respectTransparency false in
+theorem tsum_measure_selected_proportional_endpoint_control_failure_ne_top
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (hlf : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
+    (hne : μ nonemptySupport = 1)
+    (hsuper : (1 : ℝ≥0∞) < ∫⁻ ξ, (ξ.childCount : ℝ≥0∞) ∂μ)
+    (H : ℕ → ℕ) (v : unitInterval) (hv : 0 < (v:ℝ))
+    (hH : ∀ n, H n ≤ n)
+    (horizonLimit : Tendsto (fun n : ℕ => (H n:ℝ)/n) atTop (𝓝 (v:ℝ)))
+    (hbound : ∀ c > (0:ℝ), ∀ᶠ n : ℕ in atTop, ∀ i < H n,
+      (n:ℝ)^(1/3:ℝ)*(h (Set.projIcc 0 1 zero_le_one ((H n:ℝ)/n))-
+        h (Set.projIcc 0 1 zero_le_one ((i:ℝ)/n))) ≤ (H n-i:ℕ)*c)
+    (δ : ℝ) (hδ : 0 < δ)
+    (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
+    let a := fun n : ℕ => (n:ℝ)^(1/3:ℝ)
+    let capacity := fun n k : ℕ => ⌊Real.exp (a n *
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)))⌋₊
+    let roots := fun n : ℕ => Finset.range ⌊Real.exp (a n*h 0)⌋₊
+    let g := -h 0 + (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+        (∫ s in (0:ℝ)..(v:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))
+    let Q := RootIndexed.stepFieldLaw (Root := ℕ) μ
+    (∑' n : ℕ, Q {ω |
+      let S := RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+        (fun _ => 0) id id (H n) ω
+      let count := fun x : ℝ => (S.filter (fun p =>
+        (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) ω).position id p.1 p.2 ≤ a n*x)).card
+      (0 < count (g-δ) ∨ capacity n (H n) ≤ count (g+h v-δ)) ∨
+        (count (g+δ) < 1 ∨ S.card < capacity n (H n) ∨ count (g+h v+δ) < S.card)}) ≠ ∞ := by
+  dsimp only
+  let a := fun n : ℕ => (n:ℝ)^(1/3:ℝ)
+  let capacity := fun n k : ℕ => ⌊Real.exp (a n * h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)))⌋₊
+  let roots := fun n : ℕ => Finset.range ⌊Real.exp (a n*h 0)⌋₊
+  let g := -h 0 + (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+      (∫ s in (0:ℝ)..(v:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))
+  let Q := RootIndexed.stepFieldLaw (Root := ℕ) μ
+  let S := fun (n : ℕ) (ω : RootIndexed.StepField ℕ ℕ ℝ) =>
+    RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n) (fun _ => 0) id id (H n) ω
+  let count := fun (n : ℕ) (x : ℝ) (ω : RootIndexed.StepField ℕ ℕ ℝ) =>
+    ((S n ω).filter (fun p =>
+      (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) ω).position id p.1 p.2 ≤ a n*x)).card
+  let lowerBad := fun n : ℕ => {ω | 0 < count n (g-δ) ω ∨ capacity n (H n) ≤ count n (g+h v-δ) ω}
+  let upperBad := fun n : ℕ => {ω | count n (g+δ) ω < 1 ∨
+    (S n ω).card < capacity n (H n) ∨ count n (g+h v+δ) ω < (S n ω).card}
+  have hroots (n : ℕ) : Finset.range (capacity n 0) = roots n := by
+    dsimp [roots,capacity]
+    have hq : Set.projIcc 0 1 zero_le_one ((0:ℝ)/n) = (0:unitInterval) := by
+      apply Subtype.ext
+      simp
+    rw [Nat.cast_zero,hq]
+  let t := fun n : ℕ => Set.projIcc 0 1 zero_le_one ((H n:ℝ)/n)
+  let gm := fun n : ℕ => -h 0 + (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+        (∫ s in (0:ℝ)..((t n):ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))
+  let movingBad := fun n : ℕ => {ω | 0 < count n (gm n-δ/2) ω ∨
+        capacity n (H n) ≤ count n (gm n+h (t n)-δ/2) ω}
+  have movingFinite : (∑' n : ℕ, Q (movingBad n)) ≠ ∞ := by
+    have ht := Coupling.tsum_measure_selected_horizon_lower_failure_ne_top μ hb hcenter hvar hEscape h hpos (δ/2) (by positivity) H hH htail
+    convert ht using 1
+    congr 1
+    funext n
+    congr 1
+    ext ω
+    simp only [movingBad,count,S,a,gm,t,capacity,roots]
+    have he := hroots n
+    dsimp [capacity,roots,a] at he
+    rw [he]
+  have hcoeff := tendsto_horizon_corridor_coefficients h hpos
+    (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) H v horizonLimit
+  have hgm : Tendsto gm atTop (𝓝 g) := hcoeff.1
+  have hgwm : Tendsto (fun n => gm n+h (t n)) atTop (𝓝 (g+h v)) := hcoeff.2
+  have countMono (n : ℕ) (ω) (x y : ℝ) (hxy : x ≤ y) : count n x ω ≤ count n y ω := by
+    apply Finset.card_le_card
+    intro p hp
+    obtain ⟨hp,hp'⟩ := Finset.mem_filter.mp hp
+    exact Finset.mem_filter.mpr ⟨hp,hp'.trans (mul_le_mul_of_nonneg_left hxy (by dsimp [a]; positivity))⟩
+  have hsum : (∑' n : ℕ, Q (lowerBad n)) ≠ ∞ := by
+    apply Spine.Barrier.tsum_measure_ne_top_of_eventually_subset_union Q movingBad (fun _ => ∅) lowerBad movingFinite (by simp)
+    filter_upwards [(tendsto_order.1 hgm).1 (g-δ/2) (by linarith),
+      (tendsto_order.1 hgwm).1 (g+h v-δ/2) (by linarith)] with n hn hn'
+    intro ω hω
+    apply Set.mem_union_left
+    rcases hω with hb | hb
+    · exact Or.inl (hb.trans_le (countMono n ω _ _ (by linarith)))
+    · exact Or.inr (hb.trans (countMono n ω _ _ (by linarith)))
+  let bestBad := fun n : ℕ => {ω | count n (g+δ) ω < 1}
+  let worstBad := fun n : ℕ => {ω | (S n ω).card < capacity n (H n) ∨
+    ∃ p ∈ S n ω, a n*(g+h v+δ) < RootIndexed.position (fun _ => 0) id ω p.1 p.2}
+  obtain ⟨ε,hε,hε0,hεη,hbest⟩ := exists_summable_selected_best_endpoint_shortfall μ hb hcenter hvar hEscape
+    h hpos δ hδ (v:=v) hv H (Eventually.of_forall hH) horizonLimit htail
+  dsimp only at hbest
+  have hbest' : Summable (fun n => Q.real (bestBad n)) := by
+    convert hbest using 1
+    ext n
+    congr 1
+    ext ω
+    simp only [bestBad,count,S,g,a,roots,capacity]
+    ring_nf
+  have hbestFinite : (∑' n, Q (bestBad n)) ≠ ∞ := by
+    convert hbest'.tsum_ofReal_ne_top using 1
+    congr 1
+    ext n
+    exact (ofReal_measureReal (μ := Q) (s := bestBad n)).symm
+  obtain ⟨Sel,M,c,d,hSel,hcap,hedge,hc,hcd,hrate⟩ := exists_bounded_terminal_growth μ hne hsuper
+  have hslope : ∀ ζ > (0:ℝ), ∀ᶠ n : ℕ in atTop, ∀ i : ℕ,
+      H n-⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊ ≤ i → i < H n →
+      (n:ℝ)^(1/3:ℝ)*(h (Set.projIcc 0 1 zero_le_one ((H n:ℝ)/n))-h (Set.projIcc 0 1 zero_le_one ((i:ℝ)/n))) ≤ (H n-i:ℕ)*c := by
+    intro ζ hζ
+    filter_upwards [hbound c hc] with n hn i hi hlt
+    exact hn i hlt
+  have hw := tsum_measure_proportional_terminal_endpoint_failure_ne_top_of_backward_slope μ hb hcenter hvar hEscape h hpos
+    hlf Sel hSel hcap M c d hedge hc hcd hrate H v hv hH horizonLimit hslope δ hδ htail
+  have hworst : (∑' n, Q (worstBad n)) ≠ ∞ := by
+    convert hw using 1
+    congr 1
+    ext n
+    congr 1
+    ext ω
+    simp only [worstBad,S,g,a,roots,capacity]
+    ring_nf
+  have upperFinite : (∑' n, Q (upperBad n)) ≠ ∞ := by
+    apply Spine.Barrier.tsum_measure_ne_top_of_eventually_subset_union Q bestBad worstBad upperBad hbestFinite hworst
+    apply Eventually.of_forall
+    intro n ω hω
+    rcases hω with hbest | hfill | hworst
+    · exact Set.mem_union_left _ hbest
+    · exact Set.mem_union_right _ (Or.inl hfill)
+    · apply Set.mem_union_right
+      apply Or.inr
+      by_contra! hnone
+      have hall : (S n ω).filter (fun p => (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) ω).position id p.1 p.2 ≤ a n*(g+h v+δ)) = S n ω :=
+        Finset.filter_eq_self.mpr fun p hp => hnone p hp
+      change _ < _ at hworst
+      dsimp only [count] at hworst
+      rw [hall] at hworst
+      exact (lt_irrefl _) hworst
+  exact Spine.Barrier.tsum_measure_ne_top_of_eventually_subset_union Q lowerBad upperBad _ hsum upperFinite
+    (Eventually.of_forall fun _ _ hω => hω)
+
+
+
+
 theorem tsum_measure_selected_endpoint_control_failure_ne_top_of_cubic_little_o
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hb : HasBoundaryNormalization realPotential μ)
