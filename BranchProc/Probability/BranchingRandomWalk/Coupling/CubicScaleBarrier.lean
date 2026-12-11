@@ -376,6 +376,132 @@ theorem measure_selectedSublevel_overcount_le
   filter_upwards [hcompare] with ω hω hn
   apply hω N (fun n hn' => Nat.le_of_not_gt fun h => hn ⟨n,hn',h⟩) N le_rfl x
 
+theorem tsum_measure_selected_horizon_lower_failure_ne_top
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂(tiltedPotentialLaw realPotential (-1) μ) = 0)
+    (hvar : 0 < ∫ x, x^2 ∂(tiltedPotentialLaw realPotential (-1) μ))
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (h : C(unitInterval,ℝ)) (hpos : ∀ t, 0 < h t) (η : ℝ) (hη : 0 < η)
+    (H : ℕ → ℕ) (hH : ∀ n, H n ≤ n)
+    (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
+      {z | Real.log (1+Real.exp (δ*(n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
+    let initial : ℕ → ℝ := fun _ => 0
+    let a := fun N : ℕ => (N:ℝ)^(1/3:ℝ)
+    let q := fun N k : ℕ => Set.projIcc 0 1 zero_le_one ((k:ℝ)/N)
+    let capacity := fun N k : ℕ => ⌊Real.exp (a N*h (q N k))⌋₊
+    let roots := fun N => Finset.range (capacity N 0)
+    let M₀ := RootIndexed.stepFieldLaw (Root := ℕ) μ
+    let g := fun N : ℕ => -h 0 + (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+          (∫ s in (0:ℝ)..((q N (H N)):ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))
+    (∑' N : ℕ, M₀ {ω |
+      let S := RootIndexed.selectedPopulationTotalizedWithCapacity (capacity N) (roots N)
+          initial id id (H N) ω
+      0 < (S.filter (fun p => (RootIndexed.BranchingWalk.ofStepField initial ω).position id p.1 p.2 ≤
+        a N*(g N-η))).card ∨
+      capacity N (H N) ≤ (S.filter (fun p => (RootIndexed.BranchingWalk.ofStepField initial ω).position id p.1 p.2 ≤
+        a N*(g N+h (q N (H N))-η))).card}) ≠ ∞ := by
+  obtain ⟨ε,hε,hε4,hεh,h4ε,hguard⟩ :=
+    RootIndexed.CausalPopulation.exists_tsum_measure_large_root_guarded_horizon_failure_ne_top
+      μ hb hcenter hvar hEscape h hpos η hη H (Eventually.of_forall hH)
+  obtain ⟨upper,hu,hpop⟩ :=
+    RootIndexed.CausalPopulation.exists_tsum_measure_sublevelPopulation_capacity_failure_ne_top
+      μ hb hcenter hvar hEscape h ε hε hεh hε4 (htail _ (by positivity))
+  dsimp only
+  let initial : ℕ → ℝ := fun _ => 0
+  let a := fun N : ℕ => (N:ℝ)^(1/3:ℝ)
+  let q := fun N k : ℕ => Set.projIcc 0 1 zero_le_one ((k:ℝ)/N)
+  let capacity := fun N k : ℕ => ⌊Real.exp (a N*h (q N k))⌋₊
+  let roots := fun N => Finset.range (capacity N 0)
+  let A := fun N => Finset.range ⌊Real.exp (a N*(h 0+2*ε))⌋₊
+  let M₀ := RootIndexed.stepFieldLaw (Root := ℕ) μ
+  let g := fun N : ℕ => -h 0 + (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+          (∫ s in (0:ℝ)..((q N (H N)):ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))
+  let threshold := fun N k : ℕ => upper (q N k)*a N
+  let K := fun N => RootIndexed.CausalPopulation.selectedBy (RootIndexed.initialPopulation (α:=ℕ) (A N))
+    (RootIndexed.locallyFinitePositionSublevel (α:=ℕ) initial (threshold N))
+    (@RootIndexed.locallyFinitePositionSublevel_finite ℕ ℕ
+      (@instDecidableEqProd ℕ (TreeNode ℕ) (Classical.decEq ℕ)
+        (@instDecidableEqList ℕ (Classical.decEq ℕ))) initial (threshold N))
+  have hroots (N : ℕ) : (roots N).card ≤ capacity N 0 := by simp [roots]
+  have hsubroots (N : ℕ) : roots N ⊆ A N := by
+    apply Finset.range_mono
+    apply Nat.floor_mono
+    apply Real.exp_le_exp.mpr
+    apply mul_le_mul_of_nonneg_left _ (Real.rpow_nonneg (Nat.cast_nonneg N) _)
+    have hq : q N 0 = 0 := by simp [q, Set.projIcc]
+    rw [hq]
+    linarith
+  let test := fun (x : ℝ) (ω : RootIndexed.StepField ℕ ℕ ℝ) (p : RootIndexed.TreeNode ℕ ℕ) =>
+    (RootIndexed.BranchingWalk.ofStepField initial ω).position id p.1 p.2 ≤ x
+  let S := fun (N : ℕ) (ω : RootIndexed.StepField ℕ ℕ ℝ) =>
+    RootIndexed.selectedPopulationTotalizedWithCapacity (capacity N) (roots N) initial id id (H N) ω
+  let C := fun N : ℕ => {ω | ∃ n ≤ H N, (K N n ω).card < capacity N n}
+  let D₁ := fun N : ℕ => {ω | 1 ≤ ((K N (H N) ω).filter (test (a N*(g N-η)) ω)).card}
+  let D₂ := fun N : ℕ => {ω | capacity N (H N) ≤ ((K N (H N) ω).filter (test (a N*(g N+h (q N (H N))-η)) ω)).card}
+  let E₁ := fun N : ℕ => {ω | 1 ≤ ((S N ω).filter (test (a N*(g N-η)) ω)).card}
+  let E₂ := fun N : ℕ => {ω | capacity N (H N) ≤ ((S N ω).filter (test (a N*(g N+h (q N (H N))-η)) ω)).card}
+  have hC : (∑' N : ℕ, M₀ (C N)) ≠ ∞ := by
+    apply ne_top_of_le_ne_top hpop
+    apply tsum_le_tsum
+    intro N
+    apply measure_mono
+    intro ω hω
+    obtain ⟨n,hn,hbad⟩ := hω
+    exact ⟨⟨n,by have := hH N; omega⟩,not_lt_of_ge hbad.le⟩
+  have hthreshold (N : ℕ) : threshold N = (fun j : ℕ => a N * (-h 0 + ε + h (q N j) +
+          (Real.pi^2/2*(∫ y, y^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+          (∫ s in (0:ℝ)..((q N j):ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))))) := by
+    funext j
+    dsimp only [threshold]
+    rw [hu]
+    ring
+  have hsumD : (∑' N : ℕ, M₀ (D₁ N ∪ D₂ N)) ≠ ∞ := by
+    apply Spine.Barrier.tsum_measure_ne_top_of_eventually_subset_union M₀ _ (fun _ => ∅) _ hguard (by simp)
+    apply Eventually.of_forall
+    intro N ω hω
+    apply Or.inl
+    dsimp only [D₁,D₂,K] at hω
+    rw [hthreshold] at hω
+    dsimp only at hω ⊢
+    rcases hω with hω | hω
+    · intro hh
+      change 1 ≤ _ at hω
+      have hle := hω
+      rw [show _ = 0 from hh.1] at hle
+      exact (Nat.not_succ_le_zero 0) hle
+    · intro hh
+      change capacity N (H N) ≤ _ at hω
+      exact (not_lt_of_ge hω) hh.2
+  have hD₁ : (∑' N : ℕ, M₀ (D₁ N)) ≠ ∞ := ne_top_of_le_ne_top hsumD
+    (tsum_le_tsum fun N => measure_mono Set.subset_union_left)
+  have hD₂ : (∑' N : ℕ, M₀ (D₂ N)) ≠ ∞ := ne_top_of_le_ne_top hsumD
+    (tsum_le_tsum fun N => measure_mono Set.subset_union_right)
+  have hE₁ : (∑' N : ℕ, M₀ (E₁ N)) ≠ ∞ := by
+    apply ne_top_of_le_ne_top (b := ∑' N : ℕ, (M₀ (C N)+M₀ (D₁ N)))
+    · rw [tsum_add]
+      exact ENNReal.add_ne_top.mpr ⟨hC,hD₁⟩
+    · apply tsum_le_tsum
+      intro N
+      exact measure_selectedSublevel_overcount_le μ hb (capacity N) (roots N) (A N) (hroots N) (hsubroots N)
+        (threshold N) (H N) 1 (a N*(g N-η))
+  have hE₂ : (∑' N : ℕ, M₀ (E₂ N)) ≠ ∞ := by
+    apply ne_top_of_le_ne_top (b := ∑' N : ℕ, (M₀ (C N)+M₀ (D₂ N)))
+    · rw [tsum_add]
+      exact ENNReal.add_ne_top.mpr ⟨hC,hD₂⟩
+    · apply tsum_le_tsum
+      intro N
+      exact measure_selectedSublevel_overcount_le μ hb (capacity N) (roots N) (A N) (hroots N) (hsubroots N)
+        (threshold N) (H N) (capacity N (H N)) (a N*(g N+h (q N (H N))-η))
+  apply Spine.Barrier.tsum_measure_ne_top_of_eventually_subset_union M₀ E₁ E₂ _ hE₁ hE₂
+  apply Eventually.of_forall
+  intro N ω hω
+  exact hω
+
+
+
 theorem tsum_measure_selected_endpoint_lower_failure_ne_top
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hb : HasBoundaryNormalization realPotential μ)

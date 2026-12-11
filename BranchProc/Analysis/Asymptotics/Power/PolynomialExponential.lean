@@ -190,6 +190,47 @@ theorem tendsto_cubic_terminal_window_ratio (ζ : ℝ) (hζ : 0 < ζ) :
     simp
 
 
+theorem tendsto_cubicWindow_div (ζ : ℝ) (hζ : 0 < ζ) :
+    Tendsto (fun n : ℕ => (⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊:ℝ)/n) atTop (𝓝 0) := by
+  have h1 : Tendsto (fun n : ℕ => (n:ℝ)/n) atTop (𝓝 1) := by
+    apply tendsto_const_nhds.congr'
+    filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
+    exact (div_self (by exact_mod_cast hn.ne' : (n:ℝ)≠0)).symm
+  have h := h1.sub (tendsto_cubic_terminal_window_ratio ζ hζ)
+  rw [sub_self] at h
+  apply h.congr'
+  filter_upwards [eventually_cubic_terminal_window ζ hζ] with n hn
+  rw [Nat.cast_sub hn.2.le]
+  ring
+
+theorem tendsto_proportional_horizon_sub_cubicWindow (ζ : ℝ) (hζ : 0 < ζ)
+    (H : ℕ → ℕ) (v : ℝ) (hv : 0 < v)
+    (ht : Tendsto (fun n : ℕ => (H n:ℝ)/n) atTop (𝓝 v)) :
+    Tendsto (fun n : ℕ => ((H n-⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊ : ℕ):ℝ)/n) atTop (𝓝 v) := by
+  have hk := tendsto_cubicWindow_div ζ hζ
+  have h := ht.sub hk
+  rw [sub_zero] at h
+  apply h.congr'
+  filter_upwards [(tendsto_order.1 ht).1 (v/2) (by linarith),
+    (tendsto_order.1 hk).2 (v/2) (by positivity),eventually_gt_atTop (0:ℕ)] with n hH hK hn
+  have hnR : 0 < (n:ℝ) := by exact_mod_cast hn
+  have hle : ⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊ ≤ H n := by
+    exact_mod_cast (le_of_lt ((div_lt_div_iff_of_pos_right hnR).mp (hK.trans hH)))
+  rw [Nat.cast_sub hle]
+  ring
+
+theorem eventually_proportional_horizon_window (ζ : ℝ) (hζ : 0 < ζ)
+    (H : ℕ → ℕ) (v : ℝ) (hv : 0 < v)
+    (ht : Tendsto (fun n : ℕ => (H n:ℝ)/n) atTop (𝓝 v)) :
+    ∀ᶠ n : ℕ in atTop, 0 < ⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊ ∧ ⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊ < H n := by
+  have hk := tendsto_cubicWindow_div ζ hζ
+  filter_upwards [eventually_cubic_terminal_window ζ hζ,(tendsto_order.1 ht).1 (v/2) (by linarith),
+    (tendsto_order.1 hk).2 (v/2) (by positivity),eventually_gt_atTop (0:ℕ)] with n hw hH hK hn
+  refine ⟨hw.1,?_⟩
+  have hnR : 0 < (n:ℝ) := by exact_mod_cast hn
+  exact_mod_cast ((div_lt_div_iff_of_pos_right hnR).mp (hK.trans hH))
+
+
 end Asymptotics
 
 end
