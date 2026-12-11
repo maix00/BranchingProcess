@@ -24,6 +24,8 @@ public import Mathlib.Algebra.Order.Floor.Ring
 * `eventually_exp_roundingSlack`: Positive profiles at diverging scales eventually have enough rounding slack uniformly.
 * `measure_terminalCapacity_failure_le`: If each growth step fails with probability ≤ q when size ≥ L, terminal underfill has probability ≤ kq.
 * `measure_terminalCapacity_failure_on_le`: The same kq bound on terminal underfill restricted to an event with adequate initial count.
+* `terminalCapacity_le_pow_mul_of_boundedGrowth`: An upper reproduction bound yields a necessary terminal backward capacity envelope.
+* `eventually_floor_exp_gt_mul_floor_exp_of_gap`: Diverging logarithmic gaps eventually exceed every fixed reproduction factor, even after flooring.
 
 These estimates support a terminal-capacity repair to the recursive selection argument in B. Mallein,
 *Branching random walk with selection at critical rate*, arXiv:1502.07390v3, Theorem 4.2,
@@ -310,5 +312,52 @@ theorem eventually_terminal_capacity_le_of_growth (a : ℕ → ℝ) (ha : Tendst
     (hsl _ le_rfl) _ hk
   rw [← Real.exp_nat_mul, ← Real.exp_add]
   exact Real.exp_le_exp.mpr (by linarith)
+
+/-- Bounded reproduction imposes the backward capacity envelope as a necessary condition
+for exact filling, regardless of the rule used to select particles. -/
+theorem terminalCapacity_le_pow_mul_of_boundedGrowth
+    (B : ℕ) (C L : ℕ → ℕ) (k j : ℕ) (hj : j ≤ k)
+    (hcap : L j ≤ C j)
+    (hstep : ∀ i < k, L (i+1) ≤ B*L i)
+    (hfill : C k ≤ L k) :
+    C k ≤ B^(k-j) * C j := by
+  have h (m : ℕ) (hm : j+m ≤ k) : L (j+m) ≤ B^m * C j := by
+    induction m with
+    | zero => simpa using hcap
+    | succ m ih =>
+      calc
+        L (j+(m+1)) ≤ B*L (j+m) := hstep (j+m) (by omega)
+        _ ≤ B*(B^m*C j) := Nat.mul_le_mul_left _ (ih (by omega))
+        _ = B^(m+1)*C j := by rw [pow_succ]; ring
+  have hh := h (k-j) (by omega)
+  rw [show j+(k-j)=k by omega] at hh
+  exact hfill.trans hh
+
+/-- Diverging positive logarithmic capacity gaps dominate every fixed
+offspring bound after flooring. -/
+theorem eventually_floor_exp_gt_mul_floor_exp_of_gap
+    (B : ℕ) (x y : ℕ → ℝ)
+    (hy : ∀ᶠ n in atTop, 0 ≤ y n)
+    (hgap : Tendsto (fun n => x n - y n) atTop atTop) :
+    ∀ᶠ n in atTop, B * ⌊Real.exp (y n)⌋₊ < ⌊Real.exp (x n)⌋₊ := by
+  have hlim := Real.tendsto_exp_atTop.comp hgap
+  filter_upwards [hy, (tendsto_atTop.1 hlim) ((B:ℝ)+2)] with n hyn hn
+  have hey : 1 ≤ Real.exp (y n) := by simpa using Real.exp_le_exp.mpr hyn
+  have hx : Real.exp (x n) = Real.exp (x n-y n)*Real.exp (y n) := by rw [← Real.exp_add]; congr 1; ring
+  have h₁ : (B:ℝ)*Real.exp (y n)+1 < Real.exp (x n) := by
+    rw [hx]
+    change (B:ℝ)+2 ≤ Real.exp (x n-y n) at hn
+    calc
+      (B:ℝ)*Real.exp (y n)+1 < ((B:ℝ)+2)*Real.exp (y n) := by nlinarith
+      _ ≤ Real.exp (x n-y n)*Real.exp (y n) :=
+        mul_le_mul_of_nonneg_right hn (Real.exp_nonneg (y n))
+  have h₂ : ((B * ⌊Real.exp (y n)⌋₊:ℕ):ℝ)+1 ≤ Real.exp (x n) := by
+    push_cast
+    have h := mul_le_mul_of_nonneg_left (Nat.floor_le (Real.exp_nonneg (y n))) (by positivity : (0:ℝ) ≤ B)
+    linarith
+  have hh : B*⌊Real.exp (y n)⌋₊+1 ≤ ⌊Real.exp (x n)⌋₊ := by
+    apply (Nat.le_floor_iff (Real.exp_nonneg (x n))).2
+    exact_mod_cast h₂
+  omega
 
 end BranchProc
