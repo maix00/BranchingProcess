@@ -1894,6 +1894,7 @@ public import BranchProc.Combinatorics.BranchingWalk.Step.Selection.Restriction
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.GrowthConcentration
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.MapSteps
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.GrowthConcentration
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.PopulationGrowth
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.ShiftedTerminal
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.TerminalEnvelope
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.TerminalGrowth
