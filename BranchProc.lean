@@ -9,6 +9,7 @@ public import BranchProc.Algebra.Order.BigOperators.AdditivePath
 public import BranchProc.Algebra.Order.BigOperators.WeightedSum
 public import BranchProc.Algebra.Order.Monoid.Recurrence
 public import BranchProc.Algebra.PowerSeries.Exponential
+public import BranchProc.Analysis.Asymptotics.Power.CubicProfile
 public import BranchProc.Analysis.Asymptotics.Power.ENNRealRatio
 public import BranchProc.Analysis.Asymptotics.Power.FloorProduct
 public import BranchProc.Analysis.Asymptotics.Power.PolynomialExponential
@@ -43,6 +44,7 @@ public import BranchProc.Analysis.Asymptotics.Scale.Power.Basic
 public import BranchProc.Analysis.Asymptotics.Scale.Power.IntermediateBlock
 public import BranchProc.Analysis.Asymptotics.Scale.Power.SmallDeviation
 public import BranchProc.Analysis.Asymptotics.Scale.Sampling
+public import BranchProc.Analysis.Asymptotics.Sequence.ContractingIncrement
 public import BranchProc.Analysis.Asymptotics.Sequence.CubicScale
 public import BranchProc.Analysis.Asymptotics.Sequence.Exponential.Growth
 public import BranchProc.Analysis.Asymptotics.Sequence.Exponential.LogRate

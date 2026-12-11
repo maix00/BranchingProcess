@@ -1,6 +1,8 @@
 module
 
 public import BranchProc.Probability.BranchingRandomWalk.Coupling.TerminalEndpoint
+public import BranchProc.Analysis.Asymptotics.Sequence.ContractingIncrement
+public import BranchProc.Analysis.Asymptotics.Power.CubicProfile
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.guardedSelected_filter_eq
 #print axioms BranchProc.MeasureTheory.tendsto_measure_zero_of_ae_eventually_notMem
@@ -82,3 +84,12 @@ public import BranchProc.Probability.BranchingRandomWalk.Coupling.TerminalEndpoi
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_of_mark_secondMoment
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_of_spinalWeightTail
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_of_weightedMarkMoment
+
+#print axioms BranchProc.Asymptotics.eventually_normalized_le_of_contracting_increment
+#print axioms BranchProc.Asymptotics.eventually_normalized_ge_of_contracting_increment
+#print axioms BranchProc.Asymptotics.shiftedCubicProfile
+#print axioms BranchProc.Asymptotics.shiftedCubicProfile_pos
+#print axioms BranchProc.Asymptotics.shiftedCubicProfile_terminal_linear
+#print axioms BranchProc.Asymptotics.oneSidedCubicLittleO_of_linear_terminal_bound
+#print axioms BranchProc.Asymptotics.shiftedCubicProfile_terminal_cubicLittleO
+#print axioms BranchProc.Asymptotics.integral_shiftedCubicProfile_invSq

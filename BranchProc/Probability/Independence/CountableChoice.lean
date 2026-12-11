@@ -104,4 +104,28 @@ theorem map_countableChoice_restrict_of_indep
   rw [ENNReal.tsum_mul_right, ← measure_iUnion hpair hCfull, hcover]
   simp only [smul_apply, smul_eq_mul]
 
+/-- Fresh observations independent of their past filtration are mutually independent. -/
+theorem iIndepFun_of_fresh_filtration
+    {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
+    (P : Measure Ω) [IsProbabilityMeasure P] (m : ℕ → MeasurableSpace Ω)
+    (hmono : Monotone m) (X : ℕ → Ω → E)
+    (hX : ∀ n, @Measurable Ω E (m (n+1)) _ (X n))
+    (hfresh : ∀ n A B, MeasurableSet[m n] A → MeasurableSet B →
+      P (A ∩ X n ⁻¹' B) = P A * P (X n ⁻¹' B)) : iIndepFun X P := by
+  classical
+  apply iIndepFun_iff_measure_inter_preimage_eq_mul.mpr
+  intro S sets hsets
+  induction S using Finset.induction_on_max with
+  | empty => simp
+  | insert a s hlt ih =>
+    have hnot : a ∉ s := fun ha => (lt_irrefl a) (hlt a ha)
+    have hmeas : MeasurableSet[m a] (⋂ i ∈ s, X i ⁻¹' sets i) := by
+      apply MeasurableSet.biInter (Finset.countable_toSet s)
+      intro i hi
+      exact (hX i).mono (hmono (Nat.succ_le_of_lt (hlt i hi))) le_rfl
+        (hsets i (Finset.mem_insert_of_mem hi))
+    rw [Finset.prod_insert hnot, Finset.set_biInter_insert, Set.inter_comm]
+    rw [hfresh a _ _ hmeas (hsets a (Finset.mem_insert_self _ _)), ih (fun i hi => hsets i (Finset.mem_insert_of_mem hi))]
+    exact mul_comm _ _
+
 end BranchProc.ProbabilityTheory

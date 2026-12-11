@@ -1462,7 +1462,9 @@
       "declarations": [
         "BranchProc.ProbabilityTheory.map_countableChoice_restrict_of_indep",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.stepFieldLaw_predictableAddress_map_restrict",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.stepFieldLaw_predictableAddress_map_eq"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.stepFieldLaw_predictableAddress_map_eq",
+        "BranchProc.ProbabilityTheory.iIndepFun_of_fresh_filtration",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.iIndepFun_predictable_generation_steps"
       ]
     },
     "BranchingProcessTest/Probability/MeasureTheory/Convergence/L2FromPolynomialTails.lean": {
@@ -3273,6 +3275,14 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_tendsto_selected_cubic_shortfall_horizon",
         "BranchProc.Asymptotics.eventually_cubic_terminal_window",
         "BranchProc.Asymptotics.tendsto_cubic_terminal_window_ratio",
+        "BranchProc.Asymptotics.eventually_normalized_le_of_contracting_increment",
+        "BranchProc.Asymptotics.eventually_normalized_ge_of_contracting_increment",
+        "BranchProc.Asymptotics.shiftedCubicProfile",
+        "BranchProc.Asymptotics.shiftedCubicProfile_pos",
+        "BranchProc.Asymptotics.shiftedCubicProfile_terminal_linear",
+        "BranchProc.Asymptotics.oneSidedCubicLittleO_of_linear_terminal_bound",
+        "BranchProc.Asymptotics.shiftedCubicProfile_terminal_cubicLittleO",
+        "BranchProc.Asymptotics.integral_shiftedCubicProfile_invSq",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_tendsto_selected_cubic_shortfall_before_terminal_window",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_window_profile_lower",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_terminal_geometry",
