@@ -89,6 +89,9 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.En
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_of_mark_secondMoment
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_of_spinalWeightTail
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_of_weightedMarkMoment
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.exists_bounded_selector_mean_gt
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_bound
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_bound_of_weightedMarkMoment
 
 #print axioms BranchProc.Asymptotics.eventually_normalized_le_of_contracting_increment
 #print axioms BranchProc.Asymptotics.eventually_normalized_ge_of_contracting_increment
@@ -217,3 +220,51 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.En
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.ae_eventually_terminal_extreme_of_polynomial_tail
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.ae_terminal_extreme_unbounded_of_polynomial_tail
+
+open scoped Topology
+
+private noncomputable def terminalCubicCusp (L : ℝ) : C(unitInterval, ℝ) :=
+  ⟨fun t => 2 - L * (1 - (t : ℝ)) ^ (1 / 3 : ℝ), by
+    exact continuous_const.sub (continuous_const.mul
+      ((Real.continuous_rpow_const (by norm_num : (0 : ℝ) ≤ 1 / 3)).comp
+        (continuous_const.sub continuous_subtype_val)))⟩
+
+private theorem terminalCubicCusp_increment (L : ℝ) (t : unitInterval) :
+    terminalCubicCusp L 1 - terminalCubicCusp L t = L * (1 - (t : ℝ)) ^ (1 / 3 : ℝ) := by
+  change (2 - L * (1 - (1 : ℝ)) ^ (1 / 3 : ℝ)) -
+    (2 - L * (1 - (t : ℝ)) ^ (1 / 3 : ℝ)) = _
+  rw [sub_self, Real.zero_rpow (by norm_num : (1 / 3 : ℝ) ≠ 0), mul_zero, sub_zero]
+  ring
+
+-- A genuinely positive cubic modulus is permitted, and cannot be replaced by little-o.
+example {L : ℝ} (hL : 0 < L) (hsmall : L < 2) :
+    (∀ t, 0 < terminalCubicCusp L t) ∧
+    (∀ t : unitInterval, 1 - (1 : ℝ) < (t : ℝ) →
+      terminalCubicCusp L 1 - terminalCubicCusp L t ≤ L * (1 - (t : ℝ)) ^ (1 / 3 : ℝ)) ∧
+    ¬ (∀ ε > (0 : ℝ), ∃ r > (0 : ℝ), ∀ t : unitInterval, 1 - r < (t : ℝ) →
+      terminalCubicCusp L 1 - terminalCubicCusp L t ≤ ε * (1 - (t : ℝ)) ^ (1 / 3 : ℝ)) := by
+  refine ⟨?_, fun t _ => (terminalCubicCusp_increment L t).le, ?_⟩
+  · intro t
+    have hu : (1 - (t : ℝ)) ^ (1 / 3 : ℝ) ≤ 1 := by
+      simpa using Real.rpow_le_rpow (sub_nonneg.mpr t.2.2) (by linarith [t.2.1] :
+        1 - (t : ℝ) ≤ 1) (by norm_num : (0 : ℝ) ≤ 1 / 3)
+    have hp := mul_le_mul_of_nonneg_left hu hL.le
+    change 0 < 2 - L * (1 - (t : ℝ)) ^ (1 / 3 : ℝ)
+    linarith
+  · intro h
+    obtain ⟨r, hr, hbound⟩ := h (L / 2) (by positivity)
+    let t : unitInterval := ⟨1 - min (r / 2) (1 / 2), by
+      constructor
+      · linarith [min_le_right (r / 2) (1 / 2 : ℝ)]
+      · exact sub_le_self _ (le_of_lt (lt_min (by positivity) (by norm_num)))⟩
+    have ht : 1 - r < (t : ℝ) := by
+      change 1 - r < 1 - min (r / 2) (1 / 2)
+      linarith [min_le_left (r / 2) (1 / 2 : ℝ)]
+    have ht' : 0 < 1 - (t : ℝ) := by
+      change 0 < 1 - (1 - min (r / 2) (1 / 2))
+      rw [sub_sub_cancel]
+      exact lt_min (by positivity) (by norm_num)
+    have hh := hbound t ht
+    rw [terminalCubicCusp_increment] at hh
+    have := le_of_mul_le_mul_right hh (Real.rpow_pos_of_pos ht' _)
+    linarith
