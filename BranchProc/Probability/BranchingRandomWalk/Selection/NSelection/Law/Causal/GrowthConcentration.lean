@@ -20,6 +20,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.L
 * `selectedPopulationTotalizedWithCapacity_card_succ_ge_min_slotCount`: The next selected cardinality is at least the minimum of its capacity and the total certified child count.
 * `selectedPopulationTotalizedWithCapacity_card_succ_le_slotCount`: Finite child-slot covers bound the next selected cardinality.
 * `selectedPopulationTotalizedWithCapacity_card_succ_lt_capacity_of_boundedGrowth`: A capacity jump above the bounded reproduction count forces actual underfill.
+* `selectedPopulationTotalizedWithCapacity_succ_eq_children_of_boundedGrowth`: If capacity exceeds finite bounded reproduction, every eligible child is selected.
 * `measure_selectedPopulation_succ_growth_failure`: For current size ≥ L, the probability of failing truncated growth at rate r < a is ≤ b/(L(a-r)^2).
 -/
 
@@ -201,5 +202,56 @@ theorem measure_selectedPopulation_succ_growth_failure
   have hcontra := hgrowthR.trans_lt hfail
   by_contra! h
   exact (not_lt_of_ge (min_le_min le_rfl h.le)) hcontra
+
+/-- If the next capacity can accommodate every eligible child under a finite
+reproduction bound, no child is removed by selection. -/
+theorem selectedPopulationTotalizedWithCapacity_succ_eq_children_of_boundedGrowth
+    {Root α : Type*} [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → ℝ)
+    (field : StepField Root α ℝ) (n B : ℕ)
+    (slots : RootIndexed.TreeNode Root α → Finset α)
+    (hroots : roots.card ≤ capacity 0)
+    (hcover : ∀ p ∈ selectedPopulationTotalizedWithCapacity capacity roots initial id id n field,
+      ∀ i, survive (field p.1 p.2) i → i ∈ slots p)
+    (hB : ∀ p ∈ selectedPopulationTotalizedWithCapacity capacity roots initial id id n field,
+      (slots p).card ≤ B)
+    (hgap : B * capacity n ≤ capacity (n+1)) :
+    (↑(selectedPopulationTotalizedWithCapacity capacity roots initial id id (n+1) field) :
+      Set (RootIndexed.TreeNode Root α)) =
+      Combinatorics.Branching.Population.childrenAtGeneration n
+        (selectedPopulationTotalizedWithCapacity capacity roots initial id id n field) field := by
+  classical
+  let S := selectedPopulationTotalizedWithCapacity capacity roots initial id id n field
+  let C := Combinatorics.Branching.Population.childrenAtGeneration n S field
+  let T := (S.sigma slots).image fun q => RootIndexed.childAddress q.1 q.2
+  have hCT : C ⊆ (↑T : Set _) := by
+    intro q hq
+    obtain ⟨p,hp,_,i,hi,rfl⟩ :=
+      (Combinatorics.Branching.Population.mem_childrenAtGeneration_iff n S field q).mp hq
+    exact Finset.mem_image.mpr ⟨⟨p,i⟩,Finset.mem_sigma.mpr ⟨hp,hcover p hp i hi⟩,rfl⟩
+  have hfinite : C.Finite := T.finite_toSet.subset hCT
+  have hcard : hfinite.toFinset.card ≤ capacity (n+1) := by
+    calc
+      _ ≤ T.card := Finset.card_le_card fun q hq => hCT (hfinite.mem_toFinset.mp hq)
+      _ ≤ (S.sigma slots).card := Finset.card_image_le
+      _ = ∑ p ∈ S, (slots p).card := Finset.card_sigma _ _
+      _ ≤ ∑ _p ∈ S, B := Finset.sum_le_sum fun p hp => hB p hp
+      _ = B * S.card := by simp [Nat.mul_comm]
+      _ ≤ B * capacity n := Nat.mul_le_mul_left _
+        (selectedPopulationTotalizedWithCapacity_card_le capacity roots initial id id hroots n field)
+      _ ≤ capacity (n+1) := hgap
+  have hgood : IsLowerFiniteBy (observedPositionAtGeneration initial id id (n+1) field) C :=
+    fun p _ => hfinite.subset fun q hq => hq.1
+  have hfirst := selectedPopulationTotalizedWithCapacity_succ_spec
+    capacity roots initial id id n field hgood
+  let U := selectedPopulationTotalizedWithCapacity capacity roots initial id id (n+1) field
+  have hsub : U ⊆ hfinite.toFinset :=
+    fun q hq => hfinite.mem_toFinset.mpr (hfirst.subset hq)
+  have heq : U.card = hfinite.toFinset.card := by
+    rw [hfirst.card_finite hfinite, min_eq_right hcard]
+  have hEq : U = hfinite.toFinset := Finset.eq_of_subset_of_card_le hsub heq.ge
+  change (↑U : Set _) = C
+  rw [hEq, Set.Finite.coe_toFinset]
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed

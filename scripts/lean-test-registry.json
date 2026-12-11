@@ -3192,6 +3192,7 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalizedWithCapacity_card_succ_ge_min_slotCount",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalizedWithCapacity_card_succ_le_slotCount",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalizedWithCapacity_card_succ_lt_capacity_of_boundedGrowth",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.selectedPopulationTotalizedWithCapacity_succ_eq_children_of_boundedGrowth",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.measure_selectedPopulation_succ_growth_failure",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.terminalRestrict",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.terminalRestrict_measurable",
