@@ -3148,7 +3148,9 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling.reverseRanked_trajectory_thresholdCount_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling.reverseRanked_trajectory_ae",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling.exists_sublevel_reverseRanked_trajectory_ae",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling.exists_ae_eventually_cubicScale_sublevel_comparison"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling.exists_ae_eventually_cubicScale_sublevel_comparison",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling.exists_ae_eventually_coupled_endpoint_lower_control",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling.tendsto_measure_selected_endpoint_lower_failure_zero"
       ]
     },
     "BranchingProcessTest/Branching/TerminalCapacityRepair.lean": {
@@ -3276,7 +3278,8 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_measure_small_root_guarded_terminal_sublevel_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_eventually_measure_selected_best_endpoint_shortfall_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_summable_selected_best_endpoint_shortfall",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_eventually_selected_best_endpoint_upper"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_eventually_selected_best_endpoint_upper",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.tendsto_measure_selected_endpoint_control_failure_zero_of_cubic_little_o"
       ]
     }
   }
