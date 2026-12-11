@@ -225,7 +225,7 @@ noncomputable def Population.leftBRWFamily_initialInjection
       ProbabilityTheory.Process.Stopping.Concurrent.Finite.population, ProbabilityTheory.Process.Stopping.Concurrent.Finite.component,
       ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.isAlive, ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.selectedPath]
   rw [hzero]
-  simpa [RootIndexed.selectedPopulationTotalized] using
+  simpa [RootIndexed.selectedPopulationTotalized_zero, RootIndexed.selectedPopulationTotalized_succ] using
     (ProbabilityTheory.BranchingRandomWalk.Coupling.RootIndexed.initialPopulationSliceDominatingMap_of_subset
       id id initialPosition {r} {r} (by intro q hq; exact hq)
       (RootIndexed.StepField.left field) (RootIndexed.StepField.right field))
@@ -283,7 +283,8 @@ theorem Coupling.selectedToNSelectedBRWInjection_ae
     intro field
     simpa [RootIndexed.restartedRealPositionNSelectedBRWPopulation,
       RootIndexed.restartedRealPositionNSelectedBRWField,
-      RootIndexed.selectedPopulationTotalized] using
+      RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity,
+      RootIndexed.selectedPopulationTotalizedWithCapacity] using
       ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Population.leftBRWFamily_initialInjection R growth hR hgrowth
         cap duration r N initialPosition field
   have hgeneric := RootIndexed.restartedRealPositionCoupledInjection_ae

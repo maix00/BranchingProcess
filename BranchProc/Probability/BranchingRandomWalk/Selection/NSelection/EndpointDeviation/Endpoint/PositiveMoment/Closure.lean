@@ -96,7 +96,7 @@ theorem firstNSelectedEndpointMinimum_zero_eq
   have hpopulation : firstNSelectedPopulation m N 0 field =
       RootIndexed.initialPopulation roots := by
     simp [firstNSelectedPopulation, roots,
-      RootIndexed.selectedPopulationTotalized]
+      RootIndexed.selectedPopulationTotalized_zero]
   have hnonempty : (firstNSelectedPopulation m N 0 field).Nonempty := by
     rw [hpopulation]
     apply Finset.card_pos.mp

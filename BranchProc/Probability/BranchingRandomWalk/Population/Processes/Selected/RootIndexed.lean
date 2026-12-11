@@ -21,9 +21,23 @@ namespace BranchProc
 
 - `initialPopulation` and `mem_initialPopulation_iff`: a finite root set is
   embedded as the corresponding empty-address vertices.
+- `selectedPopulationTotalizedWithCapacity`: recursive selection with a deterministic
+  generation-dependent capacity $N_k$.
+- `selectedPopulationTotalizedWithCapacity_card_le` and
+  `selectedPopulationTotalizedWithCapacity_adapted`: $|P_k|\le N_k$ and
+  measurability with respect to the generation-$k$ filtration.
+- `selectedPopulationTotalizedWithAdaptedCapacity_adapted`: a schedule whose
+  capacity at generation $k$ is measurable with respect to that generation's
+  filtration yields an adapted population by evaluating the same recursion
+  samplewise. It may depend on the observed children.
+- `selectedPopulationTotalizedWithCapacity_succ_subset` and
+  `selectedPopulationTotalizedWithCapacity_depth`: selected children lie in the
+  candidate set and have the correct generation.
 - `selectedPopulationTotalized` and `selectedPopulation`: recursive
   root-indexed populations formed by retaining the first $N$ children at each
   generation, with and without totalized first-$N$ selection.
+- `selectedPopulationTotalized_zero` and `selectedPopulationTotalized_succ`: initial and
+  successor equations for the constant schedule.
 - `selectedPopulationTotalized_card_le` bounds every generation by capacity
   when the initial population has at most N roots.
 - `selectedPopulationTotalized_succ_spec`,
@@ -39,6 +53,10 @@ namespace BranchProc
   `selectedPopulation_succ_spec_position`, and `selectedPopulation_card_le`:
   corresponding recursive, measurability, depth, ordering, and cardinality
   properties of the first-$N$ selected process.
+
+The deterministic capacity schedule is the construction needed in B. Mallein,
+“Branching random walk with selection at critical rate,” arXiv:1502.07390v3,
+Section 4 (including Theorem 4.2); the constant schedule is ordinary N-selection.
 
 At every generation this process forms the set of all surviving children of
 the retained population, allowing infinitely many children, then retains its
@@ -81,10 +99,26 @@ def initialPopulation [DecidableEq (RootIndexed.TreeNode Root α)]
     (roots : Finset Root) : (initialPopulation (α := α) roots).card = roots.card := by
   simp [initialPopulation]
 
-/-- The totalized N-selected population.  It is defined on every raw field;
+/-- The totalized selected population with a deterministic capacity at each generation.  It is defined on every raw field;
 at a generation whose candidate population is not lower-finite, the selected
 population is empty.  Under suitable offspring laws this fallback occurs
 only on a null set. -/
+noncomputable def selectedPopulationTotalizedWithCapacity
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
+    [AddCommMonoid Position]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (φ : Position → Value) :
+    ℕ → RootIndexed.StepField Root α Mark →
+      Finset (RootIndexed.TreeNode Root α)
+  | 0, _ => initialPopulation roots
+  | n + 1, ω =>
+      Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized (capacity (n + 1))
+        (observedPositionAtGeneration initial d φ (n + 1))
+        (fun field => Combinatorics.Branching.Population.childrenAtGeneration n
+          (selectedPopulationTotalizedWithCapacity capacity roots initial d φ n field) field) ω
+
+/-- Fixed-capacity N-selection is the constant-schedule instance. -/
 noncomputable def selectedPopulationTotalized
     [DecidableEq (RootIndexed.TreeNode Root α)]
     [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
@@ -92,13 +126,117 @@ noncomputable def selectedPopulationTotalized
     (N : ℕ) (roots : Finset Root) (initial : Root → Position)
     (d : Mark → Position) (φ : Position → Value) :
     ℕ → RootIndexed.StepField Root α Mark →
-      Finset (RootIndexed.TreeNode Root α)
-  | 0, _ => initialPopulation roots
-  | n + 1, ω =>
+      Finset (RootIndexed.TreeNode Root α) :=
+  selectedPopulationTotalizedWithCapacity (fun _ => N) roots initial d φ
+
+/-- The fixed-capacity population begins at its specified root set. -/
+@[simp] theorem selectedPopulationTotalized_zero
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
+    [AddCommMonoid Position]
+    (N : ℕ) (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (φ : Position → Value) (ω : StepField Root α Mark) :
+    selectedPopulationTotalized N roots initial d φ 0 ω = initialPopulation roots := rfl
+
+/-- The fixed-capacity successor retains the first N children. -/
+theorem selectedPopulationTotalized_succ
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
+    [AddCommMonoid Position]
+    (N : ℕ) (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (φ : Position → Value) (n : ℕ) (ω : StepField Root α Mark) :
+    selectedPopulationTotalized N roots initial d φ (n + 1) ω =
       Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized N
         (observedPositionAtGeneration initial d φ (n + 1))
         (fun field => Combinatorics.Branching.Population.childrenAtGeneration n
-          (selectedPopulationTotalized N roots initial d φ n field) field) ω
+          (selectedPopulationTotalized N roots initial d φ n field) field) ω := rfl
+
+/-- The capacity bound at every generation, including the initial roots. -/
+theorem selectedPopulationTotalizedWithCapacity_card_le
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
+    [AddCommMonoid Position]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (φ : Position → Value) (hroots : roots.card ≤ capacity 0)
+    (n : ℕ) (field : StepField Root α Mark) :
+    (selectedPopulationTotalizedWithCapacity capacity roots initial d φ n field).card ≤ capacity n := by
+  cases n with
+  | zero => simpa only [selectedPopulationTotalizedWithCapacity, initialPopulation_card] using hroots
+  | succ n => exact selectFirstNFromSetTotalized_card_le (capacity (n + 1)) _ _ field
+
+/-- The generation population is measurable with respect to its filtration. -/
+theorem selectedPopulationTotalizedWithCapacity_adapted
+    [MeasurableSpace (RootIndexed.TreeNode Root α)]
+    [Countable (RootIndexed.TreeNode Root α)]
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
+    [MeasurableSpace Mark] [MeasurableSpace Position]
+    [AddCommMonoid Position] [MeasurableAdd₂ Position]
+    [MeasurableSpace Value] [TopologicalSpace Value]
+    [OpensMeasurableSpace Value] [SecondCountableTopology Value]
+    [OrderClosedTopology Value] [MeasurableEq Value]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (hd : Measurable d)
+    (φ : Position → Value) (hφ : Measurable φ) :
+    ∀ n, Measurable[RootIndexed.stepFiltration
+      (Root := Root) (α := α) (X := Mark) n]
+      (selectedPopulationTotalizedWithCapacity capacity roots initial d φ n) := by
+  intro n
+  induction n with
+  | zero => exact measurable_const
+  | succ n ih =>
+      have hcandidates := childrenAtGeneration_measurable n
+        (selectedPopulationTotalizedWithCapacity capacity roots initial d φ n) ih
+      exact RootIndexed.measurable_selectFirstNFromSetTotalized
+        (capacity (n + 1)) initial d hd φ hφ (n + 1)
+        (fun ω => Combinatorics.Branching.Population.childrenAtGeneration n
+          (selectedPopulationTotalizedWithCapacity capacity roots initial d φ n ω) ω)
+        hcandidates
+
+/-- Evaluating the deterministic recursion at an adapted capacity schedule gives
+an adapted selected population without a second recursive definition. -/
+theorem selectedPopulationTotalizedWithAdaptedCapacity_adapted
+    [MeasurableSpace (RootIndexed.TreeNode Root α)]
+    [Countable (RootIndexed.TreeNode Root α)]
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
+    [MeasurableSpace Mark] [MeasurableSpace Position]
+    [AddCommMonoid Position] [MeasurableAdd₂ Position]
+    [MeasurableSpace Value] [TopologicalSpace Value]
+    [OpensMeasurableSpace Value] [SecondCountableTopology Value]
+    [OrderClosedTopology Value] [MeasurableEq Value]
+    (capacity : ℕ → StepField Root α Mark → ℕ)
+    (hcapacity : ∀ n, Measurable[stepFiltration (Root := Root) (α := α) (X := Mark) n] (capacity n))
+    (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (hd : Measurable d)
+    (φ : Position → Value) (hφ : Measurable φ) :
+    ∀ n, Measurable[stepFiltration (Root := Root) (α := α) (X := Mark) n]
+      (fun ω => selectedPopulationTotalizedWithCapacity (fun k => capacity k ω)
+        roots initial d φ n ω) := by
+  intro n
+  induction n with
+  | zero => exact measurable_const
+  | succ n ih =>
+    let P := fun ω => selectedPopulationTotalizedWithCapacity (fun k => capacity k ω)
+      roots initial d φ n ω
+    have hcandidates := childrenAtGeneration_measurable n P ih
+    let _ : MeasurableSpace (StepField Root α Mark) :=
+      stepFiltration (Root := Root) (α := α) (X := Mark) (n + 1)
+    have hs := measurable_selectFirstNFromSetTotalized_of_measurable_capacity
+      (capacity (n + 1)) (hcapacity (n + 1))
+      (observedPositionAtGeneration initial d φ (n + 1))
+      (fun ω => Combinatorics.Branching.Population.childrenAtGeneration n (P ω) ω)
+      hcandidates (fun p q => by
+        apply measurable_valueKey_lt
+        intro r
+        exact hφ.comp (positionAtGeneration_measurable initial d hd (n + 1) r.1 r.2))
+    convert hs using 1
+    funext ω
+    rw [selectedPopulationTotalizedWithCapacity]
+    apply selectFirstNFromSetTotalized_congr
+    · rfl
+    · intro p hp
+      rfl
 
 /-- Every generation respects capacity when the initial population does.
 The empty fallback off the admissible domain also satisfies this bound. -/
@@ -109,11 +247,32 @@ theorem selectedPopulationTotalized_card_le
     (N : ℕ) (roots : Finset Root) (initial : Root → Position)
     (d : Mark → Position) (φ : Position → Value) (hroots : roots.card ≤ N)
     (n : ℕ) (field : StepField Root α Mark) :
-    (selectedPopulationTotalized N roots initial d φ n field).card ≤ N := by
-  cases n with
-  | zero => simpa only [selectedPopulationTotalized, initialPopulation_card] using hroots
-  | succ n => exact selectFirstNFromSetTotalized_card_le N _ _ field
+    (selectedPopulationTotalized N roots initial d φ n field).card ≤ N :=
+  selectedPopulationTotalizedWithCapacity_card_le (fun _ => N)
+    roots initial d φ hroots n field
 
+theorem selectedPopulationTotalizedWithCapacity_succ_spec
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
+    [AddCommMonoid Position]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (φ : Position → Value)
+    (n : ℕ) (ω : RootIndexed.StepField Root α Mark)
+    (hgood : Combinatorics.Selection.NSelection.IsLowerFiniteBy
+      (observedPositionAtGeneration initial d φ (n + 1) ω)
+      (Combinatorics.Branching.Population.childrenAtGeneration n
+        (selectedPopulationTotalizedWithCapacity capacity roots initial d φ n ω) ω)) :
+    IsFirstNBy (capacity (n + 1))
+      (observedPositionAtGeneration initial d φ (n + 1) ω)
+      (Combinatorics.Branching.Population.childrenAtGeneration n
+        (selectedPopulationTotalizedWithCapacity capacity roots initial d φ n ω) ω)
+      (selectedPopulationTotalizedWithCapacity capacity roots initial d φ (n + 1) ω) := by
+  exact Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_spec
+    (capacity (n + 1)) (observedPositionAtGeneration initial d φ (n + 1))
+    (fun field => Combinatorics.Branching.Population.childrenAtGeneration n
+      (selectedPopulationTotalizedWithCapacity capacity roots initial d φ n field) field) ω hgood
+
+/-- Fixed-capacity specialization. -/
 theorem selectedPopulationTotalized_succ_spec
     [DecidableEq (RootIndexed.TreeNode Root α)]
     [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
@@ -129,11 +288,57 @@ theorem selectedPopulationTotalized_succ_spec
       (observedPositionAtGeneration initial d φ (n + 1) ω)
       (Combinatorics.Branching.Population.childrenAtGeneration n
         (selectedPopulationTotalized N roots initial d φ n ω) ω)
-      (selectedPopulationTotalized N roots initial d φ (n + 1) ω) := by
-  exact Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_spec
-    N (observedPositionAtGeneration initial d φ (n + 1))
-    (fun field => Combinatorics.Branching.Population.childrenAtGeneration n
-      (selectedPopulationTotalized N roots initial d φ n field) field) ω hgood
+      (selectedPopulationTotalized N roots initial d φ (n + 1) ω) :=
+  selectedPopulationTotalizedWithCapacity_succ_spec  (fun _ => N) roots initial d φ n ω hgood
+
+theorem selectedPopulationTotalizedWithCapacity_succ_subset
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
+    [AddCommMonoid Position]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (φ : Position → Value)
+    (n : ℕ) (ω : RootIndexed.StepField Root α Mark) :
+    ↑(selectedPopulationTotalizedWithCapacity capacity roots initial d φ (n + 1) ω) ⊆
+      Combinatorics.Branching.Population.childrenAtGeneration n
+        (selectedPopulationTotalizedWithCapacity capacity roots initial d φ n ω) ω := by
+  classical
+  by_cases hgood : Combinatorics.Selection.NSelection.IsLowerFiniteBy
+      (observedPositionAtGeneration initial d φ (n + 1) ω)
+      (Combinatorics.Branching.Population.childrenAtGeneration n
+        (selectedPopulationTotalizedWithCapacity capacity roots initial d φ n ω) ω)
+  · exact (Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_spec
+      (capacity (n + 1)) (observedPositionAtGeneration initial d φ (n + 1))
+      (fun field => Combinatorics.Branching.Population.childrenAtGeneration n
+        (selectedPopulationTotalizedWithCapacity capacity roots initial d φ n field) field) ω hgood).subset
+  · have hEmpty :=
+      Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_empty_of_not_lowerFinite (capacity (n + 1))
+        (observedPositionAtGeneration initial d φ (n + 1))
+        (fun field => Combinatorics.Branching.Population.childrenAtGeneration n
+          (selectedPopulationTotalizedWithCapacity capacity roots initial d φ n field) field)
+        ω hgood
+    rw [selectedPopulationTotalizedWithCapacity, hEmpty]
+    simp
+
+theorem selectedPopulationTotalizedWithCapacity_depth
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)] [LinearOrder Value]
+    [AddCommMonoid Position]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (φ : Position → Value)
+    (n : ℕ) (ω : RootIndexed.StepField Root α Mark)
+    (p : RootIndexed.TreeNode Root α)
+    (hp : p ∈ selectedPopulationTotalizedWithCapacity capacity roots initial d φ n ω) :
+    p.2.length = n := by
+  cases n with
+  | zero =>
+      change p ∈ initialPopulation roots at hp
+      rw [initialPopulation, Finset.mem_map] at hp
+      obtain ⟨r, _, rfl⟩ := hp
+      rfl
+  | succ n =>
+      apply Combinatorics.Branching.Population.childrenAtGeneration_depth n
+        (selectedPopulationTotalizedWithCapacity capacity roots initial d φ n ω) ω p
+      exact selectedPopulationTotalizedWithCapacity_succ_subset capacity roots initial d φ n ω hp
 
 theorem selectedPopulationTotalized_succ_subset
     [DecidableEq (RootIndexed.TreeNode Root α)]
@@ -144,21 +349,8 @@ theorem selectedPopulationTotalized_succ_subset
     (n : ℕ) (ω : RootIndexed.StepField Root α Mark) :
     ↑(selectedPopulationTotalized N roots initial d φ (n + 1) ω) ⊆
       Combinatorics.Branching.Population.childrenAtGeneration n
-        (selectedPopulationTotalized N roots initial d φ n ω) ω := by
-  classical
-  by_cases hgood : Combinatorics.Selection.NSelection.IsLowerFiniteBy
-      (observedPositionAtGeneration initial d φ (n + 1) ω)
-      (Combinatorics.Branching.Population.childrenAtGeneration n
-        (selectedPopulationTotalized N roots initial d φ n ω) ω)
-  · exact (selectedPopulationTotalized_succ_spec N roots initial d φ n ω
-      hgood).subset
-  · have hEmpty :=
-      Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized_empty_of_not_lowerFinite N
-        (observedPositionAtGeneration initial d φ (n + 1))
-        (fun field => Combinatorics.Branching.Population.childrenAtGeneration n
-          (selectedPopulationTotalized N roots initial d φ n field) field)
-        ω hgood
-    simp [selectedPopulationTotalized, hEmpty]
+        (selectedPopulationTotalized N roots initial d φ n ω) ω :=
+  selectedPopulationTotalizedWithCapacity_succ_subset (fun _ => N) roots initial d φ n ω
 
 theorem selectedPopulationTotalized_depth
     [DecidableEq (RootIndexed.TreeNode Root α)]
@@ -169,17 +361,8 @@ theorem selectedPopulationTotalized_depth
     (n : ℕ) (ω : RootIndexed.StepField Root α Mark)
     (p : RootIndexed.TreeNode Root α)
     (hp : p ∈ selectedPopulationTotalized N roots initial d φ n ω) :
-    p.2.length = n := by
-  cases n with
-  | zero =>
-      change p ∈ initialPopulation roots at hp
-      rw [initialPopulation, Finset.mem_map] at hp
-      obtain ⟨r, _, rfl⟩ := hp
-      rfl
-  | succ n =>
-      apply Combinatorics.Branching.Population.childrenAtGeneration_depth n
-        (selectedPopulationTotalized N roots initial d φ n ω) ω p
-      exact selectedPopulationTotalized_succ_subset N roots initial d φ n ω hp
+    p.2.length = n :=
+  selectedPopulationTotalizedWithCapacity_depth (fun _ => N) roots initial d φ n ω p hp
 
 /-- Totalized selection never introduces a root outside its finite initial
 root set, even on a raw field where admissibility fails. -/
@@ -243,18 +426,9 @@ theorem selectedPopulationTotalized_adapted
     (φ : Position → Value) (hφ : Measurable φ) :
     ∀ n, Measurable[RootIndexed.stepFiltration
       (Root := Root) (α := α) (X := Mark) n]
-      (selectedPopulationTotalized N roots initial d φ n) := by
-  intro n
-  induction n with
-  | zero => exact measurable_const
-  | succ n ih =>
-      have hcandidates := childrenAtGeneration_measurable n
-        (selectedPopulationTotalized N roots initial d φ n) ih
-      exact RootIndexed.measurable_selectFirstNFromSetTotalized
-        N initial d hd φ hφ (n + 1)
-        (fun ω => Combinatorics.Branching.Population.childrenAtGeneration n
-          (selectedPopulationTotalized N roots initial d φ n ω) ω)
-        hcandidates
+      (selectedPopulationTotalized N roots initial d φ n) :=
+  selectedPopulationTotalizedWithCapacity_adapted
+    (fun _ => N) roots initial d hd φ hφ
 
 /-- The selected population obtained from all surviving children. Existence
 of the first-`N` segment is an explicit pointwise premise; lower local

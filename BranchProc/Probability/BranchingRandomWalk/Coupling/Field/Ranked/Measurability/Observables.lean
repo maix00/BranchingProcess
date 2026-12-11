@@ -53,6 +53,52 @@ open _root_.BranchProc.Combinatorics.Selection.NSelection
 
 /-- The totalized selected population evaluated on a stage-`n` matched field
 is measurable using only the measurable lower-finite selector. -/
+theorem RootIndexed.selectedPopulationTotalizedWithCapacity_rankInstalledField_measurable_of_lt
+    {Root α Mark Position Value : Type*}
+    [MeasurableSpace (RootIndexed.TreeNode Root α)]
+    [Countable (RootIndexed.TreeNode Root α)]
+    [MeasurableSpace Mark] [MeasurableSpace Position]
+    [AddCommMonoid Position] [MeasurableAdd₂ Position]
+    [MeasurableSpace Value] [TopologicalSpace Value]
+    [OpensMeasurableSpace Value] [LinearOrder Value]
+    [SecondCountableTopology Value] [OrderClosedTopology Value]
+    [MeasurableEq Value]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (hd : Measurable d)
+    (φ : Position → Value) (hφ : Measurable φ)
+    (selectedBRWPopulationOrderKey : ℕ → RootIndexed.StepField (Root ⊕ Root) α Mark →
+      RootIndexed.TreeNode Root α → Value)
+    (nSelectedBRWPopulationOrderKey : ℕ → RootIndexed.StepField (Root ⊕ Root) α Mark →
+      RootIndexed.StepField Root α Mark →
+        RootIndexed.TreeNode Root α → Value)
+    (selectedBRWPopulation : ℕ → RootIndexed.StepField (Root ⊕ Root) α Mark →
+      Finset (RootIndexed.TreeNode Root α))
+    (nSelectedBRWPopulation : ℕ → RootIndexed.StepField (Root ⊕ Root) α Mark →
+      RootIndexed.StepField Root α Mark →
+        Finset (RootIndexed.TreeNode Root α))
+    (hselectedBRWPopulationDepth : ∀ k field p, p ∈ selectedBRWPopulation k field → p.2.length = k)
+    (n : ℕ)
+    (hcount : ∀ k, k < n → (Set.range (RootIndexed.rankInstalledBlockChoice
+      selectedBRWPopulationOrderKey nSelectedBRWPopulationOrderKey selectedBRWPopulation nSelectedBRWPopulation k)).Countable)
+    (hfiber : ∀ k, k < n → ∀ choices,
+      MeasurableSet[RootIndexed.stepFiltration
+        (Root := Root ⊕ Root) (α := α) (X := Mark) k]
+        {field | RootIndexed.rankInstalledBlockChoice selectedBRWPopulationOrderKey nSelectedBRWPopulationOrderKey
+          selectedBRWPopulation nSelectedBRWPopulation k field = choices}) :
+    Measurable[RootIndexed.stepFiltration
+      (Root := Root ⊕ Root) (α := α) (X := Mark) n]
+      (fun field => RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initial d φ n
+        (RootIndexed.rankInstalledField selectedBRWPopulationOrderKey nSelectedBRWPopulationOrderKey selectedBRWPopulation nSelectedBRWPopulation
+          RootIndexed.StepField.left RootIndexed.StepField.right n field)) := by
+  have hprior := RootIndexed.rankInstalledField_domainFlow_measurable_of_lt
+    selectedBRWPopulationOrderKey nSelectedBRWPopulationOrderKey selectedBRWPopulation nSelectedBRWPopulation hselectedBRWPopulationDepth n hcount hfiber
+  have hselected := RootIndexed.selectedPopulationTotalizedWithCapacity_adapted
+    (Root := Root) (α := α) (Mark := Mark) (Position := Position)
+    (Value := Value) capacity roots initial d hd φ hφ n
+  exact hselected.comp hprior
+
+/-- Fixed-capacity specialization. -/
 theorem RootIndexed.selectedPopulationTotalized_rankInstalledField_measurable_of_lt
     {Root α Mark Position Value : Type*}
     [MeasurableSpace (RootIndexed.TreeNode Root α)]
@@ -90,13 +136,10 @@ theorem RootIndexed.selectedPopulationTotalized_rankInstalledField_measurable_of
       (Root := Root ⊕ Root) (α := α) (X := Mark) n]
       (fun field => RootIndexed.selectedPopulationTotalized N roots initial d φ n
         (RootIndexed.rankInstalledField selectedBRWPopulationOrderKey nSelectedBRWPopulationOrderKey selectedBRWPopulation nSelectedBRWPopulation
-          RootIndexed.StepField.left RootIndexed.StepField.right n field)) := by
-  have hprior := RootIndexed.rankInstalledField_domainFlow_measurable_of_lt
-    selectedBRWPopulationOrderKey nSelectedBRWPopulationOrderKey selectedBRWPopulation nSelectedBRWPopulation hselectedBRWPopulationDepth n hcount hfiber
-  have hselected := RootIndexed.selectedPopulationTotalized_adapted
-    (Root := Root) (α := α) (Mark := Mark) (Position := Position)
-    (Value := Value) N roots initial d hd φ hφ n
-  exact hselected.comp hprior
+          RootIndexed.StepField.left RootIndexed.StepField.right n field)) :=
+  RootIndexed.selectedPopulationTotalizedWithCapacity_rankInstalledField_measurable_of_lt (fun _ => N) roots initial d hd φ hφ
+    selectedBRWPopulationOrderKey nSelectedBRWPopulationOrderKey selectedBRWPopulation
+    nSelectedBRWPopulation hselectedBRWPopulationDepth n hcount hfiber
 
 /-- An observed generation position in the stage-`n` matched field is
 measurable from predictability of the strictly earlier matching stages. -/

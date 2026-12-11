@@ -122,11 +122,14 @@ theorem RootIndexed.selectedPopulationNestedRootsCoupledInjection_ae
       rw [RootIndexed.CausalPopulation.FiniteSlices.coe_toFinset]
       change (subsetNSelectedBRWPopulation.toPopulation field).particles 0 = _
       simp [subsetNSelectedBRWPopulation, RootIndexed.nSelectedBRWPopulationTotalizedCausalPopulation,
-        RootIndexed.selectedPopulationTotalized]
+        RootIndexed.selectedBRWPopulationTotalizedWithCapacityCausalPopulation,
+        RootIndexed.selectedBRWPopulationTotalizedWithAdaptedCapacityCausalPopulation,
+        RootIndexed.selectedPopulationTotalizedWithCapacity]
     rw [hzero]
     simpa [RootIndexed.restartedRealPositionNSelectedBRWPopulation,
       RootIndexed.restartedRealPositionNSelectedBRWField,
-      RootIndexed.selectedPopulationTotalized] using
+      RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity,
+      RootIndexed.selectedPopulationTotalizedWithCapacity] using
       (ProbabilityTheory.BranchingRandomWalk.Coupling.RootIndexed.initialPopulationSliceDominatingMap_of_subset
         (α := α) (Mark := ℝ) id id initialPosition subsetBRWRoots supersetBRWRoots
         hroots (RootIndexed.StepField.left field) (RootIndexed.StepField.right field))

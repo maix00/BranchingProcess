@@ -257,7 +257,11 @@ lemma endpointFreshRoots_depth
       (RootIndexed.restartedRealPositionNSelectedBRWField N {r} initialPosition id
         (ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Population.leftBRWFamily_finiteSlices R growth hR hgrowth
           upper duration r).toFinset n field) p
-      (by simpa [nSelectedBRWPopulation, RootIndexed.restartedRealPositionNSelectedBRWPopulation]
+      (by simpa [nSelectedBRWPopulation, RootIndexed.restartedRealPositionNSelectedBRWPopulation,
+        RootIndexed.restartedRealPositionNSelectedBRWField,
+        RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity,
+        RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity,
+        RootIndexed.selectedPopulationTotalized]
         using hmemNSelectedBRW)
     have hdepthNSelectedBRW' : p.2.length = n := hdepthNSelectedBRW
     have hnode :
@@ -355,7 +359,11 @@ lemma endpointFreshRoots_injective
       initialPosition id id n
       (RootIndexed.restartedRealPositionNSelectedBRWField N {r} initialPosition id
         hselectedBRWPopulation.toFinset n field) t
-      (by simpa [nSelectedBRWPopulation, RootIndexed.restartedRealPositionNSelectedBRWPopulation] using hmem)
+      (by simpa [nSelectedBRWPopulation, RootIndexed.restartedRealPositionNSelectedBRWPopulation,
+        RootIndexed.restartedRealPositionNSelectedBRWField,
+        RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity,
+        RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity,
+        RootIndexed.selectedPopulationTotalized] using hmem)
     simpa [t] using hroot
   intro i j hij
   let ti := ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.endpointNodesByRank N initialPosition
@@ -452,6 +460,10 @@ lemma endpointFreshRoots_eq_nSelectedBRW_of_card
     (ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.endpointNodesByRank N initialPosition
       R growth hR hgrowth lower upper duration r field i)
     (by simpa [RootIndexed.restartedRealPositionNSelectedBRWPopulation,
+      RootIndexed.restartedRealPositionNSelectedBRWField,
+      RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity,
+      RootIndexed.restartedRealPositionSelectedBRWFieldWithCapacity,
+      RootIndexed.selectedPopulationTotalized,
       ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.endpointNodesByRank,
       particleRankVectorAtStoppingTime] using hmem)
   have hne : ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.SelectedPath.Completion.endpointNodesByRank N initialPosition

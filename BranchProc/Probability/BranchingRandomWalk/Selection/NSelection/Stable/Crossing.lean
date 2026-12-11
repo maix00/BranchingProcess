@@ -103,7 +103,9 @@ private lemma measure_noCrossing_le (μ : Measure (Step ℕ ℝ)) [IsProbability
     intro field
     rw [hzero]
     simpa [RootIndexed.restartedRealPositionNSelectedBRWPopulation,
-      RootIndexed.restartedRealPositionNSelectedBRWField,RootIndexed.selectedPopulationTotalized] using
+      RootIndexed.restartedRealPositionNSelectedBRWField,
+      RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity,
+      RootIndexed.selectedPopulationTotalizedWithCapacity] using
       (BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling.RootIndexed.initialPopulationSliceDominatingMap_of_subset
         id id (fun _ : Fin N => (0 : ℝ)) (Finset.univ : Finset (Fin N))
         (Finset.univ : Finset (Fin N)) (fun _ h => h)
