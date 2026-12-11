@@ -7,6 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import BranchProc.Probability.BranchingRandomWalk.Coupling.CountOrder
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.ShiftedTerminal
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.Continuation
 public import BranchProc.Probability.BranchingRandomWalk.Genealogy.Exploration.RootIndexed.SelectedSubtrees.SelectedFamily
 public import BranchProc.Combinatorics.UlamHarris.Order
@@ -327,5 +328,157 @@ theorem measure_selectedRestart_count_lt_le
     _ ≤ _ := measure_prod_selectedCapacitySublevelCount_lt_le (C m) μ hb (P.map I)
       (fun j=>C (m+j)) (by simp) k r z u hu hup
 
+
+end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
+
+namespace BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
+open BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling
+noncomputable local instance refNatAddressOrder : LinearOrder (RootIndexed.TreeNode ℕ ℕ) := RootIndexed.addressLinearOrder ℕ ℕ
+noncomputable local instance refFinAddressOrder (N : ℕ) : LinearOrder (RootIndexed.TreeNode (Fin N) ℕ) :=
+  RootIndexed.addressLinearOrder (Fin N) ℕ
+noncomputable local instance (priority := 2000) : Preorder (RootIndexed.TreeNode ℕ ℕ) := refNatAddressOrder.toPreorder
+noncomputable local instance (priority := 2000) (N : ℕ) : Preorder (RootIndexed.TreeNode (Fin N) ℕ) := (refFinAddressOrder N).toPreorder
+
+theorem map_selectedCapacitySublevelCount_fin_range
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ] (C D : ℕ → ℕ)
+    (H N : ℕ) (hcap : ∀ k ≤ H, C k = D k) (z : ℝ) :
+    (RootIndexed.stepFieldLaw (Root:=Fin N) μ).map
+        (selectedCapacitySublevelCount C Finset.univ (fun _=>0) H z) =
+      (RootIndexed.stepFieldLaw (Root:=ℕ) μ).map
+        (selectedCapacitySublevelCount D (Finset.range N) (fun _=>0) H z) := by
+  have horder (p q : RootIndexed.TreeNode (Fin N) ℕ) :
+      p < q ↔ ((p.1.val,p.2) : RootIndexed.TreeNode ℕ ℕ) < (q.1.val,q.2) := by
+    rw [RootIndexed.addressLinearOrder_lt_iff,RootIndexed.addressLinearOrder_lt_iff]
+    simp only [Fin.val_fin_lt, Fin.val_inj]
+  have h := map_selectedCapacitySublevelCount_relabel μ (fun i : Fin N => i.val)
+    Fin.val_injective horder C (fun _=>0) H z
+  have hroots : Finset.univ.image (fun i : Fin N => i.val) = Finset.range N := by
+    ext x
+    simp only [Finset.mem_image,Finset.mem_univ,true_and,Finset.mem_range]
+    exact ⟨fun ⟨i,hi⟩ => hi ▸ i.isLt, fun hx => ⟨⟨x,hx⟩,rfl⟩⟩
+  rw [hroots] at h
+  simp only [Function.comp_def] at h
+  rw [← h]
+  congr 1
+  funext ω
+  unfold selectedCapacitySublevelCount
+  have hp := selectedPopulationTotalizedWithCapacity_eq_of_agree C D (Finset.range N) (fun _=>0) H hcap ω
+  have he : selectedPopulationTotalizedWithCapacity C (Finset.range N) (fun _=>0) id id H ω =
+      selectedPopulationTotalizedWithCapacity D (Finset.range N) (fun _=>0) id id H ω := by
+    convert hp using 1 <;> congr <;> apply Subsingleton.elim
+  rw [he]
+
+theorem measure_selectedCapacitySublevelCount_fin_range
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ] (C D : ℕ → ℕ)
+    (H N : ℕ) (hcap : ∀ k ≤ H, C k = D k) (z : ℝ)
+    (E : Set ℕ) (hE : MeasurableSet E) :
+    (RootIndexed.stepFieldLaw (Root:=Fin N) μ)
+      ((selectedCapacitySublevelCount C Finset.univ (fun _=>0) H z) ⁻¹' E) =
+    (RootIndexed.stepFieldLaw (Root:=ℕ) μ)
+      ((selectedCapacitySublevelCount D (Finset.range N) (fun _=>0) H z) ⁻¹' E) := by
+  rw [← Measure.map_apply (measurable_selectedCapacitySublevelCount C Finset.univ (fun _=>0) H z) hE,
+    ← Measure.map_apply (measurable_selectedCapacitySublevelCount D (Finset.range N) (fun _=>0) H z) hE,
+    map_selectedCapacitySublevelCount_fin_range μ C D H N hcap z]
+end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
+namespace BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
+noncomputable local instance extNatAddressOrder : LinearOrder (RootIndexed.TreeNode ℕ ℕ) := RootIndexed.addressLinearOrder ℕ ℕ
+
+noncomputable def vectorMinimum {N : ℕ} (x : Fin N → ℝ) : ℝ :=
+  if h : (Finset.univ : Finset (Fin N)).Nonempty then Finset.univ.inf' h x else 0
+noncomputable def vectorMaximum {N : ℕ} (x : Fin N → ℝ) : ℝ :=
+  if h : (Finset.univ : Finset (Fin N)).Nonempty then Finset.univ.sup' h x else 0
+
+theorem measurable_vectorMinimum (N : ℕ) : Measurable (@vectorMinimum N) := by
+  classical
+  by_cases h : (Finset.univ : Finset (Fin N)).Nonempty
+  · change Measurable (fun x : Fin N → ℝ => if h : (Finset.univ : Finset (Fin N)).Nonempty then Finset.univ.inf' h x else 0)
+    simp only [h,dite_eq_left]
+    apply measurable_of_Iic
+    intro y
+    have he : (fun x : Fin N → ℝ => Finset.univ.inf' h x) ⁻¹' Set.Iic y =
+        ⋃ i : Fin N, {x | x i ≤ y} := by
+      ext x
+      simp [Finset.inf'_le_iff]
+    rw [he]
+    exact MeasurableSet.iUnion fun i => measurableSet_le (measurable_pi_apply i) measurable_const
+  · change Measurable (fun x : Fin N → ℝ => if h : (Finset.univ : Finset (Fin N)).Nonempty then Finset.univ.inf' h x else 0)
+    simp only [h]
+    exact measurable_const
+
+theorem measurable_vectorMaximum (N : ℕ) : Measurable (@vectorMaximum N) := by
+  classical
+  by_cases h : (Finset.univ : Finset (Fin N)).Nonempty
+  · change Measurable (fun x : Fin N → ℝ => if h : (Finset.univ : Finset (Fin N)).Nonempty then Finset.univ.sup' h x else 0)
+    simp only [h,dite_eq_left]
+    have hm := Finset.measurable_sup' h (f:=fun i (x : Fin N → ℝ) => x i)
+      (fun i _ => measurable_pi_apply i)
+    convert hm using 1
+    funext x
+    simp
+  · change Measurable (fun x : Fin N → ℝ => if h : (Finset.univ : Finset (Fin N)).Nonempty then Finset.univ.sup' h x else 0)
+    simp only [h]
+    exact measurable_const
+
+theorem vectorMinimum_le {N : ℕ} (x : Fin N → ℝ) (i : Fin N) :
+    vectorMinimum x ≤ x i := by
+  have hi : i ∈ (Finset.univ : Finset (Fin N)) := Finset.mem_univ i
+  simp only [vectorMinimum,show (Finset.univ : Finset (Fin N)).Nonempty from ⟨i,hi⟩,dite_eq_left]
+  exact Finset.inf'_le _ hi
+
+theorem le_vectorMaximum {N : ℕ} (x : Fin N → ℝ) (i : Fin N) :
+    x i ≤ vectorMaximum x := by
+  have hi : i ∈ (Finset.univ : Finset (Fin N)) := Finset.mem_univ i
+  simp only [vectorMaximum,show (Finset.univ : Finset (Fin N)).Nonempty from ⟨i,hi⟩,dite_eq_left]
+  exact Finset.le_sup' _ hi
+
+theorem restartVector_extrema
+    (C : ℕ → ℕ) (A : Finset ℕ) (initial : ℕ → ℝ) (m : ℕ)
+    (ω : RootIndexed.StepField ℕ ℕ ℝ)
+    (hfull : (selectedPopulationTotalizedWithCapacity C A initial id id m ω).card = C m)
+    (hc : 0 < C m) :
+    let S := selectedPopulationTotalizedWithCapacity C A initial id id m ω
+    let v := fun p : RootIndexed.TreeNode ℕ ℕ => RootIndexed.position initial id ω p.1 p.2
+    let I := selectedSubtreeInitialPosition initial id (selectedRestartRoots C A initial m) ω
+    ∃ hs : S.Nonempty, vectorMinimum I = S.inf' hs v ∧ vectorMaximum I = S.sup' hs v := by
+  dsimp only
+  let S := selectedPopulationTotalizedWithCapacity C A initial id id m ω
+  let v := fun p : RootIndexed.TreeNode ℕ ℕ => RootIndexed.position initial id ω p.1 p.2
+  let R := selectedRestartRoots C A initial m ω
+  let I := selectedSubtreeInitialPosition initial id (selectedRestartRoots C A initial m) ω
+  have hs : S.Nonempty := Finset.card_pos.mp (hfull.symm ▸ hc)
+  have hu : (Finset.univ : Finset (Fin (C m))).Nonempty := ⟨⟨0,hc⟩,Finset.mem_univ _⟩
+  have hcover : Finset.univ.image R = S := selectedRestartRoots_cover_of_full C A initial m ω hfull
+  have hI (i) : I i = v (R i) := by rfl
+  refine ⟨hs,?_,?_⟩
+  · change vectorMinimum I = S.inf' hs v
+    simp only [vectorMinimum,hu,dite_eq_left]
+    apply le_antisymm
+    · apply Finset.le_inf'
+      intro p hp
+      rw [← hcover,Finset.mem_image] at hp
+      obtain ⟨i,hi,rfl⟩ := hp
+      rw [← hI]
+      exact Finset.inf'_le _ hi
+    · apply Finset.le_inf'
+      intro i hi
+      rw [hI]
+      apply Finset.inf'_le
+      rw [← hcover]
+      exact Finset.mem_image.mpr ⟨i,hi,rfl⟩
+  · change vectorMaximum I = S.sup' hs v
+    simp only [vectorMaximum,hu,dite_eq_left]
+    apply le_antisymm
+    · apply Finset.sup'_le
+      intro i hi
+      rw [hI]
+      apply Finset.le_sup'
+      rw [← hcover]
+      exact Finset.mem_image.mpr ⟨i,hi,rfl⟩
+    · apply Finset.sup'_le
+      intro p hp
+      rw [← hcover,Finset.mem_image] at hp
+      obtain ⟨i,hi,rfl⟩ := hp
+      rw [← hI]
+      exact Finset.le_sup' _ hi
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed

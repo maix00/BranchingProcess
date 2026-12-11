@@ -1905,6 +1905,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Ca
 public import BranchProc.Probability.BranchingRandomWalk.Coupling.ForwardBarrierTrajectory
 public import BranchProc.Probability.BranchingRandomWalk.Coupling.CountOrder
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.SelectedRestart
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.CriticalRateEndpoint
 public import BranchProc.Probability.BranchingRandomWalk.Coupling.TerminalShortfall
 public import BranchProc.Probability.BranchingRandomWalk.Coupling.TerminalEndpoint
 
