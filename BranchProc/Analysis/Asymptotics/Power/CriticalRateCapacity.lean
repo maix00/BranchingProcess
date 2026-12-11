@@ -185,4 +185,26 @@ theorem tendsto_restartHorizon_ratio (d j : ℕ) (hd : 0 < d) :
   rw [min_div_div_right hnR.le]
 
 
+theorem tendsto_cubicRoot_div_index_ratio (d : ℕ) (hd : 0 < d) :
+    Tendsto (fun n : ℕ => ((n/d:ℕ):ℝ)^(1/3:ℝ)/(n:ℝ)^(1/3:ℝ))
+      atTop (𝓝 ((1/(d:ℝ))^(1/3:ℝ))) := by
+  have hh := (Real.continuous_rpow_const (by norm_num : (0:ℝ) ≤ 1/3)).continuousAt.tendsto.comp
+    (tendsto_nat_div_index_ratio d hd)
+  apply hh.congr'
+  filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
+  exact Real.div_rpow (by positivity) (by positivity) _
+
+theorem tendsto_cubicRoot_multiple_div_index_ratio (d : ℕ) (hd : 0 < d) :
+    Tendsto (fun n : ℕ => (((d*(n/d):ℕ):ℝ))^(1/3:ℝ)/(n:ℝ)^(1/3:ℝ))
+      atTop (𝓝 1) := by
+  have h := (tendsto_nat_div_index_ratio d hd).const_mul (d:ℝ)
+  have hne : (d:ℝ) ≠ 0 := by exact_mod_cast hd.ne'
+  rw [mul_one_div_cancel hne] at h
+  have hh := (Real.continuous_rpow_const (by norm_num : (0:ℝ) ≤ 1/3)).continuousAt.tendsto.comp h
+  rw [Real.one_rpow] at hh
+  apply hh.congr'
+  filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
+  change ((d:ℝ)*(((n/d:ℕ):ℝ)/n))^(1/3:ℝ) = _
+  rw [← mul_div_assoc,← Nat.cast_mul,Real.div_rpow (by positivity) (by positivity)]
+
 end BranchProc.Asymptotics
