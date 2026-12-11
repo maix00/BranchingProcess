@@ -3298,7 +3298,10 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_summable_selected_best_endpoint_shortfall",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_eventually_selected_best_endpoint_upper",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.tendsto_measure_selected_endpoint_control_failure_zero_of_cubic_little_o",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_eventually_selected_endpoint_control_of_cubic_little_o"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_eventually_selected_endpoint_control_of_cubic_little_o",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.extrema_bounds_of_sublevel_counts",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_gaussian"
       ]
     }
   }
