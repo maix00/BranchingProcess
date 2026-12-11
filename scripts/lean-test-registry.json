@@ -3130,6 +3130,7 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_eventually_sublevelPopulation_gt_width",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_ae_eventually_sublevelPopulation_gt_capacity_at_cubic_scale",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.sum_markedPathCount_le_selectedBy_sublevel",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.sum_markedPathCount_le_selectedBy_sublevel_terminal",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_eventually_small_root_guarded_population_gt"
       ]
     },

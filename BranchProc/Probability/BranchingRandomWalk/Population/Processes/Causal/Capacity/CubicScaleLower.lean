@@ -21,6 +21,7 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Ad
 * `ae_eventually_sublevelPopulation_gt_width`: The guarded finite selected population exceeds exp(a width(t/N)) at every generation a.s.
 * `exists_ae_eventually_sublevelPopulation_gt_capacity_at_cubic_scale`: Starting floor(exp(a(h(0)+2ε))) roots, the actual sublevel population exceeds floor(exp(a h(t/N))) uniformly eventually a.s.
 
+* `sum_markedPathCount_le_selectedBy_sublevel_terminal`: Marked counts supported below a barrier and a terminal cutoff bound the corresponding guarded sublevel.
 * `sum_markedPathCount_le_selectedBy_sublevel`: Any bounded marked count whose support stays below the barrier is bounded by the guarded population.
 * `ae_eventually_small_root_guarded_population_gt`: A smaller initial population attains the nested corridor lower bound under the outer barrier.
 
@@ -260,6 +261,65 @@ theorem exists_ae_eventually_sublevelPopulation_gt_capacity_at_cubic_scale
     exact ht
 
 
+/-- A marked count with a terminal cutoff bounds the corresponding guarded sublevel count. -/
+theorem sum_markedPathCount_le_selectedBy_sublevel_terminal
+    (field : RootIndexed.StepField ℕ ℕ ℝ)
+    (hfinite : ∀ p : RootIndexed.TreeNode ℕ ℕ, (field p.1 p.2).IsLeftLocallyFinite)
+    (A : Finset ℕ) (threshold : ℕ → ℝ) (n : ℕ)
+    (F : (Fin (n+1) → ℝ) × (Fin n → ℝ) → ℝ≥0∞)
+    (hunit : ∀ p, F p ≤ 1)
+    (x : ℝ) (hend : ∀ p, F p ≠ 0 → p.1 (Fin.last n) ≤ x)
+    (hF : ∀ p, F p ≠ 0 → ∀ j : Fin (n+1), p.1 j ≤ threshold j) :
+    (∑ r ∈ A, State.markedPathCount 0 (relativeSpinalWeight (ι:=ℕ) realPotential)
+      n F (stateTree (fun x e => x+realPotential e) 0 (field r))) ≤
+      (((RootIndexed.CausalPopulation.selectedBy
+        (RootIndexed.initialPopulation (α:=ℕ) A)
+        (RootIndexed.locallyFinitePositionSublevel (α:=ℕ) (fun _ : ℕ => 0) threshold)
+        (@RootIndexed.locallyFinitePositionSublevel_finite ℕ ℕ
+          (@instDecidableEqProd ℕ (TreeNode ℕ) (Classical.decEq ℕ)
+            (@instDecidableEqList ℕ (Classical.decEq ℕ))) (fun _ : ℕ => 0) threshold)
+        n field).filter (fun q =>
+          (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) field).position id q.1 q.2 ≤ x)).card:ℝ≥0∞) := by
+  classical
+  let S := RootIndexed.CausalPopulation.selectedBy
+        (RootIndexed.initialPopulation (α:=ℕ) A)
+        (RootIndexed.locallyFinitePositionSublevel (α:=ℕ) (fun _ : ℕ => 0) threshold)
+        (@RootIndexed.locallyFinitePositionSublevel_finite ℕ ℕ
+          (@instDecidableEqProd ℕ (TreeNode ℕ) (Classical.decEq ℕ)
+            (@instDecidableEqList ℕ (Classical.decEq ℕ))) (fun _ : ℕ => 0) threshold)
+        n field
+  let S' := S.filter (fun q =>
+    (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) field).position id q.1 q.2 ≤ x)
+  let T := fun r => stateTree (fun x e => x+realPotential e) 0 (field r)
+  let mark := relativeSpinalWeight (ι:=ℕ) realPotential
+  let E := {p : ℕ × TreeNode ℕ | p.1 ∈ A ∧ State.markedPathPayoff 0 0 mark n F p.2 (T p.1) ≠ 0}
+  have hE : E ⊆ (S' : Set (ℕ × TreeNode ℕ)) := by
+    intro p hp
+    obtain ⟨hr,hpay⟩ := hp
+    obtain ⟨hd,hs,hpath⟩ := raw_path_of_nonzero_markedPayoff realPotential 0 0 mark 0 n F
+      {q | ∀ j : Fin (n+1), q j ≤ threshold j} (fun q hq => hF q hq) (field p.1) p.2 hpay
+    have hpath' : ∀ j : Fin (p.2.length+1),
+        pathHistory realPotential p.2.length 0 (field p.1) p.2 j ≤ threshold j := by
+      intro j
+      let j' : Fin (n+1) := ⟨j,by rw [← hd]; exact j.isLt⟩
+      simpa only [pathHistory,j'] using hpath j'
+    have hm := mem_selectedBy_sublevel_of_surviving_history field hfinite A threshold p.1 hr p.2 hs hpath'
+    rw [hd] at hm
+    refine Finset.mem_filter.mpr ⟨hm, ?_⟩
+    obtain ⟨_,_,hterminal⟩ := raw_path_of_nonzero_markedPayoff realPotential 0 0 mark 0 n F
+      {q | q (Fin.last n) ≤ x} (fun q hq => hend q hq) (field p.1) p.2 hpay
+    change pathHistory realPotential n 0 (field p.1) p.2 (Fin.last n) ≤ x at hterminal
+    change pathHistory realPotential n 0 (field p.1) p.2 ⟨n, Nat.lt_succ_self n⟩ ≤ x at hterminal
+    rw [pathHistory_last realPotential n 0 (field p.1) p.2 hd] at hterminal
+    simpa [RootIndexed.BranchingWalk.ofStepField, RootIndexed.BranchingWalk.position,
+      Spine.pathPotential, RootIndexed.position, RootIndexed.displace, realPotential] using hterminal
+  refine (sum_markedPathCount_le_encard_eligible A 0 0 mark n F hunit T).trans ?_
+  change (E.encard:ℝ≥0∞) ≤ (S'.card:ℝ≥0∞)
+  have hcard := Set.encard_mono hE
+  rw [Set.encard_coe_eq_coe_finsetCard] at hcard
+  exact_mod_cast hcard
+
+
 theorem sum_markedPathCount_le_selectedBy_sublevel
     (field : RootIndexed.StepField ℕ ℕ ℝ)
     (hfinite : ∀ p : RootIndexed.TreeNode ℕ ℕ, (field p.1 p.2).IsLeftLocallyFinite)
@@ -277,34 +337,9 @@ theorem sum_markedPathCount_le_selectedBy_sublevel
             (@instDecidableEqList ℕ (Classical.decEq ℕ))) (fun _ : ℕ => 0) threshold)
         n field).card:ℝ≥0∞) := by
   classical
-  let S := RootIndexed.CausalPopulation.selectedBy
-        (RootIndexed.initialPopulation (α:=ℕ) A)
-        (RootIndexed.locallyFinitePositionSublevel (α:=ℕ) (fun _ : ℕ => 0) threshold)
-        (@RootIndexed.locallyFinitePositionSublevel_finite ℕ ℕ
-          (@instDecidableEqProd ℕ (TreeNode ℕ) (Classical.decEq ℕ)
-            (@instDecidableEqList ℕ (Classical.decEq ℕ))) (fun _ : ℕ => 0) threshold)
-        n field
-  let T := fun r => stateTree (fun x e => x+realPotential e) 0 (field r)
-  let mark := relativeSpinalWeight (ι:=ℕ) realPotential
-  let E := {p : ℕ × TreeNode ℕ | p.1 ∈ A ∧ State.markedPathPayoff 0 0 mark n F p.2 (T p.1) ≠ 0}
-  have hE : E ⊆ (S : Set (ℕ × TreeNode ℕ)) := by
-    intro p hp
-    obtain ⟨hr,hpay⟩ := hp
-    obtain ⟨hd,hs,hpath⟩ := raw_path_of_nonzero_markedPayoff realPotential 0 0 mark 0 n F
-      {q | ∀ j : Fin (n+1), q j ≤ threshold j} (fun q hq => hF q hq) (field p.1) p.2 hpay
-    have hpath' : ∀ j : Fin (p.2.length+1),
-        pathHistory realPotential p.2.length 0 (field p.1) p.2 j ≤ threshold j := by
-      intro j
-      let j' : Fin (n+1) := ⟨j,by rw [← hd]; exact j.isLt⟩
-      simpa only [pathHistory,j'] using hpath j'
-    have hm := mem_selectedBy_sublevel_of_surviving_history field hfinite A threshold p.1 hr p.2 hs hpath'
-    rw [hd] at hm
-    exact hm
-  refine (sum_markedPathCount_le_encard_eligible A 0 0 mark n F hunit T).trans ?_
-  change (E.encard:ℝ≥0∞) ≤ (S.card:ℝ≥0∞)
-  have hcard := Set.encard_mono hE
-  rw [Set.encard_coe_eq_coe_finsetCard] at hcard
-  exact_mod_cast hcard
+  refine (sum_markedPathCount_le_selectedBy_sublevel_terminal field hfinite A threshold n F
+    hunit (threshold n) (fun p hp => hF p hp (Fin.last n)) hF).trans ?_
+  exact_mod_cast Finset.card_filter_le _ _
 
 
 theorem ae_eventually_small_root_guarded_population_gt
