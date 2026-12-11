@@ -7,14 +7,15 @@ Authors: WANG Yiyang
 module
 
 public import BranchProc.Probability.BranchingRandomWalk.Coupling.TerminalShortfall
+public import BranchProc.Probability.BranchingRandomWalk.Coupling.CubicScaleBarrier
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.StepSelection.Growth
 /-!
 # Terminal endpoint bound under a capacity regularity condition
 
 The raw nonempty supercritical offspring law supplies a bounded growth
 selector. A one-sided local little-o modulus of order one third at time one
-suffices for the final capacity envelope. This yields a one-sided endpoint
-estimate in probability, not the full theorem of Mallein.
+suffices for the final capacity envelope. This yields terminal filling and both endpoint estimates in probability; the
+almost-sure joint limit in the original field is a separate assertion.
 -/
 @[expose] public section
 open BranchProc BranchProc.ProbabilityTheory
@@ -214,5 +215,125 @@ theorem ae_eventually_terminal_endpoint_control_of_cubic_little_o
   intro ζ hζ
   obtain ⟨r,hr,hh⟩ := hbound c hc
   exact eventually_terminal_backward_slope_of_cubic_bound h c c r ζ hc.le le_rfl hr hζ hh
+
+/-- Under the terminal capacity regularity condition, all four endpoint bounds and
+terminal filling hold with probability tending to one in the actual field law. -/
+theorem tendsto_measure_selected_endpoint_control_failure_zero_of_cubic_little_o
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (hlf : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
+    (hne : μ nonemptySupport = 1)
+    (hsuper : (1 : ℝ≥0∞) < ∫⁻ ξ, (ξ.childCount : ℝ≥0∞) ∂μ)
+    (hbound : ∀ L > (0:ℝ), ∃ r > (0:ℝ), ∀ t : unitInterval,
+      1-r < (t:ℝ) → h 1-h t ≤ L*(1-(t:ℝ))^(1/3:ℝ))
+    (δ : ℝ) (hδ : 0 < δ)
+    (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
+    let a := fun n : ℕ => (n:ℝ)^(1/3:ℝ)
+    let capacity := fun n k : ℕ => ⌊Real.exp (a n *
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)))⌋₊
+    let roots := fun n : ℕ => Finset.range ⌊Real.exp (a n*h 0)⌋₊
+    let g := -h 0 + (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+        (∫ s in (0:ℝ)..(1:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))
+    let Q := RootIndexed.stepFieldLaw (Root := ℕ) μ
+    Tendsto (fun n : ℕ => Q {ω |
+      let S := RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+        (fun _ => 0) id id n ω
+      let count := fun x : ℝ => (S.filter (fun p =>
+        (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) ω).position id p.1 p.2 ≤ a n*x)).card
+      (0 < count (g-δ) ∨ capacity n n ≤ count (g+h 1-δ)) ∨
+        (count (g+δ) < 1 ∨ S.card < capacity n n ∨ count (g+h 1+δ) < S.card)}) atTop (𝓝 0) := by
+  dsimp only
+  let a := fun n : ℕ => (n:ℝ)^(1/3:ℝ)
+  let capacity := fun n k : ℕ => ⌊Real.exp (a n * h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)))⌋₊
+  let roots := fun n : ℕ => Finset.range ⌊Real.exp (a n*h 0)⌋₊
+  let g := -h 0 + (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+      (∫ s in (0:ℝ)..(1:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))
+  let Q := RootIndexed.stepFieldLaw (Root := ℕ) μ
+  let S := fun (n : ℕ) (ω : RootIndexed.StepField ℕ ℕ ℝ) =>
+    RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n) (fun _ => 0) id id n ω
+  let count := fun (n : ℕ) (x : ℝ) (ω : RootIndexed.StepField ℕ ℕ ℝ) =>
+    ((S n ω).filter (fun p =>
+      (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) ω).position id p.1 p.2 ≤ a n*x)).card
+  let lowerBad := fun n : ℕ => {ω | 0 < count n (g-δ) ω ∨ capacity n n ≤ count n (g+h 1-δ) ω}
+  let upperBad := fun n : ℕ => {ω | count n (g+δ) ω < 1 ∨
+    (S n ω).card < capacity n n ∨ count n (g+h 1+δ) ω < (S n ω).card}
+  have hroots (n : ℕ) : Finset.range (capacity n 0) = roots n := by
+    dsimp [roots,capacity]
+    have hq : Set.projIcc 0 1 zero_le_one ((0:ℝ)/n) = (0:unitInterval) := by
+      apply Subtype.ext
+      simp
+    rw [Nat.cast_zero,hq]
+  have hlow : Tendsto (fun n => Q (lowerBad n)) atTop (𝓝 0) := by
+    have ht := tendsto_measure_selected_endpoint_lower_failure_zero μ hb hcenter hvar hEscape h hpos δ hδ htail
+    convert ht using 1
+    funext n
+    congr 1
+    ext ω
+    simp only [lowerBad,count,S,a,g,capacity,roots]
+    have he := hroots n
+    dsimp [capacity,roots,a] at he
+    rw [he]
+  have hratio : Tendsto (fun n : ℕ => (n:ℝ)/n) atTop (𝓝 (1:ℝ)) := by
+    apply tendsto_const_nhds.congr'
+    filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
+    have hn' : (n:ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
+    exact (div_self hn').symm
+  have he := RootIndexed.CausalPopulation.ae_eventually_selected_best_endpoint_upper μ hb hcenter hvar hEscape
+    h hpos δ hδ (v:=1) (by norm_num) id (Eventually.of_forall fun _ => le_rfl) (by simpa using hratio) htail
+  have hw := RootIndexed.CausalPopulation.ae_eventually_terminal_endpoint_control_of_cubic_little_o
+    μ hb hcenter hvar hEscape h hpos hlf hne hsuper hbound δ hδ htail
+  have hSm (n : ℕ) : Measurable (S n) :=
+    (RootIndexed.selectedPopulationTotalizedWithCapacity_adapted (capacity n) (roots n) (fun _ => 0)
+        id measurable_id id measurable_id n).mono (RootIndexed.stepFiltration.le n) le_rfl
+  have hcount (n : ℕ) (x : ℝ) : Measurable (count n x) := by
+    apply (measurable_of_countable Finset.card).comp
+    apply BranchProc.MeasureTheory.Measurable.finset_filter (hSm n)
+    intro p
+    apply measurableSet_setOfPred.mp
+    exact measurableSet_le ((RootIndexed.position_measurable (fun _ : ℕ => 0) id measurable_id p.1 p.2).mono
+      (RootIndexed.stepFiltration.le p.2.length) le_rfl) measurable_const
+  have hcard (n : ℕ) : Measurable (fun ω => (S n ω).card) :=
+    (measurable_of_countable Finset.card).comp (hSm n)
+  have hmeas (n : ℕ) : MeasurableSet (upperBad n) :=
+    (measurableSet_lt (hcount n _) measurable_const).union
+      ((measurableSet_lt (hcard n) measurable_const).union (measurableSet_lt (hcount n _) (hcard n)))
+  have hupper : Tendsto (fun n => Q (upperBad n)) atTop (𝓝 0) := by
+    apply BranchProc.MeasureTheory.tendsto_measure_zero_of_ae_eventually_notMem Q upperBad hmeas
+    filter_upwards [he,hw] with ω hbest hworst
+    filter_upwards [hbest,hworst] with n hn hn'
+    have hnonempty : ((S n ω).filter (fun p =>
+        (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) ω).position id p.1 p.2 ≤ a n*(g+δ))).Nonempty := by
+      obtain ⟨p,hp,hpos⟩ := hn
+      refine ⟨p,Finset.mem_filter.mpr ⟨hp,?_⟩⟩
+      convert hpos using 1
+      dsimp only [a,g]
+      ring_nf
+      rfl
+    have hall : ((S n ω).filter (fun p =>
+        (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) ω).position id p.1 p.2 ≤ a n*(g+h 1+δ))) = S n ω := by
+      apply Finset.filter_eq_self.mpr
+      intro p hp
+      have hpos := hn'.2 p hp
+      convert hpos using 1
+      · rfl
+      · dsimp only [a,g]
+        ring_nf
+    simp only [upperBad, Set.mem_ofPred_eq, not_or, not_lt]
+    refine ⟨Finset.card_pos.mpr hnonempty,hn'.1,?_⟩
+    change (S n ω).card ≤ (((S n ω).filter _).card)
+    rw [hall]
+  have hsum := hlow.add hupper
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds (by simpa using hsum)
+    (Eventually.of_forall fun _ => bot_le)
+  apply Eventually.of_forall
+  intro n
+  exact measure_union_le (lowerBad n) (upperBad n)
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation
