@@ -1026,4 +1026,91 @@ theorem eventually_measure_sum_grid_markedPathCount_le_floor_terminal_gap
   have hr2 := mul_le_mul_of_nonneg_left hr hnn
   nlinarith
 
+/-- A nested marked corridor attains an arbitrarily low terminal cutoff with summable failure. -/
+theorem eventually_measure_small_root_nested_marked_terminal_count_le
+    {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E] (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw φ (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (η : ℝ) (hη : 0 < η)
+    {v : unitInterval} (hv : 0 < (v : ℝ))
+    (horizon : ℕ → ℕ) (hh : ∀ᶠ n in atTop, horizon n ≤ n)
+    (ht : Tendsto (fun n => (horizon n:ℝ)/(n:ℝ)) atTop (𝓝 (v:ℝ)))
+    (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
+    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧ 2*ε < η ∧
+    ∃ lower upper : C(unitInterval, ℝ),
+      (∀ t, lower t < upper t) ∧
+      (∀ t : unitInterval, upper t ≤ -h 0 + ε + h t +
+        (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ))*
+        (∫ s in (0:ℝ)..(t:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))) ∧
+      ∃ γ : ℝ, 0 ≤ γ ∧ γ < upper v - lower v ∧
+      upper v - γ ≤ -h 0 + η +
+        (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ))*
+        (∫ s in (0:ℝ)..(v:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) ∧
+      (∀ᶠ n : ℕ in atTop,
+        let a := (n:ℝ)^(1/3:ℝ)
+        let G : Set ((Fin (horizon n+1) → ℝ) × (Fin (horizon n) → ℝ)) :=
+          {p | (∀ j : Fin (horizon n+1),
+            lower (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) * a ≤ p.1 j ∧
+            p.1 j ≤ upper (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) * a) ∧
+            ((∀ j, p.2 j ≤ Real.log (1+Real.exp ((ε/4)*a))) ∧
+             p.1 (Fin.last (horizon n)) ≤ (upper v-γ)*a)}
+        (RootIndexed.stepFieldLaw (Root := ℕ) μ) {field |
+        (∑ r ∈ Finset.range ⌊Real.exp (a*(h 0-2*ε))⌋₊, State.markedPathCount 0
+          (relativeSpinalWeight (ι := ι) realPotential) (horizon n)
+          (G.indicator (fun _ => 1))
+          (stateTree (fun (x : ℝ) e => x+φ e) 0 (field r))) ≤
+        1} ≤
+        ENNReal.ofReal (8*((n:ℝ)+1)*Real.exp (-ε/2*a))) := by
+  let c := Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ)
+  obtain ⟨ε,hε,h3ε,h2ε,l,u,hw,hl0,hu0,hbal,hupper,hwidth⟩ :=
+    exists_nested_corridor_for_small_roots h hpos (c:=c) (by dsimp [c]; positivity)
+      (show 0 < η/4 by positivity)
+  let gap := min ((u v-l v)/2) (η/4)
+  let γ := u v-l v-gap
+  have hg : 0 < gap := lt_min (by linarith [hw v]) (by positivity)
+  have hgw : gap ≤ (u v-l v)/2 := min_le_left _ _
+  have hgη : gap ≤ η/4 := min_le_right _ _
+  have hγ : 0 ≤ γ := by dsimp [γ]; linarith [hw v]
+  have hγw : γ < u v-l v := by dsimp [γ]; linarith
+  refine ⟨ε,hε,h3ε,by linarith,l,u,hw,hupper,γ,hγ,hγw,?_,?_⟩
+  · dsimp [γ,c] at *
+    linarith [hupper v,hwidth v,hgη]
+  have hb' (t : unitInterval) : l t = -h 0+3*ε + Real.pi^2/2 *
+        (∫ s in (0:ℝ)..(t:ℝ), continuousBoundaryDensity 2 l u (Set.projIcc 0 1 zero_le_one s)) *
+        (∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ) := by
+    rw [hbal]
+    dsimp [c]
+    ring
+  have hl : l ⊥ < 0 := by change l 0 < 0; rw [hl0]; linarith
+  have hu : 0 < u ⊥ := by change 0 < u 0; rw [hu0]; exact hε
+  have H := eventually_measure_sum_grid_markedPathCount_le_floor_terminal_gap φ μ hb hcenter hvar hEscape
+    l u hw (-h 0+3*ε) (ε/4) (by positivity) hb' hl hu hv horizon hh ht
+    (htail _ (by positivity)) γ hγ hγw
+    (h 0-2*ε) (by linarith) (τ:=ε/4) (by positivity)
+    (fun n => Finset.range ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h 0-2*ε))⌋₊)
+    (fun n => Finset.card_range _)
+  filter_upwards [H] with n hn
+  dsimp only at hn ⊢
+  have hB : 0 ≤ (h 0-2*ε)+(-h 0+3*ε)+(u-l) v-γ-2*(ε/4) := by
+    change 0 ≤ (h 0-2*ε)+(-h 0+3*ε)+(u v-l v)-γ-2*(ε/4)
+    dsimp [γ]
+    linarith
+  have hle : (1:ENNReal) ≤ ENNReal.ofReal (Real.exp ((n:ℝ)^(1/3:ℝ)*
+      ((h 0-2*ε)+(-h 0+3*ε)+(u-l) v-γ-2*(ε/4)))) := by
+    rw [← ENNReal.ofReal_one]
+    exact ENNReal.ofReal_le_ofReal (Real.one_le_exp (mul_nonneg (by positivity) hB))
+  refine (measure_mono (fun field hf => le_trans hf hle)).trans (hn.trans ?_)
+  apply ENNReal.ofReal_le_ofReal
+  apply le_of_eq
+  congr 1
+  congr 1
+  ring
+
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive
