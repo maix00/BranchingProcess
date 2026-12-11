@@ -15,9 +15,18 @@ public import BranchProc.Analysis.Asymptotics.Sequence.ContractingIncrement
 /-!
 # Almost-sure critical-rate endpoint limits
 
-Mallein, arXiv:1502.07390v3, Theorem 1.1, in the reflected sign convention.
+Bastien Mallein, “Branching random walk with selection at critical rate,”
+arXiv:1502.07390v3, Theorem 1.1, in the reflected sign convention.
 Exact restarted capacities on residue classes, conditional count comparisons,
 and geometric iteration give both limits for the same original selected field.
+The source (1.1)–(1.3) specialization is
+`ae_tendsto_selectedCriticalRate_extrema_of_weightedMarkMoment`;
+the spinal-weight tail version weakens the reproductive moment.
+
+Research provenance: `LiteratureProofTest/Mallein2019CriticalRate/Endpoint/formalization.yaml`
+in BranchingProcessResearch. Human-directed OpenAI Dot assisted the proof
+derivation, formalization and mechanical verification under WANG Yiyang’s
+direction; the source theorem is Mallein’s. No original-author review is asserted.
 -/
 
 @[expose] public section
@@ -637,6 +646,8 @@ theorem ae_tendsto_selectedCriticalRate_extrema_of_spinalWeightTail
   exact ae_tendsto_selectedCriticalRate_extrema_gaussian μ hb hcenter hsq b hbpos hne hsuper
     (fun δ hδ => htail.tendsto_cubic_marked_tail realPotential μ hb δ hδ)
 
+/-- Mallein, arXiv:1502.07390v3, Theorem 1.1, with the source (1.1)–(1.3)
+assumptions, reflected spatial sign and eventual exact capacity. -/
 theorem ae_tendsto_selectedCriticalRate_extrema_of_weightedMarkMoment
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hb : HasBoundaryNormalization realPotential μ)
