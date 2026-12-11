@@ -1104,7 +1104,7 @@ theorem ae_eventually_selected_best_endpoint_upper
   exact ⟨q,(Finset.mem_filter.mp hq).1,(Finset.mem_filter.mp hq).2⟩
 
 /-- The terminal population fills and stays within the bound almost surely eventually. -/
-theorem exists_ae_eventually_terminal_control_of_backward_slope
+theorem exists_tsum_measure_terminal_control_failure_ne_top_of_backward_slope
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hb : HasBoundaryNormalization realPotential μ)
     (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
@@ -1134,13 +1134,13 @@ theorem exists_ae_eventually_terminal_control_of_backward_slope
       let capacity := fun n k : ℕ => ⌊Real.exp ((n:ℝ)^(1/3:ℝ) *
         h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)))⌋₊
       let roots := fun n : ℕ => Finset.range ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*h 0)⌋₊
-      ∀ᵐ ω ∂RootIndexed.stepFieldLaw (Root := ℕ) μ, ∀ᶠ n : ℕ in atTop,
-        capacity n n ≤ (RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
-          (fun _ => 0) id id n ω).card ∧
-        ∀ q ∈ RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+      (∑' n : ℕ, (RootIndexed.stepFieldLaw (Root := ℕ) μ)
+        {ω | (RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+          (fun _ => 0) id id n ω).card < capacity n n ∨
+          ∃ q ∈ RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
             (fun _ => 0) id id n ω,
-          RootIndexed.position (fun _ => 0) id ω q.1 q.2 ≤
-            threshold n (horizon n)+M*(⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊:ℕ) := by
+            threshold n (horizon n)+M*(⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊:ℕ) <
+              RootIndexed.position (fun _ => 0) id ω q.1 q.2}) ≠ ∞ := by
   obtain ⟨ε,hε,hε0,hεη,hsmall⟩ := exists_summable_selected_cubic_shortfall_horizon
     μ hb hcenter hvar hEscape h hpos η hη (v := 1) (by norm_num)
     (fun n : ℕ => n - ⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊) (Eventually.of_forall fun _ => Nat.sub_le _ _)
@@ -1202,15 +1202,133 @@ theorem exists_ae_eventually_terminal_control_of_backward_slope
     rfl
   have hd : (fun a b : RootIndexed.TreeNode ℕ ℕ => instDecidableEqProd a b) =
       (fun a b : RootIndexed.TreeNode ℕ ℕ => RootIndexed.orderedNodeDecidableEq a b) := Subsingleton.elim _ _
-  have ht := RootIndexed.ae_eventually_terminal_control_of_summable_threshold_failure μ hlf S hS hbound M hedge
+  have ht := RootIndexed.tsum_measure_terminal_control_failure_ne_top_of_summable_threshold_failure μ hlf S hS hbound M hedge
     C roots (fun _ _ => 0) m k L b (Real.exp d) (h 1-η) (sub_pos.mpr hηH) hrate
     (Real.one_le_exp (hc.le.trans hcd.le)) (hw.mono fun n hn => hn.2.le) hL hg (by rw [← hd]; exact hsmall')
-  filter_upwards [ht] with ω hω
-  filter_upwards [hω,hmk] with n hn hm
-  rw [hm.2, ← hd] at hn
-  exact hn
+  have hs := ENNReal.summable_toReal ht
+  have hs' : Summable (fun n : ℕ => (RootIndexed.stepFieldLaw (Root:=ℕ) μ).real
+      {ω | (RootIndexed.selectedPopulationTotalizedWithCapacity (C n) (roots n)
+        (fun _ => 0) id id n ω).card < C n n ∨
+        ∃ q ∈ RootIndexed.selectedPopulationTotalizedWithCapacity (C n) (roots n)
+          (fun _ => 0) id id n ω, b n+M*(k n:ℝ) < RootIndexed.position (fun _ => 0) id ω q.1 q.2}) := by
+    apply hs.congr_cofinite
+    rw [Nat.cofinite_eq_atTop]
+    filter_upwards [hmk] with n hn
+    rw [hn.2, ← hd]
+    rfl
+
+  convert hs'.tsum_ofReal_ne_top using 1
+  congr 1
+  ext n
+  exact (ofReal_measureReal (μ := RootIndexed.stepFieldLaw (Root:=ℕ) μ) (s := _)).symm
+
+
+
+theorem exists_ae_eventually_terminal_control_of_backward_slope
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (η : ℝ) (hη : 0 < η)
+    (ζ : ℝ) (hζ : 0 < ζ)
+    (hlf : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
+    (S : Step.FiniteSelection ℕ ℝ) (hS : Measurable S.select) (hbound : S.IsBoundedBy 2)
+    (M c d : ℝ) (hedge : ∀ ξ i, i ∈ S ξ → value' ξ i ≤ M)
+    (hc : 0 < c) (hcd : c < d) (hrate : Real.exp d < ∫ ξ, ((S ξ).card : ℝ) ∂μ)
+    (hηH : η < h 1) (hmargin : η < ζ*c)
+    (hslope : ∀ᶠ n : ℕ in atTop, ∀ i : ℕ, n-⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊ ≤ i → i < n →
+      (n:ℝ)^(1/3:ℝ)*(h 1-h (Set.projIcc 0 1 zero_le_one ((i:ℝ)/n))) ≤ (n-i:ℕ)*c)
+    (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
+    ∃ ε : ℝ, 0 < ε ∧ 3*ε < h 0 ∧ 2*ε < η ∧
+      let horizon := fun n : ℕ => n - ⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊
+      let threshold := fun n k : ℕ => (n:ℝ)^(1/3:ℝ) * (-h 0 + ε +
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)) +
+        (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+        (∫ s in (0:ℝ)..((Set.projIcc 0 1 zero_le_one ((k:ℝ)/n):unitInterval):ℝ),
+          h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))))
+      let capacity := fun n k : ℕ => ⌊Real.exp ((n:ℝ)^(1/3:ℝ) *
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)))⌋₊
+      let roots := fun n : ℕ => Finset.range ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*h 0)⌋₊
+      ∀ᵐ ω ∂RootIndexed.stepFieldLaw (Root := ℕ) μ, ∀ᶠ n : ℕ in atTop,
+        capacity n n ≤ (RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+          (fun _ => 0) id id n ω).card ∧
+        ∀ q ∈ RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+            (fun _ => 0) id id n ω,
+          RootIndexed.position (fun _ => 0) id ω q.1 q.2 ≤
+            threshold n (horizon n)+M*(⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊:ℕ) := by
+  obtain ⟨ε,hε,hε0,hεη,hfinite⟩ := exists_tsum_measure_terminal_control_failure_ne_top_of_backward_slope
+    μ hb hcenter hvar hEscape h hpos η hη ζ hζ hlf S hS hbound M c d hedge hc hcd hrate
+    hηH hmargin hslope htail
+  refine ⟨ε,hε,hε0,hεη,?_⟩
+  dsimp only at hfinite ⊢
+  filter_upwards [ae_eventually_notMem hfinite] with ω hω
+  filter_upwards [hω] with n hn
+  simpa only [Set.mem_ofPred_eq,not_or,not_lt,not_exists,not_and] using hn
 
 /-- The normalized one-sided endpoint bound holds almost surely eventually under a backward slope. -/
+theorem tsum_measure_terminal_endpoint_failure_ne_top_of_backward_slope
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (hlf : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
+    (S : Step.FiniteSelection ℕ ℝ) (hS : Measurable S.select) (hbound : S.IsBoundedBy 2)
+    (M c d : ℝ) (hedge : ∀ ξ i, i ∈ S ξ → value' ξ i ≤ M)
+    (hc : 0 < c) (hcd : c < d) (hrate : Real.exp d < ∫ ξ, ((S ξ).card : ℝ) ∂μ)
+    (hslope : ∀ ζ > (0:ℝ), ∀ᶠ n : ℕ in atTop, ∀ i : ℕ, n-⌊ζ*(n:ℝ)^(1/3:ℝ)⌋₊ ≤ i → i < n →
+      (n:ℝ)^(1/3:ℝ)*(h 1-h (Set.projIcc 0 1 zero_le_one ((i:ℝ)/n))) ≤ (n-i:ℕ)*c)
+    (δ : ℝ) (hδ : 0 < δ)
+    (htail : ∀ δ > (0:ℝ), Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
+    let capacity := fun n k : ℕ => ⌊Real.exp ((n:ℝ)^(1/3:ℝ) *
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)))⌋₊
+    let roots := fun n : ℕ => Finset.range ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*h 0)⌋₊
+    (∑' n : ℕ, (RootIndexed.stepFieldLaw (Root := ℕ) μ)
+      {ω | (RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+          (fun _ => 0) id id n ω).card < capacity n n ∨
+        ∃ q ∈ RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+            (fun _ => 0) id id n ω,
+          (n:ℝ)^(1/3:ℝ) * (-h 0 + h 1 +
+            (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+            (∫ s in (0:ℝ)..1, h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) + δ) <
+          RootIndexed.position (fun _ => 0) id ω q.1 q.2}) ≠ ∞ := by
+  let ζ := δ / (4 * (|M| + 1))
+  have hζ : 0 < ζ := by dsimp [ζ]; positivity
+  have hζM : |M| * ζ < δ/4 := by
+    dsimp [ζ]
+    rw [← mul_div_assoc]
+    apply (div_lt_iff₀ (by positivity : 0 < 4*(|M|+1))).2
+    nlinarith
+  let η := min (h 1/2) (min (ζ*c/2) (δ/2))
+  have hη : 0 < η := by have hh := hpos 1; dsimp [η]; exact lt_min (by positivity) (lt_min (by positivity) (by positivity))
+  have hηH : η < h 1 := (min_le_left _ _).trans_lt (by linarith [hpos 1])
+  have hm : η < ζ*c := (min_le_right _ _).trans_lt ((min_le_left _ _).trans_lt (by nlinarith))
+  have hηδ : η ≤ δ/2 := (min_le_right _ _).trans (min_le_right _ _)
+  obtain ⟨ε,hε,hε0,hεη,ht⟩ := exists_tsum_measure_terminal_control_failure_ne_top_of_backward_slope
+    μ hb hcenter hvar hEscape h hpos η hη ζ hζ hlf S hS hbound M c d hedge hc hcd hrate hηH hm
+    (hslope ζ hζ) htail
+  have hsmall : ε + |M| * ζ < δ := by linarith
+  have hth := eventually_terminal_threshold_le h hpos ζ hζ ε
+    (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) M δ hsmall
+  dsimp only at ht ⊢
+  apply Spine.Barrier.tsum_measure_ne_top_of_eventually_subset_union _ _ (fun _ => ∅) _ ht (by simp)
+  filter_upwards [hth] with n hbn
+  intro ω hω
+  apply Set.mem_union_left
+  rcases hω with hbad | ⟨p,hp,hbad⟩
+  · exact Or.inl hbad
+  · exact Or.inr ⟨p,hp,hbn.trans_lt hbad⟩
+
+
 theorem ae_eventually_terminal_endpoint_control_of_backward_slope
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hb : HasBoundaryNormalization realPotential μ)
@@ -1241,27 +1359,11 @@ theorem ae_eventually_terminal_endpoint_control_of_backward_slope
           (n:ℝ)^(1/3:ℝ) * (-h 0 + h 1 +
             (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
             (∫ s in (0:ℝ)..1, h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) + δ) := by
-  let ζ := δ / (4 * (|M| + 1))
-  have hζ : 0 < ζ := by dsimp [ζ]; positivity
-  have hζM : |M| * ζ < δ/4 := by
-    dsimp [ζ]
-    rw [← mul_div_assoc]
-    apply (div_lt_iff₀ (by positivity : 0 < 4*(|M|+1))).2
-    nlinarith
-  let η := min (h 1/2) (min (ζ*c/2) (δ/2))
-  have hη : 0 < η := by have hh := hpos 1; dsimp [η]; exact lt_min (by positivity) (lt_min (by positivity) (by positivity))
-  have hηH : η < h 1 := (min_le_left _ _).trans_lt (by linarith [hpos 1])
-  have hm : η < ζ*c := (min_le_right _ _).trans_lt ((min_le_left _ _).trans_lt (by nlinarith))
-  have hηδ : η ≤ δ/2 := (min_le_right _ _).trans (min_le_right _ _)
-  obtain ⟨ε,hε,hε0,hεη,ht⟩ := exists_ae_eventually_terminal_control_of_backward_slope
-    μ hb hcenter hvar hEscape h hpos η hη ζ hζ hlf S hS hbound M c d hedge hc hcd hrate hηH hm
-    (hslope ζ hζ) htail
-  have hsmall : ε + |M| * ζ < δ := by linarith
-  have hth := eventually_terminal_threshold_le h hpos ζ hζ ε
-    (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) M δ hsmall
-  dsimp only at ht ⊢
-  filter_upwards [ht] with ω hω
-  filter_upwards [hω,hth] with n hn hbound
-  exact ⟨hn.1,fun q hq => (hn.2 q hq).trans hbound⟩
+  have hfinite := tsum_measure_terminal_endpoint_failure_ne_top_of_backward_slope
+    μ hb hcenter hvar hEscape h hpos hlf S hS hbound M c d hedge hc hcd hrate hslope δ hδ htail
+  dsimp only at hfinite ⊢
+  filter_upwards [ae_eventually_notMem hfinite] with ω hω
+  filter_upwards [hω] with n hn
+  simpa only [Set.mem_ofPred_eq,not_or,not_lt,not_exists,not_and] using hn
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation
