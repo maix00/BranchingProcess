@@ -7,6 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.RelativeWeight
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.Marked
 public import BranchProc.MeasureTheory.Measure.Tails.Quadratic
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.CrossWeight
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -205,5 +206,73 @@ theorem HasFiniteCrossWeight.hasSpinalWeightTail
     rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
     exact relativeSpinalWeight_sq_le_otherWeight φ p.1 p.2 hp hs
   exact (hasVanishingQuadraticTail_abs_of_integrable_sq hM hMsq).mono (fun _ => le_abs_self _)
+
+open _root_.Filter
+open scoped _root_.Topology
+
+namespace Spine
+/-- The vanishing quadratic upper tail gives the logarithmic cubic-scale cutoff. -/
+theorem tendsto_cubic_mark_tail_of_quadraticTail
+    (ν : Measure (ℝ × ℝ)) [IsFiniteMeasure ν]
+    (htail : HasVanishingQuadraticTail ν Prod.snd) (δ : ℝ) (hδ : 0 < δ) :
+    Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      ν.real {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0) := by
+  let a := fun n : ℕ => (n:ℝ)^(1/3:ℝ)
+  have ha : Tendsto a atTop atTop :=
+    (tendsto_rpow_atTop (by norm_num : (0:ℝ)<1/3)).comp tendsto_natCast_atTop_atTop
+  apply squeeze_zero (fun n => mul_nonneg (sq_nonneg _) measureReal_nonneg) _ ((htail.scale_threshold hδ).comp ha)
+  intro n
+  apply mul_le_mul_of_nonneg_left (measureReal_mono ?_) (sq_nonneg _)
+  intro z hz
+  change Real.log (1+Real.exp (δ*a n)) < z.2 at hz
+  have hl : δ*a n ≤ Real.log (1+Real.exp (δ*a n)) := by
+    calc
+      δ*a n = Real.log (Real.exp (δ*a n)) := (Real.log_exp _).symm
+      _ ≤ Real.log (1+Real.exp (δ*a n)) := Real.log_le_log (Real.exp_pos _) (by linarith)
+  exact hl.trans_lt hz
+
+/-- A finite second moment of the relative mark implies the cubic-scale marked-tail condition. -/
+theorem tendsto_cubic_mark_tail_of_secondMoment
+    (ν : Measure (ℝ × ℝ)) [IsFiniteMeasure ν]
+    (hsq : Integrable (fun z : ℝ × ℝ => z.2^2) ν) (δ : ℝ) (hδ : 0 < δ) :
+    Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      ν.real {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0) := by
+  exact tendsto_cubic_mark_tail_of_quadraticTail ν
+    ((hasVanishingQuadraticTail_abs_of_integrable_sq measurable_snd hsq).mono (fun _ => le_abs_self _)) δ hδ
+
+end Spine
+
+theorem HasSpinalWeightTail.tendsto_cubic_marked_tail
+    {ι X : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι] [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ι X)) (hb : HasBoundaryNormalization φ μ)
+    (htail : HasSpinalWeightTail φ μ) (δ : ℝ) (hδ : 0 < δ) :
+    Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0) := by
+  let ν := tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)
+  let : IsProbabilityMeasure ν :=
+    tiltedMarkedPotentialLaw_isProbability φ μ hb (relativeSpinalWeight_measurable φ)
+  have hm : Measurable (fun p : Step ι X × ι =>
+    (p.1.potentialValue' φ p.2, relativeSpinalWeight φ p)) :=
+    (measurable_from_prod_countable_left
+      (fun i => Step.potentialValue'_measurable φ i)).prodMk (relativeSpinalWeight_measurable φ)
+  have hν : HasVanishingQuadraticTail ν Prod.snd :=
+    (hasVanishingQuadraticTail_map_iff _ hm Prod.snd measurable_snd).2 htail
+  exact tendsto_cubic_mark_tail_of_quadraticTail ν hν δ hδ
+
+/-- The relative mark square under the tilted joint law is precisely the
+weighted reproductive logarithmic second moment in Mallein (1.3). -/
+theorem integrable_relative_mark_sq_iff_weighted_family_integral
+    {ι X : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι] [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ι X)) :
+    Integrable (fun z : ℝ × ℝ => z.2^2)
+        (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)) ↔
+      (∫⁻ ξ, ∑' i, realizedPotentialWeight φ (-1) ξ i *
+        ENNReal.ofReal ((relativeSpinalWeight φ (ξ,i))^2) ∂μ) < ∞ := by
+  have hm : Measurable (fun z : ℝ × ℝ => z.2^2) := measurable_snd.pow_const 2
+  rw [Integrable, hasFiniteIntegral_iff_ofReal (ae_of_all _ fun z : ℝ × ℝ => sq_nonneg z.2)]
+  rw [lintegral_tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight_measurable φ)
+    (F := fun z : ℝ × ℝ => ENNReal.ofReal (z.2^2)) (by fun_prop)]
+  exact and_iff_right hm.aestronglyMeasurable
 
 end ProbabilityTheory.BranchingRandomWalk

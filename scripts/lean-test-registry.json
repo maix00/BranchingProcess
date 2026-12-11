@@ -703,6 +703,10 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_tiltedMarkedPotentialLaw",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_tiltedMarkedPotentialLaw_cancel",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.relativeSpinalWeight_nonneg",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tendsto_cubic_mark_tail_of_quadraticTail",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tendsto_cubic_mark_tail_of_secondMoment",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.HasSpinalWeightTail.tendsto_cubic_marked_tail",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.integrable_relative_mark_sq_iff_weighted_family_integral",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.ae_relativeSpinalWeight_nonneg",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.hasSpinalWeightTail_iff_totalWeightTail",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_crossPotentialWeight_on_totalWeight_le",
@@ -3301,7 +3305,10 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_eventually_selected_endpoint_control_of_cubic_little_o",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.extrema_bounds_of_sublevel_counts",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_gaussian"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_gaussian",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_of_mark_secondMoment",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_of_spinalWeightTail",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_of_weightedMarkMoment"
       ]
     }
   }

@@ -8,6 +8,8 @@ module
 
 public import BranchProc.Probability.BranchingRandomWalk.Coupling.TerminalShortfall
 public import BranchProc.Probability.BranchingRandomWalk.Coupling.CubicScaleBarrier
+public import BranchProc.Probability.BranchingRandomWalk.Assumptions.SpinalWeightTail
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Variance
 public import BranchProc.Probability.Process.Brownian.Construction.Existence
 public import BranchProc.Probability.Process.Brownian.SmallDeviation.Range.EscapeConstant
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.StepSelection.Growth
@@ -606,5 +608,119 @@ theorem ae_tendsto_selected_extrema_of_cubic_little_o_gaussian
   rw [hc] at hEscape
   exact ae_tendsto_selected_extrema_of_cubic_little_o μ hb hcenter hvar hEscape h hpos
     hb.ae_isLeftLocallyFinite hne hsuper hbound htail
+
+theorem ae_tendsto_selected_extrema_of_cubic_little_o_of_mark_secondMoment
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (hne : μ nonemptySupport = 1)
+    (hsuper : (1 : ℝ≥0∞) < ∫⁻ ξ, (ξ.childCount : ℝ≥0∞) ∂μ)
+    (hbound : ∀ L > (0:ℝ), ∃ r > (0:ℝ), ∀ t : unitInterval,
+      1-r < (t:ℝ) → h 1-h t ≤ L*(1-(t:ℝ))^(1/3:ℝ))
+    (hmark : Integrable (fun z : ℝ × ℝ => z.2^2)
+      (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential))) :
+    let a := fun n : ℕ => (n:ℝ)^(1/3:ℝ)
+    let capacity := fun n k : ℕ => ⌊Real.exp (a n *
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)))⌋₊
+    let roots := fun n : ℕ => Finset.range ⌊Real.exp (a n*h 0)⌋₊
+    let g := -h 0 + (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+        (∫ s in (0:ℝ)..(1:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))
+    let Q := RootIndexed.stepFieldLaw (Root := ℕ) μ
+    ∀ᵐ ω ∂Q,
+      let S := fun n : ℕ => RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+        (fun _ => 0) id id n ω
+      let v := fun p : RootIndexed.TreeNode ℕ ℕ =>
+        (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) ω).position id p.1 p.2
+      (∀ᶠ n : ℕ in atTop, (S n).card = capacity n n) ∧
+      Tendsto (fun n : ℕ => (if H : (S n).Nonempty then (S n).inf' H v else 0) / a n) atTop (𝓝 g) ∧
+      Tendsto (fun n : ℕ => (if H : (S n).Nonempty then (S n).sup' H v else 0) / a n) atTop (𝓝 (g+h 1)) := by
+  let : IsProbabilityMeasure (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)) :=
+    tiltedMarkedPotentialLaw_isProbability realPotential μ hb (relativeSpinalWeight_measurable realPotential)
+  exact ae_tendsto_selected_extrema_of_cubic_little_o_gaussian μ hb hcenter hvar h hpos hne hsuper hbound
+    (fun δ hδ => Spine.tendsto_cubic_mark_tail_of_secondMoment _ hmark δ hδ)
+
+theorem ae_tendsto_selected_extrema_of_cubic_little_o_of_spinalWeightTail
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
+    (hsq : Integrable (fun x : ℝ => x^2) (tiltedPotentialLaw realPotential (-1) μ))
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (hne : μ nonemptySupport = 1)
+    (hsuper : (1 : ℝ≥0∞) < ∫⁻ ξ, (ξ.childCount : ℝ≥0∞) ∂μ)
+    (hbound : ∀ L > (0:ℝ), ∃ r > (0:ℝ), ∀ t : unitInterval,
+      1-r < (t:ℝ) → h 1-h t ≤ L*(1-(t:ℝ))^(1/3:ℝ))
+    (htail : HasSpinalWeightTail realPotential μ) :
+    let a := fun n : ℕ => (n:ℝ)^(1/3:ℝ)
+    let capacity := fun n k : ℕ => ⌊Real.exp (a n *
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)))⌋₊
+    let roots := fun n : ℕ => Finset.range ⌊Real.exp (a n*h 0)⌋₊
+    let g := -h 0 + (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+        (∫ s in (0:ℝ)..(1:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))
+    let Q := RootIndexed.stepFieldLaw (Root := ℕ) μ
+    ∀ᵐ ω ∂Q,
+      let S := fun n : ℕ => RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+        (fun _ => 0) id id n ω
+      let v := fun p : RootIndexed.TreeNode ℕ ℕ =>
+        (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) ω).position id p.1 p.2
+      (∀ᶠ n : ℕ in atTop, (S n).card = capacity n n) ∧
+      Tendsto (fun n : ℕ => (if H : (S n).Nonempty then (S n).inf' H v else 0) / a n) atTop (𝓝 g) ∧
+      Tendsto (fun n : ℕ => (if H : (S n).Nonempty then (S n).sup' H v else 0) / a n) atTop (𝓝 (g+h 1)) := by
+  let L : BranchProc.ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw ℕ ℝ := ⟨μ,inferInstance⟩
+  have hsuper' : L.IsSupercritical := by
+    change 1 < L.expectedChildCount
+    rw [BranchProc.ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw.expectedChildCount,
+      BranchProc.ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw.childCountLaw_toMeasure,
+      lintegral_map (by fun_prop) Step.childCount_measurable]
+    exact hsuper
+  have hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ :=
+    spine_secondMoment_pos_of_normalized_supercritical L hb hsuper'  ⟨hcenter,rfl⟩ hsq
+  exact ae_tendsto_selected_extrema_of_cubic_little_o_gaussian μ hb hcenter hvar h hpos hne hsuper hbound
+    (fun δ hδ => htail.tendsto_cubic_marked_tail realPotential μ hb δ hδ)
+
+/-- Mallein, arXiv:1502.07390v3, Theorem 4.2 with terminal capacity repair.
+The reproductive assumption is exactly the weighted relative-log square in (1.3),
+in the reflected sign convention; (1.1) and finite centered spine second moment
+from (1.2) imply nondegeneracy, so no separate Gaussian witness is required. -/
+theorem ae_tendsto_selected_extrema_of_cubic_little_o_of_weightedMarkMoment
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
+    (hsq : Integrable (fun x : ℝ => x^2) (tiltedPotentialLaw realPotential (-1) μ))
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (hne : μ nonemptySupport = 1)
+    (hsuper : (1 : ℝ≥0∞) < ∫⁻ ξ, (ξ.childCount : ℝ≥0∞) ∂μ)
+    (hbound : ∀ L > (0:ℝ), ∃ r > (0:ℝ), ∀ t : unitInterval,
+      1-r < (t:ℝ) → h 1-h t ≤ L*(1-(t:ℝ))^(1/3:ℝ))
+    (hmark : (∫⁻ ξ, ∑' i, realizedPotentialWeight realPotential (-1) ξ i *
+       ENNReal.ofReal ((relativeSpinalWeight realPotential (ξ,i))^2) ∂μ) < ∞) :
+    let a := fun n : ℕ => (n:ℝ)^(1/3:ℝ)
+    let capacity := fun n k : ℕ => ⌊Real.exp (a n *
+        h (Set.projIcc 0 1 zero_le_one ((k:ℝ)/n)))⌋₊
+    let roots := fun n : ℕ => Finset.range ⌊Real.exp (a n*h 0)⌋₊
+    let g := -h 0 + (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+        (∫ s in (0:ℝ)..(1:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))
+    let Q := RootIndexed.stepFieldLaw (Root := ℕ) μ
+    ∀ᵐ ω ∂Q,
+      let S := fun n : ℕ => RootIndexed.selectedPopulationTotalizedWithCapacity (capacity n) (roots n)
+        (fun _ => 0) id id n ω
+      let v := fun p : RootIndexed.TreeNode ℕ ℕ =>
+        (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) ω).position id p.1 p.2
+      (∀ᶠ n : ℕ in atTop, (S n).card = capacity n n) ∧
+      Tendsto (fun n : ℕ => (if H : (S n).Nonempty then (S n).inf' H v else 0) / a n) atTop (𝓝 g) ∧
+      Tendsto (fun n : ℕ => (if H : (S n).Nonempty then (S n).sup' H v else 0) / a n) atTop (𝓝 (g+h 1)) := by
+  let L : BranchProc.ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw ℕ ℝ := ⟨μ,inferInstance⟩
+  have hsuper' : L.IsSupercritical := by
+    change 1 < L.expectedChildCount
+    rw [BranchProc.ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw.expectedChildCount,
+      BranchProc.ProbabilityTheory.BranchingProcess.OffspringConfigurationLaw.childCountLaw_toMeasure,
+      lintegral_map (by fun_prop) Step.childCount_measurable]
+    exact hsuper
+  have hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ :=
+    spine_secondMoment_pos_of_normalized_supercritical L hb hsuper'  ⟨hcenter,rfl⟩ hsq
+  exact ae_tendsto_selected_extrema_of_cubic_little_o_of_mark_secondMoment μ hb hcenter hvar h hpos
+    hne hsuper hbound ((integrable_relative_mark_sq_iff_weighted_family_integral realPotential μ).2 hmark)
+
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation
