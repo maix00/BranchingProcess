@@ -14,6 +14,7 @@ public import BranchProc.Combinatorics.UlamHarris.Order
 public import Mathlib.Probability.StrongLaw
 public import BranchProc.Analysis.Asymptotics.Power.CriticalRateCapacity
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.TerminalEnvelope
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.PositiveMoment.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
@@ -35,12 +36,20 @@ clipped by the capacity, without moment conditions on the total child count.
 * `ae_eventually_selectedPopulation_success_of_polynomial_tail`: the preceding
   conclusion holds for cubic-scale exponential root counts and polynomial
   lower bounds on the event probability.
+* `ae_eventually_terminal_extreme_of_polynomial_tail`: a sufficiently large
+  fresh displacement survives a terminal step whose capacity retains every
+  child, yielding a selected position greater than `b * n^(1/3)` eventually a.s.
+* `ae_terminal_extreme_unbounded_of_polynomial_tail`: under those hypotheses
+  for every integer threshold, the terminal maximum exceeds every real
+  multiple of the cubic scale eventually a.s.
 -/
 
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 open BranchProc.Asymptotics
+open BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
+open BranchProc.Combinatorics.Selection.NSelection
 open BranchProc.Combinatorics.Branching BranchProc.Combinatorics.UlamHarris
 open scoped Classical ENNReal Topology
 
@@ -525,5 +534,119 @@ theorem ae_eventually_selectedPopulation_success_of_polynomial_tail
     rw [Finset.card_range]
     have hpos : (0:ℝ) < (criticalRateCapacity a n:ℝ) := lt_of_lt_of_le (by positivity) hn
     exact_mod_cast hpos
+
+
+/-- If the terminal selection has enough slots for every child, a polynomially
+rare sufficiently positive displacement produces a terminal selected particle
+above any prescribed cubic-scale threshold eventually almost surely.
+
+AI-assisted derivation and formalization (OpenAI Dot), using the existing
+selected-population fresh-trial and exponential lower-tail bounds. -/
+theorem ae_eventually_terminal_extreme_of_polynomial_tail
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization realPotential μ)
+    (a A b d r : ℝ) (ha : 0 < a) (hA : a < A) (hd : 0 < d)
+    (capacity : ℕ → ℕ → ℕ) (k : ℕ → ℕ) (K : ℕ)
+    (E : ℕ → Set (Step ℕ ℝ)) (hE : ∀ n, MeasurableSet (E n))
+    (hcap : ∀ n j, criticalRateCapacity a n ≤ capacity n j)
+    (hterminal : ∀ᶠ n in atTop, capacity n (k n) * K ≤ capacity n (k n+1))
+    (hslots : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ),
+      ∀ p : RootIndexed.TreeNode ℕ ℕ, ∀ i, survive (ω p.1 p.2) i → i < K)
+    (hlf : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ),
+      ∀ p : RootIndexed.TreeNode ℕ ℕ, (ω p.1 p.2).IsLeftLocallyFinite)
+    (hne : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ),
+      ∀ p : RootIndexed.TreeNode ℕ ℕ, 1 ≤ (ω p.1 p.2).childCount)
+    (htail : ∀ᶠ n : ℕ in atTop, d / (n:ℝ)^r ≤ (μ (E n)).toReal)
+    (hdisplacement : ∀ n ξ, ξ ∈ E n → ∃ i x, ξ i = some x ∧ (A+b)*(n:ℝ)^(1/3:ℝ) ≤ x) :
+    ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ), ∀ᶠ n in atTop,
+      ∃ q ∈ selectedPopulationTotalizedWithCapacity (capacity n)
+        (Finset.range (criticalRateCapacity a n)) (fun _ => (0:ℝ)) id id (k n+1) ω,
+        b*(n:ℝ)^(1/3:ℝ) <
+          observedPositionAtGeneration (fun _ : ℕ => (0:ℝ)) id id (k n+1) ω q := by
+  have hcount : ∀ᶠ n : ℕ in atTop,
+      (((Finset.range (criticalRateCapacity a n)).card) : ℝ) ≤ Real.exp (a*(n:ℝ)^(1/3:ℝ)) :=
+    Filter.Eventually.of_forall fun n => by
+      rw [Finset.card_range]
+      exact Nat.floor_le (by positivity)
+  have hparent := RootIndexed.ae_eventually_selectedPopulation_position_gt_neg_cubic
+    (fun n => Finset.range (criticalRateCapacity a n)) capacity k μ hboundary a A hA hcount
+  have hrare := ae_eventually_selectedPopulation_success_of_polynomial_tail
+    μ a d r ha hd capacity (fun _ => (0:ℝ)) k E hE hcap hlf hne htail
+  filter_upwards [hparent,hrare,hslots] with ω hpω hrω hsω
+  filter_upwards [hpω,hrω,hterminal] with n hp hr ht
+  obtain ⟨p,hpMem,hpRare⟩ := hr
+  obtain ⟨i,x,hx,hxlarge⟩ := hdisplacement n _ hpRare
+  have hi : survive (ω p.1 p.2) i := by simp [survive,hx]
+  have hall := selectedPopulationTotalizedWithCapacity_succ_eq_children_of_boundedGrowth
+    (capacity n) (Finset.range (criticalRateCapacity a n)) (fun _ => (0:ℝ))
+    ω (k n) K (fun _ => Finset.range K)
+    (by simpa using hcap n 0)
+    (fun p _ i hi => Finset.mem_range.mpr (hsω p i hi))
+    (fun _ _ => by simp)
+    (by simpa [Nat.mul_comm] using ht)
+  have hchild : RootIndexed.childAddress p i ∈ selectedPopulationTotalizedWithCapacity (capacity n)
+      (Finset.range (criticalRateCapacity a n)) (fun _ => (0:ℝ)) id id (k n+1) ω := by
+    change RootIndexed.childAddress p i ∈ (↑(selectedPopulationTotalizedWithCapacity (capacity n)
+      (Finset.range (criticalRateCapacity a n)) (fun _ => (0:ℝ)) id id (k n+1) ω) : Set _)
+    rw [hall]
+    exact Combinatorics.Branching.Population.childAddress_mem_childrenAtGeneration (k n) _ ω p hpMem
+      (selectedPopulationTotalizedWithCapacity_depth (capacity n) _ _ id id (k n) ω p hpMem) i hi
+  have hdepth := selectedPopulationTotalizedWithCapacity_depth
+    (capacity n) (Finset.range (criticalRateCapacity a n)) (fun _ => (0:ℝ)) id id (k n) ω p hpMem
+  refine ⟨RootIndexed.childAddress p i,hchild,?_⟩
+  have hpos : observedPositionAtGeneration (fun _ : ℕ => (0:ℝ)) id id (k n+1) ω
+      (RootIndexed.childAddress p i) =
+      observedPositionAtGeneration (fun _ : ℕ => (0:ℝ)) id id (k n) ω p + x := by
+    have hdchild : (RootIndexed.childAddress p i).2.length = k n+1 := by
+      simp [RootIndexed.childAddress,hdepth]
+    simp only [observedPositionAtGeneration, positionAtGeneration, hdchild, hdepth, ↓reduceIte, id_eq]
+    rw [show (RootIndexed.childAddress p i).1 = p.1 from rfl,
+      show (RootIndexed.childAddress p i).2 = p.2 ++ [i] from rfl, position_append_singleton]
+    simp [hx,value',Step.map]
+  rw [hpos]
+  have hpBound := hp p hpMem
+  nlinarith
+
+/-- The same tail mechanism for all integer thresholds implies that the terminal
+selected maximum exceeds every fixed real multiple of the cubic scale
+eventually almost surely. -/
+theorem ae_terminal_extreme_unbounded_of_polynomial_tail
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization realPotential μ)
+    (a A : ℝ) (ha : 0 < a) (hA : a < A)
+    (capacity : ℕ → ℕ → ℕ) (k : ℕ → ℕ) (K : ℕ)
+    (E : ℕ → ℕ → Set (Step ℕ ℝ)) (hE : ∀ m n, MeasurableSet (E m n))
+    (hcap : ∀ n j, criticalRateCapacity a n ≤ capacity n j)
+    (hterminal : ∀ᶠ n in atTop, capacity n (k n) * K ≤ capacity n (k n+1))
+    (hslots : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ),
+      ∀ p : RootIndexed.TreeNode ℕ ℕ, ∀ i, survive (ω p.1 p.2) i → i < K)
+    (hlf : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ),
+      ∀ p : RootIndexed.TreeNode ℕ ℕ, (ω p.1 p.2).IsLeftLocallyFinite)
+    (hne : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ),
+      ∀ p : RootIndexed.TreeNode ℕ ℕ, 1 ≤ (ω p.1 p.2).childCount)
+    (htail : ∀ m, ∃ d r : ℝ, 0 < d ∧ ∀ᶠ n : ℕ in atTop,
+      d / (n:ℝ)^r ≤ (μ (E m n)).toReal)
+    (hdisplacement : ∀ m n ξ, ξ ∈ E m n →
+      ∃ i x, ξ i = some x ∧ (A+(m:ℝ))*(n:ℝ)^(1/3:ℝ) ≤ x) :
+    ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ), ∀ b : ℝ, ∀ᶠ n in atTop,
+      ∃ q ∈ selectedPopulationTotalizedWithCapacity (capacity n)
+        (Finset.range (criticalRateCapacity a n)) (fun _ => (0:ℝ)) id id (k n+1) ω,
+        b*(n:ℝ)^(1/3:ℝ) <
+          observedPositionAtGeneration (fun _ : ℕ => (0:ℝ)) id id (k n+1) ω q := by
+  have hm (m : ℕ) : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ),
+      ∀ᶠ n in atTop, ∃ q ∈ selectedPopulationTotalizedWithCapacity (capacity n)
+        (Finset.range (criticalRateCapacity a n)) (fun _ => (0:ℝ)) id id (k n+1) ω,
+        (m:ℝ)*(n:ℝ)^(1/3:ℝ) <
+          observedPositionAtGeneration (fun _ : ℕ => (0:ℝ)) id id (k n+1) ω q := by
+    obtain ⟨d,r,hd,ht⟩ := htail m
+    exact ae_eventually_terminal_extreme_of_polynomial_tail μ hboundary a A m d r ha hA hd
+      capacity k K (E m) (hE m) hcap hterminal hslots hlf hne ht (hdisplacement m)
+  filter_upwards [ae_all_iff.mpr hm] with ω hω
+  intro b
+  obtain ⟨m,hm⟩ := exists_nat_gt b
+  filter_upwards [hω m] with n hn
+  obtain ⟨q,hq,hpos⟩ := hn
+  exact ⟨q,hq,(mul_le_mul_of_nonneg_right hm.le (Real.rpow_nonneg (by positivity) _)).trans_lt hpos⟩
+
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
