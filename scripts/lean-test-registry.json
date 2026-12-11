@@ -2703,6 +2703,7 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.measure_rootUnion_and_countOverload_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.eventually_measure_forestCorridorOverload_le_exp_at_cubic_scale",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.size_le_sum_pathGeneration_of_pathPayoff_ge_one",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.card_le_sum_pathGeneration_of_pathPayoff_ge_one",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.size_le_sum_closedCorridorCount_of_no_firstDownCrossing",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_measure_selectedCapacityOverload_le_exp_at_cubic_scale",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_eventually_measure_positionSublevelCapacityOverload_le_exp_at_cubic_scale"
@@ -3216,7 +3217,9 @@
       "declarations": [
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.measure_finsetRootUnion_and_countOverload_le",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.eventually_measure_finsetForestCorridorOverload_le_exp_at_cubic_scale",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.eventually_measure_finsetForestTerminalOverload_le_exp_at_cubic_scale",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.size_le_finsetRootSum_closedCorridorCount_of_no_firstDownCrossing",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.card_le_finsetRootSum_terminalCorridorCount_of_no_firstDownCrossing",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.eventually_measure_finsetRootSelectedCapacityOverload_le_exp_at_cubic_scale",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.exists_eventually_measure_finsetRootPositionSublevelCapacityOverload_le_exp_at_cubic_scale",
         "BranchProc.Combinatorics.Branching.Selection.Coupling.populationCloud_filter_card_le_of_sliceDominatingMap",

@@ -166,6 +166,108 @@ theorem eventually_measure_finsetForestCorridorOverload_le_exp_at_cubic_scale
       ring
 
 
+/-- The forest crossing and terminal sublevel overload bound at cubic scale. -/
+theorem eventually_measure_finsetForestTerminalOverload_le_exp_at_cubic_scale
+    {Root ι X : Type*} [Countable ι] [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ι X)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw φ (-1) μ = 0)
+    (hvar : 0 < ∫ x, x ^ 2 ∂tiltedPotentialLaw φ (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^ 2) / 8))
+    (lower upper : C(unitInterval, ℝ)) (hw : ∀ t, lower t < upper t)
+    (b M η : ℝ) (hη : 0 < η)
+    (hbalance : ∀ t : unitInterval, lower t = b + Real.pi^2/2 *
+      (∫ s in (0:ℝ)..(t:ℝ), continuousBoundaryDensity 2 lower upper
+         (Set.projIcc 0 1 zero_le_one s)) * (∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ)) :
+    ∀ᶠ n : ℕ in atTop, ∀ (A : Finset Root), (A.card:ℝ) ≤ Real.exp ((n:ℝ)^(1/3:ℝ)*M) →
+      ∀ k ≤ n, ∀ x : ℝ,
+      let a := (n:ℝ)^(1/3:ℝ)
+      let t := fun j : ℕ => Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)
+      let l := fun j : ℕ => a * lower (t j)
+      let u := fun j : ℕ => a * upper (t j)
+      let bad := ⋃ j : Fin n, hasPathHistoryIn (ι:=ι) φ (j+1) 0
+        (firstDownCrossingHistory l u (j+1))
+      let count := pathGeneration (ι:=ι) φ k
+          ({p : Fin (k+1) → ℝ | (∀ j : Fin (k+1), l j ≤ p j ∧ p j ≤ u j) ∧
+            p (Fin.last k) ≤ a*x}.indicator (fun _ => (1 : ℝ≥0∞))) 0
+      let cap := ENNReal.ofReal (Real.exp (a*(x-lower (t k))))
+      (stepFieldLaw (Root:=Root) μ)
+        ((⋃ r : A, {field | field r.1 ∈ bad}) ∪
+          {field | cap ≤ ∑ r ∈ A, count (field r)}) ≤
+        ((n+1:ℕ):ℝ≥0∞)*ENNReal.ofReal (Real.exp (a*(M+b+η))) := by
+  filter_upwards [eventually_crossing_and_corridorCount_le_exp_at_cubic_scale
+    φ μ hboundary hcenter hvar hEscape lower upper hw b hbalance hη,
+    eventually_corridorTerminalCount_le_exp_at_cubic_scale φ μ hboundary hcenter hvar hEscape
+      lower upper hw hη, eventually_gt_atTop (0:ℕ)] with n hn hcnt hn0
+  intro A hm k hk x
+  dsimp only
+  let a := (n:ℝ)^(1/3:ℝ)
+  let t := fun j : ℕ => Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)
+  let l := fun j : ℕ => a * lower (t j)
+  let u := fun j : ℕ => a * upper (t j)
+  let bad := ⋃ j : Fin n, hasPathHistoryIn (ι:=ι) φ (j+1) 0
+    (firstDownCrossingHistory l u (j+1))
+  let corridor := {p : Fin (k+1) → ℝ | (∀ j : Fin (k+1), l j ≤ p j ∧ p j ≤ u j) ∧
+    p (Fin.last k) ≤ a*x}
+  let count := pathGeneration (ι:=ι) φ k (corridor.indicator (fun _ => (1:ℝ≥0∞))) 0
+  let cap := ENNReal.ofReal (Real.exp (a*(x-lower (t k))))
+  let e := ENNReal.ofReal (Real.exp (a*(M+b+η)))
+  have hb : MeasurableSet bad := MeasurableSet.iUnion fun j =>
+    measurableSet_hasPathHistoryIn φ (j+1) 0 _ (measurableSet_firstDownCrossingHistory l u _)
+  have hbase : MeasurableSet {p : Fin (k+1) → ℝ | ∀ j : Fin (k+1), l j ≤ p j ∧ p j ≤ u j} := by
+    simpa only [Set.ofPred_forall, Set.ofPred_and] using
+      MeasurableSet.iInter fun j : Fin (k+1) =>
+        (measurableSet_le measurable_const (measurable_pi_apply j)).inter
+          (measurableSet_le (measurable_pi_apply j) measurable_const)
+  have hc : MeasurableSet corridor :=
+    hbase.inter (measurableSet_le (measurable_pi_apply (Fin.last k)) measurable_const)
+  have hcount : Measurable count := pathGeneration_measurable φ k
+    (measurable_const.indicator hc) 0
+  have hcap0 : cap ≠ 0 := by dsimp [cap]; positivity
+  have hm' : (A.card:ℝ≥0∞) ≤ ENNReal.ofReal (Real.exp (a*M)) := by
+    exact_mod_cast ENNReal.ofReal_le_ofReal hm
+  have hcross : (offspringFieldLaw μ) bad ≤ (n:ℝ≥0∞)*ENNReal.ofReal (Real.exp (a*(b+η))) := hn.1
+  have ht : (t k:ℝ) = (k:ℝ)/n := congrArg Subtype.val (Set.projIcc_of_mem zero_le_one
+    ⟨by positivity, (div_le_one (by exact_mod_cast hn0)).2 (by exact_mod_cast hk)⟩)
+  have hcount' : (∫⁻ f, count f ∂offspringFieldLaw μ) ≤
+      ENNReal.ofReal (Real.exp (a*(x-lower (t k)+b+η))) := by
+    refine (hcnt k hk x).trans ?_
+    apply ENNReal.ofReal_le_ofReal
+    apply Real.exp_le_exp.mpr
+    rw [hbalance (t k), ht]
+    dsimp [a]
+    ring_nf
+    exact le_rfl
+  have h := measure_finsetRootUnion_and_countOverload_le μ A 0 bad hb
+    (fun _ => count) (fun _ => hcount) (fun _ => cap) (fun _ => hcap0)
+    (fun _ => ENNReal.ofReal_ne_top)
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, Nat.reduceAdd, one_nsmul, Set.iUnion_const] at h
+  change _ ≤ ((n+1:ℕ):ℝ≥0∞)*e
+  refine h.trans ?_
+  have hcros' : (A.card:ℝ≥0∞)*(offspringFieldLaw μ) bad ≤ (n:ℝ≥0∞)*e := by
+    calc
+      _ ≤ ENNReal.ofReal (Real.exp (a*M)) * ((n:ℝ≥0∞)*ENNReal.ofReal (Real.exp (a*(b+η)))) :=
+        mul_le_mul' hm' hcross
+      _ = (n:ℝ≥0∞)*e := by
+        rw [← mul_assoc, mul_comm _ (n:ℝ≥0∞), mul_assoc, ← ENNReal.ofReal_mul (Real.exp_nonneg _),
+          ← Real.exp_add]
+        congr 3
+        ring
+  have hck : (A.card:ℝ≥0∞)*(∫⁻ f, count f ∂offspringFieldLaw μ)/cap ≤ e := by
+    apply (ENNReal.div_le_iff hcap0 ENNReal.ofReal_ne_top).2
+    refine (mul_le_mul' hm' hcount').trans ?_
+    dsimp [e, cap]
+    rw [← ENNReal.ofReal_mul (Real.exp_nonneg _), ← ENNReal.ofReal_mul (Real.exp_nonneg _),
+      ← Real.exp_add, ← Real.exp_add]
+    ring_nf
+    exact le_rfl
+  calc
+    _ ≤ (n:ℝ≥0∞)*e + e := add_le_add hcros' hck
+    _ = ((n+1:ℕ):ℝ≥0∞)*e := by push_cast; ring
+
+
+
 namespace CausalPopulation
 theorem size_le_finsetRootSum_closedCorridorCount_of_no_firstDownCrossing
     {Root ι X : Type*} [Countable ι] [MeasurableSpace X]
@@ -203,6 +305,53 @@ theorem size_le_finsetRootSum_closedCorridorCount_of_no_firstDownCrossing
     have hm : pathHistory φ n 0 (field q.1) q.2 ∈
         {p : Fin (n + 1) → ℝ | ∀ j : Fin (n + 1), lower j ≤ p j ∧ p j ≤ upper j} :=
       fun j => ⟨(hpath j).1.le, (hpath j).2⟩
+    simpa only [Set.indicator_of_mem hm] using (le_rfl : (1 : ℝ≥0∞) ≤ 1)
+
+
+/-- A selected terminal subfamily with no lower crossing has its count bounded by the corridor payoff. -/
+theorem card_le_finsetRootSum_terminalCorridorCount_of_no_firstDownCrossing
+    {Root ι X : Type*} [Countable ι] [MeasurableSpace X]
+    [MeasurableSpace (RootIndexed.TreeNode Root ι)]
+    (Q : RootIndexed.CausalPopulation (RootIndexed.StepField Root ι X) Root ι X
+      (RootIndexed.stepFiltration (Root:=Root) (α:=ι) (X:=X)) id)
+    (A : Finset Root) (φ : Potential X) (n N : ℕ) (hn : n ≤ N)
+    (field : RootIndexed.StepField Root ι X)
+    (lower upper : ℕ → ℝ) (hstart : lower 0 < 0)
+    (hupper : ∀ k ≤ n, ∀ q ∈ Q k field,
+      pathHistory φ k 0 (field q.1) q.2 ⟨k, Nat.lt_succ_self _⟩ ≤ upper k)
+    (particles : Finset (RootIndexed.TreeNode Root ι))
+    (hselected : ∀ q ∈ particles, q ∈ Q n field)
+    (hroot : ∀ q ∈ particles, q.1 ∈ A)
+    (x : ℝ) (hend : ∀ q ∈ particles,
+      pathHistory φ n 0 (field q.1) q.2 (Fin.last n) ≤ x)
+    (hno : ∀ r ∈ A, field r ∉ ⋃ k : Fin N, hasPathHistoryIn (ι:=ι) φ (k+1) 0
+      (firstDownCrossingHistory lower upper (k+1))) :
+    (particles.card : ENNReal) ≤ ∑ r ∈ A, pathGeneration (ι:=ι) φ n
+      ({p : Fin (n+1) → ℝ | (∀ j : Fin (n+1), lower j ≤ p j ∧ p j ≤ upper j) ∧
+        p (Fin.last n) ≤ x}.indicator
+      (fun _ => (1:ℝ≥0∞))) 0 (field r) := by
+  apply card_le_sum_pathGeneration_of_pathPayoff_ge_one Q A φ n (fun _ => 0) field particles hselected
+  · exact hroot
+  · intro q hq
+    have hqP := hselected q hq
+    have hdepth := Q.depth n field q hqP
+    have hs := Q.surviveAlong_of_mem hqP
+    have hup (j : Fin (n+1)) : pathHistory φ n 0 (field q.1) q.2 j ≤ upper j := by
+      have hmem := Q.prefix_mem_of_mem hqP (k:=j.val) (by omega)
+      have h := hupper j (by omega) (q.1, q.2.take j) hmem
+      simpa only [pathHistory, List.take_take, Nat.min_self] using h
+    have hno' : field q.1 ∉ ⋃ k : Fin n, hasPathHistoryIn (ι:=ι) φ (k+1) 0
+        (firstDownCrossingHistory lower upper (k+1)) := by
+      intro hm
+      obtain ⟨k,hk⟩ := Set.mem_iUnion.mp hm
+      apply hno q.1 (hroot q hq)
+      exact Set.mem_iUnion.mpr ⟨⟨k, by omega⟩, hk⟩
+    have hpath := pathHistory_mem_openLowerClosedUpper_of_no_firstDownCrossing φ n 0 lower upper
+      hstart (field q.1) q.2 hdepth hs hup hno'
+    have hm : pathHistory φ n 0 (field q.1) q.2 ∈
+        {p : Fin (n + 1) → ℝ | (∀ j : Fin (n + 1), lower j ≤ p j ∧ p j ≤ upper j) ∧
+          p (Fin.last n) ≤ x} :=
+      ⟨fun j => ⟨(hpath j).1.le, (hpath j).2⟩, hend q hq⟩
     simpa only [Set.indicator_of_mem hm] using (le_rfl : (1 : ℝ≥0∞) ≤ 1)
 
 
