@@ -352,3 +352,8 @@ example {E : Type*} [MeasurableSpace E] (φ : Potential E)
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.siblingContinuationMean_le_of_relativeWeight_le
 
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.lintegral_siblingContinuationMean_le_of_cutoff
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tendsto_cubic_mark_tail_of_quadraticTail
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.tendsto_cubic_mark_tail_of_secondMoment
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.HasSpinalWeightTail.tendsto_cubic_marked_tail
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.integrable_relative_mark_sq_iff_weighted_family_integral
