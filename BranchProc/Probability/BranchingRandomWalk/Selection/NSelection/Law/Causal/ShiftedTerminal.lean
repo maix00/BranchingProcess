@@ -20,7 +20,7 @@ public import BranchProc.Analysis.Asymptotics.Sequence.Exponential.Series
 * `terminalRestrict_value'_eq`: The mark on each retained slot is unchanged.
 * `terminalRestrictedSelectedPopulation_eq_at_start`: The terminal-restricted population equals the unrestricted one at the intermediate start.
 * `terminalRestrictedSelectedPopulation_position_le`: From positions ≤ b at m, all retained positions at m+k are ≤ b+Mk.
-* `measure_terminalRestrictedSelectedPopulation_succ_growth_failure`: After the intermediate start, truncated growth failure at size ≥ L has probability ≤ 4/(L(a-r)^2).
+* `measure_terminalRestrictedSelectedPopulation_succ_growth_failure`: After the intermediate start, truncated growth failure at size ≥ L has probability ≤ K²/(L(a-r)^2).
 * `measure_terminalRestrictedSelectedPopulation_underfill_on`: Conditional on adequate intermediate size, terminal underfill probability on that event is ≤ kq.
 * `exists_stageRestrictedSelectedPopulation_coupling_of_capacity_le`: A law-preserving coupling compares restricted selection with larger target capacities.
 * `selectedPopulationTotalizedWithCapacity_eq_of_agree`: When capacities agree up to a generation, the selected populations there agree.
@@ -150,7 +150,7 @@ theorem measure_terminalRestrictedSelectedPopulation_succ_growth_failure
     {Root : Type*} [Countable Root] [MeasurableSpace Root] [MeasurableSingletonClass Root]
     [LinearOrder (RootIndexed.TreeNode Root ℕ)]
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
-    (S : Step.FiniteSelection ℕ ℝ) (hS : Measurable S.select) (hbound : S.IsBoundedBy 2)
+    (S : Step.FiniteSelection ℕ ℝ) (hS : Measurable S.select) {K : ℕ} (hbound : S.IsBoundedBy K)
     (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → ℝ)
     (m n L : ℕ) (hmn : m ≤ n) (hL : 0 < L) (rate : ℝ)
     (hrate : rate < ∫ ξ, ((S ξ).card : ℝ) ∂μ) :
@@ -160,7 +160,7 @@ theorem measure_terminalRestrictedSelectedPopulation_succ_growth_failure
     (RootIndexed.stepFieldLaw (Root := Root) μ)
       {ω | L ≤ (f n ω).card ∧ ((f (n+1) ω).card : ℝ) <
         min (capacity (n+1) : ℝ) (((f n ω).card : ℝ)*rate)} ≤
-      ENNReal.ofReal (4 / ((L : ℝ)*((∫ ξ, ((S ξ).card : ℝ) ∂μ)-rate)^2)) := by
+      ENNReal.ofReal ((K:ℝ)^2 / ((L : ℝ)*((∫ ξ, ((S ξ).card : ℝ) ∂μ)-rate)^2)) := by
   classical
   dsimp only
   let P := RootIndexed.stepFieldLaw (Root:=Root) μ
@@ -169,19 +169,20 @@ theorem measure_terminalRestrictedSelectedPopulation_succ_growth_failure
     selectedPopulationTotalizedWithCapacity capacity roots initial id id j (T ω)
   let g : Step ℕ ℝ → ℝ := fun ξ => (S ξ).card
   have hg : Measurable g := (measurable_of_countable (fun A : Finset ℕ => (A.card : ℝ))).comp hS
-  have hb (ξ : Step ℕ ℝ) : g ξ ∈ Set.Icc (-(2:ℝ)) 2 := by
+  have hb (ξ : Step ℕ ℝ) : g ξ ∈ Set.Icc (-(K:ℝ)) K := by
     constructor
-    · change -(2:ℝ) ≤ ((S ξ).card : ℝ)
-      exact (by norm_num : -(2:ℝ) ≤ 0).trans (Nat.cast_nonneg _)
-    · change ((S ξ).card : ℝ) ≤ 2
+    · change -(K:ℝ) ≤ ((S ξ).card : ℝ)
+      exact (neg_nonpos.mpr (Nat.cast_nonneg K)).trans (Nat.cast_nonneg _)
+    · change ((S ξ).card : ℝ) ≤ K
       exact_mod_cast hbound ξ
   have hLp : MemLp g 2 μ := memLp_of_bounded (ae_of_all _ hb) hg.aestronglyMeasurable 2
-  have hsecond : (∫ ξ, (g ξ)^2 ∂μ) ≤ 4 := by
+  have hsecond : (∫ ξ, (g ξ)^2 ∂μ) ≤ (K:ℝ)^2 := by
     calc
-      _ ≤ ∫ _ : Step ℕ ℝ, (4:ℝ) ∂μ := by
+      _ ≤ ∫ _ : Step ℕ ℝ, (K:ℝ)^2 ∂μ := by
         apply integral_mono (hLp.integrable_sq) (integrable_const _)
         intro ξ
-        nlinarith [(hb ξ).1,(hb ξ).2]
+        have hsum : 0 ≤ (K:ℝ) + g ξ := by linarith [(hb ξ).1]
+        nlinarith [mul_nonneg (sub_nonneg.mpr (hb ξ).2) hsum]
       _ = _ := by simp
   have ht : @Measurable _ _
       (RootIndexed.stepFiltration (Root:=Root) (α:=ℕ) (X:=ℝ) n)
@@ -200,7 +201,7 @@ theorem measure_terminalRestrictedSelectedPopulation_succ_growth_failure
       (measurableSet_singleton A)
   refine (measure_mono (μ:=P) ?_).trans
     (measure_adapted_sum_coordinate_observable_le_rate μ n L hL (f n) hf g hg hLp
-      _ 4 rate hrate (by norm_num) rfl hsecond)
+      _ ((K:ℝ)^2) rate hrate (sq_nonneg _) rfl hsecond)
   intro ω hω
   have hd (p) (hp : p ∈ f n ω) : p.2.length = n :=
     selectedPopulationTotalizedWithCapacity_depth capacity roots initial id id n (T ω) p hp
@@ -225,7 +226,7 @@ theorem measure_terminalRestrictedSelectedPopulation_underfill_on
     {Root : Type*} [Countable Root] [MeasurableSpace Root] [MeasurableSingletonClass Root]
     [LinearOrder (RootIndexed.TreeNode Root ℕ)]
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
-    (S : Step.FiniteSelection ℕ ℝ) (hS : Measurable S.select) (hbound : S.IsBoundedBy 2)
+    (S : Step.FiniteSelection ℕ ℝ) (hS : Measurable S.select) {K : ℕ} (hbound : S.IsBoundedBy K)
     (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → ℝ)
     (m k L : ℕ) (hL : 0 < L) (rate : ℝ)
     (hrate : rate < ∫ ξ, ((S ξ).card : ℝ) ∂μ) (hr : 1 ≤ rate)
@@ -237,7 +238,7 @@ theorem measure_terminalRestrictedSelectedPopulation_underfill_on
     (RootIndexed.stepFieldLaw (Root := Root) μ)
       (E ∩ {ω | (selectedPopulationTotalizedWithCapacity capacity roots initial id id (m+k)
         (fun r u => terminalRestrict S m u.length (ω r u))).card < capacity (m+k)}) ≤
-      (k : ℝ≥0∞) * ENNReal.ofReal (4 / ((L : ℝ)*((∫ ξ, ((S ξ).card : ℝ) ∂μ)-rate)^2)) := by
+      (k : ℝ≥0∞) * ENNReal.ofReal ((K:ℝ)^2 / ((L : ℝ)*((∫ ξ, ((S ξ).card : ℝ) ∂μ)-rate)^2)) := by
   classical
   let P := RootIndexed.stepFieldLaw (Root:=Root) μ
   let f (j : ℕ) (ω : RootIndexed.StepField Root ℕ ℝ) :=
@@ -254,7 +255,7 @@ theorem measure_terminalRestrictedSelectedPopulation_underfill_on
     hstart.trans (mul_le_mul_of_nonneg_left (h0 ω hω) (pow_nonneg (zero_le_one.trans hr) _))
   have hh := measure_terminalCapacity_failure_on_le P rate hr
     (fun j => (capacity (m+j) : ℝ)) cnt k (L : ℝ) (by positivity)
-    (ENNReal.ofReal (4 / ((L : ℝ)*((∫ ξ, ((S ξ).card : ℝ) ∂μ)-rate)^2)))
+    (ENNReal.ofReal ((K:ℝ)^2 / ((L : ℝ)*((∫ ξ, ((S ξ).card : ℝ) ∂μ)-rate)^2)))
     (fun j hj => by exact_mod_cast hcap j hj) E h0 hstart' henvelope
     (fun j _ => by
       simpa only [cnt,f,Nat.cast_le,mul_comm rate,Nat.add_assoc] using
@@ -442,7 +443,7 @@ theorem measure_selectedPopulation_shifted_terminal_failure_le
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hlf : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
     (S : Step.FiniteSelection ℕ ℝ) (hS : Measurable S.select)
-    (hbound : S.IsBoundedBy 2)
+    {K : ℕ} (hbound : S.IsBoundedBy K)
     (M b : ℝ) (hedge : ∀ ξ i, i ∈ S ξ → value' ξ i ≤ M)
     (D C : ℕ → ℕ) (hDC : ∀ j, D j ≤ C j)
     (roots : Finset Root) (initial : Root → ℝ)
@@ -461,7 +462,7 @@ theorem measure_selectedPopulation_shifted_terminal_failure_le
     Q {ω | (selectedPopulationTotalizedWithCapacity C roots initial id id (m+k) ω).card < C (m+k) ∨
       ∃ q ∈ selectedPopulationTotalizedWithCapacity C roots initial id id (m+k) ω,
         b + M*(k:ℝ) < RootIndexed.position initial id ω q.1 q.2} ≤
-      Q Eᶜ + (k : ℝ≥0∞) * ENNReal.ofReal (4 / ((L : ℝ)*((∫ ξ, ((S ξ).card : ℝ) ∂μ)-rate)^2)) := by
+      Q Eᶜ + (k : ℝ≥0∞) * ENNReal.ofReal ((K:ℝ)^2 / ((L : ℝ)*((∫ ξ, ((S ξ).card : ℝ) ∂μ)-rate)^2)) := by
   classical
   dsimp only
   let Q := RootIndexed.stepFieldLaw (Root:=Root) μ
@@ -542,7 +543,7 @@ theorem measure_selectedPopulation_terminal_failure_le_of_threshold_count
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hlf : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
     (S : Step.FiniteSelection ℕ ℝ) (hS : Measurable S.select)
-    (hbound : S.IsBoundedBy 2)
+    {K : ℕ} (hbound : S.IsBoundedBy K)
     (M b : ℝ) (hedge : ∀ ξ i, i ∈ S ξ → value' ξ i ≤ M)
     (C : ℕ → ℕ) (roots : Finset Root) (initial : Root → ℝ)
     (hroots : roots.card ≤ C 0)
@@ -557,7 +558,7 @@ theorem measure_selectedPopulation_terminal_failure_le_of_threshold_count
         b + M*(k:ℝ) < RootIndexed.position initial id ω q.1 q.2} ≤
       Q {ω | ((selectedPopulationTotalizedWithCapacity C roots initial id id (n+1) ω).filter
         (fun p => RootIndexed.position initial id ω p.1 p.2 ≤ b)).card < L} +
-        (k : ℝ≥0∞) * ENNReal.ofReal (4 / ((L : ℝ)*((∫ ξ, ((S ξ).card : ℝ) ∂μ)-rate)^2)) := by
+        (k : ℝ≥0∞) * ENNReal.ofReal ((K:ℝ)^2 / ((L : ℝ)*((∫ ξ, ((S ξ).card : ℝ) ∂μ)-rate)^2)) := by
   classical
   dsimp only
   let m := n+1
@@ -614,11 +615,11 @@ theorem measure_selectedPopulation_terminal_failure_le_of_threshold_count
       (by rwa [hDj k hk]) henvelopeD).trans (add_le_add_left hEbad _)
 
 theorem summable_terminal_growth_failure_bound
-    (k L : ℕ → ℕ) (δ gap : ℝ) (hδ : 0 < δ) (hgap : 0 < gap)
+    (k L : ℕ → ℕ) (K : ℕ) (δ gap : ℝ) (hδ : 0 < δ) (hgap : 0 < gap)
     (hk : ∀ᶠ n : ℕ in atTop, k n ≤ n)
     (hL : ∀ᶠ n : ℕ in atTop, Real.exp (δ*(n:ℝ)^(1/3:ℝ))/2 ≤ (L n:ℝ)) :
-    Summable (fun n : ℕ => (k n:ℝ) * (4 / ((L n:ℝ)*gap^2))) := by
-  have hs : Summable (fun n : ℕ => (8/gap^2) * ((2*(n:ℝ)+1)*Real.exp (-δ*(n:ℝ)^(1/3:ℝ)))) :=
+    Summable (fun n : ℕ => (k n:ℝ) * ((K:ℝ)^2 / ((L n:ℝ)*gap^2))) := by
+  have hs : Summable (fun n : ℕ => (2*(K:ℝ)^2/gap^2) * ((2*(n:ℝ)+1)*Real.exp (-δ*(n:ℝ)^(1/3:ℝ)))) :=
     (BranchProc.Asymptotics.summable_linear_mul_exp_neg_cubicRoot hδ).mul_left _
   apply hs.of_norm_bounded_eventually_nat
   filter_upwards [hk,hL] with n hkn hLn
@@ -627,16 +628,15 @@ theorem summable_terminal_growth_failure_bound
   have hgap2 : 0 < gap^2 := by positivity
   have hkR : (k n:ℝ) ≤ n := by exact_mod_cast hkn
   rw [Real.norm_of_nonneg (by positivity)]
-  have hh : 4 / ((L n:ℝ)*gap^2) ≤ 4 / ((Real.exp (δ*(n:ℝ)^(1/3:ℝ))/2)*gap^2) := by
-    apply div_le_div_of_nonneg_left (by norm_num) (by positivity)
+  have hh : (K:ℝ)^2 / ((L n:ℝ)*gap^2) ≤ (K:ℝ)^2 / ((Real.exp (δ*(n:ℝ)^(1/3:ℝ))/2)*gap^2) := by
+    apply div_le_div_of_nonneg_left (sq_nonneg _) (by positivity)
     exact mul_le_mul_of_nonneg_right hLn hgap2.le
   calc
-    _ ≤ (n:ℝ) * (4 / ((Real.exp (δ*(n:ℝ)^(1/3:ℝ))/2)*gap^2)) :=
+    _ ≤ (n:ℝ) * ((K:ℝ)^2 / ((Real.exp (δ*(n:ℝ)^(1/3:ℝ))/2)*gap^2)) :=
       mul_le_mul hkR hh (by positivity) (by positivity)
-    _ = (8/gap^2) * (n:ℝ) * Real.exp (-δ*(n:ℝ)^(1/3:ℝ)) := by
+    _ = (2*(K:ℝ)^2/gap^2) * (n:ℝ) * Real.exp (-δ*(n:ℝ)^(1/3:ℝ)) := by
       rw [neg_mul, Real.exp_neg]
       field_simp
-      <;> ring
     _ ≤ _ := by
       rw [mul_assoc]
       exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (by linarith [Nat.cast_nonneg (α:=ℝ) n]) (Real.exp_nonneg _)) (by positivity)
@@ -647,7 +647,7 @@ theorem tsum_measure_terminal_control_failure_ne_top_of_summable_threshold_failu
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hlf : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
     (S : Step.FiniteSelection ℕ ℝ) (hS : Measurable S.select)
-    (hbound : S.IsBoundedBy 2)
+    {K : ℕ} (hbound : S.IsBoundedBy K)
     (M : ℝ) (hedge : ∀ ξ i, i ∈ S ξ → value' ξ i ≤ M)
     (C : ℕ → ℕ → ℕ) (roots : ℕ → Finset Root) (initial : ℕ → Root → ℝ)
     (m k L : ℕ → ℕ) (b : ℕ → ℝ) (rate δ : ℝ) (hδ : 0 < δ)
@@ -676,9 +676,9 @@ theorem tsum_measure_terminal_control_failure_ne_top_of_summable_threshold_failu
       ∃ q ∈ selectedPopulationTotalizedWithCapacity (C n) (roots n) (initial n) id id (m n+1+k n) ω,
         b n + M*(k n:ℝ) < RootIndexed.position (initial n) id ω q.1 q.2}
   let gap := (∫ ξ, ((S ξ).card : ℝ) ∂μ)-rate
-  let err := fun n : ℕ => (k n:ℝ)*(4 / ((L n:ℝ)*gap^2))
+  let err := fun n : ℕ => (k n:ℝ)*((K:ℝ)^2 / ((L n:ℝ)*gap^2))
   have hg : 0 < gap := by dsimp [gap]; linarith
-  have hserr := summable_terminal_growth_failure_bound k L δ gap hδ hg hk hL
+  have hserr := summable_terminal_growth_failure_bound k L K δ gap hδ hg hk hL
   have hs : Summable (fun n => Q.real (E n) + err n) := hsmall.add hserr
   have hsbad : Summable (fun n => Q.real (B n)) := by
     apply hs.of_norm_bounded_eventually_nat
@@ -686,8 +686,8 @@ theorem tsum_measure_terminal_control_failure_ne_top_of_summable_threshold_failu
     obtain ⟨ha,hk0,hL0,hc,hstart,henvelope⟩ := hn
     have hb := measure_selectedPopulation_terminal_failure_le_of_threshold_count μ hlf S hS hbound M
       (b n) hedge (C n) (roots n) (initial n) ha (m n) (k n) (L n) hk0 hL0 rate hrate hr hc hstart henvelope
-    change Q (B n) ≤ Q (E n) + (k n:ℝ≥0∞)*ENNReal.ofReal (4 / ((L n:ℝ)*gap^2)) at hb
-    have heq : (k n:ℝ≥0∞)*ENNReal.ofReal (4 / ((L n:ℝ)*gap^2)) = ENNReal.ofReal (err n) := by
+    change Q (B n) ≤ Q (E n) + (k n:ℝ≥0∞)*ENNReal.ofReal ((K:ℝ)^2 / ((L n:ℝ)*gap^2)) at hb
+    have heq : (k n:ℝ≥0∞)*ENNReal.ofReal ((K:ℝ)^2 / ((L n:ℝ)*gap^2)) = ENNReal.ofReal (err n) := by
       dsimp [err]
       rw [ENNReal.ofReal_mul (by positivity)]
       simp
@@ -712,7 +712,7 @@ theorem ae_eventually_terminal_control_of_summable_threshold_failure
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hlf : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
     (S : Step.FiniteSelection ℕ ℝ) (hS : Measurable S.select)
-    (hbound : S.IsBoundedBy 2)
+    {K : ℕ} (hbound : S.IsBoundedBy K)
     (M : ℝ) (hedge : ∀ ξ i, i ∈ S ξ → value' ξ i ≤ M)
     (C : ℕ → ℕ → ℕ) (roots : ℕ → Finset Root) (initial : ℕ → Root → ℝ)
     (m k L : ℕ → ℕ) (b : ℕ → ℝ) (rate δ : ℝ) (hδ : 0 < δ)
@@ -744,7 +744,7 @@ theorem tendsto_terminal_control_failure_of_threshold_shortfall
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hlf : ∀ᵐ ξ ∂μ, ξ.IsLeftLocallyFinite)
     (S : Step.FiniteSelection ℕ ℝ) (hS : Measurable S.select)
-    (hbound : S.IsBoundedBy 2)
+    {K : ℕ} (hbound : S.IsBoundedBy K)
     (M : ℝ) (hedge : ∀ ξ i, i ∈ S ξ → value' ξ i ≤ M)
     (C : ℕ → ℕ → ℕ) (roots : ℕ → Finset Root) (initial : ℕ → Root → ℝ)
     (m k L : ℕ → ℕ) (b : ℕ → ℝ) (rate δ : ℝ) (hδ : 0 < δ)
@@ -765,9 +765,9 @@ theorem tendsto_terminal_control_failure_of_threshold_shortfall
           b n + M*(k n:ℝ) < RootIndexed.position (initial n) id ω q.1 q.2}) atTop (𝓝 0) := by
   classical
   let gap := (∫ ξ, ((S ξ).card : ℝ) ∂μ)-rate
-  let err := fun n : ℕ => (k n:ℝ)*(4 / ((L n:ℝ)*gap^2))
+  let err := fun n : ℕ => (k n:ℝ)*((K:ℝ)^2 / ((L n:ℝ)*gap^2))
   have hg : 0 < gap := by dsimp [gap]; linarith
-  have hs := summable_terminal_growth_failure_bound k L δ gap hδ hg hk hL
+  have hs := summable_terminal_growth_failure_bound k L K δ gap hδ hg hk hL
   have he := ENNReal.tendsto_ofReal hs.tendsto_atTop_zero
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds (by simpa using hsmall.add he)
     (Eventually.of_forall fun _ => bot_le)

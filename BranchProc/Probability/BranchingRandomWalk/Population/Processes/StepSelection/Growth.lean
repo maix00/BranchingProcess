@@ -13,6 +13,7 @@ import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.
 import BranchProc.Probability.BranchingRandomWalk.Step.Selection.BoundedSplit
 import BranchProc.Probability.MeasureTheory.Convergence.PositiveTail
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.MeasureTheory.Measure.Count
 
 /-!
 # Bounded supercritical selected populations
@@ -25,6 +26,9 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
   potential increments at most a fixed integer M. Every selected generation-n
   path has displacement at most M n, and at q_N=floor(γ log N) its population
   exceeds N with a fixed positive probability, eventually in N.
+
+* `BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.exists_bounded_selector_mean_gt`:
+  bounded selectors can retain a mean arbitrarily close to the full offspring mean.
 
 This concerns the actual selected population in the original pre-sampled field;
 no N-selection mechanism or binary address encoding appears in the conclusion.
@@ -147,5 +151,82 @@ theorem exists_bounded_supercritical_growth
     exact_mod_cast finiteSlotActiveLabels_card_eq_population_card S ω hcap q
   rw [hcard] at he
   exact_mod_cast hbound.trans_lt he
+
+private noncomputable def cutoffSlots {E : Type*} [MeasurableSpace E] (φ : Potential E) (K : ℕ) : Step.FiniteSelection ℕ E := by
+  classical
+  exact ⟨fun ξ => (Finset.range K).filter (fun i => survive ξ i ∧ ξ.potentialValue' φ i ≤ K),
+    fun ξ i hi => ((Finset.mem_filter.mp hi).2).1⟩
+
+private theorem mem_cutoffSlots {E : Type*} [MeasurableSpace E] (φ : Potential E) (K i : ℕ) (ξ : Step ℕ E) :
+    i ∈ cutoffSlots φ K ξ ↔ i<K ∧ survive ξ i ∧ ξ.potentialValue' φ i ≤ K := by
+  classical
+  change i ∈ (Finset.range K).filter (fun i => survive ξ i ∧ ξ.potentialValue' φ i ≤ K) ↔ _
+  simp
+
+private theorem cutoffSlots_measurable {E : Type*} [MeasurableSpace E] (φ : Potential E) (K : ℕ) : Measurable (cutoffSlots φ K).select := by
+  rw [measurable_finset_iff]
+  intro i
+  apply measurableSet_setOfPred.mp
+  simp_rw [show ∀ ξ, i ∈ (cutoffSlots φ K).select ξ ↔
+      i<K ∧ survive ξ i ∧ ξ.potentialValue' φ i ≤ K from mem_cutoffSlots φ K i]
+  by_cases hi : i<K
+  · simp only [hi,true_and]
+    exact (survive_measurableSet (X:=E) i).inter (measurableSet_le (Step.potentialValue'_measurable φ i) measurable_const)
+  · simp [hi]
+
+private theorem cutoffSlots_mono {E : Type*} [MeasurableSpace E] (φ : Potential E) (ξ : Step ℕ E) :
+    Monotone (fun K : ℕ => (↑(cutoffSlots φ K ξ) : Set ℕ)) := by
+  intro K J h i hi
+  obtain ⟨hi,hs,hv⟩ := (mem_cutoffSlots φ K i ξ).mp hi
+  exact (mem_cutoffSlots φ J i ξ).mpr ⟨hi.trans_le h,hs,hv.trans (by exact_mod_cast h)⟩
+
+private theorem iSup_cutoffSlots_card {E : Type*} [MeasurableSpace E] (φ : Potential E) (ξ : Step ℕ E) :
+    (⨆ K : ℕ, ((cutoffSlots φ K ξ).card : ℝ≥0∞)) = (ξ.childCount : ℝ≥0∞) := by
+  have hu : (⋃ K : ℕ, (↑(cutoffSlots φ K ξ) : Set ℕ)) = support ξ := by
+    ext i; simp only [Set.mem_iUnion,Finset.mem_coe,mem_cutoffSlots]
+    constructor
+    · rintro ⟨K,_,hi,_⟩; exact hi
+    · intro hi
+      obtain ⟨K,hK⟩ := exists_nat_gt (ξ.potentialValue' φ i)
+      refine ⟨max (i+1) K, lt_of_lt_of_le (Nat.lt_succ_self _) (le_max_left _ _), hi,
+        hK.le.trans ?_⟩
+      exact_mod_cast le_max_right (i+1) K
+  have hm := (cutoffSlots_mono φ ξ).measure_iUnion (μ := Measure.count)
+  rw [hu,Measure.count_apply (Set.to_countable _).measurableSet] at hm
+  simpa only [Measure.count_apply_finset,Step.childCount] using hm.symm
+
+/-- Any finite mean strictly below the mean offspring count is achieved by
+some selector keeping only finitely many slots with bounded displacement. -/
+theorem exists_bounded_selector_mean_gt {E : Type*} [MeasurableSpace E] (φ : Potential E)
+    (μ : Measure (Step ℕ E)) [IsProbabilityMeasure μ] (m : ℝ) (hm : 0 ≤ m)
+    (hmean : ENNReal.ofReal m < ∫⁻ ξ, (ξ.childCount : ℝ≥0∞) ∂μ) :
+    ∃ K : ℕ, ∃ S : Step.FiniteSelection ℕ E, Measurable S.select ∧ S.IsBoundedBy K ∧
+      (∀ ξ i, i ∈ S ξ → ξ.potentialValue' φ i ≤ K) ∧ m < ∫ ξ, ((S ξ).card : ℝ) ∂μ := by
+  classical
+  let f (K : ℕ) (ξ : Step ℕ E) := ((cutoffSlots φ K ξ).card : ℝ≥0∞)
+  have hmeas (K : ℕ) : Measurable (f K) := (measurable_of_countable (fun t : Finset ℕ => (t.card : ℝ≥0∞))).comp (cutoffSlots_measurable φ K)
+  have hmono : Monotone f := fun i j hij ξ => by
+    change ((cutoffSlots φ i ξ).card : ℝ≥0∞) ≤ ((cutoffSlots φ j ξ).card : ℝ≥0∞)
+    exact_mod_cast Finset.card_le_card (cutoffSlots_mono φ ξ hij)
+  have hsup : (∫⁻ ξ, (ξ.childCount : ℝ≥0∞) ∂μ) = ⨆ K : ℕ, ∫⁻ ξ, f K ξ ∂μ := by
+    rw [← lintegral_iSup hmeas hmono]
+    exact lintegral_congr fun ξ => (iSup_cutoffSlots_card φ ξ).symm
+  rw [hsup,lt_iSup_iff] at hmean
+  obtain ⟨K,hK⟩ := hmean
+  have hcap (ξ : Step ℕ E) : (cutoffSlots φ K ξ).card ≤ K := by
+    unfold cutoffSlots
+    exact (Finset.card_filter_le _ _).trans_eq (Finset.card_range _)
+  have hI : Integrable (fun ξ => ((cutoffSlots φ K ξ).card : ℝ)) μ := by
+    apply Integrable.of_bound ((measurable_of_countable (fun t : Finset ℕ => (t.card : ℝ))).comp (cutoffSlots_measurable φ K)).aestronglyMeasurable K
+    filter_upwards [] with ξ
+    change ‖((cutoffSlots φ K ξ).card : ℝ)‖ ≤ (K : ℝ)
+    rw [Real.norm_eq_abs,abs_of_nonneg (by positivity)]
+    exact_mod_cast hcap ξ
+  have he := ofReal_integral_eq_lintegral_ofReal hI (Filter.Eventually.of_forall fun _ => by positivity)
+  have hK' : ENNReal.ofReal m < ENNReal.ofReal (∫ ξ, ((cutoffSlots φ K ξ).card : ℝ) ∂μ) := by
+    rw [he]
+    simpa only [f, ENNReal.ofReal_natCast] using hK
+  exact ⟨K,cutoffSlots φ K,cutoffSlots_measurable φ K,hcap,
+    fun ξ i hi => ((mem_cutoffSlots φ K i ξ).mp hi).2.2,(ENNReal.ofReal_lt_ofReal_iff_of_nonneg hm).mp hK'⟩
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise

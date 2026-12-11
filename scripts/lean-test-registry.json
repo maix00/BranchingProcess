@@ -3426,7 +3426,10 @@
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_gaussian",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_of_mark_secondMoment",
         "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_of_spinalWeightTail",
-        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_of_weightedMarkMoment"
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_little_o_of_weightedMarkMoment",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.exists_bounded_selector_mean_gt",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_bound",
+        "BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.CausalPopulation.ae_tendsto_selected_extrema_of_cubic_bound_of_weightedMarkMoment"
       ]
     }
   }
