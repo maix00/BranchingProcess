@@ -301,16 +301,19 @@ set_option maxHeartbeats 2000000 in
 /-- A spatially dominating embedding at the origin and pointwise larger capacity
 give a rank-installed coupling of complete variable-capacity trajectories. -/
 theorem exists_selected_capacity_trajectory_comparison
+    {Root : Type*} [Countable Root] [DecidableEq Root]
+    [MeasurableSpace (RootIndexed.TreeNode Root ℕ)] [Countable (RootIndexed.TreeNode Root ℕ)]
+    [treeOrder : LinearOrder (RootIndexed.TreeNode Root ℕ)]
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hb : HasBoundaryNormalization realPotential μ)
-    (C D : ℕ → ℕ) (A B : Finset ℕ) (initial : ℕ → ℝ)
-    (f : ℕ → ℕ) (hmap : Set.MapsTo f (↑A : Set ℕ) B)
-    (hinj : Set.InjOn f (↑A : Set ℕ))
+    (C D : ℕ → ℕ) (A B : Finset Root) (initial : Root → ℝ)
+    (f : Root → Root) (hmap : Set.MapsTo f (↑A : Set Root) B)
+    (hinj : Set.InjOn f (↑A : Set Root))
     (hpos : ∀ r ∈ A, initial (f r) ≤ initial r)
     (hA : A.card ≤ C 0) (hC : ∀ n, C n ≤ D n) :
-    let P := RootIndexed.stepFieldLaw (Root := ℕ ⊕ ℕ) μ
-    let Q := RootIndexed.stepFieldLaw (Root := ℕ) μ
-    ∃ V : RootIndexed.StepField (ℕ ⊕ ℕ) ℕ ℝ → RootIndexed.StepField ℕ ℕ ℝ,
+    let P := RootIndexed.stepFieldLaw (Root := Root ⊕ Root) μ
+    let Q := RootIndexed.stepFieldLaw (Root := Root) μ
+    ∃ V : RootIndexed.StepField (Root ⊕ Root) ℕ ℝ → RootIndexed.StepField Root ℕ ℝ,
       Measurable V ∧ P.map V = Q ∧ P.map RootIndexed.StepField.left = Q ∧
       ∀ᵐ ω ∂P, ∀ n : ℕ, ∀ x : ℝ,
         ((RootIndexed.selectedPopulationTotalizedWithCapacity C A initial id id n
@@ -321,12 +324,12 @@ theorem exists_selected_capacity_trajectory_comparison
           RootIndexed.position initial id (V ω) q.1 q.2 ≤ x).card := by
   dsimp only
   let S := RootIndexed.selectedBRWPopulationTotalizedWithCapacityCausalPopulation
-    (Root := ℕ) (α := ℕ) (Mark := ℝ) (Position := ℝ) (Value := ℝ)
+    (Root := Root) (α := ℕ) (Mark := ℝ) (Position := ℝ) (Value := ℝ)
     C A initial id measurable_id id measurable_id
   let hS := RootIndexed.selectedBRWPopulationTotalizedWithCapacityCausalPopulation_finiteSlices
-    (Root := ℕ) (α := ℕ) (Mark := ℝ) (Position := ℝ) (Value := ℝ)
+    (Root := Root) (α := ℕ) (Mark := ℝ) (Position := ℝ) (Value := ℝ)
     C A initial id measurable_id id measurable_id
-  have hS' (n : ℕ) (ω : RootIndexed.StepField (ℕ ⊕ ℕ) ℕ ℝ) :
+  have hS' (n : ℕ) (ω : RootIndexed.StepField (Root ⊕ Root) ℕ ℝ) :
       hS.toFinset n ω = RootIndexed.selectedPopulationTotalizedWithCapacity C A initial id id n
         (RootIndexed.StepField.left ω) := by
     apply Finset.coe_injective
@@ -363,9 +366,9 @@ theorem exists_selected_capacity_trajectory_comparison
       change RootIndexed.position initial id (RootIndexed.StepField.right ω) (f r) [] ≤
         RootIndexed.position initial id (RootIndexed.StepField.left ω) r []
       simpa [RootIndexed.position] using hpos r hr
-  have hadm := @RootIndexed.selectedPopulationTotalizedWithCapacity_admissible_ae_of_leftLocallyFinite ℕ ℕ _ _ forwardNatAddressOrder.toDecidableEq forwardNatAddressOrder
+  have hadm := @RootIndexed.selectedPopulationTotalizedWithCapacity_admissible_ae_of_leftLocallyFinite Root ℕ _ _ treeOrder.toDecidableEq treeOrder
     μ _ hb.ae_isLeftLocallyFinite D B initial
-  have hcomp := @RootIndexed.restartedRealPositionComparisonWithCapacityThroughHorizon_ae ℕ ℕ _ _ _ forwardNatAddressOrder μ _ D B initial
+  have hcomp := @RootIndexed.restartedRealPositionComparisonWithCapacityThroughHorizon_ae Root ℕ _ _ _ treeOrder μ _ D B initial
     hadm S hS hinitial
   obtain ⟨hm,hlaw,hleft,hcomp⟩ := hcomp
   refine ⟨_,hm,hlaw,hleft,?_⟩

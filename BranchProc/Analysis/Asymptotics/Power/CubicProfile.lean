@@ -160,27 +160,35 @@ theorem shiftedCubicProfile_terminal_cubicLittleO (b ε : ℝ) (hb : 0 < b) (hε
   oneSidedCubicLittleO_of_linear_terminal_bound _ _ (by positivity)
     (shiftedCubicProfile_terminal_linear b ε hb hε)
 
-/-- The exact integrated inverse squared width of the shifted cubic profile. -/
-theorem integral_shiftedCubicProfile_invSq (b ε : ℝ) (hb : 0 < b) (hε : 0 < ε) :
-    (∫ s in (0:ℝ)..1, shiftedCubicProfile b ε (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) =
-      (3/b^2)*((1+ε)^(1/3:ℝ)-ε^(1/3:ℝ)) := by
+/-- Integrated inverse squared width up to an arbitrary profile time. -/
+theorem integral_shiftedCubicProfile_invSq_to (b ε : ℝ) (hb : 0 < b) (hε : 0 < ε) (v : unitInterval) :
+    (∫ s in (0:ℝ)..(v:ℝ), shiftedCubicProfile b ε (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) =
+      (3/b^2)*(((v:ℝ)+ε)^(1/3:ℝ)-ε^(1/3:ℝ)) := by
   calc
-    _ = ∫ s in (0:ℝ)..1, (b^2)⁻¹*(s+ε)^(-(2/3:ℝ)) := by
+    _ = ∫ s in (0:ℝ)..(v:ℝ), (b^2)⁻¹*(s+ε)^(-(2/3:ℝ)) := by
       apply intervalIntegral.integral_congr
       intro s hs
-      have hs' : s ∈ Set.Icc (0:ℝ) 1 := by simpa only [Set.uIcc_of_le zero_le_one] using hs
+      have hs' : s ∈ Set.Icc (0:ℝ) 1 := by
+        have hh : s ∈ Set.Icc (0:ℝ) (v:ℝ) := by simpa only [Set.uIcc_of_le v.2.1] using hs
+        exact ⟨hh.1,hh.2.trans v.2.2⟩
       have hp : ((Set.projIcc 0 1 zero_le_one s:unitInterval):ℝ) = s := by simp [Set.projIcc,hs'.1,hs'.2]
       change (b*((((Set.projIcc 0 1 zero_le_one s:unitInterval):ℝ)+ε)^(1/3:ℝ)))^(-(2:ℝ)) = _
       rw [hp,Real.mul_rpow hb.le (Real.rpow_nonneg (by linarith [hs'.1]) _),← Real.rpow_mul (by linarith [hs'.1] : 0 ≤ s+ε)]
       rw [show (-(2:ℝ)) = -(2:ℕ) by norm_num,Real.rpow_neg hb.le,Real.rpow_natCast]
       congr 1
       norm_num
-    _ = (b^2)⁻¹*(∫ s in (0:ℝ)..1, (s+ε)^(-(2/3:ℝ))) := by rw [intervalIntegral.integral_const_mul]
+    _ = (b^2)⁻¹*(∫ s in (0:ℝ)..(v:ℝ), (s+ε)^(-(2/3:ℝ))) := by rw [intervalIntegral.integral_const_mul]
     _ = _ := by
       rw [intervalIntegral.integral_comp_add_right (fun x : ℝ => x^(-(2/3:ℝ))) ε, zero_add,
         integral_rpow (Or.inl (by norm_num : -1 < -(2/3:ℝ)))]
       have he : -(2/3:ℝ)+1 = 1/3 := by ring
       rw [he]
       ring
+
+/-- The exact integrated inverse squared width of the shifted cubic profile. -/
+theorem integral_shiftedCubicProfile_invSq (b ε : ℝ) (hb : 0 < b) (hε : 0 < ε) :
+    (∫ s in (0:ℝ)..1, shiftedCubicProfile b ε (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) =
+      (3/b^2)*((1+ε)^(1/3:ℝ)-ε^(1/3:ℝ)) := by
+  simpa using integral_shiftedCubicProfile_invSq_to b ε hb hε 1
 
 end BranchProc.Asymptotics
