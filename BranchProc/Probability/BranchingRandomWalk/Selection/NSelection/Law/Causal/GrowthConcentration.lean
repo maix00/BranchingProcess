@@ -18,6 +18,8 @@ public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.L
 
 * `firstN_card_ge_min_of_finite_subset`: A first-N selection retains at least min(N, |A|) for any finite subset A of eligible candidates.
 * `selectedPopulationTotalizedWithCapacity_card_succ_ge_min_slotCount`: The next selected cardinality is at least the minimum of its capacity and the total certified child count.
+* `selectedPopulationTotalizedWithCapacity_card_succ_le_slotCount`: Finite child-slot covers bound the next selected cardinality.
+* `selectedPopulationTotalizedWithCapacity_card_succ_lt_capacity_of_boundedGrowth`: A capacity jump above the bounded reproduction count forces actual underfill.
 * `measure_selectedPopulation_succ_growth_failure`: For current size ≥ L, the probability of failing truncated growth at rate r < a is ≤ b/(L(a-r)^2).
 -/
 
@@ -92,6 +94,59 @@ theorem selectedPopulationTotalizedWithCapacity_card_succ_ge_min_slotCount
   rw [hTcard] at hv
   exact hv
 
+
+
+/-- Finite slot covers bound the next selected population regardless of the selection capacity. -/
+theorem selectedPopulationTotalizedWithCapacity_card_succ_le_slotCount
+    {Root α : Type*} [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → ℝ)
+    (field : StepField Root α ℝ) (n B : ℕ)
+    (slots : RootIndexed.TreeNode Root α → Finset α)
+    (hcover : ∀ p ∈ selectedPopulationTotalizedWithCapacity capacity roots initial id id n field,
+      ∀ i, survive (field p.1 p.2) i → i ∈ slots p)
+    (hB : ∀ p ∈ selectedPopulationTotalizedWithCapacity capacity roots initial id id n field,
+      (slots p).card ≤ B) :
+    (selectedPopulationTotalizedWithCapacity capacity roots initial id id (n+1) field).card ≤
+      B * (selectedPopulationTotalizedWithCapacity capacity roots initial id id n field).card := by
+  classical
+  let S := selectedPopulationTotalizedWithCapacity capacity roots initial id id n field
+  let T := (S.sigma slots).image fun q => RootIndexed.childAddress q.1 q.2
+  have hsub : selectedPopulationTotalizedWithCapacity capacity roots initial id id (n+1) field ⊆ T := by
+    intro q hq
+    have hc := selectedPopulationTotalizedWithCapacity_succ_subset capacity roots initial id id n field hq
+    obtain ⟨p,hp,_,i,hi,rfl⟩ := (Combinatorics.Branching.Population.mem_childrenAtGeneration_iff n S field q).mp hc
+    exact Finset.mem_image.mpr ⟨⟨p,i⟩,Finset.mem_sigma.mpr ⟨hp,hcover p hp i hi⟩,rfl⟩
+  calc
+    _ ≤ T.card := Finset.card_le_card hsub
+    _ ≤ (S.sigma slots).card := Finset.card_image_le
+    _ = ∑ p ∈ S, (slots p).card := Finset.card_sigma _ _
+    _ ≤ ∑ _p ∈ S, B := Finset.sum_le_sum fun p hp => hB p hp
+    _ = B * S.card := by simp [Nat.mul_comm]
+
+/-- A final capacity jump exceeding the total bounded reproduction forces
+terminal underfill for the actual recursive selection process. -/
+theorem selectedPopulationTotalizedWithCapacity_card_succ_lt_capacity_of_boundedGrowth
+    {Root α : Type*} [DecidableEq (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → ℝ)
+    (field : StepField Root α ℝ) (n B : ℕ)
+    (slots : RootIndexed.TreeNode Root α → Finset α)
+    (hroots : roots.card ≤ capacity 0)
+    (hcover : ∀ p ∈ selectedPopulationTotalizedWithCapacity capacity roots initial id id n field,
+      ∀ i, survive (field p.1 p.2) i → i ∈ slots p)
+    (hB : ∀ p ∈ selectedPopulationTotalizedWithCapacity capacity roots initial id id n field,
+      (slots p).card ≤ B)
+    (hgap : B * capacity n < capacity (n+1)) :
+    (selectedPopulationTotalizedWithCapacity capacity roots initial id id (n+1) field).card <
+      capacity (n+1) := by
+  calc
+    _ ≤ B * (selectedPopulationTotalizedWithCapacity capacity roots initial id id n field).card :=
+      selectedPopulationTotalizedWithCapacity_card_succ_le_slotCount
+        capacity roots initial field n B slots hcover hB
+    _ ≤ B * capacity n := Nat.mul_le_mul_left _ (selectedPopulationTotalizedWithCapacity_card_le
+      capacity roots initial id id hroots n field)
+    _ < capacity (n+1) := hgap
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
 
