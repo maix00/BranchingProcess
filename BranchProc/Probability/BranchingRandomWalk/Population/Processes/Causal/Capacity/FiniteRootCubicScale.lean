@@ -7,6 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Causal.Capacity.CubicScale
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.Grid.Concentration
 public import BranchProc.MeasureTheory.Measure.CadlagPath.PathClass.StepCorridor.WidthPerturbation
 public import BranchProc.Analysis.Asymptotics.Sequence.Exponential.Series
 public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
@@ -742,7 +743,7 @@ theorem exists_eventually_measure_large_root_guarded_terminal_overload
 
 
 /-- Summable terminal overload bounds yield an almost sure guarded count estimate. -/
-theorem exists_ae_eventually_large_root_guarded_terminal_underload
+theorem exists_tsum_measure_large_root_guarded_terminal_overload_ne_top
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hb : HasBoundaryNormalization realPotential μ)
     (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
@@ -756,7 +757,7 @@ theorem exists_ae_eventually_large_root_guarded_terminal_underload
       (∀ t : unitInterval, -h 0-η +
         (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
         (∫ s in (0:ℝ)..(t:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) < lower t) ∧
-      ∀ x : ℝ, ∀ᵐ field ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ), ∀ᶠ n : ℕ in atTop,
+      ∀ x : ℝ, (∑' n : ℕ, (RootIndexed.stepFieldLaw (Root := ℕ) μ) {field |
         let a := (n:ℝ)^(1/3:ℝ)
         let A := Finset.range ⌊Real.exp (a*(h 0+2*ε))⌋₊
         let threshold := fun j : ℕ => a * (-h 0 + ε +
@@ -770,9 +771,9 @@ theorem exists_ae_eventually_large_root_guarded_terminal_underload
           (@RootIndexed.locallyFinitePositionSublevel_finite ℕ ℕ
             (@instDecidableEqProd ℕ (TreeNode ℕ) (Classical.decEq ℕ)
               (@instDecidableEqList ℕ (Classical.decEq ℕ))) (fun _ : ℕ => 0) threshold)
-        (((K n field).filter (fun q =>
+        ¬ (((K n field).filter (fun q =>
           (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) field).position id q.1 q.2 ≤ a*x)).card : ENNReal) <
-        ENNReal.ofReal (Real.exp (a*(x-lower (Set.projIcc 0 1 zero_le_one ((n:ℝ)/n))))) := by
+        ENNReal.ofReal (Real.exp (a*(x-lower (Set.projIcc 0 1 zero_le_one ((n:ℝ)/n)))))}) ≠ ∞ := by
   obtain ⟨ε,hε,hε4,hεh,h4ε,l,hl,hbound⟩ :=
     exists_eventually_measure_large_root_guarded_terminal_overload μ hb hcenter hvar hEscape h hpos η hη
   refine ⟨ε,hε,hε4,hεh,h4ε,l,hl,?_⟩
@@ -817,14 +818,9 @@ theorem exists_ae_eventually_large_root_guarded_terminal_underload
     congr 1
     ext n
     exact (ofReal_measureReal (μ := Q) (s := B n)).symm
-  filter_upwards [ae_eventually_notMem hfinite] with field hf
-  filter_upwards [hf] with n hn
-  exact lt_of_not_ge hn
+  simpa only [not_lt] using hfinite
 
-
-
-/-- The larger guarded population excludes premature best and full-capacity worst endpoints. -/
-theorem exists_ae_eventually_large_root_guarded_endpoint_control
+theorem exists_ae_eventually_large_root_guarded_terminal_underload
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hb : HasBoundaryNormalization realPotential μ)
     (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
@@ -834,7 +830,46 @@ theorem exists_ae_eventually_large_root_guarded_endpoint_control
     (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
     (η : ℝ) (hη : 0 < η) :
     ∃ ε : ℝ, 0 < ε ∧ ε ≤ 4 ∧ (∀ t, ε < h t) ∧ 4*ε < η ∧
-      ∀ᵐ field ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ), ∀ᶠ n : ℕ in atTop,
+      ∃ lower : C(unitInterval, ℝ),
+      (∀ t : unitInterval, -h 0-η +
+        (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+        (∫ s in (0:ℝ)..(t:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) < lower t) ∧
+      ∀ x : ℝ, ∀ᵐ field ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ), ∀ᶠ n : ℕ in atTop,
+        let a := (n:ℝ)^(1/3:ℝ)
+        let A := Finset.range ⌊Real.exp (a*(h 0+2*ε))⌋₊
+        let threshold := fun j : ℕ => a * (-h 0 + ε +
+          h (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) +
+          (Real.pi^2/2*(∫ y, y^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+          (∫ s in (0:ℝ)..((Set.projIcc 0 1 zero_le_one ((j:ℝ)/n):unitInterval):ℝ),
+            h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))))
+        let K := RootIndexed.CausalPopulation.selectedBy
+          (RootIndexed.initialPopulation (α:=ℕ) A)
+          (RootIndexed.locallyFinitePositionSublevel (α:=ℕ) (fun _ : ℕ => 0) threshold)
+          (@RootIndexed.locallyFinitePositionSublevel_finite ℕ ℕ
+            (@instDecidableEqProd ℕ (TreeNode ℕ) (Classical.decEq ℕ)
+              (@instDecidableEqList ℕ (Classical.decEq ℕ))) (fun _ : ℕ => 0) threshold)
+        (((K n field).filter (fun q =>
+          (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) field).position id q.1 q.2 ≤ a*x)).card : ENNReal) <
+        ENNReal.ofReal (Real.exp (a*(x-lower (Set.projIcc 0 1 zero_le_one ((n:ℝ)/n))))) := by
+  obtain ⟨ε,hε,hε4,hεh,h4ε,l,hl,hbound⟩ :=
+    exists_tsum_measure_large_root_guarded_terminal_overload_ne_top μ hb hcenter hvar hEscape h hpos η hη
+  refine ⟨ε,hε,hε4,hεh,h4ε,l,hl,?_⟩
+  intro x
+  filter_upwards [ae_eventually_notMem (hbound x)] with field hf
+  filter_upwards [hf] with n hn
+  exact not_not.mp hn
+
+theorem exists_tsum_measure_large_root_guarded_endpoint_failure_ne_top
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (η : ℝ) (hη : 0 < η) :
+    ∃ ε : ℝ, 0 < ε ∧ ε ≤ 4 ∧ (∀ t, ε < h t) ∧ 4*ε < η ∧
+      (∑' n : ℕ, (RootIndexed.stepFieldLaw (Root := ℕ) μ) {field |
         let a := (n:ℝ)^(1/3:ℝ)
         let A := Finset.range ⌊Real.exp (a*(h 0+2*ε))⌋₊
         let threshold := fun j : ℕ => a * (-h 0 + ε +
@@ -850,13 +885,13 @@ theorem exists_ae_eventually_large_root_guarded_endpoint_control
               (@instDecidableEqList ℕ (Classical.decEq ℕ))) (fun _ : ℕ => 0) threshold)
         let g := -h 0 + (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
           (∫ s in (0:ℝ)..(1:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))
-        ((K n field).filter (fun q =>
+        ¬ (((K n field).filter (fun q =>
           (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) field).position id q.1 q.2 ≤ a*(g-η))).card = 0 ∧
         ((K n field).filter (fun q =>
           (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) field).position id q.1 q.2 ≤ a*(g+h 1-η))).card <
-          ⌊Real.exp (a*h 1)⌋₊ := by
+          ⌊Real.exp (a*h 1)⌋₊)}) ≠ ∞ := by
   obtain ⟨ε,hε,hε4,hεh,h4ε,l,hl,hbound⟩ :=
-    exists_ae_eventually_large_root_guarded_terminal_underload μ hb hcenter hvar hEscape h hpos
+    exists_tsum_measure_large_root_guarded_terminal_overload_ne_top μ hb hcenter hvar hEscape h hpos
       (η/2) (by positivity)
   refine ⟨ε,hε,hε4,hεh,by linarith,?_⟩
   let g := -h 0 + (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
@@ -875,9 +910,15 @@ theorem exists_ae_eventually_large_root_guarded_endpoint_control
     (Real.tendsto_exp_atTop.comp (ha.atTop_mul_const (show 0 < η/2 by positivity))).eventually_ge_atTop 2
   have hlargeh : ∀ᶠ n : ℕ in atTop, 2 ≤ Real.exp ((n:ℝ)^(1/3:ℝ)*h 1) :=
     (Real.tendsto_exp_atTop.comp (ha.atTop_mul_const (hpos 1))).eventually_ge_atTop 2
-  filter_upwards [hbest,hworst] with field hb' hw'
-  filter_upwards [hb',hw',hlargeη,hlargeh,eventually_gt_atTop (0:ℕ)] with n hbn hwn hηn hhn hn0
+  apply Spine.Barrier.tsum_measure_ne_top_of_eventually_subset_union _ _ _ _ hbest hworst
+  filter_upwards [hlargeη,hlargeh,eventually_gt_atTop (0:ℕ)] with n hηn hhn hn0
+  intro field hbad
+  by_contra hnot
+  have hbn := not_or.mp hnot |>.1
+  have hwn := not_or.mp hnot |>.2
+  apply hbad
   dsimp only at hbn hwn ⊢
+  simp only [Set.mem_ofPred_eq, not_not] at hbn hwn
   have ht : Set.projIcc 0 1 zero_le_one ((n:ℝ)/n) = (1:unitInterval) := by
     have hnr : (n:ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn0)
     rw [div_self hnr]
@@ -913,6 +954,44 @@ theorem exists_ae_eventually_large_root_guarded_endpoint_control
       exact hhalf.trans hfloor
     exact (Nat.cast_lt (α := ENNReal)).mp (hwn.trans_le hwcap)
 
+/-- The larger guarded population excludes premature best and full-capacity worst endpoints. -/
+theorem exists_ae_eventually_large_root_guarded_endpoint_control
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw realPotential (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (h : C(unitInterval, ℝ)) (hpos : ∀ t, 0 < h t)
+    (η : ℝ) (hη : 0 < η) :
+    ∃ ε : ℝ, 0 < ε ∧ ε ≤ 4 ∧ (∀ t, ε < h t) ∧ 4*ε < η ∧
+      ∀ᵐ field ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ), ∀ᶠ n : ℕ in atTop,
+        let a := (n:ℝ)^(1/3:ℝ)
+        let A := Finset.range ⌊Real.exp (a*(h 0+2*ε))⌋₊
+        let threshold := fun j : ℕ => a * (-h 0 + ε +
+          h (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) +
+          (Real.pi^2/2*(∫ y, y^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+          (∫ s in (0:ℝ)..((Set.projIcc 0 1 zero_le_one ((j:ℝ)/n):unitInterval):ℝ),
+            h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))))
+        let K := RootIndexed.CausalPopulation.selectedBy
+          (RootIndexed.initialPopulation (α:=ℕ) A)
+          (RootIndexed.locallyFinitePositionSublevel (α:=ℕ) (fun _ : ℕ => 0) threshold)
+          (@RootIndexed.locallyFinitePositionSublevel_finite ℕ ℕ
+            (@instDecidableEqProd ℕ (TreeNode ℕ) (Classical.decEq ℕ)
+              (@instDecidableEqList ℕ (Classical.decEq ℕ))) (fun _ : ℕ => 0) threshold)
+        let g := -h 0 + (Real.pi^2/2*(∫ x, x^2 ∂tiltedPotentialLaw realPotential (-1) μ)) *
+          (∫ s in (0:ℝ)..(1:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ)))
+        ((K n field).filter (fun q =>
+          (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) field).position id q.1 q.2 ≤ a*(g-η))).card = 0 ∧
+        ((K n field).filter (fun q =>
+          (RootIndexed.BranchingWalk.ofStepField (fun _ => 0) field).position id q.1 q.2 ≤ a*(g+h 1-η))).card <
+          ⌊Real.exp (a*h 1)⌋₊ := by
+  obtain ⟨ε,hε,hε4,hεh,h4ε,hfinite⟩ :=
+    exists_tsum_measure_large_root_guarded_endpoint_failure_ne_top μ hb hcenter hvar hEscape h hpos η hη
+  refine ⟨ε,hε,hε4,hεh,h4ε,?_⟩
+  filter_upwards [ae_eventually_notMem hfinite] with field hf
+  filter_upwards [hf] with n hn
+  exact not_not.mp hn
 
 end CausalPopulation
 end RootIndexed

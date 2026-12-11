@@ -138,6 +138,51 @@ theorem card_le_selectedBy_sublevel_of_surviving_family
   exact h
 
 set_option maxHeartbeats 1000000 in
+theorem tsum_measure_sublevelPopulation_width_failure_ne_top
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂(tiltedPotentialLaw realPotential (-1) μ) = 0)
+    (hvar : 0 < ∫ x, x^2 ∂(tiltedPotentialLaw realPotential (-1) μ))
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (lower upper : C(unitInterval, ℝ)) (hw : ∀ t, lower t < upper t)
+    (h₀ ε : ℝ) (hh₀ : 0 < h₀) (hε : 0 < ε)
+    (hbalance : ∀ t : unitInterval, lower t = (-h₀+ε) + Real.pi^2/2 *
+      (∫ s in (0:ℝ)..(t:ℝ), continuousBoundaryDensity 2 lower upper
+        (Set.projIcc 0 1 zero_le_one s)) * (∫ x, x^2 ∂(tiltedPotentialLaw realPotential (-1) μ)))
+    (hl : lower ⊥ < 0) (hu : 0 < upper ⊥)
+    (htail : Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
+      {z | Real.log (1+Real.exp ((ε/4) * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0))
+    (hεw : ∀ v, ε < upper v-lower v) (hε4 : ε ≤ 4)
+    (A : ℕ → Finset ℕ) (hA : ∀ n, (A n).card = ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h₀+2*ε))⌋₊)
+    (hwidth₀ : upper ⊥ - lower ⊥ = h₀) :
+    (∑' N : ℕ, (RootIndexed.stepFieldLaw (Root := ℕ) μ)
+      {ω | ∃ t : Fin (N+1),
+        let threshold := fun k : ℕ => upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/N))*(N:ℝ)^(1/3:ℝ)
+        ¬ Real.exp ((N:ℝ)^(1/3:ℝ)*((upper-lower) (Set.projIcc 0 1 zero_le_one ((t:ℝ)/N)))) <
+          ((RootIndexed.CausalPopulation.selectedBy
+            (RootIndexed.initialPopulation (α:=ℕ) (A N))
+            (RootIndexed.locallyFinitePositionSublevel (α:=ℕ) (fun _ : ℕ => 0) threshold)
+            (@RootIndexed.locallyFinitePositionSublevel_finite ℕ ℕ
+              (@instDecidableEqProd ℕ (TreeNode ℕ) (Classical.decEq ℕ)
+                (@instDecidableEqList ℕ (Classical.decEq ℕ))) (fun _ : ℕ => 0) threshold)
+            t ω).card:ℝ)}) ≠ ∞ := by
+  have hfinite := tsum_measure_barrier_population_failure_ne_top realPotential μ hb hcenter hvar hEscape
+    lower upper hw h₀ ε hh₀ hε hbalance hl hu htail hεw hε4 A hA hwidth₀
+  apply ne_top_of_le_ne_top hfinite
+  apply tsum_le_tsum
+  intro N
+  apply measure_mono_ae
+  filter_upwards [ae_all_rootIndexed_leftLocallyFinite μ hb] with ω hf
+  intro hω
+  obtain ⟨t,ht⟩ := hω
+  refine ⟨t,?_⟩
+  rintro ⟨T,hT,hpath⟩
+  have hcard := card_le_selectedBy_sublevel_of_surviving_family ω hf (A N)
+    (fun k => upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/N))*(N:ℝ)^(1/3:ℝ)) t T hpath
+  exact ht (hT.trans_le (by exact_mod_cast hcard))
+
 theorem ae_eventually_sublevelPopulation_gt_width
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hb : HasBoundaryNormalization realPotential μ)
@@ -168,19 +213,16 @@ theorem ae_eventually_sublevelPopulation_gt_width
               (@instDecidableEqProd ℕ (TreeNode ℕ) (Classical.decEq ℕ)
                 (@instDecidableEqList ℕ (Classical.decEq ℕ))) (fun _ : ℕ => 0) threshold)
             t ω).card:ℝ) := by
-  filter_upwards [ae_eventually_barrier_population_gt_width realPotential μ hb hcenter hvar hEscape
-    lower upper hw h₀ ε hh₀ hε hbalance hl hu htail hεw hε4 A hA hwidth₀,
-    ae_all_rootIndexed_leftLocallyFinite μ hb] with ω hω hf
+  have hfinite := tsum_measure_sublevelPopulation_width_failure_ne_top μ hb hcenter hvar hEscape
+    lower upper hw h₀ ε hh₀ hε hbalance hl hu htail hεw hε4 A hA hwidth₀
+  filter_upwards [ae_eventually_notMem hfinite] with ω hω
   filter_upwards [hω] with N hN
   intro t
-  dsimp only
-  obtain ⟨T,hT,hpath⟩ := hN t
-  have hcard := card_le_selectedBy_sublevel_of_surviving_family ω hf (A N)
-    (fun k => upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/N))*(N:ℝ)^(1/3:ℝ)) t T hpath
-  exact hT.trans_le (by exact_mod_cast hcard)
+  by_contra hbad
+  exact hN ⟨t,hbad⟩
 
 set_option maxHeartbeats 1000000 in
-theorem exists_ae_eventually_sublevelPopulation_gt_capacity_at_cubic_scale
+theorem exists_tsum_measure_sublevelPopulation_capacity_failure_ne_top
     (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
     (hb : HasBoundaryNormalization realPotential μ)
     (hcenter : ∫ x, x ∂(tiltedPotentialLaw realPotential (-1) μ) = 0)
@@ -196,19 +238,19 @@ theorem exists_ae_eventually_sublevelPopulation_gt_capacity_at_cubic_scale
       (∀ t : unitInterval, upper t = -h 0+ε+h t+Real.pi^2/2 *
         (∫ s in (0:ℝ)..(t:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) *
         (∫ x, x^2 ∂(tiltedPotentialLaw realPotential (-1) μ))) ∧
-      ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ), ∀ᶠ N : ℕ in atTop,
-        ∀ t : Fin (N+1),
+      (∑' N : ℕ, (RootIndexed.stepFieldLaw (Root:=ℕ) μ)
+        {ω | ∃ t : Fin (N+1),
           let a := (N:ℝ)^(1/3:ℝ)
           let A := Finset.range ⌊Real.exp (a*(h 0+2*ε))⌋₊
           let threshold := fun k : ℕ => upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/N))*a
-          ⌊Real.exp (a*h (Set.projIcc 0 1 zero_le_one ((t:ℝ)/N)))⌋₊ <
+          ¬ ⌊Real.exp (a*h (Set.projIcc 0 1 zero_le_one ((t:ℝ)/N)))⌋₊ <
             (RootIndexed.CausalPopulation.selectedBy
               (RootIndexed.initialPopulation (α:=ℕ) A)
               (RootIndexed.locallyFinitePositionSublevel (α:=ℕ) (fun _ : ℕ => 0) threshold)
               (@RootIndexed.locallyFinitePositionSublevel_finite ℕ ℕ
                 (@instDecidableEqProd ℕ (TreeNode ℕ) (Classical.decEq ℕ)
                   (@instDecidableEqList ℕ (Classical.decEq ℕ))) (fun _ : ℕ => 0) threshold)
-              t ω).card := by
+              t ω).card}) ≠ ∞ := by
   let σ₂ := ∫ x, x^2 ∂(tiltedPotentialLaw realPotential (-1) μ)
   let b := -h 0+ε
   let C := Real.pi^2/2 * σ₂
@@ -248,18 +290,63 @@ theorem exists_ae_eventually_sublevelPopulation_gt_capacity_at_cubic_scale
       simp [A]
     have hεw : ∀ v, ε < upper v-lower v := fun v => (hwidth v).symm ▸ hεh v
     have hw0 : upper ⊥-lower ⊥ = h 0 := hwidth 0
-    have hpop := ae_eventually_sublevelPopulation_gt_width μ hb hcenter hvar hEscape
+    have hpop := tsum_measure_sublevelPopulation_width_failure_ne_top μ hb hcenter hvar hEscape
       lower upper hw (h 0) ε (hh 0) hε hbal' hl hu htail hεw hε4 A hA hw0
-    filter_upwards [hpop] with ω hω
-    filter_upwards [hω] with N hN
-    intro t
-    dsimp only
+    apply ne_top_of_le_ne_top hpop
+    apply tsum_le_tsum
+    intro N
+    apply measure_mono
+    intro ω hω
+    obtain ⟨t,ht⟩ := hω
+    refine ⟨t,?_⟩
+    dsimp only at ht ⊢
+    intro hgood
+    apply ht
     apply (Nat.floor_lt (Real.exp_nonneg _)).2
-    have ht := hN t
-    change Real.exp ((N:ℝ)^(1/3:ℝ)*(upper _-lower _)) < _ at ht
-    rw [hwidth] at ht
-    exact ht
+    change Real.exp ((N:ℝ)^(1/3:ℝ)*(upper _-lower _)) < _ at hgood
+    rw [hwidth] at hgood
+    exact hgood
 
+
+
+set_option maxHeartbeats 1000000 in
+theorem exists_ae_eventually_sublevelPopulation_gt_capacity_at_cubic_scale
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization realPotential μ)
+    (hcenter : ∫ x, x ∂(tiltedPotentialLaw realPotential (-1) μ) = 0)
+    (hvar : 0 < ∫ x, x^2 ∂(tiltedPotentialLaw realPotential (-1) μ))
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (h : C(unitInterval,ℝ)) (ε : ℝ) (hε : 0 < ε)
+    (hεh : ∀ t, ε < h t) (hε4 : ε ≤ 4)
+    (htail : Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw realPotential (-1) μ (relativeSpinalWeight realPotential)).real
+      {z | Real.log (1+Real.exp ((ε/4)*(n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0)) :
+    ∃ upper : C(unitInterval,ℝ),
+      (∀ t : unitInterval, upper t = -h 0+ε+h t+Real.pi^2/2 *
+        (∫ s in (0:ℝ)..(t:ℝ), h (Set.projIcc 0 1 zero_le_one s)^(-(2:ℝ))) *
+        (∫ x, x^2 ∂(tiltedPotentialLaw realPotential (-1) μ))) ∧
+      ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root:=ℕ) μ), ∀ᶠ N : ℕ in atTop,
+        ∀ t : Fin (N+1),
+          let a := (N:ℝ)^(1/3:ℝ)
+          let A := Finset.range ⌊Real.exp (a*(h 0+2*ε))⌋₊
+          let threshold := fun k : ℕ => upper (Set.projIcc 0 1 zero_le_one ((k:ℝ)/N))*a
+          ⌊Real.exp (a*h (Set.projIcc 0 1 zero_le_one ((t:ℝ)/N)))⌋₊ <
+            (RootIndexed.CausalPopulation.selectedBy
+              (RootIndexed.initialPopulation (α:=ℕ) A)
+              (RootIndexed.locallyFinitePositionSublevel (α:=ℕ) (fun _ : ℕ => 0) threshold)
+              (@RootIndexed.locallyFinitePositionSublevel_finite ℕ ℕ
+                (@instDecidableEqProd ℕ (TreeNode ℕ) (Classical.decEq ℕ)
+                  (@instDecidableEqList ℕ (Classical.decEq ℕ))) (fun _ : ℕ => 0) threshold)
+              t ω).card := by
+  obtain ⟨upper,hu,hfinite⟩ := exists_tsum_measure_sublevelPopulation_capacity_failure_ne_top
+    μ hb hcenter hvar hEscape h ε hε hεh hε4 htail
+  refine ⟨upper,hu,?_⟩
+  filter_upwards [ae_eventually_notMem hfinite] with ω hω
+  filter_upwards [hω] with N hN
+  intro t
+  by_contra hbad
+  exact hN ⟨t,hbad⟩
 
 /-- A marked count with a terminal cutoff bounds the corresponding guarded sublevel count. -/
 theorem sum_markedPathCount_le_selectedBy_sublevel_terminal
