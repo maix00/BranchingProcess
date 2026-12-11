@@ -18,6 +18,8 @@ public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.L
 * `RootIndexed.measure_sum_root_count_le_half_mean`: For extended nonnegative counts with finite first and second moments, apply the real Chebyshev bound without identifying infinity with zero.
 * `RootIndexed.measure_sum_root_count_le_exponential_mean`: If E[C] ≥ exp(ab), E[C²] ≤ exp(a(2b+c)), then P(S ≤ m exp(ab)/2) ≤ 4 exp(ac)/m.
 
+* `RootIndexed.measure_finiteRoot_sum_le_half_of_moments`: An exponential lower-tail bound for finite-root nonnegative counts.
+
 The count bound for the existing independent rooted field law, including extended nonnegative counts and the exponential moment form.
 -/
 @[expose] public section
@@ -63,6 +65,74 @@ theorem RootIndexed.measure_sum_root_observable_le_half_mean
       _ = ∫ x, (g x)^2 ∂ν.map (fun field => field r) :=
         (integral_map (hp r).measurable.aemeasurable (hg.pow_const 2).aestronglyMeasurable).symm
       _ ≤ second := by rw [(hp r).map_eq]; exact hsecond
+
+/-- Concentration for actual finite-root counts, retaining the extended-real event. -/
+theorem RootIndexed.measure_finiteRoot_sum_le_half_of_moments
+    {E : Type*} [MeasurableSpace E] (μ : Measure (Step ℕ E)) [IsProbabilityMeasure μ]
+    (N : ℕ) (hN : 0 < N) (g : BranchProc.Combinatorics.Branching.StepField ℕ E → ℝ≥0∞) (hg : Measurable g)
+    (m s : ℝ) (hm : 0 < m) (hs : 0 < s)
+    (hmean : ENNReal.ofReal m ≤ ∫⁻ ω, g ω ∂offspringFieldLaw μ)
+    (hmeanTop : (∫⁻ ω, g ω ∂offspringFieldLaw μ) ≠ ∞)
+    (hsecond : (∫⁻ ω, (g ω)^2 ∂offspringFieldLaw μ) ≤ ENNReal.ofReal s) :
+    finiteRootStepFieldLaw μ N
+      {ω | (∑ i : Fin N, g (ω i)) ≤ ENNReal.ofReal ((N : ℝ)*m/2)} ≤
+        ENNReal.ofReal (Real.exp (-((N : ℝ)*m^2/(16*s)))) := by
+  let Q := finiteRootStepFieldLaw μ N
+  let X := fun (i : Fin N) (ω : FiniteRootStepField N ℕ E) => (g (ω i)).toReal
+  let j : Fin N := ⟨0,hN⟩
+  let eval := fun (ω : FiniteRootStepField N ℕ E) => ω j
+  have hem : Measurable eval := measurable_pi_apply j
+  have hmap : Q.map eval = offspringFieldLaw μ := finiteRootStepFieldLaw_root_marginal μ j
+  have mp : MeasurePreserving eval Q (offspringFieldLaw μ) := ⟨hem,hmap⟩
+  have hX (i : Fin N) : Measurable (X i) := hg.ennreal_toReal.comp (measurable_pi_apply i)
+  have hindep : iIndepFun X Q := by
+    simpa [X, Function.comp_def] using
+      (finiteRootStepFieldLaw_roots_independent (α := ℕ) μ N).comp
+        (fun _ ω => (g ω).toReal) (fun _ => hg.ennreal_toReal)
+  have hi (i k : Fin N) : IdentDistrib (X i) (X k) Q Q := by
+    have hbase : IdentDistrib (fun (ω : FiniteRootStepField N ℕ E) => ω i)
+        (fun ω => ω k) Q Q := by
+      refine ⟨(measurable_pi_apply i).aemeasurable,(measurable_pi_apply k).aemeasurable,?_⟩
+      dsimp [Q]
+      rw [finiteRootStepFieldLaw_root_marginal μ i, finiteRootStepFieldLaw_root_marginal μ k]
+    exact hbase.comp hg.ennreal_toReal
+  have h2top : (∫⁻ ω, (g ω)^2 ∂offspringFieldLaw μ) ≠ ∞ :=
+    ne_top_of_le_ne_top ENNReal.ofReal_ne_top hsecond
+  have hLp : MemLp (fun ω => (g ω).toReal) 2 (offspringFieldLaw μ) := by
+    apply (memLp_two_iff_integrable_sq hg.ennreal_toReal.aestronglyMeasurable).2
+    simpa only [ENNReal.toReal_pow] using
+      integrable_toReal_of_lintegral_ne_top (hg.pow_const 2).aemeasurable h2top
+  have hLp' : MemLp (X j) 2 Q := hLp.comp_measurePreserving mp
+  have hI' : Integrable (X j) Q := hLp'.integrable (by norm_num)
+  have h2' : Integrable (fun ω => (X j ω)^2) Q :=
+    (memLp_two_iff_integrable_sq (hX j).aestronglyMeasurable).mp hLp'
+  have hmean' : m ≤ ∫ ω, X j ω ∂Q := by
+    change m ≤ ∫ ω, (g (eval ω)).toReal ∂Q
+    rw [← integral_map (μ := Q) hem.aemeasurable hg.ennreal_toReal.aestronglyMeasurable, hmap,
+      integral_toReal hg.aemeasurable (ae_lt_top hg hmeanTop)]
+    simpa [ENNReal.toReal_ofReal hm.le] using ENNReal.toReal_mono hmeanTop hmean
+  have hsecond' : (∫ ω, (X j ω)^2 ∂Q) ≤ s := by
+    change (∫ ω, (g (eval ω)).toReal^2 ∂Q) ≤ s
+    simp_rw [← ENNReal.toReal_pow]
+    rw [← integral_map (μ := Q) hem.aemeasurable (hg.pow_const 2).ennreal_toReal.aestronglyMeasurable,
+      hmap, integral_toReal (hg.pow_const 2).aemeasurable (ae_lt_top (hg.pow_const 2) h2top)]
+    simpa [ENNReal.toReal_ofReal hs.le] using ENNReal.toReal_mono ENNReal.ofReal_ne_top hsecond
+  refine (measure_mono (t := {ω | (∑ i : Fin N, X i ω) ≤ (N : ℝ)*m/2}) ?_).trans ?_
+  · intro field hf
+    change (∑ i : Fin N, g (field i)) ≤ ENNReal.ofReal ((N : ℝ)*m/2) at hf
+    have hfinite := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hf
+    have hfinite' : ∀ i ∈ (Finset.univ : Finset (Fin N)), g (field i) ≠ ∞ := by
+      intro i hi
+      exact ne_top_of_le_ne_top hfinite
+        (Finset.single_le_sum (f := fun k => g (field k)) (fun _ _ => zero_le) hi)
+    change (∑ i : Fin N, (g (field i)).toReal) ≤ (N : ℝ)*m/2
+    rw [← ENNReal.toReal_sum hfinite']
+    simpa [ENNReal.toReal_ofReal (show 0 ≤ (N : ℝ)*m/2 by positivity)]
+      using ENNReal.toReal_mono ENNReal.ofReal_ne_top hf
+  · simpa [Q, Finset.card_univ] using
+      measure_iid_nonnegative_sum_le_half_mean Q X Finset.univ j (Finset.mem_univ j)
+        hX hindep (fun i _ k _ => hi i k) (fun _ _ => ENNReal.toReal_nonneg)
+        hI' h2' m s hm hs hmean' hsecond'
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk
 
