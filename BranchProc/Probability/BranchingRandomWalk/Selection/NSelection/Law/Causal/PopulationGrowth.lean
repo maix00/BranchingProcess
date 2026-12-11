@@ -1,0 +1,385 @@
+/-
+Copyright (c) 2026 WANG Yiyang. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: WANG Yiyang
+-/
+
+module
+
+public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.GrowthConcentration
+public import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.PredictableAddress
+public import BranchProc.Probability.BranchingProcess.Offspring.Count
+public import BranchProc.Combinatorics.BranchingWalk.Step.Selection.Slot
+public import BranchProc.Combinatorics.UlamHarris.Order
+public import Mathlib.Probability.StrongLaw
+import Mathlib.Analysis.SpecialFunctions.Exp
+
+/-!
+# Almost-sure population growth with variable capacity
+
+Nonempty reproduction prevents extinction. A predictable representative of
+each generation supplies an IID splitting sequence: hence, when capacity
+eventually dominates the generation index, the selected population grows at
+least linearly almost surely. Conditional exponential concentration for
+all selected parents then strengthens this to eventual multiplicative growth
+clipped by the capacity, without moment conditions on the total child count.
+-/
+
+@[expose] public section
+
+open MeasureTheory ProbabilityTheory Filter
+open BranchProc.Combinatorics.Branching BranchProc.Combinatorics.UlamHarris
+open scoped Classical ENNReal Topology
+
+namespace BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
+
+noncomputable local instance : LinearOrder (RootIndexed.TreeNode ℕ ℕ) :=
+  RootIndexed.addressLinearOrder ℕ ℕ
+
+/-- A chosen parent that splits yields one additional surviving slot, unless
+selection clips the count at the next capacity. -/
+theorem selectedPopulation_card_succ_ge_min_card_add_split
+    (capacity : ℕ → ℕ) (roots : Finset ℕ) (initial : ℕ → ℝ) (field : StepField ℕ ℕ ℝ)
+    (n : ℕ) (p : RootIndexed.TreeNode ℕ ℕ)
+    (hp : p ∈ selectedPopulationTotalizedWithCapacity capacity roots initial id id n field)
+    (hlf : ∀ q : RootIndexed.TreeNode ℕ ℕ, (field q.1 q.2).IsLeftLocallyFinite)
+    (hne : ∀ q : RootIndexed.TreeNode ℕ ℕ, 1 ≤ (field q.1 q.2).childCount) :
+    let S := selectedPopulationTotalizedWithCapacity capacity roots initial id id n field
+    min (capacity (n+1)) (S.card + if 2 ≤ (field p.1 p.2).childCount then 1 else 0) ≤
+      (selectedPopulationTotalizedWithCapacity capacity roots initial id id (n+1) field).card := by
+  classical
+  dsimp only
+  let S := selectedPopulationTotalizedWithCapacity capacity roots initial id id n field
+  let δ := fun q : RootIndexed.TreeNode ℕ ℕ => if q=p ∧ 2 ≤ (field p.1 p.2).childCount then (1:ℕ) else 0
+  let R := fun q => Step.FiniteSelection.firstNBySlotOrder (α:=ℕ) (X:=ℝ) (1+δ q)
+  let slots := fun q : RootIndexed.TreeNode ℕ ℕ => R q (field q.1 q.2)
+  have hslotCard (q : RootIndexed.TreeNode ℕ ℕ) : (slots q).card = 1+δ q := by
+    apply Step.FiniteSelection.card_firstNBySlotOrder_eq_of_le_childCount
+    by_cases hq : q=p ∧ 2 ≤ (field p.1 p.2).childCount
+    · obtain ⟨rfl,h⟩ := hq
+      simp only [δ,true_and,eq_self,h]
+      exact h
+    · simpa only [δ,ite_eq_right hq,add_zero,Nat.cast_one] using hne q
+  have hsum : ∑ q ∈ S, (slots q).card = S.card + if 2 ≤ (field p.1 p.2).childCount then 1 else 0 := by
+    simp_rw [hslotCard]
+    rw [Finset.sum_add_distrib]
+    simp only [Finset.sum_const, nsmul_eq_mul,mul_one]
+    congr 1
+    by_cases h : 2 ≤ (field p.1 p.2).childCount
+    · simp only [δ,h,and_true,ite_true]
+      rw [Finset.sum_ite_eq' S p]
+      have hpS : p ∈ S := hp
+      simp [hpS]
+    · simp [δ,h]
+  have hg := selectedPopulationTotalizedWithCapacity_card_succ_ge_min_slotCount capacity roots initial field n slots
+    (selectedPopulationTotalizedWithCapacity_depth capacity roots initial id id n field)
+    (fun q _ => hlf q) (fun q _ i hi => (R q).subset_support _ i hi)
+  change min _ (∑ q ∈ S, (slots q).card) ≤ _ at hg
+  rwa [hsum] at hg
+
+
+
+/-- If capacity eventually dominates the generation index, additive binary
+growth cannot clip the cumulative increase after that time. -/
+theorem sum_split_range_sub_le_of_truncated_growth
+    (C cap I : ℕ → ℕ) (N : ℕ)
+    (hI : ∀ n, I n ≤ 1)
+    (hcap : ∀ n ≥ N, n ≤ cap n)
+    (hstep : ∀ n, min (cap (n+1)) (C n + I n) ≤ C (n+1)) :
+    ∀ n ≥ N, (∑ k ∈ Finset.range n, I k) ≤ C n + ∑ k ∈ Finset.range N, I k := by
+  intro n hn
+  induction n, hn using Nat.le_induction with
+  | base => omega
+  | succ n hn ih =>
+    have hsum : (∑ k ∈ Finset.range (n+1), I k) ≤ n+1 := by
+      calc
+        _ ≤ ∑ k ∈ Finset.range (n+1), 1 := Finset.sum_le_sum fun k hk => hI k
+        _ = _ := by simp
+    have hboth : (∑ k ∈ Finset.range (n+1), I k) ≤
+        min (cap (n+1)) (C n + I n) + ∑ k ∈ Finset.range N, I k := by
+      have hc := hcap (n+1) (by omega)
+      rw [Finset.sum_range_succ] at hsum ⊢
+      omega
+    exact hboth.trans (Nat.add_le_add_right (hstep n) _)
+
+
+
+/-- A predictable representative from each generation, with a same-depth
+fallback on the empty population. -/
+noncomputable def chosenSelectedAddress (capacity : ℕ → ℕ) (roots : Finset ℕ)
+    (initial : ℕ → ℝ) (n : ℕ) (ω : StepField ℕ ℕ ℝ) : RootIndexed.TreeNode ℕ ℕ :=
+  let S := selectedPopulationTotalizedWithCapacity capacity roots initial id id n ω
+  if h : S.Nonempty then S.min' h else (0, List.replicate n 0)
+
+theorem chosenSelectedAddress_mem (capacity : ℕ → ℕ) (roots : Finset ℕ)
+    (initial : ℕ → ℝ) (n : ℕ) (ω : StepField ℕ ℕ ℝ)
+    (h : (selectedPopulationTotalizedWithCapacity capacity roots initial id id n ω).Nonempty) :
+    chosenSelectedAddress capacity roots initial n ω ∈
+      selectedPopulationTotalizedWithCapacity capacity roots initial id id n ω := by
+  unfold chosenSelectedAddress
+  dsimp only
+  rw [dite_eq_left h]
+  exact Finset.min'_mem _ _
+
+theorem chosenSelectedAddress_depth (capacity : ℕ → ℕ) (roots : Finset ℕ)
+    (initial : ℕ → ℝ) (n : ℕ) (ω : StepField ℕ ℕ ℝ) :
+    (chosenSelectedAddress capacity roots initial n ω).2.length = n := by
+  by_cases h : (selectedPopulationTotalizedWithCapacity capacity roots initial id id n ω).Nonempty
+  · exact selectedPopulationTotalizedWithCapacity_depth capacity roots initial id id n ω _
+      (chosenSelectedAddress_mem capacity roots initial n ω h)
+  · simp [chosenSelectedAddress, h]
+
+theorem chosenSelectedAddress_adapted (capacity : ℕ → ℕ) (roots : Finset ℕ)
+    (initial : ℕ → ℝ) (n : ℕ) :
+    Measurable[RootIndexed.stepFiltration (Root := ℕ) (α := ℕ) (X := ℝ) n]
+      (chosenSelectedAddress capacity roots initial n) := by
+  let g (S : Finset (RootIndexed.TreeNode ℕ ℕ)) : RootIndexed.TreeNode ℕ ℕ :=
+    if h : S.Nonempty then S.min' h else (0, List.replicate n 0)
+  have hg : Measurable g := measurable_of_countable _
+  exact hg.comp (selectedPopulationTotalizedWithCapacity_adapted capacity roots initial id measurable_id id measurable_id n)
+
+theorem iIndepFun_chosenSelectedSteps (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (capacity : ℕ → ℕ) (roots : Finset ℕ) (initial : ℕ → ℝ) :
+    let Y := fun n ω => ω (chosenSelectedAddress capacity roots initial n ω).1
+      (chosenSelectedAddress capacity roots initial n ω).2
+    iIndepFun Y (RootIndexed.stepFieldLaw (Root := ℕ) μ) ∧
+      ∀ n, (RootIndexed.stepFieldLaw (Root := ℕ) μ).map (Y n) = μ := by
+  exact RootIndexed.iIndepFun_predictable_generation_steps μ
+    (chosenSelectedAddress capacity roots initial)
+    (fun n p => chosenSelectedAddress_adapted capacity roots initial n (measurableSet_singleton p))
+    (chosenSelectedAddress_depth capacity roots initial)
+
+
+
+theorem ae_eventually_selectedPopulation_card_ge_linear
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (capacity : ℕ → ℕ) (roots : Finset ℕ) (initial : ℕ → ℝ)
+    (hroots : roots.Nonempty) (hcap : ∀ n, 0 < capacity n)
+    (hlarge : ∀ᶠ n in atTop, n ≤ capacity n)
+    (hlf : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ),
+      ∀ p : RootIndexed.TreeNode ℕ ℕ, (ω p.1 p.2).IsLeftLocallyFinite)
+    (hne : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ),
+      ∀ p : RootIndexed.TreeNode ℕ ℕ, 1 ≤ (ω p.1 p.2).childCount)
+    (hsplit : 0 < μ {ξ | 2 ≤ ξ.childCount}) :
+    ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ),
+      ∀ᶠ n : ℕ in atTop, ((n : ℝ) * (μ {ξ | 2 ≤ ξ.childCount}).toReal / 4) ≤
+        ((selectedPopulationTotalizedWithCapacity capacity roots initial id id n ω).card : ℝ) := by
+  classical
+  let P := RootIndexed.stepFieldLaw (Root := ℕ) μ
+  let E : Set (Step ℕ ℝ) := {ξ | 2 ≤ ξ.childCount}
+  let q : ℝ := (μ E).toReal
+  let Y := fun n (ω : StepField ℕ ℕ ℝ) => ω (chosenSelectedAddress capacity roots initial n ω).1
+    (chosenSelectedAddress capacity roots initial n ω).2
+  let I := fun n ω => E.indicator (fun _ => (1 : ℝ)) (Y n ω)
+  have hE : MeasurableSet E := BranchProc.ProbabilityTheory.BranchingProcess.Offspring.measurableSet_offspringSplitSet
+  have hq : 0 < q := ENNReal.toReal_pos hsplit.ne' (measure_ne_top μ E)
+  have hIID := iIndepFun_chosenSelectedSteps μ capacity roots initial
+  change iIndepFun Y P ∧ (∀ n, P.map (Y n) = μ) at hIID
+  have hY (n : ℕ) : Measurable (Y n) := by
+    apply (RootIndexed.selectedStep_measurable
+      (chosenSelectedAddress capacity roots initial n)
+      (fun p => (RootIndexed.stepFiltration (Root := ℕ) (α := ℕ) (X := ℝ)).mono (Nat.le_succ n) _
+        (chosenSelectedAddress_adapted capacity roots initial n (measurableSet_singleton p)))
+      (fun ω => by rw [chosenSelectedAddress_depth]; exact Nat.lt_succ_self n)
+      (Set.to_countable _)).mono
+    · exact RootIndexed.stepFiltration.le (n+1)
+    · exact le_rfl
+  have hIm (n : ℕ) : Measurable (I n) :=
+    (measurable_const.indicator hE).comp (hY n)
+  have hIi : iIndepFun I P := hIID.1.comp (fun _ => E.indicator (fun _ => (1 : ℝ))) (fun _ => measurable_const.indicator hE)
+  have hIdent (n : ℕ) : IdentDistrib (Y n) (Y 0) P P :=
+    ⟨(hY n).aemeasurable,(hY 0).aemeasurable,(hIID.2 n).trans (hIID.2 0).symm⟩
+  have hIdentI (n : ℕ) : IdentDistrib (I n) (I 0) P P :=
+    (hIdent n).comp (measurable_const.indicator hE)
+  have hint : Integrable (I 0) P := by
+    apply Integrable.of_bound (hIm 0).aestronglyMeasurable 1
+    exact ae_of_all _ fun ω => by by_cases h : Y 0 ω ∈ E <;> simp [I,h]
+  have hmean : (∫ ω, I 0 ω ∂P) = q := by
+    change (∫ ω, E.indicator (fun _ => (1 : ℝ)) (Y 0 ω) ∂P) = q
+    rw [← integral_map (hY 0).aemeasurable (measurable_const.indicator hE).aestronglyMeasurable, hIID.2 0]
+    simp [integral_indicator_const _ hE, q, Measure.real]
+  have hs := strong_law_ae_real I hint (fun i j hij => hIi.indepFun hij) hIdentI
+  rw [hmean] at hs
+  filter_upwards [hlf,hne,hs] with ω hf hc hw
+  let C := fun n => (selectedPopulationTotalizedWithCapacity capacity roots initial id id n ω).card
+  let J := fun n => if Y n ω ∈ E then (1:ℕ) else 0
+  have hJ (n : ℕ) : J n ≤ 1 := by simp [J]; split <;> omega
+  have hpop (n : ℕ) : (selectedPopulationTotalizedWithCapacity capacity roots initial id id n ω).Nonempty := by
+    induction n with
+    | zero =>
+      obtain ⟨r,hr⟩ := hroots
+      exact ⟨(r,[]), mem_initialPopulation_iff.mpr ⟨r,hr,rfl⟩⟩
+    | succ n ih =>
+      apply Finset.card_pos.mp
+      have h := selectedPopulation_card_succ_ge_min_card_add_split capacity roots initial ω n _
+        (chosenSelectedAddress_mem capacity roots initial n ω ih) hf hc
+      have hp := Finset.card_pos.mpr ih
+      have hmin : 0 < min (capacity (n+1)) (C n + J n) :=
+        lt_min (hcap _) (by change 0 < C n + J n; dsimp [C]; omega)
+      exact hmin.trans_le h
+  have hstep (n : ℕ) : min (capacity (n+1)) (C n + J n) ≤ C (n+1) :=
+    selectedPopulation_card_succ_ge_min_card_add_split capacity roots initial ω n _
+      (chosenSelectedAddress_mem capacity roots initial n ω (hpop n)) hf hc
+  obtain ⟨N,hN⟩ := eventually_atTop.mp hlarge
+  have hsum := sum_split_range_sub_le_of_truncated_growth C capacity J N hJ hN hstep
+  have hw' : Tendsto (fun n => (∑ k ∈ Finset.range n, I k ω)/(n:ℝ)) atTop (𝓝 q) := by
+    simpa only [smul_eq_mul,div_eq_mul_inv,mul_comm] using hw
+  have hw'' : ∀ᶠ n in atTop, q/2 < (∑ k ∈ Finset.range n, I k ω)/(n:ℝ) :=
+    (tendsto_order.1 hw').1 _ (by linarith)
+  have hnat : ∀ᶠ n : ℕ in atTop, (∑ k ∈ Finset.range N, J k : ℝ) ≤ (n:ℝ)*q/4 := by
+    have h := tendsto_natCast_atTop_atTop.atTop_mul_const (show 0 < q/4 by positivity)
+    simpa [mul_div_assoc] using h.eventually_ge_atTop (∑ k ∈ Finset.range N, J k : ℝ)
+  filter_upwards [hw'',hnat,eventually_ge_atTop N,eventually_gt_atTop (0:ℕ)] with n hgood hcut hn hp
+  have hcast (k : ℕ) : I k ω = J k := by by_cases he : Y k ω ∈ E <;> simp [I,J,he]
+  simp_rw [hcast] at hgood
+  have hsumR : (∑ k ∈ Finset.range n, (J k : ℝ)) ≤ (C n : ℝ) + ∑ k ∈ Finset.range N, (J k : ℝ) := by exact_mod_cast hsum n hn
+  have hnR : 0 < (n : ℝ) := by exact_mod_cast hp
+  have hl := (lt_div_iff₀ hnR).mp hgood
+  change (n:ℝ)*q/4 ≤ (C n:ℝ)
+  nlinarith
+
+
+/-- The actual selected population grows by at least its number of splitting
+parents, up to the next capacity; subsets of two slots suffice. -/
+theorem selectedPopulation_card_succ_ge_min_card_add_splitCount
+    (capacity : ℕ → ℕ) (roots : Finset ℕ) (initial : ℕ → ℝ)
+    (ω : StepField ℕ ℕ ℝ) (n : ℕ)
+    (hlf : ∀ p : RootIndexed.TreeNode ℕ ℕ, (ω p.1 p.2).IsLeftLocallyFinite)
+    (hne : ∀ p : RootIndexed.TreeNode ℕ ℕ, 1 ≤ (ω p.1 p.2).childCount) :
+    let S := selectedPopulationTotalizedWithCapacity capacity roots initial id id n ω
+    min (capacity (n+1)) (S.card + ∑ p ∈ S, if 2 ≤ (ω p.1 p.2).childCount then 1 else 0) ≤
+      (selectedPopulationTotalizedWithCapacity capacity roots initial id id (n+1) ω).card := by
+  classical
+  dsimp only
+  let S := selectedPopulationTotalizedWithCapacity capacity roots initial id id n ω
+  let I := fun p : RootIndexed.TreeNode ℕ ℕ => if 2 ≤ (ω p.1 p.2).childCount then (1:ℕ) else 0
+  let R := fun p => Step.FiniteSelection.firstNBySlotOrder (α:=ℕ) (X:=ℝ) (1+I p)
+  let slots := fun p : RootIndexed.TreeNode ℕ ℕ => R p (ω p.1 p.2)
+  have hslot (p : RootIndexed.TreeNode ℕ ℕ) : (slots p).card = 1+I p := by
+    apply Step.FiniteSelection.card_firstNBySlotOrder_eq_of_le_childCount
+    by_cases h : 2 ≤ (ω p.1 p.2).childCount
+    · simp [I,h]
+    · simpa [I,h] using hne p
+  have hsum : ∑ p ∈ S, (slots p).card = S.card + ∑ p ∈ S, I p := by
+    simp_rw [hslot,Finset.sum_add_distrib]
+    simp
+  have hg := selectedPopulationTotalizedWithCapacity_card_succ_ge_min_slotCount capacity roots initial ω n slots
+    (selectedPopulationTotalizedWithCapacity_depth capacity roots initial id id n ω)
+    (fun p _ => hlf p) (fun p _ i hi => (R p).subset_support _ i hi)
+  change min _ (∑ p ∈ S, (slots p).card) ≤ _ at hg
+  rw [hsum] at hg
+  exact hg
+
+theorem measure_selectedPopulation_succ_growthFailure_exponential
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (capacity : ℕ → ℕ) (roots : Finset ℕ) (initial : ℕ → ℝ)
+    (n L : ℕ) (hL : 0 < L)
+    (hlf : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ),
+      ∀ p : RootIndexed.TreeNode ℕ ℕ, (ω p.1 p.2).IsLeftLocallyFinite)
+    (hne : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ),
+      ∀ p : RootIndexed.TreeNode ℕ ℕ, 1 ≤ (ω p.1 p.2).childCount) :
+    let q : ℝ := (μ {ξ | 2 ≤ ξ.childCount}).toReal
+    let P := RootIndexed.stepFieldLaw (Root := ℕ) μ
+    let f (k : ℕ) := selectedPopulationTotalizedWithCapacity (α := ℕ) capacity roots initial id id k
+    P {ω | L ≤ (f n ω).card ∧
+      ((f (n+1) ω).card : ℝ) < min (capacity (n+1) : ℝ) ((1+q/4) * (f n ω).card)} ≤
+      ENNReal.ofReal (Real.exp (-((L : ℝ)*q/4))) := by
+  classical
+  dsimp only
+  let P := RootIndexed.stepFieldLaw (Root := ℕ) μ
+  let f (k : ℕ) := selectedPopulationTotalizedWithCapacity (α := ℕ) capacity roots initial id id k
+  let E : Set (Step ℕ ℝ) := {ξ | 2 ≤ ξ.childCount}
+  let q := (μ E).toReal
+  have hE : MeasurableSet E :=
+    BranchProc.ProbabilityTheory.BranchingProcess.Offspring.measurableSet_offspringSplitSet
+  have hf (A : Finset (RootIndexed.TreeNode ℕ ℕ)) :
+      MeasurableSet[RootIndexed.stepFiltration (Root := ℕ) (α := ℕ) (X := ℝ) n]
+        {ω | f n ω = A} :=
+    selectedPopulationTotalizedWithCapacity_adapted capacity roots initial id measurable_id id measurable_id n
+      (measurableSet_singleton A)
+  refine (measure_mono_ae (μ:=P) ?_).trans
+    (measure_adapted_eventCount_le_quarter_mean μ n L hL (f n) hf E hE)
+  filter_upwards [hlf,hne] with ω hlfω hneω hω
+  have hd (p) (hp : p ∈ f n ω) : p.2.length = n :=
+    selectedPopulationTotalizedWithCapacity_depth capacity roots initial id id n ω p hp
+  refine ⟨hω.1,fun p hp => (hd p hp).symm.le,?_⟩
+  have hg := selectedPopulation_card_succ_ge_min_card_add_splitCount capacity roots initial ω n hlfω hneω
+  have hcast (p : RootIndexed.TreeNode ℕ ℕ) : (if 2 ≤ (ω p.1 p.2).childCount then (1:ℝ) else 0) =
+      E.indicator (fun _ => (1:ℝ)) (ω p.1 p.2) := by
+    by_cases he : 2 ≤ (ω p.1 p.2).childCount <;> simp [E,he]
+  have hgR : min (capacity (n+1) : ℝ) (((f n ω).card : ℝ) +
+      ∑ p ∈ f n ω, E.indicator (fun _ => (1:ℝ)) (ω p.1 p.2)) ≤ ((f (n+1) ω).card : ℝ) := by
+    dsimp only at hg
+    have hg' := Nat.cast_le (α := ℝ).mpr hg
+    push_cast at hg'
+    simpa only [hcast,f] using hg'
+  have hb : ((f (n+1) ω).card : ℝ) < min (capacity (n+1) : ℝ) ((1+q/4) * (f n ω).card) := hω.2
+  by_contra! hc
+  have hle : (1+q/4) * (f n ω).card ≤ ((f n ω).card : ℝ) +
+      ∑ p ∈ f n ω, E.indicator (fun _ => (1:ℝ)) (ω p.1 p.2) := by nlinarith
+  exact (not_lt_of_ge ((min_le_min le_rfl hle).trans hgR)) hb
+
+
+theorem ae_eventually_selectedPopulation_succ_growth
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (capacity : ℕ → ℕ) (roots : Finset ℕ) (initial : ℕ → ℝ)
+    (hroots : roots.Nonempty) (hcap : ∀ n, 0 < capacity n)
+    (hlarge : ∀ᶠ n in atTop, n ≤ capacity n)
+    (hlf : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ),
+      ∀ p : RootIndexed.TreeNode ℕ ℕ, (ω p.1 p.2).IsLeftLocallyFinite)
+    (hne : ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ),
+      ∀ p : RootIndexed.TreeNode ℕ ℕ, 1 ≤ (ω p.1 p.2).childCount)
+    (hsplit : 0 < μ {ξ | 2 ≤ ξ.childCount}) :
+    let q : ℝ := (μ {ξ | 2 ≤ ξ.childCount}).toReal
+    ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ),
+      ∀ᶠ n : ℕ in atTop,
+      min (capacity (n+1) : ℝ) ((1+q/4) *
+        ((selectedPopulationTotalizedWithCapacity capacity roots initial id id n ω).card : ℝ)) ≤
+      ((selectedPopulationTotalizedWithCapacity capacity roots initial id id (n+1) ω).card : ℝ) := by
+  classical
+  dsimp only
+  let P := RootIndexed.stepFieldLaw (Root := ℕ) μ
+  let q : ℝ := (μ {ξ | 2 ≤ ξ.childCount}).toReal
+  have hq : 0 < q := ENNReal.toReal_pos hsplit.ne' (measure_ne_top _ _)
+  let f (n : ℕ) := selectedPopulationTotalizedWithCapacity (α:=ℕ) capacity roots initial id id n
+  let L (n : ℕ) := ⌊(n:ℝ)*q/4⌋₊
+  let E (n : ℕ) := {ω | L n ≤ (f n ω).card ∧
+      ((f (n+1) ω).card : ℝ) < min (capacity (n+1) : ℝ) ((1+q/4) * (f n ω).card)}
+  have ht : Tendsto (fun n : ℕ => (n:ℝ)*q/4) atTop atTop := by
+    simpa [mul_div_assoc] using tendsto_natCast_atTop_atTop.atTop_mul_const (show 0 < q/4 by positivity)
+  have hlargeL : ∀ᶠ n : ℕ in atTop, 2 ≤ (n:ℝ)*q/4 := ht.eventually_ge_atTop 2
+  have hL (n : ℕ) (hn : 2 ≤ (n:ℝ)*q/4) : 0 < L n := by
+    dsimp [L]
+    exact Nat.floor_pos.mpr (by linarith)
+  have hb (n : ℕ) (hn : 2 ≤ (n:ℝ)*q/4) : ((n:ℝ)*q/8) ≤ (L n : ℝ) := by
+    have hfloor := Nat.lt_floor_add_one ((n:ℝ)*q/4)
+    dsimp [L]
+    linarith
+  have hs : Summable (fun n => P.real (E n)) := by
+    apply (Real.summable_exp_nat_mul_iff.mpr (show -(q*q/32) < 0 by nlinarith)).of_norm_bounded_eventually_nat
+    filter_upwards [hlargeL] with n hn
+    have hmeasure := measure_selectedPopulation_succ_growthFailure_exponential μ capacity roots initial n (L n) (hL n hn) hlf hne
+    dsimp only at hmeasure
+    rw [Real.norm_eq_abs,abs_of_nonneg (measureReal_nonneg)]
+    calc
+      P.real (E n) ≤ Real.exp (-((L n:ℝ)*q/4)) := by
+        have hh := ENNReal.toReal_mono ENNReal.ofReal_ne_top hmeasure
+        simpa [E, f, q, Measure.real, ENNReal.toReal_ofReal (Real.exp_nonneg _)] using hh
+      _ ≤ Real.exp ((n:ℝ)* -(q*q/32)) := by
+        apply Real.exp_le_exp.mpr
+        nlinarith [mul_le_mul_of_nonneg_right (hb n hn) hq.le]
+  have hs' : (∑' n, P (E n)) ≠ ∞ := by
+    convert hs.tsum_ofReal_ne_top using 1
+    congr 1
+    ext n
+    exact (ofReal_measureReal (μ := P) (s := E n)).symm
+  have hlin := ae_eventually_selectedPopulation_card_ge_linear μ capacity roots initial hroots hcap hlarge hlf hne hsplit
+  filter_upwards [hlin,ae_eventually_notMem hs'] with ω hw hbad
+  filter_upwards [hw,hbad] with n hlargeω hbadω
+  have hLω : L n ≤ (f n ω).card := by
+    dsimp [L]
+    exact Nat.floor_le_of_le (by simpa [q,f] using hlargeω)
+  exact le_of_not_gt fun hfail => hbadω ⟨hLω,hfail⟩
+
+
+end BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed
