@@ -31,3 +31,5 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.Tube.Corridor.Con
 #print axioms BranchProc.Skorokhod.PathClass.StepCorridor.exists_nested_corridor_for_small_roots
 #print axioms BranchProc.Skorokhod.PathClass.StepCorridor.exists_enclosing_corridor_for_large_roots
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.ae_eventually_small_root_nested_marked_count
+
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.tsum_measure_sum_grid_markedPathCount_le_floor_ne_top

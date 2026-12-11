@@ -161,7 +161,7 @@ theorem exists_positive_nat_inv_lt (a : ℝ) (ha : 0 < a) :
     rwa [mul_comm] at h)
 
 set_option maxHeartbeats 1000000 in
-theorem ae_eventually_barrier_population_gt_width
+theorem tsum_measure_barrier_population_failure_ne_top
     {E : Type*} [MeasurableSpace E] (φ : Potential E)
     (μ : Measure (Step ℕ E)) [IsProbabilityMeasure μ]
     (hb : HasBoundaryNormalization φ μ)
@@ -181,12 +181,12 @@ theorem ae_eventually_barrier_population_gt_width
     (hεw : ∀ v, ε < upper v-lower v) (hε4 : ε ≤ 4)
     (A : ℕ → Finset ℕ) (hA : ∀ n, (A n).card = ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h₀+2*ε))⌋₊)
     (hwidth₀ : upper ⊥ - lower ⊥ = h₀) :
-    ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ), ∀ᶠ N : ℕ in atTop,
-      ∀ t : Fin (N+1), ∃ T : Finset (ℕ × TreeNode ℕ),
+    (∑' N : ℕ, (RootIndexed.stepFieldLaw (Root := ℕ) μ)
+      {ω | ∃ t : Fin (N+1), ¬ ∃ T : Finset (ℕ × TreeNode ℕ),
         Real.exp ((N:ℝ)^(1/3:ℝ)*((upper-lower) (Set.projIcc 0 1 zero_le_one ((t:ℝ)/N)))) < T.card ∧
         ∀ p ∈ T, p.1 ∈ A N ∧ p.2.length = t ∧ surviveAlong (ω p.1) [] p.2 ∧
           ∀ r : Fin ((t:ℕ)+1), pathHistory φ t 0 (ω p.1) p.2 r ≤
-            upper (Set.projIcc 0 1 zero_le_one ((r:ℝ)/N))*(N:ℝ)^(1/3:ℝ) := by
+            upper (Set.projIcc 0 1 zero_le_one ((r:ℝ)/N))*(N:ℝ)^(1/3:ℝ)}) ≠ ∞ := by
   classical
   let : IsProbabilityMeasure (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)) :=
     tiltedMarkedPotentialLaw_isProbability φ μ hb (relativeSpinalWeight_measurable φ)
@@ -196,9 +196,9 @@ theorem ae_eventually_barrier_population_gt_width
     (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)).real
     {z | Real.log (1+Real.exp ((n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0) := by
     simpa only [one_mul] using htail₁
-  obtain ⟨η₀,hη₀,hinit⟩ := exists_uniform_small_mesh_barrier_prefix_family_of_initial_grid
+  obtain ⟨η₀,hη₀,hinit⟩ := exists_uniform_small_mesh_barrier_prefix_family_failure_of_initial_grid
     φ μ hb hcenter hvar htail₁' upper hu h₀ ε hh₀ hε A hA
-  obtain ⟨η₁,hη₁,hpos⟩ := exists_uniform_small_mesh_barrier_prefix_family_of_positive_grid
+  obtain ⟨η₁,hη₁,hpos⟩ := exists_uniform_small_mesh_barrier_prefix_family_failure_of_positive_grid
     φ μ hb hcenter hvar hEscape lower upper hw h₀ ε hh₀ hε hbalance hl hu htail hεw hε4 A hA
   obtain ⟨ρ,hρ,hmod⟩ := exists_uniform_modulus_clipped_boundary (upper-lower) (ε/2) (by positivity)
   obtain ⟨m,hm,hms⟩ := exists_positive_nat_inv_lt (min (min (η₀^3) (η₁^3)) (ρ/2))
@@ -225,21 +225,26 @@ theorem ae_eventually_barrier_population_gt_width
   have hwidth (i : Fin m) := eventually_mesh_width_close (upper-lower) (v i) (ε/2) ρ hρ hmod
     (s i) k (tendsto_coveringMeshStart_ratio i) hk₂
   have hblocks (i : Fin m) :
-      ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ), ∀ᶠ N : ℕ in atTop,
-      ∀ j : Fin (k N+1), ∃ T : Finset (ℕ × TreeNode ℕ),
+      (∑' N : ℕ, (RootIndexed.stepFieldLaw (Root := ℕ) μ)
+      {ω | ∃ j : Fin (k N+1), ¬ ∃ T : Finset (ℕ × TreeNode ℕ),
         Real.exp ((N:ℝ)^(1/3:ℝ)*((upper (v i)-lower (v i))+ε-ε/4-ε/4)) < T.card ∧
         ∀ p ∈ T, p.1 ∈ A N ∧ p.2.length = s i N+j ∧ surviveAlong (ω p.1) [] p.2 ∧
           ∀ r : Fin (s i N+(j:ℕ)+1), pathHistory φ (s i N+j) 0 (ω p.1) p.2 r ≤
-            upper (Set.projIcc 0 1 zero_le_one ((r:ℝ)/N))*(N:ℝ)^(1/3:ℝ) := by
+            upper (Set.projIcc 0 1 zero_le_one ((r:ℝ)/N))*(N:ℝ)^(1/3:ℝ)}) ≠ ∞ := by
     by_cases hi : (i:ℕ)=0
     · have hv : v i = ⊥ := by
         apply Subtype.ext
         simp [v,coveringMeshPoint,hi]
       have hs : ∀ N, s i N = 0 := by simp [s,hi]
-      filter_upwards [hinit k hk hk₀] with ω hω
-      filter_upwards [hω] with N hN
-      intro j
-      obtain ⟨T,hT,hpath⟩ := hN j
+      apply ne_top_of_le_ne_top (hinit k hk hk₀)
+      apply tsum_le_tsum
+      intro N
+      apply measure_mono
+      intro ω hω
+      obtain ⟨j,hj⟩ := hω
+      refine ⟨j,?_⟩
+      rintro ⟨T,hT,hpath⟩
+      apply hj
       refine ⟨T,by simpa only [hv,hwidth₀] using hT,?_⟩
       intro p hp
       obtain ⟨hpa,hplen,hps,hph⟩ := hpath p hp
@@ -252,12 +257,16 @@ theorem ae_eventually_barrier_population_gt_width
         exact div_pos (by exact_mod_cast Nat.pos_of_ne_zero hi) (by exact_mod_cast hm)
       exact hpos (v i) hv (s i) (eventually_coveringMeshStart_le i)
         (tendsto_coveringMeshStart_ratio i) k hk hk₁
-  filter_upwards [ae_all_iff.mpr hblocks] with ω hω
-  filter_upwards [Filter.eventually_all.2 hω,Filter.eventually_all.2 hwidth] with N hN hwN
-  intro t
+  apply tsum_measure_ne_top_of_eventually_subset_iUnion (RootIndexed.stepFieldLaw (Root := ℕ) μ) _ _ hblocks
+  filter_upwards [Filter.eventually_all.2 hwidth] with N hwN
+  intro ω hω
+  obtain ⟨t,htbad⟩ := hω
   obtain ⟨i,j,hij⟩ := coveringMeshLength_covers m N t hm (Nat.le_of_lt_succ t.isLt)
   have ht : (t:ℕ) = s i N+j := hij
-  obtain ⟨T,hT,hpath⟩ := hN i j
+  apply Set.mem_iUnion.mpr
+  refine ⟨i,j,?_⟩
+  rintro ⟨T,hT,hpath⟩
+  apply htbad
   have hwt := hwN i j
   rw [← ht] at hwt
   refine ⟨T,lt_of_le_of_lt (Real.exp_le_exp.mpr ?_) hT,?_⟩
@@ -273,6 +282,40 @@ theorem ae_eventually_barrier_population_gt_width
     intro r
     let r' : Fin (s i N+(j:ℕ)+1) := ⟨r,by rw [← ht]; exact r.isLt⟩
     simpa only [pathHistory,r'] using hph r'
+
+theorem ae_eventually_barrier_population_gt_width
+    {E : Type*} [MeasurableSpace E] (φ : Potential E)
+    (μ : Measure (Step ℕ E)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ)
+    (hcenter : ∫ x, x ∂(tiltedPotentialLaw φ (-1) μ) = 0)
+    (hvar : 0 < ∫ x, x^2 ∂(tiltedPotentialLaw φ (-1) μ))
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (lower upper : C(unitInterval, ℝ)) (hw : ∀ t, lower t < upper t)
+    (h₀ ε : ℝ) (hh₀ : 0 < h₀) (hε : 0 < ε)
+    (hbalance : ∀ t : unitInterval, lower t = (-h₀+ε) + Real.pi^2/2 *
+      (∫ s in (0:ℝ)..(t:ℝ), continuousBoundaryDensity 2 lower upper
+        (Set.projIcc 0 1 zero_le_one s)) * (∫ x, x^2 ∂(tiltedPotentialLaw φ (-1) μ)))
+    (hl : lower ⊥ < 0) (hu : 0 < upper ⊥)
+    (htail : Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)).real
+      {z | Real.log (1+Real.exp ((ε/4) * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0))
+    (hεw : ∀ v, ε < upper v-lower v) (hε4 : ε ≤ 4)
+    (A : ℕ → Finset ℕ) (hA : ∀ n, (A n).card = ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*(h₀+2*ε))⌋₊)
+    (hwidth₀ : upper ⊥ - lower ⊥ = h₀) :
+    ∀ᵐ ω ∂(RootIndexed.stepFieldLaw (Root := ℕ) μ), ∀ᶠ N : ℕ in atTop,
+      ∀ t : Fin (N+1), ∃ T : Finset (ℕ × TreeNode ℕ),
+        Real.exp ((N:ℝ)^(1/3:ℝ)*((upper-lower) (Set.projIcc 0 1 zero_le_one ((t:ℝ)/N)))) < T.card ∧
+        ∀ p ∈ T, p.1 ∈ A N ∧ p.2.length = t ∧ surviveAlong (ω p.1) [] p.2 ∧
+          ∀ r : Fin ((t:ℕ)+1), pathHistory φ t 0 (ω p.1) p.2 r ≤
+            upper (Set.projIcc 0 1 zero_le_one ((r:ℝ)/N))*(N:ℝ)^(1/3:ℝ) := by
+  have hfinite := tsum_measure_barrier_population_failure_ne_top φ μ hb hcenter hvar hEscape lower upper hw
+    h₀ ε hh₀ hε hbalance hl hu htail hεw hε4 A hA hwidth₀
+  filter_upwards [ae_eventually_notMem hfinite] with ω hω
+  filter_upwards [hω] with n hn
+  intro j
+  by_contra hbad
+  exact hn ⟨j,hbad⟩
 
 end ProbabilityTheory.BranchingRandomWalk.Spine.Barrier
 end BranchProc

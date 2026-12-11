@@ -389,7 +389,7 @@ theorem eventually_measure_sum_grid_markedPathCount_le_floor
 
 
 
-theorem ae_eventually_sum_grid_markedPathCount_gt_floor
+theorem tsum_measure_sum_grid_markedPathCount_le_floor_ne_top
     {Root ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
     [MeasurableSpace E] (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
     (hb : HasBoundaryNormalization φ μ)
@@ -413,21 +413,21 @@ theorem ae_eventually_sum_grid_markedPathCount_gt_floor
     (M : ℝ) (hM : 0 < M) {τ : ℝ} (hτ : 0 < τ)
     (hgap : -b+2*γ+δ+τ < M)
     (A : ℕ → Finset Root) (hA : ∀ n, (A n).card = ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*M)⌋₊) :
-    ∀ᵐ field ∂(RootIndexed.stepFieldLaw (Root := Root) μ), ∀ᶠ n : ℕ in atTop,
-      let a := (n:ℝ)^(1/3:ℝ)
-      let B := M+b+(upper-lower) v-γ-2*τ
-      let G : Set ((Fin (horizon n+1) → ℝ) × (Fin (horizon n) → ℝ)) :=
+    (∑' n : ℕ, RootIndexed.stepFieldLaw (Root := Root) μ (
+    let a := (n:ℝ)^(1/3:ℝ)
+    let B := M+b+(upper-lower) v-γ-2*τ
+    let G : Set ((Fin (horizon n+1) → ℝ) × (Fin (horizon n) → ℝ)) :=
         {p | (∀ j : Fin (horizon n+1),
           lower (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) * a ≤ p.1 j ∧
           p.1 j ≤ upper (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) * a) ∧
           ((∀ j, p.2 j ≤ Real.log (1+Real.exp (δ*a))) ∧
            p.1 (Fin.last (horizon n)) ≤ (upper v-γ)*a)}
-      ENNReal.ofReal (Real.exp (a*B)) <
-      ∑ r ∈ A n, State.markedPathCount 0
+    {field | (∑ r ∈ A n, State.markedPathCount 0
           (relativeSpinalWeight (ι := ι) realPotential) (horizon n)
           (G.indicator (fun _ => 1))
-          (stateTree (fun (x : ℝ) e => x+φ e) 0 (field r))
- := by
+          (stateTree (fun (x : ℝ) e => x+φ e) 0 (field r))) ≤
+          ENNReal.ofReal (Real.exp (a*B))}
+    )) ≠ ∞ := by
   let Q := RootIndexed.stepFieldLaw (Root := Root) μ
   let c := M-(-b+2*γ+δ+τ)
   have hc : 0 < c := by dsimp [c]; linarith
@@ -472,10 +472,52 @@ theorem ae_eventually_sum_grid_markedPathCount_gt_floor
     congr 1
     ext n
     exact (ofReal_measureReal (μ := Q) (s := Evt n)).symm
+  exact hfinite
+
+theorem ae_eventually_sum_grid_markedPathCount_gt_floor
+    {Root ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+    [MeasurableSpace E] (φ : Potential E) (μ : Measure (Step ι E)) [IsProbabilityMeasure μ]
+    (hb : HasBoundaryNormalization φ μ)
+    (hcenter : ∫ x, x ∂tiltedPotentialLaw φ (-1) μ = 0)
+    (hvar : 0 < ∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ)
+    {P : Measure (CadlagPath unitInterval ℝ)} [IsProbabilityMeasure P]
+    (hEscape : HasStableProcessEscapeRate 2 (gaussianReal 0 1) P (-(Real.pi ^2)/8))
+    (lower upper : C(unitInterval, ℝ)) (hw : ∀ t, lower t < upper t)
+    (b δ : ℝ) (hδ : 0 ≤ δ)
+    (hbalance : ∀ t : unitInterval, lower t = b + Real.pi^2/2 *
+      (∫ s in (0:ℝ)..(t:ℝ), continuousBoundaryDensity 2 lower upper
+        (Set.projIcc 0 1 zero_le_one s)) * (∫ x, x^2 ∂tiltedPotentialLaw φ (-1) μ))
+    (hl : lower ⊥ < 0) (hu : 0 < upper ⊥)
+    {v : unitInterval} (hv : 0 < (v : ℝ))
+    (horizon : ℕ → ℕ) (hh : ∀ᶠ n in atTop, horizon n ≤ n)
+    (ht : Tendsto (fun n => (horizon n:ℝ)/(n:ℝ)) atTop (𝓝 (v:ℝ)))
+    (htail : Tendsto (fun n : ℕ => ((n:ℝ)^(1/3:ℝ))^2 *
+      (tiltedMarkedPotentialLaw φ (-1) μ (relativeSpinalWeight φ)).real
+      {z | Real.log (1+Real.exp (δ * (n:ℝ)^(1/3:ℝ))) < z.2}) atTop (𝓝 0))
+    (γ : ℝ) (hγ : 0 ≤ γ) (hγw : γ < upper v-lower v)
+    (M : ℝ) (hM : 0 < M) {τ : ℝ} (hτ : 0 < τ)
+    (hgap : -b+2*γ+δ+τ < M)
+    (A : ℕ → Finset Root) (hA : ∀ n, (A n).card = ⌊Real.exp ((n:ℝ)^(1/3:ℝ)*M)⌋₊) :
+    ∀ᵐ field ∂(RootIndexed.stepFieldLaw (Root := Root) μ), ∀ᶠ n : ℕ in atTop,
+      let a := (n:ℝ)^(1/3:ℝ)
+      let B := M+b+(upper-lower) v-γ-2*τ
+      let G : Set ((Fin (horizon n+1) → ℝ) × (Fin (horizon n) → ℝ)) :=
+        {p | (∀ j : Fin (horizon n+1),
+          lower (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) * a ≤ p.1 j ∧
+          p.1 j ≤ upper (Set.projIcc 0 1 zero_le_one ((j:ℝ)/n)) * a) ∧
+          ((∀ j, p.2 j ≤ Real.log (1+Real.exp (δ*a))) ∧
+           p.1 (Fin.last (horizon n)) ≤ (upper v-γ)*a)}
+      ENNReal.ofReal (Real.exp (a*B)) <
+      ∑ r ∈ A n, State.markedPathCount 0
+          (relativeSpinalWeight (ι := ι) realPotential) (horizon n)
+          (G.indicator (fun _ => 1))
+          (stateTree (fun (x : ℝ) e => x+φ e) 0 (field r))
+ := by
+  have hfinite := tsum_measure_sum_grid_markedPathCount_le_floor_ne_top φ μ hb hcenter hvar
+    hEscape lower upper hw b δ hδ hbalance hl hu hv horizon hh ht htail γ hγ hγw M hM hτ hgap A hA
   filter_upwards [ae_eventually_notMem hfinite] with ω hω
   filter_upwards [hω] with n hn
-  simpa only [Evt,Set.mem_ofPred_eq,not_le] using hn
-
+  simpa only [Set.mem_ofPred_eq, not_le] using hn
 
 theorem ae_eventually_sum_grid_markedPathCount_gt_finiteGrid
     {Root ι E J : Type*} [Fintype J] [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
