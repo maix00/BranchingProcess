@@ -44,6 +44,78 @@ open scoped _root_.ENNReal _root_.BigOperators
 
 @[expose] public section
 
+namespace ProbabilityTheory.BranchingRandomWalk
+open _root_.ProbabilityTheory
+open _root_.BranchProc.Combinatorics.Branching
+open _root_.BranchProc.Combinatorics.UlamHarris
+open _root_.BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess (offspringFieldLaw)
+
+/-- A variable-capacity selected population started at zero can contain a particle
+below `-B` only with probability at most the initial root count times `exp (-B)`.
+The unrestricted forest exponential weight controls every selected particle. -/
+theorem RootIndexed.measure_selectedPopulation_has_position_le
+    {Root : Type*} [DecidableEq (RootIndexed.TreeNode Root ℕ)]
+    [LinearOrder (RootIndexed.TreeNode Root ℕ)]
+    (roots : Finset Root) (capacity : ℕ → ℕ) (H : ℕ)
+    (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization realPotential μ) (B : ℝ) :
+    (RootIndexed.stepFieldLaw (Root := Root) μ)
+      {field | ∃ p ∈ RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots
+        (fun _ => (0 : ℝ)) id id H field,
+        RootIndexed.observedPositionAtGeneration (fun _ : Root => (0 : ℝ)) id id H field p ≤ -B}
+      ≤ (roots.card : ℝ≥0∞) / ENNReal.ofReal (Real.exp B) := by
+  classical
+  let weight : BranchProc.Combinatorics.Branching.StepField ℕ ℝ → ℝ≥0∞ :=
+    Spine.weightedGenerationEndpoint realPotential H (fun _ => 1) 0
+  have hw : Measurable weight := Spine.weightedGenerationEndpoint_measurable realPotential H
+    (f := fun _ => (1 : ℝ≥0∞)) measurable_const 0
+  have hone : (∫⁻ ξ, weight ξ ∂offspringFieldLaw μ) = 1 := by
+    have hm := Spine.weightedGenerationManyToOne
+      (d := id) measurable_id realPotential μ hboundary
+      (f := fun _ => (1 : ℝ≥0∞)) measurable_const H 0
+    let := Spine.tiltedIncrementFieldLaw_isProbability realPotential μ hboundary
+    simpa [weight, Potential.comp] using hm
+  let mass (field : RootIndexed.StepField Root ℕ ℝ) := ∑ r ∈ roots, weight (field r)
+  have hmass : Measurable mass :=
+    Finset.measurable_sum _ (fun r _ => hw.comp (measurable_pi_apply r))
+  have hsub : {field | ∃ p ∈ RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots
+      (fun _ => (0 : ℝ)) id id H field,
+      RootIndexed.observedPositionAtGeneration (fun _ : Root => (0 : ℝ)) id id H field p ≤ -B} ⊆
+      {field | ENNReal.ofReal (Real.exp B) ≤ mass field} := by
+    intro field ⟨p, hp, hle⟩
+    have hr := RootIndexed.selectedPopulationTotalizedWithCapacity_root_mem capacity roots
+      (fun _ => (0 : ℝ)) id id H field p hp
+    have hdepth := RootIndexed.selectedPopulationTotalizedWithCapacity_depth capacity roots
+      (fun _ => (0 : ℝ)) id id H field p hp
+    have hsurv := RootIndexed.selectedPopulationTotalizedWithCapacity_surviveAlong capacity roots
+      (fun _ => (0 : ℝ)) id id H field p hp
+    have hvalue : RootIndexed.observedPositionAtGeneration (fun _ : Root => (0 : ℝ)) id id H field p =
+        Spine.pathPotential realPotential (field p.1) p.2 := by
+      simp [RootIndexed.observedPositionAtGeneration, RootIndexed.positionAtGeneration,
+        RootIndexed.position, RootIndexed.displace, Spine.pathPotential, displaceWith, realPotential, hdepth]
+    have hterm : ENNReal.ofReal (Real.exp
+        (-RootIndexed.observedPositionAtGeneration (fun _ : Root => (0 : ℝ)) id id H field p)) =
+        Spine.weightedGenerationTerm realPotential H (fun _ => 1) 0 p.2 (field p.1) := by
+      rw [hvalue]
+      simp [Spine.weightedGenerationTerm, hdepth, hsurv]
+    calc
+      _ ≤ ENNReal.ofReal (Real.exp
+          (-RootIndexed.observedPositionAtGeneration (fun _ : Root => (0 : ℝ)) id id H field p)) :=
+        ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr (by linarith))
+      _ = _ := hterm
+      _ ≤ weight (field p.1) := le_tsum (f := fun u : TreeNode ℕ =>
+        Spine.weightedGenerationTerm realPotential H (fun _ => 1) 0 u (field p.1)) p.2
+      _ ≤ mass field := Finset.single_le_sum (f := fun r => weight (field r)) (fun _ _ => bot_le) hr
+  refine (measure_mono hsub).trans ?_
+  refine (meas_ge_le_lintegral_div hmass.aemeasurable
+    (ENNReal.ofReal_ne_zero_iff.mpr (Real.exp_pos _)) ENNReal.ofReal_ne_top).trans ?_
+  unfold mass
+  rw [RootIndexed.lintegral_finset_root_observable μ roots weight hw, hone]
+  simp
+
+end ProbabilityTheory.BranchingRandomWalk
+
 namespace ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.EndpointDeviation
 open _root_.ProbabilityTheory
 
