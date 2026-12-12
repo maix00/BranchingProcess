@@ -25,8 +25,9 @@ The original-clock, minimum-selection counterpart of the lower-speed proof
 in B. Mallein, *N-branching random walk with α-stable spine*,
 arXiv:1503.03762v2, §4.4, pp.18–19. The same stopped process is used;
 the bounded-subfamily first-moment failure budget replaces the source
-extremal-child square moment. Only sufficiently large fixed deadlines are
-used. This does not assume or assert the separately audited printed clock.
+extremal-child square moment. The arbitrary-positive-deadline crossing
+bound is applied at deadline multiplier one, with the same floor horizon
+and first-moment cost. The separately audited printed clock is not assumed.
 -/
 @[expose] public section
 namespace BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable
@@ -72,8 +73,8 @@ theorem exists_speeds_with_upper_rawClock_rate
             (Real.log (N : ℝ))*speed N < c := by
   classical
   let _ := tiltedPotentialLaw_isProbability realPotential μ hb
-  obtain ⟨K,hK,hcert,hprob⟩ := exists_stretchedExponential_noCrossing_bound
-    μ hb hne hsuper hDOA hStable hcdf htail horder
+  obtain ⟨K,hK,hcert,hprob⟩ := exists_stretchedExponential_noCrossing_bound_any_deadline
+    μ hb hDOA hStable hcdf htail horder
   have hfinite : ∀ᵐ ξ ∂μ, totalChildWeight ξ ≠ ∞ := by
     simpa [totalPotentialWeight_real_neg_one] using hb.ae_totalPotentialWeight_ne_top realPotential μ
   have hfirst : ∀ᵐ ξ ∂μ, survive ξ 0 := by
@@ -148,10 +149,9 @@ theorem exists_speeds_with_upper_rawClock_rate
     let ε := (c-K)/(4*K)
     have hε : 0 < ε := div_pos (sub_pos.mpr hc) (by positivity)
     have hgap : (1+2*ε)*K < c := by dsimp [ε]; field_simp; nlinarith
-    obtain ⟨δ,lam0,hδ,hlam0,hpr⟩ := hprob ε hε
-    let lam := lam0+1
-    have hlam : 0 < lam := by dsimp [lam]; linarith
-    have hlam0' : lam0 < lam := by dsimp [lam]; linarith
+    let lam : ℝ := 1
+    have hlam : 0 < lam := zero_lt_one
+    obtain ⟨δ,hδ,hpr⟩ := hprob ((1+2*ε)*K) (by nlinarith) lam hlam
     let κ := fun N : ℕ => stableScaleTime α (tiltedPotentialLaw realPotential (-1) μ)
       (Real.log (N : ℝ))
     let H := fun N : ℕ => ⌊lam*(Real.log (N : ℝ)*κ N)⌋₊
@@ -170,7 +170,7 @@ theorem exists_speeds_with_upper_rawClock_rate
     have hHpos : ∀ᶠ N in atTop, 0 < H N :=
       Asymptotics.eventually_floorBlockLength_pos
         ((hL.atTop_mul_atTop₀ hκ).const_mul_atTop hlam)
-    filter_upwards [hpr lam hlam0',hκ.eventually_gt_atTop 0,hHpos,
+    filter_upwards [hpr,hκ.eventually_gt_atTop 0,hHpos,
       eventually_gt_atTop (0 : ℕ),hcost,herror.eventually (Iio_mem_nhds (by linarith : (0 : ℝ)<c-(1+2*ε)*K))]
       with N hp hk hH hN hcN he
     let _ := horder N
@@ -184,6 +184,7 @@ theorem exists_speeds_with_upper_rawClock_rate
     have hp' : (generationEnvironmentLaw μ N).real (BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.Lemmas.Lower.Failure.failure hN (H N) slope) ≤
         Real.exp (-(N : ℝ)^δ) := by
       rw [measureReal_def,BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.Lemmas.Lower.Failure.measure_failure_eq_noCrossing hN μ hb hne]
+      have hp := by simpa only [mul_div_assoc] using hp
       exact (ENNReal.toReal_mono (by simp) hp).trans_eq (ENNReal.toReal_ofReal (Real.exp_nonneg _))
     have hbnd := mul_le_mul_of_nonneg_left (hv.trans hmean') hk.le
     have herr : κ N*((H N : ℝ)*M*(generationEnvironmentLaw μ N).real
