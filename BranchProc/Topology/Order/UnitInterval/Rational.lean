@@ -98,8 +98,8 @@ theorem monotone_toNNReal : Monotone (toNNReal : RationalCoordinate.UnitInterval
   exact_mod_cast hst
 
 theorem toNNReal_bot : toNNReal ⊥ = ⊥ := by
-  apply Subtype.ext
-  norm_num [toNNReal, toUnitInterval]
+  apply NNReal.eq
+  norm_num [toNNReal, toUnitInterval] <;> rfl
 
 theorem toNNReal_le_one (q : RationalCoordinate.UnitInterval) : toNNReal q ≤ 1 := by
   apply NNReal.coe_le_coe.mpr

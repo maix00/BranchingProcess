@@ -242,7 +242,7 @@ lemma measurable_firstNSelectedEndpointMinAddressAtDepth
         (firstNSelectedPopulation m N k field).Nonempty} =
         {field | firstNSelectedPopulation m N k field ≠ ∅} by
       ext field
-      simp [Finset.nonempty_iff_ne_empty]]
+      exact Finset.ne_empty_iff_nonempty.symm]
     exact hpopulation (measurableSet_singleton
       (∅ : Finset (RootIndexed.TreeNode (Fin m) ℕ))).compl
   exact Measurable.ite hnonempty

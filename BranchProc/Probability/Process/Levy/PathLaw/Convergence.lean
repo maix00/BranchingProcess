@@ -99,8 +99,8 @@ theorem tendsto_unitIntervalPathLaw_of_tight_of_increment_convergence
   have htargetStart : ∀ᵐ ω ∂P₀, targetPath (⊥ : unitInterval) ω = 0 := by
     filter_upwards [hY.ae_start_eq_zero] with ω hω
     have htime : unitInterval.toNNReal (⊥ : unitInterval) = 0 := by
-      apply Subtype.ext
-      simp [unitInterval.toNNReal]
+      apply NNReal.eq
+      rfl
     simpa [targetPath, htime] using hω
   have htargetIncrementMeas (s t : unitInterval) :
       AEMeasurable (fun ω => targetPath t ω - targetPath s ω) P₀ := by
@@ -114,8 +114,8 @@ theorem tendsto_unitIntervalPathLaw_of_tight_of_increment_convergence
       intro i
       filter_upwards [(hX i).ae_start_eq_zero] with ω hω
       have htime : unitInterval.toNNReal (⊥ : unitInterval) = 0 := by
-        apply Subtype.ext
-        simp [unitInterval.toNNReal]
+        apply NNReal.eq
+        rfl
       simpa [sourcePath, hgridStart, htime] using hω
     have hlimitProbability (j : Fin n) : IsProbabilityMeasure
         (P₀.map (fun ω => targetPath (grid j.succ) ω -

@@ -395,7 +395,7 @@ theorem supermartingale_optionalMass
     Supermartingale (fun i x => (mass B (L i) (readTree x)).toReal)
       (Tree.IsOptionalLine.filtration hL (fun i j hij x => hmono i j hij (readTree x)))
       (State.pathKernel Q (some s.1)) := by
-  refine ⟨fun i => ?_, fun i j hij => ?_, fun i => ?_⟩
+  refine ⟨fun i => ?_, fun {i j} hij => ?_, fun i => ?_⟩
   · exact (measurable_optionalMass B hB.measurableSet_domain
       hB.measurable_density (hL i)).ennreal_toReal.stronglyMeasurable
   · exact condExp_optionalMass_le Q B hB s (hL i) (hL j)
@@ -464,7 +464,7 @@ theorem martingale_optionalMass
     Martingale (fun i x => (mass B (L i) (readTree x)).toReal)
       (Tree.IsOptionalLine.filtration hL (fun i j hij x => hmono i j hij (readTree x)))
       (State.pathKernel Q (some s.1)) := by
-  refine ⟨fun i => ?_, fun i j hij => ?_⟩
+  refine ⟨fun i => ?_, fun {i j} hij => ?_⟩
   · exact (measurable_optionalMass B hB.measurableSet_domain
       hB.measurable_density (hL i)).ennreal_toReal.stronglyMeasurable
   · exact condExp_optionalMass Q B hB s (hL i) (hL j) (Eventually.of_forall (fun x => hmono i j hij (readTree x))) (hmean j)

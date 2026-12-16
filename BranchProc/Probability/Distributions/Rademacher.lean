@@ -79,7 +79,6 @@ noncomputable instance fairBoolMeasure.instIsProbabilityMeasure :
   cases step <;> simp [fairBoolMeasure]
   all_goals
     rw [ENNReal.coe_nnreal_eq]
-    simp only [unitInterval.coe_toNNReal, unitInterval.coe_symm_eq]
     norm_num
     rw [ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < 2)]
     norm_num

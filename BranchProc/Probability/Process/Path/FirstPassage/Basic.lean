@@ -19,7 +19,7 @@ namespace BranchProc
 - `BranchProc.ProbabilityTheory.firstPassageLE`: the first time a continuous path
   enters the lower set $(-\infty,a]$ in an ordered value space.
 - `BranchProc.ProbabilityTheory.firstPassageLE_eq_sInf`: identifies this path
-  specialization of Mathlib's `MeasureTheory.hittingAfter` with its infimum
+  specialization of Mathlib's `Function.hittingAfter` with its infimum
   over all times at which the path lies in $(-\infty,a]$.
 - `BranchProc.ProbabilityTheory.firstPassageBelow`: the first $t\ge0$ with $f(t)\le a$,
   with value $\top$ when the path stays above $a$.
@@ -51,15 +51,14 @@ closed sublevel set of a continuous path.
 open scoped _root_.NNReal _root_.Classical
 
 namespace ProbabilityTheory
-open _root_.ProbabilityTheory
 
 /-- The first time a continuous path enters the order interval
 $(-\infty,a]$, with `⊤` when it never enters. -/
 noncomputable def firstPassageLE {α : Type*} [TopologicalSpace α] [Preorder α]
     (f : C(ℝ≥0, α)) (a : α) : WithTop ℝ≥0 :=
-  MeasureTheory.hittingAfter (fun t (g : C(ℝ≥0, α)) => g t) (Set.Iic a) ⊥ f
+  Function.hittingAfter (fun t => f t) (Set.Iic a) ⊥
 
-/-- The continuous-path specialization of `MeasureTheory.hittingAfter` is
+/-- The continuous-path specialization of `Function.hittingAfter` is
 the infimum of the times when the path lies in the lower set. -/
 @[simp] theorem firstPassageLE_eq_sInf {α : Type*} [TopologicalSpace α] [Preorder α]
     (f : C(ℝ≥0, α)) (a : α) :
@@ -67,7 +66,7 @@ the infimum of the times when the path lies in the lower set. -/
       if ∃ t : ℝ≥0, f t ≤ a then
         ((sInf {t : ℝ≥0 | f t ≤ a} : ℝ≥0) : WithTop ℝ≥0)
       else (⊤ : WithTop ℝ≥0) := by
-  simp [firstPassageLE, MeasureTheory.hittingAfter_def]
+  simp [firstPassageLE, Function.hittingAfter_def]
 
 /-- The first time a continuous real path falls at or below `a`, with
 `⊤` when the path never does so. This is the pathwise first-passage time

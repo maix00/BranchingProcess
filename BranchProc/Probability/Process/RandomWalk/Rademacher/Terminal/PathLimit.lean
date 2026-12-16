@@ -102,6 +102,7 @@ theorem tendstoInDistribution_rademacherTerminalAbsolutePath
             inferInstance⟩ : ProbabilityMeasure C(unitInterval, ℝ))) := by
         funext n
         exact Subtype.ext (hmap n)
+      unfold Measure.toProbabilityMeasure
       rw [hEq]
       exact hshift.tendsto
   }

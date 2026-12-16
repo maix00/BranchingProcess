@@ -80,7 +80,7 @@ theorem martingale_rnDeriv_trim [SigmaFiniteFiltration μ ℱ]
   have hi (t : T) : Integrable (fun ω =>
       ((ν.trim (ℱ.le t)).rnDeriv (μ.trim (ℱ.le t)) ω).toReal) μ :=
     integrable_of_integrable_trim (ℱ.le t) Measure.integrable_toReal_rnDeriv
-  refine ⟨hm, fun i j hij => ?_⟩
+  refine ⟨hm, fun {i j} hij => ?_⟩
   symm
   refine ae_eq_condExp_of_forall_setIntegral_eq (ℱ.le i) (hi j)
     (fun _ _ _ => (hi i).integrableOn) (fun A hA _ => ?_) (hm i).aestronglyMeasurable
@@ -137,7 +137,7 @@ theorem withDensity_limitProcess_rnDeriv_trim [IsFiniteMeasure μ]
   let W := ℱ.limitProcess X μ
   have hX : Martingale X ℱ μ := martingale_rnDeriv_trim hac
   have hi : Integrable W μ :=
-    (hX.submartingale.memLp_limitProcess hui.iSup_eLpNorm_lt).integrable le_rfl
+    (hX.submartingale.memLp_limitProcess hui.iSup_eLpNorm_lt one_ne_zero).integrable le_rfl
   have hnonneg : 0 ≤ᵐ[μ] W := by
     filter_upwards [ae_tendsto_rnDeriv_trim hac] with ω hω
     exact ge_of_tendsto hω (Filter.Eventually.of_forall fun _ => ENNReal.toReal_nonneg)

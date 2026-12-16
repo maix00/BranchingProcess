@@ -153,7 +153,7 @@ theorem RootIndexed.stepFieldLaw_mapMarks
             _root_.BranchProc.ProbabilityTheory.BranchingProcess.offspringFieldLaw
               (μ.map (Step.map f)))
           intro s t ht
-          rw [Measure.infinitePi_pi _ (fun i _ => ht i)]
+          rw [Measure.infinitePi_pi _ ht]
           apply Finset.prod_congr rfl
           intro r hr
           exact congrArg (fun ν : Measure

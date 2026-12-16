@@ -294,8 +294,9 @@ private theorem endpointNormalized_unifIntegrable
       (show Tendsto (fun n : ℕ => ENNReal.ofReal ((n : ℝ)⁻¹) * W) atTop (𝓝 0) by
         simpa only [zero_mul] using ENNReal.Tendsto.mul_const hreal (Or.inr hW))
       (fun _ => zero_le) hBbound
-  have hBmem (n : ℕ) : MemLp (B n) 1 P :=
-    (hBbound n).trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hW.lt_top)
+  have hBmem (n : ℕ) : MemLp (B n) 1 P := by
+    rw [memLp_iff_eLpNorm_of_pos (by simp)]
+    exact (hBbound n).trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hW.lt_top)
   have hBui := unifIntegrable_of_tendsto_Lp_zero le_rfl ENNReal.one_ne_top hBmem hBtendsto
   let K := |initialPosition ⟨0, hm⟩|
   have hK : 0 ≤ K := abs_nonneg _
@@ -355,7 +356,7 @@ private theorem endpointNormalized_unifIntegrable
         exact mul_le_of_le_one_left hK hinv
   refine ⟨fun n => ?_, ?_⟩
   · have hend : MemLp (fun field => (K + G n field) + B n field) 1 P :=
-      ((memLp_const K).add (hGui.memLp n)).add (hBmem n)
+      ((memLp_const K).add (hGui.memLp one_ne_zero n)).add (hBmem n)
     exact hend.of_le_eNorm (hmeasNormalized n) (hdomNormalized n)
   · exact ((hKui.add hGui.unifIntegrable).add hBui).ae_mono
       hmeasNormalized hdomNormalized

@@ -159,7 +159,7 @@ public theorem finiteSlotPopulationSizeReal_div_mean_pow_tendsto_ae
       (iSup_le fun n => ℱ.le n) le_rfl
   have hWI : Integrable W P :=
     memLp_one_iff_integrable.mp
-      (Filtration.memLp_limitProcess_of_eLpNorm_bdd hUI.aestronglyMeasurable hUI.iSup_eLpNorm_lt)
+      (Filtration.memLp_limitProcess_of_eLpNorm_bdd hUI.aestronglyMeasurable hUI.iSup_eLpNorm_lt one_ne_zero)
   have hlim := hm.submartingale.tendsto_eLpNorm_one_limitProcess hUI
   have he : Tendsto (fun n => ∫ ω, Y n ω ∂P) atTop (𝓝 (∫ ω, W ω ∂P)) :=
     tendsto_integral_of_L1' W (Eventually.of_forall hYI) hlim

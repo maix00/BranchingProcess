@@ -110,7 +110,7 @@ theorem RootIndexed.restartedRealPositionTrajectoryField_measurable_law
   apply Measure.eq_infinitePi
   intro s t ht
   let n := s.sup (fun p => p.2.length + 1)
-  have hbox := MeasurableSet.pi s.countable_toSet (fun p _ => ht p)
+  have hbox := MeasurableSet.pi s.countable_toSet (fun p hp => ht p hp)
   rw [Measure.map_map uncurry.measurable hV, Measure.map_apply (uncurry.measurable.comp hV) hbox]
   have hevent : (uncurry ∘ V) ⁻¹' Set.pi (↑s) t =
       (uncurry ∘ S n) ⁻¹' Set.pi (↑s) t := by
@@ -122,7 +122,7 @@ theorem RootIndexed.restartedRealPositionTrajectoryField_measurable_law
     exact ⟨fun h p hp => hcoord p hp ▸ h p hp, fun h p hp => (hcoord p hp).symm ▸ h p hp⟩
   rw [hevent, ← Measure.map_apply (uncurry.measurable.comp (hS n).1) hbox,
     ← Measure.map_map uncurry.measurable (hS n).1, (hS n).2, hQ]
-  exact Measure.infinitePi_pi (fun _ => μ) (fun p _ => ht p)
+  exact Measure.infinitePi_pi (fun _ => μ) (fun p hp => ht p hp)
 
 
 end ProbabilityTheory.BranchingRandomWalk.Selection.NSelection

@@ -21,7 +21,7 @@ The public definition and theorems in this file are:
   $T : X \to \overline{\mathbb R}_{\ge 0}$, and finite grid
   $(r_i)_{i=0}^N$, select the least index with $T(x) \le r_i$, using $N$
   if no grid point satisfies this inequality. It is the time-threshold
-  specialization of Mathlib's `MeasureTheory.hittingBtwn`.
+  specialization of Mathlib's `Function.hittingBtwn`.
 - `BranchProc.ProbabilityTheory.time_le_timeGridCeiling`: if the last grid point reaches
   $T(x)$, the selected grid time is at or after $T(x)$.
 - `BranchProc.ProbabilityTheory.timeGridCeiling_le_of_time_le`: every grid point at or
@@ -51,9 +51,9 @@ if no grid time reaches `T x`. This specializes `hittingBtwn` to the
 threshold predicate `T x ≤ r i`. -/
 noncomputable def timeGridCeiling {X : Type*} (N : ℕ)
     (r : Fin (N + 1) → ℝ≥0) (T : X → WithTop ℝ≥0) (x : X) : Fin (N + 1) :=
-  hittingBtwn
-    (fun i y => if T y ≤ r i then true else false)
-    {true} 0 (Fin.last N) x
+  Function.hittingBtwn
+    (fun i => if T x ≤ r i then true else false)
+    {true} 0 (Fin.last N)
 
 /-- If the final grid time reaches `T x`, the selected grid time is at or
 after `T x`. -/
@@ -69,8 +69,8 @@ theorem time_le_timeGridCeiling {X : Type*} (N : ℕ)
     change (if T x ≤ r (Fin.last N) then true else false) = true
     split_ifs
     rfl
-  have hmem := hittingBtwn_mem_set (u := u) (s := ({true} : Set Bool))
-    (n := (0 : Fin (N + 1))) (m := Fin.last N) (ω := x) hexists
+  have hmem := Function.hittingBtwn_mem (f := fun i => u i x) (A := ({true} : Set Bool))
+    (t₀ := (0 : Fin (N + 1))) (t₁ := Fin.last N) hexists
   change (if T x ≤ r (timeGridCeiling N r T x) then true else false) = true at hmem
   split_ifs at hmem with h
   · exact h
@@ -86,9 +86,9 @@ theorem timeGridCeiling_le_of_time_le {X : Type*} (N : ℕ)
     change (if T x ≤ r i then true else false) = true
     split_ifs
     rfl
-  exact hittingBtwn_le_of_mem (u := u) (s := ({true} : Set Bool))
-    (n := (0 : Fin (N + 1))) (m := Fin.last N) (ω := x) (i := i)
-    bot_le (Fin.le_last i) hmem
+  exact Function.hittingBtwn_le_of_mem
+    (f := fun j => u j x) (A := ({true} : Set Bool))
+    (t₀ := (0 : Fin (N + 1))) (t₁ := Fin.last N) (t := i) bot_le hmem
 
 /-- If a monotone grid ends before `T x`, the selector uses its last index. -/
 theorem timeGridCeiling_eq_last_of_not_le {X : Type*} (N : ℕ)
@@ -104,7 +104,7 @@ theorem timeGridCeiling_eq_last_of_not_le {X : Type*} (N : ℕ)
       split_ifs at hj with hp
       exact hp
     exact hnot (hjhit.trans (WithTop.coe_le_coe.mpr (hr (Fin.le_last j))))
-  unfold timeGridCeiling hittingBtwn
+  unfold timeGridCeiling Function.hittingBtwn
   simp only [ite_eq_right hnone]
 
 /-- If monotone finite grids eventually cover a finite time and have

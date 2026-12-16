@@ -89,10 +89,9 @@ theorem tendsto_normalizedStepPathLaw_of_stableDomain_of_tight
       hDOA hincrements blocks grid hgrid hstart (hcenter blocks grid hgrid hstart)
     have hsource (n : ℕ) :
         (pathLaw n).map (MeasureTheory.CadlagPath.denseEvaluation grid) =
-          (⟨(iidSequenceLaw ν).map
+          ((iidSequenceLaw ν).map
             (fun increments j => RandomWalk.normalizedStepPath normalization n
-              increments (grid j : ℝ)), inferInstance⟩ :
-            ProbabilityMeasure (Fin (blocks + 1) → ℝ)) := by
+              increments (grid j : ℝ))).toProbabilityMeasure := by
       apply Subtype.ext
       change ((RandomWalk.normalizedStepPathLaw ν normalization n).map
         (MeasureTheory.CadlagPath.denseEvaluation grid)) = _
@@ -102,8 +101,7 @@ theorem tendsto_normalizedStepPathLaw_of_stableDomain_of_tight
       rfl
     have htarget :
         limitLaw.map (MeasureTheory.CadlagPath.denseEvaluation grid) =
-          (⟨P.map (fun path j => cadlagPathProcess (grid j) path), inferInstance⟩ :
-            ProbabilityMeasure (Fin (blocks + 1) → ℝ)) := by
+          (P.map (fun path j => cadlagPathProcess (grid j) path)).toProbabilityMeasure := by
       apply Subtype.ext
       rfl
     simpa only [hsource, htarget] using hgridLimit.tendsto

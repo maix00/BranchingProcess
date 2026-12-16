@@ -94,7 +94,7 @@ theorem ae_tendsto_and_tendsto_eLpNorm_one_mass_of_uniformIntegrable
   have hL1 := tendsto_Lp_finite_of_tendsto_ae le_rfl ENNReal.one_ne_top
     hui.aestronglyMeasurable (memLp_one_iff_integrable.mpr hiu) hui.unifIntegrable hu
   have huMean : (∫ t, u t ∂T) = 1 := by
-    have ht := tendsto_integral_of_L1' u (Eventually.of_forall fun n => (hui.memLp n).integrable le_rfl) hL1
+    have ht := tendsto_integral_of_L1' u (Eventually.of_forall fun n => (memLp_one_iff_integrable.mp (hui.memLp one_ne_zero n))) hL1
     change Tendsto (fun n => ∫ t, (totalWeight B n (State.treeHistory n t)).toReal ∂T)
       atTop (𝓝 (∫ t, u t ∂T)) at ht
     simp only [hgenMean] at ht

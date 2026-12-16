@@ -83,8 +83,8 @@ theorem isAcyclic_of_height (G : SimpleGraph V) {H : Type*} [LinearOrder H]
         simpa [c.getVert_zero] using h
     have heq := key _ _ _ hadj₁ hadj₂ (hmax0 _ (by omega)) (hmax0 _ (by omega))
     have hne : c.length - 1 = 1 :=
-      hc.getVert_injOn (by simp only [Set.mem_ofPred_eq]; omega)
-        (by simp only [Set.mem_ofPred_eq]; omega) heq
+      hc.getVert_injOn (Set.mem_Ioc.mpr ⟨by omega, by omega⟩)
+        (Set.mem_Ioc.mpr ⟨by omega, by omega⟩) heq
     omega
   · -- the maximum is attained strictly inside the cycle
     have hk0 : k ≠ 0 := fun h => hk_end (Or.inl h)

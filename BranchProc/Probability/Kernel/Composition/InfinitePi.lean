@@ -114,7 +114,7 @@ theorem infinitePi_compProd {A ι : Type*} {B C : ι → Type*}
   intro s t ht
   have hpair : Measurable (fun p : (Π i, B i) × (Π i, C i) ↦ fun i ↦ (p.1 i, p.2 i)) := by
     fun_prop
-  have hbox : MeasurableSet (Set.pi (s : Set ι) t) := MeasurableSet.pi s.countable_toSet (fun i _ ↦ ht i)
+  have hbox : MeasurableSet (Set.pi (s : Set ι) t) := MeasurableSet.pi s.countable_toSet ht
   rw [Measure.map_apply hpair hbox, compProd_apply (hpair hbox)]
   have hsection (b : Π i, B i) :
       (fun c : Π i, C i ↦ fun i ↦ (b i, c i)) ⁻¹' Set.pi (s : Set ι) t =
@@ -130,14 +130,14 @@ theorem infinitePi_compProd {A ι : Type*} {B C : ι → Type*}
       Measure.infinitePi (fun i ↦ η i (a, b i))
           (Set.pi (s : Set ι) (fun i ↦ Prod.mk (b i) ⁻¹' t i)) =
         ∏ i ∈ s, η i (a, b i) (Prod.mk (b i) ⁻¹' t i) :=
-    Measure.infinitePi_pi _ (fun i _ ↦ (ht i).preimage
+    Measure.infinitePi_pi _ (fun i hi ↦ (ht i hi).preimage
       ((measurable_const (a := b i)).prodMk measurable_id))
   simp_rw [hinner]
   let f (i : ι) (b : B i) := if hi : i ∈ s then η i (a, b) (Prod.mk b ⁻¹' t i) else 1
   have hf (i : ι) : Measurable (f i) := by
     dsimp [f]
     split_ifs with hi
-    · exact measurable_kernel_prodMk_left' (ht i) a
+    · exact measurable_kernel_prodMk_left' (ht i hi) a
     · exact measurable_const
   have heq (b : Π i, B i) :
       (∏ i ∈ s, η i (a, b i) (Prod.mk (b i) ⁻¹' t i)) = ∏ i ∈ s, f i (b i) := by
@@ -155,7 +155,7 @@ theorem infinitePi_compProd {A ι : Type*} {B C : ι → Type*}
   intro i hi
   rw [← MeasureTheory.lintegral_map (hf i) (measurable_pi_apply i), Measure.infinitePi_map_eval]
   simp only [f, hi, dite_true]
-  exact (compProd_apply (ht i) (κ i) (η i) a).symm
+  exact (compProd_apply (ht i hi) (κ i) (η i) a).symm
 
 end ProbabilityTheory.Kernel
 
