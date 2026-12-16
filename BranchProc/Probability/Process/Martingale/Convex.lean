@@ -70,7 +70,7 @@ theorem Martingale.submartingale_convex_comp (hX : Martingale X ℱ μ)
     (hφ_int : ∀ t, Integrable (fun ω => φ (X t ω)) μ) :
     Submartingale (fun t ω => φ (X t ω)) ℱ μ := by
   refine ⟨fun i => hφ_cont.comp_stronglyMeasurable (hX.stronglyAdapted i),
-    fun i j hij => ?_, hφ_int⟩
+    fun {i j} hij => ?_, hφ_int⟩
   calc
     _ =ᵐ[μ] fun ω => φ (μ[X j | ℱ i] ω) :=
       hX.condExp_ae_eq hij |>.fun_comp φ |>.symm
@@ -94,7 +94,7 @@ theorem Submartingale.monotone_convex_comp (hY : Submartingale Y ℱ μ)
     (hφ_int : ∀ t, Integrable (fun ω => φ (Y t ω)) μ) :
     Submartingale (fun t ω => φ (Y t ω)) ℱ μ := by
   refine ⟨fun i => hφ_cont.comp_stronglyMeasurable (hY.stronglyAdapted i),
-    fun i j hij => ?_, hφ_int⟩
+    fun {i j} hij => ?_, hφ_int⟩
   calc
     _ ≤ᵐ[μ] fun ω => φ (μ[Y j | ℱ i] ω) :=
       (hY.ae_le_condExp hij).mono fun ω hω => hφ_mono hω

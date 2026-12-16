@@ -57,7 +57,7 @@ theorem IsPreBrownianReal.hasStableClockIncrements
   let d : ℝ := (t : ℝ) - (s : ℝ)
   let c : ℝ := d ^ (1 / (2 : ℝ))
   have hd : 0 ≤ d := sub_nonneg.mpr (NNReal.coe_le_coe.mpr hst)
-  have hdist : nndist (t : ℝ) (s : ℝ) = (t - s : ℝ≥0) := by
+  have hdist : nnDist (t : ℝ) (s : ℝ) = (t - s : ℝ≥0) := by
     apply NNReal.eq
     rw [Real.nndist_eq, Real.coe_nnabs, abs_of_nonneg hd, NNReal.coe_sub hst]
   have hc2 : c ^ 2 = d := by
@@ -66,14 +66,14 @@ theorem IsPreBrownianReal.hasStableClockIncrements
     norm_num
   have hscale :
       (gaussianReal 0 (1 : ℝ≥0)).map (fun x : ℝ => c * x) =
-        gaussianReal 0 (nndist (t : ℝ) (s : ℝ)) := by
+        gaussianReal 0 (nnDist (t : ℝ) (s : ℝ)) := by
     rw [gaussianReal_map_const_mul, mul_zero]
     congr 1
     apply NNReal.eq
     simp only [NNReal.coe_mul, NNReal.coe_mk, NNReal.coe_one]
     rw [hc2, mul_one, hdist, NNReal.coe_sub hst]
   have hLaw : HasLaw (fun ω => B t ω - B s ω)
-      (gaussianReal 0 (nndist (t : ℝ) (s : ℝ))) P := hB.hasLaw_sub t s
+      (gaussianReal 0 (nnDist (t : ℝ) (s : ℝ))) P := hB.hasLaw_sub t s
   change HasLaw (fun ω => B t ω - B s ω)
     ((gaussianReal 0 (1 : ℝ≥0)).map (fun x : ℝ => c * x)) P
   rw [hscale]

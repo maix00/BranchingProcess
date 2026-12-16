@@ -160,7 +160,7 @@ theorem trans_assoc (τ σ υ : TimeChange) : (τ.trans σ).trans υ = τ.trans 
 
 /-- A time change regarded as a continuous map. -/
 def toContinuousMap (τ : TimeChange) : C(unitInterval, unitInterval) :=
-  τ.toOrderIso.toHomeomorph
+  τ.toOrderIso.toHomeomorph.toContinuousMap
 
 @[simp]
 theorem toContinuousMap_apply (τ : TimeChange) (t : unitInterval) :

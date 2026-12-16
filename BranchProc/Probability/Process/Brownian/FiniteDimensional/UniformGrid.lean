@@ -71,11 +71,11 @@ private lemma hasLaw_uniformGridIncrement
       (gaussianReal 0 step) P := by
   have h := hB.hasLaw_sub (uniformGridTime step j.succ)
     (uniformGridTime step j.castSucc)
-  have hdist : nndist
+  have hdist : nnDist
       ((uniformGridTime step j.succ : NNReal) : ℝ)
       ((uniformGridTime step j.castSucc : NNReal) : ℝ) = step := by
     rw [← NNReal.coe_inj]
-    simp only [coe_nndist, uniformGridTime, Fin.val_succ, Fin.val_castSucc]
+    simp only [coe_nnDist, uniformGridTime, Fin.val_succ, Fin.val_castSucc]
     rw [Real.dist_eq]
     have hmono : ((j : ℕ) • step : NNReal) ≤
         ((j : ℕ) + 1) • step :=

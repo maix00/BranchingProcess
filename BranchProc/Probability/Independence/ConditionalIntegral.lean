@@ -6,6 +6,7 @@ Authors: WANG Yiyang
 
 module
 
+public import Mathlib.Probability.HasCondDistrib
 public import Mathlib.Probability.Independence.Integration
 public import Mathlib.Probability.Kernel.CondDistrib
 
@@ -58,10 +59,8 @@ theorem IndepFun.condDistrib_ae_eq_const (h : IndepFun X Y P)
     [StandardBorelSpace Future] [Nonempty Future]
     (hX : Measurable X) (hY : Measurable Y) :
     condDistrib Y X P =ᵐ[P.map X] Kernel.const Past (P.map Y) := by
-  apply condDistrib_ae_eq_of_measure_eq_compProd
-    hX.aemeasurable hY.aemeasurable
-  rw [h.map_prod_eq_prod_map_map hX.aemeasurable hY.aemeasurable,
-    Measure.compProd_const]
+  exact (_root_.ProbabilityTheory.indepFun_iff_condDistrib_ae_eq_const
+    hX.aemeasurable hY.aemeasurable).mp h
 
 /-- Condition on `X` and integrate an independent input `Y` against its
 unconditional law. -/

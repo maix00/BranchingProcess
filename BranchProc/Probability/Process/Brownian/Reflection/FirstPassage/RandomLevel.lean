@@ -73,7 +73,8 @@ theorem IsBrownianReal.measure_randomLevelFirstPassage_eq_zero
       descendingHittingTime p.2 (level p.1)) := by
     exact measurable_firstPassageBelow_pair.comp
       (measurable_snd.prodMk
-        ((measurable_subtype_coe.comp (hlevel.comp measurable_fst)).neg))
+        (((measurable_coe_nnreal_real.comp
+          (hlevel.comp measurable_fst))).neg))
   have htargetMeas : Measurable
       (fun p : C(ℝ≥0, ℝ) × C(ℝ≥0, ℝ) =>
         (target p.1 : WithTop ℝ≥0)) := by

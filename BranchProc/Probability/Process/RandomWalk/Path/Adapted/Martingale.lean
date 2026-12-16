@@ -86,7 +86,7 @@ theorem martingale_partialSumProcess
     exact Finset.stronglyMeasurable_sum (Finset.range (n + 1)) fun k hk =>
       (Filtration.stronglyAdapted_natural hstrong k).mono
         (ℱ.mono (Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)))
-  refine ⟨hadapt, fun i j hij => ?_⟩
+  refine ⟨hadapt, fun {i j} hij => ?_⟩
   rw [show partialSumProcess increment j =
       ∑ k ∈ Finset.range (j + 1), increment k by
     funext ω

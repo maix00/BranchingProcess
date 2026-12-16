@@ -265,7 +265,8 @@ theorem IsStableLevyProcess.measure_linearTube_pos
       rw [abs_lt]
       exact ⟨hend.1, hend.2⟩
     have hpathCadlag : IsCadlag (fun t : ℝ≥0 => B t ω - slope * (t : ℝ)) := by
-      exact hcadlag.sub (continuous_const.mul continuous_subtype_val).isCadlag
+      have hlinear : Continuous (fun t : ℝ≥0 => slope * (t : ℝ)) := by fun_prop
+      exact hcadlag.sub hlinear.isCadlag
     apply (mem_fullSegmentCorridorEvent_iff_rational
       (fun t ω => B t ω - slope * (t : ℝ)) 0 1 (-width) width ω hpathCadlag).2
     refine ⟨width / 4, by dsimp [δ] at *; linarith, fun q => ?_⟩

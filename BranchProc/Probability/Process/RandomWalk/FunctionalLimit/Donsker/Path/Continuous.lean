@@ -142,6 +142,6 @@ theorem tendstoInDistribution_normalizedLinearContinuousPath_brownian
     (measurable_continuousunitIntervalPath B hcontinuous hmeasurable).aemeasurable,
     ?_⟩
   simpa only [pathLaw, brownianLaw, normalizedLinearPathLaw,
-    ProbabilityMeasure.coe_mk] using hpathLaw
+    ProbabilityMeasure.coe_mk, Measure.toProbabilityMeasure] using hpathLaw
 
 end ProbabilityTheory.RandomWalk

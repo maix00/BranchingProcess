@@ -88,7 +88,7 @@ theorem speed_eq_sInf_normalizedMaximumMean {N : ℕ} (hN : 0 < N)
   let u : ℕ → ℝ := fun n => ∫ ω, M n ω ∂P
   have hUI := uniformIntegrable_normalized_repairedInfiniteOffspringRun hN μ hb hne hordered hslot ⟨N-1,by omega⟩
   have hnormint (n : ℕ) : Integrable (fun ω => (n : ℝ)⁻¹ * M n ω) P :=
-    (hUI.memLp n).integrable (by norm_num)
+    (hUI.memLp one_ne_zero n).integrable (by norm_num)
   have hint (n : ℕ) : Integrable (M n) P := by
     by_cases hn : n = 0
     · subst n; simp [M,measurableRepairedInfiniteOffspringRun]
@@ -150,7 +150,7 @@ theorem speed_eq_sSup_normalizedMinimumMean {N : ℕ} (hN : 0 < N)
   have hUI := uniformIntegrable_normalized_repairedInfiniteOffspringRun hN μ hb hne hordered hslot ⟨0,hN⟩
   have hmean : Tendsto u atTop (𝓝 v) := by
     have h := tendsto_integral_of_L1' (μ := generationEnvironmentLaw μ N) (fun _ => v)
-      (Eventually.of_forall fun n => (hUI.memLp n).integrable (by norm_num)) hL1
+      (Eventually.of_forall fun n => (hUI.memLp one_ne_zero n).integrable (by norm_num)) hL1
     simpa only [u,integral_const_mul,integral_const,probReal_univ,one_smul,div_eq_inv_mul] using h
   have hneg : Tendsto (fun n : ℕ => eLpNorm (fun ω => (n : ℝ)⁻¹ *
       repairedInfiniteSelectionSubadditiveArray hN ω 0 n - (-v)) 1

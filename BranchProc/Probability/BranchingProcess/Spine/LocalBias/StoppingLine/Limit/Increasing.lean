@@ -99,9 +99,11 @@ private lemma limit_integrable
     (ht : ∀ᵐ x ∂P, Tendsto (fun n => X n x) atTop (𝓝 (u x))) : Integrable u P := by
   have hm := aestronglyMeasurable_of_tendsto_ae atTop
     (fun n => (hi n).aestronglyMeasurable) ht
-  exact memLp_one_iff_integrable.mp (lt_of_le_of_lt
+  apply memLp_one_iff_integrable.mp
+  rw [memLp_iff_eLpNorm_of_pos (by simp)]
+  exact lt_of_le_of_lt
     (Lp.eLpNorm_le_of_ae_tendsto (Eventually.of_forall hb)
-      (fun n => (hi n).aestronglyMeasurable) hm ht) ENNReal.one_lt_top)
+      (fun n => (hi n).aestronglyMeasurable) hm ht) ENNReal.one_lt_top
 
 /-- Biggins–Kyprianou (2004), Theorem 6.1, for general admissible local bias.
 Simple optionality, mean preservation and fixed-generation approximation are

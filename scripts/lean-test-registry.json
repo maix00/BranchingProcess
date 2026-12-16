@@ -1524,6 +1524,14 @@
         "BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Drawdown.iidSequenceLaw_measure_noLargeDropEndpointBelowEvent_eq_map_div"
       ]
     },
+    "BranchingProcessTest/Probability/Process/HittingTimeBoundaries.lean": {
+      "category": "required",
+      "declarations": [
+        "BranchProc.ProbabilityTheory.firstPassageLE_eq_sInf",
+        "BranchProc.ProbabilityTheory.timeGridCeiling_eq_last_of_not_le",
+        "BranchProc.ProbabilityTheory.IndepFun.condDistrib_ae_eq_const"
+      ]
+    },
     "BranchingProcessTest/Probability/Process/Levy/StableAttraction.lean": {
       "category": "required",
       "declarations": [
