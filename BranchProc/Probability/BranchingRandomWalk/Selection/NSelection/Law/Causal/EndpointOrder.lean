@@ -175,7 +175,7 @@ theorem RootIndexed.measure_selectedPopulationEndpointAtLeast_relabel
   have hcover : Finset.univ.image roots = RootIndexed.selectedPopulationTotalized
       N (Finset.univ.image f) initial id id 0 field := by
     ext p
-    simp [RootIndexed.selectedPopulationTotalized, RootIndexed.mem_initialPopulation_iff,
+    simp [RootIndexed.selectedPopulationTotalized_zero, RootIndexed.selectedPopulationTotalized_succ, RootIndexed.mem_initialPopulation_iff,
       Finset.mem_image, roots, eq_comm]
   have hinit : RootIndexed.subtreeInitialPosition initial id field roots = initial ∘ f := by
     funext i

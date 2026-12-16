@@ -16,6 +16,9 @@ variable {E : Type*} [MeasurableSpace E]
   (L : BranchProc.ProbabilityTheory.BranchingRandomWalk.StepLaw Bool ℕ E)
   [MeasureTheory.IsProbabilityMeasure L.raw]
 #check BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_speeds_with_rawClock_limit L (α := 1)
+-- The non-Gaussian finite-mean index uses the same public speed theorem;
+-- no extra derivative, finite variance or terminal-modulus input is exposed.
+#check BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_speeds_with_rawClock_limit L (α := (3/2 : ℝ))
 end
 
 #print axioms BranchProc.ProbabilityTheory.StableScaleTime.exists_eventually_le_square
@@ -30,6 +33,7 @@ end
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.noCrossing
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.measurableSet_noCrossing
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_stretchedExponential_noCrossing_bound
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_stretchedExponential_noCrossing_bound_any_deadline
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_polynomial_selected_endpoint_bound
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_speeds_with_lower_rawClock_rate
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.exists_speeds_with_upper_rawClock_rate

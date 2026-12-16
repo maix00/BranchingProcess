@@ -67,6 +67,74 @@ open _root_.BranchProc.Combinatorics.Selection.NSelection
 /-- Matching an arbitrary causal branching population with finite slices against the
 concrete first-`N` population is measurable and preserves the latter's
 product step-field law. -/
+theorem RootIndexed.rankInstalledField_causalPopulationWithCapacity_measurable_law
+    {Root α Mark Position Value : Type*}
+    [MeasurableSpace (RootIndexed.TreeNode Root α)]
+    [Countable (RootIndexed.TreeNode Root α)]
+    [MeasurableSpace Mark] [MeasurableSpace Position]
+    [AddCommMonoid Position] [MeasurableAdd₂ Position]
+    [MeasurableSpace Value] [TopologicalSpace Value]
+    [OpensMeasurableSpace Value] [LinearOrder Value]
+    [SecondCountableTopology Value] [OrderClosedTopology Value]
+    [MeasurableEq Value]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    (μ : Measure (Step α Mark)) [IsProbabilityMeasure μ]
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (hd : Measurable d)
+    (φ : Position → Value) (hφ : Measurable φ)
+    (selectedBRWPopulation : RootIndexed.CausalPopulation
+      (RootIndexed.StepField (Root ⊕ Root) α Mark) Root α Mark
+      (RootIndexed.stepFiltration
+        (Root := Root ⊕ Root) (α := α) (X := Mark))
+      RootIndexed.StepField.left)
+    (hselectedBRWPopulationFiniteSlices : selectedBRWPopulation.FiniteSlices) :
+    let selectedBRWPopulationFinset := hselectedBRWPopulationFiniteSlices.toFinset
+    let selectedBRWPopulationOrderKey := fun k
+        (field : RootIndexed.StepField (Root ⊕ Root) α Mark) =>
+      RootIndexed.observedPositionAtGeneration initial d φ k
+        (field.reindex Sum.inl)
+    let nSelectedBRWPopulationOrderKey := fun k
+        (_ : RootIndexed.StepField (Root ⊕ Root) α Mark)
+        (field : RootIndexed.StepField Root α Mark) =>
+      RootIndexed.observedPositionAtGeneration initial d φ k field
+    let nSelectedBRWPopulation := fun k
+        (_ : RootIndexed.StepField (Root ⊕ Root) α Mark)
+        (field : RootIndexed.StepField Root α Mark) =>
+      RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initial d φ k field
+    ∀ n, Measurable
+        (RootIndexed.rankInstalledField selectedBRWPopulationOrderKey nSelectedBRWPopulationOrderKey selectedBRWPopulationFinset nSelectedBRWPopulation
+          RootIndexed.StepField.left RootIndexed.StepField.right n) ∧
+      (RootIndexed.stepFieldLaw (Root := Root ⊕ Root) μ).map
+          (RootIndexed.rankInstalledField selectedBRWPopulationOrderKey nSelectedBRWPopulationOrderKey selectedBRWPopulationFinset nSelectedBRWPopulation
+            RootIndexed.StepField.left RootIndexed.StepField.right n) =
+        RootIndexed.stepFieldLaw (Root := Root) μ := by
+  dsimp only
+  let selectedBRWPopulationFinset := hselectedBRWPopulationFiniteSlices.toFinset
+  let selectedBRWPopulationOrderKey := fun k
+      (field : RootIndexed.StepField (Root ⊕ Root) α Mark) =>
+    RootIndexed.observedPositionAtGeneration initial d φ k
+      (field.reindex Sum.inl)
+  apply RootIndexed.rankInstalledField_totalizedSelectedPopulationWithCapacity_measurable_law
+    μ capacity roots initial d hd
+    φ hφ selectedBRWPopulationOrderKey selectedBRWPopulationFinset
+  · intro k field p hp
+    exact selectedBRWPopulation.depth k field p ((hselectedBRWPopulationFiniteSlices.mem_toFinset k field p).mp hp)
+  · intro k s
+    exact (hselectedBRWPopulationFiniteSlices.measurable_toFinset k) (measurableSet_singleton s)
+  · intro k
+    exact Set.to_countable _
+  · intro k p q
+    let _ : MeasurableSpace
+        (RootIndexed.StepField (Root ⊕ Root) α Mark) :=
+      RootIndexed.stepFiltration
+        (Root := Root ⊕ Root) (α := α) (X := Mark) k
+    apply measurable_valueKey_lt
+    intro r
+    exact hφ.comp ((RootIndexed.positionAtGeneration_measurable
+      initial d hd k r.1 r.2).comp
+      (RootIndexed.StepField.reindex_filtration_measurable Sum.inl k))
+
+/-- Fixed-capacity specialization. -/
 theorem RootIndexed.rankInstalledField_causalPopulation_measurable_law
     {Root α Mark Position Value : Type*}
     [MeasurableSpace (RootIndexed.TreeNode Root α)]
@@ -107,32 +175,9 @@ theorem RootIndexed.rankInstalledField_causalPopulation_measurable_law
       (RootIndexed.stepFieldLaw (Root := Root ⊕ Root) μ).map
           (RootIndexed.rankInstalledField selectedBRWPopulationOrderKey nSelectedBRWPopulationOrderKey selectedBRWPopulationFinset nSelectedBRWPopulation
             RootIndexed.StepField.left RootIndexed.StepField.right n) =
-        RootIndexed.stepFieldLaw (Root := Root) μ := by
-  dsimp only
-  let selectedBRWPopulationFinset := hselectedBRWPopulationFiniteSlices.toFinset
-  let selectedBRWPopulationOrderKey := fun k
-      (field : RootIndexed.StepField (Root ⊕ Root) α Mark) =>
-    RootIndexed.observedPositionAtGeneration initial d φ k
-      (field.reindex Sum.inl)
-  apply RootIndexed.rankInstalledField_totalizedSelectedPopulation_measurable_law
-    μ N roots initial d hd
-    φ hφ selectedBRWPopulationOrderKey selectedBRWPopulationFinset
-  · intro k field p hp
-    exact selectedBRWPopulation.depth k field p ((hselectedBRWPopulationFiniteSlices.mem_toFinset k field p).mp hp)
-  · intro k s
-    exact (hselectedBRWPopulationFiniteSlices.measurable_toFinset k) (measurableSet_singleton s)
-  · intro k
-    exact Set.to_countable _
-  · intro k p q
-    let _ : MeasurableSpace
-        (RootIndexed.StepField (Root ⊕ Root) α Mark) :=
-      RootIndexed.stepFiltration
-        (Root := Root ⊕ Root) (α := α) (X := Mark) k
-    apply measurable_valueKey_lt
-    intro r
-    exact hφ.comp ((RootIndexed.positionAtGeneration_measurable
-      initial d hd k r.1 r.2).comp
-      (RootIndexed.StepField.reindex_filtration_measurable Sum.inl k))
+        RootIndexed.stepFieldLaw (Root := Root) μ :=
+  RootIndexed.rankInstalledField_causalPopulationWithCapacity_measurable_law μ (fun _ => N) roots initial d hd φ hφ
+    selectedBRWPopulation hselectedBRWPopulationFiniteSlices
 
 /-- A capacity-bounded causal population on the left pre-sampled field is
 pathwise dominated by first-`N` selection on the recursively coupled field.

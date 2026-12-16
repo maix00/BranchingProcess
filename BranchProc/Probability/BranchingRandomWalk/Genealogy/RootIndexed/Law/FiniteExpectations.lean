@@ -22,6 +22,8 @@ observables:
 
 ## Public declarations
 
+- `RootIndexed.measure_rootUnion_and_countOverload_le`: union bound for root-local bad events and overloads of sums of nonnegative observables.
+
 - `RootIndexed.lintegral_root_observable μ r g hg`:
   $\int^- g(\mathrm{field}(r))\,d\nu_{Root}(\mathrm{field})=
   \int^- g(\mathrm{tree})\,d\nu_1(\mathrm{tree})$.
@@ -49,6 +51,7 @@ namespace ProbabilityTheory.BranchingRandomWalk
 open _root_.ProbabilityTheory
 
 open _root_.BranchProc.Combinatorics.Branching
+open _root_.BranchProc.ProbabilityTheory.BranchingProcess (offspringFieldLaw)
 
 /-- A measurable observable of one root has the same expectation on the joint
 root-indexed space as on the single-root step-field law. -/
@@ -94,5 +97,38 @@ theorem RootIndexed.lintegral_finset_root_observable
   rw [RootIndexed.lintegral_finset_root_observables μ A (fun _ => g)
     (fun _ _ => hg)]
   simp
+
+theorem RootIndexed.measure_rootUnion_and_countOverload_le
+    {ι X : Type*} [MeasurableSpace X]
+    (μ : Measure (Step ι X)) [IsProbabilityMeasure μ]
+    (m T : ℕ) (bad : Set (BranchProc.Combinatorics.Branching.StepField ι X)) (hbad : MeasurableSet bad)
+    (count : ℕ → BranchProc.Combinatorics.Branching.StepField ι X → ℝ≥0∞) (hcount : ∀ k, Measurable (count k))
+    (cap : ℕ → ℝ≥0∞) (hcap0 : ∀ k, cap k ≠ 0) (hcapTop : ∀ k, cap k ≠ ⊤) :
+    (RootIndexed.stepFieldLaw (Root := Fin m) μ)
+      ((⋃ r : Fin m, {field | field r ∈ bad}) ∪
+        ⋃ k : Fin (T+1), {field | cap k ≤ ∑ r : Fin m, count k (field r)}) ≤
+      (m : ℝ≥0∞) * (offspringFieldLaw μ) bad +
+        ∑ k : Fin (T+1), (m : ℝ≥0∞) *
+          (∫⁻ field, count k field ∂offspringFieldLaw μ) / cap k := by
+  refine (measure_union_le _ _).trans ?_
+  apply add_le_add
+  · refine (measure_iUnion_fintype_le _ _).trans ?_
+    have h (r : Fin m) : (RootIndexed.stepFieldLaw (Root := Fin m) μ) {field | field r ∈ bad} =
+        (offspringFieldLaw μ) bad := by
+      rw [← RootIndexed.stepFieldLaw_root_marginal μ r, Measure.map_apply (measurable_pi_apply r) hbad]
+      rfl
+    simp_rw [h]
+    simp
+  · refine (measure_iUnion_fintype_le _ _).trans ?_
+    apply Finset.sum_le_sum
+    intro k _
+    have hm : Measurable (fun field : Fin m → BranchProc.Combinatorics.Branching.StepField ι X =>
+      ∑ r : Fin m, count k (field r)) :=
+      Finset.measurable_sum _ (fun r _ => (hcount k).comp (measurable_pi_apply r))
+    refine (meas_ge_le_lintegral_div (μ := RootIndexed.stepFieldLaw (Root := Fin m) μ)
+      hm.aemeasurable (hcap0 k) (hcapTop k)).trans ?_
+    rw [RootIndexed.lintegral_finset_root_observable μ Finset.univ (count k) (hcount k)]
+    simp
+
 
 end ProbabilityTheory.BranchingRandomWalk

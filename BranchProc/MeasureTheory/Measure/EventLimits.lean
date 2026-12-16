@@ -98,4 +98,31 @@ theorem eventually_measure_inter_pos_of_tendsto_one
     exact measure_mono (Set.sdiff_subset_compl (B i) (A i))
   exact (not_le_of_gt hεc) ((hB i).trans (hle.trans hi))
 
+/-- If almost every sample eventually avoids measurable events, their measures
+tend to zero. -/
+theorem tendsto_measure_zero_of_ae_eventually_notMem
+    {Ω : Type*} [MeasurableSpace Ω] (Q : Measure Ω) [IsFiniteMeasure Q]
+    (E : ℕ → Set Ω) (hE : ∀ n, MeasurableSet (E n))
+    (h : ∀ᵐ ω ∂Q, ∀ᶠ n : ℕ in atTop, ω ∉ E n) :
+    Tendsto (fun n => Q (E n)) atTop (𝓝 0) := by
+  have hl := BranchProc.MeasureTheory.tendsto_measure_of_ae_tendsto_indicator_of_nullMeasurableSet
+    Q atTop E ∅ (fun n => (hE n).nullMeasurableSet) MeasurableSet.empty.nullMeasurableSet (by
+      filter_upwards [h] with ω hw
+      filter_upwards [hw] with n hn
+      simp [hn])
+  simpa using hl
+
+/-- An eventually valid upper bound by two vanishing terms implies convergence
+to zero of the event measures. -/
+theorem tendsto_measure_shortfall_zero_of_eventually_le
+    {Ω : Type*} [MeasurableSpace Ω] (Q : Measure Ω)
+    (E F : ℕ → Set Ω) (p : ℕ → ENNReal)
+    (hp : Tendsto p atTop (𝓝 0)) (hF : Tendsto (fun n => Q (F n)) atTop (𝓝 0))
+    (h : ∀ᶠ n in atTop, Q (E n) ≤ p n + Q (F n)) :
+    Tendsto (fun n => Q (E n)) atTop (𝓝 0) := by
+  have hs : Tendsto (fun n => p n + Q (F n)) atTop (𝓝 0) := by
+    simpa using hp.add hF
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hs
+    (Eventually.of_forall fun _ => bot_le) h
+
 end MeasureTheory

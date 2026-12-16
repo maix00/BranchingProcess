@@ -113,4 +113,67 @@ theorem RootIndexed.stepFieldLaw_predictableAddress_map_eq
     (by simpa only [Set.image_univ] using hfresh)
   simpa only [Measure.restrict_univ, measure_univ, one_smul] using hi
 
+/-- Reproduction observations chosen predictably from each successive generation
+are independent and have the original reproduction law. -/
+theorem RootIndexed.iIndepFun_predictable_generation_steps
+    {Root α X : Type*} [Countable Root] [Countable α] [MeasurableSpace X]
+    (μ : Measure (Step α X)) [IsProbabilityMeasure μ]
+    (chosen : ℕ → RootIndexed.StepField Root α X → Root × TreeNode α)
+    (hfiber : ∀ n p, MeasurableSet[RootIndexed.stepFiltration (Root := Root) (α := α) (X := X) n]
+      {ω | chosen n ω = p})
+    (hdepth : ∀ n ω, (chosen n ω).2.length = n) :
+    let Y := fun n ω => ω (chosen n ω).1 (chosen n ω).2
+    iIndepFun Y (RootIndexed.stepFieldLaw (Root := Root) μ) ∧
+      ∀ n, (RootIndexed.stepFieldLaw (Root := Root) μ).map (Y n) = μ := by
+  classical
+  dsimp only
+  let Ω := RootIndexed.StepField Root α X
+  let P := RootIndexed.stepFieldLaw (Root := Root) μ
+  let Y := fun n (ω : Ω) => ω (chosen n ω).1 (chosen n ω).2
+  have hY (n : ℕ) : @Measurable Ω (Step α X) (RootIndexed.stepFiltration (Root := Root) (α := α) (X := X) (n+1)) _ (Y n) := by
+    intro B hB
+    let D := {p : Root × TreeNode α // p.2.length = n}
+    have heq : (Y n) ⁻¹' B = ⋃ p : D, {ω | chosen n ω = p.1} ∩ (fun ω : Ω => ω p.1.1 p.1.2) ⁻¹' B := by
+      ext ω
+      simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_inter_iff ]
+      constructor
+      · intro hω
+        exact ⟨⟨chosen n ω,hdepth n ω⟩,rfl,hω⟩
+      · rintro ⟨p,hp,hB'⟩
+        change chosen n ω = p.1 at hp
+        change ω (chosen n ω).1 (chosen n ω).2 ∈ B
+        rw [hp]
+        exact hB'
+    rw [heq]
+    apply MeasurableSet.iUnion
+    intro p
+    exact ((RootIndexed.stepFiltration (Root := Root) (α := α) (X := X)).mono (Nat.le_succ n) _ (hfiber n p.1)).inter
+      (RootIndexed.step_measurable p.1.1 p.1.2 (show p.1.2.length < n+1 by rw [p.2]; omega) hB)
+  have hlaw (n : ℕ) : P.map (Y n) = μ :=
+    RootIndexed.stepFieldLaw_predictableAddress_map_eq μ (chosen n) (hfiber n) (hdepth n) (Set.to_countable _)
+  refine ⟨?_,hlaw⟩
+  apply iIndepFun_of_fresh_filtration P (fun n => RootIndexed.stepFiltration (Root := Root) (α := α) (X := X) n)
+    (fun _ _ h => (RootIndexed.stepFiltration (Root := Root) (α := α) (X := X)).mono h) Y hY
+  intro n A B hA hB
+  let inspected : Set (Root × TreeNode α) := {p | p.2.length < n}
+  have hspace : RootIndexed.stepSpace (X := X) inspected = RootIndexed.stepFiltration (Root := Root) (α := α) (X := X) n :=
+    (RootIndexed.stepGenerationSpace_eq_coordinate_iSup n).symm
+  have hfiber' (p) : MeasurableSet[RootIndexed.stepSpace (X := X) inspected] {ω | chosen n ω = p} := by
+    rw [hspace]; exact hfiber n p
+  have hA' : MeasurableSet[RootIndexed.stepSpace (X := X) inspected] A := by rw [hspace]; exact hA
+  have hf : Disjoint inspected (chosen n '' A) := by
+    refine Set.disjoint_left.mpr ?_
+    rintro p hp ⟨ω,_,rfl⟩
+    have hlt : (chosen n ω).2.length < n := hp
+    rw [hdepth] at hlt
+    exact (lt_irrefl _) hlt
+  have h := RootIndexed.stepFieldLaw_predictableAddress_map_restrict μ inspected (chosen n) (Set.to_countable _) hfiber' A hA' hf
+  have hYm : Measurable (Y n) := (hY n).mono (RootIndexed.stepFiltration.le (n+1)) le_rfl
+  change (P.restrict A).map (Y n) = P A • μ at h
+  have h1 := congrArg (fun Q : Measure (Step α X) => Q B) h
+  rw [Measure.map_apply hYm hB, Measure.restrict_apply (hYm hB), smul_apply, smul_eq_mul] at h1
+  rw [Set.inter_comm] at h1
+  rw [← Measure.map_apply hYm hB, hlaw n]
+  exact h1
+
 end BranchProc.ProbabilityTheory.BranchingRandomWalk

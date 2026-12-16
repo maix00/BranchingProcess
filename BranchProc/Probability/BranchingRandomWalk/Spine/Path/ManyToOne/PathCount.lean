@@ -59,6 +59,8 @@ estimate reads
 
 ## Public declarations
 
+- `lintegral_closedCorridorCount_le_exp_mul_prefix`: first moment of all paths in a closed corridor with reciprocal terminal weight.
+
 * `BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.pathGeneration_ne_zero_iff_hasPathHistoryIn`
   identifies the positive count event with existence of a surviving path.
 * `BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.measure_hasPathHistoryIn_ge_of_pathGeneration_moments`
@@ -258,6 +260,28 @@ theorem lintegral_pathGeneration_le_exp_mul_spineProbability
       rw [lintegral_const_mul _ (measurable_const.indicator hspineEvent)]
       rw [lintegral_indicator_const hspineEvent]
       simp
+
+
+theorem lintegral_closedCorridorCount_le_exp_mul_prefix
+    {ι X : Type*} [Countable ι] [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ι X)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ) (k : ℕ)
+    (initial : ℝ) (lower upper : ℕ → ℝ) :
+    (∫⁻ ω, pathGeneration φ k
+        ({p : Fin (k+1) → ℝ | ∀ j : Fin (k+1), lower j ≤ p j ∧ p j ≤ upper j}.indicator
+        (fun _ => (1 : ℝ≥0∞))) initial ω ∂offspringFieldLaw μ) ≤
+      ENNReal.ofReal (Real.exp (upper k-initial)) *
+        tiltedIncrementFieldLaw φ μ {increment |
+          ∀ j : Fin (k+1), lower j ≤ history k initial increment j ∧
+            history k initial increment j ≤ upper j} := by
+  refine lintegral_pathGeneration_le_exp_mul_spineProbability φ μ hboundary k initial
+    (upper k) _ ?_ ?_
+  · simpa only [Set.ofPred_forall, Set.ofPred_and] using
+      MeasurableSet.iInter fun j : Fin (k+1) =>
+        (measurableSet_le measurable_const (measurable_pi_apply j)).inter
+          (measurableSet_le (measurable_pi_apply j) measurable_const)
+  · intro p hp
+    exact (hp ⟨k, Nat.lt_succ_self k⟩).2
 
 
 end ProbabilityTheory.BranchingRandomWalk.Spine

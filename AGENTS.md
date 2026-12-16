@@ -9,7 +9,8 @@ These are authoritative; this file is an entry point, not a second specification
 3. Compare objects, hypotheses, quantifiers and conclusions before choosing an existing result.
 4. Reuse the most general applicable proof; generalize only for a real mathematical need.
    Preserve displaced reference arguments in Research and state source differences explicitly.
-5. Choose the semantic owner, namespace and public interface before adding modules.
+5. Follow the module conventions for source attribution, AI contribution and Research metadata links.
+   Choose the semantic owner, namespace and public interface before adding modules.
    Keep local helpers private; use `Lemmas/` only for non-reusable proof support.
 6. Compile affected entries and check actual callers and axioms. Run full checks when the
    authoritative verification guide requires them; never report an unfinished check as passed.

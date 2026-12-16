@@ -61,20 +61,20 @@ private lemma lowerFinite_image_iff
 /-- Restart the selected walk from the full population at generation `n`.
 The descendant addresses use the original tie order and retain their
 absolute positions. -/
-theorem RootIndexed.selectedPopulationTotalized_eq_image_subtrees
+theorem RootIndexed.selectedPopulationTotalizedWithCapacity_eq_image_subtrees
     {Root κ α Mark Position Value : Type*} [Fintype κ]
     [LinearOrder (RootIndexed.TreeNode Root α)]
     [LinearOrder (RootIndexed.TreeNode κ α)] [LinearOrder Value] [AddCommMonoid Position]
-    (N : ℕ) (initialRoots : Finset Root) (initial : Root → Position)
+    (capacity : ℕ → ℕ) (initialRoots : Finset Root) (initial : Root → Position)
     (d : Mark → Position) (φ : Position → Value) (ω : RootIndexed.StepField Root α Mark)
     (n : ℕ) (roots : κ → RootIndexed.TreeNode Root α)
     (hdepth : ∀ i, (roots i).2.length = n) (hroots : Function.Injective roots)
     (hcover : Finset.univ.image roots =
-      RootIndexed.selectedPopulationTotalized N initialRoots initial d φ n ω)
+      RootIndexed.selectedPopulationTotalizedWithCapacity capacity initialRoots initial d φ n ω)
     (horder : ∀ p q : RootIndexed.TreeNode κ α, p < q ↔
       ((roots p.1).1, (roots p.1).2 ++ p.2) < ((roots q.1).1, (roots q.1).2 ++ q.2)) :
-    ∀ k : ℕ, RootIndexed.selectedPopulationTotalized N initialRoots initial d φ (n + k) ω =
-      (RootIndexed.selectedPopulationTotalized N Finset.univ
+    ∀ k : ℕ, RootIndexed.selectedPopulationTotalizedWithCapacity capacity initialRoots initial d φ (n + k) ω =
+      (RootIndexed.selectedPopulationTotalizedWithCapacity (fun j => capacity (n+j)) Finset.univ
         (RootIndexed.subtreeInitialPosition initial d ω roots) d φ k
         (RootIndexed.subtreeStepFieldVector roots ω)).image
         (fun p => ((roots p.1).1, (roots p.1).2 ++ p.2)) := by
@@ -84,16 +84,16 @@ theorem RootIndexed.selectedPopulationTotalized_eq_image_subtrees
     Combinatorics.UlamHarris.RootIndexed.appendAddresses_injective roots hdepth hroots
   let localPosition := RootIndexed.subtreeInitialPosition initial d ω roots
   let subtrees := RootIndexed.subtreeStepFieldVector roots ω
-  let original := fun k => RootIndexed.selectedPopulationTotalized N initialRoots initial d φ k ω
+  let original := fun k => RootIndexed.selectedPopulationTotalizedWithCapacity capacity initialRoots initial d φ k ω
   let restarted := fun k =>
-    RootIndexed.selectedPopulationTotalized N Finset.univ localPosition d φ k subtrees
+    RootIndexed.selectedPopulationTotalizedWithCapacity (fun j => capacity (n+j)) Finset.univ localPosition d φ k subtrees
   change ∀ k, original (n + k) = (restarted k).image embed
   intro k
   induction k with
   | zero =>
     rw [Nat.add_zero, ← show Finset.univ.image roots = original n from hcover]
     ext p
-    simp [restarted, RootIndexed.selectedPopulationTotalized, RootIndexed.mem_initialPopulation_iff,
+    simp [restarted, RootIndexed.selectedPopulationTotalizedWithCapacity, RootIndexed.mem_initialPopulation_iff,
       Finset.mem_image, embed]
   | succ k ih =>
     let C := Combinatorics.Branching.Population.childrenAtGeneration k (restarted k) subtrees
@@ -113,7 +113,7 @@ theorem RootIndexed.selectedPopulationTotalized_eq_image_subtrees
           (Combinatorics.Branching.Population.mem_childrenAtGeneration_iff _ _ _ _).mp hq
         rw [ih] at ha
         obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp ha
-        have hpdepth := RootIndexed.selectedPopulationTotalized_depth N Finset.univ localPosition
+        have hpdepth := RootIndexed.selectedPopulationTotalizedWithCapacity_depth (fun j => capacity (n+j)) Finset.univ localPosition
           d φ k subtrees p hp
         refine ⟨Combinatorics.UlamHarris.RootIndexed.childAddress p j, ?_, ?_⟩
         · exact (Combinatorics.Branching.Population.mem_childrenAtGeneration_iff _ _ _ _).mpr
@@ -142,11 +142,11 @@ theorem RootIndexed.selectedPopulationTotalized_eq_image_subtrees
       exact lowerFinite_image_iff embed hinj C key originalKey
         (fun p hp q hq => by simpa only [not_lt] using (not_congr (hlt q hq p hp)))
     by_cases hgood : IsLowerFiniteBy key C
-    · have hlocal : IsFirstNBy N key C (restarted (k + 1)) :=
-        RootIndexed.selectedPopulationTotalized_succ_spec N Finset.univ localPosition
+    · have hlocal : IsFirstNBy (capacity (n+k+1)) key C (restarted (k + 1)) :=
+        RootIndexed.selectedPopulationTotalizedWithCapacity_succ_spec (fun j => capacity (n+j)) Finset.univ localPosition
           d φ k subtrees hgood
-      have hglobal : IsFirstNBy N originalKey D (original (n + k + 1)) :=
-        RootIndexed.selectedPopulationTotalized_succ_spec N initialRoots initial d φ (n + k)
+      have hglobal : IsFirstNBy (capacity (n+k+1)) originalKey D (original (n + k + 1)) :=
+        RootIndexed.selectedPopulationTotalizedWithCapacity_succ_spec capacity initialRoots initial d φ (n + k)
           ω (hfinite.mpr hgood)
       -- Extend key agreement off the candidate set, where the selector never reads it.
       let extended := fun p => originalKey (embed p)
@@ -156,37 +156,60 @@ theorem RootIndexed.selectedPopulationTotalized_eq_image_subtrees
             valueKey originalKey (embed p) < valueKey originalKey (embed q) := by
         simp only [valueKey, extended, Prod.Lex.lt_iff, ofLex_toLex]
         rw [show p < q ↔ embed p < embed q from horder p q]
-      have himage := IsFirstNBy.image N embed hinj extended originalKey horderKey C _ hlocal'
+      have himage := IsFirstNBy.image (capacity (n+k+1)) embed hinj extended originalKey horderKey C _ hlocal'
       rw [hchildren] at himage
       exact hglobal.unique himage
     · have hglobal : ¬ IsLowerFiniteBy originalKey D := fun h => hgood (hfinite.mp h)
-      have hl := selectFirstNFromSetTotalized_empty_of_not_lowerFinite N
+      have hl := selectFirstNFromSetTotalized_empty_of_not_lowerFinite (capacity (n+k+1))
         (RootIndexed.observedPositionAtGeneration localPosition d φ (k + 1))
         (fun field => Combinatorics.Branching.Population.childrenAtGeneration k
-          (RootIndexed.selectedPopulationTotalized N Finset.univ localPosition d φ k field) field)
+          (RootIndexed.selectedPopulationTotalizedWithCapacity (fun j => capacity (n+j)) Finset.univ localPosition d φ k field) field)
         subtrees hgood
-      have hg := selectFirstNFromSetTotalized_empty_of_not_lowerFinite N
+      have hg := selectFirstNFromSetTotalized_empty_of_not_lowerFinite (capacity (n+k+1))
         (RootIndexed.observedPositionAtGeneration initial d φ (n + k + 1))
         (fun field => Combinatorics.Branching.Population.childrenAtGeneration (n + k)
-          (RootIndexed.selectedPopulationTotalized N initialRoots initial d φ (n + k) field) field)
+          (RootIndexed.selectedPopulationTotalizedWithCapacity capacity initialRoots initial d φ (n + k) field) field)
         ω hglobal
       change original (n + k + 1) = (restarted (k + 1)).image embed
       have heq₁ : original (n + k + 1) = ∅ := hg
       have heq₂ : restarted (k + 1) = ∅ := hl
       simp [heq₁, heq₂]
 
-/-- Common spatial translation preserves the first-`N` genealogy. -/
-theorem RootIndexed.selectedPopulationTotalized_add_initial
+
+
+/-- Constant-capacity specialization of the shifted continuation identity. -/
+theorem RootIndexed.selectedPopulationTotalized_eq_image_subtrees
+    {Root κ α Mark Position Value : Type*} [Fintype κ]
+    [LinearOrder (RootIndexed.TreeNode Root α)]
+    [LinearOrder (RootIndexed.TreeNode κ α)] [LinearOrder Value] [AddCommMonoid Position]
+    (N : ℕ) (initialRoots : Finset Root) (initial : Root → Position)
+    (d : Mark → Position) (φ : Position → Value) (ω : RootIndexed.StepField Root α Mark)
+    (n : ℕ) (roots : κ → RootIndexed.TreeNode Root α)
+    (hdepth : ∀ i, (roots i).2.length = n) (hroots : Function.Injective roots)
+    (hcover : Finset.univ.image roots =
+      RootIndexed.selectedPopulationTotalized N initialRoots initial d φ n ω)
+    (horder : ∀ p q : RootIndexed.TreeNode κ α, p < q ↔
+      ((roots p.1).1, (roots p.1).2 ++ p.2) < ((roots q.1).1, (roots q.1).2 ++ q.2)) :
+    ∀ k : ℕ, RootIndexed.selectedPopulationTotalized N initialRoots initial d φ (n + k) ω =
+      (RootIndexed.selectedPopulationTotalized N Finset.univ
+        (RootIndexed.subtreeInitialPosition initial d ω roots) d φ k
+        (RootIndexed.subtreeStepFieldVector roots ω)).image
+        (fun p => ((roots p.1).1, (roots p.1).2 ++ p.2)) := by
+  exact RootIndexed.selectedPopulationTotalizedWithCapacity_eq_image_subtrees
+    (fun _ => N) initialRoots initial d φ ω n roots hdepth hroots hcover horder
+
+/-- Common spatial translation preserves a variable-capacity selected genealogy. -/
+theorem RootIndexed.selectedPopulationTotalizedWithCapacity_add_initial
     {Root α Mark : Type*} [LinearOrder (RootIndexed.TreeNode Root α)]
-    (N : ℕ) (roots : Finset Root) (initial : Root → ℝ)
+    (capacity : ℕ → ℕ) (roots : Finset Root) (initial : Root → ℝ)
     (d : Mark → ℝ) (ω : RootIndexed.StepField Root α Mark) (c : ℝ) :
-    ∀ k, RootIndexed.selectedPopulationTotalized N roots (fun r => initial r + c) d id k ω =
-      RootIndexed.selectedPopulationTotalized N roots initial d id k ω := by
+    ∀ k, RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots (fun r => initial r + c) d id k ω =
+      RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initial d id k ω := by
   intro k
   induction k with
   | zero => rfl
   | succ k ih =>
-    let parents := RootIndexed.selectedPopulationTotalized N roots initial d id k ω
+    let parents := RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initial d id k ω
     let C := Combinatorics.Branching.Population.childrenAtGeneration k parents ω
     let key := RootIndexed.observedPositionAtGeneration initial d id (k + 1) ω
     let shifted := RootIndexed.observedPositionAtGeneration (fun r => initial r + c) d id (k + 1) ω
@@ -207,32 +230,41 @@ theorem RootIndexed.selectedPopulationTotalized_add_initial
               valueKey shifted r = valueKey translated r := by simp [valueKey, hkey r hr]
           simpa only [id_eq, not_lt, heq p hp, heq q hq] using not_congr (hlt q p))
     have hC : Combinatorics.Branching.Population.childrenAtGeneration k
-        (RootIndexed.selectedPopulationTotalized N roots (fun r => initial r + c) d id k ω) ω = C :=
+        (RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots (fun r => initial r + c) d id k ω) ω = C :=
       congrArg (fun pop => Combinatorics.Branching.Population.childrenAtGeneration k pop ω) ih
     by_cases hgood : IsLowerFiniteBy key C
-    · have hplain := RootIndexed.selectedPopulationTotalized_succ_spec N roots initial d id k ω hgood
-      have hshifted := RootIndexed.selectedPopulationTotalized_succ_spec N roots
+    · have hplain := RootIndexed.selectedPopulationTotalizedWithCapacity_succ_spec capacity roots initial d id k ω hgood
+      have hshifted := RootIndexed.selectedPopulationTotalizedWithCapacity_succ_spec capacity roots
         (fun r => initial r + c) d id k ω
         (show IsLowerFiniteBy shifted _ from hC.symm ▸ hfinite.mpr hgood)
       rw [hC] at hshifted
-      have hsame := IsFirstNBy.image N id Function.injective_id key translated hlt C _ hplain
-      have hsame' : IsFirstNBy N translated C
-          (RootIndexed.selectedPopulationTotalized N roots initial d id (k + 1) ω) := by
+      have hsame := IsFirstNBy.image (capacity (k+1)) id Function.injective_id key translated hlt C _ hplain
+      have hsame' : IsFirstNBy (capacity (k+1)) translated C
+          (RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initial d id (k + 1) ω) := by
         simpa using hsame
       exact hshifted.unique (hsame'.congr_value fun p hp => (hkey p hp).symm)
     · have hshift : ¬ IsLowerFiniteBy shifted C := fun h => hgood (hfinite.mp h)
-      have hnil₁ := selectFirstNFromSetTotalized_empty_of_not_lowerFinite N
+      have hnil₁ := selectFirstNFromSetTotalized_empty_of_not_lowerFinite (capacity (k+1))
         (RootIndexed.observedPositionAtGeneration (fun r => initial r + c) d id (k + 1))
         (fun field => Combinatorics.Branching.Population.childrenAtGeneration k
-          (RootIndexed.selectedPopulationTotalized N roots (fun r => initial r + c) d id k field)
+          (RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots (fun r => initial r + c) d id k field)
           field)
         ω (show ¬ IsLowerFiniteBy shifted _ from hC.symm ▸ hshift)
-      have hnil₂ := selectFirstNFromSetTotalized_empty_of_not_lowerFinite N
+      have hnil₂ := selectFirstNFromSetTotalized_empty_of_not_lowerFinite (capacity (k+1))
         (RootIndexed.observedPositionAtGeneration initial d id (k + 1))
         (fun field => Combinatorics.Branching.Population.childrenAtGeneration k
-          (RootIndexed.selectedPopulationTotalized N roots initial d id k field) field)
+          (RootIndexed.selectedPopulationTotalizedWithCapacity capacity roots initial d id k field) field)
         ω hgood
       exact hnil₁.trans hnil₂.symm
+
+/-- Common spatial translation preserves the first-`N` genealogy. -/
+theorem RootIndexed.selectedPopulationTotalized_add_initial
+    {Root α Mark : Type*} [LinearOrder (RootIndexed.TreeNode Root α)]
+    (N : ℕ) (roots : Finset Root) (initial : Root → ℝ)
+    (d : Mark → ℝ) (ω : RootIndexed.StepField Root α Mark) (c : ℝ) :
+    ∀ k, RootIndexed.selectedPopulationTotalized N roots (fun r => initial r + c) d id k ω =
+      RootIndexed.selectedPopulationTotalized N roots initial d id k ω :=
+  RootIndexed.selectedPopulationTotalizedWithCapacity_add_initial (fun _ => N) roots initial d ω c
 
 end ProbabilityTheory.BranchingRandomWalk
 

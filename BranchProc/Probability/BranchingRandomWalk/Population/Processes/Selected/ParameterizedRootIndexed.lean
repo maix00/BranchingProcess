@@ -140,14 +140,14 @@ private lemma measurable_childrenAtGenerationWithParameter
 
 /-- The totalized selected population is measurable jointly in its initial
 position vector and the pre-sampled field, at every finite generation. -/
-theorem measurable_selectedPopulationTotalized_withInitialPosition
-    {Root α : Type*} (N : ℕ) (roots : Finset Root)
+theorem measurable_selectedPopulationTotalizedWithCapacity_withInitialPosition
+    {Root α : Type*} (C : ℕ → ℕ) (roots : Finset Root)
     [MeasurableSpace (RootIndexed.TreeNode Root α)]
     [Countable (RootIndexed.TreeNode Root α)]
     [DecidableEq (RootIndexed.TreeNode Root α)]
     [treeOrder : LinearOrder (RootIndexed.TreeNode Root α)] :
     ∀ n, Measurable (fun sample : (Root → ℝ) × RootIndexed.StepField Root α ℝ =>
-      RootIndexed.selectedPopulationTotalized N roots sample.1 id id n sample.2) := by
+      RootIndexed.selectedPopulationTotalizedWithCapacity C roots sample.1 id id n sample.2) := by
   letI : LinearOrder (RootIndexed.TreeNode Root α) := treeOrder
   letI : Preorder (RootIndexed.TreeNode Root α) := treeOrder.toPreorder
   intro n
@@ -155,7 +155,7 @@ theorem measurable_selectedPopulationTotalized_withInitialPosition
   | zero => exact measurable_const
   | succ n ih =>
       let parents := fun sample : (Root → ℝ) × RootIndexed.StepField Root α ℝ =>
-        RootIndexed.selectedPopulationTotalized N roots sample.1 id id n sample.2
+        RootIndexed.selectedPopulationTotalizedWithCapacity C roots sample.1 id id n sample.2
       have hchildren := measurable_childrenAtGenerationWithParameter
         n parents ih
       let value : ((Root → ℝ) × RootIndexed.StepField Root α ℝ) →
@@ -176,18 +176,30 @@ theorem measurable_selectedPopulationTotalized_withInitialPosition
         @Combinatorics.Selection.NSelection.measurable_selectFirstNFromSetTotalized
         ((Root → ℝ) × RootIndexed.StepField Root α ℝ)
         (RootIndexed.TreeNode Root α) ℝ inferInstance inferInstance
-        treeOrder inferInstance N value
+        treeOrder inferInstance (C (n+1)) value
         (fun x => Combinatorics.Branching.Population.childrenAtGeneration n (parents x) x.2)
         hchildren hkey
       change Measurable (fun p :
         (Root → ℝ) × RootIndexed.StepField Root α ℝ =>
-        Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized N
+        Combinatorics.Selection.NSelection.selectFirstNFromSetTotalized (C (n+1))
           (fun p => RootIndexed.observedPositionAtGeneration p.1 id id
             (n + 1) p.2)
           (fun p => Combinatorics.Branching.Population.childrenAtGeneration n
-            (RootIndexed.selectedPopulationTotalized N roots
+            (RootIndexed.selectedPopulationTotalizedWithCapacity C roots
               p.1 id id n p.2) p.2) p)
       exact hselected
+
+/-- The totalized selected population is measurable jointly in its initial
+position vector and the pre-sampled field, at every finite generation. -/
+theorem measurable_selectedPopulationTotalized_withInitialPosition
+    {Root α : Type*} (N : ℕ) (roots : Finset Root)
+    [MeasurableSpace (RootIndexed.TreeNode Root α)]
+    [Countable (RootIndexed.TreeNode Root α)]
+    [DecidableEq (RootIndexed.TreeNode Root α)]
+    [treeOrder : LinearOrder (RootIndexed.TreeNode Root α)] :
+    ∀ n, Measurable (fun sample : (Root → ℝ) × RootIndexed.StepField Root α ℝ =>
+      RootIndexed.selectedPopulationTotalized N roots sample.1 id id n sample.2) :=
+  measurable_selectedPopulationTotalizedWithCapacity_withInitialPosition (fun _ => N) roots
 
 theorem measurable_selectedPopulationWithParameter
     (m N : ℕ)

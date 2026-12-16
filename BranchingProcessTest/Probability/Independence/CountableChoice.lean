@@ -70,3 +70,6 @@ example {X : Type*} [MeasurableSpace X]
 #print axioms BranchProc.ProbabilityTheory.map_countableChoice_restrict_of_indep
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.stepFieldLaw_predictableAddress_map_restrict
 #print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.stepFieldLaw_predictableAddress_map_eq
+
+#print axioms BranchProc.ProbabilityTheory.iIndepFun_of_fresh_filtration
+#print axioms BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.iIndepFun_predictable_generation_steps

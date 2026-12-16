@@ -31,6 +31,9 @@ finite sets:
   when labels are countable, the candidate set is measurable, and all
   pairwise key comparisons are measurable, the totalized first-`N` selector
   is a measurable finite-set-valued map.
+- `BranchProc.Combinatorics.Selection.NSelection.measurable_selectFirstNFromSetTotalized_of_measurable_capacity`:
+  the same conclusion for a measurable natural-number capacity $N(\omega)$,
+  by partitioning the sample space into its capacity fibres.
 -/
 
 open _root_.MeasureTheory
@@ -71,5 +74,31 @@ theorem measurable_selectFirstNFromSetTotalized
   exact hgood.and (hmem.and
     (hfinite.and ((measurable_of_countable (fun k : ℕ => k < N)).comp hncard)))
 
+
+/-- Totalized selection remains measurable for a measurable, sample-dependent capacity. -/
+theorem measurable_selectFirstNFromSetTotalized_of_measurable_capacity
+    [MeasurableSpace Ω]
+    [Countable ι] [LinearOrder ι] [LinearOrder Value]
+    (capacity : Ω → ℕ) (hcapacity : Measurable capacity)
+    (value : Ω → ι → Value) (candidates : Ω → Set ι)
+    (hcandidates : Measurable candidates)
+    (hkey : ∀ p q : ι, Measurable fun ω =>
+      valueKey (value ω) q < valueKey (value ω) p) :
+    Measurable fun ω => selectFirstNFromSetTotalized (capacity ω) value candidates ω := by
+  classical
+  rw [measurable_finset_iff]
+  intro p
+  apply measurableSet_setOfPred.mp
+  rw [show {ω | p ∈ selectFirstNFromSetTotalized (capacity ω) value candidates ω} =
+    ⋃ n : ℕ, {ω | capacity ω = n} ∩
+      {ω | p ∈ selectFirstNFromSetTotalized n value candidates ω} by
+       ext ω
+       simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff]
+       exact ⟨fun h => ⟨capacity ω, rfl, h⟩,
+         fun ⟨n, hn, hp⟩ => hn.symm ▸ hp⟩]
+  exact MeasurableSet.iUnion fun n =>
+    (hcapacity (measurableSet_singleton n)).inter
+      ((measurable_finset_iff.mp
+        (measurable_selectFirstNFromSetTotalized n value candidates hcandidates hkey) p).setOf)
 
 end Combinatorics.Selection.NSelection

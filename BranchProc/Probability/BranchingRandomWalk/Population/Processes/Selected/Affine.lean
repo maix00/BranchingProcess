@@ -50,7 +50,7 @@ theorem selectedPopulationTotalized_affine {Root α Mark : Type*}
   induction n generalizing field with
   | zero => rfl
   | succ n ih =>
-    simp only [selectedPopulationTotalized, ih]
+    simp only [selectedPopulationTotalized_succ, ih]
     apply selectFirstNFromSetTotalized_congr_key
     have hposition (p : RootIndexed.TreeNode Root α)
         (hp : p ∈ Population.childrenAtGeneration n

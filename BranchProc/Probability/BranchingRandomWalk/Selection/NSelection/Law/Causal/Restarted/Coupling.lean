@@ -143,8 +143,7 @@ theorem RootIndexed.restartedRealPositionCoupledInjection_ae
     intro k hk
     rw [RootIndexed.restartedRealPositionNSelectedBRWPopulation_stage_stable
       N roots initialPosition id (hselectedBRWPopulationFiniteSlices.toFinset) k field]
-    simpa [RootIndexed.restartedRealPositionNSelectedBRWField,
-      RootIndexed.restartedRealPositionNSelectedBRWPopulation] using hspecField k
+    exact hspecField k
   exact ⟨RootIndexed.restartedRealPositionCoupledInjectionOfTotalizedSpecs
     N roots initialPosition id selectedBRWPopulation hselectedBRWPopulationFiniteSlices initialInjection n field
     hnSelectedBRWPopulationFirstN hselectedBRWPopulationCapacity⟩
@@ -216,7 +215,8 @@ theorem RootIndexed.restartedRealPositionCoupledInjectionOnRoots_ae
     rw [hselectedBRWInitialSlice]
     simpa [RootIndexed.restartedRealPositionNSelectedBRWPopulation,
       RootIndexed.restartedRealPositionNSelectedBRWField,
-      RootIndexed.selectedPopulationTotalized] using
+      RootIndexed.selectedPopulationTotalizedWithCapacity,
+      RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity] using
       (ProbabilityTheory.BranchingRandomWalk.Coupling.RootIndexed.initialPopulationSliceDominatingMap_of_subset
         id id initialPosition roots roots (by intro r hr; exact hr)
         (RootIndexed.StepField.left field) (RootIndexed.StepField.right field))

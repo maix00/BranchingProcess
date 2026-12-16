@@ -7,6 +7,7 @@ Authors: WANG Yiyang
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Basic
 
 namespace BranchProc
@@ -29,6 +30,9 @@ where `V_ν(u)=∫_{|x|≤u}x²ν(dx)`; the module also constructs `B` as an
 index-two stable norming.
 
 ## Public declarations
+
+* `tendsto_stableScaleTime_two_div_sq_of_integrable`: quadratic original clock has reciprocal second-moment limit.
+* `tendsto_cubicScaleClock_horizon_of_reference`: cubic spatial scale with an arbitrary diverging reference horizon.
 
 * `isStableNorming_two_of_posSecondMoment` constructs the canonical
   norming $\sqrt{n\int x^2\,d\nu}$ from a positive finite second moment.
@@ -228,6 +232,51 @@ theorem IsStableNorming.tendsto_div_sqrt_nat
     rw [div_pow, Real.sq_sqrt (Nat.cast_nonneg n)]
   rw [hrewrite, Real.sqrt_sq
     (div_nonneg hbn.le (Real.sqrt_nonneg n))]
+
+theorem tendsto_stableScaleTime_two_div_sq_of_integrable
+    (ν : Measure ℝ) (hν : Integrable (fun x : ℝ => x ^ 2) ν)
+    (hpos : 0 < ∫ x, x ^ 2 ∂ν) :
+    Tendsto (fun u : ℝ => stableScaleTime 2 ν u / u ^ 2) atTop
+      (𝓝 (1 / (∫ x, x ^ 2 ∂ν))) := by
+  have hlim : Tendsto (fun u : ℝ => 1 / truncatedSecondMoment ν u) atTop
+      (𝓝 (1 / (∫ x, x ^ 2 ∂ν))) :=
+    tendsto_const_nhds.div (tendsto_truncatedSecondMoment ν hν) hpos.ne'
+  apply hlim.congr'
+  filter_upwards [eventually_gt_atTop (0 : ℝ)] with u hu
+  rw [stableScaleTime_two]
+  by_cases hz : truncatedSecondMoment ν u = 0
+  · simp [hz]
+  · field_simp [hu.ne', hz]
+
+theorem tendsto_cubicScaleClock_horizon_of_reference
+    (ν : Measure ℝ) (hν : Integrable (fun x : ℝ => x ^ 2) ν)
+    (reference horizon : ℕ → ℕ) (href : Tendsto reference atTop atTop) {t : ℝ}
+    (ht : Tendsto (fun n => (horizon n : ℝ) / (reference n : ℝ)) atTop (𝓝 t)) :
+    Tendsto (fun n : ℕ =>
+      (horizon n : ℝ) / (stableScaleTime 2 ν ((reference n : ℝ) ^ (1 / 3 : ℝ)) *
+        (reference n : ℝ) ^ (1 / 3 : ℝ))) atTop (𝓝 (t * ∫ x, x ^ 2 ∂ν)) := by
+  let a := fun n : ℕ => (reference n : ℝ) ^ (1 / 3 : ℝ)
+  have ha : Tendsto a atTop atTop :=
+    (tendsto_rpow_atTop (by norm_num : (0:ℝ) < 1/3)).comp (tendsto_natCast_atTop_atTop.comp href)
+  have hm := (tendsto_truncatedSecondMoment ν hν).comp ha
+  apply (ht.mul hm).congr'
+  filter_upwards [href.eventually (eventually_gt_atTop 0)] with n hn
+  have hnR : 0 < (reference n : ℝ) := by exact_mod_cast hn
+  have haR : 0 < a n := Real.rpow_pos_of_pos hnR _
+  have hcube : (a n)^2 * a n = (reference n : ℝ) := by
+    have h : (a n)^2 * a n = (a n) ^ (3 : ℕ) := by ring
+    rw [h, ← Real.rpow_natCast, show (3 : ℕ) = 3 by rfl]
+    dsimp [a]
+    rw [← Real.rpow_mul hnR.le]
+    norm_num
+  change (horizon n : ℝ) / (reference n : ℝ) * truncatedSecondMoment ν (a n) =
+    (horizon n : ℝ) / (stableScaleTime 2 ν (a n) * a n)
+  rw [stableScaleTime_two]
+  by_cases hz : truncatedSecondMoment ν (a n) = 0
+  · simp [hz]
+  · field_simp [hnR.ne', haR.ne', hz]
+    nlinarith [hcube]
+
 
 end ProbabilityTheory
 

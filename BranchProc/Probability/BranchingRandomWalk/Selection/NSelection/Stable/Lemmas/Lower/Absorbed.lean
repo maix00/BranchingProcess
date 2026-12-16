@@ -10,6 +10,8 @@ import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Selected.
 import BranchProc.Probability.BranchingRandomWalk.Genealogy.RootIndexed.Law.IndependentEventCount
 import all BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Stable.Lemmas.Lower.Family
 
+import BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.Grid.Prefix
+
 /-!
 # The source absorbed population and independent-root growth amplification
 
@@ -39,6 +41,7 @@ open BranchProc.Combinatorics.Branching BranchProc.Combinatorics.UlamHarris
 open BranchProc.ProbabilityTheory.BranchingProcess
 open BranchProc.ProbabilityTheory.BranchingRandomWalk
 open BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
+open BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Barrier
 open BranchProc.ProbabilityTheory.Process.Path
 open _root_.MeasureTheory _root_.Filter
 open scoped _root_.Topology _root_.ENNReal
@@ -169,5 +172,40 @@ lemma exists_capacity_failure_bound {E : Type*} [MeasurableSpace E]
     (t := {field | ∀ r : Fin N, field r ∉ trial}) hinc).trans ?_
   have he := RootIndexed.measure_finiteRootEventAvoidance_le_exp μ trial hE N (rho.toReal*p) hppos hpone hprob
   simpa only [mul_assoc,mul_comm,mul_left_comm,rho] using he
+
+/-- Each nonzero-payoff path is an actual surviving address in the absorbed forest. -/
+lemma sum_marked_le_absorbed
+    {E : Type*} [MeasurableSpace E] (φ : Potential E) (N H : ℕ) (c : ℝ)
+    (ω : FiniteRootStepField N ℕ E)
+    (hw : ∀ i u, totalPotentialWeight φ (-1) (ω i u) ≠ ∞)
+    (F : (Fin (H+1) → ℝ) × (Fin H → ℝ) → ℝ≥0∞)
+    (hunit : ∀ p, F p ≤ 1)
+    (hF : ∀ p, F p ≠ 0 → ∀ k : Fin (H+1), p.1 k ∈
+        (if k.val=0 then Set.Iic 0 else Set.Iio (c*k))) :
+    (∑ i : Fin N, State.markedPathCount 0 (relativeSpinalWeight (ι := ℕ) realPotential) H F
+      (stateTree (fun x e => x+φ e) 0 (ω i))) ≤
+      ((population φ N c H ω).encard : ℝ≥0∞) := by
+  let T := fun i : Fin N => stateTree (fun x e => x+φ e) 0 (ω i)
+  let mark := relativeSpinalWeight (ι := ℕ) realPotential
+  let K := {p : Fin N × TreeNode ℕ | p.1 ∈ (Finset.univ : Finset (Fin N)) ∧
+    State.markedPathPayoff 0 0 mark H F p.2 (T p.1) ≠ 0}
+  have hsub : K ⊆ population φ N c H ω := by
+    intro p hp
+    obtain ⟨_,hpay⟩ := hp
+    obtain ⟨hlen,hs,hh⟩ := raw_path_of_nonzero_markedPayoff φ 0 0 mark 0 H F
+      {h | ∀ k : Fin (H+1), h k ∈ (if k.val=0 then Set.Iic 0 else Set.Iio (c*k))}
+      hF (ω p.1) p.2 hpay
+    have hf : ∀ w ∈ ({p.2} : Finset (TreeNode ℕ)), w.length = H ∧
+        surviveAlong (ω p.1) [] w ∧
+        ∀ k : Fin (H+1), Spine.pathHistory φ H 0 (ω p.1) w k ∈
+          (if k.val=0 then Set.Iic 0 else Set.Iio (c*k)) := by
+      intro w hw'
+      obtain rfl := Finset.mem_singleton.mp hw'
+      exact ⟨hlen,hs,hh⟩
+    exact (family_subset_population
+      φ N H c ω p.1 {p.2} hf (hw p.1))
+      (Finset.mem_image.mpr ⟨p.2,Finset.mem_singleton_self _,Prod.eta p⟩)
+  exact (sum_markedPathCount_le_encard_eligible (Finset.univ : Finset (Fin N))
+    0 0 mark H F hunit T).trans (by exact_mod_cast Set.encard_mono hsub)
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Stable.Lemmas.Lower.Absorbed

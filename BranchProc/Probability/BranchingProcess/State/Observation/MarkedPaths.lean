@@ -25,6 +25,7 @@ In `ProbabilityTheory.BranchingProcess.State`:
 * `markedPathPayoff_measurable` observes a single contribution at its depth.
 * `markedPathCount_measurable` observes this count in generation `n` information;
   only fixed-slot measurability of the family observation is needed.
+* `markedPathCount_mono` and `markedPathCount_mono_set` are monotonicity in the payoff and event.
 * `markedPathCount_stateTree` identifies the count in the existing raw-field
   realization, for an arbitrary update map, without probabilistic assumptions.
 * `map_markedPathCount_offspringFieldLaw` identifies its complete distribution
@@ -203,6 +204,36 @@ theorem map_markedPathCount_offspringFieldLaw {ι E S M : Type*} [Countable ι]
   congr 1
   funext field
   exact (markedPathCount_stateTree update s d mark n F field).symm
+
+
+/-- Enlarging a marked path payoff only increases the existing count. -/
+theorem markedPathCount_mono {ι S M : Type*} (d : S)
+    (mark : Step ι S × ι → M) (n : ℕ)
+    {F G : (Fin (n+1) → S) × (Fin n → M) → ℝ≥0∞}
+    (h : F ≤ G) (tree : List ι → Option S) :
+    markedPathCount d mark n F tree ≤ markedPathCount d mark n G tree := by
+  classical
+  unfold markedPathCount
+  apply tsum_le_tsum
+  intro z
+  dsimp only
+  split
+  · exact h _
+  · exact le_rfl
+
+/-- Inclusion of marked path events implies inclusion of counts. -/
+theorem markedPathCount_mono_set {ι S M : Type*} (d : S)
+    (mark : Step ι S × ι → M) (n : ℕ)
+    {A B : Set ((Fin (n+1) → S) × (Fin n → M))}
+    (h : A ⊆ B) (tree : List ι → Option S) :
+    markedPathCount d mark n (A.indicator (fun _ => 1)) tree ≤
+    markedPathCount d mark n (B.indicator (fun _ => 1)) tree := by
+  classical
+  apply markedPathCount_mono d mark n _ tree
+  intro x
+  by_cases hx : x ∈ A
+  · simp [Set.indicator_of_mem hx, Set.indicator_of_mem (h hx)]
+  · simp [Set.indicator_of_notMem hx]
 
 end ProbabilityTheory.BranchingProcess.State
 end

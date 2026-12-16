@@ -132,7 +132,7 @@ theorem finiteRootStepFieldLaw_ae_smallInitialPopulation_hits_capacity
     field ∈ smallInitialActiveSplitEvent m N n initialPosition hm
   have hinitial : 0 < populationSize 0 := by
     simp [populationSize, smallInitialPopulation,
-      RootIndexed.selectedPopulationTotalized,
+      RootIndexed.selectedPopulationTotalized_zero, RootIndexed.selectedPopulationTotalized_succ,
       RootIndexed.initialPopulation_card]
     exact hm
   have hcapacity : ∀ n, populationSize n ≤ N := by
@@ -140,7 +140,7 @@ theorem finiteRootStepFieldLaw_ae_smallInitialPopulation_hits_capacity
     by_cases hn : n = 0
     · subst n
       simp [populationSize, smallInitialPopulation,
-        RootIndexed.selectedPopulationTotalized,
+        RootIndexed.selectedPopulationTotalized_zero, RootIndexed.selectedPopulationTotalized_succ,
         RootIndexed.initialPopulation_card]
       exact hmN
     · obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn

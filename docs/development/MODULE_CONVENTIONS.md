@@ -54,6 +54,21 @@ with its English translation, “Small Deviations in a Space of Trajectories,”
 10.1137/1119081. Include the exact Lean theorem name in the module header and
 the exact source result in that theorem's docstring.
 
+For an external result, or a new result or extension with a Research
+verification group, the Core owner must remain independently intelligible:
+state the mathematical source (human author(s), exact result and reference),
+what was reproduced or changed, and the corresponding Research relative path
+to `formalization.yaml` when one exists. For a new proof or extension, record
+the evidenced mathematical contribution and any AI-assisted derivation,
+formalization or verification, distinguishing these roles from source
+authorship, human direction and actual human review. Use the existing
+acknowledgements or a result-specific provenance record for detailed history;
+do not infer authorship, novelty, consent, or review from a model or repository
+maintainer name. Research metadata pins the public Core revision and names its
+owner declarations; Core references the Research record as documentation only,
+never as a Lean import, build dependency or requirement to understand a theorem.
+If the source or contribution is uncertain, say so rather than assigning credit.
+
 Avoid source names such as `paper...` in private declaration identifiers.
 Name helpers for the mathematical object or proof operation they implement.
 

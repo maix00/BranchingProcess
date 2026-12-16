@@ -103,7 +103,7 @@ theorem firstNSelectedPopulation_card_le (m N n : ℕ)
   classical
   cases n with
   | zero =>
-      simpa [firstNSelectedPopulation, RootIndexed.selectedPopulationTotalized,
+      simpa [firstNSelectedPopulation, RootIndexed.selectedPopulationTotalized_zero, RootIndexed.selectedPopulationTotalized_succ,
         RootIndexed.initialPopulation_card] using hmN
   | succ n =>
       let value := RootIndexed.observedPositionAtGeneration

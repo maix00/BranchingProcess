@@ -47,7 +47,7 @@ public theorem RootIndexed.selectedPopulationEndpointWithParameter_zero_eq_inf
     RootIndexed.selectedPopulationEndpointWithParameter s N 0 (x, field) =
       Finset.univ.inf' hne x := by
   unfold RootIndexed.selectedPopulationEndpointWithParameter RootIndexed.selectedPopulationWithParameter
-  simp only [RootIndexed.selectedPopulationTotalized,
+  simp only [RootIndexed.selectedPopulationTotalized_zero, RootIndexed.selectedPopulationTotalized_succ,
     RootIndexed.initialPopulation, Finset.map_eq_image]
   change (if h : (Finset.univ.image (fun i : Fin s => (i, ([] : List ℕ)))).Nonempty then
     (Finset.univ.image (fun i : Fin s => (i, ([] : List ℕ)))).inf' h
