@@ -846,6 +846,7 @@ theorem eventually_measure_sum_grid_markedPathCount_le_terminal_gap
 
   have hgw : gap n (horizon n) ≤ (upper-lower) (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n)) := by
     dsimp [gap]
+    simp only [sub_apply]
     exact max_le (by linarith [hw (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n))]) (by linarith)
   have hsecond' := hsecond (horizon n) hhn hgw
   have hwidth : (upper-lower) (Set.projIcc 0 1 zero_le_one ((horizon n:ℝ)/n))-gap n (horizon n) =
