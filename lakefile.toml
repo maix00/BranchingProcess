@@ -14,7 +14,7 @@ rev = "fc8c27eda288123a1880b45c936003370bac7525"
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
 
 [[lean_lib]]
 name = "BranchingProcess"
