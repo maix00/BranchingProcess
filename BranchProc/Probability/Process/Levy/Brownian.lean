@@ -47,11 +47,11 @@ theorem IsBrownianReal.isLevyProcess
         (gaussianReal 0 t) P := by
       have h := hpre.hasLaw_sub (s + t) s
       change HasLaw (B (s + t) - B s)
-        (gaussianReal 0 (nndist ((s + t : ℝ≥0) : ℝ) (s : ℝ))) P at h
+        (gaussianReal 0 (nnDist ((s + t : ℝ≥0) : ℝ) (s : ℝ))) P at h
       have hle : s ≤ s + t := by simp
-      have hdist : nndist ((s + t : ℝ≥0) : ℝ) (s : ℝ) = t := by
+      have hdist : nnDist ((s + t : ℝ≥0) : ℝ) (s : ℝ) = t := by
         apply NNReal.eq
-        rw [Real.nndist_eq, Real.coe_nnabs, abs_of_nonneg
+        rw [Real.nnDist_eq, Real.coe_nnabs, abs_of_nonneg
           (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hle))]
         push_cast
         ring
@@ -61,7 +61,7 @@ theorem IsBrownianReal.isLevyProcess
         (gaussianReal 0 t) P := by
       have h := hpre.hasLaw_sub t 0
       change HasLaw (fun ω => B t ω - B 0 ω)
-        (gaussianReal 0 (nndist (t : ℝ) (0 : ℝ))) P at h
+        (gaussianReal 0 (nnDist (t : ℝ) (0 : ℝ))) P at h
       simpa using h
     exact hfirst.identDistrib hsecond
   · filter_upwards [hB.cont] with ω hω

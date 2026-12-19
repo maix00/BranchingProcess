@@ -126,8 +126,10 @@ theorem tendsto_integral_countableRootEndpointMinimum_div_of_spinalWeightTail
   have hInt : ∀ᶠ n in atTop, Integrable (fun field => F n field / Real.log (N n : ℝ)) P := by
     have hfinite := hL1.eventually (Iio_mem_nhds (show (0 : ℝ≥0∞) < ∞ by simp))
     filter_upwards [hfinite] with n hn
-    have hi : Integrable (fun field => F n field / Real.log (N n : ℝ) - c) P :=
-      memLp_one_iff_integrable.mp hn
+    have hi : Integrable (fun field => F n field / Real.log (N n : ℝ) - c) P := by
+      apply memLp_one_iff_integrable.mp
+      rw [memLp_iff_eLpNorm_of_pos (by simp)]
+      exact hn
     convert hi.add (integrable_const c) using 1
     ext field
     change F n field / Real.log (N n : ℝ) = (F n field / Real.log (N n : ℝ) - c) + c

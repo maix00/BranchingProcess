@@ -152,7 +152,7 @@ private lemma difference_gaussian_of_strictlyStable_two
   let v : ℝ≥0 := ⟨4 * c, by positivity⟩
   have hv : v ≠ 0 := by
     intro hv
-    have : (v : ℝ) = 0 := congrArg Subtype.val hv
+    have : (v : ℝ) = 0 := congrArg (fun (w : ℝ≥0) => (w : ℝ)) hv
     change 4 * c = 0 at this
     linarith
   let d : ℝ × ℝ → ℝ := fun p => p.1 - p.2
@@ -303,13 +303,6 @@ theorem IsStrictlyAlphaStable.exists_gaussianReal_zero
   have hCLTpos : TendstoInDistribution Zpos atTop id (fun _ : ℕ => P)
       (gaussianReal 0 (variance id μ).toNNReal) := by
     refine ⟨fun n => hCLT.forall_aemeasurable (n + 1), hCLT.aemeasurable_limit, ?_⟩
-    have hfun :
-        (fun n : ℕ => (⟨P.map (Zpos n), inferInstance⟩ : ProbabilityMeasure ℝ)) =
-          (fun n : ℕ => (⟨P.map (Z n), inferInstance⟩ : ProbabilityMeasure ℝ)) ∘
-            (fun n : ℕ => n + 1) := by
-      funext n
-      rfl
-    rw [hfun]
     exact hCLT.tendsto.comp (tendsto_add_atTop_nat 1)
   have hZlaw (n : ℕ) : HasLaw (Zpos n) μ P := by
     refine ⟨?_, ?_⟩

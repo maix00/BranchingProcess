@@ -335,6 +335,7 @@ lemma restartEndpoint_memLp_two_and_eLpNorm_le
         dsimp [C]
         nlinarith [mul_le_mul_of_nonneg_right hHr (Real.sqrt_nonneg 2049)]
   refine ⟨?_, hnormBound⟩
+  rw [memLp_iff_eLpNorm_of_pos (by norm_num)]
   exact hnormBound.trans_lt ENNReal.ofReal_lt_top
 
 /-- With $H_N/\log^3N\to t$, the exceptional-event contribution of the

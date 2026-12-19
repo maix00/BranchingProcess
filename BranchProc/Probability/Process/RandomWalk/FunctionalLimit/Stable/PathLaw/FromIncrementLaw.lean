@@ -142,7 +142,7 @@ theorem exists_stableClockProcessLaw_of_stableDomain
     refine ⟨P, hP, ?_⟩
     refine ⟨fun n => (measurable_normalizedStepCadlagPathIcc _ _).aemeasurable,
       measurable_id.aemeasurable, ?_⟩
-    simpa only [normalizedStepPathLaw, Measure.map_id] using
+    simpa only [normalizedStepPathLaw, Measure.map_id, Measure.toProbabilityMeasure] using
       tendsto_normalizedStepPathLaw_of_zeroCenter_stableDomain_of_tight hDOA hP htight
   · have hα₂ : α < 2 := lt_of_le_of_ne hStable.alpha_le_two htwo
     have hStrict := hDOA.isStrictlyAlphaStable_of_zeroCenter hStable

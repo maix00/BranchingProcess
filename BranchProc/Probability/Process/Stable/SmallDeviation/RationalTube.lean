@@ -257,7 +257,7 @@ theorem IsStableLevyProcess.tendsto_smallLogRate_of_tendsto_longLogRate
   have hpoint := h.rationalTube_smallLogRate_eq_longLogRate hα a ha
   have hhor : stableTubeHorizon α a =
       ⟨a ^ (-α), (Real.rpow_pos_of_pos ha _).le⟩ := by
-    apply Subtype.ext
+    apply NNReal.eq
     change (Real.toNNReal (a ^ (-α)) : ℝ) = a ^ (-α)
     exact Real.coe_toNNReal _ (Real.rpow_nonneg (le_of_lt ha) _)
   rw [← hhor] at hpoint

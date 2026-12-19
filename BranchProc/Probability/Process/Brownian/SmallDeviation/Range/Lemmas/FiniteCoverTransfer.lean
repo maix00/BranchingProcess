@@ -76,9 +76,7 @@ private lemma ae_continuousunitIntervalPath_startsAtZero
     ContinuousMap.measurableSet_startsAtZeroSet]
   filter_upwards [hB.eval_zero_ae_eq_zero] with ω hω
   rw [ProbabilityTheory.continuousunitIntervalPath_apply]
-  have htime : unitInterval.toNNReal (0 : unitInterval) = 0 := by
-    apply Subtype.ext
-    rfl
+  have htime : unitInterval.toNNReal (0 : unitInterval) = 0 := rfl
   rw [htime]
   exact hω
 

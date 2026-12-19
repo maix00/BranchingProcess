@@ -109,8 +109,8 @@ theorem unitIntervalPathLaw_measure_corridorStartingAtZero
     filter_upwards [h.ae_start_eq_zero, hprocessCadlag] with ω hzero hω
     rw [Process.Path.Cadlag.pathMap_eq_of_cadlag process ω hω]
     have hbot : unitInterval.toNNReal ⊥ = 0 := by
-      apply Subtype.ext
-      simp [unitInterval.toNNReal]
+      apply NNReal.eq
+      rfl
     simp [process, Skorokhod.corridorStartingAtZero,
       Skorokhod.rangeInOpenInterval, fullSegmentCorridorEvent,
       segmentIncrement, hzero, hbot]
@@ -167,8 +167,8 @@ theorem unitIntervalPathLaw_measure_corridorReturnEvent
     filter_upwards [h.ae_start_eq_zero, hprocessCadlag] with ω hzero hω
     rw [Process.Path.Cadlag.pathMap_eq_of_cadlag process ω hω]
     have hbot : unitInterval.toNNReal ⊥ = 0 := by
-      apply Subtype.ext
-      simp [unitInterval.toNNReal]
+      apply NNReal.eq
+      rfl
     simp [pathEvent, process, Skorokhod.corridorStartingAtZero,
       Skorokhod.rangeInOpenInterval, fullSegmentCorridorReturnEvent,
       segmentCorridorEndpointEvent, fullSegmentCorridorEvent,

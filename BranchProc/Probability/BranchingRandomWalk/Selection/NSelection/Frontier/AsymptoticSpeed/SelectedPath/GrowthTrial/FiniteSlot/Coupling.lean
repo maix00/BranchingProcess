@@ -501,7 +501,7 @@ theorem finiteSlotLevelSteps_law
         (ProbabilityTheory.BranchingRandomWalk.Selection.Stepwise.binaryOffspringLaw ν S hS : Measure (Step (Fin 2) PUnit.{1}))) := by
       apply Measure.eq_infinitePi
       intro t A hA
-      rw [Measure.infinitePi_pi _ (fun i _ => hA i)]
+      rw [Measure.infinitePi_pi _ hA]
       apply Finset.prod_congr rfl
       intro i hi
       exact congrArg (fun ν : Measure (Step (Fin 2) PUnit.{1}) => ν (A i)) hmap

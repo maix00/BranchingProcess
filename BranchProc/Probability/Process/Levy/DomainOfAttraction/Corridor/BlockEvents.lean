@@ -288,6 +288,7 @@ private theorem range_probability_limsup_of_natTimeRatio
       apply Subtype.ext
       change Measure.map (scalePath a) (Q : Measure _) = (Q.map (scalePath a) : Measure _)
       exact (ProbabilityMeasure.toMeasure_map Q).symm
+    unfold Measure.toProbabilityMeasure
     rw [htarg]
     exact hpath
   have hb := BranchProc.MeasureTheory.TendstoInDistribution.limsup_measure_rangeOscillationLe_le_of_scalePath (hlimit := hdist) (width := width)

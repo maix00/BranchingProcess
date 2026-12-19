@@ -172,6 +172,7 @@ theorem eventually_markedCount_secondMoment_le_at_cubic_scale
   have hsuffix : ∀ j < k, V k - L (j+1) + δ*a + B (j+1) ≤ q := by
     intro j hj
     dsimp [V,L,B,q,w]
+    simp only [ContinuousMap.sub_apply]
     rw [hL (j+1) (by omega), hL k hk]
     nlinarith
   have hfactor : (k : ℝ≥0∞)+1 ≤ ENNReal.ofReal (Real.exp (Real.log ((k:ℝ)+1))) := by
@@ -185,7 +186,10 @@ theorem eventually_markedCount_secondMoment_le_at_cubic_scale
   apply Real.exp_le_exp.mpr
   dsimp [V,B,q,w]
   simp only [hI0]
+  simp only [ContinuousMap.sub_apply]
   have hl := hL k hk
+  dsimp only [a, t] at hl ⊢
+  rw [hl]
   nlinarith
 
 
@@ -290,6 +294,7 @@ theorem eventually_markedCount_secondMoment_le_at_cubic_scale_terminal_gap
     intro j hj
     rw [hVlast]
     dsimp [L,B,q,w]
+    simp only [ContinuousMap.sub_apply]
     rw [hL (j+1) (by omega), hL k hk]
     nlinarith
   have hfactor : (k : ℝ≥0∞)+1 ≤ ENNReal.ofReal (Real.exp (Real.log ((k:ℝ)+1))) := by
@@ -304,7 +309,10 @@ theorem eventually_markedCount_secondMoment_le_at_cubic_scale_terminal_gap
   rw [hVlast]
   dsimp [B,q,w]
   simp only [hI0]
+  simp only [ContinuousMap.sub_apply]
   have hl := hL k hk
+  dsimp only [a, t] at hl ⊢
+  rw [hl]
   nlinarith
 
 end BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine.Additive.MarkedCorridor

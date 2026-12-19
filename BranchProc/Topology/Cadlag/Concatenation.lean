@@ -144,7 +144,7 @@ private lemma floor_eventually_eq_right {t : ℝ≥0} {n : ℕ}
       (s : ℝ) < (n : ℝ) + 1 := by
     have hreal := isOpen_Iio.mem_nhds (mem_Iio.mpr hupper)
     have hsubtype : {s : ℝ≥0 | (s : ℝ) < (n : ℝ) + 1} ∈ 𝓝 t :=
-      continuous_subtype_val.continuousAt.eventually hreal
+      (NNReal.continuous_coe.continuousAt (x := t)).preimage_mem_nhds hreal
     exact Filter.Eventually.filter_mono nhdsWithin_le_nhds hsubtype
   filter_upwards [heventUpper, self_mem_nhdsWithin] with s hsUpper hsRight
   have hn_t : (n : ℝ) ≤ (t : ℝ) := by
@@ -167,7 +167,7 @@ private lemma floor_eventually_eq_left {t : ℝ≥0} {n : ℕ}
       ((n - 1 : ℕ) : ℝ) < (s : ℝ) := by
     have hreal := isOpen_Ioi.mem_nhds (mem_Ioi.mpr hlower)
     have hsubtype : {s : ℝ≥0 | ((n - 1 : ℕ) : ℝ) < (s : ℝ)} ∈ 𝓝 t :=
-      continuous_subtype_val.continuousAt.eventually hreal
+      (NNReal.continuous_coe.continuousAt (x := t)).preimage_mem_nhds hreal
     exact Filter.Eventually.filter_mono nhdsWithin_le_nhds hsubtype
   filter_upwards [heventLower, self_mem_nhdsWithin] with s hsLower hsLeft
   have hupper : (s : ℝ) < ((n - 1 : ℕ) : ℝ) + 1 := by
@@ -195,13 +195,13 @@ private lemma floor_eventually_eq_left_current {t : ℝ≥0} {n : ℕ}
   have heventLower : ∀ᶠ (s : ℝ≥0) in 𝓝[Set.Iio t] t, (n : ℝ) < (s : ℝ) := by
     have hreal := isOpen_Ioi.mem_nhds (mem_Ioi.mpr hn)
     have hsubtype : {s : ℝ≥0 | (n : ℝ) < (s : ℝ)} ∈ 𝓝 t :=
-      continuous_subtype_val.continuousAt.eventually hreal
+      (NNReal.continuous_coe.continuousAt (x := t)).preimage_mem_nhds hreal
     exact Filter.Eventually.filter_mono nhdsWithin_le_nhds hsubtype
   have heventUpper : ∀ᶠ (s : ℝ≥0) in 𝓝[Set.Iio t] t,
       (s : ℝ) < (n : ℝ) + 1 := by
     have hreal := isOpen_Iio.mem_nhds (mem_Iio.mpr hupper)
     have hsubtype : {s : ℝ≥0 | (s : ℝ) < (n : ℝ) + 1} ∈ 𝓝 t :=
-      continuous_subtype_val.continuousAt.eventually hreal
+      (NNReal.continuous_coe.continuousAt (x := t)).preimage_mem_nhds hreal
     exact Filter.Eventually.filter_mono nhdsWithin_le_nhds hsubtype
   filter_upwards [heventLower, heventUpper] with s hsLower hsUpper
   exact floor_eq_of_bounds (t := s) (n := n) (le_of_lt hsLower) hsUpper

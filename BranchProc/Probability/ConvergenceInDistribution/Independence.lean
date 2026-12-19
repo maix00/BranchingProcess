@@ -215,6 +215,8 @@ theorem indepFun_of_tendstoInDistribution_pair
         (⟨μ'.map F', inferInstance⟩ : ProbabilityMeasure X)
         (⟨μ'.map G', inferInstance⟩ : ProbabilityMeasure Y) := by
     apply tendsto_nhds_unique hlimit.tendsto
+    change @Tendsto ι (ProbabilityMeasure (X × Y)) (fun i => (⟨(μ i).map (fun ω => (F i ω, G i ω)), _⟩ :
+      ProbabilityMeasure (X × Y))) _ _
     simpa only [hjoint_eq] using hproducts
   apply (indepFun_iff_map_prod_eq_prod_map_map
     (measurable_fst.comp_aemeasurable hlimit.aemeasurable_limit)

@@ -100,7 +100,7 @@ theorem condExp_mass_le_truncatedMass
       integral_truncatedMass Q B hB s hL hs, ENNReal.ofReal_one]
   have hiZ : Integrable Z P := memLp_one_iff_integrable.mp
     (hm.submartingale.memLp_limitProcess
-      (lt_of_le_of_lt (iSup_le hnorm) ENNReal.one_lt_top))
+      (lt_of_le_of_lt (iSup_le hnorm) ENNReal.one_lt_top) one_ne_zero)
   have hcond : ∀ᵐ t ∂P, Tendsto (fun k => P[W k | F n] t) atTop (𝓝 (W n t)) := by
     have hall : ∀ᵐ t ∂P, ∀ k, n ≤ k → P[W k | F n] t = W n t := by
       apply ae_all_iff.mpr
